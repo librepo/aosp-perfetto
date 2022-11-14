@@ -60,7 +60,7 @@ class Table {
     }
 
     // Returns whether the row the iterator is pointing at is valid.
-    explicit operator bool() const { return its_[0]; }
+    explicit operator bool() const { return !!its_[0]; }
 
     // Returns the value at the current row for column |col_idx|.
     SqlValue Get(uint32_t col_idx) const {
@@ -118,6 +118,24 @@ class Table {
     RowMap rm(0, row_count_, optimize_for);
     for (const Constraint& c : cs) {
       columns_[c.col_idx].FilterInto(c.op, c.value, &rm);
+    }
+    if (optimize_for == RowMap::OptimizeFor::kLookupSpeed) {
+      switch (rm.mode()) {
+        case RowMap::Mode::kRange:
+        case RowMap::Mode::kIndexVector:
+          // Both ranges and index vectors are pretty cheap to lookup rows in
+          // so don't do any conversion.
+          return rm;
+        case RowMap::Mode::kBitVector:
+          // If optimizing for lookup speed, convert the BitVector
+          // representation to an index vector - looking up rows in a BitVector
+          // is expensive.
+          std::vector<uint32_t> res(rm.size());
+          for (auto it = rm.AsBitVector().IterateSetBits(); it; it.Next()) {
+            res[it.ordinal()] = it.index();
+          }
+          return RowMap(std::move(res));
+      }
     }
     return rm;
   }

@@ -124,6 +124,16 @@ class NullableVector {
   // Returns whether data in this NullableVector is stored densely.
   bool IsDense() const { return mode_ == Mode::kDense; }
 
+  // Returns the vector containing non-null elements. Note that for dense
+  // vectors, this includes "null" values: it's unspecified what the value
+  // of items at those poisitons will be.
+  const std::vector<T>& non_null_vector() const { return data_; }
+
+  // Returns the BitVector which indicates the positions of the elements which
+  // are non-null: set (1) positions represent non-null values and unset (0)
+  // positions represent nulls.
+  const BitVector& non_null_bit_vector() const { return valid_; }
+
  private:
   explicit NullableVector(Mode mode) : mode_(mode) {}
 

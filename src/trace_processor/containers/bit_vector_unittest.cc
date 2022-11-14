@@ -462,6 +462,19 @@ TEST(BitVectorUnittest, Range) {
   ASSERT_EQ(bv.CountSetBits(), 341u);
 }
 
+TEST(BitVectorUnittest, Builder) {
+  BitVector::Builder builder(128);
+
+  // 000100100011010001010110011110001001 as a hex literal.
+  builder.AppendWord(0x123456789);
+  builder.AppendWord(0xFF);
+
+  BitVector bv = std::move(builder).Build();
+  ASSERT_TRUE(bv.IsSet(0));
+  ASSERT_FALSE(bv.IsSet(1));
+  ASSERT_FALSE(bv.IsSet(2));
+}
+
 TEST(BitVectorUnittest, QueryStressTest) {
   BitVector bv;
   std::vector<bool> bool_vec;

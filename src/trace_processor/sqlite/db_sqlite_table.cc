@@ -603,7 +603,7 @@ int DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
 
   // If we have no order by constraints and it's cheap for us to use the
   // RowMap, just use the RowMap directoy.
-  if (filter_map.IsRange() && filter_map.size() <= 1) {
+  if (filter_map.mode() == RowMap::Mode::kRange && filter_map.size() <= 1) {
     // Currently, our criteria where we have a special fast path is if it's
     // a single ranged row. We have tihs fast path for joins on id columns
     // where we get repeated queries filtering down to a single row. The

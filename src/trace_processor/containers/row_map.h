@@ -73,28 +73,43 @@ namespace trace_processor {
 // more efficient than a BitVector; in this case, we will make a best effort
 // switch to it but the cases where this happens is not precisely defined.
 class RowMap {
- private:
-  // We need to declare these iterator classes before RowMap::Iterator as it
-  // depends on them. However, we don't want to make these public so keep them
-  // under a special private section.
+ public:
+  using InputRow = uint32_t;
+  using OutputIndex = uint32_t;
+
+  // Enum indicating which container is being used by the RowMap to store
+  // the indices.
+  enum class Mode {
+    kRange,
+    kBitVector,
+    kIndexVector,
+  };
+
+  struct Range {
+    uint32_t start_index;
+    uint32_t end_index;
+  };
+  using BitVector = trace_processor::BitVector;
+  using IndexVector = std::vector<uint32_t>;
 
   // Iterator for ranged mode of RowMap.
   // This class should act as a drop-in replacement for
   // BitVector::SetBitsIterator.
   class RangeIterator {
    public:
-    RangeIterator(const RowMap* rm) : rm_(rm), index_(rm->start_index_) {}
+    explicit RangeIterator(const Range& range)
+        : range_(&range), index_(range.start_index) {}
 
     void Next() { ++index_; }
 
-    operator bool() const { return index_ < rm_->end_index_; }
+    explicit operator bool() const { return index_ < range_->end_index; }
 
     uint32_t index() const { return index_; }
 
-    uint32_t ordinal() const { return index_ - rm_->start_index_; }
+    uint32_t ordinal() const { return index_ - range_->start_index; }
 
    private:
-    const RowMap* rm_ = nullptr;
+    const Range* range_ = nullptr;
     uint32_t index_ = 0;
   };
 
@@ -103,25 +118,20 @@ class RowMap {
   // BitVector::SetBitsIterator.
   class IndexVectorIterator {
    public:
-    IndexVectorIterator(const RowMap* rm) : rm_(rm) {}
+    explicit IndexVectorIterator(const IndexVector& iv) : iv_(&iv) {}
 
     void Next() { ++ordinal_; }
 
-    operator bool() const { return ordinal_ < rm_->index_vector_.size(); }
+    explicit operator bool() const { return ordinal_ < iv_->size(); }
 
-    uint32_t index() const { return rm_->index_vector_[ordinal_]; }
+    uint32_t index() const { return (*iv_)[ordinal_]; }
 
     uint32_t ordinal() const { return ordinal_; }
 
    private:
-    const RowMap* rm_ = nullptr;
+    const IndexVector* iv_ = nullptr;
     uint32_t ordinal_ = 0;
   };
-
- public:
-  // Input type.
-  using InputRow = uint32_t;
-  using OutputIndex = uint32_t;
 
   // Allows efficient iteration over the rows of a RowMap.
   //
@@ -130,17 +140,17 @@ class RowMap {
   // of the RowMap on every method call.
   class Iterator {
    public:
-    Iterator(const RowMap* rm) : rm_(rm) {
+    explicit Iterator(const RowMap* rm) : rm_(rm) {
       switch (rm->mode_) {
         case Mode::kRange:
-          range_it_.reset(new RangeIterator(rm));
+          range_it_.reset(new RangeIterator(rm->AsRange()));
           break;
         case Mode::kBitVector:
           set_bits_it_.reset(
               new BitVector::SetBitsIterator(rm->bit_vector_.IterateSetBits()));
           break;
         case Mode::kIndexVector:
-          iv_it_.reset(new IndexVectorIterator(rm));
+          iv_it_.reset(new IndexVectorIterator(rm->AsIndexVector()));
           break;
       }
     }
@@ -164,14 +174,14 @@ class RowMap {
     }
 
     // Returns if the iterator is still valid.
-    operator bool() const {
+    explicit operator bool() const {
       switch (rm_->mode_) {
         case Mode::kRange:
-          return *range_it_;
+          return !!*range_it_;
         case Mode::kBitVector:
-          return *set_bits_it_;
+          return !!*set_bits_it_;
         case Mode::kIndexVector:
-          return *iv_it_;
+          return !!*iv_it_;
       }
       PERFETTO_FATAL("For GCC");
     }
@@ -261,7 +271,7 @@ class RowMap {
   uint32_t size() const {
     switch (mode_) {
       case Mode::kRange:
-        return end_index_ - start_index_;
+        return range_end_index() - range_start_index();
       case Mode::kBitVector:
         return bit_vector_.CountSetBits();
       case Mode::kIndexVector:
@@ -291,7 +301,7 @@ class RowMap {
   bool Contains(OutputIndex index) const {
     switch (mode_) {
       case Mode::kRange: {
-        return index >= start_index_ && index < end_index_;
+        return index >= range_start_index() && index < range_end_index();
       }
       case Mode::kBitVector: {
         return index < bit_vector_.size() && bit_vector_.IsSet(index);
@@ -308,9 +318,9 @@ class RowMap {
   base::Optional<InputRow> RowOf(OutputIndex index) const {
     switch (mode_) {
       case Mode::kRange: {
-        if (index < start_index_ || index >= end_index_)
+        if (index < range_start_index() || index >= range_end_index())
           return base::nullopt;
-        return index - start_index_;
+        return index - range_start_index();
       }
       case Mode::kBitVector: {
         return index < bit_vector_.size() && bit_vector_.IsSet(index)
@@ -345,15 +355,15 @@ class RowMap {
   void Insert(OutputIndex index) {
     switch (mode_) {
       case Mode::kRange:
-        if (index == end_index_) {
+        if (index == range_end_index()) {
           // Fast path: if we're just appending to the end of the range, we can
           // stay in range mode and just bump the end index.
-          end_index_++;
+          range_.end_index++;
         } else {
           // Slow path: the insert is somewhere else other than the end. This
           // means we need to switch to using a BitVector instead.
-          bit_vector_.Resize(start_index_, false);
-          bit_vector_.Resize(end_index_, true);
+          bit_vector_.Resize(range_start_index(), false);
+          bit_vector_.Resize(range_end_index(), true);
           *this = RowMap(std::move(bit_vector_));
 
           InsertIntoBitVector(index);
@@ -419,8 +429,9 @@ class RowMap {
       // of them as the new RowMap.
       // We have this as an explicit fast path as this is very common for
       // constraints on id and sorted columns to satisfy this condition.
-      start_index_ = std::max(start_index_, start_index);
-      end_index_ = std::max(start_index_, std::min(end_index_, end_index));
+      range_.start_index = std::max(range_start_index(), start_index);
+      range_.end_index =
+          std::max(range_start_index(), std::min(range_end_index(), end_index));
       return;
     }
 
@@ -490,25 +501,63 @@ class RowMap {
     }
   }
 
+  // Implementation of |Get| for |mode() == Mode::kRange|.
+  PERFETTO_ALWAYS_INLINE OutputIndex GetRange(InputRow row) const {
+    return AsRange().start_index + row;
+  }
+  // Implementation of |Get| for |mode() == Mode::kBitVector|.
+  PERFETTO_ALWAYS_INLINE OutputIndex GetBitVector(uint32_t row) const {
+    return AsBitVector().IndexOfNthSet(row);
+  }
+  // Implementation of |Get| for |mode() == Mode::kIndexVector|.
+  PERFETTO_ALWAYS_INLINE OutputIndex GetIndexVector(uint32_t row) const {
+    PERFETTO_DCHECK(mode_ == Mode::kIndexVector);
+    return AsIndexVector()[row];
+  }
+
   // Returns the iterator over the rows in this RowMap.
   Iterator IterateRows() const { return Iterator(this); }
 
-  // Returns if the RowMap is internally represented using a range.
-  bool IsRange() const { return mode_ == Mode::kRange; }
+  // Returns the Range inside this RowMap. The caller must make sure that
+  // |mode() == Mode::kRange|.
+  const Range& AsRange() const {
+    PERFETTO_DCHECK(mode_ == Mode::kRange);
+    return range_;
+  }
+  Range& AsRange() {
+    PERFETTO_DCHECK(mode_ == Mode::kRange);
+    return range_;
+  }
+
+  // Returns the BitVector inside this RowMap. The caller must make sure that
+  // |mode() == Mode::kBitVector|.
+  const BitVector& AsBitVector() const {
+    PERFETTO_DCHECK(mode_ == Mode::kBitVector);
+    return bit_vector_;
+  }
+  BitVector& AsBitVector() {
+    PERFETTO_DCHECK(mode_ == Mode::kBitVector);
+    return bit_vector_;
+  }
+
+  // Returns the IndexVector inside this RowMap. The caller must make sure that
+  // |mode() == Mode::kIndexVector|.
+  const IndexVector& AsIndexVector() const {
+    PERFETTO_DCHECK(mode_ == Mode::kIndexVector);
+    return index_vector_;
+  }
+  IndexVector& AsIndexVector() {
+    PERFETTO_DCHECK(mode_ == Mode::kIndexVector);
+    return index_vector_;
+  }
+
+  // Returns the current mode of the RowMap.
+  Mode mode() const { return mode_; }
 
  private:
-  enum class Mode {
-    kRange,
-    kBitVector,
-    kIndexVector,
-  };
-  // TODO(lalitm): remove this when the coupling between RowMap and
-  // ColumnStorage Selector is broken (after filtering is moved out of here).
-  friend class ColumnStorageOverlay;
-
   template <typename Predicate>
   void FilterRange(Predicate p) {
-    uint32_t count = end_index_ - start_index_;
+    uint32_t count = range_end_index() - range_start_index();
 
     // Optimization: if we are only going to scan a few indices, it's not
     // worth the haslle of working with a BitVector.
@@ -517,7 +566,7 @@ class RowMap {
 
     // Optimization: weif the cost of a BitVector is more than the highest
     // possible cost an index vector could have, use the index vector.
-    uint32_t bit_vector_cost = BitVector::ApproxBytesCost(end_index_);
+    uint32_t bit_vector_cost = BitVector::ApproxBytesCost(range_end_index());
     uint32_t index_vector_cost_ub = sizeof(uint32_t) * count;
 
     // If either of the conditions hold which make it better to use an
@@ -537,8 +586,8 @@ class RowMap {
 
         // We keep this branch free by always writing the index but only
         // incrementing the out index if the return value is true.
-        bool value = p(i + start_index_);
-        iv[out_i] = i + start_index_;
+        bool value = p(i + range_start_index());
+        iv[out_i] = i + range_start_index();
         out_i += value;
       }
 
@@ -552,7 +601,7 @@ class RowMap {
 
     // Otherwise, create a bitvector which spans the full range using
     // |p| as the filler for the bits between start and end.
-    *this = RowMap(BitVector::Range(start_index_, end_index_, p));
+    *this = RowMap(BitVector::Range(range_start_index(), range_end_index(), p));
   }
 
   void InsertIntoBitVector(uint32_t row) {
@@ -571,26 +620,15 @@ class RowMap {
     bit_vector_.Set(row);
   }
 
-  PERFETTO_ALWAYS_INLINE OutputIndex GetRange(InputRow row) const {
-    PERFETTO_DCHECK(mode_ == Mode::kRange);
-    return start_index_ + row;
-  }
-  PERFETTO_ALWAYS_INLINE OutputIndex GetBitVector(uint32_t row) const {
-    PERFETTO_DCHECK(mode_ == Mode::kBitVector);
-    return bit_vector_.IndexOfNthSet(row);
-  }
-  PERFETTO_ALWAYS_INLINE OutputIndex GetIndexVector(uint32_t row) const {
-    PERFETTO_DCHECK(mode_ == Mode::kIndexVector);
-    return index_vector_[row];
-  }
+  uint32_t range_start_index() const { return AsRange().start_index; }
+  uint32_t range_end_index() const { return AsRange().end_index; }
 
   RowMap SelectRowsSlow(const RowMap& selector) const;
 
   Mode mode_ = Mode::kRange;
 
   // Only valid when |mode_| == Mode::kRange.
-  OutputIndex start_index_ = 0;  // This is an inclusive index.
-  OutputIndex end_index_ = 0;    // This is an exclusive index.
+  Range range_;
 
   // Only valid when |mode_| == Mode::kBitVector.
   BitVector bit_vector_;

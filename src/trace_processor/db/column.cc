@@ -178,13 +178,14 @@ void Column::FilterIntoNumericSlow(FilterOp op,
   if (value.type == SqlValue::Type::kDouble) {
     double double_value = value.double_value;
     if (std::is_same<T, double>::value) {
-      auto fn = [double_value](T v) {
-        // We static cast here as this code will be compiled even when T ==
-        // int64_t as we don't have if constexpr in C++11. In reality the cast
-        // is a noop but we cannot statically verify that for the compiler.
-        return compare::Numeric(static_cast<double>(v), double_value);
-      };
-      FilterIntoNumericWithComparatorSlow<T, is_nullable>(op, rm, fn);
+      if (is_nullable) {
+        *rm = FilterNumericTyped(storage<base::Optional<T>>(),
+                                 static_cast<T>(double_value), op, overlay(),
+                                 std::move(*rm));
+      } else {
+        *rm = FilterNumericTyped(storage<T>(), static_cast<T>(double_value), op,
+                                 overlay(), std::move(*rm));
+      }
     } else {
       auto fn = [double_value](T v) {
         // We static cast here as this code will be compiled even when T ==
@@ -206,13 +207,14 @@ void Column::FilterIntoNumericSlow(FilterOp op,
       };
       FilterIntoNumericWithComparatorSlow<T, is_nullable>(op, rm, fn);
     } else {
-      auto fn = [long_value](T v) {
-        // We static cast here as this code will be compiled even when T ==
-        // double as we don't have if constexpr in C++11. In reality the cast is
-        // a noop but we cannot statically verify that for the compiler.
-        return compare::Numeric(static_cast<int64_t>(v), long_value);
-      };
-      FilterIntoNumericWithComparatorSlow<T, is_nullable>(op, rm, fn);
+      if (is_nullable) {
+        *rm = FilterNumericTyped(storage<base::Optional<T>>(),
+                                 static_cast<T>(long_value), op, overlay(),
+                                 std::move(*rm));
+      } else {
+        *rm = FilterNumericTyped(storage<T>(), static_cast<T>(long_value), op,
+                                 overlay(), std::move(*rm));
+      }
     }
   } else {
     rm->Clear();
@@ -427,6 +429,7 @@ template <bool desc>
 void Column::StableSort(std::vector<uint32_t>* out) const {
   switch (type_) {
     case ColumnType::kInt32: {
+      base::ignore_result(out);
       if (IsNullable()) {
         StableSortNumeric<desc, int32_t, true /* is_nullable */>(out);
       } else {

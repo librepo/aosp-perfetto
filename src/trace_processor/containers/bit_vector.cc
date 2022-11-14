@@ -61,17 +61,32 @@ uint64_t Pdep(uint64_t word, uint64_t mask) {
 #endif
 }
 
+uint64_t PextSlow(uint64_t word, uint64_t mask) {
+  uint64_t result = 0;
+  for (uint64_t bb = 1; mask; bb += bb) {
+    if (word & mask & -mask)
+      result |= bb;
+    mask &= mask - 1;
+  }
+  return result;
+}
+
+uint64_t Pext(uint64_t word, uint64_t mask) {
+#if PERFETTO_BUILDFLAG(PERFETTO_X64_CPU_OPT)
+  base::ignore_result(PextSlow);
+  return _pext_u64(word, mask);
+#else
+  return PextSlow(word, mask);
+#endif
+}
+
 }  // namespace
 
 BitVector::BitVector() = default;
 
 BitVector::BitVector(std::initializer_list<bool> init) {
   for (bool x : init) {
-    if (x) {
-      AppendTrue();
-    } else {
-      AppendFalse();
-    }
+    Append(x);
   }
 }
 
@@ -97,18 +112,14 @@ BitVector::SetBitsIterator BitVector::IterateSetBits() const {
 }
 
 void BitVector::UpdateSetBits(const BitVector& update) {
-  static_assert(sizeof(Block) == Block::kWords * sizeof(uint64_t),
-                "Block must just consist of words.");
   PERFETTO_DCHECK(update.size() <= CountSetBits());
 
   // Get the start and end ptrs for the current bitvector.
-  // Safe because of the static_assert above.
-  auto* ptr = reinterpret_cast<uint64_t*>(blocks_.data());
+  uint64_t* ptr = BlockPtrAsWordPtr(blocks_.data());
   const uint64_t* ptr_end = ptr + WordCeil(size());
 
   // Get the start and end ptrs for the current bitvector.
-  // Safe because of the static_assert above.
-  auto* update_ptr = reinterpret_cast<const uint64_t*>(update.blocks_.data());
+  const uint64_t* update_ptr = BlockPtrAsWordPtr(update.blocks_.data());
   const uint64_t* update_ptr_end = update_ptr + WordCeil(update.size());
 
   // |update_unused_bits| contains |unused_bits_count| bits at the bottom
@@ -179,13 +190,81 @@ void BitVector::UpdateSetBits(const BitVector& update) {
   PERFETTO_DCHECK(update_unused_bits == 0);
   PERFETTO_DCHECK(update_ptr == update_ptr_end);
 
-  for (uint32_t i = 0; i < counts_.size() - 1; ++i) {
-    counts_[i + 1] = counts_[i] + blocks_[i].CountSetBits();
+  for (uint32_t i = 1; i < counts_.size(); ++i) {
+    counts_[i] = counts_[i - 1] + blocks_[i - 1].CountSetBits();
   }
 
   // After the loop, we should have precisely the same number of bits
   // set as |update|.
   PERFETTO_DCHECK(update.CountSetBits() == CountSetBits());
+}
+
+void BitVector::ParallelExtractAndCompress(const BitVector& mask_bv) {
+  PERFETTO_DCHECK(size() <= mask_bv.size());
+
+  const uint64_t* ptr = BlockPtrAsWordPtr(blocks_.data());
+  const uint64_t* mask_ptr = BlockPtrAsWordPtr(mask_bv.blocks_.data());
+
+  uint64_t* out = BlockPtrAsWordPtr(blocks_.data());
+
+  uint64_t current = 0;
+  uint8_t carry = 0;
+  for (uint32_t i = 0; i < blocks_.size() * Block::kWords; ++i) {
+    uint64_t mask = mask_ptr[i];
+    if (PERFETTO_UNLIKELY(mask == 0))
+      continue;
+
+    uint64_t ext = Pext(ptr[i], mask);
+    current |= ext << carry;
+
+    uint8_t popcount = static_cast<uint8_t>(PERFETTO_POPCOUNT(mask));
+    PERFETTO_DCHECK(popcount >= 1);
+    carry += popcount;
+
+    if (carry < 64)
+      continue;
+
+    *out++ = current;
+    carry %= 64;
+    current = carry == 0 ? 0 : ext >> (popcount - carry);
+  }
+  PERFETTO_DCHECK((current & ~((1ull << carry) - 1ull)) == 0);
+  if (carry > 0) {
+    *out = current;
+  }
+  uint32_t new_size = static_cast<uint32_t>(out - ptr) * BitWord::kBits + carry;
+  Resize(new_size);
+
+  for (uint32_t i = 1; i < counts_.size(); ++i) {
+    counts_[i] = counts_[i - 1] + blocks_[i - 1].CountSetBits();
+  }
+}
+
+void BitVector::SelectRange(uint32_t start, uint32_t end) {
+  if (start == 0) {
+    return;
+  }
+
+  uint32_t word_start = WordFloor(start);
+  uint32_t word_count = WordCeil(end - start);
+
+  uint64_t* read_ptr = BlockPtrAsWordPtr(blocks_.data()) + word_start;
+  uint64_t* write_ptr = BlockPtrAsWordPtr(blocks_.data());
+
+  uint32_t right_shift = start % BitWord::kBits;
+  uint32_t left_shift = BitWord::kBits - right_shift;
+  if (right_shift == 0) {
+    memmove(write_ptr, read_ptr, word_count * sizeof(uint64_t));
+  } else {
+    for (uint32_t i = 0; i < word_count; ++i) {
+      write_ptr[i] = read_ptr[i] >> right_shift | read_ptr[i + 1] << left_shift;
+    }
+  }
+  Resize(end - start);
+
+  for (uint32_t i = 1; i < counts_.size(); ++i) {
+    counts_[i] = counts_[i - 1] + blocks_[i - 1].CountSetBits();
+  }
 }
 
 }  // namespace trace_processor

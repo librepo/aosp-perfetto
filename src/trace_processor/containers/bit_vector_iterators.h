@@ -30,7 +30,7 @@ namespace internal {
 // block.
 class BaseIterator {
  public:
-  BaseIterator(BitVector* bv);
+  explicit BaseIterator(BitVector* bv);
   ~BaseIterator();
 
   BaseIterator(BaseIterator&&) noexcept = default;
@@ -127,7 +127,7 @@ class BaseIterator {
 // Iterator over all the bits in a bitvector.
 class AllBitsIterator : public BaseIterator {
  public:
-  AllBitsIterator(const BitVector*);
+  explicit AllBitsIterator(const BitVector*);
 
   // Increments the iterator to point to the next bit.
   void Next() { SetIndex(index() + 1); }
@@ -143,7 +143,7 @@ class AllBitsIterator : public BaseIterator {
   }
 
   // Returns whether the iterator is valid.
-  operator bool() const { return index() < size(); }
+  explicit operator bool() const { return index() < size(); }
 };
 
 // Iterator over all the set bits in a bitvector.
@@ -154,7 +154,7 @@ class AllBitsIterator : public BaseIterator {
 // slow path where we need to find another n set bits.
 class SetBitsIterator : public BaseIterator {
  public:
-  SetBitsIterator(const BitVector*);
+  explicit SetBitsIterator(const BitVector*);
 
   // Increments the iterator to point to the next set bit.
   void Next() {
@@ -169,7 +169,7 @@ class SetBitsIterator : public BaseIterator {
   }
 
   // Returns whether the iterator is valid.
-  operator bool() const { return set_bit_index_ < set_bit_count_; }
+  explicit operator bool() const { return set_bit_index_ < set_bit_count_; }
 
   // Returns the index of the bit interms of set bits (i.e. how many times
   // Next() has been called).

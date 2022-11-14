@@ -168,10 +168,7 @@ RowMap SelectIvWithIv(const std::vector<uint32_t>& iv,
 RowMap::RowMap() : RowMap(0, 0) {}
 
 RowMap::RowMap(uint32_t start, uint32_t end, OptimizeFor optimize_for)
-    : mode_(Mode::kRange),
-      start_index_(start),
-      end_index_(end),
-      optimize_for_(optimize_for) {}
+    : mode_(Mode::kRange), range_{start, end}, optimize_for_(optimize_for) {}
 
 RowMap::RowMap(BitVector bit_vector)
     : mode_(Mode::kBitVector), bit_vector_(std::move(bit_vector)) {}
@@ -182,7 +179,7 @@ RowMap::RowMap(std::vector<uint32_t> vec)
 RowMap RowMap::Copy() const {
   switch (mode_) {
     case Mode::kRange:
-      return RowMap(start_index_, end_index_);
+      return RowMap(range_start_index(), range_end_index());
     case Mode::kBitVector:
       return RowMap(bit_vector_.Copy());
     case Mode::kIndexVector:
@@ -199,21 +196,21 @@ RowMap RowMap::SelectRowsSlow(const RowMap& selector) const {
     case Mode::kRange:
       switch (mode_) {
         case Mode::kRange:
-          return SelectRangeWithRange(start_index_, end_index_,
-                                      selector.start_index_,
-                                      selector.end_index_);
+          return SelectRangeWithRange(range_start_index(), range_end_index(),
+                                      selector.range_start_index(),
+                                      selector.range_end_index());
         case Mode::kBitVector:
-          return SelectBvWithRange(bit_vector_, selector.start_index_,
-                                   selector.end_index_);
+          return SelectBvWithRange(bit_vector_, selector.range_start_index(),
+                                   selector.range_end_index());
         case Mode::kIndexVector:
-          return SelectIvWithRange(index_vector_, selector.start_index_,
-                                   selector.end_index_);
+          return SelectIvWithRange(index_vector_, selector.range_start_index(),
+                                   selector.range_end_index());
       }
       break;
     case Mode::kBitVector:
       switch (mode_) {
         case Mode::kRange:
-          return SelectRangeWithBv(start_index_, end_index_,
+          return SelectRangeWithBv(range_start_index(), range_end_index(),
                                    selector.bit_vector_);
         case Mode::kBitVector:
           return SelectBvWithBv(bit_vector_, selector.bit_vector_);
@@ -224,7 +221,7 @@ RowMap RowMap::SelectRowsSlow(const RowMap& selector) const {
     case Mode::kIndexVector:
       switch (mode_) {
         case Mode::kRange:
-          return SelectRangeWithIv(start_index_, end_index_,
+          return SelectRangeWithIv(range_start_index(), range_end_index(),
                                    selector.index_vector_);
         case Mode::kBitVector:
           return SelectBvWithIv(bit_vector_, selector.index_vector_);

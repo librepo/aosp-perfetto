@@ -38,14 +38,14 @@ namespace trace_processor {
 // from RowMap also applies to this class.
 class ColumnStorageOverlay {
  public:
-  // Input type.
   using InputRow = uint32_t;
   using OutputIndex = uint32_t;
+  using SelectorMode = RowMap::Mode;
 
   // Allows efficient iteration over the rows of a ColumnStorageOverlay.
   class Iterator {
    public:
-    Iterator(RowMap::Iterator it) : it_(std::move(it)) {}
+    explicit Iterator(RowMap::Iterator it) : it_(std::move(it)) {}
 
     Iterator(Iterator&&) noexcept = default;
     Iterator& operator=(Iterator&&) = default;
@@ -54,7 +54,7 @@ class ColumnStorageOverlay {
     void Next() { return it_.Next(); }
 
     // Returns if the iterator is still valid.
-    operator bool() const { return it_; }
+    explicit operator bool() const { return !!it_; }
 
     // Returns the index pointed to by this iterator.
     OutputIndex index() const { return it_.index(); }
@@ -104,17 +104,17 @@ class ColumnStorageOverlay {
 
   // Returns the size of the ColumnStorageOverlay; that is the number of
   // indices in the ColumnStorageOverlay.
-  uint32_t size() const { return row_map_.size(); }
+  uint32_t size() const { return selector_.size(); }
 
   // Returns whether this ColumnStorageOverlay is empty.
   bool empty() const { return size() == 0; }
 
   // Returns the index at the given |row|.
-  OutputIndex Get(uint32_t row) const { return row_map_.Get(row); }
+  OutputIndex Get(uint32_t row) const { return selector_.Get(row); }
 
   // Returns the first row of the given |index| in the ColumnStorageOverlay.
   base::Optional<InputRow> RowOf(OutputIndex index) const {
-    return row_map_.RowOf(index);
+    return selector_.RowOf(index);
   }
 
   // Performs an ordered insert of the index into the current
@@ -122,14 +122,14 @@ class ColumnStorageOverlay {
   // based on the indices it contains).
   //
   // See RowMap::Insert for more information on this function.
-  void Insert(OutputIndex index) { return row_map_.Insert(index); }
+  void Insert(OutputIndex index) { return selector_.Insert(index); }
 
   // Updates this ColumnStorageOverlay by 'picking' the indices given by
   // |picker|.
   //
   // See RowMap::SelectRows for more information on this function.
   ColumnStorageOverlay SelectRows(const RowMap& selector) const {
-    return ColumnStorageOverlay(row_map_.SelectRows(selector));
+    return ColumnStorageOverlay(selector_.SelectRows(selector));
   }
 
   // Clears this ColumnStorageOverlay by resetting it to a newly constructed
@@ -183,10 +183,10 @@ class ColumnStorageOverlay {
     // meet |p|. However, if |this| is a BitVector, we end up needing expensive
     // |IndexOfNthSet| calls (as we need to convert the row to an index before
     // passing it to |p|).
-    switch (row_map_.mode_) {
+    switch (selector_.mode()) {
       case RowMap::Mode::kRange: {
-        auto ip = [this, p](uint32_t row) { return p(row_map_.GetRange(row)); };
-        out->Filter(ip);
+        out->Filter(
+            [this, p](uint32_t row) { return p(selector_.GetRange(row)); });
         break;
       }
       case RowMap::Mode::kBitVector: {
@@ -194,10 +194,9 @@ class ColumnStorageOverlay {
         break;
       }
       case RowMap::Mode::kIndexVector: {
-        auto ip = [this, p](uint32_t row) {
-          return p(row_map_.GetIndexVector(row));
-        };
-        out->Filter(ip);
+        out->Filter([this, p](uint32_t row) {
+          return p(selector_.GetIndexVector(row));
+        });
         break;
       }
     }
@@ -205,31 +204,33 @@ class ColumnStorageOverlay {
 
   template <typename Comparator = bool(uint32_t, uint32_t)>
   void StableSort(std::vector<uint32_t>* out, Comparator c) const {
-    return row_map_.StableSort(out, c);
+    return selector_.StableSort(out, c);
   }
 
   // Returns the iterator over the rows in this ColumnStorageOverlay.
-  Iterator IterateRows() const { return Iterator(row_map_.IterateRows()); }
+  Iterator IterateRows() const { return Iterator(selector_.IterateRows()); }
+
+  // Returns the selector RowMap inside this overlay.
+  const RowMap& selector() const { return selector_; }
 
  private:
-  explicit ColumnStorageOverlay(RowMap rm) : row_map_(std::move(rm)) {}
+  explicit ColumnStorageOverlay(RowMap rm) : selector_(std::move(rm)) {}
 
   // Filters the current ColumnStorageOverlay into |out| by performing a full
   // scan on |row_map.bit_vector_|. See |FilterInto| for a full breakdown of the
   // semantics of this function.
   template <typename Predicate>
   void FilterIntoScanSelfBv(RowMap* out, Predicate p) const {
-    auto it = row_map_.bit_vector_.IterateSetBits();
-    switch (out->mode_) {
+    auto it = selector_.AsBitVector().IterateSetBits();
+    switch (out->mode()) {
       case RowMap::Mode::kRange: {
-        // TODO(lalitm): investigate whether we can reuse the data inside
-        // out->bit_vector_ at some point.
-        BitVector bv(out->end_index_, false);
+        // TODO(lalitm): investigate   point.
+        BitVector bv(out->AsRange().end_index, false);
         for (auto out_it = bv.IterateAllBits(); it; it.Next(), out_it.Next()) {
           uint32_t ordinal = it.ordinal();
-          if (ordinal < out->start_index_)
+          if (ordinal < out->AsRange().start_index)
             continue;
-          if (ordinal >= out->end_index_)
+          if (ordinal >= out->AsRange().end_index)
             break;
 
           if (p(it.index())) {
@@ -240,7 +241,7 @@ class ColumnStorageOverlay {
         break;
       }
       case RowMap::Mode::kBitVector: {
-        auto out_it = out->bit_vector_.IterateAllBits();
+        auto out_it = out->AsBitVector().IterateAllBits();
         for (; out_it; it.Next(), out_it.Next()) {
           PERFETTO_DCHECK(it);
           if (out_it.IsSet() && !p(it.index()))
@@ -249,8 +250,8 @@ class ColumnStorageOverlay {
         break;
       }
       case RowMap::Mode::kIndexVector: {
-        PERFETTO_DCHECK(std::is_sorted(out->index_vector_.begin(),
-                                       out->index_vector_.end()));
+        PERFETTO_DCHECK(std::is_sorted(out->AsIndexVector().begin(),
+                                       out->AsIndexVector().end()));
         auto fn = [&p, &it](uint32_t i) {
           while (it.ordinal() < i) {
             it.Next();
@@ -259,15 +260,15 @@ class ColumnStorageOverlay {
           PERFETTO_DCHECK(it.ordinal() == i);
           return !p(it.index());
         };
-        auto iv_it = std::remove_if(out->index_vector_.begin(),
-                                    out->index_vector_.end(), fn);
-        out->index_vector_.erase(iv_it, out->index_vector_.end());
+        auto iv_it = std::remove_if(out->AsIndexVector().begin(),
+                                    out->AsIndexVector().end(), fn);
+        out->AsIndexVector().erase(iv_it, out->AsIndexVector().end());
         break;
       }
     }
   }
 
-  RowMap row_map_;
+  RowMap selector_;
 };
 
 }  // namespace trace_processor

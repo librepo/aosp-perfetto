@@ -189,7 +189,7 @@ template <typename Iterator,
           typename ConstRowReference>
 class AbstractConstIterator {
  public:
-  explicit operator bool() const { return its_[0]; }
+  explicit operator bool() const { return !!its_[0]; }
 
   Iterator& operator++() {
     for (ColumnStorageOverlay::Iterator& it : its_) {
