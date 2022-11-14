@@ -143,7 +143,12 @@ class Rpc {
   std::unique_ptr<TraceProcessor> trace_processor_;
   RpcResponseFunction rpc_response_fn_;
   protozero::ProtoRingBuffer rxbuf_;
+
+  // Sequence id of the last response sent by trace processor.
+  // Independent of |rx_seq_id|.
   int64_t tx_seq_id_ = 0;
+  // Sequence id of the last request handled by trace processor.
+  // Independent of |tx_seq_id|.
   int64_t rx_seq_id_ = 0;
   bool eof_ = false;
   int64_t t_parse_started_ = 0;

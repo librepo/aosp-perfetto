@@ -19,4 +19,6 @@ perfetto_proto_library("@TYPE@") {
     "perfetto_metatrace.proto",
     "tracing_service_event.proto",
   ]
+
+  deps = [ "../../trace_processor:metatrace_categories_@TYPE@" ]
 }

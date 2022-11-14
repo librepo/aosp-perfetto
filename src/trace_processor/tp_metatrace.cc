@@ -24,24 +24,42 @@ namespace {
 
 using ProtoEnum = protos::pbzero::MetatraceCategories;
 ProtoEnum MetatraceCategoriesToProtoEnum(MetatraceCategories categories) {
-  switch (categories) {
-    case MetatraceCategories::TOPLEVEL:
-      return ProtoEnum::TOPLEVEL;
-    case MetatraceCategories::FUNCTION:
-      return ProtoEnum::FUNCTION;
-    case MetatraceCategories::QUERY:
-      return ProtoEnum::QUERY;
-    case MetatraceCategories::ALL:
-      return ProtoEnum::ALL;
-    case MetatraceCategories::NONE:
-      return ProtoEnum::NONE;
+  ProtoEnum result = static_cast<ProtoEnum>(0);
+  if (categories & MetatraceCategories::TOPLEVEL) {
+    result = static_cast<ProtoEnum>(result | ProtoEnum::TOPLEVEL);
   }
-  return ProtoEnum::NONE;
+  if (categories & MetatraceCategories::QUERY) {
+    result = static_cast<ProtoEnum>(result | ProtoEnum::QUERY);
+  }
+  if (categories & MetatraceCategories::FUNCTION) {
+    result = static_cast<ProtoEnum>(result | ProtoEnum::FUNCTION);
+  }
+  return result;
 }
 
 }  // namespace
 
 Category g_enabled_categories = Category::NONE;
+
+std::string GetCategoryNames(Category category) {
+  std::string result;
+  if (category & Category::TOPLEVEL) {
+    result.append("toplevel");
+  }
+  if (category & Category::QUERY) {
+    if (!result.empty())
+      result.append(",");
+    result.append("query");
+  }
+  if (category & Category::FUNCTION) {
+    if (!result.empty())
+      result.append(",");
+    result.append("function");
+  }
+  if (result.empty())
+    return "none";
+  return result;
+}
 
 void Enable(MetatraceConfig config) {
   g_enabled_categories = MetatraceCategoriesToProtoEnum(config.categories);
@@ -50,8 +68,10 @@ void Enable(MetatraceConfig config) {
   }
 }
 
-void DisableAndReadBuffer(std::function<void(Record*)> fn) {
-  g_enabled_categories = Category::NONE;
+void FlushBuffer(std::function<void(Record*)> fn,
+                 TracingAfterFlushPolicy policy) {
+  if (policy == TracingAfterFlushPolicy::kDisable)
+    g_enabled_categories = Category::NONE;
   if (!fn)
     return;
   RingBuffer::GetInstance()->ReadAll(fn);

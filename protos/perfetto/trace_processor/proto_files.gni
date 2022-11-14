@@ -12,8 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# This variable is used both by ./BUILD.gn (for the C++ proto codegen) and by
-# //ui/BUIlD.gn (for the TypeScript/JS proto codegen).
+# This variable is used by //ui/BUIlD.gn (for the TypeScript/JS proto codegen).
 trace_processor_protos = [
   "trace_processor",
   "metatrace_categories",

@@ -56,7 +56,6 @@ namespace trace_processor {
 
 ProtoTraceParser::ProtoTraceParser(TraceProcessorContext* context)
     : context_(context),
-      metatrace_id_(context->storage->InternString("metatrace")),
       data_name_id_(context->storage->InternString("data")),
       raw_chrome_metadata_event_id_(
           context->storage->InternString("chrome_event.metadata")),
@@ -315,13 +314,15 @@ void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
   protos::pbzero::PerfettoMetatrace::Decoder event(blob.data, blob.size);
   auto utid = context_->process_tracker->GetOrCreateThread(event.thread_id());
 
-  StringId cat_id = metatrace_id_;
+  StringId cat_id = GetMetatraceCategoryName(
+      static_cast<protos::pbzero::MetatraceCategories>(event.category()));
   StringId name_id = kNullStringId;
   char fallback[64];
 
   for (auto it = event.interned_strings(); it; ++it) {
     protos::pbzero::PerfettoMetatrace::InternedString::Decoder interned_string(
         it->data(), it->size());
+    metatrace_interned_strings_.Erase(interned_string.iid());
     metatrace_interned_strings_.Insert(
         interned_string.iid(),
         context_->storage->InternString(interned_string.value()));
@@ -482,6 +483,32 @@ StringId ProtoTraceParser::GetMetatraceInternedString(uint64_t iid) {
   if (!maybe_id)
     return missing_metatrace_interned_string_id_;
   return *maybe_id;
+}
+
+namespace {
+
+using Category = protos::pbzero::MetatraceCategories;
+std::string MetatraceCategoryToName(Category category) {
+  if (category & Category::TOPLEVEL)
+    return "metatrace.toplevel";
+  if (category & Category::FUNCTION)
+    return "metatrace.function";
+  if (category & Category::QUERY)
+    return "metatrace.query";
+  return "metatrace";
+}
+
+}  // namespace
+
+StringId ProtoTraceParser::GetMetatraceCategoryName(
+    protos::pbzero::MetatraceCategories category) {
+  StringId* maybe_id = metatrace_category_names_.Find(category);
+  if (maybe_id)
+    return *maybe_id;
+  StringId id = context_->storage->InternString(
+      base::StringView(MetatraceCategoryToName(category)));
+  metatrace_category_names_.Insert(category, id);
+  return id;
 }
 
 }  // namespace trace_processor

@@ -55,7 +55,7 @@ constexpr auto kSliceSize =
 // the proto preamble and varint size.
 class Response {
  public:
-  Response(int64_t seq, int method);
+  Response(int64_t response_seq_id, int64_t request_set_id, int method);
   Response(const Response&) = delete;
   Response& operator=(const Response&) = delete;
   RpcProto* operator->() { return msg_; }
@@ -72,9 +72,12 @@ class Response {
   protozero::HeapBuffered<TraceProcessorRpcStream> buf_;
 };
 
-Response::Response(int64_t seq, int method) : buf_(kSliceSize, kSliceSize) {
+Response::Response(int64_t response_seq_id, int64_t request_seq_id, int method)
+    : buf_(kSliceSize, kSliceSize) {
   msg_ = buf_->add_msg();
-  msg_->set_seq(seq);
+  msg_->set_seq(response_seq_id);
+  msg_->set_response_seq_id(response_seq_id);
+  msg_->set_request_seq_id(request_seq_id);
   msg_->set_response(static_cast<RpcProto::TraceProcessorMethod>(method));
 }
 
@@ -130,19 +133,21 @@ namespace {
 using ProtoEnum = protos::pbzero::MetatraceCategories;
 TraceProcessor::MetatraceCategories MetatraceCategoriesToPublicEnum(
     ProtoEnum categories) {
-  switch (categories) {
-    case ProtoEnum::TOPLEVEL:
-      return TraceProcessor::MetatraceCategories::TOPLEVEL;
-    case ProtoEnum::QUERY:
-      return TraceProcessor::MetatraceCategories::QUERY;
-    case ProtoEnum::FUNCTION:
-      return TraceProcessor::MetatraceCategories::FUNCTION;
-    case ProtoEnum::ALL:
-      return TraceProcessor::MetatraceCategories::ALL;
-    case ProtoEnum::NONE:
-      return TraceProcessor::MetatraceCategories::NONE;
+  TraceProcessor::MetatraceCategories result =
+      TraceProcessor::MetatraceCategories::NONE;
+  if (categories & ProtoEnum::TOPLEVEL) {
+    result = static_cast<TraceProcessor::MetatraceCategories>(
+        result | TraceProcessor::MetatraceCategories::TOPLEVEL);
   }
-  return TraceProcessor::MetatraceCategories::NONE;
+  if (categories & ProtoEnum::QUERY) {
+    result = static_cast<TraceProcessor::MetatraceCategories>(
+        result | TraceProcessor::MetatraceCategories::QUERY);
+  }
+  if (categories & ProtoEnum::FUNCTION) {
+    result = static_cast<TraceProcessor::MetatraceCategories>(
+        result | TraceProcessor::MetatraceCategories::FUNCTION);
+  }
+  return result;
 }
 
 }  // namespace
@@ -152,9 +157,16 @@ TraceProcessor::MetatraceCategories MetatraceCategoriesToPublicEnum(
 void Rpc::ParseRpcRequest(const uint8_t* data, size_t len) {
   RpcProto::Decoder req(data, len);
 
+  int64_t request_id;
+  if (req.has_request_seq_id()) {
+    request_id = req.request_seq_id();
+  } else {
+    request_id = req.seq();
+  }
+
   // We allow restarting the sequence from 0. This happens when refreshing the
   // browser while using the external trace_processor_shell --httpd.
-  if (req.seq() != 0 && rx_seq_id_ != 0 && req.seq() != rx_seq_id_ + 1) {
+  if (request_id != 0 && rx_seq_id_ != 0 && request_id != rx_seq_id_ + 1) {
     char err_str[255];
     // "(ERR:rpc_seq)" is intercepted by error_dialog.ts in the UI.
     snprintf(err_str, sizeof(err_str),
@@ -176,7 +188,7 @@ void Rpc::ParseRpcRequest(const uint8_t* data, size_t len) {
   static const char kErrFieldNotSet[] = "RPC error: request field not set";
   switch (req_type) {
     case RpcProto::TPM_APPEND_TRACE_DATA: {
-      Response resp(tx_seq_id_++, req_type);
+      Response resp(tx_seq_id_++, request_id, req_type);
       auto* result = resp->set_append_result();
       if (!req.has_append_trace_data()) {
         result->set_error(kErrFieldNotSet);
@@ -191,14 +203,14 @@ void Rpc::ParseRpcRequest(const uint8_t* data, size_t len) {
       break;
     }
     case RpcProto::TPM_FINALIZE_TRACE_DATA: {
-      Response resp(tx_seq_id_++, req_type);
+      Response resp(tx_seq_id_++, request_id, req_type);
       NotifyEndOfFile();
       resp.Send(rpc_response_fn_);
       break;
     }
     case RpcProto::TPM_QUERY_STREAMING: {
       if (!req.has_query_args()) {
-        Response resp(tx_seq_id_++, req_type);
+        Response resp(tx_seq_id_++, request_id, req_type);
         auto* result = resp->set_query_result();
         result->set_error(kErrFieldNotSet);
         resp.Send(rpc_response_fn_);
@@ -207,7 +219,7 @@ void Rpc::ParseRpcRequest(const uint8_t* data, size_t len) {
         auto it = QueryInternal(args.data, args.size);
         QueryResultSerializer serializer(std::move(it));
         for (bool has_more = true; has_more;) {
-          Response resp(tx_seq_id_++, req_type);
+          Response resp(tx_seq_id_++, request_id, req_type);
           has_more = serializer.Serialize(resp->set_query_result());
           resp.Send(rpc_response_fn_);
         }
@@ -215,7 +227,7 @@ void Rpc::ParseRpcRequest(const uint8_t* data, size_t len) {
       break;
     }
     case RpcProto::TPM_COMPUTE_METRIC: {
-      Response resp(tx_seq_id_++, req_type);
+      Response resp(tx_seq_id_++, request_id, req_type);
       auto* result = resp->set_metric_result();
       if (!req.has_compute_metric_args()) {
         result->set_error(kErrFieldNotSet);
@@ -227,7 +239,7 @@ void Rpc::ParseRpcRequest(const uint8_t* data, size_t len) {
       break;
     }
     case RpcProto::TPM_GET_METRIC_DESCRIPTORS: {
-      Response resp(tx_seq_id_++, req_type);
+      Response resp(tx_seq_id_++, request_id, req_type);
       auto descriptor_set = trace_processor_->GetMetricDescriptors();
       auto* result = resp->set_metric_descriptors();
       result->AppendRawProtoBytes(descriptor_set.data(), descriptor_set.size());
@@ -236,7 +248,7 @@ void Rpc::ParseRpcRequest(const uint8_t* data, size_t len) {
     }
     case RpcProto::TPM_RESTORE_INITIAL_TABLES: {
       trace_processor_->RestoreInitialTables();
-      Response resp(tx_seq_id_++, req_type);
+      Response resp(tx_seq_id_++, request_id, req_type);
       resp.Send(rpc_response_fn_);
       break;
     }
@@ -245,18 +257,18 @@ void Rpc::ParseRpcRequest(const uint8_t* data, size_t len) {
       protozero::ConstBytes args = req.enable_metatrace_args();
       EnableMetatrace(args.data, args.size);
 
-      Response resp(tx_seq_id_++, req_type);
+      Response resp(tx_seq_id_++, request_id, req_type);
       resp.Send(rpc_response_fn_);
       break;
     }
     case RpcProto::TPM_DISABLE_AND_READ_METATRACE: {
-      Response resp(tx_seq_id_++, req_type);
+      Response resp(tx_seq_id_++, request_id, req_type);
       DisableAndReadMetatraceInternal(resp->set_metatrace());
       resp.Send(rpc_response_fn_);
       break;
     }
     case RpcProto::TPM_GET_STATUS: {
-      Response resp(tx_seq_id_++, req_type);
+      Response resp(tx_seq_id_++, request_id, req_type);
       std::vector<uint8_t> status = GetStatus();
       resp->set_status()->AppendRawProtoBytes(status.data(), status.size());
       resp.Send(rpc_response_fn_);
@@ -267,7 +279,7 @@ void Rpc::ParseRpcRequest(const uint8_t* data, size_t len) {
       // generic "unkown request" response, so the client can do feature
       // detection
       PERFETTO_DLOG("[RPC] Uknown request type (%d), size=%zu", req_type, len);
-      Response resp(tx_seq_id_++, req_type);
+      Response resp(tx_seq_id_++, request_id, req_type);
       resp->set_invalid_request(
           static_cast<RpcProto::TraceProcessorMethod>(req_type));
       resp.Send(rpc_response_fn_);
@@ -411,8 +423,10 @@ void Rpc::EnableMetatrace(const uint8_t* data, size_t len) {
   using protos::pbzero::MetatraceCategories;
   TraceProcessor::MetatraceConfig config;
   protos::pbzero::EnableMetatraceArgs::Decoder args(data, len);
-  config.categories = MetatraceCategoriesToPublicEnum(
-      static_cast<MetatraceCategories>(args.categories()));
+  if (args.has_categories()) {
+    config.categories = MetatraceCategoriesToPublicEnum(
+        static_cast<MetatraceCategories>(args.categories()));
+  }
   trace_processor_->EnableMetatrace(config);
 }
 

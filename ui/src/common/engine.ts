@@ -53,6 +53,8 @@ interface QueryResultBypass {
   rawQueryResult: Uint8Array;
 }
 
+export type MetatracingState = 'NOT_ENABLED'|'STARTING'|'ENABLED'|'STOPPING';
+
 // Abstract interface of a trace proccessor.
 // This is the TypeScript equivalent of src/trace_processor/rpc.h.
 // There are two concrete implementations:
@@ -72,13 +74,15 @@ export abstract class Engine {
   private txSeqId = 0;
   private rxSeqId = 0;
   private rxBuf = new ProtoRingBuffer();
+  private pendingRequests: {[id: number]: Deferred<TraceProcessorRpc>} = {};
+  // TODO(altimin): Replace the members below with |pendingRequests|.
   private pendingParses = new Array<Deferred<void>>();
   private pendingEOFs = new Array<Deferred<void>>();
   private pendingQueries = new Array<WritableQueryResult>();
   private pendingRestoreTables = new Array<Deferred<void>>();
   private pendingComputeMetrics = new Array<Deferred<ComputeMetricResult>>();
   private pendingReadMetatrace?: Deferred<DisableAndReadMetatraceResult>;
-  private _isMetatracingEnabled = false;
+  private metatracingState: MetatracingState = 'NOT_ENABLED';
 
   constructor(tracker?: LoadingTracker) {
     this.loadingTracker = tracker ? tracker : new NullLoadingTracker();
@@ -154,6 +158,11 @@ export abstract class Engine {
     }
 
     this.rxSeqId = rpc.seq;
+
+    const responsePromise = this.pendingRequests[rpc.requestSeqId];
+    if (responsePromise !== undefined) {
+      responsePromise.resolve(rpc);
+    }
 
     let isFinalResponse = true;
 
@@ -301,19 +310,29 @@ export abstract class Engine {
     return result;
   }
 
-  isMetatracingEnabled(): boolean {
-    return this._isMetatracingEnabled;
+  getMetatracingState(): MetatracingState {
+    return this.metatracingState;
   }
 
-  enableMetatrace(categories?: perfetto.protos.MetatraceCategories) {
+  enableMetatrace(categories?: perfetto.protos.MetatraceCategories):
+      Promise<void> {
+    const result = defer<void>();
+    if (this.metatracingState !== 'NOT_ENABLED') {
+      result.reject(`Metatracing already started`);
+      return result;
+    }
     const rpc = TraceProcessorRpc.create();
     rpc.request = TPM.TPM_ENABLE_METATRACE;
     if (categories) {
       rpc.enableMetatraceArgs = new perfetto.protos.EnableMetatraceArgs();
       rpc.enableMetatraceArgs.categories = categories;
     }
-    this._isMetatracingEnabled = true;
-    this.rpcSendRequest(rpc);
+    this.metatracingState = 'STARTING';
+    this.rpcSendRequest(rpc).then(() => {
+      this.metatracingState = 'ENABLED';
+      result.resolve();
+    });
+    return result;
   }
 
   stopAndGetMetatrace(): Promise<DisableAndReadMetatraceResult> {
@@ -326,7 +345,10 @@ export abstract class Engine {
 
     const rpc = TraceProcessorRpc.create();
     rpc.request = TPM.TPM_DISABLE_AND_READ_METATRACE;
-    this._isMetatracingEnabled = false;
+    this.metatracingState = 'STOPPING';
+    result.then(() => {
+      this.metatracingState = 'NOT_ENABLED';
+    });
     this.pendingReadMetatrace = result;
     this.rpcSendRequest(rpc);
     return result;
@@ -334,8 +356,14 @@ export abstract class Engine {
 
   // Marshals the TraceProcessorRpc request arguments and sends the request
   // to the concrete Engine (Wasm or HTTP).
-  private rpcSendRequest(rpc: TraceProcessorRpc) {
-    rpc.seq = this.txSeqId++;
+  private rpcSendRequest(rpc: TraceProcessorRpc): Promise<TraceProcessorRpc> {
+    const requestId = this.txSeqId++;
+    rpc.seq = requestId;
+    rpc.requestSeqId = requestId;
+
+    const responsePromise = defer<TraceProcessorRpc>();
+    this.pendingRequests[requestId] = responsePromise;
+
     // Each message is wrapped in a TraceProcessorRpcStream to add the varint
     // preamble with the size, which allows tokenization on the other end.
     const outerProto = TraceProcessorRpcStream.create();
@@ -343,6 +371,8 @@ export abstract class Engine {
     const buf = TraceProcessorRpcStream.encode(outerProto).finish();
     this.loadingTracker.beginLoading();
     this.rpcSendRequestBytes(buf);
+
+    return responsePromise;
   }
 
   // TODO(hjd): When streaming must invalidate this somehow.

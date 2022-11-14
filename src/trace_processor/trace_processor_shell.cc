@@ -51,6 +51,7 @@
 #include "src/trace_processor/util/status_macros.h"
 
 #include "protos/perfetto/trace_processor/trace_processor.pbzero.h"
+#include "tp_metatrace.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_HTTPD)
 #include "src/trace_processor/rpc/httpd.h"
@@ -654,6 +655,10 @@ class MetricExtension {
 
 metatrace::MetatraceCategories ParseMetatraceCategories(std::string s) {
   using Cat = metatrace::MetatraceCategories;
+
+  if (s.length() == 0)
+    return Cat::ALL;
+
   std::transform(s.begin(), s.end(), s.begin(),
                  [](unsigned char c) { return std::tolower(c); });
   base::StringSplitter splitter(s, ',');
@@ -1253,20 +1258,77 @@ base::Status LoadMetricsAndExtensionsSql(
   return base::OkStatus();
 }
 
+enum class MetatraceWritingMode {
+  kAppend,
+  kCreateNewFile,
+};
+
+base::Status MaybeWriteMetatrace(
+    const std::string& metatrace_path,
+    metatrace::TracingAfterFlushPolicy policy =
+        metatrace::TracingAfterFlushPolicy::kDisable,
+    MetatraceWritingMode writing_mode = MetatraceWritingMode::kCreateNewFile) {
+  if (!g_tp->IsMetatraceEnabled()) {
+    return base::OkStatus();
+  }
+  std::vector<uint8_t> serialized;
+  base::Status status;
+  if (policy == metatrace::TracingAfterFlushPolicy::kContinue) {
+    status = g_tp->FlushMetatrace(&serialized);
+  } else {
+    status = g_tp->DisableAndReadMetatrace(&serialized);
+  }
+  if (!status.ok())
+    return status;
+
+  auto file = base::OpenFile(
+      metatrace_path,
+      (writing_mode == MetatraceWritingMode::kCreateNewFile ? O_CREAT | O_TRUNC
+                                                            : O_APPEND) |
+          O_RDWR,
+      0600);
+  if (!file)
+    return base::ErrStatus("Unable to open metatrace file");
+
+  ssize_t res = base::WriteAll(*file, serialized.data(), serialized.size());
+  if (res < 0)
+    return base::ErrStatus("Error while writing metatrace file");
+  return base::OkStatus();
+}
+
 void PrintShellUsage() {
-  PERFETTO_ELOG(
-      "Available commands:\n"
-      ".quit, .q         Exit the shell.\n"
-      ".help             This text.\n"
-      ".dump FILE        Export the trace as a sqlite database.\n"
-      ".read FILE        Executes the queries in the FILE.\n"
-      ".reset            Destroys all tables/view created by the user.\n"
-      ".load-metrics-sql Reloads SQL from extension and custom metric paths\n"
-      "                  specified in command line args.\n"
-      ".run-metrics      Runs metrics specified in command line args\n"
-      "                  and prints the result.\n"
-      ".width WIDTH      Changes the column width of interactive query\n"
-      "                  output.");
+  PERFETTO_ELOG(R"(
+Available commands:
+.quit, .q                        
+    Exit the shell.
+.help                            
+    This text.
+.dump FILE                       
+    Export the trace as a sqlite database.
+.read FILE                       
+    Executes the queries in the FILE.
+.reset                           
+    Destroys all tables/view created by the user.
+.load-metrics-sql                
+    Reloads SQL from extension and custom metric paths specified in command 
+    line args.
+.run-metrics
+    Runs metrics specified in command line args and prints the result.
+.width WIDTH                     
+    Changes the column width of interactive query output.
+.metatrace.enable [CATEGORIES]
+    Enables metatracing with a specified list of categories. If an explicit list
+    is omitted, all categories are enabled.
+.metatrace.disable               
+    Disables metatracing.
+.metatrace.status
+    Prints whether metatracing is enabled or not.
+.metatrace.set-buffer-capacity N 
+    Resizes metatracing buffer to hold N events or more.
+.metatrace.set-output-file FILE
+    Enables emitting metatrace to a given file. 
+    The buffer will be flushed after each command.
+)");
 }
 
 struct InteractiveOptions {
@@ -1275,13 +1337,27 @@ struct InteractiveOptions {
   std::vector<MetricExtension> extensions;
   std::vector<MetricNameAndPath> metrics;
   const google::protobuf::DescriptorPool* pool;
+  metatrace::MetatraceConfig metatrace_config;
+  std::string metatrace_path;
 };
 
 base::Status StartInteractiveShell(const InteractiveOptions& options) {
   SetupLineEditor();
 
   uint32_t column_width = options.column_width;
+  metatrace::MetatraceConfig metatrace_config = options.metatrace_config;
+  std::string metatrace_path = options.metatrace_path;
+  if (metatrace_path.empty())
+    metatrace_path = "metatrace";
+  MetatraceWritingMode metatrace_write_mode =
+      MetatraceWritingMode::kCreateNewFile;
+
   for (;;) {
+    MaybeWriteMetatrace(metatrace_path,
+                        metatrace::TracingAfterFlushPolicy::kContinue,
+                        metatrace_write_mode);
+    metatrace_write_mode = MetatraceWritingMode::kAppend;
+
     ScopedLine line = GetLine("> ");
     if (!line)
       break;
@@ -1290,37 +1366,38 @@ base::Status StartInteractiveShell(const InteractiveOptions& options) {
       continue;
     }
     if (line.get()[0] == '.') {
-      char command[32] = {};
+      char command_buffer[32] = {};
       char arg[1024] = {};
-      sscanf(line.get() + 1, "%31s %1023s", command, arg);
-      if (strcmp(command, "quit") == 0 || strcmp(command, "q") == 0) {
+      sscanf(line.get() + 1, "%31s %1023s", command_buffer, arg);
+      std::string command(command_buffer);
+      if (command == "quit" || command == "q") {
         break;
-      } else if (strcmp(command, "help") == 0) {
+      } else if (command == "help") {
         PrintShellUsage();
-      } else if (strcmp(command, "dump") == 0 && strlen(arg)) {
+      } else if (command == "dump" && strlen(arg)) {
         if (!ExportTraceToDatabase(arg).ok())
           PERFETTO_ELOG("Database export failed");
-      } else if (strcmp(command, "reset") == 0) {
+      } else if (command == "reset") {
         g_tp->RestoreInitialTables();
-      } else if (strcmp(command, "read") == 0 && strlen(arg)) {
+      } else if (command == "read" && strlen(arg)) {
         base::Status status = RunQueries(arg, true);
         if (!status.ok()) {
           PERFETTO_ELOG("%s", status.c_message());
         }
-      } else if (strcmp(command, "width") == 0 && strlen(arg)) {
+      } else if (command == "width" && strlen(arg)) {
         base::Optional<uint32_t> width = base::CStringToUInt32(arg);
         if (!width) {
           PERFETTO_ELOG("Invalid column width specified");
           continue;
         }
         column_width = *width;
-      } else if (strcmp(command, "load-metrics-sql") == 0) {
+      } else if (command == "load-metrics-sql") {
         base::Status status =
             LoadMetricsAndExtensionsSql(options.metrics, options.extensions);
         if (!status.ok()) {
           PERFETTO_ELOG("%s", status.c_message());
         }
-      } else if (strcmp(command, "run-metrics") == 0) {
+      } else if (command == "run-metrics") {
         if (options.metrics.empty()) {
           PERFETTO_ELOG("No metrics specified on command line");
           continue;
@@ -1331,6 +1408,38 @@ base::Status StartInteractiveShell(const InteractiveOptions& options) {
         if (!status.ok()) {
           PERFETTO_ELOG("%s", status.c_message());
         }
+      } else if (command == "metatrace.enable") {
+        metatrace_config.categories = ParseMetatraceCategories(arg);
+        g_tp->EnableMetatrace(metatrace_config);
+        std::string category_names =
+            metatrace::GetCategoryNames(metatrace::g_enabled_categories);
+        printf("Metatracing enabled.\n");
+      } else if (command == "metatrace.disable") {
+        g_tp->DisableAndReadMetatrace(nullptr);
+        printf("Metatracing disabled.\n");
+      } else if (command == "metatrace.status") {
+        if (g_tp->IsMetatraceEnabled()) {
+          std::string category_names =
+              metatrace::GetCategoryNames(metatrace::g_enabled_categories);
+          printf("Metatracing is currently enabled. Categories = %s\n",
+                 category_names.c_str());
+        } else {
+          printf("Metatracing is currently disabled.\n");
+        }
+      } else if (command == "metatrace.set-buffer-capacity") {
+        size_t buffer_capacity;
+        if (sscanf(arg, "%zd", &buffer_capacity) == EOF) {
+          PERFETTO_ELOG("Invalid buffer capacity");
+          continue;
+        }
+        metatrace_config.override_buffer_size = buffer_capacity;
+        if (g_tp->IsMetatraceEnabled())
+          g_tp->EnableMetatrace(metatrace_config);
+      } else if (command == "metatrace.set-output-file") {
+        metatrace_path = arg;
+        metatrace_write_mode = MetatraceWritingMode::kCreateNewFile;
+        if (g_tp->IsMetatraceEnabled())
+          g_tp->EnableMetatrace(metatrace_config);
       } else {
         PrintShellUsage();
       }
@@ -1341,25 +1450,6 @@ base::Status StartInteractiveShell(const InteractiveOptions& options) {
     auto it = g_tp->ExecuteQuery(line.get());
     PrintQueryResultInteractively(&it, t_start, column_width);
   }
-  return base::OkStatus();
-}
-
-base::Status MaybeWriteMetatrace(const std::string& metatrace_path) {
-  if (metatrace_path.empty()) {
-    return base::OkStatus();
-  }
-  std::vector<uint8_t> serialized;
-  base::Status status = g_tp->DisableAndReadMetatrace(&serialized);
-  if (!status.ok())
-    return status;
-
-  auto file = base::OpenFile(metatrace_path, O_CREAT | O_RDWR | O_TRUNC, 0600);
-  if (!file)
-    return base::ErrStatus("Unable to open metatrace file");
-
-  ssize_t res = base::WriteAll(*file, serialized.data(), serialized.size());
-  if (res < 0)
-    return base::ErrStatus("Error while writing metatrace file");
   return base::OkStatus();
 }
 
@@ -1388,10 +1478,10 @@ base::Status TraceProcessorMain(int argc, char** argv) {
   g_tp = tp.get();
 
   // Enable metatracing as soon as possible.
+  metatrace::MetatraceConfig metatrace_config;
+  metatrace_config.override_buffer_size = options.metatrace_buffer_capacity;
+  metatrace_config.categories = options.metatrace_categories;
   if (!options.metatrace_path.empty()) {
-    metatrace::MetatraceConfig metatrace_config;
-    metatrace_config.override_buffer_size = options.metatrace_buffer_capacity;
-    metatrace_config.categories = options.metatrace_categories;
     tp->EnableMetatrace(metatrace_config);
   }
 
@@ -1482,9 +1572,9 @@ base::Status TraceProcessorMain(int argc, char** argv) {
 #endif
 
   if (options.launch_shell) {
-    RETURN_IF_ERROR(StartInteractiveShell(
-        InteractiveOptions{options.wide ? 40u : 20u, metric_format,
-                           metric_extensions, metrics, &pool}));
+    RETURN_IF_ERROR(StartInteractiveShell(InteractiveOptions{
+        options.wide ? 40u : 20u, metric_format, metric_extensions, metrics,
+        &pool, metatrace_config, options.metatrace_path}));
   } else if (!options.perf_file_path.empty()) {
     RETURN_IF_ERROR(PrintPerfFile(options.perf_file_path, t_load, t_query));
   }

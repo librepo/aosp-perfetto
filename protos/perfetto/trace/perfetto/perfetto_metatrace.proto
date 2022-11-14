@@ -16,6 +16,8 @@
 
 syntax = "proto2";
 
+import "protos/perfetto/trace_processor/metatrace_categories.proto";
+
 package perfetto.protos;
 
 // Used to trace the execution of perfetto itself.
@@ -65,4 +67,6 @@ message PerfettoMetatrace {
     optional string value = 2;
   };
   repeated InternedString interned_strings = 10;
+
+  optional MetatraceCategories category = 12;
 }

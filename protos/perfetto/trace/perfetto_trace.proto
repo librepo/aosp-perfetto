@@ -9804,6 +9804,26 @@ message MemoryTrackerSnapshot {
 
 // End of protos/perfetto/trace/memory_graph.proto
 
+// Begin of protos/perfetto/trace_processor/metatrace_categories.proto
+
+// Bitmask of metatrace categories which can be enabled.
+// Keep in sync with TraceProcessor::MetatraceCategories.
+enum MetatraceCategories {
+  // 1 << 0.
+  TOPLEVEL = 1;
+  // 1 << 1.
+  QUERY = 2;
+  // 1 << 2.
+  FUNCTION = 4;
+
+  // Aliases for common subsets.
+  NONE = 0;
+  // TOPLEVEL | QUERY | FUNCTION
+  ALL = 7;
+}
+
+// End of protos/perfetto/trace_processor/metatrace_categories.proto
+
 // Begin of protos/perfetto/trace/perfetto/perfetto_metatrace.proto
 
 // Used to trace the execution of perfetto itself.
@@ -9853,6 +9873,8 @@ message PerfettoMetatrace {
     optional string value = 2;
   };
   repeated InternedString interned_strings = 10;
+
+  optional MetatraceCategories category = 12;
 }
 
 // End of protos/perfetto/trace/perfetto/perfetto_metatrace.proto

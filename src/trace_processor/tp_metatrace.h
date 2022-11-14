@@ -43,6 +43,8 @@ using Category = protos::pbzero::MetatraceCategories;
 // Stores whether meta-tracing is enabled.
 extern Category g_enabled_categories;
 
+std::string GetCategoryNames(Category category);
+
 inline uint64_t TraceTimeNowNs() {
   return static_cast<uint64_t>(base::GetBootTimeNs().count());
 }
@@ -57,6 +59,8 @@ struct Record {
   // The name of the event.
   // This is assumed to be a static/long lived string.
   const char* event_name;
+
+  Category category;
 
   // Extra context for some types of events.
   // This buffer is leaked once per record - every time a record is
@@ -114,7 +118,8 @@ class RingBuffer {
   RingBuffer();
   ~RingBuffer() = default;
 
-  std::pair<uint64_t, Record*> AppendRecord(const char* event_name) {
+  std::pair<uint64_t, Record*> AppendRecord(Category category,
+                                            const char* event_name) {
     PERFETTO_DCHECK_THREAD(thread_checker_);
     PERFETTO_DCHECK(!is_reading_);
 
@@ -124,6 +129,7 @@ class RingBuffer {
     record->duration_ns = 0;
     record->event_name = event_name;
     record->args_buffer_size = 0;
+    record->category = category;
     return std::make_pair(idx, record);
   }
 
@@ -188,7 +194,7 @@ class ScopedEvent {
 
     ScopedEvent event;
     std::tie(event.record_idx_, event.record_) =
-        RingBuffer::GetInstance()->AppendRecord(event_id);
+        RingBuffer::GetInstance()->AppendRecord(category, event_id);
     args_fn(event.record_);
     return event;
   }
@@ -206,8 +212,13 @@ class ScopedEvent {
 // Enables meta-tracing of trace-processor.
 void Enable(MetatraceConfig config = {});
 
-// Disables meta-tracing of trace-processor and reads all records.
-void DisableAndReadBuffer(std::function<void(Record*)>);
+enum class TracingAfterFlushPolicy {
+  kContinue,
+  kDisable,
+};
+
+// Reads all records from the buffer, optionally .
+void FlushBuffer(std::function<void(Record*)>, TracingAfterFlushPolicy policy);
 
 // Boilerplate to derive a unique variable name for the event.
 #define PERFETTO_TP_METATRACE_UID2(a, b) a##b

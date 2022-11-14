@@ -122,6 +122,13 @@ class PERFETTO_EXPORT_COMPONENT TraceProcessor : public TraceProcessorStorage {
   virtual base::Status DisableAndReadMetatrace(
       std::vector<uint8_t>* trace_proto) = 0;
 
+  // Reads the available metatrace events and writes them into a provided
+  // buffer as a proto without disabling metatracing.
+  virtual base::Status FlushMetatrace(std::vector<uint8_t>* trace_proto) = 0;
+
+  // Returns true if trace processor is currently running metatracing.
+  virtual bool IsMetatraceEnabled() = 0;
+
   // Gets all the currently loaded proto descriptors used in metric computation.
   // This includes all compiled-in binary descriptors, and all proto descriptors
   // loaded by trace processor shell at runtime. The message is encoded as

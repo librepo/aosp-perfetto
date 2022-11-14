@@ -211,6 +211,7 @@ perfetto_cc_binary(
         ":protos_perfetto_trace_non_minimal_zero",
         ":protos_perfetto_trace_perfetto_zero",
         ":protos_perfetto_trace_power_zero",
+        ":protos_perfetto_trace_processor_metatrace_categories_zero",
         ":protos_perfetto_trace_profiling_zero",
         ":protos_perfetto_trace_ps_zero",
         ":protos_perfetto_trace_statsd_zero",
@@ -323,6 +324,7 @@ perfetto_cc_library(
         ":protos_perfetto_trace_non_minimal_zero",
         ":protos_perfetto_trace_perfetto_zero",
         ":protos_perfetto_trace_power_zero",
+        ":protos_perfetto_trace_processor_metatrace_categories_zero",
         ":protos_perfetto_trace_profiling_zero",
         ":protos_perfetto_trace_ps_zero",
         ":protos_perfetto_trace_statsd_cpp",
@@ -2488,6 +2490,7 @@ perfetto_proto_library(
         ":protos_perfetto_trace_non_minimal_protos",
         ":protos_perfetto_trace_perfetto_protos",
         ":protos_perfetto_trace_power_protos",
+        ":protos_perfetto_trace_processor_metatrace_categories_protos",
         ":protos_perfetto_trace_profiling_protos",
         ":protos_perfetto_trace_ps_protos",
         ":protos_perfetto_trace_statsd_protos",
@@ -3705,6 +3708,7 @@ perfetto_proto_library(
         ":protos_perfetto_trace_minimal_protos",
         ":protos_perfetto_trace_perfetto_protos",
         ":protos_perfetto_trace_power_protos",
+        ":protos_perfetto_trace_processor_metatrace_categories_protos",
         ":protos_perfetto_trace_profiling_protos",
         ":protos_perfetto_trace_ps_protos",
         ":protos_perfetto_trace_statsd_protos",
@@ -3746,6 +3750,7 @@ perfetto_cc_protozero_library(
         ":protos_perfetto_trace_non_minimal_protos",
         ":protos_perfetto_trace_perfetto_zero",
         ":protos_perfetto_trace_power_zero",
+        ":protos_perfetto_trace_processor_metatrace_categories_zero",
         ":protos_perfetto_trace_profiling_zero",
         ":protos_perfetto_trace_ps_zero",
         ":protos_perfetto_trace_statsd_zero",
@@ -3766,6 +3771,9 @@ perfetto_proto_library(
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
     ],
+    deps = [
+        ":protos_perfetto_trace_processor_metatrace_categories_protos",
+    ],
 )
 
 # GN target: //protos/perfetto/trace/perfetto:zero
@@ -3773,6 +3781,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_perfetto_zero",
     deps = [
         ":protos_perfetto_trace_perfetto_protos",
+        ":protos_perfetto_trace_processor_metatrace_categories_zero",
     ],
 )
 
@@ -3801,6 +3810,25 @@ perfetto_cc_protozero_library(
     ],
 )
 
+# GN target: //protos/perfetto/trace_processor:metatrace_categories_source_set
+perfetto_proto_library(
+    name = "protos_perfetto_trace_processor_metatrace_categories_protos",
+    srcs = [
+        "protos/perfetto/trace_processor/metatrace_categories.proto",
+    ],
+    visibility = [
+        PERFETTO_CONFIG.proto_library_visibility,
+    ],
+)
+
+# GN target: //protos/perfetto/trace_processor:metatrace_categories_zero
+perfetto_cc_protozero_library(
+    name = "protos_perfetto_trace_processor_metatrace_categories_zero",
+    deps = [
+        ":protos_perfetto_trace_processor_metatrace_categories_protos",
+    ],
+)
+
 # GN target: //protos/perfetto/trace_processor:metrics_impl_source_set
 perfetto_proto_library(
     name = "protos_perfetto_trace_processor_metrics_impl_protos",
@@ -3824,7 +3852,6 @@ perfetto_cc_protozero_library(
 perfetto_proto_library(
     name = "protos_perfetto_trace_processor_protos",
     srcs = [
-        "protos/perfetto/trace_processor/metatrace_categories.proto",
         "protos/perfetto/trace_processor/trace_processor.proto",
     ],
     visibility = [
@@ -3832,6 +3859,7 @@ perfetto_proto_library(
     ],
     deps = [
         ":protos_perfetto_common_protos",
+        ":protos_perfetto_trace_processor_metatrace_categories_protos",
     ],
 )
 
@@ -3840,6 +3868,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_processor_zero",
     deps = [
         ":protos_perfetto_common_zero",
+        ":protos_perfetto_trace_processor_metatrace_categories_zero",
         ":protos_perfetto_trace_processor_protos",
     ],
 )
@@ -4216,6 +4245,7 @@ perfetto_cc_library(
         ":protos_perfetto_trace_non_minimal_zero",
         ":protos_perfetto_trace_perfetto_zero",
         ":protos_perfetto_trace_power_zero",
+        ":protos_perfetto_trace_processor_metatrace_categories_zero",
         ":protos_perfetto_trace_profiling_zero",
         ":protos_perfetto_trace_ps_zero",
         ":protos_perfetto_trace_statsd_zero",
@@ -4304,6 +4334,7 @@ perfetto_cc_binary(
         ":protos_perfetto_trace_non_minimal_zero",
         ":protos_perfetto_trace_perfetto_zero",
         ":protos_perfetto_trace_power_zero",
+        ":protos_perfetto_trace_processor_metatrace_categories_zero",
         ":protos_perfetto_trace_profiling_zero",
         ":protos_perfetto_trace_ps_zero",
         ":protos_perfetto_trace_statsd_zero",
@@ -4402,6 +4433,7 @@ perfetto_cc_library(
                ":protos_perfetto_trace_non_minimal_zero",
                ":protos_perfetto_trace_perfetto_zero",
                ":protos_perfetto_trace_power_zero",
+               ":protos_perfetto_trace_processor_metatrace_categories_zero",
                ":protos_perfetto_trace_processor_metrics_impl_zero",
                ":protos_perfetto_trace_processor_zero",
                ":protos_perfetto_trace_profiling_zero",
@@ -4521,6 +4553,7 @@ perfetto_cc_binary(
                ":protos_perfetto_trace_non_minimal_zero",
                ":protos_perfetto_trace_perfetto_zero",
                ":protos_perfetto_trace_power_zero",
+               ":protos_perfetto_trace_processor_metatrace_categories_zero",
                ":protos_perfetto_trace_processor_metrics_impl_zero",
                ":protos_perfetto_trace_processor_zero",
                ":protos_perfetto_trace_profiling_zero",
@@ -4604,6 +4637,7 @@ perfetto_cc_library(
         ":protos_perfetto_trace_non_minimal_zero",
         ":protos_perfetto_trace_perfetto_zero",
         ":protos_perfetto_trace_power_zero",
+        ":protos_perfetto_trace_processor_metatrace_categories_zero",
         ":protos_perfetto_trace_profiling_zero",
         ":protos_perfetto_trace_ps_zero",
         ":protos_perfetto_trace_statsd_zero",
@@ -4707,6 +4741,7 @@ perfetto_cc_binary(
                ":protos_perfetto_trace_non_minimal_zero",
                ":protos_perfetto_trace_perfetto_zero",
                ":protos_perfetto_trace_power_zero",
+               ":protos_perfetto_trace_processor_metatrace_categories_zero",
                ":protos_perfetto_trace_processor_metrics_impl_zero",
                ":protos_perfetto_trace_processor_zero",
                ":protos_perfetto_trace_profiling_zero",

@@ -1165,6 +1165,23 @@ class StringInterner {
 
 base::Status TraceProcessorImpl::DisableAndReadMetatrace(
     std::vector<uint8_t>* trace_proto) {
+  return FlushMetatraceImpl(trace_proto,
+                            metatrace::TracingAfterFlushPolicy::kDisable);
+}
+
+base::Status TraceProcessorImpl::FlushMetatrace(
+    std::vector<uint8_t>* trace_proto) {
+  return FlushMetatraceImpl(trace_proto,
+                            metatrace::TracingAfterFlushPolicy::kContinue);
+}
+
+bool TraceProcessorImpl::IsMetatraceEnabled() {
+  return metatrace::g_enabled_categories != metatrace::Category::NONE;
+}
+
+base::Status TraceProcessorImpl::FlushMetatraceImpl(
+    std::vector<uint8_t>* trace_proto,
+    metatrace::TracingAfterFlushPolicy policy) {
   protozero::HeapBuffered<protos::pbzero::Trace> trace;
 
   {
@@ -1188,34 +1205,38 @@ base::Status TraceProcessorImpl::DisableAndReadMetatrace(
   }
 
   base::FlatHashMap<std::string, uint64_t> interned_strings;
-  metatrace::DisableAndReadBuffer([&trace, &interned_strings](
-                                      metatrace::Record* record) {
-    auto packet = trace->add_packet();
-    packet->set_timestamp(record->timestamp_ns);
-    auto* evt = packet->set_perfetto_metatrace();
+  metatrace::FlushBuffer(
+      [&trace, &interned_strings](metatrace::Record* record) {
+        auto packet = trace->add_packet();
+        packet->set_timestamp(record->timestamp_ns);
+        auto* evt = packet->set_perfetto_metatrace();
 
-    StringInterner interner(*evt, interned_strings);
+        StringInterner interner(*evt, interned_strings);
 
-    evt->set_event_name_iid(interner.InternString(record->event_name));
-    evt->set_event_duration_ns(record->duration_ns);
-    evt->set_thread_id(1);  // Not really important, just required for the ui.
+        evt->set_event_name_iid(interner.InternString(record->event_name));
+        evt->set_event_duration_ns(record->duration_ns);
+        evt->set_category(record->category);
+        evt->set_thread_id(
+            1);  // Not really important, just required for the ui.
 
-    if (record->args_buffer_size == 0)
-      return;
+        if (record->args_buffer_size == 0)
+          return;
 
-    base::StringSplitter s(
-        record->args_buffer, record->args_buffer_size, '\0',
-        base::StringSplitter::EmptyTokenMode::ALLOW_EMPTY_TOKENS);
-    for (; s.Next();) {
-      auto* arg_proto = evt->add_args();
-      arg_proto->set_key_iid(interner.InternString(s.cur_token()));
+        base::StringSplitter s(
+            record->args_buffer, record->args_buffer_size, '\0',
+            base::StringSplitter::EmptyTokenMode::ALLOW_EMPTY_TOKENS);
+        for (; s.Next();) {
+          auto* arg_proto = evt->add_args();
+          arg_proto->set_key_iid(interner.InternString(s.cur_token()));
 
-      bool has_next = s.Next();
-      PERFETTO_CHECK(has_next);
-      arg_proto->set_value_iid(interner.InternString(s.cur_token()));
-    }
-  });
-  *trace_proto = trace.SerializeAsArray();
+          bool has_next = s.Next();
+          PERFETTO_CHECK(has_next);
+          arg_proto->set_value_iid(interner.InternString(s.cur_token()));
+        }
+      },
+      policy);
+  if (trace_proto)
+    *trace_proto = trace.SerializeAsArray();
   return base::OkStatus();
 }
 

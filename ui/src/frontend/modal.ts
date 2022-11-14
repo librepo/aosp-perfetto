@@ -76,6 +76,12 @@ export interface Button {
   action?: () => void;
 }
 
+export interface Toggle {
+  key: string;
+  comment: string;
+  enabled?: boolean;
+}
+
 // The component that handles the actual modal dialog. Note that this uses
 // position: absolute, so the modal dialog will be relative to the surrounding
 // DOM.

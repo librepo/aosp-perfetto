@@ -62,7 +62,24 @@ message TraceProcessorRpc {
   // Do NOT expect that a response has the same |seq| of its corresponding
   // request: some requests (e.g., a query returning many rows) can yield more
   // than one response message, bringing the tx and rq seq our of sync.
-  optional int64 seq = 1;
+  //
+  // Deprecated in favour of |request_set_id| and |response_seq_id|.
+  optional int64 seq = 1 [deprecated = true];
+
+  // A monotonic counter associated with a request.
+  //
+  // Should be set by each request - trace processor will validate that
+  // it receives requests with strictly monotonically requests ids to help
+  // debug missing or duplicating data.
+  //
+  // Will be set by trace processor for each response to allow the caller
+  // to easily match requests with callbacks.
+  optional int64 request_seq_id = 6;
+
+  // A monotonic counter for responses, set by trace processor.
+  // Note that a single request can result in multiple responses, thus
+  // bringing |request_set_id| and |response_set_id| out of sync.
+  optional int64 response_seq_id = 7;
 
   // This is returned when some unrecoverable error has been detected by the
   // peer. The typical case is TraceProcessor detecting that the |seq| sequence

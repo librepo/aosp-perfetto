@@ -35,6 +35,7 @@
 #include "src/trace_processor/sqlite/functions/import.h"
 #include "src/trace_processor/sqlite/query_cache.h"
 #include "src/trace_processor/sqlite/scoped_db.h"
+#include "src/trace_processor/tp_metatrace.h"
 #include "src/trace_processor/trace_processor_storage_impl.h"
 
 #include "src/trace_processor/metrics/metrics.h"
@@ -93,9 +94,10 @@ class TraceProcessorImpl : public TraceProcessor,
   void SetCurrentTraceName(const std::string&) override;
 
   void EnableMetatrace(MetatraceConfig config) override;
-
   base::Status DisableAndReadMetatrace(
       std::vector<uint8_t>* trace_proto) override;
+  base::Status FlushMetatrace(std::vector<uint8_t>* trace_proto) override;
+  bool IsMetatraceEnabled() override;
 
  private:
   // Needed for iterators to be able to access the context.
@@ -116,6 +118,9 @@ class TraceProcessorImpl : public TraceProcessor,
   void RegisterView(const View& view);
 
   bool IsRootMetricField(const std::string& metric_name);
+
+  base::Status FlushMetatraceImpl(std::vector<uint8_t>* trace_proto,
+                                  metatrace::TracingAfterFlushPolicy policy);
 
   // Keep this first: we need this to be destroyed after we clean up
   // everything else.

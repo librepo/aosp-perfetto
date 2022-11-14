@@ -23,6 +23,7 @@
 #include <memory>
 
 #include "perfetto/protozero/field.h"
+#include "protos/perfetto/trace_processor/metatrace_categories.pbzero.h"
 #include "src/trace_processor/importers/common/trace_parser.h"
 #include "src/trace_processor/parser_types.h"
 #include "src/trace_processor/storage/trace_storage.h"
@@ -68,16 +69,19 @@ class ProtoTraceParser : public TraceParser {
 
  private:
   StringId GetMetatraceInternedString(uint64_t iid);
+  StringId GetMetatraceCategoryName(
+      protos::pbzero::MetatraceCategories category);
 
   TraceProcessorContext* context_;
 
-  const StringId metatrace_id_;
   const StringId data_name_id_;
   const StringId raw_chrome_metadata_event_id_;
   const StringId raw_chrome_legacy_system_trace_event_id_;
   const StringId raw_chrome_legacy_user_trace_event_id_;
   const StringId missing_metatrace_interned_string_id_;
 
+  base::FlatHashMap<protos::pbzero::MetatraceCategories, StringId>
+      metatrace_category_names_;
   base::FlatHashMap<uint64_t, StringId> metatrace_interned_strings_;
 };
 

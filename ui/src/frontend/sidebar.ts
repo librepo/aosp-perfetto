@@ -19,7 +19,7 @@ import {Actions} from '../common/actions';
 import {getCurrentChannel} from '../common/channels';
 import {TRACE_SUFFIX} from '../common/constants';
 import {ConversionJobStatus} from '../common/conversion_jobs';
-import {Engine} from '../common/engine';
+import {Engine, MetatracingState} from '../common/engine';
 import {featureFlags} from '../common/feature_flags';
 import {
   disableMetatracingAndGetTrace,
@@ -28,6 +28,7 @@ import {
 } from '../common/metatracing';
 import {EngineMode, TraceArrayBufferSource} from '../common/state';
 import * as version from '../gen/perfetto_version';
+import {perfetto} from '../gen/protos';
 
 import {Animation} from './animation';
 import {onClickCopy} from './clipboard';
@@ -37,7 +38,7 @@ import {
   isLegacyTrace,
   openFileWithLegacyTraceViewer,
 } from './legacy_trace_viewer';
-import {showModal} from './modal';
+import {Button, showModal} from './modal';
 import {Router} from './router';
 import {isDownloadable, isShareable} from './trace_attrs';
 import {
@@ -45,6 +46,8 @@ import {
   convertTraceToJsonAndDownload,
   convertTraceToSystraceAndDownload,
 } from './trace_converter';
+
+import MetatraceCategories = perfetto.protos.MetatraceCategories;
 
 const ALL_PROCESSES_QUERY = 'select name, pid from process order by name;';
 
@@ -158,6 +161,22 @@ function showDebugTrack(): (_: Event) => void {
   };
 }
 
+function getMetatracingState(): MetatracingState {
+  const engine = getCurrentEngine();
+
+  if (isMetatracingEnabled()) {
+    if (engine && engine.getMetatracingState() === 'STARTING') {
+      return 'STARTING';
+    }
+    return 'ENABLED';
+  } else {
+    if (engine && engine.getMetatracingState() === 'STOPPING') {
+      return 'STOPPING';
+    }
+    return 'NOT_ENABLED';
+  }
+}
+
 const EXAMPLE_ANDROID_TRACE_URL =
     'https://storage.googleapis.com/perfetto-misc/example_android_trace_15s';
 
@@ -172,14 +191,13 @@ interface SectionItem {
   isVisible?: () => boolean;
   internalUserOnly?: boolean;
   checkDownloadDisabled?: boolean;
-  checkMetatracingEnabled?: boolean;
-  checkMetatracingDisabled?: boolean;
+  isDisabled?: boolean;
 }
 
 interface Section {
   title: string;
   summary: string;
-  items: SectionItem[];
+  items: (SectionItem|(() => SectionItem | undefined))[];
   expanded?: boolean;
   hideIfNoTraceLoaded?: boolean;
   appendOpenedTraceTitle?: boolean;
@@ -309,17 +327,35 @@ const SECTIONS: Section[] = [
         i: 'view_day',
         isVisible: () => globals.state.currentEngineId !== undefined,
       },
-      {
-        t: 'Record metatrace',
-        a: recordMetatrace,
-        i: 'fiber_smart_record',
-        checkMetatracingDisabled: true,
-      },
-      {
-        t: 'Finalise metatrace',
-        a: finaliseMetatrace,
-        i: 'file_download',
-        checkMetatracingEnabled: true,
+      () => {
+        switch (getMetatracingState()) {
+          case 'ENABLED':
+            return {
+              t: 'Finalise metatrace',
+              a: finaliseMetatrace,
+              i: 'file_download',
+            };
+          case 'STARTING':
+            return {
+              t: 'Starting metatrace',
+              i: 'hourglass_empty',
+              a: () => {},
+            };
+          case 'NOT_ENABLED':
+            return {
+              t: 'Record metatrace',
+              a: recordMetatrace,
+              i: 'fiber_smart_record',
+              isDisabled: !highPrecisionTimersAvailable(),
+            };
+          case 'STOPPING':
+            return {
+              t: 'Stopping metatrace',
+              a: () => {},
+              i: 'hourglass_empty',
+            };
+        }
+        return undefined;
       },
       {
         t: 'All Processes',
@@ -664,16 +700,62 @@ function highPrecisionTimersAvailable(): boolean {
       globals.getCurrentEngine()?.mode === 'HTTP_RPC';
 }
 
-function recordMetatrace(e: Event) {
-  e.preventDefault();
-  globals.logging.logEvent('Trace Actions', 'Record metatrace');
+type MetatraceCategoryInfo = {
+  category: MetatraceCategories; name: string; comment: string;
+  enabledByDefault?: boolean;
+}
 
-  const engine = getCurrentEngine();
-  if (!engine) return;
+const METATRACE_CATEGORIES: MetatraceCategoryInfo[] = [
+  {
+    category: MetatraceCategories.TOPLEVEL,
+    name: 'toplevel',
+    comment: 'Events describing high-level actions (e.g. running queries)',
+    enabledByDefault: true,
 
-  if (!highPrecisionTimersAvailable()) {
-    const PROMPT =
-        `High-precision timers are not available to WASM trace processor yet.
+  },
+  {
+    category: MetatraceCategories.QUERY,
+    name: 'query',
+    comment: 'Events describing detailed execution of the query ' +
+        '(e.g. accessing dynamic tables)',
+  },
+  {
+    category: MetatraceCategories.FUNCTION,
+    name: 'function',
+    comment: 'Events capturing calls to functions created via CREATE_FUNCTION',
+  },
+];
+
+function getMetatraceCategorySelectionView(
+    enabledCategories: Set<MetatraceCategories>): m.Vnode {
+  const rows = [];
+  for (const category of METATRACE_CATEGORIES) {
+    if (category.enabledByDefault) {
+      enabledCategories.add(category.category);
+    }
+
+    rows.push(m(
+        'li',
+        m('input[type=checkbox]', {
+          checked: category.enabledByDefault || false,
+          onchange: (e: InputEvent) => {
+            const checked = (e.target as HTMLInputElement).checked;
+            if (checked) {
+              enabledCategories.add(category.category);
+            } else {
+              enabledCategories.delete(category.category);
+            }
+          },
+        }),
+        m('b', `${category.name}: `),
+        category.comment,
+        ));
+  }
+  return m('div', m('h2', 'Categories:'), m('ul', rows));
+}
+
+const INACCURATE_TIME_PROMPT =
+    `Warning: accurate timers are not available to WASM trace processor yet.
 
 Modern browsers restrict high-precision timers to cross-origin-isolated pages.
 As Perfetto UI needs to open traces via postMessage, it can't be cross-origin
@@ -684,26 +766,52 @@ Do you still want to record a metatrace?
 Note that events under timer precision (1ms) will dropped.
 Alternatively, connect to a trace_processor_shell --httpd instance.
 `;
-    showModal({
-      title: `Trace processor doesn't have high-precision timers`,
-      content: m('.modal-pre', PROMPT),
-      buttons: [
-        {
-          text: 'YES, record metatrace',
-          primary: true,
-          action: () => {
-            enableMetatracing();
-            engine.enableMetatrace();
-          },
-        },
-        {
-          text: 'NO, cancel',
-        },
-      ],
+
+function recordMetatrace(e: Event) {
+  e.preventDefault();
+  globals.logging.logEvent('Trace Actions', 'Record metatrace');
+
+  const engine = getCurrentEngine();
+
+  const showInaccurateTimeWarning = !highPrecisionTimersAvailable();
+
+  const enabledCategories: Set<MetatraceCategories> =
+      new Set<MetatraceCategories>();
+
+  const buttons: Button[] = [];
+  buttons.push({
+    text: showInaccurateTimeWarning ? 'YES, record metatrace' : 'Record',
+    primary: true,
+    action: () => {
+      let categories: MetatraceCategories = MetatraceCategories.NONE;
+      for (const enabledCategory of enabledCategories) {
+        categories = categories | enabledCategory;
+      }
+      if (categories === MetatraceCategories.NONE) return;
+
+      enableMetatracing(categories);
+      if (engine) {
+        engine.enableMetatrace(categories).then(() => {
+          globals.rafScheduler.scheduleFullRedraw();
+        });
+      }
+    },
+  });
+  if (showInaccurateTimeWarning) {
+    buttons.push({
+      text: 'NO, cancel',
     });
-  } else {
-    engine.enableMetatrace();
   }
+
+  showModal({
+    title: `Record metatrace`,
+    content: m(
+        '.modal-pre',
+        getMetatraceCategorySelectionView(enabledCategories),
+        showInaccurateTimeWarning ? INACCURATE_TIME_PROMPT : null,
+        ),
+    buttons: buttons,
+  });
 }
 
 async function finaliseMetatrace(e: Event) {
@@ -894,7 +1002,11 @@ export class Sidebar implements m.ClassComponent {
     for (const section of SECTIONS) {
       if (section.hideIfNoTraceLoaded && !isTraceLoaded()) continue;
       const vdomItems = [];
-      for (const item of section.items) {
+      for (const itemOrGetter of section.items) {
+        const item =
+            typeof itemOrGetter === 'function' ? itemOrGetter() : itemOrGetter;
+        if (item === undefined) continue;
+
         if (item.isVisible !== undefined && !item.isVisible()) {
           continue;
         }
@@ -912,20 +1024,6 @@ export class Sidebar implements m.ClassComponent {
         }
         if (item.internalUserOnly && !globals.isInternalUser) {
           continue;
-        }
-        if (item.checkMetatracingEnabled || item.checkMetatracingDisabled) {
-          if (item.checkMetatracingEnabled === true &&
-              !isMetatracingEnabled()) {
-            continue;
-          }
-          if (item.checkMetatracingDisabled === true &&
-              isMetatracingEnabled()) {
-            continue;
-          }
-          if (item.checkMetatracingDisabled &&
-              !highPrecisionTimersAvailable()) {
-            attrs.disabled = true;
-          }
         }
         if (item.checkDownloadDisabled && !isDownloadable()) {
           attrs = {
