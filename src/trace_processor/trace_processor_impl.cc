@@ -738,9 +738,6 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   WindowOperatorTable::RegisterTable(*db_, storage);
   CreateViewFunction::RegisterTable(*db_);
 
-  // New style tables but with some custom logic.
-  SqliteRawTable::RegisterTable(*db_, query_cache_.get(), &context_);
-
   // Tables dynamically generated at query time.
   RegisterDynamicTable(std::unique_ptr<ExperimentalFlamegraphGenerator>(
       new ExperimentalFlamegraphGenerator(&context_)));
@@ -784,7 +781,14 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   // Views.
   RegisterView(storage->thread_slice_view());
 
-  // New style db-backed tables.
+  // DB-backed tables but with some custom logic.
+  // Note: Do *not* add any more things here. Modern convention is to use
+  // dynamic tables or functions if you want custom logic.
+  // TODO(lalitm): migrate this to dynamic tables/functions if possible.
+  SqliteRawTable::RegisterTable(*db_, query_cache_.get(), &context_);
+  sqlite_registration_tracker_.OnStaticTableRegistered(storage->raw_table());
+
+  // DB-backed tables.
   // Note: if adding a table here which might potentially contain many rows
   // (O(rows in sched/slice/counter)), then consider calling ShrinkToFit on
   // that table in TraceStorage::ShrinkToFitTables.
