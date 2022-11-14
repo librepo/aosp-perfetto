@@ -302,7 +302,7 @@ SqliteTable::Schema::Schema(std::vector<Column> columns,
   }
 }
 
-SqliteTable::Schema::Schema() = default;
+SqliteTable::Schema::ComputeStaticSchema() = default;
 SqliteTable::Schema::Schema(const Schema&) = default;
 SqliteTable::Schema& SqliteTable::Schema::operator=(const Schema&) = default;
 
