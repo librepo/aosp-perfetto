@@ -79,6 +79,9 @@ export function createEmptyNonSerializableState(): NonSerializableState {
         column: {kind: 'regular', table: 'slice', column: 'dur'},
         order: 'DESC',
       },
+      view: 'Overview',
+      detailsQueryResults:
+          {argNames: [], data: {columns: [], rows: []}, filters: []},
     },
   };
 }

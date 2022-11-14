@@ -13,12 +13,15 @@
 // limitations under the License.
 
 import {RecordConfig} from '../controller/record_config_types';
+import {DrillFilter} from '../frontend/pivot_table_redux';
 import {
   Aggregation,
   PivotTree,
   RegularColumn,
   TableColumn,
 } from '../frontend/pivot_table_redux_types';
+
+import {ColumnType} from './query_result';
 
 /**
  * A plain js object, holding objects of type |Class| keyed by string id.
@@ -427,6 +430,20 @@ export interface PivotTableReduxAreaState {
 
 export type SortDirection = 'DESC'|'ASC';
 
+export type PivotTableView = 'Overview'|'Details';
+
+export interface TableData {
+  columns: string[];
+  rows: ColumnType[][];
+}
+
+export interface PivotTableDetailsState {
+  filters: DrillFilter[];
+  area?: Area;
+  data: TableData;
+  argNames: string[];
+}
+
 export interface PivotTableReduxState {
   // Currently selected area, if null, pivot table is not going to be visible.
   selectionArea?: PivotTableReduxAreaState;
@@ -459,6 +476,10 @@ export interface PivotTableReduxState {
 
   // Argument names in the current trace, used for autocompletion purposes.
   argumentNames: string[];
+
+  detailsQueryResults: PivotTableDetailsState;
+
+  view: PivotTableView;
 }
 
 export interface LoadedConfigNone {
