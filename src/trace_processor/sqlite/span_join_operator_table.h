@@ -416,8 +416,8 @@ class SpanJoinOperatorTable : public SqliteTable {
     size_t col_index;
   };
 
-  bool IsLeftJoin() const { return name() == "span_left_join"; }
-  bool IsOuterJoin() const { return name() == "span_outer_join"; }
+  bool IsLeftJoin() const { return module_name() == "span_left_join"; }
+  bool IsOuterJoin() const { return module_name() == "span_outer_join"; }
 
   const std::string& partition_col() const {
     return t1_defn_.IsPartitioned() ? t1_defn_.partition_col()
