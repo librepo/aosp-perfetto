@@ -16,6 +16,29 @@
       "message": "PTAL thanks!",
       "revId": "b252bb00fe861a5b78012c51d11eef3d036e1120",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "301af8fb_d0ef8cbe",
+        "filename": "src/trace_processor/sqlite/sqlite_table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-14T23:53:49Z",
+      "side": 1,
+      "message": "I wonder if we could more straightforward terms than \"arg taking tables\" / \"non-arg taking tables\"?\n\nI assume that we want to highlight the difference between built-in tables and ones created via CREATE VIRTUAL TABLE? If so, let\u0027s call this distinction explicitly (also I assume that the difference between xCreate and xConnect comes into play here?).",
+      "range": {
+        "startLine": 225,
+        "startChar": 8,
+        "endLine": 225,
+        "endChar": 30
+      },
+      "revId": "b252bb00fe861a5b78012c51d11eef3d036e1120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
