@@ -124,6 +124,34 @@ SELECT CREATE_FUNCTION(
   '
 );
 
+-- Given a launch id and Glob for a slice name, returns the slices happening
+-- on the main thread.
+SELECT CREATE_VIEW_FUNCTION(
+  'MAIN_THREAD_SLICES_FOR_LAUNCH(launch_id INT, slice_name STRING)',
+  'id INT, name STRING',
+  '
+    SELECT slice.id as id, (slice.name || " " || slice.id) as name
+    FROM launch_threads
+    JOIN thread_track USING (utid)
+    JOIN slice ON (slice.track_id = thread_track.id)
+    WHERE launch_threads.launch_id = $launch_id AND slice.name GLOB $slice_name
+      AND launch_threads.is_main_thread
+      AND slice.ts BETWEEN launch_threads.ts AND launch_threads.ts + launch_threads.dur;
+  '
+);
+
+SELECT CREATE_VIEW_FUNCTION(
+  'REPLY_SLICES_FOR_LAUNCH_AND_SLICE(launch_id INT, slice_name STRING, threshold DOUBLE)',
+  'track_id INT, name STRING',
+  '
+    SELECT reply.track_id as track_id, (reply.id || " " || reply.name) as name
+    FROM MAIN_THREAD_SLICES_FOR_LAUNCH($launch_id, $slice_name) request
+    JOIN following_flow(request.id) arrow
+    JOIN slice reply ON reply.id = arrow.slice_in
+    WHERE reply.dur > $threshold
+  '
+);
+
 -- Given a lauch id, returns the total time spent in GC
 SELECT CREATE_FUNCTION(
   'TOTAL_GC_TIME_BY_LAUNCH(launch_id LONG)',
@@ -163,5 +191,4 @@ SELECT CREATE_FUNCTION(
       AND (STR_SPLIT(slice_name, " reason=", 1) = "install"
         OR STR_SPLIT(slice_name, " reason=", 1) = "install-dm")
       AND STR_SPLIT(STR_SPLIT(slice_name, " filter=", 1), " reason=", 0) != "speed-profile"
-  '
-);
+  ');

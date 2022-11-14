@@ -414,8 +414,14 @@ SELECT
 
         UNION ALL
         SELECT 'No baseline or cloud profiles'
-        Where MISSING_BASELINE_PROFILE_FOR_LAUNCH(launches.id, launches.package)
+        WHERE MISSING_BASELINE_PROFILE_FOR_LAUNCH(launches.id, launches.package)
 
+        UNION ALL
+        SELECT 'Main Thread - Binder transactions blocked'
+        WHERE (
+          SELECT COUNT(1)
+          FROM REPLY_SLICES_FOR_LAUNCH_AND_SLICE(launches.id, 'binder transaction', 20e6)
+        ) > 0
       )
     )
   ) as startup
