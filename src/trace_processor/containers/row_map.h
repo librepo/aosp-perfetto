@@ -20,6 +20,7 @@
 #include <stdint.h>
 
 #include <memory>
+#include <numeric>
 #include <vector>
 
 #include "perfetto/base/logging.h"
@@ -104,10 +105,6 @@ class RowMap {
   class IndexVectorIterator {
    public:
     IndexVectorIterator(const RowMap* rm) : rm_(rm) {}
-
-    void Next() { ++ordinal_; }
-
-    operator bool() const { return ordinal_ < rm_->index_vector_.size(); }
 
     uint32_t index() const { return rm_->index_vector_[ordinal_]; }
 
@@ -220,6 +217,12 @@ class RowMap {
   enum class OptimizeFor {
     kMemory,
     kLookupSpeed,
+  };
+
+  enum class Mode {
+    kRange,
+    kBitVector,
+    kIndexVector,
   };
 
   // Creates an empty RowMap.
@@ -497,11 +500,6 @@ class RowMap {
   bool IsRange() const { return mode_ == Mode::kRange; }
 
  private:
-  enum class Mode {
-    kRange,
-    kBitVector,
-    kIndexVector,
-  };
   // TODO(lalitm): remove this when the coupling between RowMap and
   // ColumnStorage Selector is broken (after filtering is moved out of here).
   friend class ColumnStorageOverlay;

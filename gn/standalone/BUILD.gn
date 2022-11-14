@@ -292,6 +292,7 @@ config("default") {
         "-mbmi",
         "-mbmi2",
         "-mavx2",
+        "-mbmi2",
         "-mpopcnt",
         "-msse4.2",
       ]
