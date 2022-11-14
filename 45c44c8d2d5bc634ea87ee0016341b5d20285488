@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "695a373f_fee3a545",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-14T19:10:05Z",
+      "side": 1,
+      "message": "Sorry, from your first message I thought that problem is between `package_list` and `process`.\n\nYou are right, process.arg_set_id !\u003d slice.arg_set_id is an often case.\n\nFor example, there are a lot of not matching rows here: https://ui.perfetto.dev/#!/?s\u003d4cd46feef5f346ac6321f975803eadae91eb312cecfa515fbbbc57111ce2e\n```\nSELECT\n  *\nFROM slices LEFT JOIN process\nON slices.arg_set_id \u003d process.arg_set_id\nWHERE process.arg_set_id is NULL;\n```",
+      "parentUuid": "30b685ad_6aa90f0e",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "45c44c8d2d5bc634ea87ee0016341b5d20285488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b3ec274f_debed03c",
