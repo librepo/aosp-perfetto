@@ -16,7 +16,6 @@
 
 import * as m from 'mithril';
 
-import {sqliteString} from '../base/string_utils';
 import {Actions} from '../common/actions';
 import {COUNT_AGGREGATION} from '../common/empty_state';
 import {ColumnType} from '../common/query_result';
@@ -27,19 +26,15 @@ import {
   SortDirection,
 } from '../common/state';
 import {fromNs, timeToCode} from '../common/time';
-import {
-  PivotTableReduxController,
-} from '../controller/pivot_table_redux_controller';
 
 import {globals} from './globals';
 import {fullscreenModalContainer, ModalDefinition} from './modal';
 import {Panel} from './panel';
 import {AnyAttrsVnode} from './panel_container';
+import {PivotTableDetails, refreshDetailsView} from './pivot_table_details';
 import {ArgumentPopup} from './pivot_table_redux_argument_popup';
 import {
   aggregationIndex,
-  areaFilter,
-  extractArgumentExpression,
   sliceAggregationColumns,
   tables,
 } from './pivot_table_redux_query_generator';
@@ -64,29 +59,9 @@ interface PivotTableReduxAttrs {
   selectionArea: PivotTableReduxAreaState;
 }
 
-interface DrillFilter {
+export interface DrillFilter {
   column: TableColumn;
   value: ColumnType;
-}
-
-function drillFilterColumnName(column: TableColumn): string {
-  switch (column.kind) {
-    case 'argument':
-      return extractArgumentExpression(column.argument, 'slice');
-    case 'regular':
-      return `${column.table}.${column.column}`;
-  }
-}
-
-// Convert DrillFilter to SQL condition to be used in WHERE clause.
-function renderDrillFilter(filter: DrillFilter): string {
-  const column = drillFilterColumnName(filter.column);
-  if (filter.value === null) {
-    return `${column} IS NULL`;
-  } else if (typeof filter.value === 'number') {
-    return `${column} = ${filter.value}`;
-  }
-  return `${column} = ${sqliteString(filter.value)}`;
 }
 
 function readableColumnName(column: TableColumn) {
@@ -120,24 +95,11 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
           {
             title: 'All corresponding slices',
             onclick: () => {
-              const queryFilters = filters.map(renderDrillFilter);
-              if (this.constrainToArea) {
-                queryFilters.push(areaFilter(area));
-              }
-              const query = `
-                select slice.* from slice
-                left join thread_track on slice.track_id = thread_track.id
-                left join thread using (utid)
-                left join process using (upid)
-                where ${queryFilters.join(' and \n')}
-              `;
-              // TODO(ddrone): the UI of running query as if it was a canned or
-              // custom query is a temporary one, replace with a proper UI.
-              globals.dispatch(Actions.executeQuery({
-                queryId: `pivot_table_details_${
-                    PivotTableReduxController.detailsCount++}`,
-                query,
-              }));
+              const detailsViewState = globals.state.nonSerializableState
+                                           .pivotTableRedux.detailsQueryResults;
+              detailsViewState.area = this.constrainToArea ? area : undefined;
+              detailsViewState.filters = filters;
+              refreshDetailsView();
             },
           },
           m('i.material-icons', 'arrow_right')));
@@ -503,7 +465,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
     ];
   }
 
-  renderResultsTable(attrs: PivotTableReduxAttrs) {
+  renderOverviewTable(attrs: PivotTableReduxAttrs) {
     const state = globals.state.nonSerializableState.pivotTableRedux;
     if (state.queryResult === null) {
       return m('div', 'Loading...');
@@ -603,6 +565,30 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
       fullscreenModalContainer.updateVdom(this.renderModal());
     }
 
-    return m('.pivot-table-redux', this.renderResultsTable(attrs));
+    const state = globals.state.nonSerializableState.pivotTableRedux;
+    switch (state.mode) {
+      case 'Details':
+        const details = state.detailsQueryResults;
+        return m(
+            'div',
+            m(
+                'header.overview',
+                'Detailed view',
+                m('span.spacer'),
+                m('button.query-ctrl',
+                  {
+                    onclick: () => {
+                      state.mode = 'Overview';
+                      globals.rafScheduler.scheduleFullRedraw();
+                    },
+                  },
+                  'Back'),
+                ),
+            m(PivotTableDetails, {
+              data: details.data,
+            }));
+      default:
+        return m('.pivot-table-redux', this.renderOverviewTable(attrs));
+    }
   }
 }
