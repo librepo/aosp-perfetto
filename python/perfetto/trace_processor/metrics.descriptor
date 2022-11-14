@@ -622,8 +622,8 @@ maxRuntime$
 name (	RnameY
 threads (2?.perfetto.protos.AndroidSimpleperfMetric.PerfEventMetric.ThreadRthreads
 total (Rtotal
-ó+
-4protos/perfetto/metrics/android/startup_metric.protoperfetto.protos6protos/perfetto/metrics/android/process_metadata.proto"ï*
+‰+
+4protos/perfetto/metrics/android/startup_metric.protoperfetto.protos6protos/perfetto/metrics/android/process_metadata.proto"‚*
 AndroidStartupMetricG
 startup (2-.perfetto.protos.AndroidStartupMetric.StartupRstartupÛ
 TaskStateBreakdown$
@@ -704,7 +704,7 @@ firstFrame˜
 broadcast_received_count (RbroadcastReceivedCountF
  most_active_non_launch_processes (	RmostActiveNonLaunchProcesses&
 installd_dur_ns (RinstalldDurNs$
-dex2oat_dur_ns (Rdex2oatDurNsÿ
+dex2oat_dur_ns (Rdex2oatDurNs•	
 Startup
 
 startup_id (R	startupId!
@@ -723,7 +723,8 @@ activitiesq
 hsc (20.perfetto.protos.AndroidStartupMetric.HscMetricsRhscY
 report_fully_drawn	 (2+.perfetto.protos.AndroidStartupMetric.SliceRreportFullyDrawni
 optimization_status (28.perfetto.protos.AndroidStartupMetric.OptimizationStatusRoptimizationStatusT
-system_state (21.perfetto.protos.AndroidStartupMetric.SystemStateRsystemState*
+system_state (21.perfetto.protos.AndroidStartupMetric.SystemStateRsystemStateK
+"process_blocking_binder_transition (	RprocessBlockingBinderTransition*
 slow_start_reason (	RslowStartReasonJ
 
 ù

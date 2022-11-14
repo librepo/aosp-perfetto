@@ -96,5 +96,7 @@ android_startup {
     }
     startup_type: "hot"
     slow_start_reason: "GC Activity"
+    slow_start_reason: "Main Thread - Binder transactions blocked"
+    process_blocking_binder_transition: "system_server"
   }
 }
