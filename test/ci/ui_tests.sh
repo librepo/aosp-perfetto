@@ -31,3 +31,5 @@ if [ -d ${OUT_PATH}/ui-test-artifacts ]; then
   cp -a ${OUT_PATH}/ui-test-artifacts /ci/artifacts/ui-test-artifacts
   exit $RES
 fi
+
+infra/perfetto.dev/build --out ${OUT_PATH}
