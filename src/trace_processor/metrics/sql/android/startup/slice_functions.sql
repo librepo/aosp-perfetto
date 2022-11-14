@@ -35,6 +35,7 @@ SELECT
   launch_threads.thread_name AS thread_name,
   launch_threads.is_main_thread AS is_main_thread,
   slice.arg_set_id AS arg_set_id,
+  slice.id as slice_id,
   slice.name AS slice_name,
   slice.ts AS slice_ts,
   slice.dur AS slice_dur
@@ -46,9 +47,9 @@ WHERE slice.ts BETWEEN launch_threads.ts AND launch_threads.ts + launch_threads.
 -- Given a launch id and GLOB for a slice name, returns columns for matching slices.
 SELECT CREATE_VIEW_FUNCTION(
   'SLICES_FOR_LAUNCH_AND_SLICE_NAME(launch_id INT, slice_name STRING)',
-  'slice_name STRING, slice_ts INT, slice_dur INT, thread_name STRING, arg_set_id INT',
+  'slice_id INT, slice_name STRING, slice_ts INT, slice_dur INT, thread_name STRING, arg_set_id INT, is_main_thread BOOL',
   '
-    SELECT slice_name, slice_ts, slice_dur, thread_name, arg_set_id
+    SELECT slice_id, slice_name, slice_ts, slice_dur, thread_name, arg_set_id, is_main_thread
     FROM thread_slices_for_all_launches
     WHERE launch_id = $launch_id AND slice_name GLOB $slice_name
   '
@@ -165,3 +166,30 @@ SELECT CREATE_FUNCTION(
       AND STR_SPLIT(STR_SPLIT(slice_name, " filter=", 1), " reason=", 0) != "speed-profile"
   '
 );
+
+--- Returns long binder transaction slices for a given launch id.
+SELECT CREATE_VIEW_FUNCTION(
+  'BINDER_TRANSACTION_SLICES_FOR_LAUNCH(launch_id INT, threshold DOUBLE)',
+  'slice_id INT, slice_dur INT, thread_name STRING, process STRING, arg_set_id INT, is_main_thread BOOL',
+  '
+    SELECT slice_id, slice_dur, thread_name, process.name AS process, s.arg_set_id, is_main_thread
+    FROM SLICES_FOR_LAUNCH_AND_SLICE_NAME($launch_id, "binder transaction") s
+    JOIN process ON (
+      EXTRACT_ARG(s.arg_set_id, "destination process") = process.pid
+    )
+    WHERE s.slice_dur > $threshold
+  '
+);
+
+SELECT CREATE_VIEW_FUNCTION(
+  'BINDER_TRANSACTION_REPLY_SLICES_FOR_LAUNCH(launch_id INT, threshold DOUBLE)',
+  'name STRING',
+  '
+    SELECT reply.name AS name
+    FROM BINDER_TRANSACTION_SLICES_FOR_LAUNCH($launch_id, $threshold) request
+    JOIN following_flow(request.slice_id) arrow
+    JOIN slice reply ON reply.id = arrow.slice_in
+    WHERE reply.dur > $threshold AND request.is_main_thread
+  '
+);
+
