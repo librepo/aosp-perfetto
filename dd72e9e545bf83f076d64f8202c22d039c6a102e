@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9db04541_9b0ead5e",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1272573
+      },
+      "writtenOn": "2022-11-14T21:38:28Z",
+      "side": 1,
+      "message": "nit: \"count\" is a bit generic (count of what? you can count bytes too). Maybe spell out \"allocations\" or \"objects\" (if that\u0027s a fair summary) as the unit?",
+      "range": {
+        "startLine": 647,
+        "startChar": 19,
+        "endLine": 647,
+        "endChar": 33
+      },
+      "revId": "dd72e9e545bf83f076d64f8202c22d039c6a102e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
