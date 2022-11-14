@@ -16,6 +16,24 @@
       "message": "As far as I know, no implementer of the GPU data sources will resend the counter descriptors, so if the packet with the descriptors is lost, then no counters will show up after this change. Also, the numbers shown in the default names are the counter IDs, which are required to be stable, so it\u0027s possible to find out which counter is which. Maybe a better solution would be to hide these counters in the UI, but keep the data in trace processor, so that it can be queried?\n\nHowever, if there is a specific situation for you where this keeps happening and dropping the tracks all-together is preferrable, I\u0027m fine with this, since AGI downloads Perfetto data while tracing and should never have any dropped packets.",
       "revId": "cc36095d0fc7cd5ae837ca3a1ca4c6275e33a9c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd036e1_aa2264e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594686
+      },
+      "writtenOn": "2022-11-14T16:44:49Z",
+      "side": 1,
+      "message": "I don\u0027t know about the closed src drivers, but mesa\u0027s counter provider will resend when the incremental state is cleared, such as when using RING_BUFFER mode.  But in this scenario it can\u0027t guarantee that the descriptors are the first packet sent.  In DISCARD mode this isn\u0027t a problem.  But RING_BUFFER is more useful to catch intermittent issues.\n\nI\u0027m unaware that the counter IDs are required to be stable.  I suspect that this isn\u0027t guaranteed to be true with mesa other than by luck",
+      "parentUuid": "2354e800_73e3f7f4",
+      "revId": "cc36095d0fc7cd5ae837ca3a1ca4c6275e33a9c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
