@@ -108,7 +108,7 @@ const char* SqliteTypeToFriendlyString(SqlValue::Type type) {
     case SqlValue::Type::kNull:
       return "NULL";
     case SqlValue::Type::kLong:
-      return "INT/LONG/BOOL";
+      return "INT/UINT/LONG/BOOL";
     case SqlValue::Type::kDouble:
       return "FLOAT/DOUBLE";
     case SqlValue::Type::kString:

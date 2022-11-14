@@ -26,7 +26,7 @@ namespace trace_processor {
 namespace sql_argument {
 
 // Possible types which can be specified in SQL.
-enum Type {
+enum class Type {
   kBool,
   kUint,
   kInt,
