@@ -58,11 +58,9 @@ import {defer} from '../base/deferred';
 import {assertExists, assertTrue} from '../base/logging';
 import {globals} from './globals';
 
-type AnyAttrsVnode = m.Vnode<unknown, {}>;
-
 export interface ModalDefinition {
   title: string;
-  content: AnyAttrsVnode;
+  content: m.Child;
   vAlign?: 'MIDDLE' /* default */ | 'TOP';
   buttons?: Button[];
   close?: boolean;

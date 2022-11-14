@@ -34,7 +34,6 @@ import {
 import {globals} from './globals';
 import {fullscreenModalContainer, ModalDefinition} from './modal';
 import {Panel} from './panel';
-import {AnyAttrsVnode} from './panel_container';
 import {ArgumentPopup} from './pivot_table_redux_argument_popup';
 import {
   aggregationIndex,
@@ -419,12 +418,12 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
     return {
       title: 'Enter argument name',
       content: m(ArgumentPopup, {
-                 knownArguments: globals.state.nonSerializableState
-                                     .pivotTableRedux.argumentNames,
-                 onArgumentChange: (arg) => {
-                   this.typedArgument = arg;
-                 },
-               }) as AnyAttrsVnode,
+        knownArguments:
+            globals.state.nonSerializableState.pivotTableRedux.argumentNames,
+        onArgumentChange: (arg) => {
+          this.typedArgument = arg;
+        },
+      }),
       buttons: [
         {
           text: 'Add',
