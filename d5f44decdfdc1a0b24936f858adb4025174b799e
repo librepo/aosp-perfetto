@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f1e1e4_1a9dbcbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-14T14:13:42Z",
+      "side": 1,
+      "message": "Please take another look.\n\nI realized that there was very similar logic in https://android.googlesource.com/platform/external/perfetto/+/794504004178288e18b1edfc449411cd269ea0d3/infra/perfetto.dev/BUILD.gn so I\u0027ve taken inspiration",
+      "revId": "d5f44decdfdc1a0b24936f858adb4025174b799e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

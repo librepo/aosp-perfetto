@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c75aa26_ae85e21d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-14T14:13:42Z",
+      "side": 1,
+      "message": "Why do we need serveit now? infra/perfetto.dev/build.js is going to be blocked until ninja finishes and should not be able to serve, right?\n\n(Also, why didn\u0027t we need it earlier?)",
+      "parentUuid": "174c96e4_fd0af706",
+      "revId": "37fe0cee29a75bc43790353fb852c8f49d0699ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "23ae9bc7_f23049e5",
@@ -117,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3d2ddd_0f5c511b",
+        "filename": "docs/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-14T14:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2755ef47_7012f51a",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 41
+      },
+      "revId": "37fe0cee29a75bc43790353fb852c8f49d0699ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8177b22_909b62b6",
@@ -130,6 +172,30 @@
       "writtenOn": "2022-11-10T21:02:49Z",
       "side": 1,
       "message": "Same thing, I think we could just glob on trace_processor/tables/*.h",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 48
+      },
+      "revId": "37fe0cee29a75bc43790353fb852c8f49d0699ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89e2c5f_44b1ee45",
+        "filename": "docs/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-14T14:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8177b22_909b62b6",
       "range": {
         "startLine": 262,
         "startChar": 0,
@@ -187,6 +253,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5244054_0b226b17",
+        "filename": "docs/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-14T14:13:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b9d28610_698b02c9",
+      "range": {
+        "startLine": 315,
+        "startChar": 20,
+        "endLine": 315,
+        "endChar": 65
+      },
+      "revId": "37fe0cee29a75bc43790353fb852c8f49d0699ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81941114_2a7144fd",
@@ -200,6 +290,30 @@
       "writtenOn": "2022-11-10T21:02:49Z",
       "side": 1,
       "message": "ditto here. I\u0027d \n1) just move this in the one BUILD.gn so all the logic is one place\n2) Use glob for the png files",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "37fe0cee29a75bc43790353fb852c8f49d0699ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "726fe457_fca857cf",
+        "filename": "infra/perfetto.dev/src/assets/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-14T14:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81941114_2a7144fd",
       "range": {
         "startLine": 20,
         "startChar": 6,
