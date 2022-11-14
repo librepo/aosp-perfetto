@@ -189,7 +189,6 @@ class SqliteTable : public sqlite3_vtab {
   struct TableDescriptor {
     SqliteTable::Factory<Context> factory;
     Context context;
-    std::string name;
     sqlite3_module module = {};
   };
 
@@ -213,7 +212,6 @@ class SqliteTable : public sqlite3_vtab {
         new TableDescriptor<Context>());
     desc->context = std::move(ctx);
     desc->factory = GetFactory<TTable, Context>();
-    desc->name = table_name;
     sqlite3_module* module = &desc->module;
     memset(module, 0, sizeof(*module));
 
@@ -222,7 +220,16 @@ class SqliteTable : public sqlite3_vtab {
                         char** pzErr) {
       auto* xdesc = static_cast<TableDescriptor<Context>*>(arg);
       auto table = xdesc->factory(xdb, std::move(xdesc->context));
-      table->name_ = xdesc->name;
+
+      // SQLite guarantees that argv[0] will be the "module" name: this is the
+      // same as |table_name| passed to the Register function.
+      table->module_name_ = argv[0];
+
+      // SQLite guarantees that argv[2] contains the name of the table: for
+      // non-arg taking tables, this will be the same as |table_name| but for
+      // arg-taking tables, this will be the table name as defined by the user
+      // in the CREATE VIRTUAL TABLE call.
+      table->name_ = argv[2];
 
       Schema schema;
       base::Status status = table->Init(argc, argv, &schema);
@@ -338,6 +345,7 @@ class SqliteTable : public sqlite3_vtab {
   }
 
   const Schema& schema() const { return schema_; }
+  const std::string& module_name() const { return module_name_; }
   const std::string& name() const { return name_; }
 
  private:
@@ -357,6 +365,7 @@ class SqliteTable : public sqlite3_vtab {
   SqliteTable(const SqliteTable&) = delete;
   SqliteTable& operator=(const SqliteTable&) = delete;
 
+  std::string module_name_;
   std::string name_;
   Schema schema_;
 
