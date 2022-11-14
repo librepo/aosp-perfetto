@@ -26,6 +26,8 @@ if (enable_perfetto_trace_processor_sqlite) {
       "sql_stats_table.h",
       "sqlite_raw_table.cc",
       "sqlite_raw_table.h",
+      "sqlite_registration_tracker.cc",
+      "sqlite_registration_tracker.h",
       "sqlite_utils.cc",
       "sqlite_utils.h",
       "stats_table.cc",
