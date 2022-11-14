@@ -385,6 +385,25 @@ TEST(BitVectorUnittest, IterateAllBitsClear) {
   }
 }
 
+TEST(BitVectorUnittest, IterateNewSetBitsConst) {
+  BitVector bv;
+  std::vector<uint32_t> set_indices;
+  for (uint32_t i = 0; i < 12345; ++i) {
+    if (i % 7 == 0 || i % 13 == 0) {
+      bv.AppendTrue();
+      set_indices.emplace_back(i);
+    } else {
+      bv.AppendFalse();
+    }
+  }
+
+  uint32_t i = 0;
+  for (auto it = bv.IterateNewSetBits(); it; ++it, ++i) {
+    ASSERT_EQ(it.index(), set_indices[i]);
+  }
+  ASSERT_EQ(i, set_indices.size());
+}
+
 TEST(BitVectorUnittest, IterateSetBitsConst) {
   BitVector bv;
   std::vector<uint32_t> set_indices;

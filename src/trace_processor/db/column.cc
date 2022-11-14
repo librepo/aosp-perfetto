@@ -23,6 +23,16 @@
 namespace perfetto {
 namespace trace_processor {
 
+void FilterInt(const RowMap& in,
+               RowMap* out,
+               const ColumnStorage<uint32_t>& data,
+               uint32_t);
+
+void FilterIntFaster(const ColumnStorageOverlay& in,
+                     RowMap* out,
+                     const ColumnStorage<uint32_t>& data,
+                     uint32_t);
+
 Column::Column(const Column& column,
                Table* table,
                uint32_t col_idx,
@@ -206,6 +216,12 @@ void Column::FilterIntoNumericSlow(FilterOp op,
       };
       FilterIntoNumericWithComparatorSlow<T, is_nullable>(op, rm, fn);
     } else {
+      if (op == FilterOp::kEq) {
+        FilterIntFaster(overlay(), rm, storage<uint32_t>(),
+                        static_cast<uint32_t>(long_value));
+        return;
+      }
+
       auto fn = [long_value](T v) {
         // We static cast here as this code will be compiled even when T ==
         // double as we don't have if constexpr in C++11. In reality the cast is
@@ -234,13 +250,7 @@ void Column::FilterIntoNumericWithComparatorSlow(FilterOp op,
       });
       break;
     case FilterOp::kEq:
-      overlay().FilterInto(rm, [this, &cmp](uint32_t idx) {
-        if (is_nullable) {
-          auto opt_value = storage<base::Optional<T>>().Get(idx);
-          return opt_value && cmp(*opt_value) == 0;
-        }
-        return cmp(storage<T>().Get(idx)) == 0;
-      });
+      PERFETTO_FATAL("Foo");
       break;
     case FilterOp::kGt:
       overlay().FilterInto(rm, [this, &cmp](uint32_t idx) {

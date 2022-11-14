@@ -60,6 +60,8 @@ class ColumnStorage : public ColumnStorageBase {
     return ColumnStorage<T>();
   }
 
+  const std::vector<T>& vector() const { return vector_; }
+
  private:
   std::vector<T> vector_;
 };

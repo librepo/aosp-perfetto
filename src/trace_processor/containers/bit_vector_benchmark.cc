@@ -32,7 +32,7 @@ void BitVectorArgs(benchmark::internal::Benchmark* b) {
   if (IsBenchmarkFunctionalOnly()) {
     set_percentages = std::vector<int>{50};
   } else {
-    set_percentages = std::vector<int>{0, 1, 5, 50, 95, 99, 100};
+    set_percentages = std::vector<int>{0, 1, 5, 25, 50, 75, 95, 99, 100};
   }
 
   for (int percentage : set_percentages) {
@@ -56,7 +56,8 @@ void UpdateSetBitsArgs(benchmark::internal::Benchmark* b) {
   }
 }
 
-BitVector BvWithSizeAndSetPercentage(uint32_t size, uint32_t set_percentage) {
+PERFETTO_NO_INLINE BitVector
+BvWithSizeAndSetPercentage(uint32_t size, uint32_t set_percentage) {
   static constexpr uint32_t kRandomSeed = 29;
   std::minstd_rand0 rnd_engine(kRandomSeed);
 
@@ -69,6 +70,10 @@ BitVector BvWithSizeAndSetPercentage(uint32_t size, uint32_t set_percentage) {
     }
   }
   return bv;
+}
+
+PERFETTO_NO_INLINE std::vector<uint64_t> BvToIv(const BitVector& bv) {
+  return *reinterpret_cast<const std::vector<uint64_t>*>(&bv.blocks_);
 }
 
 }  // namespace
@@ -298,5 +303,176 @@ static void BM_BitVectorSetBitsIterator(benchmark::State& state) {
       benchmark::DoNotOptimize(it.index());
     }
   }
+
+  state.counters["s/bit"] =
+      benchmark::Counter(size, benchmark::Counter::kIsIterationInvariantRate |
+                                   benchmark::Counter::kInvert);
+  state.counters["s/sbit"] = benchmark::Counter(
+      bv.GetNumBitsSet(), benchmark::Counter::kIsIterationInvariantRate |
+                              benchmark::Counter::kInvert);
 }
 BENCHMARK(BM_BitVectorSetBitsIterator)->Apply(BitVectorArgs);
+
+using NewSetBitsIterator =
+    perfetto::trace_processor::internal::NewSetBitsIterator;
+
+static void BM_BitVectorNewSetBitsIterator(benchmark::State& state) {
+  uint32_t size = static_cast<uint32_t>(state.range(0));
+  uint32_t set_percentage = static_cast<uint32_t>(state.range(1));
+
+  BitVector bv = BvWithSizeAndSetPercentage(size, set_percentage);
+  for (auto _ : state) {
+    uint32_t count = 0;
+    for (auto it = NewSetBitsIterator(&bv); it; ++it) {
+      count += it.index();
+      benchmark::DoNotOptimize(count);
+    }
+    benchmark::DoNotOptimize(count);
+  }
+
+  state.counters["s/bit"] =
+      benchmark::Counter(size, benchmark::Counter::kIsIterationInvariantRate |
+                                   benchmark::Counter::kInvert);
+  state.counters["s/sbit"] = benchmark::Counter(
+      bv.GetNumBitsSet(), benchmark::Counter::kIsIterationInvariantRate |
+                              benchmark::Counter::kInvert);
+}
+BENCHMARK(BM_BitVectorNewSetBitsIterator)->Apply(BitVectorArgs);
+
+static void BM_BitVectorNewSetBitsIteratorTest(benchmark::State& state) {
+  uint32_t size = static_cast<uint32_t>(state.range(0));
+  uint32_t set_percentage = static_cast<uint32_t>(state.range(1));
+
+  BitVector bv = BvWithSizeAndSetPercentage(size, set_percentage);
+  for (auto _ : state) {
+    BitVector* bv_ = &bv;
+    std::array<uint32_t, 512> batch_;
+    uint32_t block_idx_ = 0;
+    uint32_t* ptr_ = nullptr;
+    uint32_t* end_ = nullptr;
+
+    uint32_t count = 0;
+
+    while (true) {
+      if (ptr_)
+        ++ptr_;
+      while (ptr_ == end_ && block_idx_ < bv_->blocks_.size()) {
+        ptr_ = &batch_[0];
+        end_ = ptr_;
+
+        const auto& block = bv_->blocks_[block_idx_];
+        block.IndexOfSetBits(block_idx_ * BitVector::Block::kBits, &end_);
+        block_idx_++;
+      }
+
+      if (ptr_ == end_)
+        break;
+      count += *ptr_;
+      benchmark::DoNotOptimize(count);
+    }
+  }
+
+  state.counters["s/bit"] =
+      benchmark::Counter(size, benchmark::Counter::kIsIterationInvariantRate |
+                                   benchmark::Counter::kInvert);
+  state.counters["s/sbit"] = benchmark::Counter(
+      bv.GetNumBitsSet(), benchmark::Counter::kIsIterationInvariantRate |
+                              benchmark::Counter::kInvert);
+}
+BENCHMARK(BM_BitVectorNewSetBitsIteratorTest)->Apply(BitVectorArgs);
+
+static void BM_BitVectorNewSetBitsIteratorInline(benchmark::State& state) {
+  uint32_t size = static_cast<uint32_t>(state.range(0));
+  uint32_t set_percentage = static_cast<uint32_t>(state.range(1));
+
+  BitVector bv = BvWithSizeAndSetPercentage(size, set_percentage);
+  std::vector<uint32_t> batch;
+  batch.resize(512);
+
+  for (auto _ : state) {
+    uint32_t count = 0;
+    for (uint32_t block_idx = 0; block_idx < bv.blocks_.size(); ++block_idx) {
+      uint32_t* ptr = &batch[0];
+      bv.blocks_[block_idx].IndexOfSetBits(block_idx * BitVector::Block::kBits,
+                                           &ptr);
+
+      for (auto it = &batch[0]; it != ptr; ++it) {
+        count += *it;
+        benchmark::DoNotOptimize(count);
+      }
+    }
+  }
+
+  state.counters["s/bit"] =
+      benchmark::Counter(size, benchmark::Counter::kIsIterationInvariantRate |
+                                   benchmark::Counter::kInvert);
+  state.counters["s/sbit"] = benchmark::Counter(
+      bv.GetNumBitsSet(), benchmark::Counter::kIsIterationInvariantRate |
+                              benchmark::Counter::kInvert);
+}
+BENCHMARK(BM_BitVectorNewSetBitsIteratorInline)->Apply(BitVectorArgs);
+
+static void BM_BitVectorNewSetBitsIteratorSol(benchmark::State& state) {
+  uint32_t size = static_cast<uint32_t>(state.range(0));
+  uint32_t set_percentage = static_cast<uint32_t>(state.range(1));
+
+  BitVector bv = BvWithSizeAndSetPercentage(size, set_percentage);
+  std::vector<uint64_t> bv_iv = BvToIv(bv);
+  std::vector<uint32_t> out;
+  out.resize(bv.GetNumBitsSet());
+  for (auto _ : state) {
+    uint32_t count = 0;
+    for (size_t k = 0; k < bv_iv.size(); ++k) {
+      for (uint64_t b = bv_iv[k]; b != 0; b ^= b & -b) {
+        out[count++] = static_cast<uint32_t>(__builtin_ctzll(b));
+      }
+    }
+
+    uint32_t j = 0;
+    for (uint32_t i = 0; i < count; ++i) {
+      j += out[i];
+      benchmark::DoNotOptimize(j);
+    }
+  }
+
+  state.counters["s/bit"] =
+      benchmark::Counter(size, benchmark::Counter::kIsIterationInvariantRate |
+                                   benchmark::Counter::kInvert);
+  state.counters["s/sbit"] = benchmark::Counter(
+      bv.GetNumBitsSet(), benchmark::Counter::kIsIterationInvariantRate |
+                              benchmark::Counter::kInvert);
+}
+BENCHMARK(BM_BitVectorNewSetBitsIteratorSol)->Apply(BitVectorArgs);
+
+static void BM_BitVectorNewSetBitsIteratorBatched(benchmark::State& state) {
+  uint32_t size = static_cast<uint32_t>(state.range(0));
+  uint32_t set_percentage = static_cast<uint32_t>(state.range(1));
+
+  BitVector bv = BvWithSizeAndSetPercentage(size, set_percentage);
+  std::vector<uint64_t> bv_iv = BvToIv(bv);
+  for (auto _ : state) {
+    uint32_t count = 0;
+    std::array<uint32_t, 512> batch;
+    for (size_t i = 0; i < bv_iv.size() / 8; ++i) {
+      uint32_t pos = 0;
+      for (size_t k = 0; k < 8; ++k) {
+        for (uint64_t b = bv_iv[i * 8 + k]; b != 0; b ^= b & -b) {
+          batch[pos++] = static_cast<uint32_t>(__builtin_ctzll(b));
+        }
+      }
+
+      for (uint32_t j = 0; j < pos; ++j) {
+        count += batch[j];
+        benchmark::DoNotOptimize(count);
+      }
+    }
+  }
+
+  state.counters["s/bit"] =
+      benchmark::Counter(size, benchmark::Counter::kIsIterationInvariantRate |
+                                   benchmark::Counter::kInvert);
+  state.counters["s/sbit"] = benchmark::Counter(
+      bv.GetNumBitsSet(), benchmark::Counter::kIsIterationInvariantRate |
+                              benchmark::Counter::kInvert);
+}
+BENCHMARK(BM_BitVectorNewSetBitsIteratorBatched)->Apply(BitVectorArgs);

@@ -23,10 +23,41 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/optional.h"
+#include "perfetto/ext/base/utils.h"
 #include "src/trace_processor/containers/row_map.h"
 
 namespace perfetto {
 namespace trace_processor {
+
+template <typename T, size_t ALIGNMENT_IN_BYTES = 64>
+class AlignedAllocator {
+ private:
+  static_assert(
+      ALIGNMENT_IN_BYTES >= alignof(T),
+      "Beware that types like int have minimum alignment requirements "
+      "or access will result in crashes.");
+
+ public:
+  using value_type = T;
+
+  T* allocate(std::size_t n) {
+    return static_cast<T*>(
+        base::AlignedAlloc(ALIGNMENT_IN_BYTES, n * sizeof(T)));
+  }
+
+  void deallocate(T* ptr, std::size_t) { return base::AlignedFree(ptr); }
+};
+
+template <typename T, size_t TAlign, typename U, size_t UAlign>
+inline bool operator==(const AlignedAllocator<T, TAlign>&,
+                       const AlignedAllocator<U, UAlign>&) noexcept {
+  return TAlign == UAlign;
+}
+template <typename T, size_t TAlign, typename U, size_t UAlign>
+inline bool operator!=(const AlignedAllocator<T, TAlign>& a,
+                       const AlignedAllocator<U, UAlign>& b) noexcept {
+  return !(a == b);
+}
 
 // A data structure which compactly stores a list of possibly nullable data.
 //
@@ -118,11 +149,15 @@ class NullableVector {
     valid_.ShrinkToFit();
   }
 
+  T Deref(uint32_t non_null_idx) const { return data_[non_null_idx]; }
+
   // Returns the size of the NullableVector; this includes any null values.
   uint32_t size() const { return valid_.size(); }
 
   // Returns whether data in this NullableVector is stored densely.
   bool IsDense() const { return mode_ == Mode::kDense; }
+
+  const std::vector<T, AlignedAllocator<T>>& vector() const { return data_; }
 
  private:
   explicit NullableVector(Mode mode) : mode_(mode) {}

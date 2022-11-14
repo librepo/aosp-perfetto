@@ -20,6 +20,7 @@
 #include <stdint.h>
 
 #include <memory>
+#include <numeric>
 #include <vector>
 
 #include "perfetto/base/logging.h"
@@ -105,10 +106,6 @@ class RowMap {
    public:
     IndexVectorIterator(const RowMap* rm) : rm_(rm) {}
 
-    void Next() { ++ordinal_; }
-
-    operator bool() const { return ordinal_ < rm_->index_vector_.size(); }
-
     uint32_t index() const { return rm_->index_vector_[ordinal_]; }
 
     uint32_t ordinal() const { return ordinal_; }
@@ -136,8 +133,8 @@ class RowMap {
           range_it_.reset(new RangeIterator(rm));
           break;
         case Mode::kBitVector:
-          set_bits_it_.reset(
-              new BitVector::SetBitsIterator(rm->bit_vector_.IterateSetBits()));
+          set_bits_it_.reset(new BitVector::NewSetBitsIterator(
+              rm->bit_vector_.IterateNewSetBits()));
           break;
         case Mode::kIndexVector:
           iv_it_.reset(new IndexVectorIterator(rm));
@@ -155,7 +152,7 @@ class RowMap {
           range_it_->Next();
           break;
         case Mode::kBitVector:
-          set_bits_it_->Next();
+          ++(*set_bits_it_);
           break;
         case Mode::kIndexVector:
           iv_it_->Next();
@@ -169,7 +166,7 @@ class RowMap {
         case Mode::kRange:
           return *range_it_;
         case Mode::kBitVector:
-          return *set_bits_it_;
+          return !!*set_bits_it_;
         case Mode::kIndexVector:
           return *iv_it_;
       }
@@ -209,7 +206,7 @@ class RowMap {
     // Only one of the below will be non-null depending on the mode of the
     // RowMap.
     std::unique_ptr<RangeIterator> range_it_;
-    std::unique_ptr<BitVector::SetBitsIterator> set_bits_it_;
+    std::unique_ptr<BitVector::NewSetBitsIterator> set_bits_it_;
     std::unique_ptr<IndexVectorIterator> iv_it_;
 
     const RowMap* rm_ = nullptr;
@@ -220,6 +217,12 @@ class RowMap {
   enum class OptimizeFor {
     kMemory,
     kLookupSpeed,
+  };
+
+  enum class Mode {
+    kRange,
+    kBitVector,
+    kIndexVector,
   };
 
   // Creates an empty RowMap.
@@ -497,11 +500,6 @@ class RowMap {
   bool IsRange() const { return mode_ == Mode::kRange; }
 
  private:
-  enum class Mode {
-    kRange,
-    kBitVector,
-    kIndexVector,
-  };
   // TODO(lalitm): remove this when the coupling between RowMap and
   // ColumnStorage Selector is broken (after filtering is moved out of here).
   friend class ColumnStorageOverlay;

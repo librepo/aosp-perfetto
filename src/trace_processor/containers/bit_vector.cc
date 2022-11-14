@@ -96,6 +96,10 @@ BitVector::SetBitsIterator BitVector::IterateSetBits() const {
   return SetBitsIterator(this);
 }
 
+BitVector::NewSetBitsIterator BitVector::IterateNewSetBits() const {
+  return NewSetBitsIterator(this);
+}
+
 void BitVector::UpdateSetBits(const BitVector& update) {
   static_assert(sizeof(Block) == Block::kWords * sizeof(uint64_t),
                 "Block must just consist of words.");
