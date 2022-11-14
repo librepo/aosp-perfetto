@@ -16,9 +16,11 @@
 
 import * as m from 'mithril';
 
+import {assertExists} from '../base/logging';
 import {sqliteString} from '../base/string_utils';
 import {Actions} from '../common/actions';
 import {COUNT_AGGREGATION} from '../common/empty_state';
+import {Engine} from '../common/engine';
 import {ColumnType} from '../common/query_result';
 import {
   Area,
@@ -27,9 +29,6 @@ import {
   SortDirection,
 } from '../common/state';
 import {fromNs, timeToCode} from '../common/time';
-import {
-  PivotTableReduxController,
-} from '../controller/pivot_table_redux_controller';
 
 import {globals} from './globals';
 import {fullscreenModalContainer, ModalDefinition} from './modal';
@@ -98,6 +97,62 @@ function readableColumnName(column: TableColumn) {
   }
 }
 
+function getCurrentEngine(): Engine {
+  const config = assertExists(globals.getCurrentEngine());
+  return assertExists(globals.engines.get(config.id));
+}
+
+function goToDetails(filters: DrillFilter[], area?: Area) {
+  const queryFilters = filters.map(renderDrillFilter);
+  if (area !== undefined) {
+    queryFilters.push(areaFilter(area));
+  }
+  const query = `
+    select slice.* from slice
+    left join thread_track on slice.track_id = thread_track.id
+    left join thread using (utid)
+    left join process using (upid)
+    where ${queryFilters.join(' and \n')}
+  `;
+
+  const state = globals.state.nonSerializableState.pivotTableRedux;
+  // TODO(ddrone): use this flag to show the spinning loading indicator by the
+  // row for which details are requested.
+  state.loadingDetails = true;
+
+  (async () => {
+    const engine = getCurrentEngine();
+    const results = await engine.query(query);
+    const columns = results.columns();
+    state.detailsQueryResults = [];
+
+    for (let it = results.iter({}); it.valid(); it.next()) {
+      const row: ColumnType[] = [];
+      for (const column of columns) {
+        row.push(it.get(column));
+      }
+      state.detailsQueryResults.push(row);
+    }
+
+    state.loadingDetails = false;
+    state.view = 'Details';
+  })();
+}
+
+export interface PivotTableDetailsAttrs {
+  rows: ColumnType[][];
+}
+
+export class PivotTableDetails implements
+    m.ClassComponent<PivotTableDetailsAttrs> {
+  view(vnode: m.Vnode<PivotTableDetailsAttrs>): m.Child {
+    return m(
+        'table',
+        vnode.attrs.rows.map(
+            (row) => m('tr', row.map((cell) => m('td', cell)))));
+  }
+}
+
 export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
   get pivotState() {
     return globals.state.nonSerializableState.pivotTableRedux;
@@ -120,24 +175,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
           {
             title: 'All corresponding slices',
             onclick: () => {
-              const queryFilters = filters.map(renderDrillFilter);
-              if (this.constrainToArea) {
-                queryFilters.push(areaFilter(area));
-              }
-              const query = `
-                select slice.* from slice
-                left join thread_track on slice.track_id = thread_track.id
-                left join thread using (utid)
-                left join process using (upid)
-                where ${queryFilters.join(' and \n')}
-              `;
-              // TODO(ddrone): the UI of running query as if it was a canned or
-              // custom query is a temporary one, replace with a proper UI.
-              globals.dispatch(Actions.executeQuery({
-                queryId: `pivot_table_details_${
-                    PivotTableReduxController.detailsCount++}`,
-                query,
-              }));
+              goToDetails(filters, this.constrainToArea ? area : undefined);
             },
           },
           m('i.material-icons', 'arrow_right')));
@@ -503,7 +541,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
     ];
   }
 
-  renderResultsTable(attrs: PivotTableReduxAttrs) {
+  renderOverviewTable(attrs: PivotTableReduxAttrs) {
     const state = globals.state.nonSerializableState.pivotTableRedux;
     if (state.queryResult === null) {
       return m('div', 'Loading...');
@@ -603,6 +641,12 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
       fullscreenModalContainer.updateVdom(this.renderModal());
     }
 
-    return m('.pivot-table-redux', this.renderResultsTable(attrs));
+    const state = globals.state.nonSerializableState.pivotTableRedux;
+    switch (state.view) {
+      case 'Details':
+        return m(PivotTableDetails, {rows: state.detailsQueryResults});
+      case 'Overview':
+        return m('.pivot-table-redux', this.renderOverviewTable(attrs));
+    }
   }
 }
