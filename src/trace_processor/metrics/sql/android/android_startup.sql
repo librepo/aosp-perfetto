@@ -289,6 +289,10 @@ SELECT
         ORDER BY slice_name
       )
     ),
+    'slice_blocking_binder_transition', (
+      SELECT DISTINCT RepeatedField(slice.name)
+      FROM PROCESS_BLOCK_LAUNCH_AND_SLICE(launches.id, 'binder transaction', 20e6) slice
+    ),
     'system_state', AndroidStartupMetric_SystemState(
       'dex2oat_running',
         DUR_OF_PROCESS_RUNNING_CONCURRENT_TO_LAUNCH(launches.id, '*dex2oat64') > 0,
@@ -414,8 +418,14 @@ SELECT
 
         UNION ALL
         SELECT 'No baseline or cloud profiles'
-        Where MISSING_BASELINE_PROFILE_FOR_LAUNCH(launches.id, launches.package)
+        WHERE MISSING_BASELINE_PROFILE_FOR_LAUNCH(launches.id, launches.package)
 
+	UNION ALL
+	SELECT 'launch binder transactions blocked'
+	WHERE (
+	  SELECT COUNT(1)
+          FROM PROCESS_BLOCK_LAUNCH_AND_SLICE(launches.id, 'binder transaction', 20e6)
+        ) > 0
       )
     )
   ) as startup

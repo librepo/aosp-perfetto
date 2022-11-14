@@ -1519,7 +1519,7 @@ message AndroidStartupMetric {
     optional int64 dex2oat_dur_ns = 7;
   }
 
-  // Next id: 18
+  // Next id: 19
   message Startup {
     // Random id uniquely identifying an app startup in this trace.
     optional uint32 startup_id = 1;
@@ -1576,6 +1576,9 @@ message AndroidStartupMetric {
     // startup. This is useful for getting context about why a startup might
     // be slow beyond just what the app is doing.
     optional SystemState system_state = 15;
+
+    // A Listed identified slices that blocks binder transaction.
+    repeated string slice_blocking_binder_transition = 18;
 
     // A list of identified potential causes for slow startup.
     // Optional.
