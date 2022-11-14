@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b1de42f_ca360e49",
+        "filename": "protos/perfetto/trace/track_event/chrome_mojo_event_info.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-11-14T16:37:37Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 50,
+        "startChar": 24,
+        "endLine": 50,
+        "endChar": 25
+      },
+      "revId": "17a74e51bc818d029c40ab2c5616524d9fa2be1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
