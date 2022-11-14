@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b685ad_6aa90f0e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-14T16:59:53Z",
+      "side": 1,
+      "message": "I\u0027m more confused by process.arg_set_id ever equally a slice.arg_set_id so I\u0027m unsure when that would work and just wanted to play with a trace to understand the trace structure.\n\nA package_list always being there could make sense.\n\nFor example there is no package_list in your diff test so its unclear to me how it joins or gives data to the result.\n\nHaving a trace to play with would be nice.",
+      "parentUuid": "539bc559_47c2be77",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "45c44c8d2d5bc634ea87ee0016341b5d20285488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b3ec274f_debed03c",
