@@ -26,7 +26,7 @@
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 // The include order matters on these three Windows header groups.
-#include <Windows.h>
+#include <windows.h>
 
 #include <WS2tcpip.h>
 #include <WinSock2.h>

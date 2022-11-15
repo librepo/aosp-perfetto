@@ -34,7 +34,7 @@
 #include "test/gtest_and_gmock.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
-#include <Windows.h>  // For CreateFile().
+#include <windows.h>  // For CreateFile().
 #endif
 
 // Deliberately not pulling any non-public perfetto header to spot accidental
