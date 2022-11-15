@@ -25,6 +25,7 @@ import {CounterDetailsPanel} from './counter_panel';
 import {CpuProfileDetailsPanel} from './cpu_profile_panel';
 import {DEFAULT_DETAILS_CONTENT_HEIGHT} from './css_constants';
 import {DragGestureHandler} from './drag_gesture_handler';
+import {favoriteSlicesFlag, FavoriteSlicesPanel} from './favorite_slices_panel';
 import {FlamegraphDetailsPanel} from './flamegraph_panel';
 import {
   FlowEventsAreaSelectedPanel,
@@ -34,6 +35,7 @@ import {globals} from './globals';
 import {LogPanel} from './logs_panel';
 import {NotesEditorPanel} from './notes_panel';
 import {AnyAttrsVnode, PanelContainer} from './panel_container';
+import {PivotTableDetailsPanel} from './pivot_table_details';
 import {PivotTableRedux} from './pivot_table_redux';
 import {QueryTable} from './query_table';
 import {SliceDetailsPanel} from './slice_details_panel';
@@ -359,6 +361,33 @@ export class DetailsPanel implements m.ClassComponent {
         key: 'selected_flows',
         name: 'Flow Events',
         vnode: m(FlowEventsAreaSelectedPanel, {key: 'flow_events_area'}),
+      });
+    }
+
+    if (favoriteSlicesFlag.get() &&
+        globals.state.nonSerializableState.favoriteSlicesState.tableData.rows
+                .length > 0) {
+      detailsPanels.push({
+        key: 'favorite_slices',
+        name: 'Favorite slices',
+        vnode: m(FavoriteSlicesPanel, {key: 'favorite_slices_panel'}),
+      });
+    }
+
+    const pivotTableDetails =
+        globals.state.nonSerializableState.detailsQueryResults;
+    for (let i = 0; i < pivotTableDetails.length; i++) {
+      if (pivotTableDetails[i].data.rows.length === 0) {
+        // No rows means the data is loading, skip the panel for now.
+        // Pivot table is going to display loading indicator in the meantime.
+        continue;
+      }
+      detailsPanels.push({
+        key: `pivot_table_details_${i}`,
+        name: 'Pivot table details',
+        vnode:
+            m(PivotTableDetailsPanel,
+              {key: `pivot_table_details_panel_${i}`, index: i}),
       });
     }
 
