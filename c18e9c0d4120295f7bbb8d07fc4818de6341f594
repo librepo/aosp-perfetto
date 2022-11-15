@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8237c11f_9cccdc65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-15T13:01:59Z",
+      "side": 1,
+      "message": "I will prioritise landing the linked patch — (and happy for you to take over this or future patches in the critical path).\n\nIn general, I do want us to focus on reusability and clean APIs and I do not want us to invest time in non-scalable solutions.",
+      "parentUuid": "6c23496f_494669e9",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "c18e9c0d4120295f7bbb8d07fc4818de6341f594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98b03bd4_034a24b8",
         "filename": "ui/src/frontend/pivot_table_details.ts",
         "patchSetId": 8
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I agree this is a good idea in general; I think the better way to go about this would be in a follow-up with a new use case of favourite slices that I can tackle next. That way, instead of trying to come up with the right API surface in advance I can separate the surface based on a particular use case instead.\n\n(The aggregated pivot table could theoretically be another one, but I think it\u0027s too specialized/complex at the moment. Pivot table details and favorite slices have way more in common being just \"a list of slices\")",
       "parentUuid": "98b03bd4_034a24b8",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "c18e9c0d4120295f7bbb8d07fc4818de6341f594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22daeadb_80ae5b25",
+        "filename": "ui/src/frontend/pivot_table_details.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-15T13:01:59Z",
+      "side": 1,
+      "message": "Let\u0027s avoid the unnecessary churn and do the right thing from the beginning.",
+      "parentUuid": "95092203_a75f56a2",
       "range": {
         "startLine": 74,
         "startChar": 0,
