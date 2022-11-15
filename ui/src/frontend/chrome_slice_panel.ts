@@ -19,6 +19,8 @@ import {Actions} from '../common/actions';
 import {Arg, ArgsTree, isArgTreeArray, isArgTreeMap} from '../common/arg_types';
 import {timeToCode} from '../common/time';
 
+import {SliceFavoriteButton} from './favorite_slice_button';
+import {favoriteSlicesFlag} from './favorite_slices_panel';
 import {FlowPoint, globals, SliceDetails} from './globals';
 import {PanelSize} from './panel';
 import {PopupMenuButton, PopupMenuItem} from './popup_menu';
@@ -168,7 +170,7 @@ export class ChromeSliceDetailsPanel extends SlicePanel {
   view() {
     const sliceInfo = globals.sliceDetails;
     if (sliceInfo.ts !== undefined && sliceInfo.dur !== undefined &&
-        sliceInfo.name !== undefined) {
+        sliceInfo.name !== undefined && sliceInfo.id !== undefined) {
       const defaultBuilder = new TableBuilder();
       defaultBuilder.add('Name', sliceInfo.name);
       defaultBuilder.add(
@@ -249,7 +251,11 @@ export class ChromeSliceDetailsPanel extends SlicePanel {
 
       return m(
           '.details-panel',
-          m('.details-panel-heading', m('h2', `Slice Details`)),
+          m('.details-panel-heading',
+            favoriteSlicesFlag.get() ?
+                m(SliceFavoriteButton, {id: sliceInfo.id}) :
+                null,
+            m('h2', `Slice Details`)),
           m('.details-table-multicolumn', [
             this.renderTable(defaultBuilder, '.half-width-panel'),
             this.renderTables(rightPanel, '.half-width-panel'),
