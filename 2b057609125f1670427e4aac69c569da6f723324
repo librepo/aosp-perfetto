@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "659c4c5a_606bb5d7",
+        "filename": "src/trace_processor/tables/trace_proto_tables.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-15T12:51:49Z",
+      "side": 1,
+      "message": "It depends on how we want to show it in pprof.\n\nIf we want to make it a sample label (https://github.com/google/pprof/blob/main/proto/profile.proto#L117), it makes sense to keep the field path and the annotation concepts separate.\n\nIf we want to put it into pprof path, it could be a part of the path here, too. But then we need to be careful with two things:\n- The order of annotations becomes important (#track_event -\u003e #cat: C -\u003e #name: A !\u003d #trace_event -\u003e #name: A -\u003e #cat: C)\n- If we want to aggregate over all field occurrences regardless of the annotations, what would the query look like? For example, if I want to see the data for #track_event -\u003e #flow_ids over all categories.",
+      "parentUuid": "940154b2_1417308b",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "2b057609125f1670427e4aac69c569da6f723324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd63e02e_1ed6f764",
         "filename": "src/trace_processor/tables/trace_proto_tables.h",
         "patchSetId": 5
