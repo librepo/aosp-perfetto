@@ -13,12 +13,15 @@
 // limitations under the License.
 
 import {RecordConfig} from '../controller/record_config_types';
+import {DrillFilter} from '../frontend/pivot_table_redux';
 import {
   Aggregation,
   PivotTree,
   RegularColumn,
   TableColumn,
 } from '../frontend/pivot_table_redux_types';
+
+import {ColumnType} from './query_result';
 
 /**
  * A plain js object, holding objects of type |Class| keyed by string id.
@@ -427,6 +430,31 @@ export interface PivotTableReduxAreaState {
 
 export type SortDirection = 'DESC'|'ASC';
 
+export type PivotTableMode = 'Overview'|'Details';
+
+// Data structure containing a result of SQL query.
+export interface TableData {
+  // Names of the columns
+  columns: string[];
+
+  // Result of the query, represented as an array of rows.
+  rows: ColumnType[][];
+}
+
+export interface PivotTableDetailsState {
+  // Filters used for the details view
+  filters: DrillFilter[];
+
+  // Area constraint for the details view (if absent, details are not limited to
+  // any area).
+  area?: Area;
+
+  data: TableData;
+
+  // Argument names to be queried in addition to base columns.
+  argNames: string[];
+}
+
 export interface PivotTableReduxState {
   // Currently selected area, if null, pivot table is not going to be visible.
   selectionArea?: PivotTableReduxAreaState;
@@ -459,6 +487,9 @@ export interface PivotTableReduxState {
 
   // Argument names in the current trace, used for autocompletion purposes.
   argumentNames: string[];
+
+  // Current mode of pivot table bottom panel
+  mode: PivotTableMode;
 }
 
 export interface LoadedConfigNone {
@@ -477,8 +508,16 @@ export interface LoadedConfigNamed {
 export type LoadedConfig =
     LoadedConfigNone|LoadedConfigAutomatic|LoadedConfigNamed;
 
+export interface FavoriteSlicesState {
+  sliceIds: number[];
+  tableData: TableData;
+  argNames: string[];
+}
+
 export interface NonSerializableState {
   pivotTableRedux: PivotTableReduxState;
+  detailsQueryResults: PivotTableDetailsState[];
+  favoriteSlicesState: FavoriteSlicesState;
 }
 
 export interface LogFilteringCriteria {

@@ -16,9 +16,8 @@
 
 import * as m from 'mithril';
 
-import {sqliteString} from '../base/string_utils';
 import {Actions} from '../common/actions';
-import {COUNT_AGGREGATION} from '../common/empty_state';
+import {COUNT_AGGREGATION, emptyTableData} from '../common/empty_state';
 import {ColumnType} from '../common/query_result';
 import {
   Area,
@@ -27,19 +26,15 @@ import {
   SortDirection,
 } from '../common/state';
 import {fromNs, timeToCode} from '../common/time';
-import {
-  PivotTableReduxController,
-} from '../controller/pivot_table_redux_controller';
 
 import {globals} from './globals';
 import {fullscreenModalContainer, ModalDefinition} from './modal';
 import {Panel} from './panel';
 import {AnyAttrsVnode} from './panel_container';
+import {refreshDetailsView} from './pivot_table_details';
 import {ArgumentPopup} from './pivot_table_redux_argument_popup';
 import {
   aggregationIndex,
-  areaFilter,
-  extractArgumentExpression,
   sliceAggregationColumns,
   tables,
 } from './pivot_table_redux_query_generator';
@@ -64,29 +59,9 @@ interface PivotTableReduxAttrs {
   selectionArea: PivotTableReduxAreaState;
 }
 
-interface DrillFilter {
+export interface DrillFilter {
   column: TableColumn;
   value: ColumnType;
-}
-
-function drillFilterColumnName(column: TableColumn): string {
-  switch (column.kind) {
-    case 'argument':
-      return extractArgumentExpression(column.argument, 'slice');
-    case 'regular':
-      return `${column.table}.${column.column}`;
-  }
-}
-
-// Convert DrillFilter to SQL condition to be used in WHERE clause.
-function renderDrillFilter(filter: DrillFilter): string {
-  const column = drillFilterColumnName(filter.column);
-  if (filter.value === null) {
-    return `${column} IS NULL`;
-  } else if (typeof filter.value === 'number') {
-    return `${column} = ${filter.value}`;
-  }
-  return `${column} = ${sqliteString(filter.value)}`;
 }
 
 function readableColumnName(column: TableColumn) {
@@ -99,12 +74,11 @@ function readableColumnName(column: TableColumn) {
 }
 
 export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
+  pendingDetailsRowId: Set<number> = new Set();
+  currentRowId = 0;
+
   get pivotState() {
     return globals.state.nonSerializableState.pivotTableRedux;
-  }
-  get selectedAggregations() {
-    return globals.state.nonSerializableState.pivotTableRedux
-        .selectedAggregations;
   }
 
   get constrainToArea() {
@@ -113,31 +87,31 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
 
   renderCanvas(): void {}
 
-  renderDrillDownCell(area: Area, filters: DrillFilter[]) {
+  renderDrillDownCell(area: Area, filters: DrillFilter[], rowId: number) {
+    if (this.pendingDetailsRowId.has(rowId)) {
+      return m('td.pending');
+    }
+
     return m(
         'td',
         m('button',
           {
             title: 'All corresponding slices',
             onclick: () => {
-              const queryFilters = filters.map(renderDrillFilter);
-              if (this.constrainToArea) {
-                queryFilters.push(areaFilter(area));
-              }
-              const query = `
-                select slice.* from slice
-                left join thread_track on slice.track_id = thread_track.id
-                left join thread using (utid)
-                left join process using (upid)
-                where ${queryFilters.join(' and \n')}
-              `;
-              // TODO(ddrone): the UI of running query as if it was a canned or
-              // custom query is a temporary one, replace with a proper UI.
-              globals.dispatch(Actions.executeQuery({
-                queryId: `pivot_table_details_${
-                    PivotTableReduxController.detailsCount++}`,
-                query,
-              }));
+              const detailsState =
+                  globals.state.nonSerializableState.detailsQueryResults;
+              const nextIndex = detailsState.length;
+              detailsState.push({
+                data: emptyTableData(),
+                argNames: [],
+                filters: filters,
+                area: this.constrainToArea ? area : undefined,
+              });
+              this.pendingDetailsRowId.add(rowId);
+              refreshDetailsView(nextIndex).then(() => {
+                this.pendingDetailsRowId.delete(rowId);
+              });
+              globals.rafScheduler.scheduleFullRedraw();
             },
           },
           m('i.material-icons', 'arrow_right')));
@@ -145,7 +119,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
 
   renderSectionRow(
       area: Area, path: PathItem[], tree: PivotTree,
-      result: PivotTableReduxResult): m.Vnode {
+      result: PivotTableReduxResult, rowId: number): m.Vnode {
     const renderedCells = [];
     for (let j = 0; j + 1 < path.length; j++) {
       renderedCells.push(m('td', m('span.indent', ' '), `${path[j].nextKey}`));
@@ -181,7 +155,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
       });
     }
 
-    renderedCells.push(this.renderDrillDownCell(area, drillFilters));
+    renderedCells.push(this.renderDrillDownCell(area, drillFilters, rowId));
     return m('tr', renderedCells);
   }
 
@@ -199,14 +173,14 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
       area: Area, path: PathItem[], tree: PivotTree,
       result: PivotTableReduxResult, sink: m.Vnode[]) {
     if (tree.isCollapsed) {
-      sink.push(this.renderSectionRow(area, path, tree, result));
+      sink.push(this.renderSectionRow(area, path, tree, result, sink.length));
       return;
     }
     if (tree.children.size > 0) {
       // Avoid rendering the intermediate results row for the root of tree
       // and in case there's only one child subtree.
       if (!tree.isCollapsed && path.length > 0 && tree.children.size !== 1) {
-        sink.push(this.renderSectionRow(area, path, tree, result));
+        sink.push(this.renderSectionRow(area, path, tree, result, sink.length));
       }
       for (const [key, childTree] of tree.children.entries()) {
         path.push({tree: childTree, nextKey: key});
@@ -219,7 +193,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
     // Avoid rendering the intermediate results row if it has only one leaf
     // row.
     if (!tree.isCollapsed && path.length > 0 && tree.rows.length > 1) {
-      sink.push(this.renderSectionRow(area, path, tree, result));
+      sink.push(this.renderSectionRow(area, path, tree, result, sink.length));
     }
     for (const row of tree.rows) {
       const renderedCells = [];
@@ -242,7 +216,8 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
         renderedCells.push(m('td', renderedValue));
       }
 
-      renderedCells.push(this.renderDrillDownCell(area, drillFilters));
+      renderedCells.push(
+          this.renderDrillDownCell(area, drillFilters, sink.length));
       sink.push(m('tr', renderedCells));
     }
   }
@@ -503,7 +478,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
     ];
   }
 
-  renderResultsTable(attrs: PivotTableReduxAttrs) {
+  renderOverviewTable(attrs: PivotTableReduxAttrs) {
     const state = globals.state.nonSerializableState.pivotTableRedux;
     if (state.queryResult === null) {
       return m('div', 'Loading...');
@@ -603,6 +578,6 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
       fullscreenModalContainer.updateVdom(this.renderModal());
     }
 
-    return m('.pivot-table-redux', this.renderResultsTable(attrs));
+    return m('.pivot-table-redux', this.renderOverviewTable(attrs));
   }
 }
