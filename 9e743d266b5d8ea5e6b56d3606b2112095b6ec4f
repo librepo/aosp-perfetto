@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a586df_36a9e5dd",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T17:44:21Z",
+      "side": 1,
+      "message": "Can we:\na) have a bit better name describing the contents of a string (is it a package name? or something else)\nb) improve the comment to better reflect.",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 44
+      },
+      "revId": "9e743d266b5d8ea5e6b56d3606b2112095b6ec4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519c5268_47719f1b",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T17:44:21Z",
+      "side": 1,
+      "message": "nit: newline before this.",
+      "range": {
+        "startLine": 292,
+        "startChar": 27,
+        "endLine": 292,
+        "endChar": 56
+      },
+      "revId": "9e743d266b5d8ea5e6b56d3606b2112095b6ec4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0814c88_c460a40c",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T17:44:21Z",
+      "side": 1,
+      "message": "It took me longer than I liked to verify this was correct but yup this works. Nice!",
+      "range": {
+        "startLine": 295,
+        "startChar": 14,
+        "endLine": 296,
+        "endChar": 71
+      },
+      "revId": "9e743d266b5d8ea5e6b56d3606b2112095b6ec4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea537422_3f3d8fbb",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T17:44:21Z",
+      "side": 1,
+      "message": "This needs a better message.",
+      "range": {
+        "startLine": 425,
+        "startChar": 10,
+        "endLine": 426,
+        "endChar": 29
+      },
+      "revId": "9e743d266b5d8ea5e6b56d3606b2112095b6ec4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb2be926_6a2d0022",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T17:44:21Z",
+      "side": 1,
+      "message": "nit: spaces not tabs. Also please try and reuse the logic above - maybe make it into a function?",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 0
+      },
+      "revId": "9e743d266b5d8ea5e6b56d3606b2112095b6ec4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
