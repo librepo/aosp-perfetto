@@ -247,6 +247,11 @@ additional_args = {
         ('min_sdk_version', 'S'),
         ('shared_libs', {'liblog'}),
         ('export_include_dirs', {'include', buildflags_dir}),
+        ('override_targets', {
+          'windows': {
+            'enabled': 'true'
+          },
+        }),
     ],
     'perfetto_trace_protos': [
         ('apex_available', {
@@ -512,6 +517,7 @@ class Module(object):
     self.test_suites = set()
     self.test_config = None
     self.stubs = {}
+    self.override_targets = dict()
 
   def to_string(self, output):
     if self.comment:
@@ -555,6 +561,8 @@ class Module(object):
     target_out = []
     self._output_field(target_out, 'android')
     self._output_field(target_out, 'host')
+    for (target_name, target_dict) in self.override_targets.items():
+      write_blueprint_key_value(target_out, target_name, target_dict, True)
     if target_out:
       output.append('    target: {')
       for line in target_out:
