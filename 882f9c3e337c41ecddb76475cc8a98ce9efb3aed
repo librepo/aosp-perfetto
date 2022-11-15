@@ -22,6 +22,30 @@
       },
       "revId": "882f9c3e337c41ecddb76475cc8a98ce9efb3aed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29c44357_eacdd0be",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-11-15T03:06:26Z",
+      "side": 1,
+      "message": "Updated the CL, according to https://b.corp.google.com/issues/254657154#comment5, parallel launching slices is already handled by the introduction of the ids.",
+      "parentUuid": "d31a5f06_3637756a",
+      "range": {
+        "startLine": 291,
+        "startChar": 6,
+        "endLine": 296,
+        "endChar": 6
+      },
+      "revId": "882f9c3e337c41ecddb76475cc8a98ce9efb3aed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
