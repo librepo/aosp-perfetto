@@ -168,6 +168,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "64b8eaca_9ad7f9b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-15T11:21:19Z",
+      "side": 1,
+      "message": "Yes, looks like they are not related.\nI need to get |package_name| and |version_code| for each arg. I wanted to get it from the |package_list| table. And I thought that |package_list| table can be joined with |args| table via |process| table. \n\nWe can skip it for now and select only args (without |package_name| and |version_code|), because currently we are not going to support multiple chrome versions anyway.",
+      "parentUuid": "0e397d83_8717c30f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "45c44c8d2d5bc634ea87ee0016341b5d20285488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b3ec274f_debed03c",
