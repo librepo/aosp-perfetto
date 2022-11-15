@@ -1556,11 +1556,20 @@ perfetto_filegroup(
     ],
 )
 
+# GN target: //src/trace_processor/stdlib/power:power
+perfetto_filegroup(
+    name = "src_trace_processor_stdlib_power_power",
+    srcs = [
+        "src/trace_processor/stdlib/power/cpu_powerups.sql",
+    ],
+)
+
 perfetto_cc_amalgamated_sql(
     name = "src_trace_processor_stdlib_gen_amalgamated_stdlib",
     deps = [
         ":src_trace_processor_stdlib_android_android",
         ":src_trace_processor_stdlib_experimental_experimental",
+        ":src_trace_processor_stdlib_power_power",
     ],
     outs = [
         "src/trace_processor/stdlib/amalgamated_stdlib.h",
