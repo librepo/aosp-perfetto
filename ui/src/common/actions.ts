@@ -1137,6 +1137,11 @@ export const StateActions = {
   updateTextEntry(state: StateDraft, args: {textEntry: string}) {
     state.logFilteringCriteria.textEntry = args.textEntry;
   },
+
+  flipCollapseByTextEntry(state: StateDraft, _: {}) {
+    state.logFilteringCriteria.isCollapsedByTextEntry =
+        !state.logFilteringCriteria.isCollapsedByTextEntry;
+  },
 };
 
 // Move element at `from` index to `direction` of `to` element.

@@ -163,6 +163,7 @@ export function createEmptyState(): State {
       minimumLevel: 2,
       tags: [],
       textEntry: '',
+      isCollapsedByTextEntry: true,
     },
   };
 }
