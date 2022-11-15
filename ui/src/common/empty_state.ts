@@ -27,6 +27,7 @@ import {
   NonSerializableState,
   State,
   STATE_VERSION,
+  TableData,
 } from './state';
 
 const AUTOLOAD_STARTED_CONFIG_FLAG = featureFlags.register({
@@ -55,6 +56,10 @@ export const COUNT_AGGREGATION: Aggregation = {
   column: {kind: 'regular', table: '', column: ''},
 };
 
+function emptyTableData(): TableData {
+  return {columns: [], rows: []};
+}
+
 export function createEmptyNonSerializableState(): NonSerializableState {
   return {
     pivotTableRedux: {
@@ -79,7 +84,11 @@ export function createEmptyNonSerializableState(): NonSerializableState {
         column: {kind: 'regular', table: 'slice', column: 'dur'},
         order: 'DESC',
       },
+      mode: 'Overview',
+      detailsQueryResults: {argNames: [], data: emptyTableData(), filters: []},
     },
+    favoriteSlicesState:
+        {sliceIds: [], tableData: emptyTableData(), argNames: []},
   };
 }
 
