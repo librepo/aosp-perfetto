@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3334a160_34c3bfd3",
+        "filename": "src/trace_processor/tables/trace_proto_tables.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T17:21:55Z",
+      "side": 1,
+      "message": "Yeah this seems like the args table would be a good fit (especially as you will not need to reimplement interning etc)",
+      "parentUuid": "cd7d08d2_52643f2e",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "2b057609125f1670427e4aac69c569da6f723324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd63e02e_1ed6f764",
         "filename": "src/trace_processor/tables/trace_proto_tables.h",
         "patchSetId": 5
