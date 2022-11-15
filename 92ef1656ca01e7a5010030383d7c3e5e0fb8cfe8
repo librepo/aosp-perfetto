@@ -16,6 +16,24 @@
       "message": "I did something very simple to figure out set_id. This wouldn\u0027t be valid if we have multiple ContentAnalyzerModule trying to write annotation.\nDo you think it\u0027s worth moving some logic to TraceProcessorContext to guaranty unique ids?",
       "revId": "92ef1656ca01e7a5010030383d7c3e5e0fb8cfe8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29591ab8_96b1be4d",
+        "filename": "src/trace_processor/importers/proto/content_analyzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-15T11:26:19Z",
+      "side": 1,
+      "message": "You could look at the most recent row in `experimental_proto_annotation` and +1 which would be slightly more robust. `args` keeps a map for this iirc https://source.corp.google.com/android/external/perfetto/src/trace_processor/importers/common/args_tracker.h;l\u003d186 (which also allows for deduping which is nice)",
+      "parentUuid": "a51a1667_6d9dd3a3",
+      "revId": "92ef1656ca01e7a5010030383d7c3e5e0fb8cfe8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

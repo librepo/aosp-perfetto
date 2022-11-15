@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef36e38_68a2b4a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-15T11:26:19Z",
+      "side": 1,
+      "message": "Could you expand the commit message a bit, I was a bit confused initially, I think this is doing two things:\n1. Adding an ignore list to `SizeProfileComputer`\n2. parsing annotations somehow?",
+      "revId": "6e5b0b1f99ae0aeb5cb110eb01800960417eb891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d2bd0e9_675922ee",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-15T11:26:19Z",
+      "side": 1,
+      "message": "Might want to flip the default in a separate CL in case we need to revert that fro some regression, don\u0027t want to have revert all the code changes.\n\nAlso on that note: what is the memory impact of this flag?",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 42
+      },
+      "revId": "6e5b0b1f99ae0aeb5cb110eb01800960417eb891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6e2bb2_3af69c1a",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-15T11:26:19Z",
+      "side": 1,
+      "message": "Probably we should avoid adding this to `storage_minimal` (see https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1373719#c6). Same for `statsd_module` but that is my bad for another time.",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 41
+      },
+      "revId": "6e5b0b1f99ae0aeb5cb110eb01800960417eb891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "573a4328_a2eaef1f",
+        "filename": "src/trace_processor/importers/proto/content_analyzer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-15T11:26:19Z",
+      "side": 1,
+      "message": "`const auto\u0026` if possible",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 11
+      },
+      "revId": "6e5b0b1f99ae0aeb5cb110eb01800960417eb891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee1cbd92_5e32b3a3",
+        "filename": "src/trace_processor/importers/proto/content_analyzer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-15T11:26:19Z",
+      "side": 1,
+      "message": "I\u0027m a bit lost on what we are trying to do in this method, some comments might be helpful.",
+      "range": {
+        "startLine": 122,
+        "startChar": 25,
+        "endLine": 122,
+        "endChar": 65
+      },
+      "revId": "6e5b0b1f99ae0aeb5cb110eb01800960417eb891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
