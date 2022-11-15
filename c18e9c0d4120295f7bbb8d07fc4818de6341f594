@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c23496f_494669e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-11-15T12:54:29Z",
+      "side": 1,
+      "message": "I have a strong preference against stacked CLs in general, and have even stronger preference against building on top someone else\u0027s unsubmitted work: this will introduce a dependency where there wasn\u0027t one, and will make the submission of this CL contingent on you having time to address code review comments and submit the bottom panel changes.\n\nIf you think losing the tabs is a massive regression in terms of usability I can implement it here using the existing API instead.",
+      "parentUuid": "9155a902_4f32956b",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "c18e9c0d4120295f7bbb8d07fc4818de6341f594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98b03bd4_034a24b8",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-14T23:30:20Z",
       "side": 1,
       "message": "Let\u0027s prioritise the reusability and having clean APIs here and refactor them into explicit helper functions as there are many very similar use cases beyond this one.\n\nI\u0027m particularly interested in having two explicit building blocks:\n- `getSlices(engine: Engine, tableName: string, filters?: Filter[], extraArgs?: string[])`\n- `renderTable` (probably in a form of `renderTable(columns: ColumnInfo[], data: Data[])`).\n\nOverall I expect `pivot_table_details.ts` to be pretty small, with just a few dozens lines of code calling helpers.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "c18e9c0d4120295f7bbb8d07fc4818de6341f594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95092203_a75f56a2",
+        "filename": "ui/src/frontend/pivot_table_details.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-11-15T12:54:29Z",
+      "side": 1,
+      "message": "I agree this is a good idea in general; I think the better way to go about this would be in a follow-up with a new use case of favourite slices that I can tackle next. That way, instead of trying to come up with the right API surface in advance I can separate the surface based on a particular use case instead.\n\n(The aggregated pivot table could theoretically be another one, but I think it\u0027s too specialized/complex at the moment. Pivot table details and favorite slices have way more in common being just \"a list of slices\")",
+      "parentUuid": "98b03bd4_034a24b8",
       "range": {
         "startLine": 74,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a25cd0_995c1b4e",
+        "filename": "ui/src/frontend/pivot_table_details.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-11-15T12:54:29Z",
+      "side": 1,
+      "message": "Added a spinning indicator to show loading when the button is pressed",
+      "parentUuid": "c0a85ac8_769fc63b",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 27
+      },
+      "revId": "c18e9c0d4120295f7bbb8d07fc4818de6341f594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "284946a4_4073b6fd",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-14T23:30:20Z",
       "side": 1,
       "message": "Let\u0027s also use this opportunity to rethink UI a bit: could we draw the inspiration from the old selection panel rather than query table as it presents information in a denser and more useful way: https://screenshot.googleplex.com/8EUDQ3byqBcQWdD",
+      "range": {
+        "startLine": 125,
+        "startChar": 9,
+        "endLine": 125,
+        "endChar": 26
+      },
+      "revId": "c18e9c0d4120295f7bbb8d07fc4818de6341f594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdc72909_8fe19d9b",
+        "filename": "ui/src/frontend/pivot_table_details.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-11-15T12:54:29Z",
+      "side": 1,
+      "message": "Added a custom class for new table which looks more compact now - let me know specific visual changes you\u0027d like to see there",
+      "parentUuid": "284946a4_4073b6fd",
       "range": {
         "startLine": 125,
         "startChar": 9,
