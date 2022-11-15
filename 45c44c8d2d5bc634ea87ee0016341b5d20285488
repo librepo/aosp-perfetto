@@ -192,6 +192,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f4378cd_f58c0683",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-15T11:29:53Z",
+      "side": 1,
+      "message": "the correct way to do this is\n\n1) since our trace event is a thread local slice join slice with thread_track on track_id\n2) join thread_track to thread on utid\n3) join thread with process on upid\n4) join with package_list on uid\n\nand then you are there.",
+      "parentUuid": "64b8eaca_9ad7f9b6",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "45c44c8d2d5bc634ea87ee0016341b5d20285488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b3ec274f_debed03c",
