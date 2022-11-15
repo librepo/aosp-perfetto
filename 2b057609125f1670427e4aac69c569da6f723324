@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "814389e3_ce01d616",
+        "filename": "src/trace_processor/tables/trace_proto_tables.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-15T13:16:58Z",
+      "side": 1,
+      "message": "Adding it to pprof path seems like the most useful option as it:\na) actually makes it easily visible in the UI\nb) allows us to use pprof features (like pivot)\n\n\u003e If we want to aggregate over all field occurrences regardless of the annotations, what would the query look like? For example, if I want to see the data for #track_event -\u003e #flow_ids over all categories.\n\nPprof makes it fairly easy to hide certain stacks using regexes and pivot feature (i.e. by #flow_ids in your example) gives us a lot of flexibility.\n\nWDYT?",
+      "parentUuid": "659c4c5a_606bb5d7",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "2b057609125f1670427e4aac69c569da6f723324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd63e02e_1ed6f764",
         "filename": "src/trace_processor/tables/trace_proto_tables.h",
         "patchSetId": 5
