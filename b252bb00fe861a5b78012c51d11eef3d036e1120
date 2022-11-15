@@ -87,6 +87,30 @@
       },
       "revId": "b252bb00fe861a5b78012c51d11eef3d036e1120",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcee533d_4f8ef2dc",
+        "filename": "src/trace_processor/sqlite/sqlite_table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T18:07:42Z",
+      "side": 1,
+      "message": "This *needs* to change significantly in a follow-up so I won\u0027t handle it here.",
+      "parentUuid": "a4afa183_46b56899",
+      "range": {
+        "startLine": 225,
+        "startChar": 8,
+        "endLine": 225,
+        "endChar": 30
+      },
+      "revId": "b252bb00fe861a5b78012c51d11eef3d036e1120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
