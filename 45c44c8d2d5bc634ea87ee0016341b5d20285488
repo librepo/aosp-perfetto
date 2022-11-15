@@ -144,6 +144,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e397d83_8717c30f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-11-15T11:00:52Z",
+      "side": 1,
+      "message": "Right but conceptually what is this join supposed to do?\n\nprocess.arg_set_id is only equal on zero: https://screenshot.googleplex.com/8TLaThw5txHoJWH\n\nAnd zero is the empty set: https://screenshot.googleplex.com/BcN8g8xPkrjmvp8\n\nI don\u0027t think they are actually related.",
+      "parentUuid": "695a373f_fee3a545",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "45c44c8d2d5bc634ea87ee0016341b5d20285488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b3ec274f_debed03c",
