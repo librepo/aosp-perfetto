@@ -481,6 +481,7 @@ export interface LogFilteringCriteria {
   minimumLevel: number;
   tags: string[];
   textEntry: string;
+  isCollapsedByTextEntry: boolean;
 }
 
 export interface State {
