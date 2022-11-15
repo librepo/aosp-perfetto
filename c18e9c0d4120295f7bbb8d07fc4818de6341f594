@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af1f2949_a9d82260",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-15T17:09:59Z",
+      "side": 1,
+      "message": "My point is that if we use BottomTab API, there shouldn\u0027t be any additional changes to the State needed.",
+      "parentUuid": "c3671b5f_789842dd",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "c18e9c0d4120295f7bbb8d07fc4818de6341f594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98b03bd4_034a24b8",
         "filename": "ui/src/frontend/pivot_table_details.ts",
         "patchSetId": 8
