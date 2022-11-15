@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a6ea165_5a340f34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-15T09:02:10Z",
+      "side": 1,
+      "message": "LGTM overall, modulo the table format migration concern.",
+      "revId": "2b057609125f1670427e4aac69c569da6f723324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd63e02e_1ed6f764",
+        "filename": "src/trace_processor/tables/trace_proto_tables.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-15T09:02:10Z",
+      "side": 1,
+      "message": "This would break some existing users of this table.\n\nI can see two options:\n1. Live with them being temporarily broken (i.e. in between us submitting this change, and them changing their queries).\n2. Do a safe migration. Something like:\n- Let\u0027s keep the old `path` column for now, and keep populating it in `NotifyEndOfFile`\n- Let\u0027s call the new column `path_id`\n- Submit this CL\n- The table users migrate from `path` to `path_id`\n- (N days later) We delete the old `path` column here\n\nI\u0027d rather go with #2, but happy to discuss this more offline.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 75
+      },
+      "revId": "2b057609125f1670427e4aac69c569da6f723324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
