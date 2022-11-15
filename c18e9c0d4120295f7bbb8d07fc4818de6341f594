@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3671b5f_789842dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-11-15T17:08:13Z",
+      "side": 1,
+      "message": "Since multiple pivot table details going to require some non-bottom panel related changes (e.g. perturbations to State), I\u0027ve decided to just do it now with an old API and managed to do it in half an hour, so it\u0027s not that much of a time investment.",
+      "parentUuid": "8237c11f_9cccdc65",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "c18e9c0d4120295f7bbb8d07fc4818de6341f594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98b03bd4_034a24b8",
