@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd7d08d2_52643f2e",
+        "filename": "src/trace_processor/tables/trace_proto_tables.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-15T11:17:02Z",
+      "side": 1,
+      "message": "Might be worth reusing the arg table? Not sure what @lalitm@google.com thinks.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "2b057609125f1670427e4aac69c569da6f723324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd63e02e_1ed6f764",
         "filename": "src/trace_processor/tables/trace_proto_tables.h",
         "patchSetId": 5
