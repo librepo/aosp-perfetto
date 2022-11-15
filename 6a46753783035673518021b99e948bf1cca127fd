@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f3917da_8b92e6ab",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-15T16:36:51Z",
+      "side": 1,
+      "message": "I\u0027ve changed this to not add the same tag more than once.",
+      "parentUuid": "878b99e4_edca690b",
+      "range": {
+        "startLine": 1126,
+        "startChar": 0,
+        "endLine": 1133,
+        "endChar": 4
+      },
+      "revId": "6a46753783035673518021b99e948bf1cca127fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76c3c10a_dde7035b",
         "filename": "ui/src/common/search_utils.ts",
         "patchSetId": 7
@@ -71,6 +95,24 @@
       "writtenOn": "2022-11-15T11:53:37Z",
       "side": 1,
       "message": "Thanks for moving this! Since now it\u0027s used outside of search maybe we could call it `query_utils` or something though",
+      "revId": "6a46753783035673518021b99e948bf1cca127fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "431ce0cd_435db6e3",
+        "filename": "ui/src/common/search_utils.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-15T16:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76c3c10a_dde7035b",
       "revId": "6a46753783035673518021b99e948bf1cca127fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -88,6 +130,30 @@
       "writtenOn": "2022-11-15T11:53:37Z",
       "side": 1,
       "message": "The tags \u0027foo\u0027 and \u0027    foo\u0027 and \u0027foo  \u0027 look identical which isn\u0027t ideal (also not sure if tags can contain spaces at all). Maybe use some CSS/pre so the whitespace gets counted here or else ignore ws when setting. Not sure which is best.",
+      "range": {
+        "startLine": 65,
+        "startChar": 24,
+        "endLine": 65,
+        "endChar": 34
+      },
+      "revId": "6a46753783035673518021b99e948bf1cca127fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37b9e481_68705bdd",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-15T16:36:51Z",
+      "side": 1,
+      "message": "I changed to trim the string(remove whitespaces at the beginning and end).\n\nFrom what I understand the tag can not have spaces at the beginning or end but can have elsewhere:\n\nhttps://source.corp.google.com/android/external/perfetto/src/trace_processor/importers/android_bugreport/android_log_parser.cc;l\u003d190-202;bpv\u003d0",
+      "parentUuid": "b78794e0_929231f0",
       "range": {
         "startLine": 65,
         "startChar": 24,
@@ -121,6 +187,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e377bf_a88cbd39",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-15T16:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "442a6844_fa69d434",
+      "range": {
+        "startLine": 72,
+        "startChar": 11,
+        "endLine": 72,
+        "endChar": 12
+      },
+      "revId": "6a46753783035673518021b99e948bf1cca127fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67161fee_e698f7c6",
@@ -144,6 +234,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4dcf56_79e0b546",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-15T16:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67161fee_e698f7c6",
+      "range": {
+        "startLine": 89,
+        "startChar": 10,
+        "endLine": 89,
+        "endChar": 11
+      },
+      "revId": "6a46753783035673518021b99e948bf1cca127fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a531d262_86a3ba10",
@@ -157,6 +271,30 @@
       "writtenOn": "2022-11-15T11:53:37Z",
       "side": 1,
       "message": "This is not quite right, if you type:\n\nASH\u003cEnter\u003eperfetto\u003cBackspace\u003e\n\nit will remove the ASH tag (and the \u0027o\u0027 from the end of Perfetto).",
+      "range": {
+        "startLine": 92,
+        "startChar": 12,
+        "endLine": 92,
+        "endChar": 59
+      },
+      "revId": "6a46753783035673518021b99e948bf1cca127fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91d46aa1_0be36698",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-15T16:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a531d262_86a3ba10",
       "range": {
         "startLine": 92,
         "startChar": 12,
