@@ -63,6 +63,30 @@
       },
       "revId": "b252bb00fe861a5b78012c51d11eef3d036e1120",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4afa183_46b56899",
+        "filename": "src/trace_processor/sqlite/sqlite_table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-15T17:59:27Z",
+      "side": 1,
+      "message": "I wasn\u0027t implying that any code changes are necessary — right now I\u0027m mostly confused what \"arg-taking table\" means — might be good to clarify that.\n\n(Or not, if it\u0027s going to change anyway).",
+      "parentUuid": "f823f1d4_89adbeb8",
+      "range": {
+        "startLine": 225,
+        "startChar": 8,
+        "endLine": 225,
+        "endChar": 30
+      },
+      "revId": "b252bb00fe861a5b78012c51d11eef3d036e1120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
