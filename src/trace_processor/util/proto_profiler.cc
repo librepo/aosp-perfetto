@@ -61,8 +61,8 @@ SizeProfileComputer::Field::Field(uint32_t field_idx_in,
 
 std::string SizeProfileComputer::Field::field_name() const {
   if (field_descriptor)
-    return "#" + field_descriptor->name();
-  return "#unknown";
+    return field_descriptor->name();
+  return "unknown";
 }
 
 std::string SizeProfileComputer::Field::type_name() const {
