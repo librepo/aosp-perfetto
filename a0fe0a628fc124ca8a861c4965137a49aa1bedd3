@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b393f27_53cd41be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-15T08:40:58Z",
+      "side": 1,
+      "message": "Generally looks good to me % a couple small things.\nMy main concern (as often :P) is around permalinks, if we are going to move away from constructing elements as the function of the current state would be good to have a sketch of a plan for that.",
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e83356d_e9b52e07",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-15T08:40:58Z",
+      "side": 1,
+      "message": "If it already exists (e.g. we\u0027re loading a second trace we probably want to destroy all the tabs).",
+      "range": {
+        "startLine": 351,
+        "startChar": 4,
+        "endLine": 351,
+        "endChar": 52
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54bf5ee6_254aefb7",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-15T08:40:58Z",
+      "side": 1,
+      "message": "So at the moment this won\u0027t work with perma-links right?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d171e39_d364216a",
@@ -72,6 +135,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa25d7dc_4b4001a5",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-15T08:40:58Z",
+      "side": 1,
+      "message": "Maybe want to give each tag it\u0027s own EngineProxy so you can tell who\u0027s doing which queries.",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 26
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "800e7da7_10f958cc",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-15T08:40:58Z",
+      "side": 1,
+      "message": "Rather than assert here maybe we should just ignore if this is undefined (or have a NullBottomTabList if you want to be fancy). Don\u0027t want to crash if we end up here.",
+      "range": {
+        "startLine": 207,
+        "startChar": 24,
+        "endLine": 207,
+        "endChar": 37
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d93b7ec8_8c69c59b",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-15T08:40:58Z",
+      "side": 1,
+      "message": "Could we put new stuff on `globals` rather than here, would like to kill `FrontendLocalState` soon. (Also want to kill `globals` but that is later).",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 32
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38a1ae9f_14d5f3ae",
         "filename": "ui/src/frontend/index.ts",
         "patchSetId": 9
@@ -83,6 +215,30 @@
       "writtenOn": "2022-11-11T17:23:47Z",
       "side": 1,
       "message": "So a quick note is I believe that this check will not trigger when you change a set of available tracks via checkboxes.",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 5
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9473295c_0c024e99",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-15T08:40:58Z",
+      "side": 1,
+      "message": "Yes that seems correct: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/ui/src/common/actions.ts;l\u003d898?q\u003dtoggleTrackSelection%20f:ts$\n\nWe should tweak `toggleTrackSelection` to update `selection` maybe - it seems unexpected that the meaning of the `currentSelection` would change (via `area`) without `currentSelection` itself changing.",
+      "parentUuid": "38a1ae9f_14d5f3ae",
       "range": {
         "startLine": 97,
         "startChar": 4,
