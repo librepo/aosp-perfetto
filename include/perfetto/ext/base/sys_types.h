@@ -26,11 +26,11 @@
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 
-#if !PERFETTO_BUILDFLAG(PERFETTO_COMPILER_GCC)
-// MinGW has these. clang-cl and MSVC, which use just the Windows SDK, don't.
 using uid_t = unsigned int;
+#ifndef __MINGW32__ // Defined in both 32 and 64-bit MinGW variants.
+// MinGW has this. clang-cl and MSVC, which use just the Windows SDK, don't.
 using pid_t = int;
-#endif  // !GCC
+#endif  // !__MINGW32__
 
 #if defined(_WIN64)
 using ssize_t = int64_t;

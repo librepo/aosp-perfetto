@@ -381,7 +381,8 @@ using RemoveCvRefT =
 // cf)
 // https://blogs.msdn.microsoft.com/vcblog/2016/03/30/optimizing-the-layout-of-empty-base-classes-in-vs2015-update-2-3/
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) && \
-    !PERFETTO_BUILDFLAG(PERFETTO_COMPILER_GCC)
+    !PERFETTO_BUILDFLAG(PERFETTO_COMPILER_GCC) && \
+    !defined(__MINGW32__) // Defined in both 32 and 64-bit MinGW variants.
 #define OPTIONAL_DECLSPEC_EMPTY_BASES __declspec(empty_bases)
 #else
 #define OPTIONAL_DECLSPEC_EMPTY_BASES
