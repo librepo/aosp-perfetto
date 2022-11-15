@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef3fc5e_90816f9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-15T18:21:05Z",
+      "side": 1,
+      "message": "Thanks! I had to make more changes to support different output directories.",
+      "parentUuid": "a04b032f_6fa2a32a",
+      "revId": "d5f44decdfdc1a0b24936f858adb4025174b799e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee7123d4_4b44bdd2",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-11-15T12:18:49Z",
       "side": 1,
       "message": "nit: +d (enableD)",
+      "range": {
+        "startLine": 323,
+        "startChar": 35,
+        "endLine": 323,
+        "endChar": 36
+      },
+      "revId": "d5f44decdfdc1a0b24936f858adb4025174b799e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab560bcf_fdefe7ed",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-15T18:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee7123d4_4b44bdd2",
       "range": {
         "startLine": 323,
         "startChar": 35,
@@ -75,6 +117,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "807b492a_c32718d4",
+        "filename": "gn/standalone/glob.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-15T18:21:05Z",
+      "side": 1,
+      "message": "Yes, minus the shebang line.",
+      "parentUuid": "bbc2a2a2_5af68165",
+      "revId": "d5f44decdfdc1a0b24936f858adb4025174b799e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2144a2e3_f8094e21",
@@ -98,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b0c3180_84d86b05",
+        "filename": "infra/perfetto.dev/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-15T18:21:05Z",
+      "side": 1,
+      "message": "Aaaah, yes thanks. Done.",
+      "parentUuid": "2144a2e3_f8094e21",
+      "range": {
+        "startLine": 83,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 12
+      },
+      "revId": "d5f44decdfdc1a0b24936f858adb4025174b799e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9511475_98d9b8c3",
@@ -111,6 +195,30 @@
       "writtenOn": "2022-11-15T12:18:49Z",
       "side": 1,
       "message": "out of curiosity how come this is changing?",
+      "range": {
+        "startLine": 32,
+        "startChar": 45,
+        "endLine": 32,
+        "endChar": 49
+      },
+      "revId": "d5f44decdfdc1a0b24936f858adb4025174b799e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf8d32c3_768e027a",
+        "filename": "infra/perfetto.dev/deploy",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-15T18:21:05Z",
+      "side": 1,
+      "message": "The previous script generated everything needed for the website (and nothing else) in out/perfetto.dev\n\nNow out/perfetto.dev is the gn output directory and in includes a whole bunch of random stuff (.d .stamp gen/), which is not needed for the website.\n\nThe site/ subdirectory should only include what\u0027s needed for the website",
+      "parentUuid": "d9511475_98d9b8c3",
       "range": {
         "startLine": 32,
         "startChar": 45,
