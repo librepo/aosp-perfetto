@@ -16,6 +16,109 @@
       "message": "Please take another look.\n\nI realized that there was very similar logic in https://android.googlesource.com/platform/external/perfetto/+/794504004178288e18b1edfc449411cd269ea0d3/infra/perfetto.dev/BUILD.gn so I\u0027ve taken inspiration",
       "revId": "d5f44decdfdc1a0b24936f858adb4025174b799e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a04b032f_6fa2a32a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-15T12:18:49Z",
+      "side": 1,
+      "message": "LG with some final comments! thanks",
+      "revId": "d5f44decdfdc1a0b24936f858adb4025174b799e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee7123d4_4b44bdd2",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-15T12:18:49Z",
+      "side": 1,
+      "message": "nit: +d (enableD)",
+      "range": {
+        "startLine": 323,
+        "startChar": 35,
+        "endLine": 323,
+        "endChar": 36
+      },
+      "revId": "d5f44decdfdc1a0b24936f858adb4025174b799e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc2a2a2_5af68165",
+        "filename": "gn/standalone/glob.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-15T12:18:49Z",
+      "side": 1,
+      "message": "i\u0027ll assume you revived the old glob.py right?",
+      "revId": "d5f44decdfdc1a0b24936f858adb4025174b799e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2144a2e3_f8094e21",
+        "filename": "infra/perfetto.dev/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-15T12:18:49Z",
+      "side": 1,
+      "message": "s/install/ci/\n\nWe later discovered that \"install\" tried to up-rev the modules versions ignoring package-lock.json. \"ci\" instead respects pinning on package-lock.json.\nso \"ci\" is (supposedly) reproducible, \"install\" no.\n(Look, don\u0027t ask, I was upset as well)",
+      "range": {
+        "startLine": 83,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 12
+      },
+      "revId": "d5f44decdfdc1a0b24936f858adb4025174b799e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9511475_98d9b8c3",
+        "filename": "infra/perfetto.dev/deploy",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-15T12:18:49Z",
+      "side": 1,
+      "message": "out of curiosity how come this is changing?",
+      "range": {
+        "startLine": 32,
+        "startChar": 45,
+        "endLine": 32,
+        "endChar": 49
+      },
+      "revId": "d5f44decdfdc1a0b24936f858adb4025174b799e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
