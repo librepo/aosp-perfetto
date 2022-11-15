@@ -34,6 +34,24 @@
       "parentUuid": "2354e800_73e3f7f4",
       "revId": "cc36095d0fc7cd5ae837ca3a1ca4c6275e33a9c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0577e37_90c2a258",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2022-11-15T09:39:40Z",
+      "side": 1,
+      "message": "SGTM. re: counter stability: it\u0027s a soft requirement and only really a requirement for AGI and should be at least per device, but preferably per GPU vendor. AGI remembers the user\u0027s counter selections between runs, so if the IDs change, the remembered counter selection becomes bogus.",
+      "parentUuid": "cdd036e1_aa2264e2",
+      "revId": "cc36095d0fc7cd5ae837ca3a1ca4c6275e33a9c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
