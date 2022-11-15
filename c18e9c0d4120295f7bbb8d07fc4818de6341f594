@@ -143,6 +143,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41fe4a09_211f6510",
+        "filename": "ui/src/frontend/pivot_table_details.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-11-15T16:26:05Z",
+      "side": 1,
+      "message": "I\u0027ve cherry-picked favorite slices into this CL then; that way, there are two usages of the API which should make it easier to have concrete discussions about its surface without having to predict the future.",
+      "parentUuid": "22daeadb_80ae5b25",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "c18e9c0d4120295f7bbb8d07fc4818de6341f594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0a85ac8_769fc63b",
