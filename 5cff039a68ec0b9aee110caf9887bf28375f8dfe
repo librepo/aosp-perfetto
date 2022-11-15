@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f212d4_457af879",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T17:20:26Z",
+      "side": 1,
+      "message": "Some thoughts on trace processor side. Please have someone else look at UI side: I  don\u0027t feel qualified to do so 😊",
+      "revId": "5cff039a68ec0b9aee110caf9887bf28375f8dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21edb256_aeb46315",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T17:20:26Z",
+      "side": 1,
+      "message": "This diff doesn\u0027t seem right. Why are we adding lite, cpp and gen targets to places they shouldn\u0027t be?",
+      "range": {
+        "startLine": 50,
+        "startChar": 61,
+        "endLine": 52,
+        "endChar": 58
+      },
+      "revId": "5cff039a68ec0b9aee110caf9887bf28375f8dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "036e8940_cd187e10",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T17:20:26Z",
+      "side": 1,
+      "message": "Now this is getting more substantial, should we move this into its own module? I want to avoid proto_trace_parser from getting too big.",
+      "range": {
+        "startLine": 311,
+        "startChar": 1,
+        "endLine": 323,
+        "endChar": 79
+      },
+      "revId": "5cff039a68ec0b9aee110caf9887bf28375f8dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83fa6d6c_0eabb62a",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T17:20:26Z",
+      "side": 1,
+      "message": "Should be at top of file.",
+      "range": {
+        "startLine": 487,
+        "startChar": 0,
+        "endLine": 501,
+        "endChar": 15
+      },
+      "revId": "5cff039a68ec0b9aee110caf9887bf28375f8dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b857f58f_95c3f198",
+        "filename": "src/trace_processor/tp_metatrace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T17:20:26Z",
+      "side": 1,
+      "message": "There\u0027s a problem with reentrancy here. fn can itself do metatracing which totally breaks the model of how this works.\n\nThis is why I designed metatracing like this in the first place BTW 😊",
+      "range": {
+        "startLine": 72,
+        "startChar": 50,
+        "endLine": 77,
+        "endChar": 41
+      },
+      "revId": "5cff039a68ec0b9aee110caf9887bf28375f8dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebe7b21b_6a7c5e22",
+        "filename": "src/trace_processor/tp_metatrace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T17:20:26Z",
+      "side": 1,
+      "message": "nit: comment for this?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 20
+      },
+      "revId": "5cff039a68ec0b9aee110caf9887bf28375f8dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d38769_49335833",
+        "filename": "src/trace_processor/tp_metatrace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T17:20:26Z",
+      "side": 1,
+      "message": "nit: this comment seems not complete?",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 50
+      },
+      "revId": "5cff039a68ec0b9aee110caf9887bf28375f8dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28be82ea_ec3a0aec",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T17:20:26Z",
+      "side": 1,
+      "message": "nit: wrong import format.",
+      "range": {
+        "startLine": 53,
+        "startChar": 67,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "5cff039a68ec0b9aee110caf9887bf28375f8dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae52708_c9bb4bd3",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T17:20:26Z",
+      "side": 1,
+      "message": "Nothing seems to happen with this?",
+      "range": {
+        "startLine": 1413,
+        "startChar": 48,
+        "endLine": 1415,
+        "endChar": 73
+      },
+      "revId": "5cff039a68ec0b9aee110caf9887bf28375f8dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d70e362_59997b15",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T17:20:26Z",
+      "side": 1,
+      "message": "This logic doesn\u0027t seem right? Do we support enabling metatracing while already enabled?",
+      "range": {
+        "startLine": 1435,
+        "startChar": 64,
+        "endLine": 1437,
+        "endChar": 50
+      },
+      "revId": "5cff039a68ec0b9aee110caf9887bf28375f8dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
