@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "940154b2_1417308b",
+        "filename": "src/trace_processor/tables/trace_proto_tables.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-15T12:24:42Z",
+      "side": 1,
+      "message": "I wonder if instead we should just insert additional nodes in the \"stacktrace\" rather than adding annotations? It should make it easier to integrate with pprof export as @kraskevich@google.com mentions in b/251447450.\n\nMaybe something like this:\n\n```\nTable proto_size_node:\n  Id id;\n  Id parent_id;\n  String tag;\n\nTable proto_size_sample:\n  size_t size;\n  Id proto_size_node;\n```\n\npprof:\n```\n[            #track_event            ] \n[         cat: toplevel ] [ cat: foo ]\n[      name: A] [name: B]\n[#flow_ids]\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "2b057609125f1670427e4aac69c569da6f723324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd63e02e_1ed6f764",
         "filename": "src/trace_processor/tables/trace_proto_tables.h",
         "patchSetId": 5
