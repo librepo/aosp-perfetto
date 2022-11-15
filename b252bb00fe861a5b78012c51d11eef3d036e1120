@@ -39,6 +39,30 @@
       },
       "revId": "b252bb00fe861a5b78012c51d11eef3d036e1120",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f823f1d4_89adbeb8",
+        "filename": "src/trace_processor/sqlite/sqlite_table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T17:53:21Z",
+      "side": 1,
+      "message": "Let me handle this in a follow up. This ended up being exactly right but needs significantly more work to try and handle (and relates to the bug I found where all vtables are destroyed on an error).",
+      "parentUuid": "301af8fb_d0ef8cbe",
+      "range": {
+        "startLine": 225,
+        "startChar": 8,
+        "endLine": 225,
+        "endChar": 30
+      },
+      "revId": "b252bb00fe861a5b78012c51d11eef3d036e1120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "924a1bbb_a57fed90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T17:53:21Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "26d414f520ab6eba6dba7e7393e662ad8c0a470c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "231bd6fc_2edfe6c1",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-11-14T23:53:49Z",
       "side": 1,
       "message": "Could we add a brief comment here explaining what a module is and how it differs from the \"name\"?",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 27
+      },
+      "revId": "26d414f520ab6eba6dba7e7393e662ad8c0a470c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a388e80_427de5de",
+        "filename": "src/trace_processor/sqlite/sqlite_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-15T17:53:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "231bd6fc_2edfe6c1",
       "range": {
         "startLine": 368,
         "startChar": 0,
