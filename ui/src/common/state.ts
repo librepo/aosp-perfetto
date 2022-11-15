@@ -89,7 +89,9 @@ export const MAX_TIME = 180;
 // 23: Add log filtering criteria for Android log entries.
 // 24: Add tags for filtering Android log entries.
 // 25. Add a text entry for filtering Android log entries.
-export const STATE_VERSION = 25;
+// 26. Add a boolean indicating if log entries obtained by text search are
+// collapsed.
+export const STATE_VERSION = 26;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -481,6 +483,7 @@ export interface LogFilteringCriteria {
   minimumLevel: number;
   tags: string[];
   textEntry: string;
+  isCollapsedByTextEntry: boolean;
 }
 
 export interface State {

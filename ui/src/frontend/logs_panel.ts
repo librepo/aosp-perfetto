@@ -118,11 +118,15 @@ export class LogPanel extends Panel<{}> {
         const priorityLetter = LOG_PRIORITIES[priorities[i]][0];
         const ts = timestamps[i];
         const prioClass = priorityLetter || '';
+        const style = {
+          top: `${(offset + i) * ROW_H}px`,
+          backgroundColor: this.entries.isHighlighted[i] ? '#D2EFE0' : 'white',
+        };
         rows.push(
             m(`.row.${prioClass}`,
               {
                 'class': isStale ? 'stale' : '',
-                'style': {top: `${(offset + i) * ROW_H}px`},
+                'style': style,
                 'onmouseover': this.onRowOver.bind(this, ts / 1e9),
                 'onmouseout': this.onRowOut.bind(this),
               },
