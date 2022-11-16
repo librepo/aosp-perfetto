@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f4d9dc_f3f906cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T19:59:24Z",
+      "side": 1,
+      "message": "Yeah, I intentionally kept this as frontend-only — I do want to want to solve state sharing, but I think a bit of step change is needed (e.g. currently we rely a lot on track id / slice ids when sharing the trace), so I do want to grab you and Lalit reasonably soon to discuss the potential ways forward there.\n\n\nThe backup option would be to add some code which explicitly iterates the tabs and emit the config there (and parse it when restoring the state) — it\u0027s not going to be difficult, but I do want to discuss this more before going there.\n\nFor now I\u0027ve added explicitly emitting onSelectionChanged when opening a permalink-shared trace, so it should hopefully work reasonably well for the immediate selection-related use-cases.",
+      "parentUuid": "8b393f27_53cd41be",
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e83356d_e9b52e07",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-11-15T08:40:58Z",
       "side": 1,
       "message": "If it already exists (e.g. we\u0027re loading a second trace we probably want to destroy all the tabs).",
+      "range": {
+        "startLine": 351,
+        "startChar": 4,
+        "endLine": 351,
+        "endChar": 52
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b15bd143_4e031c0c",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T19:59:24Z",
+      "side": 1,
+      "message": "I did want to keep this field effectively per-trace, so it\u0027s intentional that we\u0027re recreating this tab.\n\nAlso, we don\u0027t currently have any shutdown signals, so no point to doing anything with the old list.",
+      "parentUuid": "5e83356d_e9b52e07",
       "range": {
         "startLine": 351,
         "startChar": 4,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4c60251_656c1f25",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T19:59:24Z",
+      "side": 1,
+      "message": "Yep, currently it\u0027s treated as frontend-local state — I\u0027m planning to support sharing the state as an eventual follow-up.",
+      "parentUuid": "54bf5ee6_254aefb7",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d171e39_d364216a",
         "filename": "ui/src/frontend/bottom_tab.ts",
         "patchSetId": 9
@@ -77,6 +143,30 @@
       "writtenOn": "2022-11-11T17:23:47Z",
       "side": 1,
       "message": "Why is `void` an option here?",
+      "range": {
+        "startLine": 99,
+        "startChar": 22,
+        "endLine": 99,
+        "endChar": 26
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c4a406d_5b9f4fa3",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T19:59:24Z",
+      "side": 1,
+      "message": "Mostly because it\u0027s the return type for a Panel::view: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/frontend/panel.ts;l\u003d26;drc\u003d191741d702b6e49bd88ea6c1fd95570b54133c83",
+      "parentUuid": "0d171e39_d364216a",
       "range": {
         "startLine": 99,
         "startChar": 22,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d193ceed_82fe035d",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T19:59:24Z",
+      "side": 1,
+      "message": "Not quite, because it needs to match the PanelVNode definition above.",
+      "parentUuid": "5188e11b_04d7a479",
+      "range": {
+        "startLine": 101,
+        "startChar": 22,
+        "endLine": 101,
+        "endChar": 39
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8352d973_7be46138",
@@ -123,6 +237,30 @@
       "writtenOn": "2022-11-11T17:23:47Z",
       "side": 1,
       "message": "Nit: new line. `git cl format --js` should fix that if I\u0027m not mistaken",
+      "range": {
+        "startLine": 123,
+        "startChar": 16,
+        "endLine": 123,
+        "endChar": 27
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1fb448c_03aa27ca",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T19:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8352d973_7be46138",
       "range": {
         "startLine": 123,
         "startChar": 16,
@@ -158,6 +296,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f650e5d1_9e317635",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T19:59:24Z",
+      "side": 1,
+      "message": "I do want to support nested tags (so we could do things like BottomTab \u003e foo), but this will require some changes in the metatracing — so over to follow-up here :).",
+      "parentUuid": "aa25d7dc_4b4001a5",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 26
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "800e7da7_10f958cc",
         "filename": "ui/src/frontend/details_panel.ts",
         "patchSetId": 9
@@ -169,6 +331,30 @@
       "writtenOn": "2022-11-15T08:40:58Z",
       "side": 1,
       "message": "Rather than assert here maybe we should just ignore if this is undefined (or have a NullBottomTabList if you want to be fancy). Don\u0027t want to crash if we end up here.",
+      "range": {
+        "startLine": 207,
+        "startChar": 24,
+        "endLine": 207,
+        "endChar": 37
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7563e80c_fea360d0",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T19:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "800e7da7_10f958cc",
       "range": {
         "startLine": 207,
         "startChar": 24,
@@ -192,6 +378,30 @@
       "writtenOn": "2022-11-15T08:40:58Z",
       "side": 1,
       "message": "Could we put new stuff on `globals` rather than here, would like to kill `FrontendLocalState` soon. (Also want to kill `globals` but that is later).",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 32
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0608029_cb26229b",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T19:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d93b7ec8_8c69c59b",
       "range": {
         "startLine": 80,
         "startChar": 0,
@@ -238,6 +448,30 @@
       "writtenOn": "2022-11-15T08:40:58Z",
       "side": 1,
       "message": "Yes that seems correct: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/ui/src/common/actions.ts;l\u003d898?q\u003dtoggleTrackSelection%20f:ts$\n\nWe should tweak `toggleTrackSelection` to update `selection` maybe - it seems unexpected that the meaning of the `currentSelection` would change (via `area`) without `currentSelection` itself changing.",
+      "parentUuid": "38a1ae9f_14d5f3ae",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 5
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93a4a2eb_093c3ebd",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T19:59:24Z",
+      "side": 1,
+      "message": "Good catch! \n\nWould you mind if I address this in a follow-up?",
       "parentUuid": "38a1ae9f_14d5f3ae",
       "range": {
         "startLine": 97,
