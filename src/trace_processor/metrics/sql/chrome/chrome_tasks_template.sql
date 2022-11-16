@@ -231,6 +231,42 @@ FROM root_slices s1
 LEFT JOIN root_slice_and_java_view_not_grouped s2 USING (id)
 GROUP BY s1.id;
 
+-- Create |long_tasks_internal_tbl| table, which gathers all of the
+-- information needed to produce the full name + metadata required
+-- for LongTaskTracker slices. Unlike toplevel slices, which will
+-- have nested descendants, LongTaskTracker slices will store all of
+-- the relevant information within the single slice.
+DROP TABLE IF EXISTS long_tasks_internal_tbl;
+CREATE TABLE long_tasks_internal_tbl AS
+WITH
+  raw_extracted_values AS (
+    SELECT
+      s.id,
+      -- Mojo values
+      EXTRACT_ARG(s.arg_set_id, "chrome_mojo_event_info.mojo_interface_tag") AS interface_name,
+      EXTRACT_ARG(arg_set_id, "chrome_mojo_event_info.ipc_hash") AS ipc_hash,
+      CASE
+        WHEN EXTRACT_ARG(arg_set_id, "chrome_mojo_event_info.is_reply") THEN "reply"
+        ELSE "message"
+        END AS message_type,
+      EXTRACT_ARG(s.arg_set_id, "task.posted_from.file_name") AS posted_from_file_name,
+      EXTRACT_ARG(s.arg_set_id, "task.posted_from.function_name") AS posted_from_function_name
+    FROM slice s
+    WHERE
+      category = "scheduler.long_tasks"
+      AND name = "LongTaskTracker"
+  )
+SELECT
+  id,
+  CASE
+    WHEN interface_name IS NOT NULL
+      THEN printf('%s %s (hash=%d)', interface_name, message_type, ipc_hash)
+    ELSE
+      printf("RunTask(posted_from=%s)", posted_from_file_name || ":" || posted_from_function_name)
+    END AS full_name,
+  interface_name IS NOT NULL AS is_mojo
+FROM raw_extracted_values;
+
 -- Create |chrome_tasks| table, which contains a subset of slice
 -- table of the slices which should be considered top-level Chrome tasks with the
 -- additional scheduler_type |full_name| column, derived from subevents.
@@ -314,6 +350,8 @@ WITH
   -- as full names for these slices.
   -- We restrict this to specific scheduler tasks which are expected to run mojo
   -- tasks due to sync mojo events, which also emit similar events.
+  -- Include long-task mojo events to ensure they are annotated correctly if
+  -- part of a navigation.
   scheduler_tasks_with_mojo AS (
     SELECT
       (SELECT s3.full_name
@@ -329,6 +367,13 @@ WITH
         "mojo/public/cpp/system/simple_watcher.cc:Notify",
         "mojo/public/cpp/bindings/lib/connector.cc:PostDispatchNextMessageFromPipe",
         "ipc/ipc_mojo_bootstrap.cc:Accept")
+    UNION ALL
+    SELECT
+      full_name,
+      "mojo" as task_type,
+      id
+    FROM long_tasks_internal_tbl
+    WHERE is_mojo
   ),
   navigation_tasks AS (
   SELECT
@@ -362,11 +407,23 @@ WITH
     LEFT JOIN scheduler_tasks_with_full_names s3 ON s3.id=s1.id
     LEFT JOIN java_views_tasks s4 ON s4.id=s1.id
     LEFT JOIN navigation_tasks s5 ON s5.id=s1.id
+  ),
+  long_task_slices_with_full_name AS (
+    SELECT
+       COALESCE(s4.full_name, s3.full_name, s2.full_name, s1.full_name) AS full_name,
+       COALESCE(s4.task_type, s3.task_type, s2.task_type, "scheduler") as task_type,
+       s1.id as id
+    FROM long_tasks_other s1
+    LEFT JOIN scheduler_tasks_with_mojo s2 ON s2.id=s1.id
+    LEFT JOIN java_views_tasks s3 ON s3.id=s1.id
+    LEFT JOIN navigation_tasks s4 ON s4.id=s1.id
   )
 -- Merge slices from toplevel and Java categories.
 SELECT * from non_embedded_toplevel_slices_with_full_name
 UNION ALL
-SELECT * from non_embedded_java_slices;
+SELECT * from non_embedded_java_slices
+UNION ALL
+SELECT * FROM long_task_slices_with_full_name;
 
 DROP VIEW IF EXISTS chrome_tasks;
 CREATE VIEW chrome_tasks AS
