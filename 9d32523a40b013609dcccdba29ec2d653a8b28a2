@@ -34,6 +34,23 @@
       "parentUuid": "5d07adce_c27ab3a5",
       "revId": "9d32523a40b013609dcccdba29ec2d653a8b28a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e86b096d_947db4ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-16T01:16:39Z",
+      "side": 1,
+      "message": "Not really. Was just a question to understand more than anything 😊",
+      "revId": "9d32523a40b013609dcccdba29ec2d653a8b28a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
