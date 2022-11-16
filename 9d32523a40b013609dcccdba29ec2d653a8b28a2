@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d07adce_c27ab3a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-16T00:39:43Z",
+      "side": 1,
+      "message": "Only glanced at this but my immediate question is: why is this not using ThreadStateTracker [1]?\n\nAnna: can I ask you to look at this in more detail though before I do a detailed pass?\n\n[1] https://source.corp.google.com/android/external/perfetto/src/trace_processor/importers/ftrace/thread_state_tracker.cc?q\u003df:perfetto%20thread_state_tracker",
+      "revId": "9d32523a40b013609dcccdba29ec2d653a8b28a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
