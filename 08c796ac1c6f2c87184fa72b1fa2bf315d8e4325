@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa21476f_6af15af4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-11-16T11:08:55Z",
+      "side": 1,
+      "message": "Was looking at router code, noticed this bit: decided to remove it - if you don\u0027t want to proceed let me know and I will abandon the CL",
+      "revId": "08c796ac1c6f2c87184fa72b1fa2bf315d8e4325",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
