@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "181215d4_9a6f4150",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1323232
+      },
+      "writtenOn": "2022-11-16T15:28:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ecb23e1f_84183b50",
+      "range": {
+        "startLine": 701,
+        "startChar": 52,
+        "endLine": 704,
+        "endChar": 38
+      },
+      "revId": "1c3826049b58ac6a49e15b84a504f0ef82a96ee5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d2862ce_8202ebff",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-16T13:52:56Z",
       "side": 1,
       "message": "Please do this inside ParseCmaAllocInfo not here.",
+      "range": {
+        "startLine": 707,
+        "startChar": 51,
+        "endLine": 709,
+        "endChar": 51
+      },
+      "revId": "1c3826049b58ac6a49e15b84a504f0ef82a96ee5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2061d17_9ff0fff9",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1323232
+      },
+      "writtenOn": "2022-11-16T15:28:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1d2862ce_8202ebff",
       "range": {
         "startLine": 707,
         "startChar": 51,
