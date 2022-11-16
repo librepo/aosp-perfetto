@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "091e8e1e_ac469131",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-16T23:22:21Z",
+      "side": 1,
+      "message": "Please call this in the Parse functions rather than here.",
+      "range": {
+        "startLine": 544,
+        "startChar": 48,
+        "endLine": 547,
+        "endChar": 0
+      },
+      "revId": "e26b110a3998be54b1da6c9e61f804ef8a056c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
