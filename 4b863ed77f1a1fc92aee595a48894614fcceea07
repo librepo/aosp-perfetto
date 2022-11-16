@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e67dbcb_43af38da",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-11-16T13:16:57Z",
+      "side": 1,
+      "message": "Doesn\u0027t appear to be needed at the moment, should we keep for future use cases?",
+      "range": {
+        "startLine": 418,
+        "startChar": 4,
+        "endLine": 418,
+        "endChar": 48
+      },
+      "revId": "4b863ed77f1a1fc92aee595a48894614fcceea07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
