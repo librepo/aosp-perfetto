@@ -16,6 +16,24 @@
       "message": "Only glanced at this but my immediate question is: why is this not using ThreadStateTracker [1]?\n\nAnna: can I ask you to look at this in more detail though before I do a detailed pass?\n\n[1] https://source.corp.google.com/android/external/perfetto/src/trace_processor/importers/ftrace/thread_state_tracker.cc?q\u003df:perfetto%20thread_state_tracker",
       "revId": "9d32523a40b013609dcccdba29ec2d653a8b28a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6636392b_df9db05f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1014369
+      },
+      "writtenOn": "2022-11-16T01:06:52Z",
+      "side": 1,
+      "message": "It\u0027s simpler to add records to the tables directly than bend the Fuchsia data match ftrace semantics. More so for SchedEventTracker than ThreadStateTracker, but once we\u0027re updating the thread state table directly it\u0027s only slightly harder to update the sched slice table directly as well.\n\nThat being said, the code I\u0027m changing was already doing a direct insert into the sched slice table. This CL improves what was already in place.\n\nIs there a particular concern about directly updating the tables this way?",
+      "parentUuid": "5d07adce_c27ab3a5",
+      "revId": "9d32523a40b013609dcccdba29ec2d653a8b28a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
