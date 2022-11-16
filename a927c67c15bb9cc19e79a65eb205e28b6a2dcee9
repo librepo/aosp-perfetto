@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc98bf01_f704b315",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T22:30:10Z",
+      "side": 1,
+      "message": "Let\u0027s turn this into a dedicated type to allow users to customise the context menu and use it to implement \"add argument\": \n\n```\ntype Column {\n  name: string,\n  contextMenu: ContextMenuAction[],\n}\n```",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 0
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c6f1cc9_8b62960a",
+        "filename": "ui/src/frontend/favorite_slices_panel.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T22:30:10Z",
+      "side": 1,
+      "message": "Could we encapsulate this within SliceTable class?",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83208e3b_e97168ff",
+        "filename": "ui/src/frontend/pivot_table_details.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T22:30:10Z",
+      "side": 1,
+      "message": "Let\u0027s move this function to a standalone header as it\u0027s not really pivot-table specific?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 32
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ebeae7_0d3d1086",
+        "filename": "ui/src/frontend/pivot_table_details.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T22:30:10Z",
+      "side": 1,
+      "message": "Could we split this function into two: one for getting typed slice data from SQL and one for rendering it?\n\nE.g.: \n`async function getSlices(engine: Engine, filters: string[], args?: string[]): Promise\u003cSliceDetails[]\u003e`\n\nand \n\n`function slicesToTable(slices: SliceDetails[]): TableInfo`.\n\n(please also see [this](https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2240067/1/ui/src/frontend/details_helpers.ts#137) as an example why this is going to be useful :). )",
+      "range": {
+        "startLine": 65,
+        "startChar": 45,
+        "endLine": 65,
+        "endChar": 64
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a479a2ec_c89d5db4",
+        "filename": "ui/src/frontend/pivot_table_details.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T22:30:10Z",
+      "side": 1,
+      "message": "We would probably want \"arguments\" to be spelled out more explicitly, e.g. by prefixing them with \"Arg\".",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d12555e_816c25e7",
+        "filename": "ui/src/frontend/pivot_table_details.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T22:30:10Z",
+      "side": 1,
+      "message": "Let\u0027s pass |engine| explicitly (and pass it from BottomTabPanel / from as far out as possible) as it allows us to tag specific components and attribute the runtime cost to them.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 36
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fc0ffcb_6b123534",
+        "filename": "ui/src/frontend/pivot_table_details.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T22:30:10Z",
+      "side": 1,
+      "message": "We would probably still want to have the \"Copy SQL query\" button as an escape hatch for more complex analysis.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 0
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "957809d1_f4a04bdc",
+        "filename": "ui/src/frontend/pivot_table_details.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T22:30:10Z",
+      "side": 1,
+      "message": "Could we make onRemoveArgument/onAddArgument a part of SliceTable itself? (The fact that we had to specify this twice is not a good sign)\n\nInstead we could pass a transparent `SliceTableState` class and make the list of arguments an internal detail of that class:\n\n```\ninterface SliceTableState {\n  selectedArgs: string[];\n}\n```\n\nOnce we support sorting, would probably would want to use the same value to store the metadata around which column we sorted things by.",
+      "range": {
+        "startLine": 130,
+        "startChar": 23,
+        "endLine": 140,
+        "endChar": 12
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1061b67e_9c21ae3d",
+        "filename": "ui/src/frontend/slice_table.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T22:30:10Z",
+      "side": 1,
+      "message": "Could we make it look more like the table used for the old \"area selection\" summary rather than the query table? Visual information density and all of that.",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85ffd442_43f3d38c",
+        "filename": "ui/src/frontend/slice_table.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T22:30:10Z",
+      "side": 1,
+      "message": "Follow suggestion: It would be really great for the suggestions to list only the arguments which are present on our set of slices (rather than everywhere).",
+      "range": {
+        "startLine": 76,
+        "startChar": 17,
+        "endLine": 77,
+        "endChar": 68
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bc360b7_f8f7eaec",
+        "filename": "ui/src/frontend/slice_table.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T22:30:10Z",
+      "side": 1,
+      "message": "Another follow-up suggestion: currently when opening the argument selection windon, it\u0027s not clear that it shows only a subset of possible options.\n\nWould be great to show something like \"%d other\" hint to make it clear that there are other options available as well.",
+      "range": {
+        "startLine": 78,
+        "startChar": 17,
+        "endLine": 78,
+        "endChar": 33
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d450641_d3ffda11",
+        "filename": "ui/src/frontend/slice_table.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T22:30:10Z",
+      "side": 1,
+      "message": "It would be great to have an explicit \"go to\" button rather than relying on clicking on the row — it\u0027s more discoverable.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

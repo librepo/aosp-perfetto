@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8639472e_124971c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-16T22:30:10Z",
+      "side": 1,
+      "message": "BottomTabList from aosp/2181635 provides the right encapsulation there — the data can be stored directly in the implementation of the BottomTab, thus eliminating the need for extra plumbing.",
+      "parentUuid": "32194c57_0b87b8d8",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "c18e9c0d4120295f7bbb8d07fc4818de6341f594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98b03bd4_034a24b8",
         "filename": "ui/src/frontend/pivot_table_details.ts",
         "patchSetId": 8
