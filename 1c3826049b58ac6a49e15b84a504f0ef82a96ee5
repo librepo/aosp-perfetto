@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66be8716_2f672267",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-16T13:52:56Z",
+      "side": 1,
+      "message": "LGTM % nits - please split this CL as we discussed however.",
+      "revId": "1c3826049b58ac6a49e15b84a504f0ef82a96ee5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb23e1f_84183b50",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-16T13:52:56Z",
+      "side": 1,
+      "message": "Please do this inside ParseCmaAllocStart not here.",
+      "range": {
+        "startLine": 701,
+        "startChar": 52,
+        "endLine": 704,
+        "endChar": 38
+      },
+      "revId": "1c3826049b58ac6a49e15b84a504f0ef82a96ee5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d2862ce_8202ebff",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-16T13:52:56Z",
+      "side": 1,
+      "message": "Please do this inside ParseCmaAllocInfo not here.",
+      "range": {
+        "startLine": 707,
+        "startChar": 51,
+        "endLine": 709,
+        "endChar": 51
+      },
+      "revId": "1c3826049b58ac6a49e15b84a504f0ef82a96ee5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
