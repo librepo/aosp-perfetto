@@ -275,6 +275,30 @@
       },
       "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e0d883_e3c0adef",
+        "filename": "ui/src/frontend/slice_table.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-11-17T09:27:25Z",
+      "side": 1,
+      "message": "I think the same comment applies to what we do for query results today 😊 I\u0027ve found myself wanting to copy some string out of a table in the past, but couldn\u0027t - because clicking selects the slice and switches the bottom tab.\n\nIf we do keep clicking on the full row, let\u0027s make sure the mouse cursor behaves correctly and indicates clickability.\n\nI also really like the hoving ability (highlighting the currently hovered row) of the pivot + query result tables, could we support this here, too?",
+      "parentUuid": "2d450641_d3ffda11",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
