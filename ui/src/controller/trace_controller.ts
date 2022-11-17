@@ -430,7 +430,9 @@ export class TraceController extends Controller<States> {
 
     const emptyOmniboxState = {
       omnibox: '',
-      mode: frontendGlobals.state.omniboxState.mode || 'SEARCH',
+      mode: frontendGlobals.state.frontendLocalState.omniboxState.mode ||
+          'SEARCH',
+      lastUpdate: Date.now() / 1000,
     };
 
     const actions: DeferredAction[] = [
