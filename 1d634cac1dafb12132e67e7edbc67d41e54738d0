@@ -33,6 +33,24 @@
       "message": "I think you need to add a new packet above this like this:\n```\npacket {\n  system_info {\n    utsname {\n      sysname: \"Linux\"\n      release: \"5.12.0\"\n    }\n  }\n}\n```\nto allow trace processor to know the cma events should be parsed.",
       "revId": "1d634cac1dafb12132e67e7edbc67d41e54738d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d9613f5_89ae8087",
+        "filename": "test/trace_processor/memory/cma.textproto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1323232
+      },
+      "writtenOn": "2022-11-17T01:56:37Z",
+      "side": 1,
+      "message": "Ah,yes. You\u0027re correct. Otherwise, it makes the test fail.\nI forgot to rerun the test command. Thanks for the pointer.",
+      "parentUuid": "39f99625_ec387a9d",
+      "revId": "1d634cac1dafb12132e67e7edbc67d41e54738d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
