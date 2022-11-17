@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57859a37_82f002f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-17T01:43:50Z",
+      "side": 1,
+      "message": "CI seems to",
+      "revId": "1d634cac1dafb12132e67e7edbc67d41e54738d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f99625_ec387a9d",
+        "filename": "test/trace_processor/memory/cma.textproto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-17T01:43:50Z",
+      "side": 1,
+      "message": "I think you need to add a new packet above this like this:\n```\npacket {\n  system_info {\n    utsname {\n      sysname: \"Linux\"\n      release: \"5.12.0\"\n    }\n  }\n}\n```\nto allow trace processor to know the cma events should be parsed.",
+      "revId": "1d634cac1dafb12132e67e7edbc67d41e54738d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
