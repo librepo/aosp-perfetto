@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddd13516_0bead43a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-17T11:37:26Z",
+      "side": 1,
+      "message": "Ah CL\u0027s with net negative LOC my favourite ❤️. lgtm",
+      "revId": "daefc60c5e7a1bd7b9fa0d8ed05ae1e5a8d62ee7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c25c317_6fb3e566",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-17T11:37:26Z",
+      "side": 1,
+      "message": "Please update 😊",
+      "revId": "daefc60c5e7a1bd7b9fa0d8ed05ae1e5a8d62ee7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
