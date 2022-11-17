@@ -33,6 +33,24 @@
       "message": "Please update 😊",
       "revId": "daefc60c5e7a1bd7b9fa0d8ed05ae1e5a8d62ee7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16705d06_4321fb01",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-11-17T12:54:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c25c317_6fb3e566",
+      "revId": "daefc60c5e7a1bd7b9fa0d8ed05ae1e5a8d62ee7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
