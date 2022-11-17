@@ -130,6 +130,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b1ede3a_c6896bde",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-17T16:22:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f4c60251_656c1f25",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d171e39_d364216a",
@@ -318,6 +342,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "189e0511_bf561ea7",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-17T16:22:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f650e5d1_9e317635",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 26
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "800e7da7_10f958cc",
@@ -473,6 +521,30 @@
       "side": 1,
       "message": "Good catch! \n\nWould you mind if I address this in a follow-up?",
       "parentUuid": "38a1ae9f_14d5f3ae",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 5
+      },
+      "revId": "a0fe0a628fc124ca8a861c4965137a49aa1bedd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0776f014_07beb892",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-17T16:22:36Z",
+      "side": 1,
+      "message": "fine by me",
+      "parentUuid": "93a4a2eb_093c3ebd",
       "range": {
         "startLine": 97,
         "startChar": 4,
