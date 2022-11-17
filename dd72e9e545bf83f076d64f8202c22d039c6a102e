@@ -22,6 +22,30 @@
       },
       "revId": "dd72e9e545bf83f076d64f8202c22d039c6a102e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c221803_59d4097c",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-17T11:44:26Z",
+      "side": 1,
+      "message": "You\u0027re right. I\u0027m not sure if \"count\" is the perfect word, but I can\u0027t come up with anything really better.\n\n\"objects\" really evokes java allocations, which I\u0027m not sure is appropriate for malloc and \"allocations\" doesn\u0027t really add much IMHO.\n\nI think conceptually it\u0027s trying to express the fact that this is a \"dimensionless quantity\", as opposed to bytes that\u0027s a proper unit...\n\nI don\u0027t want to get too philosophical, but, if you have any idea, patches welcome :-)\n\nThanks!",
+      "parentUuid": "9db04541_9b0ead5e",
+      "range": {
+        "startLine": 647,
+        "startChar": 19,
+        "endLine": 647,
+        "endChar": 33
+      },
+      "revId": "dd72e9e545bf83f076d64f8202c22d039c6a102e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
