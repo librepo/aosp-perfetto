@@ -33,7 +33,7 @@ export interface Timestamped {
 
 export type OmniboxMode = 'SEARCH'|'COMMAND';
 
-export interface OmniboxState extends Timestamped {
+export interface OmniboxState {
   omnibox: string;
   mode: OmniboxMode;
 }
@@ -93,7 +93,8 @@ export const MAX_TIME = 180;
 // 21: Updated perf sample selection to include a ts range instead of single ts
 // 22: Add log selection kind.
 // 23: Add log filtering criteria for Android log entries.
-export const STATE_VERSION = 23;
+// 24: Move omnibox state off VisibleState.
+export const STATE_VERSION = 24;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -266,7 +267,6 @@ export interface TraceTime {
 }
 
 export interface FrontendLocalState {
-  omniboxState: OmniboxState;
   visibleState: VisibleState;
 }
 
@@ -582,6 +582,9 @@ export interface State {
 
   // Android logs filtering state.
   logFilteringCriteria: LogFilteringCriteria;
+
+  // Omnibox info.
+  omniboxState: OmniboxState;
 }
 
 export const defaultTraceTime = {
