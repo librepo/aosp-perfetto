@@ -156,6 +156,23 @@ class CpuReader {
     metadata->AddCommonPid(pid);
   }
 
+  static void ReadSyscallId(const uint8_t* start,
+                            uint32_t field_id,
+                            protozero::Message* out,
+                            FtraceMetadata* metadata) {
+    int64_t id = ReadIntoVarInt<int64_t>(start, field_id, out);
+    metadata->last_seen_syscall_id = id;
+  }
+
+  static void ReadSyscallArgs(const uint8_t* start,
+                              uint32_t /* field_id */,
+                              protozero::Message* /* out */,
+                              FtraceMetadata* metadata) {
+    // Pull all arguments to metadata for later processing
+    memcpy(&metadata->last_seen_syscall_args[0],
+           reinterpret_cast<const void*>(start), 6 * sizeof(uint64_t));
+  }
+
   // Internally the kernel stores device ids in a different layout to that
   // exposed to userspace via stat etc. There's no userspace function to convert
   // between the formats so we have to do it ourselves.
@@ -205,6 +222,7 @@ class CpuReader {
                          const uint8_t* start,
                          const uint8_t* end,
                          const ProtoTranslationTable* table,
+                         const FtraceDataSourceConfig* ds_config,
                          protozero::Message* message,
                          FtraceMetadata* metadata);
 

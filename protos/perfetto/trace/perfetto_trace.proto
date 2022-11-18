@@ -607,6 +607,12 @@ message FtraceConfig {
   // traces, if ftrace has been separately configured (e.g. via kernel
   // commandline).
   optional bool preserve_ftrace_buffer = 23;
+
+  // Enables recording of arguments passed to syscalls
+  // as exposed through the raw_syscalls/sys_enter ftrace event.
+  // Arguments will be recorded unmodified as unsigned long.
+  // Adds 48 bytes of data to each sys_enter event.
+  optional bool include_syscall_args = 24;
 }
 
 // End of protos/perfetto/config/ftrace/ftrace_config.proto
@@ -6636,6 +6642,12 @@ message ConsoleFtraceEvent {
 
 message SysEnterFtraceEvent {
   optional int64 id = 1;
+  optional uint64 arg0 = 2;
+  optional uint64 arg1 = 3;
+  optional uint64 arg2 = 4;
+  optional uint64 arg3 = 5;
+  optional uint64 arg4 = 6;
+  optional uint64 arg5 = 7;
 }
 message SysExitFtraceEvent {
   optional int64 id = 1;

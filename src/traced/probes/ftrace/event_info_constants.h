@@ -49,6 +49,8 @@ enum FtraceFieldType {
   kFtraceDevId64,
   kFtraceDataLoc,
   kFtraceSymAddr64,
+  kFtraceSysCallId,
+  kFtraceSysCallArgs
 };
 
 // Joint enum of FtraceFieldType (left) and ProtoFieldType (right).
@@ -85,6 +87,8 @@ enum TranslationStrategy {
   kDevId64ToUint64,
   kDataLocToString,
   kFtraceSymAddr64ToUint64,
+  kFtraceSysCallIdToInt64,
+  kFtraceSysCallArgsToUint64,
 };
 
 inline const char* ToString(FtraceFieldType v) {
@@ -129,6 +133,10 @@ inline const char* ToString(FtraceFieldType v) {
       return "__data_loc";
     case kFtraceSymAddr64:
       return "void*";
+    case kFtraceSysCallId:
+      return "syscall id";
+    case kFtraceSysCallArgs:
+      return "syscall args";
     case kInvalidFtraceFieldType:
       break;
   }

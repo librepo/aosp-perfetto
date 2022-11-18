@@ -227,6 +227,7 @@ void SetProtoType(FtraceFieldType ftrace_type,
     case kFtracePid32:
     case kFtraceCommonPid32:
     case kFtraceInt64:
+    case kFtraceSysCallId:
       *proto_type = ProtoSchemaType::kInt64;
       *proto_field_id = GenericFtraceEvent::Field::kIntValueFieldNumber;
       break;
@@ -240,6 +241,7 @@ void SetProtoType(FtraceFieldType ftrace_type,
     case kFtraceInode32:
     case kFtraceInode64:
     case kFtraceSymAddr64:
+    case kFtraceSysCallArgs:
       *proto_type = ProtoSchemaType::kUint64;
       *proto_field_id = GenericFtraceEvent::Field::kUintValueFieldNumber;
       break;
@@ -284,6 +286,20 @@ bool InferFtraceType(const std::string& type_and_name,
       return false;
     }
     *out = kFtraceDataLoc;
+    return true;
+  }
+
+  // Parsing of sys_enter/sys_exit events declared as
+  //    field:long id;
+  if (type_and_name == "long id") {
+    *out = kFtraceSysCallId;
+    return true;
+  }
+
+  // Parsing of sys_enter events declared as
+  //    field:unsigned long args[6];
+  if (type_and_name == "unsigned long args[6]") {
+    *out = kFtraceSysCallArgs;
     return true;
   }
 

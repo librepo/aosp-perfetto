@@ -101,6 +101,11 @@ bool SetTranslationStrategy(FtraceFieldType ftrace,
     *out = kDataLocToString;
   } else if (ftrace == kFtraceSymAddr64 && proto == ProtoSchemaType::kUint64) {
     *out = kFtraceSymAddr64ToUint64;
+  } else if (ftrace == kFtraceSysCallId && proto == ProtoSchemaType::kInt64) {
+    *out = kFtraceSysCallIdToInt64;
+  } else if (ftrace == kFtraceSysCallArgs &&
+             proto == ProtoSchemaType::kUint64) {
+    *out = kFtraceSysCallArgsToUint64;
   } else {
     PERFETTO_DLOG("No translation strategy for '%s' -> '%s'", ToString(ftrace),
                   ProtoSchemaToString(proto));

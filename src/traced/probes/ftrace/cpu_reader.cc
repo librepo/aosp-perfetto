@@ -43,6 +43,7 @@
 #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
 #include "protos/perfetto/trace/ftrace/generic.pbzero.h"
+#include "protos/perfetto/trace/ftrace/raw_syscalls.pbzero.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/profiling/profile_common.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
@@ -649,16 +650,16 @@ size_t CpuReader::ParsePagePayload(const uint8_t* start_of_payload,
             if (ds_config->print_filter->IsEventInteresting(start, next)) {
               protos::pbzero::FtraceEvent* event = bundle->add_event();
               event->set_timestamp(timestamp);
-              if (!ParseEvent(ftrace_event_id, start, next, table, event,
-                              metadata))
+              if (!ParseEvent(ftrace_event_id, start, next, table, ds_config,
+                              event, metadata))
                 return 0;
             }
           } else {
             // Common case: parse all other types of enabled events.
             protos::pbzero::FtraceEvent* event = bundle->add_event();
             event->set_timestamp(timestamp);
-            if (!ParseEvent(ftrace_event_id, start, next, table, event,
-                            metadata))
+            if (!ParseEvent(ftrace_event_id, start, next, table, ds_config,
+                            event, metadata))
               return 0;
           }
         }
@@ -677,6 +678,7 @@ bool CpuReader::ParseEvent(uint16_t ftrace_event_id,
                            const uint8_t* start,
                            const uint8_t* end,
                            const ProtoTranslationTable* table,
+                           const FtraceDataSourceConfig* ds_config,
                            protozero::Message* message,
                            FtraceMetadata* metadata) {
   PERFETTO_DCHECK(start < end);
@@ -713,6 +715,18 @@ bool CpuReader::ParseEvent(uint16_t ftrace_event_id,
   } else {  // Parse all other events.
     for (const Field& field : info.fields) {
       success &= ParseField(field, start, end, table, nested, metadata);
+    }
+  }
+
+  if (PERFETTO_UNLIKELY(
+          ds_config->include_syscall_args &&
+          info.proto_field_id ==
+              protos::pbzero::FtraceEvent::kSysEnterFieldNumber)) {
+    // Since we made it here, inclusion of syscall args is enabled
+    for (uint32_t i = 0; i < 6; ++i) {
+      nested->AppendVarInt<uint64_t>(
+          protos::pbzero::SysEnterFtraceEvent::kArg0FieldNumber + i,
+          metadata->last_seen_syscall_args[i]);
     }
   }
 
@@ -829,6 +843,12 @@ bool CpuReader::ParseField(const Field& field,
       return true;
     case kFtraceSymAddr64ToUint64:
       ReadSymbolAddr<uint64_t>(field_start, field_id, message, metadata);
+      return true;
+    case kFtraceSysCallIdToInt64:
+      ReadSyscallId(field_start, field_id, message, metadata);
+      return true;
+    case kFtraceSysCallArgsToUint64:
+      ReadSyscallArgs(field_start, field_id, message, metadata);
       return true;
     case kInvalidTranslationStrategy:
       break;

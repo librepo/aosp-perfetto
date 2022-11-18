@@ -21,6 +21,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+#include <array>
 #include <bitset>
 
 #include "perfetto/base/flat_set.h"
@@ -132,6 +133,7 @@ struct FtraceMetadata {
   void FinishEvent() {
     last_seen_device_id = 0;
     last_seen_common_pid = 0;
+    last_seen_syscall_id = -1;
 #if PERFETTO_DCHECK_IS_ON()
     seen_device_id = false;
 #endif
@@ -143,6 +145,8 @@ struct FtraceMetadata {
 #endif
   int32_t last_seen_common_pid = 0;
   uint32_t last_kernel_addr_index_written = 0;
+  int64_t last_seen_syscall_id = -1;
+  std::array<uint64_t, 6> last_seen_syscall_args;
 
   base::FlatSet<InodeBlockPair> inode_and_device;
   base::FlatSet<int32_t> rename_pids;
