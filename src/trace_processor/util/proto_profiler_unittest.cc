@@ -58,18 +58,18 @@ TEST(ProtoProfiler, TestMessage) {
   }
   std::vector<Item> expected{
       {{"NestedA"}, 15},
-      {{"NestedA", "#repeated_a", "NestedB"}, 5},
-      {{"NestedA", "#repeated_a", "NestedB"}, 5},
-      {{"NestedA", "#repeated_a", "NestedB", "#value_b", "NestedC"}, 1},
-      {{"NestedA", "#repeated_a", "NestedB", "#value_b", "NestedC"}, 1},
-      {{"NestedA", "#repeated_a", "NestedB", "#value_b", "NestedC", "#value_c",
+      {{"NestedA", "repeated_a", "NestedB"}, 5},
+      {{"NestedA", "repeated_a", "NestedB"}, 5},
+      {{"NestedA", "repeated_a", "NestedB", "value_b", "NestedC"}, 1},
+      {{"NestedA", "repeated_a", "NestedB", "value_b", "NestedC"}, 1},
+      {{"NestedA", "repeated_a", "NestedB", "value_b", "NestedC", "value_c",
         "int32"},
        1},
-      {{"NestedA", "#repeated_a", "NestedB", "#value_b", "NestedC", "#value_c",
+      {{"NestedA", "repeated_a", "NestedB", "value_b", "NestedC", "value_c",
         "int32"},
        1},
-      {{"NestedA", "#super_nested", "NestedC"}, 1},
-      {{"NestedA", "#super_nested", "NestedC", "#value_c", "int32"}, 1}};
+      {{"NestedA", "super_nested", "NestedC"}, 1},
+      {{"NestedA", "super_nested", "NestedC", "value_c", "int32"}, 1}};
 
   EXPECT_THAT(got, UnorderedElementsAreArray(expected));
 }
