@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a04619e_99b50de6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-18T09:50:31Z",
+      "side": 1,
+      "message": "Overall LGTM but just a thought about unifying with a concept which already exists.",
+      "revId": "4f7909cf01e2297bf06df0916ac8fb89c25ef7a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb488c36_8c561759",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-18T09:50:31Z",
+      "side": 1,
+      "message": "BTW I just realised that we already have |long_binder_transactions| variable above. Should we reuse that (maybe by adding some new fields) instead of doing this?",
+      "range": {
+        "startLine": 271,
+        "startChar": 20,
+        "endLine": 271,
+        "endChar": 54
+      },
+      "revId": "4f7909cf01e2297bf06df0916ac8fb89c25ef7a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
