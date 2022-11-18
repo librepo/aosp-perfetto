@@ -33,6 +33,24 @@
       "message": "@primiano@google.com, @lalitm@google.com who is responsible for submitting this? I seem to lack permissions but requirements appear to be complete. Thanks!",
       "revId": "22486b3ef03b6ef127f9be1133751fb0d61a46cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4338aecc_5d8552a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-18T15:07:35Z",
+      "side": 1,
+      "message": "Sorry, never mind. Figured after sending this message what the \"autosubmit\" voting is for.",
+      "parentUuid": "e9b06943_2d487228",
+      "revId": "22486b3ef03b6ef127f9be1133751fb0d61a46cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
