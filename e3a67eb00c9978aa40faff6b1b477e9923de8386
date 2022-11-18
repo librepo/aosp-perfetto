@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e5922b_0eea6680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-18T16:41:00Z",
+      "side": 1,
+      "message": "Hey thanks for sending this.\nI am a little bit confused on why:\n1) We route things through metadata\n2) We introduce new type of fields/translations\n\nI like the plumbing overall and the logic of having an optional mode for syscalls. But I have some doubts on the above.\n\nAlso +hjd who knows this code quite well.",
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ad88f5_5dbd056b",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-18T16:41:00Z",
+      "side": 1,
+      "message": "can we call these just arg0, arg1, arg2 without []? It might make it easier for queries when these things become column names (it can happen in pivot tables), otherwise you need to quote/escape things.",
+      "range": {
+        "startLine": 376,
+        "startChar": 61,
+        "endLine": 376,
+        "endChar": 67
+      },
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b134864_fc8e2aa8",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1586,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-18T16:41:00Z",
+      "side": 1,
+      "message": "I\u0027m a little bit confused. In the other CL you added this to sysexit. Now here in sysenter. Do we need both? Can we do only one of them? What happens to the args, will we get them in both cases?\nOr is sysexit deliberately separate for return values?",
+      "range": {
+        "startLine": 1576,
+        "startChar": 1,
+        "endLine": 1586,
+        "endChar": 4
+      },
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7404b514_b6a32d12",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-18T16:41:00Z",
+      "side": 1,
+      "message": "can you add a comment on why we have some special treatment for syscall arguments here and we use metadata?\n\nI mean, why doesn\u0027t this go through the standard auto-generated ParseField like for any other argument?\n\nI suppose this has something to do with having to know the last syscall. but then, reached this point of the review, it\u0027s not obvious yet why.",
+      "range": {
+        "startLine": 721,
+        "startChar": 0,
+        "endLine": 731,
+        "endChar": 3
+      },
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f436935_daed5790",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-18T16:41:00Z",
+      "side": 1,
+      "message": "can this be just `base::arraysize(metadata-\u003elast_seen_syscall_args) * sizeof(u64)`\nOr actually, just `sizeof(last_seen_syscall_args)` ?",
+      "range": {
+        "startLine": 173,
+        "startChar": 49,
+        "endLine": 173,
+        "endChar": 50
+      },
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a84e6908_a9a73c2c",
+        "filename": "src/traced/probes/ftrace/event_info_constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-18T16:41:00Z",
+      "side": 1,
+      "message": "we are we introducing special types? From the /format files they seem just\n\n`\tfield:unsigned long args[6];\toffset:16;\tsize:48;\tsigned:0;`",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
