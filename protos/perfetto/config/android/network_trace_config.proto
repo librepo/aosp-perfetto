@@ -1,0 +1,28 @@
+/*
+ * Copyright (C) 2022 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package perfetto.protos;
+
+// Data source that uses BPF to record information on all packets sent or
+// receieved by the network.
+message NetworkPacketTraceConfig {
+  // Polling frequency in milliseconds. Network tracing relies on a fixed size
+  // ring buffer. If polled too infrequently, some events may be dropped. The
+  // minimum polling rate is 50ms (values below this will poll at 50ms).
+  optional uint32 poll_ms = 1;
+}
