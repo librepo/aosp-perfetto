@@ -53,6 +53,14 @@ perfetto_py_binary(
     python_version = "PY3",
 )
 
+# GN target: //python:table_header_generator
+perfetto_py_library(
+    name = "table_header_generator",
+    srcs = [
+        "generators/table_header/public.py",
+    ],
+)
+
 # GN target: //python:trace_processor_py_example
 perfetto_py_binary(
     name = "trace_processor_py_example",
