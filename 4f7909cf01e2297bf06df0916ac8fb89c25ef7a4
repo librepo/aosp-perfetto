@@ -39,6 +39,30 @@
       },
       "revId": "4f7909cf01e2297bf06df0916ac8fb89c25ef7a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "909dfaad_ac218ffe",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-11-20T04:09:34Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s is a great point. long_binder_transactions already has the destination_process which is the equivalent.\n  Removed process_blocking_binder_transition and the API to get the process name from binder reply slices.\n  The slow start reason queries to look for binder transaction blockers are kept since they look for only main thread slices and check the reply durations too.",
+      "parentUuid": "eb488c36_8c561759",
+      "range": {
+        "startLine": 271,
+        "startChar": 20,
+        "endLine": 271,
+        "endChar": 54
+      },
+      "revId": "4f7909cf01e2297bf06df0916ac8fb89c25ef7a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
