@@ -23,19 +23,20 @@ load(
 
 licenses(["notice"])
 
-package(default_visibility = ["//visibility:private"])
+package(default_visibility = [PERFETTO_CONFIG.root + ":__subpackages__"])
 
-# GN target: //python:trace_processor_py_example
-perfetto_py_binary(
-    name = "trace_processor_py_example",
+# GN target: //python:batch_trace_processor
+perfetto_py_library(
+    name = "batch_trace_processor",
     srcs = [
-        "example.py",
+        "perfetto/batch_trace_processor/__init__.py",
+        "perfetto/batch_trace_processor/api.py",
+        "perfetto/batch_trace_processor/platform.py",
     ],
     deps = [
-        ":trace_processor_py",
-    ] + PERFETTO_CONFIG.deps.pandas_py,
-    main = "example.py",
-    python_version = "PY3",
+               ":trace_processor_py",
+           ] + PERFETTO_CONFIG.deps.pandas_py +
+           PERFETTO_CONFIG.deps.tp_vendor_py,
 )
 
 # GN target: //python:experimental_slice_breakdown_bin
@@ -52,18 +53,28 @@ perfetto_py_binary(
     python_version = "PY3",
 )
 
-# GN target: //python:batch_trace_processor
+# GN target: //python:table_header_generator
 perfetto_py_library(
-    name = "batch_trace_processor",
+    name = "table_header_generator",
     srcs = [
-        "perfetto/batch_trace_processor/__init__.py",
-        "perfetto/batch_trace_processor/api.py",
-        "perfetto/batch_trace_processor/platform.py",
+        "generators/table_header/column.py",
+        "generators/table_header/gen.py",
+        "generators/table_header/table.py",
+        "generators/table_header/util.py",
+    ],
+)
+
+# GN target: //python:trace_processor_py_example
+perfetto_py_binary(
+    name = "trace_processor_py_example",
+    srcs = [
+        "example.py",
     ],
     deps = [
-               ":trace_processor_py",
-           ] + PERFETTO_CONFIG.deps.pandas_py +
-           PERFETTO_CONFIG.deps.tp_vendor_py,
+        ":trace_processor_py",
+    ] + PERFETTO_CONFIG.deps.pandas_py,
+    main = "example.py",
+    python_version = "PY3",
 )
 
 # GN target: //python:experimental_slice_breakdown_lib

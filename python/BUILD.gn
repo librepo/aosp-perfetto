@@ -14,6 +14,15 @@
 
 import("../gn/perfetto_python.gni")
 
+perfetto_py_library("table_header_generator") {
+  sources = [
+    "generators/table_header/column.py",
+    "generators/table_header/gen.py",
+    "generators/table_header/table.py",
+    "generators/table_header/util.py",
+  ]
+}
+
 perfetto_py_binary("trace_processor_py_example") {
   sources = [ "example.py" ]
   deps = [
