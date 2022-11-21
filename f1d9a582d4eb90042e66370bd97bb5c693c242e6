@@ -16,6 +16,23 @@
       "message": "PTAL again: I had to change the unittests",
       "revId": "f1d9a582d4eb90042e66370bd97bb5c693c242e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "903a8ee5_9c7f9861",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T19:47:55Z",
+      "side": 1,
+      "message": "Friendly ping.",
+      "revId": "f1d9a582d4eb90042e66370bd97bb5c693c242e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
