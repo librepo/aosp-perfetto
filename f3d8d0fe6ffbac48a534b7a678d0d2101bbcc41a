@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e688b97d_36950c67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-21T13:49:38Z",
+      "side": 1,
+      "message": "Really nice. I really like where this is going. I\u0027d defer the full review to Daniele or somebody else in the team, but I reviewed the end result and I quite like it.\nThanks so much!",
+      "revId": "f3d8d0fe6ffbac48a534b7a678d0d2101bbcc41a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ee1c4f4_1973876a",
+        "filename": "python/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-21T13:49:38Z",
+      "side": 1,
+      "message": "I\u0027d probably call \"trace_processor_tables_gen\" or similar. \"Table headers\" is very generic and for a moment made me think of the `\u003ctable\u003e` in our doc generator",
+      "range": {
+        "startLine": 58,
+        "startChar": 12,
+        "endLine": 58,
+        "endChar": 34
+      },
+      "revId": "f3d8d0fe6ffbac48a534b7a678d0d2101bbcc41a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ce37782_64412588",
+        "filename": "python/generators/table_header/public.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-21T13:49:38Z",
+      "side": 1,
+      "message": "should we use some TP prefix? I can predict bad things happening by importing Int64 in the global namespace",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 11
+      },
+      "revId": "f3d8d0fe6ffbac48a534b7a678d0d2101bbcc41a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ffc47b3_ad57adcf",
+        "filename": "python/generators/table_header/public.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-21T13:49:38Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 136,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 14
+      },
+      "revId": "f3d8d0fe6ffbac48a534b7a678d0d2101bbcc41a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3954cb23_25ab8cc1",
+        "filename": "src/trace_processor/tables/metadata_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-21T13:49:38Z",
+      "side": 1,
+      "message": "minor nit, I\u0027d probably do `import Column as C` and use C(...) below. The fact that they are columns is already obvious from the `columns\u003d[` and makes the code a bit more readable.",
+      "range": {
+        "startLine": 15,
+        "startChar": 50,
+        "endLine": 15,
+        "endChar": 56
+      },
+      "revId": "f3d8d0fe6ffbac48a534b7a678d0d2101bbcc41a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
