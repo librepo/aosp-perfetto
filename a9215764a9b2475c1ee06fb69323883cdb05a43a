@@ -16,6 +16,75 @@
       "message": "Friendly ping ...",
       "revId": "a9215764a9b2475c1ee06fb69323883cdb05a43a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "019fd05a_94ef8c23",
+        "filename": "src/trace_processor/stdlib/chrome/cpu_powerups.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-21T14:26:38Z",
+      "side": 1,
+      "message": "Can you move it under the header? In TP we keep the header always at the top of the file.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 2
+      },
+      "revId": "a9215764a9b2475c1ee06fb69323883cdb05a43a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "060c39ad_5371b149",
+        "filename": "src/trace_processor/stdlib/chrome/cpu_powerups.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-21T14:26:38Z",
+      "side": 1,
+      "message": "You don\u0027t need to drop view anymore - import can only be called once and will be a noop if called more.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 36
+      },
+      "revId": "a9215764a9b2475c1ee06fb69323883cdb05a43a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9077c5b3_0266c0f3",
+        "filename": "src/trace_processor/stdlib/chrome/cpu_powerups.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-21T14:26:38Z",
+      "side": 1,
+      "message": "All undocumented views (not needed outside of the scope of this file) should be named with `internal_{view_name}`. Also, if you can easily go without creating a view, it would be preferable.",
+      "range": {
+        "startLine": 83,
+        "startChar": 12,
+        "endLine": 83,
+        "endChar": 39
+      },
+      "revId": "a9215764a9b2475c1ee06fb69323883cdb05a43a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
