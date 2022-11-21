@@ -40,6 +40,7 @@ function fakeTrack(state: State, args: {
   trackGroup?: string,
   trackSortKey?: TrackSortKey,
   name?: string,
+  hidden?: boolean,
   tid?: string
 }): State {
   return produce(state, (draft) => {
@@ -48,6 +49,7 @@ function fakeTrack(state: State, args: {
       engineId: '0',
       kind: args.kind || 'SOME_TRACK_KIND',
       name: args.name || 'A track',
+      hidden: args.hidden || false,
       trackSortKey: args.trackSortKey === undefined ?
           PrimaryTrackSortKey.ORDINARY_TRACK :
           args.trackSortKey,
@@ -65,6 +67,7 @@ function fakeTrackGroup(
       id: args.id,
       engineId: '0',
       collapsed: false,
+      hidden: false,
       summaryTrackId: args.summaryTrackId,
     });
   });
@@ -93,6 +96,7 @@ test('add scrolling tracks', () => {
       name: 'Cpu 1',
       trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
       trackGroup: SCROLLING_TRACK_GROUP,
+      hidden: false,
       config: {},
     });
   });
@@ -103,6 +107,7 @@ test('add scrolling tracks', () => {
       name: 'Cpu 2',
       trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
       trackGroup: SCROLLING_TRACK_GROUP,
+      hidden: false,
       config: {},
     });
   });
@@ -122,6 +127,7 @@ test('add track to track group', () => {
       id: '123-123-123',
       summaryTrackId: 's',
       collapsed: false,
+      hidden: false,
     });
   });
 
@@ -133,6 +139,7 @@ test('add track to track group', () => {
       name: 'renderer 1',
       trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
       trackGroup: '123-123-123',
+      hidden: false,
       config: {},
     });
   });
@@ -148,6 +155,7 @@ test('reorder tracks', () => {
       kind: 'cpu',
       name: 'Cpu 1',
       trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
+      hidden: false,
       config: {},
     });
     StateActions.addTrack(draft, {
@@ -155,6 +163,7 @@ test('reorder tracks', () => {
       kind: 'cpu',
       name: 'Cpu 2',
       trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
+      hidden: false,
       config: {},
     });
   });
@@ -289,6 +298,7 @@ test('open second trace from file', () => {
       kind: 'cpu',
       name: 'Cpu 1',
       trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
+      hidden: false,
       config: {},
     });
   });

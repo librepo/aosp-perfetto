@@ -25,6 +25,7 @@
     box-shadow: 0 -3px 14px 2px #bbb;
     min-height: var(--topbar-height);
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     .omnibox {
@@ -37,6 +38,7 @@
         background-color: #fcfcfc;
         border: 0;
         line-height: 34px;
+        margin: 8px 0;
         &:before {
             @include material-icon('search');
             margin: 5px;
@@ -107,6 +109,14 @@
           .material-icons.left {
             border-right: rgb(218, 217, 217) solid 1px;
           }
+        }
+    }
+    .track-info-field {
+        font-size: 0.8em;
+        padding-bottom: 4px;
+
+        button {
+            color:red;
         }
     }
     .progress {

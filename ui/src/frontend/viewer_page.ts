@@ -62,6 +62,7 @@ function onTimeRangeBoundary(mousePos: number): 'START'|'END'|null {
 export interface TrackGroupAttrs {
   header: AnyAttrsVnode;
   collapsed: boolean;
+  hidden: boolean;
   childTracks: AnyAttrsVnode[];
 }
 
@@ -223,14 +224,17 @@ class TraceViewer implements m.ClassComponent {
 
   view() {
     const scrollingPanels: AnyAttrsVnode[] = globals.state.scrollingTracks.map(
-        (id) => m(TrackPanel, {key: id, id, selectable: true}));
+        (id) => m(TrackPanel, {key: id, id, selectable: true, hidden: false}));
 
     for (const group of Object.values(globals.state.trackGroups)) {
       const headerPanel = m(TrackGroupPanel, {
         trackGroupId: group.id,
         key: `trackgroup-${group.id}`,
         selectable: true,
+        hidden: group.hidden ?? false,
       });
+
+      // console.log(group);
 
       const childTracks: AnyAttrsVnode[] = [];
       // The first track is the summary track, and is displayed as part of the
@@ -242,6 +246,7 @@ class TraceViewer implements m.ClassComponent {
             key: `track-${group.id}-${id}`,
             id,
             selectable: true,
+            hidden: group.hidden ?? false,
           }));
         }
       }
@@ -249,6 +254,7 @@ class TraceViewer implements m.ClassComponent {
         header: headerPanel,
         collapsed: group.collapsed,
         childTracks,
+        hidden: group.hidden ?? false,
       } as TrackGroupAttrs));
     }
 
@@ -275,7 +281,9 @@ class TraceViewer implements m.ClassComponent {
                   m(NotesPanel, {key: 'notes'}),
                   m(TickmarkPanel, {key: 'searchTickmarks'}),
                   ...globals.state.pinnedTracks.map(
-                      (id) => m(TrackPanel, {key: id, id, selectable: true})),
+                      (id) =>
+                          m(TrackPanel,
+                            {key: id, id, selectable: true, hidden: false})),
                 ],
                 kind: 'OVERVIEW',
               })),

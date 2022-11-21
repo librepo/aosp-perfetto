@@ -16,6 +16,7 @@ import * as m from 'mithril';
 
 import {Actions} from '../common/actions';
 
+import {ActionBar} from './actionbar';
 import {onClickCopy} from './clipboard';
 import {CookieConsent} from './cookie_consent';
 import {globals} from './globals';
@@ -50,9 +51,11 @@ export function createPage(component: m.Component<PageAttrs>):
     m.Component<PageAttrs> {
   const pageComponent = {
     view({attrs}: m.Vnode<PageAttrs>) {
+      console.log('HELLO THIS WAS REDRAWN');
       const children = [
         m(Sidebar),
         m(Topbar),
+        m(ActionBar),
         m(Alerts),
         m(component, attrs),
         m(CookieConsent),

@@ -69,7 +69,7 @@ export interface AddTrackArgs {
   labels?: string[];
   trackSortKey: TrackSortKey;
   trackGroup?: string;
-  config: {};
+  hidden: boolean, config: {};
 }
 
 export interface PostedTrace {
@@ -229,7 +229,7 @@ export const StateActions = {
 
   addTrack(state: StateDraft, args: {
     id?: string; engineId: string; kind: string; name: string;
-    trackGroup?: string; config: {}; trackSortKey: TrackSortKey;
+    trackGroup?: string; config: {}; trackSortKey: TrackSortKey; hidden: boolean
   }): void {
     const id = args.id !== undefined ? args.id : generateNextId(state);
     state.tracks[id] = {
@@ -237,6 +237,7 @@ export const StateActions = {
       engineId: args.engineId,
       kind: args.kind,
       name: args.name,
+      hidden: args.hidden,
       trackSortKey: args.trackSortKey,
       trackGroup: args.trackGroup,
       config: args.config,
@@ -255,6 +256,7 @@ export const StateActions = {
       // the reducer.
       args: {
         engineId: string; name: string; id: string; summaryTrackId: string;
+        hidden: boolean;
         collapsed: boolean;
       }): void {
     state.trackGroups[args.id] = {
@@ -262,28 +264,31 @@ export const StateActions = {
       name: args.name,
       id: args.id,
       collapsed: args.collapsed,
+      hidden: args.hidden,
       tracks: [args.summaryTrackId],
     };
   },
 
-  addDebugTrack(state: StateDraft, args: {engineId: string, name: string}):
-      void {
-        if (state.debugTrackId !== undefined) return;
-        const trackId = generateNextId(state);
-        state.debugTrackId = trackId;
-        this.addTrack(state, {
-          id: trackId,
-          engineId: args.engineId,
-          kind: DEBUG_SLICE_TRACK_KIND,
-          name: args.name,
-          trackSortKey: PrimaryTrackSortKey.DEBUG_SLICE_TRACK,
-          trackGroup: SCROLLING_TRACK_GROUP,
-          config: {
-            maxDepth: 1,
-          },
-        });
-        this.toggleTrackPinned(state, {trackId});
+  addDebugTrack(
+      state: StateDraft,
+      args: {engineId: string, name: string, hidden: boolean}): void {
+    if (state.debugTrackId !== undefined) return;
+    const trackId = generateNextId(state);
+    state.debugTrackId = trackId;
+    this.addTrack(state, {
+      id: trackId,
+      engineId: args.engineId,
+      kind: DEBUG_SLICE_TRACK_KIND,
+      name: args.name,
+      hidden: args.hidden,
+      trackSortKey: PrimaryTrackSortKey.DEBUG_SLICE_TRACK,
+      trackGroup: SCROLLING_TRACK_GROUP,
+      config: {
+        maxDepth: 1,
       },
+    });
+    this.toggleTrackPinned(state, {trackId});
+  },
 
   removeDebugTrack(state: StateDraft, _: {}): void {
     const {debugTrackId} = state;
@@ -310,6 +315,7 @@ export const StateActions = {
     const trackGroups = Object.values(state.trackGroups);
     if (trackGroups.length === 1) {
       trackGroups[0].collapsed = false;
+      trackGroups[0].hidden = false;
     }
   },
 
