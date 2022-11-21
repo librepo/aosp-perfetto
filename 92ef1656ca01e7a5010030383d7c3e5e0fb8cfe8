@@ -34,6 +34,24 @@
       "parentUuid": "a51a1667_6d9dd3a3",
       "revId": "92ef1656ca01e7a5010030383d7c3e5e0fb8cfe8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de896962_ba231b35",
+        "filename": "src/trace_processor/importers/proto/content_analyzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2022-11-21T19:25:14Z",
+      "side": 1,
+      "message": "Ack. I\u0027m now using args table directly, so it relies on ArgsTracker.\n\nThe downside is that ArgsTracker doesn\u0027t produce an arg_set_id right away, so I have to annotate each content row individually; this is eventually deduplicated, but it seems like a lot of redundant work.",
+      "parentUuid": "29591ab8_96b1be4d",
+      "revId": "92ef1656ca01e7a5010030383d7c3e5e0fb8cfe8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
