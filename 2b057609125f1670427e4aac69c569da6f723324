@@ -210,6 +210,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "971222b2_7d67591b",
+        "filename": "src/trace_processor/tables/trace_proto_tables.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-21T16:44:59Z",
+      "side": 1,
+      "message": "Yeah, re-using StackProfileCallsiteTable sounds like a hack - individual proto fields are not stack frames, and proto paths are not callsites. I\u0027d rather not do it.",
+      "parentUuid": "a273acbb_19948e96",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "2b057609125f1670427e4aac69c569da6f723324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd63e02e_1ed6f764",
         "filename": "src/trace_processor/tables/trace_proto_tables.h",
         "patchSetId": 5
