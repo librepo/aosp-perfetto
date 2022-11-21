@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aad16ac_2e728285",
+        "filename": "src/trace_processor/metrics/sql/android/startup/slice_functions.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T11:32:09Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this query thread_slices_for_all_launches? Also can you put this beside and make it consistent with SLICES_FOR_LAUNCH_AND_SLICE_NAME?",
+      "range": {
+        "startLine": 132,
+        "startChar": 3,
+        "endLine": 139,
+        "endChar": 88
+      },
+      "revId": "5a52a23064eb7a03cf8b68624c184aafbf4141e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7361006_f44c6fab",
+        "filename": "src/trace_processor/metrics/sql/android/startup/slice_functions.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T11:32:09Z",
+      "side": 1,
+      "message": "I feel like this should be consistent with long_binder_transactions. Can you find some way to make both use the same threshold and functions?",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 3
+      },
+      "revId": "5a52a23064eb7a03cf8b68624c184aafbf4141e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
