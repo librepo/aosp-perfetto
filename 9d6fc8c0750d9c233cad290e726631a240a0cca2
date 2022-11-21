@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb36f1a_4c400f91",
+        "filename": "src/trace_processor/util/sql_argument.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-21T15:12:15Z",
+      "side": 1,
+      "message": "Do we need a dependency on the full trace_processor.h here?",
+      "range": {
+        "startLine": 22,
+        "startChar": 35,
+        "endLine": 22,
+        "endChar": 53
+      },
+      "revId": "9d6fc8c0750d9c233cad290e726631a240a0cca2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c526fc3_e62a74db",
+        "filename": "src/trace_processor/util/sql_argument.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-21T15:12:15Z",
+      "side": 1,
+      "message": "nit: HumanFriendlyString?",
+      "range": {
+        "startLine": 81,
+        "startChar": 12,
+        "endLine": 81,
+        "endChar": 32
+      },
+      "revId": "9d6fc8c0750d9c233cad290e726631a240a0cca2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

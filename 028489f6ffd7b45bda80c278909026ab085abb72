@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "048436d9_4a4e45dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-21T15:12:15Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "028489f6ffd7b45bda80c278909026ab085abb72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d35eb4d0_b91bbdb3",
+        "filename": "src/trace_processor/util/sql_argument.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-21T15:12:15Z",
+      "side": 1,
+      "message": "Could we add a brief comment outlining why it\u0027s different from SqlValue::Type?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "028489f6ffd7b45bda80c278909026ab085abb72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2116f59_bc6dd93c",
+        "filename": "src/trace_processor/util/sql_argument.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-21T15:12:15Z",
+      "side": 1,
+      "message": "Could we make it enum class?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 4
+      },
+      "revId": "028489f6ffd7b45bda80c278909026ab085abb72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beef67e7_b49fc270",
+        "filename": "src/trace_processor/util/sql_argument.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-21T15:12:15Z",
+      "side": 1,
+      "message": "Should we add a DCHECK that it actually starts with \"$\"?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "028489f6ffd7b45bda80c278909026ab085abb72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5004d8d5_1a6500d7",
+        "filename": "src/trace_processor/util/sql_argument.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-21T15:12:15Z",
+      "side": 1,
+      "message": "base::StringView for consistency with functions above?",
+      "range": {
+        "startLine": 95,
+        "startChar": 38,
+        "endLine": 95,
+        "endChar": 61
+      },
+      "revId": "028489f6ffd7b45bda80c278909026ab085abb72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
