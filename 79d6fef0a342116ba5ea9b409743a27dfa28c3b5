@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04a8fad7_5e645a91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T11:34:00Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "79d6fef0a342116ba5ea9b409743a27dfa28c3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9738e58_0fa4b2c2",
+        "filename": "src/trace_processor/metrics/sql/android/startup/launches.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T11:34:00Z",
+      "side": 1,
+      "message": "I\u0027d just call this IS_SPANS_OVERLAPPING - this is not so specific to startup and shouldn\u0027t use \"IF\".",
+      "range": {
+        "startLine": 139,
+        "startChar": 3,
+        "endLine": 139,
+        "endChar": 34
+      },
+      "revId": "79d6fef0a342116ba5ea9b409743a27dfa28c3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
