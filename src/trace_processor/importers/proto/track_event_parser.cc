@@ -263,6 +263,12 @@ class TrackEventParser::EventImporter {
     category_id_ = ParseTrackEventCategory();
     name_id_ = ParseTrackEventName();
 
+    ContentAnalyzerModule::SampleAnnotation annotation;
+    annotation.push_back({parser_->event_category_key_id_, category_id_});
+    annotation.push_back({parser_->event_name_key_id_, name_id_});
+    parser_->content_analyzer_.ProcessTrackEvent(
+        event_data_->trace_packet_data.packet, annotation);
+
     RETURN_IF_ERROR(ParseTrackAssociation());
 
     // Counter-type events don't support arguments (those are on the
@@ -1478,10 +1484,13 @@ TrackEventParser::TrackEventParser(TraceProcessorContext* context,
           context->storage->InternString("chrome.process_label")),
       chrome_process_type_id_(
           context_->storage->InternString("chrome.process_type")),
+      event_category_key_id_(context_->storage->InternString("event.category")),
+      event_name_key_id_(context_->storage->InternString("event.name")),
       chrome_string_lookup_(context->storage.get()),
       counter_unit_ids_{{kNullStringId, context_->storage->InternString("ns"),
                          context_->storage->InternString("count"),
                          context_->storage->InternString("bytes")}},
+      content_analyzer_(context),
       active_chrome_processes_tracker_(context) {
   args_parser_.AddParsingOverrideForField(
       "chrome_mojo_event_info.mojo_interface_method_iid",
@@ -1733,6 +1742,7 @@ void TrackEventParser::AddActiveProcess(int64_t packet_timestamp, int32_t pid) {
 
 void TrackEventParser::NotifyEndOfFile() {
   active_chrome_processes_tracker_.NotifyEndOfFile();
+  content_analyzer_.NotifyEndOfFile();
 }
 
 }  // namespace trace_processor
