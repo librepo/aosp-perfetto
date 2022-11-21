@@ -175,6 +175,30 @@
       },
       "revId": "29464b011ece5c35b3aa1ea7e75fc4663e01d94d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4d101d3_7a1781a3",
+        "filename": "src/trace_processor/metrics/sql/chrome/cpu_powerups.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-21T17:46:27Z",
+      "side": 1,
+      "message": "Yep, it\u0027s definitely out of scope of this patch — just wanted to mention it here for visibility.",
+      "parentUuid": "b9638282_aa673e34",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "29464b011ece5c35b3aa1ea7e75fc4663e01d94d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
