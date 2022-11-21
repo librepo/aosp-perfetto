@@ -16,6 +16,138 @@
       "message": "Hey Lalit, not sure how best to distribute reviews to the Perfetto team but I figured you have some context. If there\u0027s a better way to assign a reviewer, lmk. Thanks!",
       "revId": "87e7102d591729d8dff43283ff4f6976a5d0ca29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c82d336_ce1e82ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T20:02:09Z",
+      "side": 1,
+      "message": "LGTM % some small nits. Thanks!",
+      "revId": "87e7102d591729d8dff43283ff4f6976a5d0ca29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a13eff57_a1355885",
+        "filename": "protos/perfetto/config/android/network_trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T20:02:09Z",
+      "side": 1,
+      "message": "Please add a note this was introduced in Android U.",
+      "range": {
+        "startLine": 26,
+        "startChar": 79,
+        "endLine": 27,
+        "endChar": 71
+      },
+      "revId": "87e7102d591729d8dff43283ff4f6976a5d0ca29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2627b269_05ed0c8d",
+        "filename": "protos/perfetto/config/data_source_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T20:02:09Z",
+      "side": 1,
+      "message": "Add a note this was introduced in U.",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 20
+      },
+      "revId": "87e7102d591729d8dff43283ff4f6976a5d0ca29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc4b949_6dd02ef3",
+        "filename": "protos/perfetto/trace/android/network_trace.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T20:02:09Z",
+      "side": 1,
+      "message": "sk_buff struct",
+      "range": {
+        "startLine": 28,
+        "startChar": 37,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "87e7102d591729d8dff43283ff4f6976a5d0ca29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad25724_ebfcd14d",
+        "filename": "protos/perfetto/trace/android/network_trace.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T20:02:09Z",
+      "side": 1,
+      "message": "\"in Linux kernel terminology: \"",
+      "range": {
+        "startLine": 28,
+        "startChar": 19,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "87e7102d591729d8dff43283ff4f6976a5d0ca29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99050925_7e68e326",
+        "filename": "protos/perfetto/trace/android/network_trace.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T20:02:09Z",
+      "side": 1,
+      "message": "I\u0027d move this before e.g. - currently this reads a bit like rmnet0 is what may/may not be available.",
+      "range": {
+        "startLine": 33,
+        "startChar": 47,
+        "endLine": 33,
+        "endChar": 59
+      },
+      "revId": "87e7102d591729d8dff43283ff4f6976a5d0ca29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
