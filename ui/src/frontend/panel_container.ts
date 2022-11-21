@@ -248,8 +248,10 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
               node.attrs.header,
               `${path}-header`,
               node.attrs.collapsed ? '' : '.sticky'),
-          ...node.attrs.childTracks.map(
-              (child, index) => this.renderTree(child, `${path}-${index}`)));
+          ...node.attrs.childTracks.map((child, index) => {
+            console.log(`HELLO WE ARE ${JSON.stringify(child)}`);
+            return this.renderTree(child, `${path}-${index}`);
+          }));
     }
     return this.renderPanel(node, assertExists(node.key) as string);
   }

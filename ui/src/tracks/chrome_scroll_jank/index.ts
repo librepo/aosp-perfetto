@@ -101,6 +101,7 @@ export async function decideTracks(
       priority: InThreadTrackSortKey.ORDINARY,
     },
     name: 'Scroll Jank causes - long tasks',
+    hidden: false,
     config: {},
     trackGroup: getTrackGroupUuid(it.utid, it.upid),
   });

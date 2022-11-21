@@ -28,6 +28,7 @@ test('getContainingTrackId', () => {
     kind: 'Foo',
     name: 'a track',
     trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
+    hidden: false,
     config: {},
   };
 
@@ -38,6 +39,7 @@ test('getContainingTrackId', () => {
     name: 'b track',
     trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
     config: {},
+    hidden: false,
     trackGroup: 'containsB',
   };
 

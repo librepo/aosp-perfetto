@@ -43,6 +43,7 @@ import {
 interface Attrs {
   trackGroupId: string;
   selectable: boolean;
+  hidden: boolean;
 }
 
 export class TrackGroupPanel extends Panel<Attrs> {

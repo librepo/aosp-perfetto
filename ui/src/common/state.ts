@@ -216,6 +216,7 @@ export interface TrackState {
   kind: string;
   name: string;
   labels?: string[];
+  hidden: boolean;
   trackSortKey: TrackSortKey;
   trackGroup?: string;
   config: {
@@ -229,6 +230,7 @@ export interface TrackGroupState {
   engineId: string;
   name: string;
   collapsed: boolean;
+  hidden: boolean;
   tracks: string[];  // Child track ids.
 }
 

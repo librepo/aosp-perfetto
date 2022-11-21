@@ -104,6 +104,7 @@ export class VisualisedArgController extends Controller<'init'|'running'> {
         trackSortKey: utid === undefined ?
             track.trackSortKey :
             {utid, priority: InThreadTrackSortKey.VISUALISED_ARGS_TRACK},
+        hidden: false,
         config: {
           maxDepth: it.maxDepth,
           namespace: `__arg_visualisation_helper_${this.escapedArgName}`,

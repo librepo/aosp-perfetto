@@ -193,6 +193,7 @@ class TrackDecider {
       trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
       name: `Null track foo`,
       trackGroup: SCROLLING_TRACK_GROUP,
+      hidden: false,
       config: {},
     });
 
@@ -202,6 +203,7 @@ class TrackDecider {
       trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
       name: `Null track bar`,
       trackGroup: SCROLLING_TRACK_GROUP,
+      hidden: false,
       config: {},
     });
   }
@@ -215,6 +217,7 @@ class TrackDecider {
         trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
         name: `Cpu ${cpu}`,
         trackGroup: SCROLLING_TRACK_GROUP,
+        hidden: false,
         config: {
           cpu,
         },
@@ -267,6 +270,7 @@ class TrackDecider {
           trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
           name: `Cpu ${cpu} Frequency`,
           trackGroup: SCROLLING_TRACK_GROUP,
+          hidden: false,
           config: {
             cpu,
             maximumValue: maxCpuFreq,
@@ -312,6 +316,7 @@ class TrackDecider {
         trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
         trackGroup: SCROLLING_TRACK_GROUP,
         name: TrackDecider.getTrackName({name, kind}),
+        hidden: false,
         config: {
           maxDepth,
           trackIds,
@@ -349,6 +354,7 @@ class TrackDecider {
           name: `Gpu ${gpu} Frequency`,
           trackSortKey: PrimaryTrackSortKey.COUNTER_TRACK,
           trackGroup: SCROLLING_TRACK_GROUP,
+          hidden: false,
           config: {
             trackId,
             maximumValue,
@@ -388,6 +394,7 @@ class TrackDecider {
         name,
         trackSortKey: PrimaryTrackSortKey.COUNTER_TRACK,
         trackGroup: SCROLLING_TRACK_GROUP,
+        hidden: false,
         config: {
           name,
           trackId,
@@ -424,6 +431,7 @@ class TrackDecider {
         name,
         trackSortKey: PrimaryTrackSortKey.COUNTER_TRACK,
         trackGroup: SCROLLING_TRACK_GROUP,
+        hidden: false,
         config: {
           name,
           trackId,
@@ -472,6 +480,7 @@ class TrackDecider {
       summaryTrackId,
       name: MEM_DMA_COUNTER_NAME,
       id,
+      hidden: false,
       collapsed: true,
     });
     this.addTrackGroupActions.push(addGroup);
@@ -512,6 +521,7 @@ class TrackDecider {
         trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
         name: groupName,
         trackGroup: undefined,
+        hidden: false,
         config: {},
       });
 
@@ -520,6 +530,7 @@ class TrackDecider {
         summaryTrackId,
         name: groupName,
         id: value,
+        hidden: false,
         collapsed: true,
       });
       this.addTrackGroupActions.push(addGroup);
@@ -551,6 +562,7 @@ class TrackDecider {
       summaryTrackId,
       name: group,
       id,
+      hidden: false,
       collapsed: true,
     });
     this.addTrackGroupActions.push(addGroup);
@@ -595,6 +607,7 @@ class TrackDecider {
         trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
         name: groupName,
         trackGroup: undefined,
+        hidden: false,
         config: {},
       });
 
@@ -603,6 +616,7 @@ class TrackDecider {
         summaryTrackId,
         name: groupName,
         id: value,
+        hidden: false,
         collapsed: true,
       });
       this.addTrackGroupActions.push(addGroup);
@@ -631,6 +645,7 @@ class TrackDecider {
         trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
         name: 'Kernel wakelocks',
         trackGroup: undefined,
+        hidden: false,
         config: {},
       });
 
@@ -639,6 +654,7 @@ class TrackDecider {
         summaryTrackId,
         name: 'Kernel wakelocks',
         id: groupUuid,
+        hidden: false,
         collapsed: true,
       });
       this.addTrackGroupActions.push(addGroup);
@@ -657,6 +673,7 @@ class TrackDecider {
         name: 'Android logs',
         trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
         trackGroup: SCROLLING_TRACK_GROUP,
+        hidden: false,
         config: {},
       });
     }
@@ -717,6 +734,7 @@ class TrackDecider {
         name,
         trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
         trackGroup: trackGroupId,
+        hidden: false,
         config: {
           maxDepth: 0,
           namespace: 'annotation',
@@ -731,6 +749,7 @@ class TrackDecider {
         summaryTrackId: groupIds.summaryTrackId,
         name: groupName,
         id: groupIds.id,
+        hidden: false,
         collapsed: true,
       });
       this.addTrackGroupActions.push(addGroup);
@@ -768,6 +787,7 @@ class TrackDecider {
         trackSortKey: PrimaryTrackSortKey.COUNTER_TRACK,
         trackGroup: upid === 0 ? SCROLLING_TRACK_GROUP :
                                  this.upidToUuid.get(upid),
+        hidden: false,
         config: {
           name,
           namespace: 'annotation',
@@ -823,6 +843,7 @@ class TrackDecider {
           utid,
           priority: InThreadTrackSortKey.THREAD_SCHEDULING_STATE_TRACK,
         },
+        hidden: false,
         config: {utid, tid},
       });
     }
@@ -864,6 +885,7 @@ class TrackDecider {
         },
         name: `${threadName} (CPU Stack Samples)`,
         trackGroup: uuid,
+        hidden: false,
         config: {utid},
       });
     }
@@ -918,6 +940,7 @@ class TrackDecider {
           priority: InThreadTrackSortKey.ORDINARY,
         },
         trackGroup: uuid,
+        hidden: false,
         config: {
           name,
           trackId,
@@ -981,6 +1004,7 @@ class TrackDecider {
         name,
         trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
         trackGroup: uuid,
+        hidden: false,
         config: {
           trackIds,
           maxDepth,
@@ -1043,6 +1067,7 @@ class TrackDecider {
         name,
         trackSortKey: PrimaryTrackSortKey.ACTUAL_FRAMES_SLICE_TRACK,
         trackGroup: uuid,
+        hidden: false,
         config: {
           trackIds,
           maxDepth,
@@ -1106,6 +1131,7 @@ class TrackDecider {
         name,
         trackSortKey: PrimaryTrackSortKey.EXPECTED_FRAMES_SLICE_TRACK,
         trackGroup: uuid,
+        hidden: false,
         config: {
           trackIds,
           maxDepth,
@@ -1170,6 +1196,7 @@ class TrackDecider {
               InThreadTrackSortKey.DEFAULT_TRACK :
               InThreadTrackSortKey.ORDINARY,
         },
+        hidden: false,
         config: {
           trackId,
           maxDepth,
@@ -1189,6 +1216,7 @@ class TrackDecider {
                 InThreadTrackSortKey.DEFAULT_TRACK :
                 InThreadTrackSortKey.ORDINARY,
           },
+          hidden: false,
           config: {sqlTrackId: trackId},
         });
       }
@@ -1236,6 +1264,7 @@ class TrackDecider {
         trackSortKey: await this.resolveTrackSortKeyForProcessCounterTrack(
             upid, trackName || undefined),
         trackGroup: uuid,
+        hidden: false,
         config: {
           name,
           trackId,
@@ -1262,6 +1291,7 @@ class TrackDecider {
         trackSortKey: PrimaryTrackSortKey.HEAP_PROFILE_TRACK,
         name: `Heap Profile`,
         trackGroup: uuid,
+        hidden: false,
         config: {upid},
       });
     }
@@ -1283,6 +1313,7 @@ class TrackDecider {
         trackSortKey: PrimaryTrackSortKey.PERF_SAMPLES_PROFILE_TRACK,
         name: `Callstacks ${pid}`,
         trackGroup: uuid,
+        hidden: false,
         config: {upid},
       });
     }
@@ -1363,6 +1394,7 @@ class TrackDecider {
       kind: PROCESS_SUMMARY_TRACK,
       trackSortKey: PrimaryTrackSortKey.PROCESS_SUMMARY_TRACK,
       name: `Kernel thread summary`,
+      hidden: false,
       config: {pidForColor: 2, upid: it.upid, utid: it.utid},
     });
     const addTrackGroup = Actions.addTrackGroup({
@@ -1370,6 +1402,7 @@ class TrackDecider {
       summaryTrackId,
       name: `Kernel threads`,
       id: kthreadGroupUuid,
+      hidden: false,
       collapsed: true,
     });
     this.addTrackGroupActions.push(addTrackGroup);
@@ -1550,6 +1583,7 @@ class TrackDecider {
               PrimaryTrackSortKey.PROCESS_SCHEDULING_TRACK :
               PrimaryTrackSortKey.PROCESS_SUMMARY_TRACK,
           name: `${upid === null ? tid : pid} summary`,
+          hidden: false,
           config: {pidForColor, upid, utid, tid},
           labels,
         });
@@ -1564,6 +1598,7 @@ class TrackDecider {
           // Perf profiling tracks remain collapsed, otherwise we would have too
           // many expanded process tracks for some perf traces, leading to
           // jankyness.
+          hidden: false,
           collapsed: !hasHeapProfiles,
         });
 

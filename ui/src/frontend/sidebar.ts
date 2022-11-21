@@ -149,6 +149,7 @@ function showDebugTrack(): (_: Event) => void {
       // is not undefined.
       engineId: assertExists(globals.state.currentEngineId),
       name: 'Debug Slices',
+      hidden: false,
     }));
   };
 }
