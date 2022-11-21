@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73109026_0920b8eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-21T08:40:11Z",
+      "side": 1,
+      "message": "I tried to answer your questions on the inline comments and look forward to get your feedback before pushing another PS.",
+      "parentUuid": "f1e5922b_0eea6680",
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2ad88f5_5dbd056b",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-11-18T16:41:00Z",
       "side": 1,
       "message": "can we call these just arg0, arg1, arg2 without []? It might make it easier for queries when these things become column names (it can happen in pivot tables), otherwise you need to quote/escape things.",
+      "range": {
+        "startLine": 376,
+        "startChar": 61,
+        "endLine": 376,
+        "endChar": 67
+      },
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a7381df_9b196cb6",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-21T08:40:11Z",
+      "side": 1,
+      "message": "Good point - will do in a new PS.",
+      "parentUuid": "b2ad88f5_5dbd056b",
       "range": {
         "startLine": 376,
         "startChar": 61,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7e47cbe_74632ebe",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1586,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-21T08:40:11Z",
+      "side": 1,
+      "message": "sysexit handling was added to expose the return value in the UI, sysenter is used to expose the arguments in the UI. As args is part of sys_enter and ret part of sys_exit ftrace events we need to handle them separately and cannot use a single callback. Note that we will still get both (args and ret) shown as part of the same slice in the UI though - syscall_tracker will take care of that.\n\nDas that help to clear your confusion?",
+      "parentUuid": "1b134864_fc8e2aa8",
+      "range": {
+        "startLine": 1576,
+        "startChar": 1,
+        "endLine": 1586,
+        "endChar": 4
+      },
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7404b514_b6a32d12",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 1
@@ -77,6 +143,30 @@
       "writtenOn": "2022-11-18T16:41:00Z",
       "side": 1,
       "message": "can you add a comment on why we have some special treatment for syscall arguments here and we use metadata?\n\nI mean, why doesn\u0027t this go through the standard auto-generated ParseField like for any other argument?\n\nI suppose this has something to do with having to know the last syscall. but then, reached this point of the review, it\u0027s not obvious yet why.",
+      "range": {
+        "startLine": 721,
+        "startChar": 0,
+        "endLine": 731,
+        "endChar": 3
+      },
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a2d327_15ef0817",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-21T08:40:11Z",
+      "side": 1,
+      "message": "Sorry - my bad for not making this clear in the commit message.\n\nMultiple reasons:\n* Avoid the need to pass the FtraceDataSourceConfig down to ParseField(..) to decide which fields to skip and which not\n* Since we put the last syscall args and id in the metadata we can do postprocessing here later. I have another changeset prepared which will use this to resolve the realpath behind fds passed to syscalls to make this even more readable in the UI later. I could leave a comment here to illustrate the intent.\n\nDo you have a different approach for this you would prefer? If so I\u0027d be happy to rework.",
+      "parentUuid": "7404b514_b6a32d12",
       "range": {
         "startLine": 721,
         "startChar": 0,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "011a40aa_2cb1eec5",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-21T08:40:11Z",
+      "side": 1,
+      "message": "Valid point of course - since I changed this to an std::array we can actually just use metadata-\u003elast_seen_syscall_args.size() * sizeof(u64) here.",
+      "parentUuid": "8f436935_daed5790",
+      "range": {
+        "startLine": 173,
+        "startChar": 49,
+        "endLine": 173,
+        "endChar": 50
+      },
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a84e6908_a9a73c2c",
@@ -123,6 +237,30 @@
       "writtenOn": "2022-11-18T16:41:00Z",
       "side": 1,
       "message": "we are we introducing special types? From the /format files they seem just\n\n`\tfield:unsigned long args[6];\toffset:16;\tsize:48;\tsigned:0;`",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21483034_2ba7c527",
+        "filename": "src/traced/probes/ftrace/event_info_constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-21T08:40:11Z",
+      "side": 1,
+      "message": "For me this seeemd to be a) the only way to do custom additions to metadata (similar to e.g. kFtracePid32) b) handle a field of type array (similar to kFtraceDataLoc)\n\nOf course I might have missed something and there is a more elegant approach established? We could also introduce parsing of fixed size array fields but that would feel like a rework to be done separate from this.",
+      "parentUuid": "a84e6908_a9a73c2c",
       "range": {
         "startLine": 52,
         "startChar": 2,
