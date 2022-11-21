@@ -162,6 +162,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a273acbb_19948e96",
+        "filename": "src/trace_processor/tables/trace_proto_tables.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2022-11-21T16:13:57Z",
+      "side": 1,
+      "message": "This CL no longer adds annotations (I\u0027m considering reusing args table in the follow-up).\nAnother question is whether we want a custom path table, or re-use StackProfileCallsiteTable, since the custom profile generation only supports StackProfileCallsiteTable as-is.\nI still think it make sense to export to its own table since the data doesn\u0027t fit StackProfileCallsiteTable very well. We can figure out another way to make it fit in pprof proto down the road.",
+      "parentUuid": "582524fa_5e198f8d",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "2b057609125f1670427e4aac69c569da6f723324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c89221_7fff6245",
+        "filename": "src/trace_processor/tables/trace_proto_tables.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2022-11-21T16:13:57Z",
+      "side": 1,
+      "message": "SG. Since this is merely adding a uint32_t column, I\u0027m deferring to follow-up CL.",
+      "parentUuid": "3334a160_34c3bfd3",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "2b057609125f1670427e4aac69c569da6f723324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd63e02e_1ed6f764",
         "filename": "src/trace_processor/tables/trace_proto_tables.h",
         "patchSetId": 5
@@ -173,6 +221,30 @@
       "writtenOn": "2022-11-15T09:02:10Z",
       "side": 1,
       "message": "This would break some existing users of this table.\n\nI can see two options:\n1. Live with them being temporarily broken (i.e. in between us submitting this change, and them changing their queries).\n2. Do a safe migration. Something like:\n- Let\u0027s keep the old `path` column for now, and keep populating it in `NotifyEndOfFile`\n- Let\u0027s call the new column `path_id`\n- Submit this CL\n- The table users migrate from `path` to `path_id`\n- (N days later) We delete the old `path` column here\n\nI\u0027d rather go with #2, but happy to discuss this more offline.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 75
+      },
+      "revId": "2b057609125f1670427e4aac69c569da6f723324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c855ad6e_fd6e760d",
+        "filename": "src/trace_processor/tables/trace_proto_tables.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2022-11-21T16:13:57Z",
+      "side": 1,
+      "message": "SG, the migration seems easy enough.",
+      "parentUuid": "cd63e02e_1ed6f764",
       "range": {
         "startLine": 49,
         "startChar": 2,
