@@ -127,6 +127,30 @@
       },
       "revId": "29464b011ece5c35b3aa1ea7e75fc4663e01d94d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ca4efb4_694fbcd6",
+        "filename": "src/trace_processor/metrics/sql/chrome/cpu_powerups.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1961723
+      },
+      "writtenOn": "2022-11-21T16:07:21Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this be a feature request for the trace processor though (out of scope for this CL)?",
+      "parentUuid": "3b729692_1ad78be4",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "29464b011ece5c35b3aa1ea7e75fc4663e01d94d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

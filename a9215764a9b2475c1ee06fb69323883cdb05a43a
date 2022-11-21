@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c7a8709_014bc8ec",
+        "filename": "src/trace_processor/stdlib/chrome/cpu_powerups.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1961723
+      },
+      "writtenOn": "2022-11-21T16:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "019fd05a_94ef8c23",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 2
+      },
+      "revId": "a9215764a9b2475c1ee06fb69323883cdb05a43a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "060c39ad_5371b149",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-11-21T14:26:38Z",
       "side": 1,
       "message": "You don\u0027t need to drop view anymore - import can only be called once and will be a noop if called more.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 36
+      },
+      "revId": "a9215764a9b2475c1ee06fb69323883cdb05a43a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f675b63_e2dcc656",
+        "filename": "src/trace_processor/stdlib/chrome/cpu_powerups.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1961723
+      },
+      "writtenOn": "2022-11-21T16:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "060c39ad_5371b149",
       "range": {
         "startLine": 47,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf916e8_16518f31",
+        "filename": "src/trace_processor/stdlib/chrome/cpu_powerups.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1961723
+      },
+      "writtenOn": "2022-11-21T16:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9077c5b3_0266c0f3",
+      "range": {
+        "startLine": 83,
+        "startChar": 12,
+        "endLine": 83,
+        "endChar": 39
+      },
+      "revId": "a9215764a9b2475c1ee06fb69323883cdb05a43a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db36b7dd_74f07ed6",
@@ -127,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db6c15db_dc5c7ef6",
+        "filename": "src/trace_processor/stdlib/chrome/cpu_powerups.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1961723
+      },
+      "writtenOn": "2022-11-21T16:07:21Z",
+      "side": 1,
+      "message": "Done (changed to a TABLE).",
+      "parentUuid": "db36b7dd_74f07ed6",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 9
+      },
+      "revId": "a9215764a9b2475c1ee06fb69323883cdb05a43a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99bbcc6f_24ca1721",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-11-21T14:41:37Z",
       "side": 1,
       "message": "nit: sched_id (to conform to the comment above)\n\n@lalitm@google.com, @mayzner@google.com — would be great to have some automated tooling support for detecting the discrepancies between the comments and the actual schema.",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 6
+      },
+      "revId": "a9215764a9b2475c1ee06fb69323883cdb05a43a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "587b4a2c_328c9340",
+        "filename": "src/trace_processor/stdlib/chrome/cpu_powerups.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1961723
+      },
+      "writtenOn": "2022-11-21T16:07:21Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "99bbcc6f_24ca1721",
       "range": {
         "startLine": 124,
         "startChar": 4,
