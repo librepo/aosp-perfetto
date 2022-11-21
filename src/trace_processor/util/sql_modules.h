@@ -14,10 +14,11 @@
  * limitations under the License.
  */
 
-#ifndef SRC_TRACE_PROCESSOR_STDLIB_UTILS_H_
-#define SRC_TRACE_PROCESSOR_STDLIB_UTILS_H_
+#ifndef SRC_TRACE_PROCESSOR_UTIL_SQL_MODULES_H_
+#define SRC_TRACE_PROCESSOR_UTIL_SQL_MODULES_H_
 
 #include <string>
+#include <unordered_map>
 
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/string_splitter.h"
@@ -26,11 +27,19 @@
 
 namespace perfetto {
 namespace trace_processor {
-namespace stdlib {
+namespace sql_modules {
+
+using ModulesWithName =
+    std::unordered_map<std::string,
+                       std::unordered_map<std::string, std::string>>;
 
 struct LibFile {
   std::string sql;
   bool imported;
+};
+
+struct Module {
+  base::FlatHashMap<std::string, LibFile> name_to_file;
 };
 
 inline std::string ReplaceSlashWithDot(std::string str) {
@@ -48,15 +57,30 @@ inline std::string GetImportKey(std::string path) {
   return ReplaceSlashWithDot(path_no_extension.ToStdString());
 }
 
-inline base::FlatHashMap<std::string, LibFile> SetupStdLib() {
-  base::FlatHashMap<std::string, LibFile> lib_files;
-  for (const auto& file_to_sql : stdlib::kFileToSql) {
-    lib_files.Insert(GetImportKey(file_to_sql.path), {file_to_sql.sql, false});
+inline std::string GetModuleName(std::string str) {
+  PERFETTO_ELOG("Module name in GetModuleName: %s", str.c_str());
+  size_t found = str.find('.');
+  if (found == std::string::npos) {
+    return "";
   }
-  return lib_files;
+  return str.substr(0, found);
 }
 
-}  // namespace stdlib
+inline ModulesWithName GetStdlibModules() {
+  ModulesWithName modules;
+  for (const auto& file_to_sql : stdlib::kFileToSql) {
+    std::string import_key = GetImportKey(file_to_sql.path);
+    std::string module = GetModuleName(import_key);
+    PERFETTO_ELOG("Module name in GetStdlibModules: %s", module.c_str());
+    if (modules.find(module) == modules.end()) {
+      modules.insert({module, {}});
+    }
+    modules[module].insert({import_key, file_to_sql.sql});
+  }
+  return modules;
+}
+
+}  // namespace sql_modules
 }  // namespace trace_processor
 }  // namespace perfetto
-#endif  // SRC_TRACE_PROCESSOR_STDLIB_UTILS_H_
+#endif  // SRC_TRACE_PROCESSOR_UTIL_SQL_MODULES_H_
