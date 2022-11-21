@@ -231,33 +231,38 @@ class HelpPanningNotification implements m.ClassComponent {
   }
 }
 
-class TraceErrorIcon implements m.ClassComponent {
+class TraceErrorMessageBar implements m.ClassComponent {
   view() {
-    const errors = globals.traceErrors;
+    const errors = true;  // globals.traceErrors;
     if (!errors && !globals.metricError || mode === COMMAND) return;
     const message = errors ? `${errors} import or data loss errors detected.` :
                              `Metric error detected.`;
     return m(
-        'a.error',
-        {href: '#!/info'},
-        m('i.material-icons',
-          {
-            title: message + ` Click for more info.`,
-          },
-          'announcement'));
+        'div',
+        {class: 'error-bar'},
+        m('span', message),
+        m('a', {href: '#!/info'}, 'Click for more info.'),
+    );
   }
 }
 
 export class Topbar implements m.ClassComponent {
   view() {
     return m(
-        '.topbar',
-        {class: globals.state.sidebarVisible ? '' : 'hide-sidebar'},
-        globals.frontendLocalState.newVersionAvailable ?
-            m(NewVersionNotification) :
-            m(Omnibox),
-        m(Progress),
-        m(HelpPanningNotification),
-        m(TraceErrorIcon));
+        'div',
+        {
+          class: 'topbar-container',
+        },
+        m(
+            '.topbar',
+            {class: globals.state.sidebarVisible ? '' : 'hide-sidebar'},
+            globals.frontendLocalState.newVersionAvailable ?
+                m(NewVersionNotification) :
+                m(Omnibox),
+            m(Progress),
+            m(HelpPanningNotification),
+            ),
+        m(TraceErrorMessageBar),
+    );
   }
 }
