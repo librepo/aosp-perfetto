@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c612dc3f_753c1e47",
+        "filename": "src/trace_processor/stdlib/chrome/cpu_powerups.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-21T16:26:05Z",
+      "side": 1,
+      "message": "Virtual tables also needs a schema for documentation",
+      "range": {
+        "startLine": 100,
+        "startChar": 21,
+        "endLine": 100,
+        "endChar": 46
+      },
+      "revId": "b96e63d09090095be1991ed5e169b1021fd2270e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f5dccb4_b2ff7907",
         "filename": "src/trace_processor/stdlib/chrome/cpu_powerups.sql",
         "patchSetId": 7
