@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40b4131b_e41ba285",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T19:58:01Z",
+      "side": 1,
+      "message": "But VariadicQueue itself is in trace_sorter_internal. I think it\u0027s totally fine that we expose this here. trace_sorter should be the boundary for trace_sorter_internal not lower.",
+      "parentUuid": "81a95d05_f1347c59",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 54
+      },
+      "revId": "1e5048f2d7d83c32561376b97e244082c5ce36d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00a8c393_1ec5d72c",
         "filename": "src/trace_processor/trace_sorter_internal.h",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-21T16:15:12Z",
       "side": 1,
       "message": "I think the naming is off. I agree that we should keep the symmetry between Append and Evict but I think nobody would expect EvictOptions to contain real data.",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 19
+      },
+      "revId": "1e5048f2d7d83c32561376b97e244082c5ce36d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62bd5bd3_4eb3e501",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T19:58:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00a8c393_1ec5d72c",
       "range": {
         "startLine": 127,
         "startChar": 7,
@@ -81,6 +129,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abf72db8_ac6548af",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T19:58:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fbfde05_f9d1e3a5",
+      "revId": "1e5048f2d7d83c32561376b97e244082c5ce36d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2f3a6d4_8ab6daf9",
@@ -104,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea4a798_665aa9c9",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T19:58:01Z",
+      "side": 1,
+      "message": "The base::optional wrapping fixes this 😊",
+      "parentUuid": "e2f3a6d4_8ab6daf9",
+      "range": {
+        "startLine": 152,
+        "startChar": 9,
+        "endLine": 152,
+        "endChar": 77
+      },
+      "revId": "1e5048f2d7d83c32561376b97e244082c5ce36d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "029171e9_bcce74da",
@@ -117,6 +207,30 @@
       "writtenOn": "2022-11-21T16:15:12Z",
       "side": 1,
       "message": "auto?",
+      "range": {
+        "startLine": 126,
+        "startChar": 6,
+        "endLine": 126,
+        "endChar": 20
+      },
+      "revId": "1e5048f2d7d83c32561376b97e244082c5ce36d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a964dc4_259d24c1",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T19:58:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "029171e9_bcce74da",
       "range": {
         "startLine": 126,
         "startChar": 6,
