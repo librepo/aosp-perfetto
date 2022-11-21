@@ -220,6 +220,7 @@ void TracingMuxerImpl::ProducerImpl::OnConnect() {
   }
   connected_ = true;
   muxer_->UpdateDataSourcesOnAllBackends();
+  SendOnConnectTriggers();
 }
 
 void TracingMuxerImpl::ProducerImpl::OnDisconnect() {
@@ -324,6 +325,22 @@ bool TracingMuxerImpl::ProducerImpl::SweepDeadServices() {
     it = next_it;
   }
   return dead_services_.empty();
+}
+
+void TracingMuxerImpl::ProducerImpl::SendOnConnectTriggers() {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  if (on_connect_triggers_.empty()) {
+    return;
+  }
+  base::TimeMillis now = base::GetWallTimeMs();
+  std::vector<std::string> triggers;
+  for (const auto& it : on_connect_triggers_) {
+    if (it.second <= now) {
+      triggers.push_back(it.first);
+    }
+  }
+  on_connect_triggers_.clear();
+  service_->ActivateTriggers(triggers);
 }
 
 // ----- End of TracingMuxerImpl::ProducerImpl methods.
@@ -983,11 +1000,24 @@ void TracingMuxerImpl::RegisterInterceptor(
       });
 }
 
-void TracingMuxerImpl::ActivateTriggers(const std::vector<std::string>& triggers) {
-  task_runner_->PostTask([this, triggers] {
+void TracingMuxerImpl::ActivateTriggers(
+    const std::vector<std::string>& triggers,
+    uint32_t expire_ms) {
+  base::TimeMillis expire_time =
+      base::GetWallTimeMs() + base::TimeMillis(expire_ms);
+  task_runner_->PostTask([this, triggers, expire_time, expire_ms] {
     for (RegisteredBackend& backend : backends_) {
       if (backend.producer->connected_) {
         backend.producer->service_->ActivateTriggers(triggers);
+      } else if (expire_ms != 0) {
+        for (const std::string& trigger : triggers) {
+          auto res = backend.producer->on_connect_triggers_.emplace(
+              trigger, expire_time);
+          if (res.second) {
+            auto it = res.first;
+            it->second = std::max(it->second, expire_time);
+          }
+        }
       }
     }
   });
