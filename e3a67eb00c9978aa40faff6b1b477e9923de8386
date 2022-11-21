@@ -130,6 +130,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "155d637f_87c1f78c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1586,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-21T12:19:57Z",
+      "side": 1,
+      "message": "Yeah I figured as I was writing the comment. All clear here.\nMaybe add a small comment saying \"this is not quite the same of sysenter, because sysenter is for the input args, sysexit for the return \" so people in future don\u0027t get confused. I can see somebody in future going \"we do this twice, seems redundant, let\u0027s remove one\"",
+      "parentUuid": "f7e47cbe_74632ebe",
+      "range": {
+        "startLine": 1576,
+        "startChar": 1,
+        "endLine": 1586,
+        "endChar": 4
+      },
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7404b514_b6a32d12",
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "Sorry - my bad for not making this clear in the commit message.\n\nMultiple reasons:\n* Avoid the need to pass the FtraceDataSourceConfig down to ParseField(..) to decide which fields to skip and which not\n* Since we put the last syscall args and id in the metadata we can do postprocessing here later. I have another changeset prepared which will use this to resolve the realpath behind fds passed to syscalls to make this even more readable in the UI later. I could leave a comment here to illustrate the intent.\n\nDo you have a different approach for this you would prefer? If so I\u0027d be happy to rework.",
       "parentUuid": "7404b514_b6a32d12",
+      "range": {
+        "startLine": 721,
+        "startChar": 0,
+        "endLine": 731,
+        "endChar": 3
+      },
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ffda67_fedba4ee",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-21T12:19:57Z",
+      "side": 1,
+      "message": "\u003e Sorry - my bad for not making this clear in the commit message.\n\u003e \n\u003e Multiple reasons:\n\u003e * Avoid the need to pass the FtraceDataSourceConfig down to ParseField(..) to decide which fields to skip and which not\n\nWhy would we have to pass anything down to ParseField?\nSo, let me ask this: why cannot we treat this in the same way we treat any of the other hundreds ftrace events out there? What\u0027s special about syscalls that requires dedicated code?\n\n\u003e * Since we put the last syscall args and id in the metadata we can do postprocessing here later. I have another changeset prepared which will use this to resolve the realpath behind fds passed to syscalls to make this even more readable in the UI later. I could leave a comment here to illustrate the intent.\n\nUh, how can this happen in traced_probes at recording time? I thought this is the sort of thing that would happen in trace_processor at trace importing/analysis time.\nCan ask you to expand a bit on this?\n\n\u003e \n\u003e Do you have a different approach for this you would prefer? If so I\u0027d be happy to rework.",
+      "parentUuid": "21a2d327_15ef0817",
       "range": {
         "startLine": 721,
         "startChar": 0,
@@ -261,6 +309,30 @@
       "side": 1,
       "message": "For me this seeemd to be a) the only way to do custom additions to metadata (similar to e.g. kFtracePid32) b) handle a field of type array (similar to kFtraceDataLoc)\n\nOf course I might have missed something and there is a more elegant approach established? We could also introduce parsing of fixed size array fields but that would feel like a rework to be done separate from this.",
       "parentUuid": "a84e6908_a9a73c2c",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02e86181_51245845",
+        "filename": "src/traced/probes/ftrace/event_info_constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-21T12:19:57Z",
+      "side": 1,
+      "message": "Let\u0027s resolve first the other questions. I agree this is more a consequence on how we handle the above.",
+      "parentUuid": "21483034_2ba7c527",
       "range": {
         "startLine": 52,
         "startChar": 2,
