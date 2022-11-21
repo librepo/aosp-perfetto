@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77d9cbfb_91aefc63",
+        "filename": "python/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T18:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ee1c4f4_1973876a",
+      "range": {
+        "startLine": 58,
+        "startChar": 12,
+        "endLine": 58,
+        "endChar": 34
+      },
+      "revId": "f3d8d0fe6ffbac48a534b7a678d0d2101bbcc41a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ce37782_64412588",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-21T13:49:38Z",
       "side": 1,
       "message": "should we use some TP prefix? I can predict bad things happening by importing Int64 in the global namespace",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 11
+      },
+      "revId": "f3d8d0fe6ffbac48a534b7a678d0d2101bbcc41a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a875e69_72d99cb8",
+        "filename": "python/generators/table_header/public.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T18:59:35Z",
+      "side": 1,
+      "message": "Added Cpp prefix which I think is a good compromise between shortness and clarity.",
+      "parentUuid": "2ce37782_64412588",
       "range": {
         "startLine": 119,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b31c36_ec273261",
+        "filename": "python/generators/table_header/public.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T18:59:35Z",
+      "side": 1,
+      "message": "Added Cpp prefix which I think is a good compromise between shortness and clarity.",
+      "parentUuid": "4ffc47b3_ad57adcf",
+      "range": {
+        "startLine": 136,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 14
+      },
+      "revId": "f3d8d0fe6ffbac48a534b7a678d0d2101bbcc41a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3954cb23_25ab8cc1",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-11-21T13:49:38Z",
       "side": 1,
       "message": "minor nit, I\u0027d probably do `import Column as C` and use C(...) below. The fact that they are columns is already obvious from the `columns\u003d[` and makes the code a bit more readable.",
+      "range": {
+        "startLine": 15,
+        "startChar": 50,
+        "endLine": 15,
+        "endChar": 56
+      },
+      "revId": "f3d8d0fe6ffbac48a534b7a678d0d2101bbcc41a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e133a0_780f58c3",
+        "filename": "src/trace_processor/tables/metadata_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T18:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3954cb23_25ab8cc1",
       "range": {
         "startLine": 15,
         "startChar": 50,
