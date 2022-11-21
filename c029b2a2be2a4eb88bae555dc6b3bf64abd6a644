@@ -1,0 +1,343 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aacb1c6_698348cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T18:26:39Z",
+      "side": 1,
+      "message": "Overall looks very good. Some comments on improving readability/idiomaticness.",
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17733165_0e0b6d62",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T18:26:39Z",
+      "side": 1,
+      "message": "Can we take a const\u0026 instead of a map?",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c7f7a06_35d4aa34",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T18:26:39Z",
+      "side": 1,
+      "message": "I\u0027d do this significantly after this point. Maybe close to setupmetrics invocation?",
+      "range": {
+        "startLine": 662,
+        "startChar": 38,
+        "endLine": 666,
+        "endChar": 3
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c280ec8_9e17a53d",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T18:26:39Z",
+      "side": 1,
+      "message": "I don\u0027t think this works on C++11 (which we have to adhere to for a few more months...).",
+      "range": {
+        "startLine": 1009,
+        "startChar": 33,
+        "endLine": 1010,
+        "endChar": 47
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77df7a25_5f223b31",
+        "filename": "src/trace_processor/trace_processor_impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T18:26:39Z",
+      "side": 1,
+      "message": "Please add a comment here.",
+      "range": {
+        "startLine": 136,
+        "startChar": 23,
+        "endLine": 138,
+        "endChar": 63
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af31d9e5_161314c1",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T18:26:39Z",
+      "side": 1,
+      "message": "Why this restriction?",
+      "range": {
+        "startLine": 768,
+        "startChar": 54,
+        "endLine": 769,
+        "endChar": 59
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e490917_b2879120",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T18:26:39Z",
+      "side": 1,
+      "message": "Only allowed when --dev is specified.",
+      "range": {
+        "startLine": 769,
+        "startChar": 61,
+        "endLine": 770,
+        "endChar": 47
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abaf511e_de6f7aec",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T18:26:39Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary to enforce. You just need to look at contents of the passed directory.",
+      "range": {
+        "startLine": 1116,
+        "startChar": 37,
+        "endLine": 1120,
+        "endChar": 5
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "910004dd_2958d9c9",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T18:26:39Z",
+      "side": 1,
+      "message": "You should throw an error if `options.override_stdlib_path` is specified but options.dev is not.",
+      "range": {
+        "startLine": 1452,
+        "startChar": 0,
+        "endLine": 1459,
+        "endChar": 0
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72691245_488992d9",
+        "filename": "src/trace_processor/util/sql_modules.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T18:26:39Z",
+      "side": 1,
+      "message": "The outer layer should probably be FlatHashMap instead of UnorderedMap. It could even be std::vector instead of structs - I think that\u0027s cleaner for what you plan to do with this and will remove the ugly double import here.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a60514_e2993f06",
+        "filename": "src/trace_processor/util/sql_modules.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T18:26:39Z",
+      "side": 1,
+      "message": "Should we rename this in light of the new naming scheme?",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 14
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f2ba855_3b5a2852",
+        "filename": "src/trace_processor/util/sql_modules.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T18:26:39Z",
+      "side": 1,
+      "message": "A comment here indicating whether this includes or does not include the module name itself would be good.",
+      "range": {
+        "startLine": 42,
+        "startChar": 42,
+        "endLine": 42,
+        "endChar": 54
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef753496_571dd38e",
+        "filename": "src/trace_processor/util/sql_modules.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T18:26:39Z",
+      "side": 1,
+      "message": "In this case, shouldn\u0027t it be str?",
+      "range": {
+        "startLine": 62,
+        "startChar": 35,
+        "endLine": 63,
+        "endChar": 14
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040e12ac_a8f7cc9d",
+        "filename": "src/trace_processor/util/sql_modules.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T18:26:39Z",
+      "side": 1,
+      "message": "you can just insert and look at the return value instead.",
+      "range": {
+        "startLine": 72,
+        "startChar": 51,
+        "endLine": 75,
+        "endChar": 5
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52730006_3dfecfb2",
+        "filename": "src/trace_processor/util/sql_modules.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-21T18:26:39Z",
+      "side": 1,
+      "message": "My gut feeling is that this should live in trace processor impl. No one else will possibly call this and this is not a \"utility\" function because of that.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 1
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
