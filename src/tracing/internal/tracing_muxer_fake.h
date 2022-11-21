@@ -68,7 +68,8 @@ class TracingMuxerFake : public TracingMuxer {
                            InterceptorFactory,
                            InterceptorBase::TLSFactory,
                            InterceptorBase::TracePacketCallback) override;
-  void ActivateTriggers(const std::vector<std::string>& triggers) override;
+  void ActivateTriggers(const std::vector<std::string>& triggers,
+                        uint32_t expire_ms) override;
 
  private:
   static TracingMuxerFake instance;
