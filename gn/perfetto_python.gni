@@ -18,18 +18,20 @@ template("perfetto_py_library") {
   action(target_name) {
     forward_variables_from(invoker, [ "deps" ])
 
-    data = []
     if (defined(invoker.data)) {
-      data += invoker.data
+      data = invoker.data
+    } else {
+      data = []
     }
 
     out_path = "$target_gen_dir/" + target_name
     rebased_out_path =
         rebase_path(target_gen_dir, root_build_dir) + "/" + target_name
 
-    sources = []
     if (defined(invoker.sources)) {
-      sources += invoker.sources
+      sources = invoker.sources
+    } else {
+      sources = []
     }
     script = "$perfetto_root_path/tools/touch_file.py"
     args = [
@@ -48,9 +50,10 @@ template("perfetto_py_binary") {
   action(target_name) {
     forward_variables_from(invoker, [ "deps" ])
 
-    data = []
     if (defined(invoker.data)) {
-      data += invoker.data
+      data = invoker.data
+    } else {
+      data = []
     }
 
     out_path = "$target_gen_dir/" + target_name
