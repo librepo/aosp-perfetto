@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71711bbf_2377a506",
+        "filename": "protos/perfetto/config/android/network_trace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-11-21T21:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a13eff57_a1355885",
+      "range": {
+        "startLine": 26,
+        "startChar": 79,
+        "endLine": 27,
+        "endChar": 71
+      },
+      "revId": "87e7102d591729d8dff43283ff4f6976a5d0ca29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2627b269_05ed0c8d",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-11-21T20:02:09Z",
       "side": 1,
       "message": "Add a note this was introduced in U.",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 20
+      },
+      "revId": "87e7102d591729d8dff43283ff4f6976a5d0ca29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce72ceab_15d3e1a0",
+        "filename": "protos/perfetto/config/data_source_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-11-21T21:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2627b269_05ed0c8d",
       "range": {
         "startLine": 158,
         "startChar": 0,
@@ -127,6 +175,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd575c05_f7ec5f09",
+        "filename": "protos/perfetto/trace/android/network_trace.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-11-21T21:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcc4b949_6dd02ef3",
+      "range": {
+        "startLine": 28,
+        "startChar": 37,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "87e7102d591729d8dff43283ff4f6976a5d0ca29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaa81b83_6816474d",
+        "filename": "protos/perfetto/trace/android/network_trace.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-11-21T21:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ad25724_ebfcd14d",
+      "range": {
+        "startLine": 28,
+        "startChar": 19,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "87e7102d591729d8dff43283ff4f6976a5d0ca29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99050925_7e68e326",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-11-21T20:02:09Z",
       "side": 1,
       "message": "I\u0027d move this before e.g. - currently this reads a bit like rmnet0 is what may/may not be available.",
+      "range": {
+        "startLine": 33,
+        "startChar": 47,
+        "endLine": 33,
+        "endChar": 59
+      },
+      "revId": "87e7102d591729d8dff43283ff4f6976a5d0ca29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b81a7c5_ed77cd6e",
+        "filename": "protos/perfetto/trace/android/network_trace.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-11-21T21:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99050925_7e68e326",
       "range": {
         "startLine": 33,
         "startChar": 47,
