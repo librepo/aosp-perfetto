@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad35dc1_79018eb6",
+        "filename": "gn/perfetto_python.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-21T17:14:35Z",
+      "side": 1,
+      "message": "Supernit: I would prefer\n\n```\n    data \u003d []\n    if (defined(invoker.data)) {\n      data +\u003d invoker.data\n    }\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 5
+      },
+      "revId": "870e01c5cb565e288969a9e24b761e663dff066a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca2643f4_a679920d",
+        "filename": "gn/perfetto_python.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-21T17:14:35Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "870e01c5cb565e288969a9e24b761e663dff066a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed62c331_3f1f0687",
+        "filename": "gn/perfetto_python.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-21T17:14:35Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "870e01c5cb565e288969a9e24b761e663dff066a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
