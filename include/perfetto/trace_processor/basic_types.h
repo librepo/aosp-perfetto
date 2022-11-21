@@ -127,7 +127,7 @@ struct PERFETTO_EXPORT_COMPONENT Config {
   // need this feature don't pay the performance costs.
   //
   // The flag has no impact on non-proto traces.
-  bool analyze_trace_proto_content = true;
+  bool analyze_trace_proto_content = false;
 
   // When set to true, trace processor will be augmented with a bunch of helpful
   // features for local development such as extra SQL fuctions.
