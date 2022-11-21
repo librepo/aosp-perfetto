@@ -16,6 +16,115 @@
       "message": "Friendly ping on this.",
       "revId": "1e5048f2d7d83c32561376b97e244082c5ce36d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81a95d05_f1347c59",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-21T16:15:12Z",
+      "side": 1,
+      "message": "I don\u0027t think we should expose internal functions/structs into trace_sorter. I would move AppendResult higher",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 54
+      },
+      "revId": "1e5048f2d7d83c32561376b97e244082c5ce36d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00a8c393_1ec5d72c",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-21T16:15:12Z",
+      "side": 1,
+      "message": "I think the naming is off. I agree that we should keep the symmetry between Append and Evict but I think nobody would expect EvictOptions to contain real data.",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 19
+      },
+      "revId": "1e5048f2d7d83c32561376b97e244082c5ce36d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fbfde05_f9d1e3a5",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-21T16:15:12Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it be base::optional, not a possible nullptr? You expect it to sometimes (often) be a nullopt, so optional would be more natural.",
+      "revId": "1e5048f2d7d83c32561376b97e244082c5ce36d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2f3a6d4_8ab6daf9",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-21T16:15:12Z",
+      "side": 1,
+      "message": "I feel weird about it - although I don\u0027t know how to fix it. If somebody runs GetTraceBlobView they will get completely valid TraceBlobView, so this error might propagate quite far before it will get caught.",
+      "range": {
+        "startLine": 152,
+        "startChar": 9,
+        "endLine": 152,
+        "endChar": 77
+      },
+      "revId": "1e5048f2d7d83c32561376b97e244082c5ce36d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "029171e9_bcce74da",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-21T16:15:12Z",
+      "side": 1,
+      "message": "auto?",
+      "range": {
+        "startLine": 126,
+        "startChar": 6,
+        "endLine": 126,
+        "endChar": 20
+      },
+      "revId": "1e5048f2d7d83c32561376b97e244082c5ce36d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
