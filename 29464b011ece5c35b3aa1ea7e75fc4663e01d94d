@@ -151,6 +151,30 @@
       },
       "revId": "29464b011ece5c35b3aa1ea7e75fc4663e01d94d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9638282_aa673e34",
+        "filename": "src/trace_processor/metrics/sql/chrome/cpu_powerups.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-21T16:25:22Z",
+      "side": 1,
+      "message": "I agree with Joseph (although, if fetching the categories would be simple, could you please add it as a comment)",
+      "parentUuid": "4ca4efb4_694fbcd6",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "29464b011ece5c35b3aa1ea7e75fc4663e01d94d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
