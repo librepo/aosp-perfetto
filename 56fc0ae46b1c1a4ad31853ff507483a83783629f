@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df6a694_6bb0ca42",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-22T16:55:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc7e4521_96dcab7f",
+      "range": {
+        "startLine": 172,
+        "startChar": 12,
+        "endLine": 172,
+        "endChar": 45
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18a92183_8bbeaafb",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-22T14:58:08Z",
       "side": 1,
       "message": "Why do we need it here, but not in the `else` branch?",
+      "range": {
+        "startLine": 176,
+        "startChar": 14,
+        "endLine": 176,
+        "endChar": 59
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6227e8f_ccb721aa",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-22T16:55:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18a92183_8bbeaafb",
       "range": {
         "startLine": 176,
         "startChar": 14,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09c14a31_157b5117",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-22T16:55:02Z",
+      "side": 1,
+      "message": "I thought about that too, but I don\u0027t think it\u0027s a perfect idea because DeobfuscationMappingTable isn\u0027t just about translating arguments, it could potentially be used in other places as well.",
+      "parentUuid": "f95db72b_7091af37",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 67
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68e5dea3_18ed2f95",
         "filename": "src/trace_processor/importers/common/args_translation_table_unittest.cc",
         "patchSetId": 14
@@ -100,6 +172,30 @@
       "writtenOn": "2022-11-22T14:58:08Z",
       "side": 1,
       "message": "Let\u0027s do `flat_key \u003d\u003d key` at least in some tests - to cover the real-life case for these args (other the new one where\u0027re they different).",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 104,
+        "endChar": 46
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef6f0c0_c6807050",
+        "filename": "src/trace_processor/importers/common/args_translation_table_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-22T16:55:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68e5dea3_18ed2f95",
       "range": {
         "startLine": 104,
         "startChar": 6,
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c0480e6_eade7131",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-22T16:55:02Z",
+      "side": 1,
+      "message": "Currently we don\u0027t support many packages at all. And DeobfuscationMapping has only one package version, which is selected randomly in Chrometto pipeline. In the future we are going to support multiple package versions, this is why I added a mapping from package version here. \n\nSince now TraceProcessor don\u0027t use a package version of the argument, we need some default value. We can\u0027t be sure that this is a right one, but now it works like this. I wrote in TODO, that we have to use a package version of arguments.",
+      "parentUuid": "37f36f69_1704e4de",
+      "range": {
+        "startLine": 95,
+        "startChar": 28,
+        "endLine": 96,
+        "endChar": 39
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2a97673_5c209f40",
         "filename": "src/trace_processor/importers/common/slice_tracker.cc",
         "patchSetId": 14
@@ -146,6 +266,30 @@
       "writtenOn": "2022-11-22T14:58:08Z",
       "side": 1,
       "message": "Why do we need this change?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c62d60b2_8b58f81a",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-22T16:55:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2a97673_5c209f40",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -181,6 +325,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f4d7b56_3759730d",
+        "filename": "src/trace_processor/importers/proto/profile_module.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-22T16:55:02Z",
+      "side": 1,
+      "message": "Here is a conversion `protozero::ConstChars`-\u003e`std::string`, not `StringId`-\u003e`std::string`.\n\nI\u0027m not very familiar with StringPool and StringId. Is StringId guaranteed to be unique for different strings, or could there be a collision? If there can be collisions and I change `base::FlatHashMap\u003cstd::string, std::string\u003e obfuscated_to_deobfuscated_members` to `base::FlatHashMap\u003cStringId, StringId\u003e obfuscated_to_deobfuscated_members`, this mapping can be incorrect.",
+      "parentUuid": "5634df3c_dfaa56ad",
+      "range": {
+        "startLine": 564,
+        "startChar": 45,
+        "endLine": 564,
+        "endChar": 59
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "712f1fe0_1b9e451c",
         "filename": "test/trace_processor/translation/index",
         "patchSetId": 14
@@ -192,6 +360,30 @@
       "writtenOn": "2022-11-22T14:58:08Z",
       "side": 1,
       "message": "Nit: maybe \u0027{java_}class_name_arg` or something like this? Similarly to the existing `native_symbol_arg`?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 23
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f66bbd29_e4af8ac6",
+        "filename": "test/trace_processor/translation/index",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-22T16:55:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "712f1fe0_1b9e451c",
       "range": {
         "startLine": 1,
         "startChar": 0,
