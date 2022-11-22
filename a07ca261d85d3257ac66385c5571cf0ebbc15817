@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c69c36_337f7dde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-11-22T14:49:03Z",
+      "side": 1,
+      "message": "See attached trace, which includes LongTaskTracker events including IPC, and nested Java events (other Java events and some latencyInfo/touch events are also included to simulate a real-world trace with the new scenario) - https://ui.perfetto.dev/#!/?s\u003d1fce25c1389ad4638e07ac9db6b21f9653453a5c92ac586d60705ba880ba56\n\nNotes on this trace: for testing purposes, I logged every LongTaskTracker event with the Java category (had some adb issues); to verify results using this trace, simply filter out slices with name \"LongTaskTracker\" from the internal Java views, and replace the condition \"category \u003d \u0027scheduler.long_tasks\u0027\" with \"name \u003d \u0027LongTaskTracker\u0027\".\n\nThanks!",
+      "revId": "a07ca261d85d3257ac66385c5571cf0ebbc15817",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
