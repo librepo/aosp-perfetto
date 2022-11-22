@@ -16,8 +16,8 @@ import {escapeQuery} from './search_controller';
 
 test('escapeQuery', () => {
   expect(escapeQuery(``)).toEqual(`'**'`);
-  expect(escapeQuery(`hello`)).toEqual(`'*hello*'`);
-  expect(escapeQuery('foo\'bar')).toEqual(`'*foo''bar*'`);
+  expect(escapeQuery(`hello`)).toEqual(`'*[hH][eE][lL][lL][oO]*'`);
+  expect(escapeQuery('a\'b')).toEqual(`'*[aA]''[bB]*'`);
   expect(escapeQuery('*_*')).toEqual(`'*[*]_[*]*'`);
   expect(escapeQuery('[]?')).toEqual(`'*[[]][?]*'`);
 });

@@ -26,6 +26,11 @@ export function escapeQuery(s: string): string {
   // See https://www.sqlite.org/lang_expr.html#:~:text=A%20string%20constant
   s = s.replace(/\'/g, '\'\'');
   s = s.replace(/\[/g, '[[]');
+  s = s.replace(/[a-zA-Z]/g, (m) => {
+    const lower = m.toLowerCase();
+    const upper = m.toUpperCase();
+    return `[${lower}${upper}]`;
+  });
   s = s.replace(/\?/g, '[?]');
   s = s.replace(/\*/g, '[*]');
   return `'*${s}*'`;
