@@ -16,6 +16,190 @@
       "message": "I\u0027m going to defer this to Igor given this seems mostly go through the args translation table which he wrote. If you have any specific things I need to look at, let me know.",
       "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc7e4521_96dcab7f",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-22T14:58:08Z",
+      "side": 1,
+      "message": "Nit: why not use an implicit bool conversion to keep it consistent with other args here?",
+      "range": {
+        "startLine": 172,
+        "startChar": 12,
+        "endLine": 172,
+        "endChar": 45
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18a92183_8bbeaafb",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-22T14:58:08Z",
+      "side": 1,
+      "message": "Why do we need it here, but not in the `else` branch?",
+      "range": {
+        "startLine": 176,
+        "startChar": 14,
+        "endLine": 176,
+        "endChar": 59
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f95db72b_7091af37",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-22T14:58:08Z",
+      "side": 1,
+      "message": "WDYT about making the `deobfuscation_mapping_table` a class member-variable instead of passing it to `TransalateArgs`? To keep the dataflow consistent with the native args translation - see the existing `native_symbol_to_location_` in this class.",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 67
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68e5dea3_18ed2f95",
+        "filename": "src/trace_processor/importers/common/args_translation_table_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-22T14:58:08Z",
+      "side": 1,
+      "message": "Let\u0027s do `flat_key \u003d\u003d key` at least in some tests - to cover the real-life case for these args (other the new one where\u0027re they different).",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 104,
+        "endChar": 46
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37f36f69_1704e4de",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-22T14:58:08Z",
+      "side": 1,
+      "message": "Do we always have only one package id in field traces? if not, how do we know that the first one is the right one?",
+      "range": {
+        "startLine": 95,
+        "startChar": 28,
+        "endLine": 96,
+        "endChar": 39
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2a97673_5c209f40",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-22T14:58:08Z",
+      "side": 1,
+      "message": "Why do we need this change?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5634df3c_dfaa56ad",
+        "filename": "src/trace_processor/importers/proto/profile_module.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-22T14:58:08Z",
+      "side": 1,
+      "message": "Here and in other parts of the CL - can we avoid this `StringId` -\u003e back to `std::string` conversion when using `DeobfuscationMappingTable`? Could `DeobfuscationMappingTable` just operate on `StringId`s instead?\n\nI don\u0027t know what the exact performance impact is, but this conversion looks like unnecessary extra work.",
+      "range": {
+        "startLine": 564,
+        "startChar": 45,
+        "endLine": 564,
+        "endChar": 59
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "712f1fe0_1b9e451c",
+        "filename": "test/trace_processor/translation/index",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-22T14:58:08Z",
+      "side": 1,
+      "message": "Nit: maybe \u0027{java_}class_name_arg` or something like this? Similarly to the existing `native_symbol_arg`?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 23
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
