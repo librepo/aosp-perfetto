@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef SRC_TRACE_PROCESSOR_STDLIB_UTILS_H_
-#define SRC_TRACE_PROCESSOR_STDLIB_UTILS_H_
+#ifndef SRC_TRACE_PROCESSOR_UTIL_SQL_MODULES_H_
+#define SRC_TRACE_PROCESSOR_UTIL_SQL_MODULES_H_
 
 #include <string>
 
@@ -26,11 +26,21 @@
 
 namespace perfetto {
 namespace trace_processor {
-namespace stdlib {
+namespace sql_modules {
 
-struct LibFile {
+using ModulesWithName =
+    base::FlatHashMap<std::string,
+                      std::unordered_map<std::string, std::string>>;
+
+struct ModuleFile {
   std::string sql;
   bool imported;
+};
+
+// Map from import key to sql file. Import key is the string used in IMPORT
+// function.
+struct Module {
+  base::FlatHashMap<std::string, ModuleFile> import_key_to_file;
 };
 
 inline std::string ReplaceSlashWithDot(std::string str) {
@@ -48,15 +58,15 @@ inline std::string GetImportKey(std::string path) {
   return ReplaceSlashWithDot(path_no_extension.ToStdString());
 }
 
-inline base::FlatHashMap<std::string, LibFile> SetupStdLib() {
-  base::FlatHashMap<std::string, LibFile> lib_files;
-  for (const auto& file_to_sql : stdlib::kFileToSql) {
-    lib_files.Insert(GetImportKey(file_to_sql.path), {file_to_sql.sql, false});
+inline std::string GetModuleName(std::string str) {
+  size_t found = str.find('.');
+  if (found == std::string::npos) {
+    return str;
   }
-  return lib_files;
+  return str.substr(0, found);
 }
 
-}  // namespace stdlib
+}  // namespace sql_modules
 }  // namespace trace_processor
 }  // namespace perfetto
-#endif  // SRC_TRACE_PROCESSOR_STDLIB_UTILS_H_
+#endif  // SRC_TRACE_PROCESSOR_UTIL_SQL_MODULES_H_
