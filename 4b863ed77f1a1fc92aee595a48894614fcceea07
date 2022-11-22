@@ -22,6 +22,30 @@
       },
       "revId": "4b863ed77f1a1fc92aee595a48894614fcceea07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b6f8af_222b6139",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-11-22T09:32:15Z",
+      "side": 1,
+      "message": "Updated to include \"descendant\" java views (views with start/end time within a LongTaskTracker event)",
+      "parentUuid": "7e67dbcb_43af38da",
+      "range": {
+        "startLine": 418,
+        "startChar": 4,
+        "endLine": 418,
+        "endChar": 48
+      },
+      "revId": "4b863ed77f1a1fc92aee595a48894614fcceea07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
