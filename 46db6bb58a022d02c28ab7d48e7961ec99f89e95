@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c9063c0_7aa80a4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-22T17:26:49Z",
+      "side": 1,
+      "message": "LG with some final comments (nothing big)",
+      "revId": "46db6bb58a022d02c28ab7d48e7961ec99f89e95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f885a234_895f4128",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-22T17:26:49Z",
+      "side": 1,
+      "message": "this seems unnecessary. if this is empty, the while loop below will do nothing, and the if(!empty) below will not pass.",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 3
+      },
+      "revId": "46db6bb58a022d02c28ab7d48e7961ec99f89e95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd2e5cf_645b6746",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-22T17:26:49Z",
+      "side": 1,
+      "message": "why do you need this check? Even if TTL is 0, the `expire_time` will be set to `now` and  SendOnConnectTriggers() will skip them. I\u0027d remove it to keep the code easier to follow honestly.",
+      "range": {
+        "startLine": 1015,
+        "startChar": 13,
+        "endLine": 1015,
+        "endChar": 30
+      },
+      "revId": "46db6bb58a022d02c28ab7d48e7961ec99f89e95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd7e02b_07b307d5",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-22T17:26:49Z",
+      "side": 1,
+      "message": "If you happen to need another patchset I\u0027d add a small comment here like:\n`// key: trigger name; value: TTL, e.g. (\"slow_camera_shot\", 5000)`\n\nIf not, ignore this comment, not worth adding another PS just for a comment.",
+      "range": {
+        "startLine": 250,
+        "startChar": 61,
+        "endLine": 250,
+        "endChar": 62
+      },
+      "revId": "46db6bb58a022d02c28ab7d48e7961ec99f89e95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d14839_74418180",
+        "filename": "src/tracing/internal/tracing_muxer_impl_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-22T17:26:49Z",
+      "side": 1,
+      "message": "out of curiosity what\u0027s the deal with the env var clear/restore here? \nCan you add a comment explaning why we do this?",
+      "range": {
+        "startLine": 56,
+        "startChar": 21,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "46db6bb58a022d02c28ab7d48e7961ec99f89e95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

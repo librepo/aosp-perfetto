@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ad5becb_127c2b3f",
+        "filename": "include/perfetto/tracing/internal/tracing_muxer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-22T17:26:49Z",
+      "side": 1,
+      "message": "As you prefer. But what I predict is going to happen here is that people will use it with random values all over the places, which is strictly worse than having a default. Maybe put a default somewhere else?",
+      "parentUuid": "3dd1aa1e_97823a87",
+      "range": {
+        "startLine": 104,
+        "startChar": 50,
+        "endLine": 104,
+        "endChar": 51
+      },
+      "revId": "d71c904d4e30355cf1b5f5d1e54899e8b95f66cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f75933f_7148dc3c",
