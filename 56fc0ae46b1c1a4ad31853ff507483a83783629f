@@ -183,6 +183,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b92b9522_ba8c6f0e",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-22T18:51:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "906aa594_c5436405",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 67
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68e5dea3_18ed2f95",
@@ -409,6 +433,30 @@
       "side": 1,
       "message": "\u003e Here is a conversion `protozero::ConstChars` -\u003e `std::string`, not `StringId -\u003e std::string`\n\nIs it also the case in other places? If we need a lot of conversions in this CL either way, `std::string` sounds OK to me.\n\n\u003e Is StringId guaranteed to be unique for different strings, or could there be a collision? \n\nThere\u0027s some probability of a collision (basically if two `base::StringView`s have the same hash), see src/trace_processor/containers/string_pool.h for the exact `GetId` and `InternString` implementation. But we carry this risk anyway -`ArgsTranslationTable`, `ProfileModule`, and a bunch of other class rely on `StringId`\u0027s anyway.",
       "parentUuid": "3f4d7b56_3759730d",
+      "range": {
+        "startLine": 564,
+        "startChar": 45,
+        "endLine": 564,
+        "endChar": 59
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82af7d6f_60d16fc5",
+        "filename": "src/trace_processor/importers/proto/profile_module.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-22T18:51:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef4f85f2_7da55921",
       "range": {
         "startLine": 564,
         "startChar": 45,
