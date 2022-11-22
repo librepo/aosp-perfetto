@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7da228_2cb3e722",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-22T22:30:58Z",
+      "side": 1,
+      "message": "LGTM % a couple of small things.",
+      "revId": "79662649283ff888d118fbdd0a171a36fe4f9271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "704cf549_1b39f73a",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-22T22:30:58Z",
+      "side": 1,
+      "message": "no Read* had not been called.",
+      "range": {
+        "startLine": 265,
+        "startChar": 37,
+        "endLine": 265,
+        "endChar": 55
+      },
+      "revId": "79662649283ff888d118fbdd0a171a36fe4f9271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac98e931_73d329d3",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-22T22:30:58Z",
+      "side": 1,
+      "message": "Also Patch",
+      "range": {
+        "startLine": 672,
+        "startChar": 14,
+        "endLine": 672,
+        "endChar": 48
+      },
+      "revId": "79662649283ff888d118fbdd0a171a36fe4f9271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
