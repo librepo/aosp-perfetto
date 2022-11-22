@@ -23,6 +23,7 @@
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/args_translation_table.h"
 #include "src/trace_processor/importers/common/clock_tracker.h"
+#include "src/trace_processor/importers/common/deobfuscation_mapping_table.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/flow_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
@@ -53,6 +54,7 @@ TraceProcessorStorageImpl::TraceProcessorStorageImpl(const Config& cfg) {
   context_.args_tracker.reset(new ArgsTracker(&context_));
   context_.args_translation_table.reset(
       new ArgsTranslationTable(context_.storage.get()));
+  context_.deobfuscation_mapping_table.reset(new DeobfuscationMappingTable());
   context_.slice_tracker.reset(new SliceTracker(&context_));
   context_.slice_translation_table.reset(
       new SliceTranslationTable(context_.storage.get()));
