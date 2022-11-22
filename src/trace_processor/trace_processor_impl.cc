@@ -19,11 +19,14 @@
 #include <algorithm>
 #include <cstdint>
 #include <memory>
+#include <string>
 #include <type_traits>
+#include <unordered_map>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/base/time.h"
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
@@ -66,10 +69,10 @@
 #include "src/trace_processor/sqlite/sqlite_utils.h"
 #include "src/trace_processor/sqlite/stats_table.h"
 #include "src/trace_processor/sqlite/window_operator_table.h"
-#include "src/trace_processor/stdlib/utils.h"
 #include "src/trace_processor/tp_metatrace.h"
 #include "src/trace_processor/types/variadic.h"
 #include "src/trace_processor/util/protozero_to_text.h"
+#include "src/trace_processor/util/sql_modules.h"
 #include "src/trace_processor/util/status_macros.h"
 
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
@@ -657,6 +660,10 @@ void TraceProcessorImpl::RegisterView(const View& view) {
 
 TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
     : TraceProcessorStorageImpl(cfg) {
+  auto stdlib_modules = sql_modules::GetStdlibModules();
+  for (auto& [module, path_to_sql] : stdlib_modules) {
+    RegisterSqlModule(module, path_to_sql);
+  }
   context_.fuchsia_trace_tokenizer.reset(new FuchsiaTraceTokenizer(&context_));
   context_.fuchsia_trace_parser.reset(new FuchsiaTraceParser(&context_));
 
@@ -709,7 +716,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
           new CreateViewFunction::Context{db_.get()}));
   RegisterFunction<Import>(db, "IMPORT", 1,
                            std::unique_ptr<Import::Context>(new Import::Context{
-                               db_.get(), this, stdlib::SetupStdLib()}));
+                               db_.get(), this, &modules_}));
 
   // Old style function registration.
   // TODO(lalitm): migrate this over to using RegisterFunction once aggregate
@@ -994,6 +1001,17 @@ bool TraceProcessorImpl::IsRootMetricField(const std::string& metric_name) {
     return false;
   auto field_idx = pool_.descriptors()[*desc_idx].FindFieldByName(metric_name);
   return field_idx != nullptr;
+}
+
+base::Status TraceProcessorImpl::RegisterSqlModule(
+    std::string module_name,
+    std::unordered_map<std::string, std::string> name_to_sql) {
+  sql_modules::Module new_module;
+  for (auto const& [name, sql] : name_to_sql) {
+    new_module.name_to_file.Insert(name, {sql, false});
+  }
+  modules_.Insert(module_name, std::move(new_module));
+  return base::OkStatus();
 }
 
 base::Status TraceProcessorImpl::RegisterMetric(const std::string& path,
