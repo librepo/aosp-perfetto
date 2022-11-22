@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1972dff6_b506c5c8",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-22T09:47:09Z",
+      "side": 1,
+      "message": "How would a delegate solve this problem?\n\nAFAIK (and also according to the crbug comments), Chromium actually uses `TrackEventParser` from `storage_minimal`. With or without a delegate, `TrackEventParser` needs to call the underlying `ContentAnalyzer` code in the end, which means that `ContentAnalyzer` has to be a part of `storage_minimal`.\n\nHowever, if `TrackEventParser` starts calling the `ContentAnalyzer` conditionally, and not call it when only `storage_minimal` is included, we can indeed get rid of a `storage_minimal` -\u003e `ContentAnalyzer` dependency with delegation of some sort. This path makes sense - at the moment, the \"global\" ContentAnalyzerModule is a part of additional (i.e. non `storage_minimal`) modules: http://cs/android/external/perfetto/src/trace_processor/importers/additional_modules.cc;l\u003d38;rcl\u003da6a7cf1c0ef91a2eb972f815762ba84214ad2f16.\n\nI don\u0027t think we need any new classes/interfaces for the delegate/dependency injection - passing the `ContentAnalyzerModule` as a `ProtoImporterModule` pointer should be sufficient.",
+      "parentUuid": "080ff67c_c3da37e0",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 41
+      },
+      "revId": "6e5b0b1f99ae0aeb5cb110eb01800960417eb891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "573a4328_a2eaef1f",
         "filename": "src/trace_processor/importers/proto/content_analyzer.cc",
         "patchSetId": 11
