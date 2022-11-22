@@ -53,6 +53,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff8392a_518b3d2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-22T09:30:54Z",
+      "side": 1,
+      "message": "Thanks - some additional remarks inline.",
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2ad88f5_5dbd056b",
@@ -304,6 +321,30 @@
       "side": 1,
       "message": "\u003e \u003e What\u0027s special about syscalls that requires dedicated code?\n\u003e \n\u003e The idea was to skip inclusion of the syscall args based on the include_syscall_args config option simply because I found that with all 6 args we add 48 bytes of data to each syscall recorded in the trace which adds up quite a bit for the full trace size. Of course we could just accept that and hence remove the need for special handling.\n\nOooh I see what you are after here. To be honest I\u0027d do someting like:\n\n```\nif (PERFETTO_UNLIKELY(info.proto_field_id \u003d\u003d\n                        protos::pbzero::FtraceEvent::kGenericFieldNumber)) {\n   ... existing code...\n  } \n  \n  else if (PERFETTO_UNLIKELY(info.proto_field_id \u003d\u003d kSysEnter)) {\n    for (const Field\u0026 field : info.fields) {\n       ...\n       // Treat ParseField specially \n       if (!record_syscall_args)\n          break\n      ...\n    }\n  } \n  else {  // Parse all other events. (existing code)\n    for (const Field\u0026 field : info.fields) {\n      success \u0026\u003d ParseField(field, start, end, table, nested, metadata);\n    }\n  }\n\n```\n\n\u003e \n\u003e \u003e  I thought this is the sort of thing that would happen in trace_processor at trace importing/analysis time. Can ask you to expand a bit on this?\n\u003e \n\u003e I pushed the current implementation we currently use internally to https://github.com/mariuszwicker-garmin/perfetto/commit/342dc54c1c6d0ff15d5ef266f29c501139eeb461#diff-e1430d29cfe69b77e177a7bcf04110bade9258d096ec87dbf49f2791f095614e. The challenge in post processing is that we cannot resolve a process\u0027 fd to the socket port or realpath anymore - we would need to do that on the target while the process is still running. So what we did is maintaining a list of syscalls for which we were interested in the fd passed as arg0. When we hit those we readlink /proc/\u003ctid\u003e/fd/\u003cfd\u003e to get the filename behind the fd and store it as part of the trace. Overhead is managed by caching this until we hit SYS_close.\n\n\nOoooh I see what you are doing here.  So I am okay having something in metadata, but putting all the syscall arguments is overkill and frankly a bit of a weird design. I\u0027d stay consistent with what we did for pids and inodes.\n\nWhat I\u0027d do here is:\n\n1. Add a very explicit field (e.g. fds / file_descriptors ) to ftrace_metadata.h, not all the syscall arguments. You can fill this in the snippet above as we go through the special kSysEntrer/Exit field\n\n2. Add code to the ProcessStatsDataSource similarly to OnPids(), so have something like OnFileDescriptor() and do the scraping there.\n\n\n\n\u003e As a potentially more robust approach I could also envision to only track SYS_open/SYS_dup/SYS_socket and store the fd \u003c\u003e path mapping only when the descriptor is obtained until it gets SYS_close(d) again. The TP could then resolve any argument of a syscall (not just arg0) as part of post processing in case an fd\u003c\u003epath mapping is available.\n\n\nYeah this is what I\u0027d do. I\u0027d emit separately data as:\n\n1. The FD goes into the argument list of sysenter/exit\n2. The resolved path goes into ProcessStats::Process::FDInfo (a new submessage with fd:int and path:string)\n\nThis keeps things consistent with the way we do the PID and inode scraping IMHO.\n\nLalit, Daniele: thoughts?",
       "parentUuid": "2edbbce8_c0785cdd",
+      "range": {
+        "startLine": 721,
+        "startChar": 0,
+        "endLine": 731,
+        "endChar": 3
+      },
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a12aada_dfdd3d06",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-22T09:30:54Z",
+      "side": 1,
+      "message": "Ok so thinking this through here is what I think this would entail:\n1. In the scope of this patch\n   a. We keep kFtraceSysCallArgs and do the special field parsing as outlined above so that syscall arguments can be disabled in the config to spare the extra space requirements.\n   b. The type of the raw_syscall id can remain unchanged for now.\n   \n2. In a follow up\n a. We add new field types kFtraceSysCallId and kFtraceSysCallRet.\n b. On kFtraceSysCallId we note the last syscall in metadata. On kFtraceSysCallRet we register the return value as fd to metadata in case the last syscall was SYS_open/SYS_dup2/SYS_socket.\n c. A new `OnFileDescriptor()` in ProcessStatsDataSource will take care of the scraping the files behind the fds from /proc.\n d. Postprocessing in TP will then link syscall arguments to fds on a match.\n   \nTwo concerns I have:\n* For 2c. I understand that this scraping is done periodically so we might miss shortlived fds. We either need to accept that limitation or continue to trigger the scraping from the ftrace context.\n* We could avoid adding the special types altogether if we omit going through `ParseField(..)` for sys_enter/sys_exit which might make sense considering the special `PERFETTO_UNLIKELY(info.proto_field_id \u003d\u003d kSysEnter)` guarding you suggested above anyways. We could add a `ParseSysEnter(..)` and `ParseSysExit(..)` instead.\n\nIf we all agree on step 1 I can continue with cleaning this PS while we keep on discussing step 2.",
+      "parentUuid": "037bbfba_b2538866",
       "range": {
         "startLine": 721,
         "startChar": 0,
