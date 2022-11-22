@@ -16,6 +16,69 @@
       "message": "lalitm: PTAL to TP changes\nddiproietto: PTAL to src/tracing changes\n\nhjd/eseckler FYI as I am writing code after months of abstinence and I am not sure I still know what I am doing :)",
       "revId": "0c9ab8e0c21e320ce4cd96f7eeeb18a49c0dc6cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7884c93_9ffd1464",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-22T22:25:45Z",
+      "side": 1,
+      "message": "LGTM % a couple of small things.",
+      "revId": "0c9ab8e0c21e320ce4cd96f7eeeb18a49c0dc6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aa7ec0c_bfaff538",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-22T22:25:45Z",
+      "side": 1,
+      "message": "Can we use metadata_tracker-\u003eGetMetadata instead of doing this?",
+      "range": {
+        "startLine": 459,
+        "startChar": 66,
+        "endLine": 460,
+        "endChar": 41
+      },
+      "revId": "0c9ab8e0c21e320ce4cd96f7eeeb18a49c0dc6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60922cdf_f3b71da0",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3237,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-22T22:25:45Z",
+      "side": 1,
+      "message": "MaybeEmitUuidAndTraceConfig to reflect the ordering?",
+      "range": {
+        "startLine": 3237,
+        "startChar": 25,
+        "endLine": 3237,
+        "endChar": 52
+      },
+      "revId": "0c9ab8e0c21e320ce4cd96f7eeeb18a49c0dc6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
