@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "906aa594_c5436405",
+        "filename": "src/trace_processor/importers/common/args_translation_table.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-22T17:36:18Z",
+      "side": 1,
+      "message": "Do we know of any such places?\n\n`ProfileModule::ParseDeobfuscationMapping` handles stack frames, but this part is not changing in this CL, so it\u0027s obviously not using the new mapping.\n\nI think we could say the same about the native args mapping  - how is the deobfuscation mapping different? And if they\u0027re not different - I\u0027d rather have the same dataflow for both. It should be easy to move it out of the `ArgsTranslationTable` if we get a concrete use case for it in the future.",
+      "parentUuid": "09c14a31_157b5117",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 67
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68e5dea3_18ed2f95",
         "filename": "src/trace_processor/importers/common/args_translation_table_unittest.cc",
         "patchSetId": 14
@@ -243,6 +267,30 @@
       "side": 1,
       "message": "Currently we don\u0027t support many packages at all. And DeobfuscationMapping has only one package version, which is selected randomly in Chrometto pipeline. In the future we are going to support multiple package versions, this is why I added a mapping from package version here. \n\nSince now TraceProcessor don\u0027t use a package version of the argument, we need some default value. We can\u0027t be sure that this is a right one, but now it works like this. I wrote in TODO, that we have to use a package version of arguments.",
       "parentUuid": "37f36f69_1704e4de",
+      "range": {
+        "startLine": 95,
+        "startChar": 28,
+        "endLine": 96,
+        "endChar": 39
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c6d33d_bf1dceed",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-22T17:36:18Z",
+      "side": 1,
+      "message": "ACK, if this works correctly for existing use cases, let\u0027s keep it this way.",
+      "parentUuid": "8c0480e6_eade7131",
       "range": {
         "startLine": 95,
         "startChar": 28,
@@ -337,6 +385,30 @@
       "side": 1,
       "message": "Here is a conversion `protozero::ConstChars`-\u003e`std::string`, not `StringId`-\u003e`std::string`.\n\nI\u0027m not very familiar with StringPool and StringId. Is StringId guaranteed to be unique for different strings, or could there be a collision? If there can be collisions and I change `base::FlatHashMap\u003cstd::string, std::string\u003e obfuscated_to_deobfuscated_members` to `base::FlatHashMap\u003cStringId, StringId\u003e obfuscated_to_deobfuscated_members`, this mapping can be incorrect.",
       "parentUuid": "5634df3c_dfaa56ad",
+      "range": {
+        "startLine": 564,
+        "startChar": 45,
+        "endLine": 564,
+        "endChar": 59
+      },
+      "revId": "56fc0ae46b1c1a4ad31853ff507483a83783629f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4f85f2_7da55921",
+        "filename": "src/trace_processor/importers/proto/profile_module.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-22T17:36:18Z",
+      "side": 1,
+      "message": "\u003e Here is a conversion `protozero::ConstChars` -\u003e `std::string`, not `StringId -\u003e std::string`\n\nIs it also the case in other places? If we need a lot of conversions in this CL either way, `std::string` sounds OK to me.\n\n\u003e Is StringId guaranteed to be unique for different strings, or could there be a collision? \n\nThere\u0027s some probability of a collision (basically if two `base::StringView`s have the same hash), see src/trace_processor/containers/string_pool.h for the exact `GetId` and `InternString` implementation. But we carry this risk anyway -`ArgsTranslationTable`, `ProfileModule`, and a bunch of other class rely on `StringId`\u0027s anyway.",
+      "parentUuid": "3f4d7b56_3759730d",
       "range": {
         "startLine": 564,
         "startChar": 45,
