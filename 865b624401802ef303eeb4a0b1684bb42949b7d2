@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "557e4147_500433d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-22T21:44:59Z",
+      "side": 1,
+      "message": "Much cleaner! A few more comments.",
+      "revId": "865b624401802ef303eeb4a0b1684bb42949b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ee101b_b6f7e8cf",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-22T21:44:59Z",
+      "side": 1,
+      "message": "SQL files",
+      "range": {
+        "startLine": 58,
+        "startChar": 17,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "865b624401802ef303eeb4a0b1684bb42949b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a20aab03_1b8331d7",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-22T21:44:59Z",
+      "side": 1,
+      "message": "with the associated path under the module named |module_name|. These modules can be run by using the |IMPORT| SQL function.\n\nThen given an example i.e. for a given module name and path_to_sql map show how the relevant modules can be imported and show some error examples as well.",
+      "range": {
+        "startLine": 58,
+        "startChar": 30,
+        "endLine": 59,
+        "endChar": 9
+      },
+      "revId": "865b624401802ef303eeb4a0b1684bb42949b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ed97f8_afa8e726",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-22T21:44:59Z",
+      "side": 1,
+      "message": "const std::string\u0026 module_name",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "865b624401802ef303eeb4a0b1684bb42949b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db9a134f_d4303fd9",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-22T21:44:59Z",
+      "side": 1,
+      "message": "You can use the return value of `modules.Insert(module, {})` instead of doing another lookup.",
+      "range": {
+        "startLine": 657,
+        "startChar": 64,
+        "endLine": 659,
+        "endChar": 58
+      },
+      "revId": "865b624401802ef303eeb4a0b1684bb42949b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09786780_647a8d79",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-22T21:44:59Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 1133,
+        "startChar": 64,
+        "endLine": 1135,
+        "endChar": 56
+      },
+      "revId": "865b624401802ef303eeb4a0b1684bb42949b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e5acbd_28fc88ae",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-22T21:44:59Z",
+      "side": 1,
+      "message": "This should happen before the previous if statement and the two can be combined and simplified.",
+      "range": {
+        "startLine": 1447,
+        "startChar": 0,
+        "endLine": 1450,
+        "endChar": 3
+      },
+      "revId": "865b624401802ef303eeb4a0b1684bb42949b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10d519c2_a159f424",
+        "filename": "src/trace_processor/util/sql_modules.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-22T21:44:59Z",
+      "side": 1,
+      "message": "ModulesByName or NameToModule is more accurate.",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "865b624401802ef303eeb4a0b1684bb42949b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c82dd2_ccebb976",
+        "filename": "src/trace_processor/util/sql_modules.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-22T21:44:59Z",
+      "side": 1,
+      "message": "This can be placed inside the Module struct and just named File now.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "865b624401802ef303eeb4a0b1684bb42949b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
