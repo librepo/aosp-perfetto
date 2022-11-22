@@ -168,6 +168,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "15e1085b_c6207b8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-22T13:24:44Z",
+      "side": 1,
+      "message": "So far it is difficult to test on a trace which has a proper DeobfuscationMapping and the flat_key \u003d \u0027android_view_dump.activity.view.class_name\u0027, because few more changes has to be a dded to a Chrometto pipline.\n\nI tested on a trace which has a DeobfuscationMapping and it is correctly handled by the DeobfuscationMappingTable. \nAlso I tested on a trace where arguments have the flat_key \u003d \u0027android_view_dump.activity.view.class_name\u0027, but don\u0027t have DeobfuscationMapping. The arguments are recognized and try to be translated, but since there is no DeobfuscationMapping, they remain unchanged.",
+      "parentUuid": "2b2683ac_bfb9492d",
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0c00bf45_08b1ae0e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -503,6 +521,30 @@
       "side": 1,
       "message": "Okay but tests also serve a bit as documentation of what things actually look like and it might be better to have a couple explicit assertions about flat_key vs key, but otherwise keep the correct format.\n\nA minor issue though so if its not to your liking you can ignore.",
       "parentUuid": "3839ca4e_46fbd2ca",
+      "range": {
+        "startLine": 105,
+        "startChar": 62,
+        "endLine": 105,
+        "endChar": 70
+      },
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "630a563d_bebe67c5",
+        "filename": "src/trace_processor/importers/common/args_translation_table_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-22T13:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7676d62_88de9a84",
       "range": {
         "startLine": 105,
         "startChar": 62,

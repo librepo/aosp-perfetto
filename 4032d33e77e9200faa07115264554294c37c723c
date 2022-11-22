@@ -22,6 +22,30 @@
       },
       "revId": "4032d33e77e9200faa07115264554294c37c723c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f242080e_44913127",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-22T13:24:44Z",
+      "side": 1,
+      "message": "Because using the last version is not stable. If we use the last version and then add a new argument with a different package version, than the last version will change. \nFirst version is simple and consistent.\n\nThe problem is not that some of the arguments don\u0027t have a package version, but that we don\u0027t use it. I added todo to start use a package version of an argument.",
+      "parentUuid": "d13914d2_8925b165",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 48
+      },
+      "revId": "4032d33e77e9200faa07115264554294c37c723c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
