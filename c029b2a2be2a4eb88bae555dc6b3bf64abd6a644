@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecc3fc11_17be6d63",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-22T14:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17733165_0e0b6d62",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c7f7a06_35d4aa34",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-21T18:26:39Z",
       "side": 1,
       "message": "I\u0027d do this significantly after this point. Maybe close to setupmetrics invocation?",
+      "range": {
+        "startLine": 662,
+        "startChar": 38,
+        "endLine": 666,
+        "endChar": 3
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5248f5d1_17165e3e",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-22T14:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c7f7a06_35d4aa34",
       "range": {
         "startLine": 662,
         "startChar": 38,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f6bf82_60ce2546",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-22T14:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c280ec8_9e17a53d",
+      "range": {
+        "startLine": 1009,
+        "startChar": 33,
+        "endLine": 1010,
+        "endChar": 47
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77df7a25_5f223b31",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-11-21T18:26:39Z",
       "side": 1,
       "message": "Please add a comment here.",
+      "range": {
+        "startLine": 136,
+        "startChar": 23,
+        "endLine": 138,
+        "endChar": 63
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3842102_e5e47074",
+        "filename": "src/trace_processor/trace_processor_impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-22T14:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77df7a25_5f223b31",
       "range": {
         "startLine": 136,
         "startChar": 23,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d35b730_e29b0bc2",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-22T14:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af31d9e5_161314c1",
+      "range": {
+        "startLine": 768,
+        "startChar": 54,
+        "endLine": 769,
+        "endChar": 59
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e490917_b2879120",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-11-21T18:26:39Z",
       "side": 1,
       "message": "Only allowed when --dev is specified.",
+      "range": {
+        "startLine": 769,
+        "startChar": 61,
+        "endLine": 770,
+        "endChar": 47
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "148e20e6_edee95fb",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-22T14:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e490917_b2879120",
       "range": {
         "startLine": 769,
         "startChar": 61,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75a94d3c_e5cc5121",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-22T14:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abaf511e_de6f7aec",
+      "range": {
+        "startLine": 1116,
+        "startChar": 37,
+        "endLine": 1120,
+        "endChar": 5
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "910004dd_2958d9c9",
@@ -192,6 +360,30 @@
       "writtenOn": "2022-11-21T18:26:39Z",
       "side": 1,
       "message": "You should throw an error if `options.override_stdlib_path` is specified but options.dev is not.",
+      "range": {
+        "startLine": 1452,
+        "startChar": 0,
+        "endLine": 1459,
+        "endChar": 0
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbf597d2_3c425eab",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-22T14:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "910004dd_2958d9c9",
       "range": {
         "startLine": 1452,
         "startChar": 0,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7742ebb8_ad3cc053",
+        "filename": "src/trace_processor/util/sql_modules.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-22T14:01:17Z",
+      "side": 1,
+      "message": "Ack. I really don\u0027t understand how the vector of pairs would be better.",
+      "parentUuid": "72691245_488992d9",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37a60514_e2993f06",
@@ -238,6 +454,30 @@
       "writtenOn": "2022-11-21T18:26:39Z",
       "side": 1,
       "message": "Should we rename this in light of the new naming scheme?",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 14
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a185ae05_f646f31f",
+        "filename": "src/trace_processor/util/sql_modules.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-22T14:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37a60514_e2993f06",
       "range": {
         "startLine": 36,
         "startChar": 7,
@@ -271,6 +511,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a0e8ce4_84bbf393",
+        "filename": "src/trace_processor/util/sql_modules.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-22T14:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f2ba855_3b5a2852",
+      "range": {
+        "startLine": 42,
+        "startChar": 42,
+        "endLine": 42,
+        "endChar": 54
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef753496_571dd38e",
@@ -284,6 +548,30 @@
       "writtenOn": "2022-11-21T18:26:39Z",
       "side": 1,
       "message": "In this case, shouldn\u0027t it be str?",
+      "range": {
+        "startLine": 62,
+        "startChar": 35,
+        "endLine": 63,
+        "endChar": 14
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20d1832b_fab43558",
+        "filename": "src/trace_processor/util/sql_modules.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-22T14:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef753496_571dd38e",
       "range": {
         "startLine": 62,
         "startChar": 35,
@@ -317,6 +605,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4366f37_98f423ea",
+        "filename": "src/trace_processor/util/sql_modules.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-22T14:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "040e12ac_a8f7cc9d",
+      "range": {
+        "startLine": 72,
+        "startChar": 51,
+        "endLine": 75,
+        "endChar": 5
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52730006_3dfecfb2",
@@ -330,6 +642,30 @@
       "writtenOn": "2022-11-21T18:26:39Z",
       "side": 1,
       "message": "My gut feeling is that this should live in trace processor impl. No one else will possibly call this and this is not a \"utility\" function because of that.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 1
+      },
+      "revId": "c029b2a2be2a4eb88bae555dc6b3bf64abd6a644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd1e65f_7a8f76da",
+        "filename": "src/trace_processor/util/sql_modules.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-22T14:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52730006_3dfecfb2",
       "range": {
         "startLine": 67,
         "startChar": 0,
