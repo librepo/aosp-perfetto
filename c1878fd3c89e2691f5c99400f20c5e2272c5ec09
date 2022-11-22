@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de04e4ce_e9bd2d9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-22T15:56:14Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "c1878fd3c89e2691f5c99400f20c5e2272c5ec09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09540f31_f0c87255",
@@ -48,6 +65,30 @@
       "writtenOn": "2022-11-21T17:04:06Z",
       "side": 1,
       "message": "nit: of",
+      "range": {
+        "startLine": 114,
+        "startChar": 31,
+        "endLine": 114,
+        "endChar": 33
+      },
+      "revId": "c1878fd3c89e2691f5c99400f20c5e2272c5ec09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42273ada_7911d560",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-22T15:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09540f31_f0c87255",
       "range": {
         "startLine": 114,
         "startChar": 31,
