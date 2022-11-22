@@ -180,6 +180,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "11b78a0c_76225145",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-22T15:56:27Z",
+      "side": 1,
+      "message": "Right, I missed the fact that `ProcessTrackEvent` is not a `ProtoImporterModule` method.\n\nThe `SampleAnnotation` concept (and thus `ProcessTrackEvent`) looks too specific for the general `ProtoImporterModule`, so I\u0027d go with a new interface.",
+      "parentUuid": "58ba4e55_93cb7a9a",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 41
+      },
+      "revId": "6e5b0b1f99ae0aeb5cb110eb01800960417eb891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "573a4328_a2eaef1f",
         "filename": "src/trace_processor/importers/proto/content_analyzer.cc",
         "patchSetId": 11
