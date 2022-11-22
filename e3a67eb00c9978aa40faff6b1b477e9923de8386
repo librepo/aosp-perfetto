@@ -381,6 +381,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8134949d_9fed333c",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-22T15:44:06Z",
+      "side": 1,
+      "message": "\u003e a. We add new field types kFtraceSysCallId and kFtraceSysCallRet.\n\nWhy this? Can\u0027t we special case with if statements in this piece of code?\n\nThe rest of the steps make sense.\n\n\u003e For 2c. I understand that this scraping is done periodically so we might miss shortlived fds. We either need to accept that limitation or continue to trigger the scraping from the ftrace context.\n\nYeah but there is an upside, you don\u0027t interrupt the hot loop of CpuReader. Doing the scraping inline will significantly slow cpu parsing as you\u0027ll start thrashing caches while doing syscalls (readlink) to process FD. The reason why the cpu_pipe parsing is donein a loop and the rest out of band, is that we observed that it gets incredibly slower if you put extra work in the middle.\n\n\u003e We could add a ParseSysEnter(..) and ParseSysExit(..) instead.\n\nIMHO the performance concern above still holds. You\u0027ll be doing readlink in the middle of parsing. You can\u0027t avoid asynchronicity. This entire code runs once every 250/500ms (configurable) so you\u0027re already delayed here. Not sure doing this inline gives any major benefits really. It just reduces your race window a little but, but doesn\u0027t get it any close to 0.",
+      "parentUuid": "0b4029ca_0d62936d",
+      "range": {
+        "startLine": 721,
+        "startChar": 0,
+        "endLine": 731,
+        "endChar": 3
+      },
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f436935_daed5790",
         "filename": "src/traced/probes/ftrace/cpu_reader.h",
         "patchSetId": 1
