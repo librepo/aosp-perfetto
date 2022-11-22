@@ -16,6 +16,29 @@
       "message": "Stephen is OOO could you please review it?",
       "revId": "e698e9b59dc851891cf128933e04714e8e443b15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58bbbb8c_61c3255d",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_args_class_names.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-22T11:46:58Z",
+      "side": 1,
+      "message": "All of these joins can be compressed into a single view. I don\u0027t see the need for multiple views here. It should be readable and hopefully less problematic for SQLite to optimize.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 0
+      },
+      "revId": "e698e9b59dc851891cf128933e04714e8e443b15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
