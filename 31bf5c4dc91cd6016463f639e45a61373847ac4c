@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3806ddd_14418dc7",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-22T23:13:25Z",
+      "side": 1,
+      "message": "I don\u0027t understand SQLite string lifetime and I\u0027m a bit afraid to ask.\n\nI wonder if returning a std::string / StringView would be safer here to ensure that we don\u0027t mistake this for a static string down the line?",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 25
+      },
+      "revId": "31bf5c4dc91cd6016463f639e45a61373847ac4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
