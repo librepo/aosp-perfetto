@@ -35,6 +35,7 @@ export const DISMISSED_PANNING_HINT_KEY = 'dismissedPanningHint';
 let mode: Mode = SEARCH;
 let displayStepThrough = false;
 let queryCount = 0;
+let displayError = true;
 
 function onKeyDown(e: Event) {
   const event = (e as KeyboardEvent);
@@ -231,33 +232,49 @@ class HelpPanningNotification implements m.ClassComponent {
   }
 }
 
-class TraceErrorIcon implements m.ClassComponent {
+class TraceErrorMessageBar implements m.ClassComponent {
   view() {
     const errors = globals.traceErrors;
     if (!errors && !globals.metricError || mode === COMMAND) return;
     const message = errors ? `${errors} import or data loss errors detected.` :
                              `Metric error detected.`;
     return m(
-        'a.error',
-        {href: '#!/info'},
-        m('i.material-icons',
+        'div',
+        {
+          class: 'error-bar',
+        },
+        m('a', {href: '#!/info'}, `${message} Click for more info.`),
+        m('button',
           {
-            title: message + ` Click for more info.`,
+            class: 'close-error-bar',
+            onclick: (e: Event) => {
+              e.stopPropagation();
+              displayError = false;
+              globals.rafScheduler.scheduleFullRedraw();
+            },
           },
-          'announcement'));
+          m('i.material-icons', 'close')),
+    );
   }
 }
 
 export class Topbar implements m.ClassComponent {
   view() {
     return m(
-        '.topbar',
-        {class: globals.state.sidebarVisible ? '' : 'hide-sidebar'},
-        globals.frontendLocalState.newVersionAvailable ?
-            m(NewVersionNotification) :
-            m(Omnibox),
-        m(Progress),
-        m(HelpPanningNotification),
-        m(TraceErrorIcon));
+        'div',
+        {
+          class: 'topbar-container',
+        },
+        m(
+            '.topbar',
+            {class: globals.state.sidebarVisible ? '' : 'hide-sidebar'},
+            globals.frontendLocalState.newVersionAvailable ?
+                m(NewVersionNotification) :
+                m(Omnibox),
+            m(Progress),
+            m(HelpPanningNotification),
+            ),
+        displayError ? m(TraceErrorMessageBar) : null,
+    );
   }
 }
