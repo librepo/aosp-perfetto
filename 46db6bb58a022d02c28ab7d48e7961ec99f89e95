@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe6996c_ffd00da8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-22T18:20:16Z",
+      "side": 1,
+      "message": "Thanks for the review",
+      "revId": "46db6bb58a022d02c28ab7d48e7961ec99f89e95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f885a234_895f4128",
@@ -41,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2015d1bf_7dc492db",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-22T18:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f885a234_895f4128",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 3
+      },
+      "revId": "46db6bb58a022d02c28ab7d48e7961ec99f89e95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fd2e5cf_645b6746",
@@ -54,6 +95,30 @@
       "writtenOn": "2022-11-22T17:26:49Z",
       "side": 1,
       "message": "why do you need this check? Even if TTL is 0, the `expire_time` will be set to `now` and  SendOnConnectTriggers() will skip them. I\u0027d remove it to keep the code easier to follow honestly.",
+      "range": {
+        "startLine": 1015,
+        "startChar": 13,
+        "endLine": 1015,
+        "endChar": 30
+      },
+      "revId": "46db6bb58a022d02c28ab7d48e7961ec99f89e95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be03d59_cbbf36fe",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-22T18:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fd2e5cf_645b6746",
       "range": {
         "startLine": 1015,
         "startChar": 13,
@@ -100,6 +165,30 @@
       "writtenOn": "2022-11-22T17:26:49Z",
       "side": 1,
       "message": "out of curiosity what\u0027s the deal with the env var clear/restore here? \nCan you add a comment explaning why we do this?",
+      "range": {
+        "startLine": 56,
+        "startChar": 21,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "46db6bb58a022d02c28ab7d48e7961ec99f89e95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62109b84_3fcd5a30",
+        "filename": "src/tracing/internal/tracing_muxer_impl_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-22T18:20:16Z",
+      "side": 1,
+      "message": "Test should, as mush as possible not touch global state. Environment variables are global state.\n\nIn this specific case, changing PERFETTO_*_SOCK_NAME can cause other integration tests to fail, this recently happened and I had to send a fix in https://r.android.com/2227039\n\nAdded a couple of comments.",
+      "parentUuid": "58d14839_74418180",
       "range": {
         "startLine": 56,
         "startChar": 21,
