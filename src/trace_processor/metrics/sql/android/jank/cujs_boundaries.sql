@@ -72,12 +72,12 @@ cuj_frame_timeline AS (
     MAX(a.ts + a.dur) as ts_end_actual_max
   FROM android_jank_cuj_vsync_boundary vsync_boundary
   JOIN expected_timeline e
-    ON e.upid = vsync_boundary.upid
-    AND e.vsync >= vsync_min
-    AND e.vsync <= vsync_max
+    ON e.upid = vsync_boundary.upid AND
+    e.vsync >= vsync_min AND
+    e.vsync <= vsync_max
   JOIN actual_frame_timeline_slice a
-    ON e.upid = a.upid
-    AND e.name = a.name
+    ON e.upid = a.upid AND
+    e.name = a.name
   GROUP BY cuj_id, e.vsync, e.ts),
 -- Orders do_frame slices by vsync to calculate the ts_end of the previous frame
 -- android_jank_cuj_do_frame_slice only contains frames within the CUJ so
@@ -107,8 +107,8 @@ frame_boundary_base AS (
     END AS ts
   FROM do_frame_ordered do_frame
   LEFT JOIN cuj_frame_timeline timeline
-    ON timeline.cuj_id = do_frame.cuj_id
-    AND do_frame.vsync = timeline.vsync
+    ON timeline.cuj_id = do_frame.cuj_id AND
+    do_frame.vsync = timeline.vsync AND
   -- There are a few special cases we have to handle:
   -- *) In rare cases there is a clock drift after device suspends
   -- This may cause the actual/expected timeline to be misaligned with the rest
@@ -121,7 +121,7 @@ frame_boundary_base AS (
   -- the actual timeline will only report the end ts correctly. If this happens
   -- fall back to calculating the boundaries based on doFrame slices. Ideally we
   -- would prefer to infer the intended start time of the frame instead.
-  AND do_frame.ts >= timeline.ts_actual_min - 1e6 AND do_frame.ts <= timeline.ts_end_actual_max
+  do_frame.ts >= timeline.ts_actual_min - 1e6 AND do_frame.ts <= timeline.ts_end_actual_max
 )
 SELECT
   *,
@@ -219,12 +219,12 @@ WITH boundary_base AS (
   JOIN android_jank_cuj cuj USING (cuj_id)
   JOIN android_jank_cuj_vsync_boundary USING (cuj_id)
   LEFT JOIN actual_frame_timeline_slice timeline_slice
-    ON cuj.upid = timeline_slice.upid
+    ON cuj.upid = timeline_slice.upid AND
     -- Timeline slices for this exact VSYNC might be missing (e.g. if the last
     -- doFrame did not actually produce anything to draw).
     -- In that case we compute the boundary based on the last doFrame and the
     -- CUJ markers.
-    AND vsync_max = CAST(timeline_slice.name AS INTEGER)
+    vsync_max = CAST(timeline_slice.name AS INTEGER)
   GROUP BY cuj_id, cuj.upid, main_thread_boundary.ts)
 SELECT
   *,

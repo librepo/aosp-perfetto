@@ -82,8 +82,8 @@ SELECT
     (SELECT
         MAX(id)
     FROM chrome_all_scroll_updates parent_scrolls
-    WHERE NOT is_coalesced
-        AND parent_scrolls.ts <= scrolls.ts) AS presented_scroll_id
+    WHERE NOT is_coalesced AND
+        parent_scrolls.ts <= scrolls.ts) AS presented_scroll_id
 FROM chrome_all_scroll_updates scrolls;
 
 -- Count the number of inputs per presented frame.

@@ -49,8 +49,8 @@ CREATE VIEW android_sysui_cuj_surfaceflinger_gpu_completion_slices AS
   FROM slice
   JOIN thread_track ON slice.track_id = thread_track.id
   JOIN android_sysui_cuj_surfaceflinger_gpu_completion_thread thread USING (utid)
-  WHERE slice.name GLOB 'waiting for GPU completion *'
-  AND dur > 0;
+  WHERE slice.name GLOB 'waiting for GPU completion *' AND
+  dur > 0;
 
 -- Find flows between actual frame slices from app process to surfaceflinger, allowing us to
 -- correlate vsyncs.
@@ -283,12 +283,12 @@ SELECT
   CAST(frame.name AS integer) AS vsync,
   MAX(COALESCE(mtf.ts_prev_frame_end, 0), frame.ts) AS ts,
   MIN(COALESCE(mtf.ts_next_frame_start, frame.ts_end), frame.ts_end) AS ts_end,
-  MIN(COALESCE(mtf.ts_next_frame_start, frame.ts_end), frame.ts_end)
-    - MAX(COALESCE(mtf.ts_prev_frame_end, 0), frame.ts) AS dur,
+  MIN(COALESCE(mtf.ts_next_frame_start, frame.ts_end), frame.ts_end) -
+    MAX(COALESCE(mtf.ts_prev_frame_end, 0), frame.ts) AS dur,
   -- Same as `dur` but INTEGER - needed for compatibility with downstream scripts
   CAST((
-    MIN(COALESCE(mtf.ts_next_frame_start, frame.ts_end), frame.ts_end)
-      - MAX(COALESCE(mtf.ts_prev_frame_end, 0), frame.ts))
+    MIN(COALESCE(mtf.ts_next_frame_start, frame.ts_end), frame.ts_end) -
+      MAX(COALESCE(mtf.ts_prev_frame_end, 0), frame.ts))
     AS INTEGER) AS dur_frame,
   gcs.ts AS gcs_ts,
   gcs.ts_end AS gcs_ts_end,

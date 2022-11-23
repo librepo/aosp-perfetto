@@ -87,8 +87,8 @@ SELECT
 FROM
   {{slice_table_name}}
 WHERE
-  name = 'InputLatency::GestureScrollUpdate'
-  AND EXTRACT_ARG(
+  name = 'InputLatency::GestureScrollUpdate' AND
+  EXTRACT_ARG(
     arg_set_id, "chrome_latency_info.is_coalesced")
     = 0
 ORDER BY trace_id;
@@ -112,13 +112,13 @@ FROM
 JOIN chrome_valid_gesture_updates
   ON
     chrome_valid_gesture_updates.trace_id = EXTRACT_ARG(
-    s.arg_set_id, 'chrome_latency_info.trace_id')
-    AND s.ts >= chrome_valid_gesture_updates.ts
-    AND s.ts + s.dur <=
-      chrome_valid_gesture_updates.ts + chrome_valid_gesture_updates.dur
+    s.arg_set_id, 'chrome_latency_info.trace_id') AND
+    s.ts >= chrome_valid_gesture_updates.ts AND
+    s.ts + s.dur
+      <= chrome_valid_gesture_updates.ts + chrome_valid_gesture_updates.dur
 WHERE
-  s.name = 'LatencyInfo.Flow'
-  AND trace_id != -1;
+  s.name = 'LatencyInfo.Flow' AND
+  trace_id != -1;
 
 -- Tie chrome_latency_info_for_gesture_slices slices to processes to avoid
 -- calculating intervals per process as multiple chrome instances can be up
@@ -136,8 +136,8 @@ SELECT
 FROM
   chrome_flow_slices_for_gestures
 JOIN thread_track ON chrome_flow_slices_for_gestures.track_id = thread_track.id
-JOIN thread ON thread_track.utid = thread.utid
-AND is_main_thread;
+JOIN thread ON thread_track.utid = thread.utid AND
+is_main_thread;
 
 -- Index all flows per trace_id, to get the first flow event per input
 -- GestureScrollUpdate, this will later be used to calculate the time
@@ -233,9 +233,9 @@ SELECT
         FROM
           chrome_valid_gesture_updates chrome_gestures
         WHERE
-          chrome_gestures.trace_id = chrome_categorized_first_flow_events.trace_id
-          AND chrome_gestures.ts <= chrome_categorized_first_flow_events.ts
-          AND chrome_gestures.ts + chrome_gestures.dur >= chrome_categorized_first_flow_events.ts +
+          chrome_gestures.trace_id = chrome_categorized_first_flow_events.trace_id AND
+          chrome_gestures.ts <= chrome_categorized_first_flow_events.ts AND
+          chrome_gestures.ts + chrome_gestures.dur >= chrome_categorized_first_flow_events.ts +
             chrome_categorized_first_flow_events.dur
       )
     END AS window_start_id,

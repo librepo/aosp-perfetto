@@ -63,8 +63,8 @@ FROM (
     FROM thread_track t
       JOIN thread
       JOIN slice
-    WHERE slice.track_id = t.id
-      AND thread.utid = t.utid
+    WHERE slice.track_id = t.id AND
+      thread.utid = t.utid
   )
 GROUP BY upid;
 
@@ -88,9 +88,9 @@ SELECT slice.id,
 FROM max_ts_per_process,
   slice,
   process_track
-WHERE slice.name = "Scheduler.RAILMode"
-  AND slice.track_id = process_track.id
-  AND process_track.upid = max_ts_per_process.upid;
+WHERE slice.name = "Scheduler.RAILMode" AND
+  slice.track_id = process_track.id AND
+  process_track.upid = max_ts_per_process.upid;
 
 -- Detect if the trace has an unrealistic length (10 minutes) that probably
 -- means some trace events have faulty timestamps and which could throw off any
@@ -136,13 +136,13 @@ FROM (
 WHERE (
     (
       s.ts >= r.ts AND s.ts < r.ts + r.dur
-    )
-    OR (
+    ) OR
+    (
       s.end_ts > r.ts AND s.end_ts <= r.ts + r.dur
     )
-  )
-  AND r.rail_mode = rail_modes.mode
-  AND trace_has_realistic_length.value
+  ) AND
+  r.rail_mode = rail_modes.mode AND
+  trace_has_realistic_length.value
 GROUP BY s.ts;
 
 -- Contains the same data as overall_rail_mode_slices except adjacent slices
@@ -167,8 +167,8 @@ FROM (
         WHERE NOT EXISTS (
             SELECT NULL
             FROM overall_rail_mode_slices s2
-            WHERE s.rail_mode = s2.rail_mode
-              AND s.end_ts = s2.ts
+            WHERE s.rail_mode = s2.rail_mode AND
+              s.end_ts = s2.ts
           )
       ) AS l,
       (
@@ -352,8 +352,8 @@ SELECT id,
   ts,
   dur
 FROM slice s
-WHERE name GLOB "InputLatency::*"
-  AND NOT EXISTS (
+WHERE name GLOB "InputLatency::*" AND
+  NOT EXISTS (
     SELECT 1
     FROM slice
       JOIN input_latency_begin_end_names
@@ -420,8 +420,8 @@ FROM (
               lag(input_total) OVER() AS prev_input_total
             FROM all_input_totals
           )
-        WHERE (input_total > 0 <> prev_input_total > 0)
-          OR prev_input_total IS NULL
+        WHERE (input_total > 0 <> prev_input_total > 0) OR
+          prev_input_total IS NULL
       )
   )
 WHERE input_active > 0;

@@ -46,13 +46,13 @@ FROM (
   FROM
     chrome_tasks
   WHERE
-    chrome_tasks.dur >= {{duration_causing_jank_ms}} * 1e6
-    and chrome_tasks.thread_name = "CrBrowserMain"
+    chrome_tasks.dur >= {{duration_causing_jank_ms}} * 1e6 and
+    chrome_tasks.thread_name = "CrBrowserMain"
 ) tasks
 JOIN chrome_input_to_browser_intervals
-  ON tasks.ts + tasks.dur > chrome_input_to_browser_intervals.window_start_ts
-  AND tasks.ts + tasks.dur < chrome_input_to_browser_intervals.window_end_ts
-  AND tasks.upid = chrome_input_to_browser_intervals.upid;
+  ON tasks.ts + tasks.dur > chrome_input_to_browser_intervals.window_start_ts AND
+  tasks.ts + tasks.dur < chrome_input_to_browser_intervals.window_end_ts AND
+  tasks.upid = chrome_input_to_browser_intervals.upid;
 
 -- Same task can delay multiple GestureUpdates, this step dedups
 -- multiple occrences of the same slice_id

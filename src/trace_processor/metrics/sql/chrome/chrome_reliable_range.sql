@@ -91,8 +91,8 @@ WHERE
     LEFT JOIN chrome_event_rate_cutoff
       ON 1
     WHERE
-      chrome_event_stats_per_thread.cnt >= chrome_event_cnt_cutoff.cnt
-      AND chrome_event_stats_per_thread.rate >= chrome_event_rate_cutoff.rate
+      chrome_event_stats_per_thread.cnt >= chrome_event_cnt_cutoff.cnt AND
+      chrome_event_stats_per_thread.rate >= chrome_event_rate_cutoff.rate
   )
 GROUP BY utid;
 

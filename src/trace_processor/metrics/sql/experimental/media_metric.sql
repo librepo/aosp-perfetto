@@ -36,8 +36,8 @@ FROM slice s
 INNER JOIN thread_track ON s.track_id = thread_track.id
 INNER JOIN thread USING(utid)
 WHERE
-  s.name = 'WebMediaPlayerImpl::DoLoad'
-  AND thread.name = 'CrRendererMain';
+  s.name = 'WebMediaPlayerImpl::DoLoad' AND
+  thread.name = 'CrRendererMain';
 
 --------------------------------------------------------------------------------
 -- Find the first video render time after the playback to compute
@@ -52,9 +52,9 @@ SELECT
   MIN(s.ts) AS video_start
 FROM PlaybackStart, thread_slice s
 WHERE
-  s.name = 'VideoRendererImpl::Render'
-  AND EXTRACT_ARG(s.arg_set_id, 'debug.id') = playback_id
-  AND s.upid = PlaybackStart.upid
+  s.name = 'VideoRendererImpl::Render' AND
+  EXTRACT_ARG(s.arg_set_id, 'debug.id') = playback_id AND
+  s.upid = PlaybackStart.upid
 GROUP BY playback_id, playback_start, PlaybackStart.upid;
 
 --------------------------------------------------------------------------------
@@ -70,9 +70,9 @@ SELECT
   MIN(s.ts) AS audio_start
 FROM PlaybackStart, thread_slice s
 WHERE
-  s.name = 'AudioRendererImpl::Render'
-  AND EXTRACT_ARG(s.arg_set_id, 'debug.id') = playback_id
-  AND s.upid = PlaybackStart.upid
+  s.name = 'AudioRendererImpl::Render' AND
+  EXTRACT_ARG(s.arg_set_id, 'debug.id') = playback_id AND
+  s.upid = PlaybackStart.upid
 GROUP BY playback_id, playback_start, PlaybackStart.upid;
 
 --------------------------------------------------------------------------------
@@ -91,9 +91,9 @@ SELECT
   ) AS dropped_frame_count
 FROM VideoStart vs
 LEFT JOIN thread_slice s ON
-  s.name = 'VideoFramesDropped'
-  AND EXTRACT_ARG(s.arg_set_id, 'debug.id') = playback_id
-  AND s.upid = vs.upid
+  s.name = 'VideoFramesDropped' AND
+  EXTRACT_ARG(s.arg_set_id, 'debug.id') = playback_id AND
+  s.upid = vs.upid
 GROUP BY playback_id, vs.upid;
 
 --------------------------------------------------------------------------------
@@ -110,9 +110,9 @@ SELECT
 FROM PlaybackStart
 LEFT JOIN thread_slice s
 WHERE
-  s.name = 'WebMediaPlayerImpl::DoSeek'
-  AND EXTRACT_ARG(s.arg_set_id, 'debug.id') = playback_id
-  AND s.upid = PlaybackStart.upid;
+  s.name = 'WebMediaPlayerImpl::DoSeek' AND
+  EXTRACT_ARG(s.arg_set_id, 'debug.id') = playback_id AND
+  s.upid = PlaybackStart.upid;
 
 -- Partition by the next seek's ts, so that we can filter for events occurring
 -- within each seek's window below.
@@ -135,12 +135,12 @@ SELECT
     SELECT MIN(s.ts)
     FROM thread_slice s
     WHERE
-      s.name = 'WebMediaPlayerImpl::OnPipelineSeeked'
-      AND EXTRACT_ARG(s.arg_set_id, 'debug.id') = seek.playback_id
-      AND EXTRACT_ARG(s.arg_set_id, 'debug.target') = seek.seek_target
-      AND s.upid = seek.upid
-      AND s.ts >= seek.seek_start
-      AND (seek.seek_end IS NULL OR s.ts < seek.seek_end)
+      s.name = 'WebMediaPlayerImpl::OnPipelineSeeked' AND
+      EXTRACT_ARG(s.arg_set_id, 'debug.id') = seek.playback_id AND
+      EXTRACT_ARG(s.arg_set_id, 'debug.target') = seek.seek_target AND
+      s.upid = seek.upid AND
+      s.ts >= seek.seek_start AND
+      (seek.seek_end IS NULL OR s.ts < seek.seek_end)
   ) AS pipeline_seek
 FROM SeekPartitioned seek;
 
@@ -153,11 +153,11 @@ SELECT
     SELECT MIN(s.ts)
     FROM thread_slice s
     WHERE
-      s.name = 'WebMediaPlayerImpl::BufferingHaveEnough'
-      AND EXTRACT_ARG(s.arg_set_id, 'debug.id') = seek.playback_id
-      AND s.upid = seek.upid
-      AND s.ts >= seek.pipeline_seek
-      AND (seek.seek_end IS NULL OR s.ts < seek.seek_end)
+      s.name = 'WebMediaPlayerImpl::BufferingHaveEnough' AND
+      EXTRACT_ARG(s.arg_set_id, 'debug.id') = seek.playback_id AND
+      s.upid = seek.upid AND
+      s.ts >= seek.pipeline_seek AND
+      (seek.seek_end IS NULL OR s.ts < seek.seek_end)
   ) AS seek_complete
 FROM PipelineSeek seek;
 
@@ -168,8 +168,8 @@ SELECT
   s.*
 FROM SeekComplete s
 WHERE
-  s.pipeline_seek IS NOT NULL
-  AND s.seek_complete IS NOT NULL;
+  s.pipeline_seek IS NOT NULL AND
+  s.seek_complete IS NOT NULL;
 
 --------------------------------------------------------------------------------
 -- Find playback end timestamps and their duration for playbacks without seeks
@@ -205,9 +205,9 @@ INNER JOIN slice ON slice.id = (
   SELECT s.id
   FROM thread_slice s
   WHERE
-    s.name = 'WebMediaPlayerImpl::OnEnded'
-    AND EXTRACT_ARG(s.arg_set_id, 'debug.id') = AVStart.playback_id
-    AND s.upid = AVStart.upid
+    s.name = 'WebMediaPlayerImpl::OnEnded' AND
+    EXTRACT_ARG(s.arg_set_id, 'debug.id') = AVStart.playback_id AND
+    s.upid = AVStart.upid
   ORDER BY s.ts ASC
   LIMIT 1
 )
@@ -229,9 +229,9 @@ SELECT
 FROM PlaybackStart
 INNER JOIN thread_slice s
 WHERE
-  s.name = 'VideoPlaybackRoughness'
-  AND EXTRACT_ARG(s.arg_set_id, 'debug.id') = playback_id
-  AND s.upid = PlaybackStart.upid
+  s.name = 'VideoPlaybackRoughness' AND
+  EXTRACT_ARG(s.arg_set_id, 'debug.id') = playback_id AND
+  s.upid = PlaybackStart.upid
 GROUP BY playback_id, playback_start, PlaybackStart.upid;
 
 DROP VIEW IF EXISTS VideoFreezing;
@@ -244,9 +244,9 @@ SELECT
 FROM PlaybackStart
 INNER JOIN thread_slice s
 WHERE
-  s.name = 'VideoPlaybackFreezing'
-  AND EXTRACT_ARG(s.arg_set_id, 'debug.id') = playback_id
-  AND s.upid = PlaybackStart.upid
+  s.name = 'VideoPlaybackFreezing' AND
+  EXTRACT_ARG(s.arg_set_id, 'debug.id') = playback_id AND
+  s.upid = PlaybackStart.upid
 GROUP BY playback_id, playback_start, PlaybackStart.upid;
 
 --------------------------------------------------------------------------------

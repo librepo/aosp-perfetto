@@ -41,10 +41,10 @@ CREATE TABLE android_sysui_cuj_last_cuj AS
   JOIN process USING (upid)
   JOIN process_metadata USING (upid)
   WHERE
-    slice.name GLOB 'J<*>'
-    AND (
-      process.name GLOB 'com.google.android*'
-      OR process.name GLOB 'com.android.*')
+    slice.name GLOB 'J<*>' AND
+    (
+      process.name GLOB 'com.google.android*' OR
+      process.name GLOB 'com.android.*')
 ),
 -- Slices logged from FrameTracker#markEvent that describe when
 -- the instrumentation was started and the reason the CUJ ended.
@@ -63,10 +63,10 @@ SELECT
   END AS marker_type
 FROM cujs
 LEFT JOIN slice cuj_state_marker
-  ON cuj_state_marker.ts >= cujs.ts_start
-  AND cuj_state_marker.ts < cujs.ts_end
+  ON cuj_state_marker.ts >= cujs.ts_start AND
+  cuj_state_marker.ts < cujs.ts_end AND
   -- e.g. J<CUJ_NAME>#FT#end#0
-  AND cuj_state_marker.name GLOB (cujs.cuj_slice_name || "#FT#*")
+  cuj_state_marker.name GLOB (cujs.cuj_slice_name || "#FT#*")
 )
 SELECT
   cujs.*,
@@ -74,23 +74,23 @@ SELECT
     WHEN EXISTS (
       SELECT 1
       FROM cuj_state_markers csm
-      WHERE csm.cuj_id = cujs.cuj_id
-      AND csm.marker_type = 'cancel')
+      WHERE csm.cuj_id = cujs.cuj_id AND
+      csm.marker_type = 'cancel')
     THEN 'canceled'
     WHEN EXISTS (
       SELECT 1
       FROM cuj_state_markers csm
-      WHERE csm.cuj_id = cujs.cuj_id
-      AND csm.marker_type = 'end')
+      WHERE csm.cuj_id = cujs.cuj_id AND
+      csm.marker_type = 'end')
     THEN 'completed'
   ELSE NULL
   END AS state
 FROM cujs
 WHERE
-  state <> 'canceled'
+  state <> 'canceled' OR
   -- Older builds don't have the state markers so we allow NULL but filter out
   -- CUJs that are <4ms long - assuming CUJ was canceled in that case.
-  OR (state IS NULL AND cujs.dur > 4e6)
+  (state IS NULL AND cujs.dur > 4e6)
 ORDER BY ts_end DESC LIMIT 1;
 
 SELECT RUN_METRIC(
@@ -123,8 +123,8 @@ CREATE TABLE android_sysui_cuj_frame_expected_timeline_events AS
   FROM android_sysui_cuj_last_cuj cuj
   JOIN expected_frame_timeline_slice e USING (upid)
   JOIN android_sysui_cuj_vsync_boundaries vsync
-    ON CAST(e.name as INTEGER) >= vsync.vsync_min
-    AND CAST(e.name as INTEGER) <= vsync.vsync_max
+    ON CAST(e.name as INTEGER) >= vsync.vsync_min AND
+    CAST(e.name as INTEGER) <= vsync.vsync_max
   JOIN actual_frame_timeline_slice a ON e.upid = a.upid AND e.name = a.name
   GROUP BY e.name, e.ts, e.dur;
 
@@ -141,8 +141,8 @@ CREATE TABLE android_sysui_cuj_frame_timeline_events AS
   FROM android_sysui_cuj_last_cuj cuj
   JOIN actual_frame_timeline_slice actual USING (upid)
   JOIN android_sysui_cuj_vsync_boundaries vsync
-    ON CAST(actual.name as INTEGER) >= vsync.vsync_min
-    AND CAST(actual.name as INTEGER) <= vsync.vsync_max;
+    ON CAST(actual.name as INTEGER) >= vsync.vsync_min AND
+    CAST(actual.name as INTEGER) <= vsync.vsync_max;
 
 -- Adjust the timestamp when we consider the work on a given frame started,
 -- by looking at the time the previous frame finished on the main thread
@@ -160,12 +160,12 @@ SELECT
   END as ts_adjusted
 FROM android_sysui_cuj_do_frame_slices_in_cuj slices
 LEFT JOIN android_sysui_cuj_frame_expected_timeline_events fte
-  ON slices.vsync = fte.vsync
+  ON slices.vsync = fte.vsync AND
 -- In rare cases there is a clock drift after device suspends
 -- This may cause the actual/expected timeline to be misaligned with the rest
 -- of the trace for a short period.
 -- Do not use the timelines if it seems that this happened.
-AND slices.ts >= fte.ts_actual_min - 1e6 AND slices.ts <= fte.ts_end_actual_max;
+slices.ts >= fte.ts_actual_min - 1e6 AND slices.ts <= fte.ts_end_actual_max;
 
 DROP TABLE IF EXISTS android_sysui_cuj_ts_boundaries;
 CREATE TABLE android_sysui_cuj_ts_boundaries AS
@@ -233,9 +233,9 @@ DROP TABLE IF EXISTS android_sysui_cuj_jit_slices;
 CREATE TABLE android_sysui_cuj_jit_slices AS
 SELECT *
 FROM android_sysui_cuj_slices_in_cuj
-WHERE thread_name GLOB 'Jit thread pool*'
-AND name GLOB 'JIT compiling*'
-AND parent_id IS NULL;
+WHERE thread_name GLOB 'Jit thread pool*' AND
+name GLOB 'JIT compiling*' AND
+parent_id IS NULL;
 
 DROP TABLE IF EXISTS android_sysui_cuj_frames;
 CREATE TABLE android_sysui_cuj_frames AS
@@ -288,8 +288,8 @@ CREATE TABLE android_sysui_cuj_missed_frames AS
     f.*,
     (SELECT MAX(fte.app_missed)
      FROM android_sysui_cuj_frame_timeline_events fte
-     WHERE f.vsync = fte.vsync
-     AND fte.on_time_finish = 0) as app_missed
+     WHERE f.vsync = fte.vsync AND
+     fte.on_time_finish = 0) as app_missed
   FROM android_sysui_cuj_frames f;
 
 DROP VIEW IF EXISTS android_sysui_cuj_frame_main_thread_bounds;
@@ -353,8 +353,8 @@ CREATE TABLE android_sysui_cuj_main_thread_binder AS
   FROM android_sysui_cuj_missed_frames f
   JOIN android_sysui_cuj_main_thread_slices_in_cuj mts
     ON mts.ts >= f.ts_main_thread_start AND mts.ts < f.ts_main_thread_end
-  WHERE mts.name = 'binder transaction'
-  AND f.app_missed
+  WHERE mts.name = 'binder transaction' AND
+  f.app_missed
   GROUP BY f.frame_number;
 
 DROP TABLE IF EXISTS android_sysui_cuj_sf_jank_causes;
@@ -402,9 +402,9 @@ CREATE TABLE android_sysui_cuj_jank_causes AS
   FROM android_sysui_cuj_missed_frames f
   JOIN android_sysui_cuj_render_thread_slices_in_cuj rts
     ON rts.ts >= f.ts_render_thread_start AND rts.ts < f.ts_render_thread_end
-  WHERE rts.name = 'shader_compile'
-  AND f.app_missed
-  AND rts.dur > 8e6
+  WHERE rts.name = 'shader_compile' AND
+  f.app_missed AND
+  rts.dur > 8e6
 
   UNION ALL
   SELECT
@@ -413,9 +413,9 @@ CREATE TABLE android_sysui_cuj_jank_causes AS
   FROM android_sysui_cuj_missed_frames f
   JOIN android_sysui_cuj_render_thread_slices_in_cuj rts
     ON rts.ts >= f.ts_render_thread_start AND rts.ts < f.ts_render_thread_end
-  WHERE rts.name = 'flush layers'
-  AND rts.dur > 8e6
-  AND f.app_missed
+  WHERE rts.name = 'flush layers' AND
+  rts.dur > 8e6 AND
+  f.app_missed
 
   UNION ALL
   SELECT
@@ -423,8 +423,8 @@ CREATE TABLE android_sysui_cuj_jank_causes AS
   'MainThread - IO wait time' AS jank_cause
   FROM android_sysui_cuj_main_thread_state
   WHERE
-    ((state = 'D' OR state = 'DK') AND io_wait)
-    OR (state = 'DK' AND io_wait IS NULL)
+    ((state = 'D' OR state = 'DK') AND io_wait) OR
+    (state = 'DK' AND io_wait IS NULL)
   GROUP BY frame_number
   HAVING SUM(dur) > 8e6
 
@@ -435,8 +435,8 @@ CREATE TABLE android_sysui_cuj_jank_causes AS
   FROM android_sysui_cuj_main_thread_state
   WHERE (state = 'R' OR state = 'R+')
   GROUP BY frame_number
-  HAVING SUM(dur) > 8e6
-  AND SUM(dur) > (
+  HAVING SUM(dur) > 8e6 AND
+  SUM(dur) > (
     SELECT 0.4 * dur_main_thread
     FROM android_sysui_cuj_frames fs
     WHERE fs.frame_number = android_sysui_cuj_main_thread_state.frame_number)
@@ -447,8 +447,8 @@ CREATE TABLE android_sysui_cuj_jank_causes AS
   'RenderThread - IO wait time' AS jank_cause
   FROM android_sysui_cuj_render_thread_state
   WHERE
-    ((state = 'D' OR state = 'DK') AND io_wait)
-    OR (state = 'DK' AND io_wait IS NULL)
+    ((state = 'D' OR state = 'DK') AND io_wait) OR
+    (state = 'DK' AND io_wait IS NULL)
   GROUP BY frame_number
   HAVING SUM(dur) > 8e6
 
@@ -459,8 +459,8 @@ CREATE TABLE android_sysui_cuj_jank_causes AS
   FROM android_sysui_cuj_render_thread_state
   WHERE (state = 'R' OR state = 'R+')
   GROUP BY frame_number
-  HAVING SUM(dur) > 8e6
-  AND SUM(dur) > (
+  HAVING SUM(dur) > 8e6 AND
+  SUM(dur) > (
     SELECT 0.4 * dur_render_thread
     FROM android_sysui_cuj_frames fs
     WHERE fs.frame_number = android_sysui_cuj_render_thread_state.frame_number)
@@ -484,8 +484,8 @@ CREATE TABLE android_sysui_cuj_jank_causes AS
   frame_number,
   'GPU completion - long completion time' AS jank_cause
   FROM android_sysui_cuj_missed_frames f
-  WHERE dur_gcs > 8e6
-  AND app_missed
+  WHERE dur_gcs > 8e6 AND
+  app_missed
 
   UNION ALL
   SELECT
@@ -494,9 +494,9 @@ CREATE TABLE android_sysui_cuj_jank_causes AS
   FROM android_sysui_cuj_main_thread_state mts
   JOIN android_sysui_cuj_render_thread_state rts USING(frame_number)
   WHERE
-    mts.state = 'Running'
-    AND rts.state = 'Running'
-    AND mts.dur + rts.dur > 15e6
+    mts.state = 'Running' AND
+    rts.state = 'Running' AND
+    mts.dur + rts.dur > 15e6
 
   UNION ALL
   SELECT
@@ -517,8 +517,8 @@ DROP VIEW IF EXISTS android_sysui_cuj_event;
 CREATE VIEW android_sysui_cuj_event AS
  SELECT
     'slice' as track_type,
-    (SELECT cuj_name FROM android_sysui_cuj_last_cuj)
-        || ' - jank cause' as track_name,
+    (SELECT cuj_name FROM android_sysui_cuj_last_cuj) ||
+        ' - jank cause' as track_name,
     f.ts_main_thread_start as ts,
     f.dur_main_thread as dur,
     group_concat(jc.jank_cause) as slice_name

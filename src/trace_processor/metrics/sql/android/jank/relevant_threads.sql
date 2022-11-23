@@ -21,9 +21,9 @@ JOIN android_jank_cuj cuj USING (upid)
 JOIN thread_track USING (utid)
 JOIN android_jank_cuj_param p USING (cuj_id)
 WHERE
-  (p.main_thread_override IS NULL AND thread.is_main_thread)
+  (p.main_thread_override IS NULL AND thread.is_main_thread) OR
   -- Some CUJs use a dedicated thread for Choreographer callbacks
-  OR (p.main_thread_override = thread.name);
+  (p.main_thread_override = thread.name);
 
 SELECT CREATE_VIEW_FUNCTION(
   'ANDROID_JANK_CUJ_APP_THREAD(thread_name STRING)',

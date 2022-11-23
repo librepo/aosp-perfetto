@@ -107,8 +107,8 @@ CREATE VIEW {{table_name_prefix}}_gpu_completion_slices AS
   FROM slice
   JOIN thread_track ON slice.track_id = thread_track.id
   JOIN {{table_name_prefix}}_gpu_completion_thread thread USING (utid)
-  WHERE slice.name GLOB 'waiting for GPU completion *'
-  AND dur > 0;
+  WHERE slice.name GLOB 'waiting for GPU completion *' AND
+  dur > 0;
 
 DROP VIEW IF EXISTS {{table_name_prefix}}_hwc_release_slices;
 CREATE VIEW {{table_name_prefix}}_hwc_release_slices AS
@@ -122,5 +122,5 @@ CREATE VIEW {{table_name_prefix}}_hwc_release_slices AS
   FROM slice
   JOIN thread_track ON slice.track_id = thread_track.id
   JOIN {{table_name_prefix}}_hwc_release_thread thread USING (utid)
-  WHERE slice.name GLOB 'waiting for HWC release *'
-  AND dur > 0;
+  WHERE slice.name GLOB 'waiting for HWC release *' AND
+  dur > 0;

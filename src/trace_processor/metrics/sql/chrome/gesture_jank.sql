@@ -110,13 +110,13 @@ CREATE VIEW gesture_update AS
     slice.dur != -1 AND
     NOT COALESCE(
             EXTRACT_ARG(arg_set_id, "chrome_latency_info.is_coalesced"),
-            TRUE)
-    AND slice.arg_set_id IN (
+            TRUE) AND
+    slice.arg_set_id IN (
       SELECT arg_set_id
       FROM args
-      WHERE args.arg_set_id = slice.arg_set_id
-      AND flat_key = 'chrome_latency_info.component_info.component_type'
-      AND string_value = 'COMPONENT_INPUT_EVENT_GPU_SWAP_BUFFER'
+      WHERE args.arg_set_id = slice.arg_set_id AND
+      flat_key = 'chrome_latency_info.component_info.component_type' AND
+      string_value = 'COMPONENT_INPUT_EVENT_GPU_SWAP_BUFFER'
     );
 
 -- Get the "update" events by name ordered by the |{{id_field}}|, and

@@ -51,9 +51,9 @@ SELECT
 FROM
   chrome_tasks
 WHERE
-  chrome_tasks.dur >= {{target_duration_ms}} * 1e6
-  AND chrome_tasks.thread_name = {{thread_name}}
-  AND chrome_tasks.full_name = {{task_name}};
+  chrome_tasks.dur >= {{target_duration_ms}} * 1e6 AND
+  chrome_tasks.thread_name = {{thread_name}} AND
+  chrome_tasks.full_name = {{task_name}};
 
 
 -- Get all frames attached to callsite ids, as frames can be
@@ -160,6 +160,6 @@ SELECT
 FROM
     all_frames JOIN
     chrome_targeted_task ON
-    all_frames.sample_utid = chrome_targeted_task.utid
-    AND all_frames.ts >= chrome_targeted_task.ts
-    AND all_frames.ts <= chrome_targeted_task.ts + chrome_targeted_task.dur;
+    all_frames.sample_utid = chrome_targeted_task.utid AND
+    all_frames.ts >= chrome_targeted_task.ts AND
+    all_frames.ts <= chrome_targeted_task.ts + chrome_targeted_task.dur;
