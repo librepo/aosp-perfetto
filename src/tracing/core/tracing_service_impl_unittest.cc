@@ -103,8 +103,7 @@ MATCHER_P(HasTriggerMode, mode, "") {
 
 class TracingServiceImplTest : public testing::Test {
  public:
-  using DataSourceInstanceState =
-      TracingServiceImpl::DataSourceInstance::DataSourceInstanceState;
+  using DataSourceInstanceState = DataSourceInstance::DataSourceInstanceState;
 
   TracingServiceImplTest() {
     auto shm_factory =
@@ -131,13 +130,13 @@ class TracingServiceImplTest : public testing::Test {
     return svc->GetProducer(producer_id)->uid_;
   }
 
-  TracingServiceImpl::TracingSession* GetTracingSession(TracingSessionID tsid) {
+  TracingSession* GetTracingSession(TracingSessionID tsid) {
     auto* session = svc->GetTracingSession(tsid);
     EXPECT_NE(nullptr, session);
     return session;
   }
 
-  TracingServiceImpl::TracingSession* tracing_session() {
+  TracingSession* tracing_session() {
     return GetTracingSession(GetTracingSessionID());
   }
 
@@ -2253,8 +2252,7 @@ TEST_F(TracingServiceImplTest, OnTracingDisabledWaitsForDataSourceStopAcks) {
   // Wait for at most half of the service timeout, so that this test fails if
   // the service falls back on calling the OnTracingDisabled() because some of
   // the expected acks weren't received.
-  consumer->WaitForTracingDisabled(
-      TracingServiceImpl::kDataSourceStopTimeoutMs / 2);
+  consumer->WaitForTracingDisabled(kDataSourceStopTimeoutMs / 2);
 }
 
 // Creates a tracing session where a second data source

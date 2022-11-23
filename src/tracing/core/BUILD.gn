@@ -73,6 +73,7 @@ source_set("service") {
     "trace_buffer.h",
     "tracing_service_impl.cc",
     "tracing_service_impl.h",
+    "tracing_session.h",
   ]
   if (is_android && perfetto_build_with_android) {
     deps += [

@@ -2300,6 +2300,7 @@ perfetto_filegroup(
         "src/tracing/core/trace_buffer.h",
         "src/tracing/core/tracing_service_impl.cc",
         "src/tracing/core/tracing_service_impl.h",
+        "src/tracing/core/tracing_session.h",
     ],
 )
 
