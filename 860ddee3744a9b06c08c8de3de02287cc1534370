@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a9a391_d59e432c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-11-23T02:27:30Z",
+      "side": 1,
+      "message": "Hm, I could\u0027ve sworn this was supported at some point in time, but based on your reasoning I don\u0027t think it was. LGTM to disallow.",
+      "revId": "860ddee3744a9b06c08c8de3de02287cc1534370",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
