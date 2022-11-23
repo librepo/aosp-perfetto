@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "289f64fd_b9e57394",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-23T11:39:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "40b4131b_e41ba285",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 54
+      },
+      "revId": "1e5048f2d7d83c32561376b97e244082c5ce36d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00a8c393_1ec5d72c",
