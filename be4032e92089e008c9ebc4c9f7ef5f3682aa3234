@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9907f39_e109b8db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-23T12:26:11Z",
+      "side": 1,
+      "message": "nit: Remove, all CLs are changes ;)\n(and more generally the style is not to do type prefixes like:\n[refactor], [feature], [chore] as seen in some projects).\n\nSome folks prefix with the bit of the codebase they are touching:\n\n`ui: Make data warning icon more visible`\n`traced: Fix foo with bar`\netc\n\nbut that is optional.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "be4032e92089e008c9ebc4c9f7ef5f3682aa3234",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a7e979eb_93887c2b",
@@ -14,6 +37,156 @@
       "writtenOn": "2022-11-22T17:58:40Z",
       "side": 1,
       "message": "Please take a look at my changes\nThanks",
+      "revId": "be4032e92089e008c9ebc4c9f7ef5f3682aa3234",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc893ab_2264665e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-23T12:26:11Z",
+      "side": 1,
+      "message": "Hey :)\n\nThanks for looking into this :)\nCan I ask what the background of the change is? I know that sometimes people miss the data warning ...but I think this is maybe too much the other way, I can see people getting annoyed.",
+      "revId": "be4032e92089e008c9ebc4c9f7ef5f3682aa3234",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51890645_8a461a24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-23T12:26:11Z",
+      "side": 1,
+      "message": "Thanks! Please mark the change as not \u0027Work in Progress\u0027 that way gerrit will send reviewers emails about it :)",
+      "parentUuid": "a7e979eb_93887c2b",
+      "revId": "be4032e92089e008c9ebc4c9f7ef5f3682aa3234",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63acbbd7_d402e62d",
+        "filename": "ui/src/assets/topbar.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-23T12:26:11Z",
+      "side": 1,
+      "message": "Something here seems to make the area selection off by the width of the error bar.\nI assume this is the same bug as b/161434389 which I need to track down at some point - but it is much more of a problem here since many traces have data errors but only a handful get permalinked.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "be4032e92089e008c9ebc4c9f7ef5f3682aa3234",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19a311ac_87bec8a1",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-23T12:26:11Z",
+      "side": 1,
+      "message": "This makes this global so if you:\n- open a trace with an error\n- dismiss the error\n- open another trace with an error\n\nThen the error message will not show again.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "be4032e92089e008c9ebc4c9f7ef5f3682aa3234",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88d95ca8_1d99a729",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-23T12:26:11Z",
+      "side": 1,
+      "message": "\u0027.error-bar\u0027 (then no need for class: below)",
+      "range": {
+        "startLine": 242,
+        "startChar": 9,
+        "endLine": 242,
+        "endChar": 13
+      },
+      "revId": "be4032e92089e008c9ebc4c9f7ef5f3682aa3234",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef375a22_b7ac55b2",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-23T12:26:11Z",
+      "side": 1,
+      "message": "button.close-error-bar (then no need for class below)",
+      "range": {
+        "startLine": 247,
+        "startChar": 11,
+        "endLine": 247,
+        "endChar": 17
+      },
+      "revId": "be4032e92089e008c9ebc4c9f7ef5f3682aa3234",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06cc879d_1e33de94",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-23T12:26:11Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 264,
+        "startChar": 8,
+        "endLine": 264,
+        "endChar": 13
+      },
       "revId": "be4032e92089e008c9ebc4c9f7ef5f3682aa3234",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
