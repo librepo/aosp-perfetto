@@ -41,14 +41,16 @@ struct FtraceSetupErrors;
 // State held by the muxer per data source, used to parse ftrace according to
 // that data source's config.
 struct FtraceDataSourceConfig {
-  FtraceDataSourceConfig(EventFilter _event_filter,
-                         EventFilter _syscall_filter,
-                         CompactSchedConfig _compact_sched,
-                         base::Optional<FtracePrintFilterConfig> _print_filter,
-                         std::vector<std::string> _atrace_apps,
-                         std::vector<std::string> _atrace_categories,
-                         bool _symbolize_ksyms,
-                         bool _preserve_ftrace_buffer)
+  FtraceDataSourceConfig(
+      EventFilter _event_filter,
+      EventFilter _syscall_filter,
+      CompactSchedConfig _compact_sched,
+      base::Optional<FtracePrintFilterConfig> _print_filter,
+      std::vector<std::string> _atrace_apps,
+      std::vector<std::string> _atrace_categories,
+      bool _symbolize_ksyms,
+      bool _preserve_ftrace_buffer,
+      base::FlatSet<int64_t> _syscalls_returning_fd = base::FlatSet<int64_t>())
       : event_filter(std::move(_event_filter)),
         syscall_filter(std::move(_syscall_filter)),
         compact_sched(_compact_sched),
@@ -56,8 +58,8 @@ struct FtraceDataSourceConfig {
         atrace_apps(std::move(_atrace_apps)),
         atrace_categories(std::move(_atrace_categories)),
         symbolize_ksyms(_symbolize_ksyms),
-        preserve_ftrace_buffer(_preserve_ftrace_buffer) {}
-
+        preserve_ftrace_buffer(_preserve_ftrace_buffer),
+        syscalls_returning_fd(std::move(_syscalls_returning_fd)) {}
   // The event filter allows to quickly check if a certain ftrace event with id
   // x is enabled for this data source.
   EventFilter event_filter;
@@ -82,6 +84,9 @@ struct FtraceDataSourceConfig {
 
   // Does not clear previous traces.
   const bool preserve_ftrace_buffer;
+
+  // List of syscalls monitored to return a new filedescriptor upon success
+  base::FlatSet<int64_t> syscalls_returning_fd;
 };
 
 // Ftrace is a bunch of globally modifiable persistent state.
@@ -159,6 +164,9 @@ class FtraceConfigMuxer {
   const std::set<size_t>& GetSyscallFilterForTesting() const {
     return current_state_.syscall_filter;
   }
+
+  static base::FlatSet<int64_t> GetSyscallsReturningFds(
+      const SyscallTable& syscalls);
 
  private:
   static bool StartAtrace(const std::vector<std::string>& apps,

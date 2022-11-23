@@ -109,6 +109,15 @@ void PERFETTO_NO_INLINE InsertEvent(const char* group,
   dst->insert(GroupAndName(group, name));
 }
 
+// Helper to insert a syscall id if found in the table
+void InsertSyscallId(const SyscallTable& table,
+                     const char* syscall,
+                     base::FlatSet<int64_t>* set) {
+  auto syscall_id = table.GetByName(syscall);
+  if (syscall_id)
+    set->insert(static_cast<int64_t>(*syscall_id));
+}
+
 }  // namespace
 
 std::set<GroupAndName> FtraceConfigMuxer::GetFtraceEvents(
@@ -462,6 +471,18 @@ std::set<GroupAndName> FtraceConfigMuxer::GetFtraceEvents(
   return events;
 }
 
+base::FlatSet<int64_t> FtraceConfigMuxer::GetSyscallsReturningFds(
+    const SyscallTable& syscalls) {
+  base::FlatSet<int64_t> call_ids;
+  InsertSyscallId(syscalls, "sys_open", &call_ids);
+  InsertSyscallId(syscalls, "sys_openat", &call_ids);
+  InsertSyscallId(syscalls, "sys_socket", &call_ids);
+  InsertSyscallId(syscalls, "sys_dup", &call_ids);
+  InsertSyscallId(syscalls, "sys_dup2", &call_ids);
+  InsertSyscallId(syscalls, "sys_dup3", &call_ids);
+  return call_ids;
+}
+
 bool FtraceConfigMuxer::FilterHasGroup(const EventFilter& filter,
                                        const std::string& group) {
   const std::vector<const Event*>* events = table_->GetEventsByGroup(group);
@@ -712,7 +733,8 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request,
                             compact_sched, std::move(ftrace_print_filter),
                             std::move(apps), std::move(categories),
                             request.symbolize_ksyms(),
-                            request.preserve_ftrace_buffer()));
+                            request.preserve_ftrace_buffer(),
+                            GetSyscallsReturningFds(syscalls_)));
   return id;
 }
 
