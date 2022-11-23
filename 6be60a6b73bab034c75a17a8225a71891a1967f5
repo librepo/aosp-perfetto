@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c613ea3_3e27037f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-23T18:38:49Z",
+      "side": 1,
+      "message": "PTAL. Long but boring change. I promise I didn\u0027t change any of the logic while cut-ting/pasting, it\u0027s mainly scoping renaming.",
+      "revId": "6be60a6b73bab034c75a17a8225a71891a1967f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
