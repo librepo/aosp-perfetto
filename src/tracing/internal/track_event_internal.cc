@@ -293,27 +293,34 @@ bool TrackEventInternal::IsCategoryEnabled(
   // First try exact matches, then pattern matches.
   const std::array<MatchType, 2> match_types = {
       {MatchType::kExact, MatchType::kPattern}};
+
+  // 1. Enabled categories.
   for (auto match_type : match_types) {
-    // 1. Enabled categories.
     if (NameMatchesPatternList(config.enabled_categories(), category.name,
                                match_type)) {
       return true;
     }
+  }
 
-    // 2. Enabled tags.
+  // 2. Enabled tags.
+  for (auto match_type : match_types) {
     if (has_matching_tag([&](const char* tag) {
           return NameMatchesPatternList(config.enabled_tags(), tag, match_type);
         })) {
       return true;
     }
+  }
 
-    // 3. Disabled categories.
+  // 3. Disabled categories.
+  for (auto match_type : match_types) {
     if (NameMatchesPatternList(config.disabled_categories(), category.name,
                                match_type)) {
       return false;
     }
+  }
 
-    // 4. Disabled tags.
+  // 4. Disabled tags.
+  for (auto match_type : match_types) {
     if (has_matching_tag([&](const char* tag) {
           if (config.disabled_tags_size()) {
             return NameMatchesPatternList(config.disabled_tags(), tag,
