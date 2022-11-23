@@ -25,3 +25,7 @@
 "debug.debug4.key2","debug.debug4.key2[0]",20,"[NULL]"
 "debug.debug4.key2","debug.debug4.key2[1]",21,"[NULL]"
 "legacy_event.passthrough_utid","legacy_event.passthrough_utid",1,"[NULL]"
+"event.category","event.category","[NULL]","cat"
+"event.name","event.name","[NULL]","name1"
+"event.category","event.category","[NULL]","cat"
+"event.name","event.name","[NULL]","[NULL]"

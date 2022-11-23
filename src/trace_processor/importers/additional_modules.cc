@@ -36,6 +36,8 @@ void RegisterAdditionalModules(TraceProcessorContext* context) {
   context->modules.emplace_back(new StatsdModule(context));
   if (context->config.analyze_trace_proto_content) {
     context->modules.emplace_back(new ContentAnalyzerModule(context));
+    context->track_analyzer =
+        static_cast<TrackEventAnalyzerModule*>(context->modules.back().get());
   }
 
   // Ftrace module is special, because it has one extra method for parsing

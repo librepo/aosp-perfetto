@@ -13,7 +13,7 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
-SELECT path, total_size
+SELECT path, total_size, arg_set_id
 FROM experimental_proto_content
 ORDER BY total_size DESC, path
 LIMIT 10;
