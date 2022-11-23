@@ -720,6 +720,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc473f4a_2cc2b98e",
+        "filename": "src/trace_processor/importers/common/args_translation_table_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-23T10:45:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "09d7a456_9f4274ac",
+      "revId": "7e4b5d7a4befc5b86b564eef878dac389f66fc7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97d48582_4260e125",

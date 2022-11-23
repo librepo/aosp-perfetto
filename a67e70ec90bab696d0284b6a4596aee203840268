@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c86dad6d_36e605a1",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-23T10:45:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82d5305a_4876ed3d",
+      "range": {
+        "startLine": 172,
+        "startChar": 26,
+        "endLine": 172,
+        "endChar": 71
+      },
+      "revId": "a67e70ec90bab696d0284b6a4596aee203840268",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f5b1b5a_a85c13df",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-23T10:07:56Z",
       "side": 1,
       "message": "Here and below: an id is just an int, so an `std::move` on it is redundant (and IMO adds unnecessary visual noise).",
+      "range": {
+        "startLine": 20,
+        "startChar": 14,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "a67e70ec90bab696d0284b6a4596aee203840268",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c0a8cc_c9a91d57",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-23T10:45:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f5b1b5a_a85c13df",
       "range": {
         "startLine": 20,
         "startChar": 14,
