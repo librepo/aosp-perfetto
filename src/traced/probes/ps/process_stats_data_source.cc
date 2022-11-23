@@ -19,6 +19,7 @@
 #include <stdlib.h>
 
 #include <algorithm>
+#include <array>
 #include <utility>
 
 #include "perfetto/base/task_runner.h"
@@ -93,6 +94,7 @@ ProcessStatsDataSource::ProcessStatsDataSource(
   ProcessStatsConfig::Decoder cfg(ds_config.process_stats_config_raw());
   record_thread_names_ = cfg.record_thread_names();
   dump_all_procs_on_start_ = cfg.scan_all_processes_on_start();
+  resolve_process_fds_ = cfg.resolve_process_fds();
 
   enable_on_demand_dumps_ = true;
   for (auto quirk = cfg.quirks(); quirk; ++quirk) {
@@ -196,6 +198,15 @@ void ProcessStatsDataSource::OnRenamePids(const base::FlatSet<int32_t>& pids) {
     seen_pids_.erase(pid);
 }
 
+void ProcessStatsDataSource::OnFds(const base::FlatSet<PidFdPair>& fds) {
+  if (!resolve_process_fds_)
+    return;
+  for (auto& pid_fd : fds) {
+    WriteSingleFd(pid_fd.first, pid_fd.second);
+  }
+  FinalizeCurPacket();
+}
+
 void ProcessStatsDataSource::Flush(FlushRequestID,
                                    std::function<void()> callback) {
   // We shouldn't get this in the middle of WriteAllProcesses() or OnPids().
@@ -218,6 +229,9 @@ void ProcessStatsDataSource::WriteProcessOrThread(int32_t pid) {
     return;
 
   if (!seen_pids_.count(tgid)) {
+    // Collect any process fds before beginning the process tree
+    // so we avoid switching packets between process_tree and process_stats
+    WriteFds(tgid);
     // We need to read the status file if |pid| is non-main thread.
     const std::string& proc_status_tgid =
         (tgid == tid ? proc_status : ReadProcPidFile(tgid, "status"));
@@ -587,6 +601,41 @@ bool ProcessStatsDataSource::WriteMemCounters(int32_t pid,
     }
   }
   return proc_status_has_mem_counters;
+}
+
+void ProcessStatsDataSource::WriteFds(int32_t pid) {
+  if (!resolve_process_fds_) {
+    return;
+  }
+
+  base::StackString<128> path("/proc/%" PRId32 "/fd", pid);
+  base::ScopedDir proc_dir(opendir(path.c_str()));
+  if (!proc_dir) {
+    PERFETTO_DPLOG("Failed to opendir(%s)", path.c_str());
+    return;
+  }
+  while (struct dirent* dir_ent = readdir(*proc_dir)) {
+    if (dir_ent->d_type != DT_LNK)
+      continue;
+    auto fd = base::CStringToUInt64(dir_ent->d_name);
+    if (fd)
+      WriteSingleFd(pid, *fd);
+  }
+}
+
+void ProcessStatsDataSource::WriteSingleFd(int32_t pid, uint64_t fd) {
+  base::StackString<128> proc_fd("/proc/%" PRId32 "/fd/%" PRIu64, pid, fd);
+  std::array<char, 256> path;
+  auto actual = readlink(proc_fd.c_str(), path.data(), path.size());
+  if (actual >= 0) {
+    auto* fd_info = GetOrCreateStats()->add_fds();
+    fd_info->set_pid(pid);
+    fd_info->set_fd(fd);
+    fd_info->set_path(base::StringView(path.data(), static_cast<size_t>(actual))
+                          .ToStdString());
+  } else if (ENOENT != errno) {
+    PERFETTO_DPLOG("Failed to readlink '%s'", proc_fd.c_str());
+  }
 }
 
 uint64_t ProcessStatsDataSource::CacheProcFsScanStartTimestamp() {

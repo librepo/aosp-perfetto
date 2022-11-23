@@ -80,4 +80,11 @@ message ProcessStats {
   // ProcessStats, but doing that is probably gated on
   // a vdso for CLOCK_BOOTTIME.
   optional uint64 collection_end_timestamp = 2;
+
+  message FDInfo {
+    optional int32 pid = 1;
+    optional uint64 fd = 2;
+    optional string path = 3;
+  }
+  repeated FDInfo fds = 3;
 }
