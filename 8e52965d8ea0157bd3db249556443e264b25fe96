@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c432f4d_3ad45388",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-23T10:43:50Z",
+      "side": 1,
+      "message": "Couple of things but otherwise LGTM.",
+      "revId": "8e52965d8ea0157bd3db249556443e264b25fe96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3999fb85_d7b0352f",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-23T10:43:50Z",
+      "side": 1,
+      "message": "I didn\u0027t see any code below validating this. Either we should add some checks or we should not require the path is cpu/metrics.sql instead.",
+      "range": {
+        "startLine": 63,
+        "startChar": 37,
+        "endLine": 64,
+        "endChar": 79
+      },
+      "revId": "8e52965d8ea0157bd3db249556443e264b25fe96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a00ee0_eb5cb776",
+        "filename": "src/trace_processor/sqlite/functions/import.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-23T10:43:50Z",
+      "side": 1,
+      "message": "Still not deduped with below.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "8e52965d8ea0157bd3db249556443e264b25fe96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
