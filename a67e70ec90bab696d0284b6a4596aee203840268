@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d5305a_4876ed3d",
+        "filename": "src/trace_processor/importers/common/args_translation_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-23T10:07:56Z",
+      "side": 1,
+      "message": "Nit: this is the default value (http://cs/android/external/perfetto/src/trace_processor/importers/common/args_tracker.h;l\u003d62;rcl\u003d8248260ae6f2aa02e5228b5a4f4f368fb79fbe5b), so this arg is redundant.",
+      "range": {
+        "startLine": 172,
+        "startChar": 26,
+        "endLine": 172,
+        "endChar": 71
+      },
+      "revId": "a67e70ec90bab696d0284b6a4596aee203840268",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f5b1b5a_a85c13df",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-23T10:07:56Z",
+      "side": 1,
+      "message": "Here and below: an id is just an int, so an `std::move` on it is redundant (and IMO adds unnecessary visual noise).",
+      "range": {
+        "startLine": 20,
+        "startChar": 14,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "a67e70ec90bab696d0284b6a4596aee203840268",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
