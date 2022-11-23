@@ -132,13 +132,17 @@ bool GlobMatcher::Matches(base::StringView in) {
 }
 
 bool GlobMatcher::StartsWithSlow(base::StringView in, const Segment& segment) {
+  // If the segment matches more characters than we have in our string, we
+  // cannot possibly start with it.
+  if (in.size() < segment.matched_chars) {
+    return false;
+  }
+
   base::StringView pattern = segment.pattern;
   for (uint32_t i = 0, p = 0; p < pattern.size(); ++i, ++p) {
-    // We've run out of characters to consume in the input but still have more
-    // to consume in the pattern: |in| cannot possibly start with |pattern|.
-    if (i >= in.size()) {
-      return false;
-    }
+    // The if (in.size() < segment.matched_characters) above should ensure
+    // this always holds.
+    PERFETTO_DCHECK(i < in.size());
 
     char in_c = in.at(i);
     char pattern_c = pattern.at(p);

@@ -99,6 +99,9 @@ class GlobMatcher {
   // Returns whether |input| starts with the pattern in |segment| following
   // glob matching rules.
   bool StartsWith(base::StringView input, const Segment& segment) {
+    if (input.size() < segment.matched_chars) {
+      return base::StringView::npos;
+    }
     if (!contains_char_class_or_question_) {
       return input.StartsWith(segment.pattern);
     }
@@ -108,6 +111,9 @@ class GlobMatcher {
   // Returns whether |input| ends with the pattern in |segment| following
   // glob matching rules.
   bool EndsWith(base::StringView input, const Segment& segment) {
+    if (input.size() < segment.matched_chars) {
+      return base::StringView::npos;
+    }
     if (!contains_char_class_or_question_) {
       return input.EndsWith(segment.pattern);
     }
@@ -120,10 +126,14 @@ class GlobMatcher {
   // following glob matching rules or base::StringView::npos, if no such index
   // exists.
   size_t Find(base::StringView input, const Segment& segment, size_t start) {
+    if (input.size() < segment.matched_chars) {
+      return base::StringView::npos;
+    }
     if (!contains_char_class_or_question_) {
       return input.find(segment.pattern, start);
     }
-    for (uint32_t i = 0; i < input.size(); ++i) {
+    size_t last_matchable_char = input.size() - segment.matched_chars;
+    for (uint32_t i = 0; i < last_matchable_char + 1; ++i) {
       if (StartsWithSlow(input.substr(i), segment)) {
         return i;
       }
