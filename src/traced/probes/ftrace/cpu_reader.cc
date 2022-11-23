@@ -715,6 +715,10 @@ bool CpuReader::ParseEvent(uint16_t ftrace_event_id,
                  info.proto_field_id ==
                  protos::pbzero::FtraceEvent::kSysEnterFieldNumber)) {
     success &= ParseSysEnter(info, start, end, ds_config, nested, metadata);
+  } else if (PERFETTO_UNLIKELY(
+                 info.proto_field_id ==
+                 protos::pbzero::FtraceEvent::kSysExitFieldNumber)) {
+    success &= ParseSysExit(info, start, end, ds_config, nested, metadata);
   } else {  // Parse all other events.
     for (const Field& field : info.fields) {
       success &= ParseField(field, start, end, table, nested, metadata);
@@ -938,6 +942,36 @@ bool CpuReader::ParseSysEnter(const Event& info,
         return false;
       }
     }
+  }
+  return true;
+}  // namespace perfetto
+
+bool CpuReader::ParseSysExit(const Event& info,
+                             const uint8_t* start,
+                             const uint8_t* end,
+                             const FtraceDataSourceConfig* ds_config,
+                             protozero::Message* message,
+                             FtraceMetadata* metadata) {
+  PERFETTO_DCHECK(2 == info.fields.size());
+  //    field:long id;
+  const auto& field_id = info.fields[0];
+  int64_t id;
+  if (!ParseIntArrayField(field_id, 0, 1, start, end, message, &id)) {
+    return false;
+  }
+  //    field:long ret;
+  const auto& field_ret = info.fields[1];
+  int64_t ret;
+  if (!ParseIntArrayField(field_ret, 0, 1, start, end, message, &ret)) {
+    return false;
+  }
+  // for any syscalls which return a new filedescriptor
+  // we mark the fd as potential candidate for scraping
+  // if the call succeeded and is within fd bounds
+  if (ds_config->syscalls_returning_fd.count(id) && ret >= 0 &&
+      ret <= std::numeric_limits<int>::max()) {
+    auto& pid_fds = metadata->fds[metadata->last_seen_common_pid];
+    pid_fds.insert(static_cast<uint64_t>(ret));
   }
   return true;
 }
