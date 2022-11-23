@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2914c1_8aaaa53d",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-23T12:25:26Z",
+      "side": 1,
+      "message": "I think the reason why back then we went for uuid_found_in_trace is because there is an existing if() branch on it in TraceProcessorStorageImpl::Parse which is quite a hotpath and didn\u0027t want to slow that down with indirection layers. So I preserved the same logic.",
+      "parentUuid": "0aa7ec0c_bfaff538",
+      "range": {
+        "startLine": 459,
+        "startChar": 66,
+        "endLine": 460,
+        "endChar": 41
+      },
+      "revId": "0c9ab8e0c21e320ce4cd96f7eeeb18a49c0dc6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60922cdf_f3b71da0",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-11-22T22:25:45Z",
       "side": 1,
       "message": "MaybeEmitUuidAndTraceConfig to reflect the ordering?",
+      "range": {
+        "startLine": 3237,
+        "startChar": 25,
+        "endLine": 3237,
+        "endChar": 52
+      },
+      "revId": "0c9ab8e0c21e320ce4cd96f7eeeb18a49c0dc6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e447b514_7e517c78",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3237,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-23T12:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60922cdf_f3b71da0",
       "range": {
         "startLine": 3237,
         "startChar": 25,
@@ -128,6 +176,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a0e2256_5ab36135",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3896,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-23T12:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d0f3737_9b8b005b",
+      "range": {
+        "startLine": 3890,
+        "startChar": 0,
+        "endLine": 3896,
+        "endChar": 0
+      },
+      "revId": "0c9ab8e0c21e320ce4cd96f7eeeb18a49c0dc6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53dd78f6_d371b693",
@@ -141,6 +213,30 @@
       "writtenOn": "2022-11-23T10:58:02Z",
       "side": 1,
       "message": "Nit: I would just check that protos::gen::TracePacket::has_trace_uuid is true.",
+      "range": {
+        "startLine": 3914,
+        "startChar": 2,
+        "endLine": 3919,
+        "endChar": 76
+      },
+      "revId": "0c9ab8e0c21e320ce4cd96f7eeeb18a49c0dc6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fb4a994_f23fc248",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3919,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-23T12:25:26Z",
+      "side": 1,
+      "message": "Hmm no I could see bugs where we emit it but leave it zero-filled.",
+      "parentUuid": "53dd78f6_d371b693",
       "range": {
         "startLine": 3914,
         "startChar": 2,
