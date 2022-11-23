@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72caf388_0c1eaa71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-23T10:47:25Z",
+      "side": 1,
+      "message": "I need your approval as the owner:) The CL was LGTM by Igor and Tushar",
+      "revId": "e7f018bc125ae41715cdedd0e82fc73b15297765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
