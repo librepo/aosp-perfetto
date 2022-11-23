@@ -16,6 +16,29 @@
       "message": "Ptal.",
       "revId": "d7c85c1111eaf85c44c4fbb0b023b756f3896c02",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0aa2d5_fea6f7d6",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-23T13:35:03Z",
+      "side": 1,
+      "message": "Bit unspecific, should probably mention logs in some way.",
+      "range": {
+        "startLine": 1135,
+        "startChar": 8,
+        "endLine": 1135,
+        "endChar": 17
+      },
+      "revId": "d7c85c1111eaf85c44c4fbb0b023b756f3896c02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
