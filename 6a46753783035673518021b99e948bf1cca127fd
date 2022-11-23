@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf140493_f2767f72",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-23T12:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f3917da_8b92e6ab",
+      "range": {
+        "startLine": 1126,
+        "startChar": 0,
+        "endLine": 1133,
+        "endChar": 4
+      },
+      "revId": "6a46753783035673518021b99e948bf1cca127fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76c3c10a_dde7035b",
@@ -154,6 +178,30 @@
       "side": 1,
       "message": "I changed to trim the string(remove whitespaces at the beginning and end).\n\nFrom what I understand the tag can not have spaces at the beginning or end but can have elsewhere:\n\nhttps://source.corp.google.com/android/external/perfetto/src/trace_processor/importers/android_bugreport/android_log_parser.cc;l\u003d190-202;bpv\u003d0",
       "parentUuid": "b78794e0_929231f0",
+      "range": {
+        "startLine": 65,
+        "startChar": 24,
+        "endLine": 65,
+        "endChar": 34
+      },
+      "revId": "6a46753783035673518021b99e948bf1cca127fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8088299f_214b28d0",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-23T12:01:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "37b9e481_68705bdd",
       "range": {
         "startLine": 65,
         "startChar": 24,
