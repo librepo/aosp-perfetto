@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6395fc58_67a2b560",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-23T13:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "704cf549_1b39f73a",
+      "range": {
+        "startLine": 265,
+        "startChar": 37,
+        "endLine": 265,
+        "endChar": 55
+      },
+      "revId": "79662649283ff888d118fbdd0a171a36fe4f9271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e7a3ccd_c8632840",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-23T10:05:23Z",
       "side": 1,
       "message": "typo: unintended",
+      "range": {
+        "startLine": 526,
+        "startChar": 47,
+        "endLine": 526,
+        "endChar": 56
+      },
+      "revId": "79662649283ff888d118fbdd0a171a36fe4f9271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c46571f_b1acf650",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-23T13:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e7a3ccd_c8632840",
       "range": {
         "startLine": 526,
         "startChar": 47,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e30a50_92827476",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-23T13:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac98e931_73d329d3",
+      "range": {
+        "startLine": 672,
+        "startChar": 14,
+        "endLine": 672,
+        "endChar": 48
+      },
+      "revId": "79662649283ff888d118fbdd0a171a36fe4f9271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0abfe696_17afc21e",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-11-23T10:05:23Z",
       "side": 1,
       "message": "What\u0027s c3, c4, c5?",
+      "range": {
+        "startLine": 1869,
+        "startChar": 42,
+        "endLine": 1869,
+        "endChar": 52
+      },
+      "revId": "79662649283ff888d118fbdd0a171a36fe4f9271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c86984_b495e3a2",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1869,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-23T13:38:07Z",
+      "side": 1,
+      "message": "Uh copy/paste leftover. 😊",
+      "parentUuid": "0abfe696_17afc21e",
       "range": {
         "startLine": 1869,
         "startChar": 42,
