@@ -32,6 +32,8 @@ using BlockDeviceID = decltype(stat::st_dev);
 
 using InodeBlockPair = std::pair<Inode, BlockDeviceID>;
 
+using PidFdPair = std::pair<pid_t, uint64_t>;
+
 // From inode_file_map.pbzero.h
 using InodeFileMap_Entry_Type = int32_t;
 
