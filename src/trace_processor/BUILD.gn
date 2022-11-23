@@ -146,6 +146,8 @@ source_set("storage_minimal") {
     # XXX: is this the correct place
     "importers/proto/statsd_module.cc",
     "importers/proto/statsd_module.h",
+    "importers/proto/track_event_analyzer.cc",
+    "importers/proto/track_event_analyzer.h",
     "importers/proto/track_event_module.cc",
     "importers/proto/track_event_module.h",
     "importers/proto/track_event_parser.cc",
