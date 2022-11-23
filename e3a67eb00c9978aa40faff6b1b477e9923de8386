@@ -403,6 +403,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af719fb5_5fb0c636",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-23T13:47:13Z",
+      "side": 1,
+      "message": "Understood your performance concern.\n\n(Partially) done. I pushed an update to this and another new patchset containing the handlign of sys_exit and storing the fds of interest in metadata. Implementing the scraping will be yet another changeset.",
+      "parentUuid": "8134949d_9fed333c",
+      "range": {
+        "startLine": 721,
+        "startChar": 0,
+        "endLine": 731,
+        "endChar": 3
+      },
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f436935_daed5790",
@@ -511,6 +535,30 @@
       "side": 1,
       "message": "Let\u0027s resolve first the other questions. I agree this is more a consequence on how we handle the above.",
       "parentUuid": "21483034_2ba7c527",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "e3a67eb00c9978aa40faff6b1b477e9923de8386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fe87d76_0b259613",
+        "filename": "src/traced/probes/ftrace/event_info_constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-23T13:47:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "02e86181_51245845",
       "range": {
         "startLine": 52,
         "startChar": 2,
