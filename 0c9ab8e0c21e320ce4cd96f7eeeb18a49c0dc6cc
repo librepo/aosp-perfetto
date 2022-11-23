@@ -79,6 +79,52 @@
       },
       "revId": "0c9ab8e0c21e320ce4cd96f7eeeb18a49c0dc6cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d0f3737_9b8b005b",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3896,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-23T10:58:02Z",
+      "side": 1,
+      "message": "Nit: we want the same packet to have both uuid lsb and msb:\n\n```\nEXPECT_THAT(packets, Contains(Property(\u0026protos::gen::TracePacket::trace_uuid,\n  AllOf(\n    Property(\u0026protos::gen::TraceUuid::lsb, Eq(1))),\n    Property(\u0026protos::gen::TraceUuid::msb, Eq(2))),\n  )\n))\n```",
+      "range": {
+        "startLine": 3890,
+        "startChar": 0,
+        "endLine": 3896,
+        "endChar": 0
+      },
+      "revId": "0c9ab8e0c21e320ce4cd96f7eeeb18a49c0dc6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53dd78f6_d371b693",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3919,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-23T10:58:02Z",
+      "side": 1,
+      "message": "Nit: I would just check that protos::gen::TracePacket::has_trace_uuid is true.",
+      "range": {
+        "startLine": 3914,
+        "startChar": 2,
+        "endLine": 3919,
+        "endChar": 76
+      },
+      "revId": "0c9ab8e0c21e320ce4cd96f7eeeb18a49c0dc6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
