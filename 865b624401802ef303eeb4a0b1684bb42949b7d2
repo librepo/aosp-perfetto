@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b784f892_65702a98",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-23T10:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1ee101b_b6f7e8cf",
+      "range": {
+        "startLine": 58,
+        "startChar": 17,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "865b624401802ef303eeb4a0b1684bb42949b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a20aab03_1b8331d7",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-22T21:44:59Z",
       "side": 1,
       "message": "with the associated path under the module named |module_name|. These modules can be run by using the |IMPORT| SQL function.\n\nThen given an example i.e. for a given module name and path_to_sql map show how the relevant modules can be imported and show some error examples as well.",
+      "range": {
+        "startLine": 58,
+        "startChar": 30,
+        "endLine": 59,
+        "endChar": 9
+      },
+      "revId": "865b624401802ef303eeb4a0b1684bb42949b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84556040_e23d20cf",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-23T10:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a20aab03_1b8331d7",
       "range": {
         "startLine": 58,
         "startChar": 30,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b30e48bd_8689b3bc",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-23T10:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1ed97f8_afa8e726",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "865b624401802ef303eeb4a0b1684bb42949b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db9a134f_d4303fd9",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-11-22T21:44:59Z",
       "side": 1,
       "message": "You can use the return value of `modules.Insert(module, {})` instead of doing another lookup.",
+      "range": {
+        "startLine": 657,
+        "startChar": 64,
+        "endLine": 659,
+        "endChar": 58
+      },
+      "revId": "865b624401802ef303eeb4a0b1684bb42949b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f804ea_21acd692",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-23T10:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db9a134f_d4303fd9",
       "range": {
         "startLine": 657,
         "startChar": 64,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62e92b8b_7bfc4fe1",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-23T10:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09786780_647a8d79",
+      "range": {
+        "startLine": 1133,
+        "startChar": 64,
+        "endLine": 1135,
+        "endChar": 56
+      },
+      "revId": "865b624401802ef303eeb4a0b1684bb42949b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2e5acbd_28fc88ae",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-11-22T21:44:59Z",
       "side": 1,
       "message": "This should happen before the previous if statement and the two can be combined and simplified.",
+      "range": {
+        "startLine": 1447,
+        "startChar": 0,
+        "endLine": 1450,
+        "endChar": 3
+      },
+      "revId": "865b624401802ef303eeb4a0b1684bb42949b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db52bcfe_696372bc",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-23T10:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2e5acbd_28fc88ae",
       "range": {
         "startLine": 1447,
         "startChar": 0,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ec4269_be2f6e28",
+        "filename": "src/trace_processor/util/sql_modules.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-23T10:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10d519c2_a159f424",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "865b624401802ef303eeb4a0b1684bb42949b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90c82dd2_ccebb976",
@@ -192,6 +360,30 @@
       "writtenOn": "2022-11-22T21:44:59Z",
       "side": 1,
       "message": "This can be placed inside the Module struct and just named File now.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "865b624401802ef303eeb4a0b1684bb42949b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dda834b_d16053f8",
+        "filename": "src/trace_processor/util/sql_modules.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-23T10:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90c82dd2_ccebb976",
       "range": {
         "startLine": 34,
         "startChar": 0,
