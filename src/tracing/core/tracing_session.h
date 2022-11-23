@@ -1,0 +1,322 @@
+/*
+ * Copyright (C) 2022 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#ifndef SRC_TRACING_CORE_TRACING_SESSION_H_
+#define SRC_TRACING_CORE_TRACING_SESSION_H_
+
+#include <map>
+#include <memory>
+#include <set>
+#include <vector>
+
+#include "perfetto/base/time.h"
+#include "perfetto/ext/base/circular_queue.h"
+#include "perfetto/ext/base/periodic_task.h"
+#include "perfetto/ext/base/uuid.h"
+#include "perfetto/ext/tracing/core/basic_types.h"
+#include "perfetto/ext/tracing/core/trace_stats.h"
+#include "perfetto/ext/tracing/core/tracing_service.h"
+#include "perfetto/tracing/core/data_source_config.h"
+#include "perfetto/tracing/core/data_source_descriptor.h"
+#include "perfetto/tracing/core/forward_decls.h"
+#include "perfetto/tracing/core/trace_config.h"
+
+// This header contains implementation details of tracing_service_impl.{h, cc}.
+// It is split out purely for readability, not for API or dependency purposes.
+
+namespace protozero {
+class MessageFilter;
+}
+
+namespace perfetto {
+
+class ConsumerEndpointImpl;
+struct DataSourceInstance;
+
+static constexpr uint32_t kDataSourceStopTimeoutMs = 5000;
+
+using ClockSnapshotData =
+    std::vector<std::pair<uint32_t /*clock_id*/, uint64_t /*ts*/>>;
+
+struct PendingFlush {
+  std::set<ProducerID> producers;
+  ConsumerEndpoint::FlushCallback callback;
+  explicit PendingFlush(decltype(callback) cb) : callback(std::move(cb)) {}
+};
+
+// Represents an active data source for a tracing session.
+struct DataSourceInstance {
+  DataSourceInstance(DataSourceInstanceID id,
+                     const DataSourceConfig& cfg,
+                     const std::string& ds_name,
+                     bool notify_on_start,
+                     bool notify_on_stop,
+                     bool handles_incremental_state_invalidation)
+      : instance_id(id),
+        config(cfg),
+        data_source_name(ds_name),
+        will_notify_on_start(notify_on_start),
+        will_notify_on_stop(notify_on_stop),
+        handles_incremental_state_clear(
+            handles_incremental_state_invalidation) {}
+  DataSourceInstance(const DataSourceInstance&) = delete;
+  DataSourceInstance& operator=(const DataSourceInstance&) = delete;
+
+  DataSourceInstanceID instance_id;
+  DataSourceConfig config;
+  std::string data_source_name;
+  bool will_notify_on_start;
+  bool will_notify_on_stop;
+  bool handles_incremental_state_clear;
+
+  enum DataSourceInstanceState {
+    CONFIGURED,
+    STARTING,
+    STARTED,
+    STOPPING,
+    STOPPED
+  };
+  DataSourceInstanceState state = CONFIGURED;
+};
+
+// Holds the state of a tracing session. A tracing session is uniquely bound
+// a specific Consumer. Each Consumer can own one or more sessions.
+class TracingSession {
+ public:
+  enum State { DISABLED = 0, CONFIGURED, STARTED, DISABLING_WAITING_STOP_ACKS };
+
+  TracingSession(TracingSessionID,
+                 ConsumerEndpointImpl*,
+                 const TraceConfig&,
+                 base::TaskRunner*);
+  TracingSession(TracingSession&&) = delete;
+  TracingSession& operator=(TracingSession&&) = delete;
+
+  size_t num_buffers() const { return buffers_index.size(); }
+
+  uint32_t delay_to_next_write_period_ms() const {
+    PERFETTO_DCHECK(write_period_ms > 0);
+    return write_period_ms -
+           static_cast<uint32_t>(base::GetWallTimeMs().count() %
+                                 write_period_ms);
+  }
+
+  uint32_t flush_timeout_ms() {
+    uint32_t timeout_ms = config.flush_timeout_ms();
+    return timeout_ms ? timeout_ms : kDefaultFlushTimeoutMs;
+  }
+
+  uint32_t data_source_stop_timeout_ms() {
+    uint32_t timeout_ms = config.data_source_stop_timeout_ms();
+    return timeout_ms ? timeout_ms : kDataSourceStopTimeoutMs;
+  }
+
+  PacketSequenceID GetPacketSequenceID(ProducerID producer_id,
+                                       WriterID writer_id) {
+    auto key = std::make_pair(producer_id, writer_id);
+    auto it = packet_sequence_ids.find(key);
+    if (it != packet_sequence_ids.end())
+      return it->second;
+    // We shouldn't run out of sequence IDs (producer ID is 16 bit, writer IDs
+    // are limited to 1024).
+    static_assert(kMaxPacketSequenceID > kMaxProducerID * kMaxWriterID,
+                  "PacketSequenceID value space doesn't cover service "
+                  "sequence ID and all producer/writer ID combinations!");
+    PERFETTO_DCHECK(last_packet_sequence_id < kMaxPacketSequenceID);
+    PacketSequenceID sequence_id = ++last_packet_sequence_id;
+    packet_sequence_ids[key] = sequence_id;
+    return sequence_id;
+  }
+
+  DataSourceInstance* GetDataSourceInstance(ProducerID producer_id,
+                                            DataSourceInstanceID instance_id) {
+    for (auto& inst_kv : data_source_instances) {
+      if (inst_kv.first != producer_id ||
+          inst_kv.second.instance_id != instance_id) {
+        continue;
+      }
+      return &inst_kv.second;
+    }
+    return nullptr;
+  }
+
+  bool AllDataSourceInstancesStarted() {
+    return std::all_of(data_source_instances.begin(),
+                       data_source_instances.end(),
+                       [](decltype(data_source_instances)::const_reference x) {
+                         return x.second.state == DataSourceInstance::STARTED;
+                       });
+  }
+
+  bool AllDataSourceInstancesStopped() {
+    return std::all_of(data_source_instances.begin(),
+                       data_source_instances.end(),
+                       [](decltype(data_source_instances)::const_reference x) {
+                         return x.second.state == DataSourceInstance::STOPPED;
+                       });
+  }
+
+  const TracingSessionID id;
+
+  // The consumer that started the session.
+  // Can be nullptr if the consumer detached from the session.
+  ConsumerEndpointImpl* consumer_maybe_null;
+
+  // Unix uid of the consumer. This is valid even after the consumer detaches
+  // and does not change for the entire duration of the session. It is used to
+  // prevent that a consumer re-attaches to a session from a different uid.
+  uid_t const consumer_uid;
+
+  // The list of triggers this session received while alive and the time they
+  // were received at. This is used to insert 'fake' packets back to the
+  // consumer so they can tell when some event happened. The order matches the
+  // order they were received.
+  struct TriggerInfo {
+    uint64_t boot_time_ns;
+    std::string trigger_name;
+    std::string producer_name;
+    uid_t producer_uid;
+  };
+  std::vector<TriggerInfo> received_triggers;
+
+  // The trace config provided by the Consumer when calling
+  // EnableTracing(), plus any updates performed by ChangeTraceConfig.
+  TraceConfig config;
+
+  // List of data source instances that have been enabled on the various
+  // producers for this tracing session.
+  // TODO(rsavitski): at the time of writing, the map structure is unused
+  // (even when the calling code has a key). This is also an opportunity to
+  // consider an alternative data type, e.g. a map of vectors.
+  std::multimap<ProducerID, DataSourceInstance> data_source_instances;
+
+  // For each Flush(N) request, keeps track of the set of producers for which
+  // we are still awaiting a NotifyFlushComplete(N) ack.
+  std::map<FlushRequestID, PendingFlush> pending_flushes;
+
+  // Maps a per-trace-session buffer index into the corresponding global
+  // BufferID (shared namespace amongst all consumers). This vector has as
+  // many entries as |config.buffers_size()|.
+  std::vector<BufferID> buffers_index;
+
+  std::map<std::pair<ProducerID, WriterID>, PacketSequenceID>
+      packet_sequence_ids;
+  PacketSequenceID last_packet_sequence_id = kServicePacketSequenceID;
+
+  // Whether we should emit the trace stats next time we reach EOF while
+  // performing ReadBuffers.
+  bool should_emit_stats = false;
+
+  // Whether we should emit the sync marker the next time ReadBuffers() is
+  // called.
+  bool should_emit_sync_marker = false;
+
+  // Whether we mirrored the trace config back to the trace output yet.
+  bool did_emit_config = false;
+
+  // Whether we put the system info into the trace output yet.
+  bool did_emit_system_info = false;
+
+  // The number of received triggers we've emitted into the trace output.
+  size_t num_triggers_emitted_into_trace = 0;
+
+  // Packets that failed validation of the TrustedPacket.
+  uint64_t invalid_packets = 0;
+
+  // Flush() stats. See comments in trace_stats.proto for more.
+  uint64_t flushes_requested = 0;
+  uint64_t flushes_succeeded = 0;
+  uint64_t flushes_failed = 0;
+
+  // Outcome of the final Flush() done by FlushAndDisableTracing().
+  protos::gen::TraceStats_FinalFlushOutcome final_flush_outcome{};
+
+  // Set to true on the first call to MaybeNotifyAllDataSourcesStarted().
+  bool did_notify_all_data_source_started = false;
+
+  // Stores all lifecycle events of a particular type (i.e. associated with a
+  // single field id in the TracingServiceEvent proto).
+  struct LifecycleEvent {
+    LifecycleEvent(uint32_t f_id, uint32_t m_size = 1)
+        : field_id(f_id), max_size(m_size), timestamps(m_size) {}
+
+    // The field id of the event in the TracingServiceEvent proto.
+    uint32_t field_id;
+
+    // Stores the max size of |timestamps|. Set to 1 by default (in
+    // the constructor) but can be overriden in TraceSession constructor
+    // if a larger size is required.
+    uint32_t max_size;
+
+    // Stores the timestamps emitted for each event type (in nanoseconds).
+    // Emitted into the trace and cleared when the consumer next calls
+    // ReadBuffers.
+    base::CircularQueue<int64_t> timestamps;
+  };
+  std::vector<LifecycleEvent> lifecycle_events;
+
+  // Initial clock snapshot, captured at trace start time (when state goes to
+  // TracingSession::STARTED). Emitted into the trace when the consumer first
+  // calls ReadBuffers().
+  ClockSnapshotData initial_clock_snapshot;
+
+  // Stores clock snapshots to emit into the trace as a ring buffer. This
+  // buffer is populated both periodically and when lifecycle events happen
+  // but only when significant clock drift is detected. Emitted into the trace
+  // and cleared when the consumer next calls ReadBuffers().
+  base::CircularQueue<ClockSnapshotData> clock_snapshot_ring_buffer;
+
+  State state = DISABLED;
+
+  // If the consumer detached the session, this variable defines the key used
+  // for identifying the session later when reattaching.
+  std::string detach_key;
+
+  // This is set when the Consumer calls sets |write_into_file| == true in the
+  // TraceConfig. In this case this represents the file we should stream the
+  // trace packets into, rather than returning it to the consumer via
+  // OnTraceData().
+  base::ScopedFile write_into_file;
+  uint32_t write_period_ms = 0;
+  uint64_t max_file_size_bytes = 0;
+  uint64_t bytes_written_into_file = 0;
+
+  // Set when using SaveTraceForBugreport(). This callback will be called
+  // when the tracing session ends and the data has been saved into the file.
+  std::function<void()> on_disable_callback_for_bugreport;
+  bool seized_for_bugreport = false;
+
+  // Periodic task for snapshotting service events (e.g. clocks, sync markers
+  // etc)
+  base::PeriodicTask snapshot_periodic_task;
+
+  // When non-NULL the packets should be post-processed using the filter.
+  std::unique_ptr<protozero::MessageFilter> trace_filter;
+  uint64_t filter_input_packets = 0;
+  uint64_t filter_input_bytes = 0;
+  uint64_t filter_output_bytes = 0;
+  uint64_t filter_errors = 0;
+
+  // A randomly generated trace identifier. Note that this does NOT always
+  // match the requested TraceConfig.trace_uuid_msb/lsb. Spcifically, it does
+  // until a gap-less snapshot is requested. Each snapshot re-generates the
+  // uuid to avoid emitting two different traces with the same uuid.
+  base::Uuid trace_uuid;
+};
+
+}  // namespace perfetto
+
+#endif  // SRC_TRACING_CORE_TRACING_SESSION_H_

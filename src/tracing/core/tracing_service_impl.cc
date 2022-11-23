@@ -316,7 +316,6 @@ void AppendOwnedSlicesToPacket(std::unique_ptr<uint8_t[]> data,
 #if !PERFETTO_IS_AT_LEAST_CPP17()
 // These constants instead are defined in the header because are used by tests.
 constexpr size_t TracingServiceImpl::kMaxShmSize;
-constexpr uint32_t TracingServiceImpl::kDataSourceStopTimeoutMs;
 constexpr uint8_t TracingServiceImpl::kSyncMarker[];
 #endif
 
@@ -463,8 +462,7 @@ void TracingServiceImpl::DisconnectProducer(ProducerID id) {
   UpdateMemoryGuardrail();
 }
 
-TracingServiceImpl::ProducerEndpointImpl* TracingServiceImpl::GetProducer(
-    ProducerID id) const {
+ProducerEndpointImpl* TracingServiceImpl::GetProducer(ProducerID id) const {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   auto it = producers_.find(id);
   if (it == producers_.end())
@@ -1229,7 +1227,7 @@ base::Status TracingServiceImpl::StartTracing(TracingSessionID tsid) {
 void TracingServiceImpl::StartDataSourceInstance(
     ProducerEndpointImpl* producer,
     TracingSession* tracing_session,
-    TracingServiceImpl::DataSourceInstance* instance) {
+    DataSourceInstance* instance) {
   PERFETTO_DCHECK(instance->state == DataSourceInstance::CONFIGURED);
   if (instance->will_notify_on_start) {
     instance->state = DataSourceInstance::STARTING;
@@ -2622,7 +2620,7 @@ void TracingServiceImpl::UnregisterDataSource(ProducerID producer_id,
       name.c_str(), producer_id);
 }
 
-TracingServiceImpl::DataSourceInstance* TracingServiceImpl::SetupDataSource(
+DataSourceInstance* TracingServiceImpl::SetupDataSource(
     const TraceConfig::DataSource& cfg_data_source,
     const TraceConfig::ProducerConfig& producer_config,
     const RegisteredDataSource& data_source,
@@ -2886,9 +2884,8 @@ void TracingServiceImpl::ApplyChunkPatches(
   }
 }
 
-TracingServiceImpl::TracingSession* TracingServiceImpl::GetDetachedSession(
-    uid_t uid,
-    const std::string& key) {
+TracingSession* TracingServiceImpl::GetDetachedSession(uid_t uid,
+                                                       const std::string& key) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   for (auto& kv : tracing_sessions_) {
     TracingSession* session = &kv.second;
@@ -2900,8 +2897,7 @@ TracingServiceImpl::TracingSession* TracingServiceImpl::GetDetachedSession(
   return nullptr;
 }
 
-TracingServiceImpl::TracingSession* TracingServiceImpl::GetTracingSession(
-    TracingSessionID tsid) {
+TracingSession* TracingServiceImpl::GetTracingSession(TracingSessionID tsid) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   auto it = tsid ? tracing_sessions_.find(tsid) : tracing_sessions_.end();
   if (it == tracing_sessions_.end())
@@ -3027,9 +3023,9 @@ void TracingServiceImpl::MaybeSnapshotClocksIntoRingBuffer(
   // because SnapshotClocks reads this data and computes the drift based on its
   // content. If the clock drift is high enough, it will update the contents of
   // |snapshot| and return true. Otherwise, it will return false.
-  TracingSession::ClockSnapshotData snapshot =
+  ClockSnapshotData snapshot =
       tracing_session->clock_snapshot_ring_buffer.empty()
-          ? TracingSession::ClockSnapshotData()
+          ? ClockSnapshotData()
           : tracing_session->clock_snapshot_ring_buffer.back();
   bool did_update = SnapshotClocks(&snapshot);
   if (did_update) {
@@ -3050,13 +3046,12 @@ void TracingServiceImpl::MaybeSnapshotClocksIntoRingBuffer(
 
 // Returns true when the data in |snapshot_data| is updated with the new state
 // of the clocks and false otherwise.
-bool TracingServiceImpl::SnapshotClocks(
-    TracingSession::ClockSnapshotData* snapshot_data) {
+bool TracingServiceImpl::SnapshotClocks(ClockSnapshotData* snapshot_data) {
   // Minimum drift that justifies replacing a prior clock snapshot that hasn't
   // been emitted into the trace yet (see comment below).
   static constexpr int64_t kSignificantDriftNs = 10 * 1000 * 1000;  // 10 ms
 
-  TracingSession::ClockSnapshotData new_snapshot_data;
+  ClockSnapshotData new_snapshot_data;
 
 #if !PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE) && \
     !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) &&   \
@@ -3140,10 +3135,9 @@ bool TracingServiceImpl::SnapshotClocks(
   return true;
 }
 
-void TracingServiceImpl::EmitClockSnapshot(
-    TracingSession* tracing_session,
-    TracingSession::ClockSnapshotData snapshot_data,
-    std::vector<TracePacket>* packets) {
+void TracingServiceImpl::EmitClockSnapshot(TracingSession* tracing_session,
+                                           ClockSnapshotData snapshot_data,
+                                           std::vector<TracePacket>* packets) {
   PERFETTO_DCHECK(!tracing_session->config.builtin_data_sources()
                        .disable_clock_snapshotting());
 
@@ -3495,27 +3489,25 @@ size_t TracingServiceImpl::PurgeExpiredAndCountTriggerInWindow(
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-// TracingServiceImpl::ConsumerEndpointImpl implementation
+// ConsumerEndpointImpl implementation
 ////////////////////////////////////////////////////////////////////////////////
 
-TracingServiceImpl::ConsumerEndpointImpl::ConsumerEndpointImpl(
-    TracingServiceImpl* service,
-    base::TaskRunner* task_runner,
-    Consumer* consumer,
-    uid_t uid)
+ConsumerEndpointImpl::ConsumerEndpointImpl(TracingServiceImpl* service,
+                                           base::TaskRunner* task_runner,
+                                           Consumer* consumer,
+                                           uid_t uid)
     : task_runner_(task_runner),
       service_(service),
       consumer_(consumer),
       uid_(uid),
       weak_ptr_factory_(this) {}
 
-TracingServiceImpl::ConsumerEndpointImpl::~ConsumerEndpointImpl() {
+ConsumerEndpointImpl::~ConsumerEndpointImpl() {
   service_->DisconnectConsumer(this);
   consumer_->OnDisconnect();
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::NotifyOnTracingDisabled(
-    const std::string& error) {
+void ConsumerEndpointImpl::NotifyOnTracingDisabled(const std::string& error) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
   task_runner_->PostTask([weak_this, error /* deliberate copy */] {
@@ -3524,17 +3516,15 @@ void TracingServiceImpl::ConsumerEndpointImpl::NotifyOnTracingDisabled(
   });
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::EnableTracing(
-    const TraceConfig& cfg,
-    base::ScopedFile fd) {
+void ConsumerEndpointImpl::EnableTracing(const TraceConfig& cfg,
+                                         base::ScopedFile fd) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   auto status = service_->EnableTracing(this, cfg, std::move(fd));
   if (!status.ok())
     NotifyOnTracingDisabled(status.message());
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::ChangeTraceConfig(
-    const TraceConfig& cfg) {
+void ConsumerEndpointImpl::ChangeTraceConfig(const TraceConfig& cfg) {
   if (!tracing_session_id_) {
     PERFETTO_LOG(
         "Consumer called ChangeTraceConfig() but tracing was "
@@ -3544,7 +3534,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::ChangeTraceConfig(
   service_->ChangeTraceConfig(this, cfg);
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::StartTracing() {
+void ConsumerEndpointImpl::StartTracing() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   if (!tracing_session_id_) {
     PERFETTO_LOG("Consumer called StartTracing() but tracing was not active");
@@ -3553,7 +3543,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::StartTracing() {
   service_->StartTracing(tracing_session_id_);
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::DisableTracing() {
+void ConsumerEndpointImpl::DisableTracing() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   if (!tracing_session_id_) {
     PERFETTO_LOG("Consumer called DisableTracing() but tracing was not active");
@@ -3562,7 +3552,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::DisableTracing() {
   service_->DisableTracing(tracing_session_id_);
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::ReadBuffers() {
+void ConsumerEndpointImpl::ReadBuffers() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   if (!tracing_session_id_) {
     PERFETTO_LOG("Consumer called ReadBuffers() but tracing was not active");
@@ -3574,7 +3564,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::ReadBuffers() {
   }
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::FreeBuffers() {
+void ConsumerEndpointImpl::FreeBuffers() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   if (!tracing_session_id_) {
     PERFETTO_LOG("Consumer called FreeBuffers() but tracing was not active");
@@ -3584,8 +3574,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::FreeBuffers() {
   tracing_session_id_ = 0;
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::Flush(uint32_t timeout_ms,
-                                                     FlushCallback callback) {
+void ConsumerEndpointImpl::Flush(uint32_t timeout_ms, FlushCallback callback) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   if (!tracing_session_id_) {
     PERFETTO_LOG("Consumer called Flush() but tracing was not active");
@@ -3594,7 +3583,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::Flush(uint32_t timeout_ms,
   service_->Flush(tracing_session_id_, timeout_ms, callback);
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::Detach(const std::string& key) {
+void ConsumerEndpointImpl::Detach(const std::string& key) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   bool success = service_->DetachConsumer(this, key);
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
@@ -3604,7 +3593,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::Detach(const std::string& key) {
   });
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::Attach(const std::string& key) {
+void ConsumerEndpointImpl::Attach(const std::string& key) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   bool success = service_->AttachConsumer(this, key);
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
@@ -3622,7 +3611,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::Attach(const std::string& key) {
   });
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::GetTraceStats() {
+void ConsumerEndpointImpl::GetTraceStats() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   bool success = false;
   TraceStats stats;
@@ -3638,8 +3627,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::GetTraceStats() {
   });
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::ObserveEvents(
-    uint32_t events_mask) {
+void ConsumerEndpointImpl::ObserveEvents(uint32_t events_mask) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   observable_events_mask_ = events_mask;
   TracingSession* session = service_->GetTracingSession(tracing_session_id_);
@@ -3663,7 +3651,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::ObserveEvents(
   }
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::OnDataSourceInstanceStateChange(
+void ConsumerEndpointImpl::OnDataSourceInstanceStateChange(
     const ProducerEndpointImpl& producer,
     const DataSourceInstance& instance) {
   if (!(observable_events_mask_ &
@@ -3688,7 +3676,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::OnDataSourceInstanceStateChange(
   }
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::OnAllDataSourcesStarted() {
+void ConsumerEndpointImpl::OnAllDataSourcesStarted() {
   if (!(observable_events_mask_ &
         ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED)) {
     return;
@@ -3697,8 +3685,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::OnAllDataSourcesStarted() {
   observable_events->set_all_data_sources_started(true);
 }
 
-ObservableEvents*
-TracingServiceImpl::ConsumerEndpointImpl::AddObservableEvents() {
+ObservableEvents* ConsumerEndpointImpl::AddObservableEvents() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   if (!observable_events_) {
     observable_events_.reset(new ObservableEvents());
@@ -3715,7 +3702,7 @@ TracingServiceImpl::ConsumerEndpointImpl::AddObservableEvents() {
   return observable_events_.get();
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::QueryServiceState(
+void ConsumerEndpointImpl::QueryServiceState(
     QueryServiceStateCallback callback) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   TracingServiceState svc_state;
@@ -3784,7 +3771,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::QueryServiceState(
   callback(/*success=*/true, svc_state);
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::QueryCapabilities(
+void ConsumerEndpointImpl::QueryCapabilities(
     QueryCapabilitiesCallback callback) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   TracingServiceCapabilities caps;
@@ -3798,7 +3785,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::QueryCapabilities(
   callback(caps);
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::SaveTraceForBugreport(
+void ConsumerEndpointImpl::SaveTraceForBugreport(
     SaveTraceForBugreportCallback consumer_callback) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   auto on_complete_callback = [consumer_callback] {
@@ -3818,20 +3805,19 @@ void TracingServiceImpl::ConsumerEndpointImpl::SaveTraceForBugreport(
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-// TracingServiceImpl::ProducerEndpointImpl implementation
+// ProducerEndpointImpl implementation
 ////////////////////////////////////////////////////////////////////////////////
 
-TracingServiceImpl::ProducerEndpointImpl::ProducerEndpointImpl(
-    ProducerID id,
-    uid_t uid,
-    pid_t pid,
-    TracingServiceImpl* service,
-    base::TaskRunner* task_runner,
-    Producer* producer,
-    const std::string& producer_name,
-    const std::string& sdk_version,
-    bool in_process,
-    bool smb_scraping_enabled)
+ProducerEndpointImpl::ProducerEndpointImpl(ProducerID id,
+                                           uid_t uid,
+                                           pid_t pid,
+                                           TracingServiceImpl* service,
+                                           base::TaskRunner* task_runner,
+                                           Producer* producer,
+                                           const std::string& producer_name,
+                                           const std::string& sdk_version,
+                                           bool in_process,
+                                           bool smb_scraping_enabled)
     : id_(id),
       uid_(uid),
       pid_(pid),
@@ -3844,52 +3830,47 @@ TracingServiceImpl::ProducerEndpointImpl::ProducerEndpointImpl(
       smb_scraping_enabled_(smb_scraping_enabled),
       weak_ptr_factory_(this) {}
 
-TracingServiceImpl::ProducerEndpointImpl::~ProducerEndpointImpl() {
+ProducerEndpointImpl::~ProducerEndpointImpl() {
   service_->DisconnectProducer(id_);
   producer_->OnDisconnect();
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::Disconnect() {
+void ProducerEndpointImpl::Disconnect() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   // Disconnection is only supported via destroying the ProducerEndpoint.
   PERFETTO_FATAL("Not supported");
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::RegisterDataSource(
+void ProducerEndpointImpl::RegisterDataSource(
     const DataSourceDescriptor& desc) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   service_->RegisterDataSource(id_, desc);
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::UpdateDataSource(
-    const DataSourceDescriptor& desc) {
+void ProducerEndpointImpl::UpdateDataSource(const DataSourceDescriptor& desc) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   service_->UpdateDataSource(id_, desc);
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::UnregisterDataSource(
-    const std::string& name) {
+void ProducerEndpointImpl::UnregisterDataSource(const std::string& name) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   service_->UnregisterDataSource(id_, name);
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::RegisterTraceWriter(
-    uint32_t writer_id,
-    uint32_t target_buffer) {
+void ProducerEndpointImpl::RegisterTraceWriter(uint32_t writer_id,
+                                               uint32_t target_buffer) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   writers_[static_cast<WriterID>(writer_id)] =
       static_cast<BufferID>(target_buffer);
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::UnregisterTraceWriter(
-    uint32_t writer_id) {
+void ProducerEndpointImpl::UnregisterTraceWriter(uint32_t writer_id) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   writers_.erase(static_cast<WriterID>(writer_id));
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::CommitData(
-    const CommitDataRequest& req_untrusted,
-    CommitDataCallback callback) {
+void ProducerEndpointImpl::CommitData(const CommitDataRequest& req_untrusted,
+                                      CommitDataCallback callback) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
 
   if (metatrace::IsEnabled(metatrace::TAG_TRACE_SERVICE)) {
@@ -3951,7 +3932,7 @@ void TracingServiceImpl::ProducerEndpointImpl::CommitData(
     callback();
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::SetupSharedMemory(
+void ProducerEndpointImpl::SetupSharedMemory(
     std::unique_ptr<SharedMemory> shared_memory,
     size_t page_size_bytes,
     bool provided_by_producer) {
@@ -3976,23 +3957,21 @@ void TracingServiceImpl::ProducerEndpointImpl::SetupSharedMemory(
   service_->UpdateMemoryGuardrail();
 }
 
-SharedMemory* TracingServiceImpl::ProducerEndpointImpl::shared_memory() const {
+SharedMemory* ProducerEndpointImpl::shared_memory() const {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   return shared_memory_.get();
 }
 
-size_t TracingServiceImpl::ProducerEndpointImpl::shared_buffer_page_size_kb()
-    const {
+size_t ProducerEndpointImpl::shared_buffer_page_size_kb() const {
   return shared_buffer_page_size_kb_;
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::ActivateTriggers(
+void ProducerEndpointImpl::ActivateTriggers(
     const std::vector<std::string>& triggers) {
   service_->ActivateTriggers(id_, triggers);
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::StopDataSource(
-    DataSourceInstanceID ds_inst_id) {
+void ProducerEndpointImpl::StopDataSource(DataSourceInstanceID ds_inst_id) {
   // TODO(primiano): When we'll support tearing down the SMB, at this point we
   // should send the Producer a TearDownTracing if all its data sources have
   // been disabled (see b/77532839 and aosp/655179 PS1).
@@ -4004,8 +3983,7 @@ void TracingServiceImpl::ProducerEndpointImpl::StopDataSource(
   });
 }
 
-SharedMemoryArbiter*
-TracingServiceImpl::ProducerEndpointImpl::MaybeSharedMemoryArbiter() {
+SharedMemoryArbiter* ProducerEndpointImpl::MaybeSharedMemoryArbiter() {
   if (!inproc_shmem_arbiter_) {
     PERFETTO_FATAL(
         "The in-process SharedMemoryArbiter can only be used when "
@@ -4017,14 +3995,12 @@ TracingServiceImpl::ProducerEndpointImpl::MaybeSharedMemoryArbiter() {
   return inproc_shmem_arbiter_.get();
 }
 
-bool TracingServiceImpl::ProducerEndpointImpl::IsShmemProvidedByProducer()
-    const {
+bool ProducerEndpointImpl::IsShmemProvidedByProducer() const {
   return is_shmem_provided_by_producer_;
 }
 
 // Can be called on any thread.
-std::unique_ptr<TraceWriter>
-TracingServiceImpl::ProducerEndpointImpl::CreateTraceWriter(
+std::unique_ptr<TraceWriter> ProducerEndpointImpl::CreateTraceWriter(
     BufferID buf_id,
     BufferExhaustedPolicy buffer_exhausted_policy) {
   PERFETTO_DCHECK(MaybeSharedMemoryArbiter());
@@ -4032,14 +4008,13 @@ TracingServiceImpl::ProducerEndpointImpl::CreateTraceWriter(
                                                        buffer_exhausted_policy);
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::NotifyFlushComplete(
-    FlushRequestID id) {
+void ProducerEndpointImpl::NotifyFlushComplete(FlushRequestID id) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   PERFETTO_DCHECK(MaybeSharedMemoryArbiter());
   return MaybeSharedMemoryArbiter()->NotifyFlushComplete(id);
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::OnTracingSetup() {
+void ProducerEndpointImpl::OnTracingSetup() {
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
   task_runner_->PostTask([weak_this] {
     if (weak_this)
@@ -4047,7 +4022,7 @@ void TracingServiceImpl::ProducerEndpointImpl::OnTracingSetup() {
   });
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::Flush(
+void ProducerEndpointImpl::Flush(
     FlushRequestID flush_request_id,
     const std::vector<DataSourceInstanceID>& data_sources) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
@@ -4060,9 +4035,8 @@ void TracingServiceImpl::ProducerEndpointImpl::Flush(
   });
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::SetupDataSource(
-    DataSourceInstanceID ds_id,
-    const DataSourceConfig& config) {
+void ProducerEndpointImpl::SetupDataSource(DataSourceInstanceID ds_id,
+                                           const DataSourceConfig& config) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   allowed_target_buffers_.insert(static_cast<BufferID>(config.target_buffer()));
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
@@ -4072,9 +4046,8 @@ void TracingServiceImpl::ProducerEndpointImpl::SetupDataSource(
   });
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::StartDataSource(
-    DataSourceInstanceID ds_id,
-    const DataSourceConfig& config) {
+void ProducerEndpointImpl::StartDataSource(DataSourceInstanceID ds_id,
+                                           const DataSourceConfig& config) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
   task_runner_->PostTask([weak_this, ds_id, config] {
@@ -4083,19 +4056,19 @@ void TracingServiceImpl::ProducerEndpointImpl::StartDataSource(
   });
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::NotifyDataSourceStarted(
+void ProducerEndpointImpl::NotifyDataSourceStarted(
     DataSourceInstanceID data_source_id) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   service_->NotifyDataSourceStarted(id_, data_source_id);
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::NotifyDataSourceStopped(
+void ProducerEndpointImpl::NotifyDataSourceStopped(
     DataSourceInstanceID data_source_id) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   service_->NotifyDataSourceStopped(id_, data_source_id);
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::OnFreeBuffers(
+void ProducerEndpointImpl::OnFreeBuffers(
     const std::vector<BufferID>& target_buffers) {
   if (allowed_target_buffers_.empty())
     return;
@@ -4103,7 +4076,7 @@ void TracingServiceImpl::ProducerEndpointImpl::OnFreeBuffers(
     allowed_target_buffers_.erase(buffer);
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::ClearIncrementalState(
+void ProducerEndpointImpl::ClearIncrementalState(
     const std::vector<DataSourceInstanceID>& data_sources) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
@@ -4116,20 +4089,18 @@ void TracingServiceImpl::ProducerEndpointImpl::ClearIncrementalState(
   });
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::Sync(
-    std::function<void()> callback) {
+void ProducerEndpointImpl::Sync(std::function<void()> callback) {
   task_runner_->PostTask(callback);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-// TracingServiceImpl::TracingSession implementation
+// TracingSession implementation
 ////////////////////////////////////////////////////////////////////////////////
 
-TracingServiceImpl::TracingSession::TracingSession(
-    TracingSessionID session_id,
-    ConsumerEndpointImpl* consumer,
-    const TraceConfig& new_config,
-    base::TaskRunner* task_runner)
+TracingSession::TracingSession(TracingSessionID session_id,
+                               ConsumerEndpointImpl* consumer,
+                               const TraceConfig& new_config,
+                               base::TaskRunner* task_runner)
     : id(session_id),
       consumer_maybe_null(consumer),
       consumer_uid(consumer->uid_),
