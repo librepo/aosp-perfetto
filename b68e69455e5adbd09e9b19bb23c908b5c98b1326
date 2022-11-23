@@ -16,6 +16,23 @@
       "message": "PTAnL?",
       "revId": "b68e69455e5adbd09e9b19bb23c908b5c98b1326",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "113c779a_d1b93ab5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-23T18:04:35Z",
+      "side": 1,
+      "message": "LGTM modulo one thing:\n- Since aosp/2312290, diff tests support proto content analysis\n- So let\u0027s add a new diff test that examines the new annotations",
+      "revId": "b68e69455e5adbd09e9b19bb23c908b5c98b1326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
