@@ -50,6 +50,24 @@
       "message": "nit: you are missing some copyright headers above.",
       "revId": "802576ca9f124143544c2d7dcd1bab389536f983",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ad8e02d_f2c46ec2",
+        "filename": "src/trace_processor/importers/common/deobfuscation_mapping_table.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-11-23T11:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39b85072_e482e55c",
+      "revId": "802576ca9f124143544c2d7dcd1bab389536f983",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
