@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9796e96_b16aaba8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-23T10:36:39Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "34b53c9a031f252199191fe1e7b7c5a03e674b60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d7864f_99d0f683",
+        "filename": "src/trace_processor/tables/android_tables.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-23T10:36:39Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 11
+      },
+      "revId": "34b53c9a031f252199191fe1e7b7c5a03e674b60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1cb817d_ee7ade75",
+        "filename": "src/trace_processor/tables/android_tables.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-23T10:36:39Z",
+      "side": 1,
+      "message": "I think this should go inside C() above, so that it\u0027s easier to associate the comment with the column and make sure that each column has a comment without repeating their name.\n\nUnless you have a reason for keeping this separate. If it\u0027s just for keeping the C() lines compact, I would not worry too much about that.",
+      "range": {
+        "startLine": 45,
+        "startChar": 18,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "34b53c9a031f252199191fe1e7b7c5a03e674b60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
