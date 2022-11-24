@@ -141,6 +141,21 @@ void ProcessTracker::UpdateThreadNameByUtid(UniqueTid utid,
   }
 }
 
+void ProcessTracker::RegisterFd(uint32_t pid, uint64_t fd, StringId path) {
+  tables::FiledescriptorTable::Row row;
+  row.fd = static_cast<int64_t>(fd);
+  row.path = path;
+  auto* upid = pids_.Find(pid);
+  if (upid) {
+    row.upid = *upid;
+  } else {
+    PERFETTO_DLOG("Process %" PRIu32 " not known", pid);
+  }
+
+  auto* fd_table = context_->storage->mutable_filedescriptor_table();
+  fd_table->Insert(row);
+}
+
 bool ProcessTracker::IsThreadAlive(UniqueTid utid) {
   auto* threads = context_->storage->mutable_thread_table();
   auto* processes = context_->storage->mutable_process_table();

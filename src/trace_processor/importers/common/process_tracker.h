@@ -89,6 +89,9 @@ class ProcessTracker {
                                       StringId thread_name_id,
                                       ThreadNamePriority priority);
 
+  // Registers the fd with the process and notes the path
+  virtual void RegisterFd(uint32_t pid, uint64_t fd, StringId path);
+
   // Called when a thread is seen the process tree. Retrieves the matching utid
   // for the tid and the matching upid for the tgid and stores both.
   // Virtual for testing.
