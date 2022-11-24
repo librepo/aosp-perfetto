@@ -25,7 +25,7 @@ FROM (
     SELECT ts, value, LAG(value) OVER (ORDER BY ts) as lag_value
     FROM counter c JOIN counter_track t
       ON t.id = c.track_id
-    WHERE t.type = 'counter_track'
-      AND name = '{{counter_name}}'
+    WHERE t.type = 'counter_track' AND
+      name = '{{counter_name}}'
 )
 WHERE value != lag_value OR lag_value IS NULL;

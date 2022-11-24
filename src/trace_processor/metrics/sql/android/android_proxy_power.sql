@@ -65,9 +65,9 @@ SELECT
   power AS power_ma
 FROM cpu_freq_view
 JOIN power_profile ON (
-  power_profile.device = (SELECT name FROM device)
-  AND power_profile.cpu = cpu_freq_view.cpu
-  AND power_profile.freq = cpu_freq_view.freq_khz
+  power_profile.device = (SELECT name FROM device) AND
+  power_profile.cpu = cpu_freq_view.cpu AND
+  power_profile.freq = cpu_freq_view.freq_khz
 );
 
 -- utid = 0 is a reserved value used to mark sched slices where CPU was idle.

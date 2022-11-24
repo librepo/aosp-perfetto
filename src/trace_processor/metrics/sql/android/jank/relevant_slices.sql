@@ -61,11 +61,11 @@ FROM android_jank_cuj cuj
 JOIN slice
   ON slice.ts + slice.dur >= cuj.ts AND slice.ts <= cuj.ts_end
 JOIN android_jank_cuj_main_thread main_thread
-  ON cuj.cuj_id = main_thread.cuj_id
-  AND main_thread.track_id = slice.track_id
+  ON cuj.cuj_id = main_thread.cuj_id AND
+  main_thread.track_id = slice.track_id
 WHERE
-  slice.name GLOB 'Choreographer#doFrame*'
-  AND slice.dur > 0;
+  slice.name GLOB 'Choreographer#doFrame*' AND
+  slice.dur > 0;
 
 
 -- Store render thread DrawFrames by matching in the vsync IDs extracted from
@@ -84,9 +84,9 @@ FROM android_jank_cuj_do_frame_slice do_frame
 JOIN android_jank_cuj_render_thread render_thread USING (cuj_id)
 JOIN slice
   ON slice.track_id = render_thread.track_id
-WHERE slice.name GLOB 'DrawFrame*'
-AND VSYNC_FROM_NAME(slice.name) = do_frame.vsync
-AND slice.dur > 0;
+WHERE slice.name GLOB 'DrawFrame*' AND
+VSYNC_FROM_NAME(slice.name) = do_frame.vsync AND
+slice.dur > 0;
 
 -- Find descendants of DrawFrames which contain the GPU completion fence ID that
 -- is used for signaling that the GPU finished drawing.
@@ -113,11 +113,11 @@ SELECT
 FROM android_jank_cuj_gpu_completion_thread gpu_completion_thread
 JOIN slice USING (track_id)
 JOIN android_jank_cuj_gpu_completion_fence fence
-  ON fence.cuj_id = gpu_completion_thread.cuj_id
-  AND fence.fence_idx = GPU_COMPLETION_FENCE_ID_FROM_NAME(slice.name)
+  ON fence.cuj_id = gpu_completion_thread.cuj_id AND
+  fence.fence_idx = GPU_COMPLETION_FENCE_ID_FROM_NAME(slice.name)
 WHERE
-  slice.name GLOB 'waiting for GPU completion *'
-  AND slice.dur > 0;
+  slice.name GLOB 'waiting for GPU completion *' AND
+  slice.dur > 0;
 
 -- Find HWC release slices which indicate when the HWC released the buffer.
 DROP TABLE IF EXISTS android_jank_cuj_hwc_release_slice;
@@ -131,11 +131,11 @@ SELECT
 FROM android_jank_cuj_hwc_release_thread hwc_release_thread
 JOIN slice USING (track_id)
 JOIN android_jank_cuj_gpu_completion_fence fence
-  ON fence.cuj_id = hwc_release_thread.cuj_id
-  AND fence.fence_idx = GPU_COMPLETION_FENCE_ID_FROM_NAME(slice.name)
+  ON fence.cuj_id = hwc_release_thread.cuj_id AND
+  fence.fence_idx = GPU_COMPLETION_FENCE_ID_FROM_NAME(slice.name)
 WHERE
-  slice.name GLOB 'waiting for HWC release *'
-  AND slice.dur > 0;
+  slice.name GLOB 'waiting for HWC release *' AND
+  slice.dur > 0;
 
 -- Match the frame timeline on the app side with the frame timeline on the SF side.
 -- This way we get the vsyncs IDs of SF frames within the CUJ.
@@ -151,8 +151,8 @@ SELECT
   CAST(sf_timeline.name AS INTEGER) AS sf_vsync
 FROM android_jank_cuj_do_frame_slice do_frame
 JOIN actual_frame_timeline_slice app_timeline
-  ON do_frame.upid = app_timeline.upid
-  AND do_frame.vsync = CAST(app_timeline.name AS INTEGER)
+  ON do_frame.upid = app_timeline.upid AND
+  do_frame.vsync = CAST(app_timeline.name AS INTEGER)
 JOIN directly_connected_flow(app_timeline.id) flow
   ON flow.slice_in = app_timeline.id
 JOIN actual_frame_timeline_slice sf_timeline
@@ -234,11 +234,11 @@ SELECT
 FROM android_jank_cuj_sf_gpu_completion_fence fence
 JOIN android_jank_cuj_sf_gpu_completion_thread gpu_completion_thread
 JOIN slice
-  ON slice.track_id = gpu_completion_thread.track_id
-  AND fence.fence_idx = GPU_COMPLETION_FENCE_ID_FROM_NAME(slice.name)
+  ON slice.track_id = gpu_completion_thread.track_id AND
+  fence.fence_idx = GPU_COMPLETION_FENCE_ID_FROM_NAME(slice.name)
 WHERE
-  slice.name GLOB 'waiting for GPU completion *'
-  AND slice.dur > 0;
+  slice.name GLOB 'waiting for GPU completion *' AND
+  slice.dur > 0;
 
 
 -- Find REThreaded::drawLayers on RenderEngine thread.
@@ -269,9 +269,9 @@ SELECT
 FROM compose_surfaces
 JOIN android_jank_cuj_sf_render_engine_thread re_thread
 JOIN slice draw_layers
-  ON draw_layers.track_id = re_thread.track_id
-  AND draw_layers.ts >= compose_surfaces.ts
-  AND draw_layers.ts + draw_layers.dur <= compose_surfaces.ts_end
+  ON draw_layers.track_id = re_thread.track_id AND
+  draw_layers.ts >= compose_surfaces.ts AND
+  draw_layers.ts + draw_layers.dur <= compose_surfaces.ts_end
 WHERE
-  draw_layers.name = 'REThreaded::drawLayers'
-  AND draw_layers.dur > 0;
+  draw_layers.name = 'REThreaded::drawLayers' AND
+  draw_layers.dur > 0;

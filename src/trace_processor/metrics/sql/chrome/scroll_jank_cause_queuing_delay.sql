@@ -451,10 +451,10 @@ CREATE VIEW scroll_jank_cause_queuing_delay_temp AS
     TopLevelName(name, function, file) || COALESCE(
       "-" || descendant_name, "") AS location,
     TopLevelName(name, function, file) || COALESCE(
-      "-" || GetFirstSliceNameOrNull(mojom_name)
-          || COALESCE("(ipc=" || mojom_ipc_hash || ")", ""),
-      "-" || GetFirstSliceNameOrNull(toplevel_name)
-          || COALESCE("(ipc=" || mojom_ipc_hash || ")", ""),
+      "-" || GetFirstSliceNameOrNull(mojom_name) ||
+          COALESCE("(ipc=" || mojom_ipc_hash || ")", ""),
+      "-" || GetFirstSliceNameOrNull(toplevel_name) ||
+          COALESCE("(ipc=" || mojom_ipc_hash || ")", ""),
       "-" || GetJavaSliceSummaryOrNull(java_name),
       UnknownEventOrEmptyString(name, category, descendant_name)
     ) AS restricted_location,

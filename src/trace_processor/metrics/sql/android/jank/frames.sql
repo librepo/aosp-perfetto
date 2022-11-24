@@ -30,9 +30,9 @@ SELECT
   MAX(jank_type GLOB '*App Deadline Missed*') AS app_missed,
   -- We use MAX to check if at least one of the layers jank_type matches the pattern
   MAX(
-    jank_type GLOB '*SurfaceFlinger*'
-    OR jank_type GLOB '*Prediction Error*'
-    OR jank_type GLOB '*Display HAL*') AS sf_missed,
+    jank_type GLOB '*SurfaceFlinger*' OR
+    jank_type GLOB '*Prediction Error*' OR
+    jank_type GLOB '*Display HAL*') AS sf_missed,
   -- We use MIN to check if ALL layers finished on time
   MIN(on_time_finish) AS on_time_finish,
   MAX(timeline.ts + timeline.dur) AS ts_end_actual,
@@ -44,9 +44,9 @@ SELECT
   COALESCE(MAX(expected.dur), 16600000) AS dur_expected
 FROM android_jank_cuj_vsync_boundary boundary
 JOIN actual_timeline_with_vsync timeline
-  ON boundary.upid = timeline.upid
-  AND vsync >= vsync_min
-  AND vsync <= vsync_max
+  ON boundary.upid = timeline.upid AND
+  vsync >= vsync_min AND
+  vsync <= vsync_max
 LEFT JOIN expected_frame_timeline_slice expected
   ON expected.upid = timeline.upid AND expected.name = timeline.name
 GROUP BY cuj_id, vsync;
@@ -113,8 +113,8 @@ SELECT
 FROM android_jank_cuj_sf_main_thread_frame_boundary boundary
 JOIN android_jank_cuj_sf_process sf_process
 JOIN actual_frame_timeline_slice actual_timeline
-  ON actual_timeline.upid = sf_process.upid
-  AND boundary.vsync = CAST(actual_timeline.name AS INTEGER)
+  ON actual_timeline.upid = sf_process.upid AND
+  boundary.vsync = CAST(actual_timeline.name AS INTEGER)
 LEFT JOIN expected_frame_timeline_slice expected_timeline
-  ON expected_timeline.upid = actual_timeline.upid
-  AND expected_timeline.name = actual_timeline.name;
+  ON expected_timeline.upid = actual_timeline.upid AND
+  expected_timeline.name = actual_timeline.name;

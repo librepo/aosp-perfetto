@@ -67,8 +67,8 @@ WITH
       s.id
     FROM {{slice_table_name}} s
     WHERE
-      category = "toplevel"
-      AND name GLOB 'Receive *'
+      category = "toplevel" AND
+      name GLOB 'Receive *'
   ),
   -- Select old-style slices for channel-associated mojo events.
   old_associated_mojo_slices AS (
@@ -79,8 +79,8 @@ WITH
       s.id
     FROM {{slice_table_name}} s
     WHERE
-      category = "mojom"
-      AND name GLOB '*.mojom.*'
+      category = "mojom" AND
+      name GLOB '*.mojom.*'
   ),
   -- Select old-style slices for non-(channel-associated) mojo events.
   old_non_associated_mojo_slices AS (
@@ -243,8 +243,8 @@ WITH
   non_embedded_toplevel_slices AS (
      SELECT * FROM {{slice_table_name}} s
      WHERE
-       category IN ("toplevel", "toplevel,viz")
-       AND (SELECT count() FROM ancestor_slice(s.id) s2
+       category IN ("toplevel", "toplevel,viz") AND
+       (SELECT count() FROM ancestor_slice(s.id) s2
             WHERE s2.category IN ("toplevel", "toplevel.viz")) = 0
   ),
   -- Select slices from "Java" category which do not have another "Java" or
@@ -254,8 +254,8 @@ WITH
     SELECT name as full_name, "java" as task_type, id
     FROM {{slice_table_name}} s
     WHERE
-      category = "Java"
-      AND (SELECT count()
+      category = "Java" AND
+      (SELECT count()
            FROM ancestor_slice(s.id) s2
            WHERE s2.category = "toplevel" or s2.category = "Java") = 0
   ),
@@ -395,5 +395,5 @@ LEFT JOIN chrome_tasks s2 USING (id)
 WHERE
   (SELECT count()
    FROM ancestor_slice(s1.id) s3
-   JOIN chrome_tasks s4 ON s3.id = s4.id) = 0
-  and s2.id IS NULL;
+   JOIN chrome_tasks s4 ON s3.id = s4.id) = 0 and
+  s2.id IS NULL;
