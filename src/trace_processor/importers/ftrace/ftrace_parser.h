@@ -338,6 +338,7 @@ class FtraceParser {
   const StringId cma_nr_test_fail_id_;
   const StringId syscall_ret_id_;
   std::vector<StringId> syscall_arg_name_ids_;
+  std::vector<StringId> syscall_arg_fd_ids_;
 
   struct FtraceMessageStrings {
     // The string id of name of the event field (e.g. sched_switch's id).
