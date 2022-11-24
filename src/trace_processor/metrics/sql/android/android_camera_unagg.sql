@@ -19,15 +19,14 @@ SELECT RUN_METRIC('android/android_camera.sql');
 
 DROP VIEW IF EXISTS android_camera_unagg_output;
 CREATE VIEW android_camera_unagg_output AS
-SELECT
-  AndroidCameraUnaggregatedMetric(
+SELECT ANDROIDCAMERAUNAGGREGATEDMETRIC(
     'gc_rss_and_dma', (
-      SELECT RepeatedField(
-          AndroidCameraUnaggregatedMetric_Value(
-          'ts', ts,
-          'value', CAST(rss_and_dma_val AS real)
-        )
-      )
-      FROM rss_and_dma_all_camera_span
+        SELECT REPEATEDFIELD(
+            ANDROIDCAMERAUNAGGREGATEDMETRIC_VALUE(
+                'ts', ts,
+                'value', CAST(rss_and_dma_val AS real)
+            )
+            )
+        FROM rss_and_dma_all_camera_span
     )
-  );
+    );
