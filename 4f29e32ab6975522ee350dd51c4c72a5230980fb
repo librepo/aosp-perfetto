@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "830d9937_c9f6dfae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-24T09:57:55Z",
+      "side": 1,
+      "message": "Found we need to sort new fds by PID to have a chance of efficiently processing this as part of `ProcessStatsDataSource`.",
+      "revId": "4f29e32ab6975522ee350dd51c4c72a5230980fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
