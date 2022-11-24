@@ -55,9 +55,9 @@ CREATE TABLE webview_browser_slices AS
   ON thread.upid = process.upid
   INNER JOIN thread
   ON thread_track.utid = thread.utid
-  WHERE process.name NOT GLOB '*SandboxedProcessService*'
-  AND process.name NOT GLOB '*chrome*'
-  AND app_name IS NOT NULL;
+  WHERE process.name NOT GLOB '*SandboxedProcessService*' AND
+  process.name NOT GLOB '*chrome*' AND
+  app_name IS NOT NULL;
 
 DROP TABLE IF EXISTS webview_browser_slices_power;
 
@@ -87,8 +87,8 @@ SELECT
   FROM process
   INNER JOIN thread
   ON thread.upid = process.upid
-  WHERE process.name GLOB '*webview*SandboxedProcessService*'
-  AND app_name IS NOT NULL;
+  WHERE process.name GLOB '*webview*SandboxedProcessService*' AND
+  app_name IS NOT NULL;
 
 DROP TABLE IF EXISTS webview_renderer_power_summary;
 
@@ -135,10 +135,10 @@ SELECT
   FROM thread
   JOIN process ON thread.upid = process.upid
   WHERE thread.upid IN
-    (SELECT DISTINCT(webview_browser_slices.upid) FROM webview_browser_slices)
-  AND process.name NOT GLOB '*SandboxedProcessService*'
-  AND process.name NOT GLOB '*chrome*'
-  AND app_name IS NOT NULL;
+    (SELECT DISTINCT(webview_browser_slices.upid) FROM webview_browser_slices) AND
+  process.name NOT GLOB '*SandboxedProcessService*' AND
+  process.name NOT GLOB '*chrome*' AND
+  app_name IS NOT NULL;
 
 DROP TABLE IF EXISTS host_app_power_summary;
 
@@ -175,10 +175,10 @@ DROP TABLE IF EXISTS webview_only_threads;
 CREATE TABLE webview_only_threads AS
 SELECT *
 FROM host_app_threads
-  WHERE name GLOB 'Chrome*' OR name GLOB 'CookieMonster*'
-  OR name GLOB 'CompositorTileWorker*' OR name GLOB 'ThreadPool*ground*'
-  OR NAME GLOB 'ThreadPoolService*' OR  name GLOB 'VizCompositorThread*'
-  OR name IN ('AudioThread', 'DedicatedWorker thread', 'GpuMemoryThread',
+  WHERE name GLOB 'Chrome*' OR name GLOB 'CookieMonster*' OR
+  name GLOB 'CompositorTileWorker*' OR name GLOB 'ThreadPool*ground*' OR
+  NAME GLOB 'ThreadPoolService*' OR  name GLOB 'VizCompositorThread*' OR
+  name IN ('AudioThread', 'DedicatedWorker thread', 'GpuMemoryThread',
   'JavaBridge', 'LevelDBEnv.IDB', 'MemoryInfra', 'NetworkService', 'VizWebView');
 
 DROP TABLE IF EXISTS webview_only_power_summary;
@@ -221,14 +221,14 @@ CREATE TABLE total_app_power_output AS
     host_app_power_big_cores_mas.power_mas AS big_cores_mas,
     host_app_power_bigger_cores_mas.power_mas AS bigger_cores_mas
   FROM host_app_power_summary LEFT JOIN host_app_power_per_core_type AS host_app_power_little_cores_mas
-  ON host_app_power_summary.app_name = host_app_power_little_cores_mas.app_name
-  AND host_app_power_little_cores_mas.core_type = 'little'
+  ON host_app_power_summary.app_name = host_app_power_little_cores_mas.app_name AND
+  host_app_power_little_cores_mas.core_type = 'little'
   LEFT JOIN host_app_power_per_core_type AS host_app_power_big_cores_mas
-  ON host_app_power_summary.app_name = host_app_power_big_cores_mas.app_name
-  AND host_app_power_big_cores_mas.core_type = 'big'
+  ON host_app_power_summary.app_name = host_app_power_big_cores_mas.app_name AND
+  host_app_power_big_cores_mas.core_type = 'big'
   LEFT JOIN host_app_power_per_core_type AS host_app_power_bigger_cores_mas
-  ON host_app_power_summary.app_name = host_app_power_bigger_cores_mas.app_name
-  AND host_app_power_bigger_cores_mas.core_type = 'bigger';
+  ON host_app_power_summary.app_name = host_app_power_bigger_cores_mas.app_name AND
+  host_app_power_bigger_cores_mas.core_type = 'bigger';
 
 DROP TABLE IF EXISTS webview_renderer_power_output;
 
@@ -240,14 +240,14 @@ CREATE TABLE webview_renderer_power_output AS
     webview_renderer_big_power.power_mas AS big_cores_mas,
     webview_renderer_bigger_power.power_mas AS bigger_cores_mas
   FROM webview_renderer_power_summary LEFT JOIN webview_renderer_power_per_core_type AS webview_renderer_little_power
-  ON webview_renderer_power_summary.app_name = webview_renderer_little_power.app_name
-  AND webview_renderer_little_power.core_type = 'little'
+  ON webview_renderer_power_summary.app_name = webview_renderer_little_power.app_name AND
+  webview_renderer_little_power.core_type = 'little'
   LEFT JOIN webview_renderer_power_per_core_type AS webview_renderer_big_power
-  ON webview_renderer_power_summary.app_name = webview_renderer_big_power.app_name
-  AND webview_renderer_big_power.core_type = 'big'
+  ON webview_renderer_power_summary.app_name = webview_renderer_big_power.app_name AND
+  webview_renderer_big_power.core_type = 'big'
   LEFT JOIN webview_renderer_power_per_core_type AS webview_renderer_bigger_power
-  ON webview_renderer_power_summary.app_name = webview_renderer_bigger_power.app_name
-  AND webview_renderer_bigger_power.core_type = 'bigger';
+  ON webview_renderer_power_summary.app_name = webview_renderer_bigger_power.app_name AND
+  webview_renderer_bigger_power.core_type = 'bigger';
 
 DROP TABLE IF EXISTS webview_only_power_output;
 
@@ -259,14 +259,14 @@ CREATE TABLE webview_only_power_output AS
     webview_only_power_big_cores_mas.power_mas AS big_cores_mas,
     webview_only_power_bigger_cores_mas.power_mas AS bigger_cores_mas
   FROM webview_only_power_summary LEFT JOIN webview_only_power_per_core_type AS webview_only_power_little_cores_mas
-  ON webview_only_power_summary.app_name = webview_only_power_little_cores_mas.app_name
-  AND webview_only_power_little_cores_mas.core_type = 'little'
+  ON webview_only_power_summary.app_name = webview_only_power_little_cores_mas.app_name AND
+  webview_only_power_little_cores_mas.core_type = 'little'
   LEFT JOIN webview_only_power_per_core_type AS webview_only_power_big_cores_mas
-  ON webview_only_power_summary.app_name = webview_only_power_big_cores_mas.app_name
-  AND webview_only_power_big_cores_mas.core_type = 'big'
+  ON webview_only_power_summary.app_name = webview_only_power_big_cores_mas.app_name AND
+  webview_only_power_big_cores_mas.core_type = 'big'
   LEFT JOIN webview_only_power_per_core_type AS webview_only_power_bigger_cores_mas
-  ON webview_only_power_summary.app_name = webview_only_power_bigger_cores_mas.app_name
-  AND webview_only_power_bigger_cores_mas.core_type = 'bigger';
+  ON webview_only_power_summary.app_name = webview_only_power_bigger_cores_mas.app_name AND
+  webview_only_power_bigger_cores_mas.core_type = 'bigger';
 
 DROP TABLE IF EXISTS total_device_power;
 

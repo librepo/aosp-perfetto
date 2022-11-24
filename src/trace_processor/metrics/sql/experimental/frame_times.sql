@@ -85,16 +85,16 @@ INSERT INTO DisplayCompositorPresentationEvents
 SELECT ts, FALSE AS exp
 FROM slice
 WHERE
-  name = 'vsync_before'
-  AND NOT EXISTS (SELECT * FROM DisplayCompositorPresentationEvents)
+  name = 'vsync_before' AND
+  NOT EXISTS (SELECT * FROM DisplayCompositorPresentationEvents)
 GROUP BY ts;
 
 INSERT INTO DisplayCompositorPresentationEvents
 SELECT ts, FALSE AS exp
 FROM slice
 WHERE
-  name = 'BenchmarkInstrumentation::DisplayRenderingStats'
-  AND NOT EXISTS (SELECT * FROM DisplayCompositorPresentationEvents)
+  name = 'BenchmarkInstrumentation::DisplayRenderingStats' AND
+  NOT EXISTS (SELECT * FROM DisplayCompositorPresentationEvents)
 GROUP BY ts;
 
 INSERT INTO DisplayCompositorPresentationEvents

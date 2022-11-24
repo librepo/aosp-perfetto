@@ -24,13 +24,13 @@ SELECT
   COUNT(1) AS total_frames,
   SUM(jank_type GLOB '*App Deadline Missed*') AS missed_app_frames,
   SUM(
-    jank_type GLOB '*SurfaceFlinger*'
-    OR jank_type GLOB '*Prediction Error*'
-    OR jank_type GLOB '*Display HAL*') AS missed_sf_frames,
-  SUM(jank_type GLOB '*App Deadline Missed*'
-    OR jank_type GLOB '*SurfaceFlinger*'
-    OR jank_type GLOB '*Prediction Error*'
-    OR jank_type GLOB '*Display HAL*') AS missed_frames,
+    jank_type GLOB '*SurfaceFlinger*' OR
+    jank_type GLOB '*Prediction Error*' OR
+    jank_type GLOB '*Display HAL*') AS missed_sf_frames,
+  SUM(jank_type GLOB '*App Deadline Missed*' OR
+    jank_type GLOB '*SurfaceFlinger*' OR
+    jank_type GLOB '*Prediction Error*' OR
+    jank_type GLOB '*Display HAL*') AS missed_frames,
   CAST(PERCENTILE(dur, 50) AS INTEGER) AS frame_dur_p50,
   CAST(PERCENTILE(dur, 90) AS INTEGER) AS frame_dur_p90,
   CAST(PERCENTILE(dur, 95) AS INTEGER) AS frame_dur_p95,

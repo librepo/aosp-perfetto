@@ -26,8 +26,8 @@ WITH class_info AS (
     RepeatedField(args.string_value) class_names
   FROM args
   JOIN slice
-  ON args.arg_set_id = slice.arg_set_id
-  AND args.flat_key = 'android_view_dump.activity.view.class_name'
+  ON args.arg_set_id = slice.arg_set_id AND
+  args.flat_key = 'android_view_dump.activity.view.class_name'
   JOIN thread_track
   ON slice.track_id = thread_track.id
   JOIN thread

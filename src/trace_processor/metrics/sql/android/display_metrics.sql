@@ -17,8 +17,8 @@ DROP VIEW IF EXISTS same_frame;
 CREATE VIEW same_frame AS
 SELECT COUNT(name) AS total_duplicate_frames
 FROM counters
-WHERE name = 'SAME_FRAME'
-AND value = 1;
+WHERE name = 'SAME_FRAME' AND
+value = 1;
 
 DROP VIEW IF EXISTS duplicate_frames_logged;
 CREATE VIEW duplicate_frames_logged AS
@@ -30,8 +30,8 @@ DROP VIEW IF EXISTS dpu_underrun;
 CREATE VIEW dpu_underrun AS
 SELECT COUNT(name) AS total_dpu_underrun_count
 FROM counters
-WHERE name = 'DPU_UNDERRUN'
-AND value = 1;
+WHERE name = 'DPU_UNDERRUN' AND
+value = 1;
 
 DROP VIEW IF EXISTS non_repeated_panel_fps;
 CREATE VIEW non_repeated_panel_fps AS

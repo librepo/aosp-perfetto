@@ -32,8 +32,8 @@ SELECT
       -- cmdline gets rewritten after fork, if these are still there we must
       -- have seen a racy capture.
     WHEN length(process.name) = 15 AND (
-      process.cmdline in ('zygote', 'zygote64', '<pre-initialized>')
-      OR process.cmdline GLOB '*' || process.name)
+      process.cmdline in ('zygote', 'zygote64', '<pre-initialized>') OR
+      process.cmdline GLOB '*' || process.name)
     THEN process.cmdline
     ELSE process.name
   END AS process_name,
@@ -46,13 +46,13 @@ FROM process
 LEFT JOIN uid_package_count ON process.android_appid = uid_package_count.uid
 LEFT JOIN package_list plist
 ON (
-  process.android_appid = plist.uid
-  AND uid_package_count.uid = plist.uid
-  AND (
+  process.android_appid = plist.uid AND
+  uid_package_count.uid = plist.uid AND
+  (
     -- unique match
-    uid_package_count.cnt = 1
+    uid_package_count.cnt = 1 OR
     -- or process name starts with the package name
-    OR process.name GLOB plist.package_name || '*')
+    process.name GLOB plist.package_name || '*')
   );
 
 DROP VIEW IF EXISTS process_metadata;

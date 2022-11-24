@@ -58,8 +58,8 @@ CREATE VIEW {{prefix}}_flow_event_queuing_delay AS
           'Jank.'
       ELSE
           'NoJank.'
-      END
-      || step || '-to-' || next_step
+      END ||
+      step || '-to-' || next_step
     ELSE
       step
     END AS description,

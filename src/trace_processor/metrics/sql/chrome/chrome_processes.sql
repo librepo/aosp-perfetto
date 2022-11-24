@@ -48,8 +48,8 @@ SELECT DISTINCT p.upid,
   SUBSTR(t.name, 3, LENGTH(t.name) - 6) AS sandbox_type
 FROM all_chrome_processes p
   JOIN all_chrome_threads t ON p.upid = t.upid
-WHERE process_type IN ("Sandboxed", "Privileged")
-  AND t.name GLOB "Cr*Main";
+WHERE process_type IN ("Sandboxed", "Privileged") AND
+  t.name GLOB "Cr*Main";
 
 -- Contains all the chrome processes from process with an extra column,
 -- process_type.

@@ -94,9 +94,9 @@ FROM
     track
     ON slice.track_id = track.id
 WHERE
-    track.name = 'Suspend/Resume Latency'
-    AND (slice.name = 'syscore_resume(0)' OR slice.name = 'timekeeping_freeze(0)')
-    AND dur != -1
+    track.name = 'Suspend/Resume Latency' AND
+    (slice.name = 'syscore_resume(0)' OR slice.name = 'timekeeping_freeze(0)') AND
+    dur != -1
 ;
 
 SELECT RUN_METRIC('android/global_counter_span_view_merged.sql',

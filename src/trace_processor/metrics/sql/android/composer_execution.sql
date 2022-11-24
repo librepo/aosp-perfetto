@@ -37,8 +37,8 @@ SELECT
   LEAD(ts, 2, 0) OVER (PARTITION BY track_id ORDER BY ts) AS second_next_ts,
   LEAD(dur, 2, 0) OVER (PARTITION BY track_id ORDER BY ts) AS second_next_dur
 FROM slice
-WHERE name = 'HwcPresentOrValidateDisplay' OR name = 'HwcValidateDisplay'
-  OR name = 'HwcPresentDisplay' OR name = 'onMessageRefresh' OR name GLOB 'composite *'
+WHERE name = 'HwcPresentOrValidateDisplay' OR name = 'HwcValidateDisplay' OR
+  name = 'HwcPresentDisplay' OR name = 'onMessageRefresh' OR name GLOB 'composite *'
 ORDER BY ts;
 
 DROP VIEW IF EXISTS {{output}};
@@ -55,12 +55,12 @@ SELECT
     ELSE 0
   END AS execution_time_ns,
   CASE
-    WHEN next_name = 'HwcPresentOrValidateDisplay'
-      AND second_next_name = 'HwcPresentDisplay' THEN 'unskipped_validation'
-    WHEN next_name = 'HwcPresentOrValidateDisplay'
-      AND second_next_name != 'HwcPresentDisplay' THEN 'skipped_validation'
-    WHEN next_name = 'HwcValidateDisplay'
-      AND second_next_name = 'HwcPresentDisplay' THEN 'separated_validation'
+    WHEN next_name = 'HwcPresentOrValidateDisplay' AND
+      second_next_name = 'HwcPresentDisplay' THEN 'unskipped_validation'
+    WHEN next_name = 'HwcPresentOrValidateDisplay' AND
+      second_next_name != 'HwcPresentDisplay' THEN 'skipped_validation'
+    WHEN next_name = 'HwcValidateDisplay' AND
+      second_next_name = 'HwcPresentDisplay' THEN 'separated_validation'
     ELSE 'unknown'
   END AS validation_type
 FROM raw_hwc_function_spans

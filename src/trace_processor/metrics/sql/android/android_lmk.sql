@@ -61,9 +61,9 @@ lmks_with_proc_name AS (
     process.name as process_name
   FROM raw_events
   LEFT JOIN process ON
-    process.pid = raw_events.pid
-    AND (raw_events.ts >= process.start_ts OR process.start_ts IS NULL)
-    AND (raw_events.ts < process.end_ts OR process.end_ts IS NULL)
+    process.pid = raw_events.pid AND
+    (raw_events.ts >= process.start_ts OR process.start_ts IS NULL) AND
+    (raw_events.ts < process.end_ts OR process.end_ts IS NULL)
   WHERE raw_events.pid != 0
 )
 SELECT

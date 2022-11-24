@@ -32,11 +32,11 @@ CREATE VIEW mangled_stack_profile_mapping AS
     id,
     name,
     build_id,
-    CASE ((name GLOB '*libmonochrome_64.so'
-         OR name GLOB '*libchrome.so'
-         OR name GLOB '*libmonochrome.so'
-         OR name GLOB '*libwebviewchromium.so'
-         OR name GLOB '*libchromium_android_linker.so'
+    CASE ((name GLOB '*libmonochrome_64.so' OR
+         name GLOB '*libchrome.so' OR
+         name GLOB '*libmonochrome.so' OR
+         name GLOB '*libwebviewchromium.so' OR
+         name GLOB '*libchromium_android_linker.so'
         ) AND length(build_id) >= 40)
       WHEN 0 THEN build_id
       ELSE (
@@ -64,8 +64,8 @@ SELECT UnsymbolizedFrames_Frame(
 FROM stack_profile_frame spf
 JOIN mangled_stack_profile_mapping spm
 ON spf.mapping = spm.id
-WHERE spm.build_id != ''
-AND (spf.symbol_set_id = 0 OR spf.symbol_set_id IS NULL);
+WHERE spm.build_id != '' AND
+(spf.symbol_set_id = 0 OR spf.symbol_set_id IS NULL);
 
 DROP VIEW IF EXISTS unsymbolized_frames_output;
 CREATE VIEW unsymbolized_frames_output AS

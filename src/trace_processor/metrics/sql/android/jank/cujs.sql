@@ -38,11 +38,11 @@ WITH cujs AS (
   JOIN process USING (upid)
   JOIN process_metadata USING (upid)
   WHERE
-    slice.name GLOB 'J<*>'
-    AND (
-      process.name GLOB 'com.google.android*'
-      OR process.name GLOB 'com.android.*')
-    AND dur > 0
+    slice.name GLOB 'J<*>' AND
+    (
+      process.name GLOB 'com.google.android*' OR
+      process.name GLOB 'com.android.*') AND
+    dur > 0
 ),
 -- Slices logged from FrameTracker#markEvent that describe when
 -- the instrumentation was started and the reason the CUJ ended.
@@ -58,10 +58,10 @@ cuj_state_markers AS (
     END AS marker_type
   FROM cujs
   LEFT JOIN slice cuj_state_marker
-    ON cuj_state_marker.ts >= cujs.ts
-    AND cuj_state_marker.ts < cujs.ts_end
+    ON cuj_state_marker.ts >= cujs.ts AND
+    cuj_state_marker.ts < cujs.ts_end AND
     -- e.g. J<CUJ_NAME>#FT#end#0
-    AND cuj_state_marker.name GLOB (cujs.cuj_slice_name || "#FT#*")
+    cuj_state_marker.name GLOB (cujs.cuj_slice_name || "#FT#*")
 )
 SELECT
   cujs.*,
@@ -69,21 +69,21 @@ SELECT
     WHEN EXISTS (
       SELECT 1
       FROM cuj_state_markers csm
-      WHERE csm.cuj_id = cujs.cuj_id
-      AND csm.marker_type = 'cancel')
+      WHERE csm.cuj_id = cujs.cuj_id AND
+      csm.marker_type = 'cancel')
     THEN 'canceled'
     WHEN EXISTS (
       SELECT 1
       FROM cuj_state_markers csm
-      WHERE csm.cuj_id = cujs.cuj_id
-      AND csm.marker_type = 'end')
+      WHERE csm.cuj_id = cujs.cuj_id AND
+      csm.marker_type = 'end')
     THEN 'completed'
   ELSE NULL
   END AS state
 FROM cujs
 WHERE
-  state <> 'canceled'
+  state <> 'canceled' OR
   -- Older builds don't have the state markers so we allow NULL but filter out
   -- CUJs that are <4ms long - assuming CUJ was canceled in that case.
-  OR (state IS NULL AND cujs.dur > 4e6)
+  (state IS NULL AND cujs.dur > 4e6)
 ORDER BY ts ASC;
