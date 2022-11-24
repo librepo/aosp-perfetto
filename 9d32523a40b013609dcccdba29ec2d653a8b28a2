@@ -51,6 +51,23 @@
       "message": "Not really. Was just a question to understand more than anything 😊",
       "revId": "9d32523a40b013609dcccdba29ec2d653a8b28a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57072114_fd0bc856",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-24T11:32:38Z",
+      "side": 1,
+      "message": "@lalitm@google.com, can you take a look at it? Looks good to me",
+      "revId": "9d32523a40b013609dcccdba29ec2d653a8b28a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
