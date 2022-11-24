@@ -46,6 +46,30 @@
       },
       "revId": "c4a15671b30da919f9abbcca19392732c1e26eed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e670368a_9366d276",
+        "filename": "src/trace_processor/metrics/sql/android/jank/slices.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-24T18:41:31Z",
+      "side": 1,
+      "message": "PS4 seems to have reverted a bunch of changes made in PS3 — probably it\u0027s not intentional?",
+      "parentUuid": "8fe0da70_c0139621",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 0
+      },
+      "revId": "c4a15671b30da919f9abbcca19392732c1e26eed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
