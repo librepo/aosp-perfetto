@@ -485,6 +485,10 @@ void SystemProbesParser::ParseProcessStats(int64_t ts, ConstBytes blob) {
         ParseThreadStats(ts, pid, fld.as_bytes());
         continue;
       }
+      if (fld.id() == protos::pbzero::ProcessStats::Process::kFdsFieldNumber) {
+        ParseProcessFds(pid, fld.as_bytes());
+        continue;
+      }
       bool is_counter_field = fld.id() < proc_stats_process_names_.size() &&
                               !proc_stats_process_names_[fld.id()].is_null();
       if (is_counter_field) {
@@ -532,6 +536,13 @@ void SystemProbesParser::ParseThreadStats(int64_t,
   protos::pbzero::ProcessStats::Thread::Decoder stats(blob.data, blob.size);
   context_->process_tracker->UpdateThread(static_cast<uint32_t>(stats.tid()),
                                           pid);
+}
+
+void SystemProbesParser::ParseProcessFds(uint32_t pid, ConstBytes blob) {
+  protos::pbzero::ProcessStats::FDInfo::Decoder fd_info(blob.data, blob.size);
+
+  StringId path_id = context_->storage->InternString(fd_info.path());
+  context_->process_tracker->RegisterFd(pid, fd_info.fd(), path_id);
 }
 
 void SystemProbesParser::ParseSystemInfo(ConstBytes blob) {
