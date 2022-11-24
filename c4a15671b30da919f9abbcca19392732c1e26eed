@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4740ed7_14564af3",
+        "filename": "src/trace_processor/metrics/sql/android/jank/slices.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-24T17:41:18Z",
+      "side": 1,
+      "message": "Hm, I actually find the old style easier to read, especially here.\n\nI wonder if we could go in the other direction and require AND/OR operators to belong to the next line?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 0
+      },
+      "revId": "c4a15671b30da919f9abbcca19392732c1e26eed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
