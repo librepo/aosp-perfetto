@@ -18,6 +18,69 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75348a3a_d12e0e12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-24T16:57:30Z",
+      "side": 1,
+      "message": "Thanks! This is really cool 😊\nLeft some small comments but let me think a bit more about your main question.",
+      "revId": "c1539cec7303d2815079d20ed0890c7c54304a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c359d118_c8f59c51",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-24T16:57:30Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 614,
+        "startChar": 11,
+        "endLine": 614,
+        "endChar": 12
+      },
+      "revId": "c1539cec7303d2815079d20ed0890c7c54304a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f15a09d0_269eeb95",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-24T16:57:30Z",
+      "side": 1,
+      "message": "nit: missing space",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 8
+      },
+      "revId": "c1539cec7303d2815079d20ed0890c7c54304a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2071984f_b0524a93",
@@ -31,6 +94,162 @@
       "writtenOn": "2022-11-24T15:15:32Z",
       "side": 1,
       "message": "This has the downside that we resolve fds for all TIDs, not only processes and as such duplicate quite a bit of information.\n\nTwo ways I could think of to optimize this:\n1. Add a thread to process mapping to `ProcessStatsDataSource` so that we only write fds one for each process\n2. Use interning for all of the path strings so that while we still duplicate the tid to fd mappings we reduce the storage required to do so\n\nThoughts?",
+      "revId": "c1539cec7303d2815079d20ed0890c7c54304a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cad814e_e8c6820a",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-24T16:57:30Z",
+      "side": 1,
+      "message": "Hmm, let me think a bit more about this one.\n\nInterning gets complicated quickly so I would be tempted to avoid it if possible.\n\nA slight twist on 1 would maybe be to maintain a set of TGIDs rather than a map of TGID-\u003eTID as it might be slightly easier to keep up to date and be less memory.\n\nIf I understand correctly we don\u0027t care so much about false-positives (outputting duplicate fds for a thread). We want to avoid it where possible to save trace size but the consumer code will have to handle it in any case since the ftrace scraping path will output fds under the TID a lot. Because of this if you wanted to get really fancy you could have a bloom filter I guess. I don\u0027t think we have one in `base/` though so would be a bit of a pain to add it just for this.\n\nGive me some time to think about it though, maybe there is an easier way.",
+      "parentUuid": "2071984f_b0524a93",
+      "revId": "c1539cec7303d2815079d20ed0890c7c54304a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7601a9b0_08130938",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-24T16:57:30Z",
+      "side": 1,
+      "message": "Here we probably want `PRIu32` I think/hope the kernel does not format large pids as e.g. `/proc/-42/fs`",
+      "range": {
+        "startLine": 618,
+        "startChar": 40,
+        "endLine": 618,
+        "endChar": 46
+      },
+      "revId": "c1539cec7303d2815079d20ed0890c7c54304a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab78c17c_8b01135f",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-24T16:57:30Z",
+      "side": 1,
+      "message": "I think the largest this could be is something like : \"/proc/8589934591/fd\\0\" (22 bytes) so probably 32 bytes for the string size is plenty.",
+      "range": {
+        "startLine": 618,
+        "startChar": 20,
+        "endLine": 618,
+        "endChar": 23
+      },
+      "revId": "c1539cec7303d2815079d20ed0890c7c54304a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "551459e1_ba4ac3f7",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-24T16:57:30Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 635,
+        "startChar": 4,
+        "endLine": 635,
+        "endChar": 5
+      },
+      "revId": "c1539cec7303d2815079d20ed0890c7c54304a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fffb143d_6f814255",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-24T16:57:30Z",
+      "side": 1,
+      "message": "`PRIu32` here also",
+      "range": {
+        "startLine": 639,
+        "startChar": 46,
+        "endLine": 639,
+        "endChar": 47
+      },
+      "revId": "c1539cec7303d2815079d20ed0890c7c54304a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b0e7c0_de55312d",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-24T16:57:30Z",
+      "side": 1,
+      "message": "nit: ssize_t since the type fits",
+      "range": {
+        "startLine": 641,
+        "startChar": 2,
+        "endLine": 641,
+        "endChar": 6
+      },
+      "revId": "c1539cec7303d2815079d20ed0890c7c54304a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b761daf_36ba953f",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-24T16:57:30Z",
+      "side": 1,
+      "message": "I think it shouldn\u0027t be needed to allocate a std::string here.\nProtozero should generate a setter like:\n\n```\nvoid set_path(const char* data, size_t size) { ... }\n```\n\n(I mean probably it ought to also have a setter for StringView, but that\u0027s another story)",
+      "range": {
+        "startLine": 645,
+        "startChar": 22,
+        "endLine": 646,
+        "endChar": 40
+      },
       "revId": "c1539cec7303d2815079d20ed0890c7c54304a0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
