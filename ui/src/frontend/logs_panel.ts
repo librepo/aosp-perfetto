@@ -108,18 +108,29 @@ export class LogPanel extends Panel<{}> {
     const {isStale, total, offset, count} = this.totalRows();
 
     const rows: m.Children = [];
+    console.log('adding headers');
+    rows.push(
+        m(`.row`,
+          m('.cell.row-header', 'Timestamp'),
+          m('.cell.row-header', 'Log level'),
+          m('.cell.row-header', 'Tag'),
+          m('.cell.row-header', 'Process name'),
+          m('.cell.row-header', 'Message'),
+          m('br')));
     if (this.entries) {
       const offset = this.entries.offset;
       const timestamps = this.entries.timestamps;
       const priorities = this.entries.priorities;
       const tags = this.entries.tags;
       const messages = this.entries.messages;
+      const processName = this.entries.processName;
       for (let i = 0; i < this.entries.timestamps.length; i++) {
         const priorityLetter = LOG_PRIORITIES[priorities[i]][0];
         const ts = timestamps[i];
         const prioClass = priorityLetter || '';
         const style = {
-          top: `${(offset + i) * ROW_H}px`,
+          // 1.5 is for the width of the header
+          top: `${(offset + i + 1.5) * ROW_H}px`,
           backgroundColor: this.entries.isHighlighted[i] ? '#D2EFE0' : 'white',
         };
         rows.push(
@@ -134,6 +145,7 @@ export class LogPanel extends Panel<{}> {
                 formatTimestamp(ts / 1e9 - globals.state.traceTime.startSec)),
               m('.cell', priorityLetter || '?'),
               m('.cell', tags[i]),
+              m('.cell', processName[i]),
               m('.cell', messages[i]),
               m('br')));
       }
