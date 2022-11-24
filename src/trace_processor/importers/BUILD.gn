@@ -40,7 +40,6 @@ source_set("importers_full") {
     "ftrace/v4l2_tracker.h",
     "ftrace/virtio_video_tracker.cc",
     "ftrace/virtio_video_tracker.h",
-    "fuchsia/fuchsia_record.cc",
     "fuchsia/fuchsia_trace_parser.cc",
     "fuchsia/fuchsia_trace_parser.h",
     "fuchsia/fuchsia_trace_tokenizer.cc",
