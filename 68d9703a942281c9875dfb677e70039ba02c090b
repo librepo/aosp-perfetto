@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20a77b8_b43bd3d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-24T14:32:03Z",
+      "side": 1,
+      "message": "Awesome! Some comments below.",
+      "revId": "68d9703a942281c9875dfb677e70039ba02c090b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fd404a9_04609a91",
+        "filename": "src/trace_processor/stdlib/android/binder.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-24T14:32:03Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be prefixed with android?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 40
+      },
+      "revId": "68d9703a942281c9875dfb677e70039ba02c090b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a3eea1_9be4e9ef",
+        "filename": "tools/check_sql_module_comments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-24T14:32:03Z",
+      "side": 1,
+      "message": "I\u0027d consider calling this file check_sql_modules as we will be expanding to check more than the comments IMO.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "68d9703a942281c9875dfb677e70039ba02c090b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab3aae3c_b5bf0bb2",
+        "filename": "tools/check_sql_module_comments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-24T14:32:03Z",
+      "side": 1,
+      "message": "IF NOT EXISTS can also be specified - I wonder if we should ban the use of that in stdlib mdoules though.",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 72
+      },
+      "revId": "68d9703a942281c9875dfb677e70039ba02c090b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfa332e3_6420a24b",
+        "filename": "tools/check_sql_module_comments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-24T14:32:03Z",
+      "side": 1,
+      "message": "Should we add a check here that any non internal_ views specify the module name first as well?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "68d9703a942281c9875dfb677e70039ba02c090b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda31231_b017cafa",
+        "filename": "tools/check_sql_module_comments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-24T14:32:03Z",
+      "side": 1,
+      "message": "Skip SQL lines ....",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 75
+      },
+      "revId": "68d9703a942281c9875dfb677e70039ba02c090b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f1cd0b_89d72545",
+        "filename": "tools/check_sql_module_comments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-24T14:32:03Z",
+      "side": 1,
+      "message": "I think we should also check the format of @column descriptions is consistent (i.e. specifies the column name (and and data type?).\n\nAlso it would be cool if we could verify that the columns match the comment but maybe that\u0027s too complicated.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "68d9703a942281c9875dfb677e70039ba02c090b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
