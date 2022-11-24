@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c2dfbf8_7e43c916",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944905
+      },
+      "writtenOn": "2022-11-24T09:38:41Z",
+      "side": 1,
+      "message": "Thanks Anna for the approval. Is there anyone you want me to send this to for owners approval to get this merged?\n\nAlso, can you help me with the process to take these changes live on ui.perfertto.dev ?",
+      "revId": "1102fc22298153ea943a80f7a90650f3669394b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
