@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56762a95_3d0cbccc",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-24T13:46:30Z",
+      "side": 1,
+      "message": "I am totally fine if we start with \"teaching ftrace handling the meaning of arrays of 6 elements\" if that makes it easier :)",
+      "parentUuid": "f099ce33_0af1367d",
+      "range": {
+        "startLine": 854,
+        "startChar": 13,
+        "endLine": 854,
+        "endChar": 53
+      },
+      "revId": "fa90599e7f4d3cd2f71771885eb5ce417ad1bf21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc71b163_60a24ff8",
