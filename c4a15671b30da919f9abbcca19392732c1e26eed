@@ -22,6 +22,30 @@
       },
       "revId": "c4a15671b30da919f9abbcca19392732c1e26eed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe0da70_c0139621",
+        "filename": "src/trace_processor/metrics/sql/android/jank/slices.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-24T18:28:20Z",
+      "side": 1,
+      "message": "Wasn\u0027t convinced but Google Style Guide agrees with you and not going to argue with that 😊",
+      "parentUuid": "f4740ed7_14564af3",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 0
+      },
+      "revId": "c4a15671b30da919f9abbcca19392732c1e26eed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
