@@ -22,6 +22,30 @@
       },
       "revId": "31bf5c4dc91cd6016463f639e45a61373847ac4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff5b6a1_bea067ef",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-24T15:19:47Z",
+      "side": 1,
+      "message": "SQLite string lifetime is heavily context dependent. It depends on how you obtained the string in the first place: some are essentially allocated and you are responsible for clearing them up. Others live as long as you don\u0027t forward the sqlite3_stmt object.\n\nIn this case, given this is quite a low level API which can be called in many contexts, I\u0027d prefer to keep this as const char*.",
+      "parentUuid": "b3806ddd_14418dc7",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 25
+      },
+      "revId": "31bf5c4dc91cd6016463f639e45a61373847ac4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

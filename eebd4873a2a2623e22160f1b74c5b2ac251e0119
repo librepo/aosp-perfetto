@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13dd3c48_80e4f34c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-24T15:19:47Z",
+      "side": 1,
+      "message": "need a re-LGTM. Not sure why as this was a trivial rebase but yeah...",
+      "revId": "eebd4873a2a2623e22160f1b74c5b2ac251e0119",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
