@@ -294,6 +294,15 @@ void CreateBuiltinViews(sqlite3* db) {
                nullptr, nullptr, &error);
   MaybeRegisterError(error);
 
+  sqlite3_exec(db,
+               "CREATE VIEW filedescriptor AS "
+               "SELECT "
+               "id as ufd, "
+               "* "
+               "FROM internal_filedescriptor;",
+               nullptr, nullptr, &error);
+  MaybeRegisterError(error);
+
   // This should be kept in sync with GlobalArgsTracker::AddArgSet.
   sqlite3_exec(db,
                "CREATE VIEW args AS "
@@ -818,6 +827,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   RegisterDbTable(storage->arg_table());
   RegisterDbTable(storage->thread_table());
   RegisterDbTable(storage->process_table());
+  RegisterDbTable(storage->filedescriptor_table());
 
   RegisterDbTable(storage->slice_table());
   RegisterDbTable(storage->flow_table());
