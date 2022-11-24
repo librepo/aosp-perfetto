@@ -253,6 +253,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb13bfa_6960b8f9",
+        "filename": "tools/check_sql_module_comments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-24T18:20:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "71fbb24e_26432267",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 75
+      },
+      "revId": "68d9703a942281c9875dfb677e70039ba02c090b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29f1cd0b_89d72545",
@@ -290,6 +314,30 @@
       "side": 1,
       "message": "wouldn\u0027t it be (tam tam tam) sql parsing?",
       "parentUuid": "29f1cd0b_89d72545",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "68d9703a942281c9875dfb677e70039ba02c090b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c78195c_4cfe4e03",
+        "filename": "tools/check_sql_module_comments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-24T18:20:32Z",
+      "side": 1,
+      "message": "\u003e I think we should also check the format of @column descriptions is consistent (i.e. specifies the column name (and and data type?).\n\nThis part is not SQL parsing - it\u0027s just parsing the format of the comment message.\n\n\u003e Also it would be cool if we could verify that the columns match the comment but maybe that\u0027s too complicated.\n\nThis part is but that\u0027s exactly why I say it\u0027s too complicated 😊",
+      "parentUuid": "8905bc3c_fca15224",
       "range": {
         "startLine": 61,
         "startChar": 0,
