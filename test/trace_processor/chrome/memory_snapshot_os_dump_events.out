@@ -1,4 +1,4 @@
-"upid","pid","name","timestamp","detail_level","private_footprint_kb","peak_resident_set_kb","is_peak_rss_resettable"
+"upid","pid","name","ts","detail_level","private_footprint_kb","peak_resident_set_kb","is_peak_rss_resettable"
 0,0,"[NULL]",111027205123000,"detailed","[NULL]","[NULL]","[NULL]"
 1,29694,"Browser",111027205123000,"detailed",76656640.000000,479354880.000000,1
 2,29725,"GPU Process",111027205123000,"detailed",62836736.000000,280952832.000000,1
