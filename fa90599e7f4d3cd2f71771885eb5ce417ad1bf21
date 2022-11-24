@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63474121_67767239",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-24T11:31:49Z",
+      "side": 1,
+      "message": "I really like where this is going, thanks a lot for the work here.\nFew other comments left by looking at this now.",
+      "revId": "fa90599e7f4d3cd2f71771885eb5ce417ad1bf21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ada323_acb5a8ea",
+        "filename": "protos/perfetto/trace/ftrace/raw_syscalls.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-24T11:31:49Z",
+      "side": 1,
+      "message": "out of curiosity, where do thes come from? are these manually edited?\nI don\u0027t see any change to ftrace_proto_gen.\nIf they are manually edited, that\u0027s not going to work for long ,as the next invocation of ftrace_proto_gen will undo this change.\nI think here we need some tweak to ftrace_proto_gen.\nSee also my other comment about arrays.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "fa90599e7f4d3cd2f71771885eb5ce417ad1bf21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f839e634_a2f35b5b",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-24T11:31:49Z",
+      "side": 1,
+      "message": "this is the only thing that is unideal in this CL. \nWe are effectively assuming that \"a ftrace array type gets modelled as a protobuf sequence of fields, with consecutive numbers\". Which is a little bit brittle (see later)\n\nIMHO it would be better if:.\n- the ftrace format -\u003e .proto generator rendered those fields as protobuf arrays\n- so then here we could use field.proto_field_id without increments.\n\n\n* about brittle: imagine the following scenario:\n- On day 0 we ingest a ftrace event like this:\n```\n\tfield:unsigned long args[6];\toffset:16;\tsize:48;\tsigned:0;\n\tfield:long id;\toffset:8;\tsize:8;\tsigned:1; // whatever\n```\n\nso we model it as  6 proto fields of consecutive index [1..6] + the \"whatever field at index 7\".\nNow imagine that the upstream kernel changes and the array has size 8.\nNow we are screwed. We cannot change the index of the \"whatever\" field, as that would break backwards compact. But we cannot then assign consecutive numbers to those fields.",
+      "range": {
+        "startLine": 854,
+        "startChar": 13,
+        "endLine": 854,
+        "endChar": 53
+      },
+      "revId": "fa90599e7f4d3cd2f71771885eb5ce417ad1bf21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc71b163_60a24ff8",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-24T11:31:49Z",
+      "side": 1,
+      "message": "why IntArray? Isn\u0027t this just the syscall argument, which is a plain old signed int? WHy an array?",
+      "range": {
+        "startLine": 923,
+        "startChar": 7,
+        "endLine": 923,
+        "endChar": 25
+      },
+      "revId": "fa90599e7f4d3cd2f71771885eb5ce417ad1bf21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
