@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b69f03b4_000340d2",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-11-24T14:24:32Z",
+      "side": 1,
+      "message": "Could we add a special case for kLegacySlowPrefix patterns here? e.g.\n\n```\n  if (/* if slow prefix category and there\u0027s a disabled_by_default-* pattern\n         in enabled_categories() that enables the category. */) {\n    return true;\n  }\n```\n  \nAnd keep the association with the \"slow\" tag?",
+      "revId": "ac46fa38eca9cafce47dd1b9e3948ce9b3d7c80f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
