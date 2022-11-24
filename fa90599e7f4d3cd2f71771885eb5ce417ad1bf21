@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e79be99_59efa3cd",
+        "filename": "protos/perfetto/trace/ftrace/raw_syscalls.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-24T13:37:21Z",
+      "side": 1,
+      "message": "Duh.",
+      "parentUuid": "24ada323_acb5a8ea",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "fa90599e7f4d3cd2f71771885eb5ce417ad1bf21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f839e634_a2f35b5b",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f099ce33_0af1367d",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-24T13:37:21Z",
+      "side": 1,
+      "message": "Ok so sounds like this comes down to what I lazily had wanted to avoid, namely teaching ftrace handling the meaning of arrays 😂",
+      "parentUuid": "f839e634_a2f35b5b",
+      "range": {
+        "startLine": 854,
+        "startChar": 13,
+        "endLine": 854,
+        "endChar": 53
+      },
+      "revId": "fa90599e7f4d3cd2f71771885eb5ce417ad1bf21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc71b163_60a24ff8",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-11-24T11:31:49Z",
       "side": 1,
       "message": "why IntArray? Isn\u0027t this just the syscall argument, which is a plain old signed int? WHy an array?",
+      "range": {
+        "startLine": 923,
+        "startChar": 7,
+        "endLine": 923,
+        "endChar": 25
+      },
+      "revId": "fa90599e7f4d3cd2f71771885eb5ce417ad1bf21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99067b9b_58968ae3",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-24T13:37:21Z",
+      "side": 1,
+      "message": "It was an attempt to maximize reusability since all fields in an ftrace event could be considered as an array with only a single element.\n\nI wanted to prepare for a way to parse a field with optional extraction of the parsed value for later use (so we can do the discussed interaction to resolve fds):\n* `ParseField` won\u0027t work because it does not provide access to the numeric value\n* Invoking `ReadIntoVarInt\u003cT\u003e` directly would not be ideal either because there is no bounds checking and we need to support multiple sizes.\n\nHence the idea to add the two helpers.",
+      "parentUuid": "dc71b163_60a24ff8",
       "range": {
         "startLine": 923,
         "startChar": 7,
