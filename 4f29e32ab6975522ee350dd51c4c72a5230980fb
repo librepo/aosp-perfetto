@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e58b21b_6ace83be",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-24T14:45:21Z",
+      "side": 1,
+      "message": "See discussion on the other patchset.",
+      "parentUuid": "cdab2af5_2ec2bcd4",
+      "range": {
+        "startLine": 954,
+        "startChar": 7,
+        "endLine": 954,
+        "endChar": 25
+      },
+      "revId": "4f29e32ab6975522ee350dd51c4c72a5230980fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e65bab90_2eed2007",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-11-24T11:38:28Z",
       "side": 1,
       "message": "Q: how are we going to deal with 32 vs 64 bit here? I never remember what happen if the kernel is 64 bit and traced_probes is 32 or viceversa.",
+      "range": {
+        "startLine": 968,
+        "startChar": 9,
+        "endLine": 968,
+        "endChar": 16
+      },
+      "revId": "4f29e32ab6975522ee350dd51c4c72a5230980fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9942dd4e_6c60e93e",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-24T14:45:21Z",
+      "side": 1,
+      "message": "Something our internal hack had not to worry about but of course you are right. What I\u0027d suggest doing to solve this is adding a FlatSet of syscall ids to `CpuReader` which holds syscalls returning an fd upon success. We can then populate this set during startup with the help of `SyscallTable::FromCurrentArch()`.",
+      "parentUuid": "e65bab90_2eed2007",
       "range": {
         "startLine": 968,
         "startChar": 9,
