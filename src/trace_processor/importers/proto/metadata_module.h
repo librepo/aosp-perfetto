@@ -34,7 +34,6 @@ class MetadataModule : public ProtoImporterModule {
   ModuleResult TokenizePacket(
       const protos::pbzero::TracePacket::Decoder& decoder,
       TraceBlobView* packet,
-      int64_t packet_timestamp,
       PacketSequenceState* state,
       uint32_t field_id) override;
 

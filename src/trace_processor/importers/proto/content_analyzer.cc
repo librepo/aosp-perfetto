@@ -44,7 +44,6 @@ ContentAnalyzerModule::ContentAnalyzerModule(TraceProcessorContext* context)
 ModuleResult ContentAnalyzerModule::TokenizePacket(
     const protos::pbzero::TracePacket_Decoder&,
     TraceBlobView* packet,
-    int64_t /*packet_timestamp*/,
     PacketSequenceState*,
     uint32_t /*field_id*/) {
   computer_.Reset(packet->data(), packet->length());

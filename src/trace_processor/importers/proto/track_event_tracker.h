@@ -41,8 +41,7 @@ class TrackEventTracker {
   // time, |pid| will also be resolved to a |upid|.
   void ReserveDescriptorProcessTrack(uint64_t uuid,
                                      StringId name,
-                                     uint32_t pid,
-                                     int64_t timestamp);
+                                     uint32_t pid);
 
   // Associate a TrackDescriptor track identified by the given |uuid| with a
   // thread's |pid| and |tid|. This is called during tokenization. If a
@@ -56,8 +55,7 @@ class TrackEventTracker {
                                     uint64_t parent_uuid,
                                     StringId name,
                                     uint32_t pid,
-                                    uint32_t tid,
-                                    int64_t timestamp);
+                                    uint32_t tid);
 
   // Associate a TrackDescriptor track identified by the given |uuid| with a
   // parent track (usually a process- or thread-associated track). This is
@@ -137,7 +135,6 @@ class TrackEventTracker {
     uint64_t parent_uuid = 0;
     base::Optional<uint32_t> pid;
     base::Optional<uint32_t> tid;
-    int64_t min_timestamp = 0;  // only set if |pid| and/or |tid| is set.
     StringId name = kNullStringId;
 
     // For counter tracks.

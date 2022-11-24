@@ -36,7 +36,6 @@ TranslationTableModule::~TranslationTableModule() = default;
 ModuleResult TranslationTableModule::TokenizePacket(
     const protos::pbzero::TracePacket_Decoder& decoder,
     TraceBlobView* /*packet*/,
-    int64_t /*packet_timestamp*/,
     PacketSequenceState* /*state*/,
     uint32_t field_id) {
   if (field_id != TracePacket::kTranslationTableFieldNumber) {
