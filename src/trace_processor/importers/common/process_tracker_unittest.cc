@@ -48,7 +48,7 @@ class ProcessTrackerTest : public ::testing::Test {
 TEST_F(ProcessTrackerTest, PushProcess) {
   context.process_tracker->SetProcessMetadata(1, base::nullopt, "test",
                                               base::StringView());
-  auto opt_upid = context.process_tracker->UpidForPidForTesting(1);
+  auto opt_upid = context.process_tracker->GetProcessOrNull(1);
   ASSERT_EQ(opt_upid.value_or(-1), 1u);
 }
 
@@ -69,7 +69,7 @@ TEST_F(ProcessTrackerTest, PushTwoProcessEntries_SamePidAndName) {
                                               base::StringView());
   context.process_tracker->SetProcessMetadata(1, base::nullopt, "test",
                                               base::StringView());
-  auto opt_upid = context.process_tracker->UpidForPidForTesting(1);
+  auto opt_upid = context.process_tracker->GetProcessOrNull(1);
   ASSERT_EQ(opt_upid.value_or(-1), 1u);
 }
 
@@ -78,9 +78,9 @@ TEST_F(ProcessTrackerTest, PushTwoProcessEntries_DifferentPid) {
                                               base::StringView());
   context.process_tracker->SetProcessMetadata(3, base::nullopt, "test",
                                               base::StringView());
-  auto opt_upid = context.process_tracker->UpidForPidForTesting(1);
+  auto opt_upid = context.process_tracker->GetProcessOrNull(1);
   ASSERT_EQ(opt_upid.value_or(-1), 1u);
-  opt_upid = context.process_tracker->UpidForPidForTesting(3);
+  opt_upid = context.process_tracker->GetProcessOrNull(3);
   ASSERT_EQ(opt_upid.value_or(-1), 2u);
 }
 
@@ -101,7 +101,7 @@ TEST_F(ProcessTrackerTest, UpdateThreadCreate) {
   auto tid_it = context.process_tracker->UtidsForTidForTesting(12);
   ASSERT_NE(tid_it.first, tid_it.second);
   ASSERT_EQ(context.storage->thread_table().upid()[1].value(), 1u);
-  auto opt_upid = context.process_tracker->UpidForPidForTesting(2);
+  auto opt_upid = context.process_tracker->GetProcessOrNull(2);
   ASSERT_TRUE(opt_upid.has_value());
   ASSERT_EQ(context.storage->process_table().row_count(), 2u);
 }

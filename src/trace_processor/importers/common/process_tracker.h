@@ -148,8 +148,8 @@ class ProcessTracker {
   // Virtual for testing.
   virtual UniquePid GetOrCreateProcess(uint32_t pid);
 
-  // Returns the upid for a given pid.
-  base::Optional<UniquePid> UpidForPidForTesting(uint32_t pid) {
+  // Returns the upid for a given pid or base::nullopt if it doesn't exist.
+  base::Optional<UniquePid> GetProcessOrNull(uint32_t pid) {
     auto it = pids_.Find(pid);
     return it ? base::make_optional(*it) : base::nullopt;
   }
