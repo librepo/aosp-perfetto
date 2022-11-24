@@ -11,13 +11,13 @@ SELECT
   (
     SELECT SUM(cumulative_size)
     FROM experimental_flamegraph
-    WHERE experimental_flamegraph.upid = obj.upid
-      AND experimental_flamegraph.ts = obj.graph_sample_ts
-      AND profile_type = 'graph'
-      AND depth = 0 -- only the roots
+    WHERE experimental_flamegraph.upid = obj.upid AND
+      experimental_flamegraph.ts = obj.graph_sample_ts AND
+      profile_type = 'graph' AND
+      depth = 0 -- only the roots
   ) AS total_flamegraph_size
 FROM
   heap_graph_object AS obj
 WHERE
   obj.reachable != 0
-GROUP BY obj.upid, obj.graph_sample_ts
+GROUP BY obj.upid, obj.graph_sample_ts;

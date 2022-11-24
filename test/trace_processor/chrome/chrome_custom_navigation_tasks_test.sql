@@ -15,12 +15,12 @@
 
 SELECT RUN_METRIC('chrome/chrome_tasks.sql');
 
-SELECT full_name, task_type, count() as count
+SELECT full_name, task_type, count() AS count
 FROM chrome_tasks
-WHERE full_name GLOB 'FrameHost::BeginNavigation*'
-  OR full_name GLOB 'FrameHost::DidCommitProvisionalLoad*'
-  OR full_name GLOB 'FrameHost::DidCommitSameDocumentNavigation*'
-  OR full_name GLOB 'FrameHost::DidStopLoading*'
+WHERE full_name GLOB 'FrameHost::BeginNavigation*' OR
+  full_name GLOB 'FrameHost::DidCommitProvisionalLoad*' OR
+  full_name GLOB 'FrameHost::DidCommitSameDocumentNavigation*' OR
+  full_name GLOB 'FrameHost::DidStopLoading*'
 GROUP BY full_name, task_type
 ORDER BY count DESC
 LIMIT 50;

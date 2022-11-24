@@ -18,5 +18,5 @@ SELECT RUN_METRIC('chrome/chrome_input_to_browser_intervals.sql');
 SELECT
   *
 FROM chrome_input_to_browser_intervals
-WHERE window_start_ts >= 60934320005158
-  AND window_start_ts <= 60934338798158;
+WHERE window_start_ts >= 60934320005158 AND
+  window_start_ts <= 60934338798158;

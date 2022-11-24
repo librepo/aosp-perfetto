@@ -22,8 +22,8 @@ WHERE
     FROM process_counter_track t
     JOIN process p USING (upid)
     WHERE
-      t.name = 'Heap size (KB)'
-      AND p.pid = 1204
+      t.name = 'Heap size (KB)' AND
+      p.pid = 1204
   ) AND
   value != 17952.000000
-LIMIT 20
+LIMIT 20;

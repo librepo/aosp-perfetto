@@ -14,8 +14,7 @@
 -- limitations under the License.
 --
 
-SELECT RUN_METRIC('chrome/chrome_thread_slice.sql')
-   ;
+SELECT RUN_METRIC('chrome/chrome_thread_slice.sql');
 
 SELECT
   EXTRACT_ARG(arg_set_id, 'chrome_latency_info.trace_id') AS trace_id,
