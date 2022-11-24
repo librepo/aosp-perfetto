@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7482f99f_f9b99f6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-24T15:15:32Z",
+      "side": 1,
+      "message": "This works for scraping with one downside mentioned in the inline comment I placed.\n\nFor the trace processor side I am still wondering which way is the best:\n1. Introduce a new table holding tid|fd|path so queries can start to include filedescriptors which would not only limit this to syscalls but also allow other analysis like \"who was using that file\".\n2. For any arguments recorded in syscalls as of I67e8fe55934228a1621b39bf8e32645615dbde10 check if they match onto an fd and note the respective underlying path. Unless we start to maintain which arguments of a syscall are actual fds, this will only be an educated guess at best. It will also have the challenage that fds will only be scraped _after_ they were created so we might see some syscalls for which we have no fds resolved yet.",
+      "revId": "c1539cec7303d2815079d20ed0890c7c54304a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2071984f_b0524a93",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-24T15:15:32Z",
+      "side": 1,
+      "message": "This has the downside that we resolve fds for all TIDs, not only processes and as such duplicate quite a bit of information.\n\nTwo ways I could think of to optimize this:\n1. Add a thread to process mapping to `ProcessStatsDataSource` so that we only write fds one for each process\n2. Use interning for all of the path strings so that while we still duplicate the tid to fd mappings we reduce the storage required to do so\n\nThoughts?",
+      "revId": "c1539cec7303d2815079d20ed0890c7c54304a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
