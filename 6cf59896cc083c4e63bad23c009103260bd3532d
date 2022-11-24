@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "052f77a5_2d31ee6c",
+        "filename": "test/trace_processor/chrome/proto_content.out",
+        "patchSetId": 21
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-11-24T12:42:05Z",
+      "side": 1,
+      "message": "I wonder if it would be better to do a JOIN/EXTRACT_ARG in a test query, and look at the category and event name values instead?\n\nMy concern is that the `arg_set_id` value might be brittle.",
+      "range": {
+        "startLine": 4,
+        "startChar": 39,
+        "endLine": 4,
+        "endChar": 43
+      },
+      "revId": "6cf59896cc083c4e63bad23c009103260bd3532d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
