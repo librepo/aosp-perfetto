@@ -968,10 +968,6 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         ParseTrustyIpcPoll(pid, ts, fld_bytes);
         break;
       }
-      case FtraceEvent::kTrustyIpcPollEndFieldNumber: {
-        ParseTrustyIpcPollEnd(pid, ts, fld_bytes);
-        break;
-      }
       case FtraceEvent::kTrustyIpcTxFieldNumber: {
         ParseTrustyIpcTx(pid, ts, fld_bytes);
         break;
@@ -2705,19 +2701,8 @@ void FtraceParser::ParseTrustyIpcPoll(uint32_t pid,
   base::StackString<256> name("tipc_poll: %s",
                               evt.srv_name().ToStdString().c_str());
   StringId name_generic = context_->storage->InternString(name.string_view());
-  context_->slice_tracker->Begin(timestamp, track, trusty_category_id_,
-                                 name_generic);
-}
-
-void FtraceParser::ParseTrustyIpcPollEnd(uint32_t pid,
-                                         int64_t timestamp,
-                                         protozero::ConstBytes blob) {
-  protos::pbzero::TrustyIpcPollEndFtraceEvent::Decoder evt(blob.data,
-                                                           blob.size);
-
-  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  TrackId track = context_->track_tracker->InternThreadTrack(utid);
-  context_->slice_tracker->End(timestamp, track, trusty_category_id_);
+  context_->slice_tracker->Scoped(timestamp, track, trusty_category_id_,
+                                 name_generic, 0);
 }
 
 void FtraceParser::ParseTrustyIpcTx(uint32_t pid,
