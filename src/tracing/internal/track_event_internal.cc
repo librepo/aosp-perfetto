@@ -282,13 +282,27 @@ bool TrackEventInternal::IsCategoryEnabled(
       if (matcher(tag))
         return true;
     }
-    // Legacy "disabled-by-default" categories automatically get the "slow" tag.
-    if (!strncmp(category.name, kLegacySlowPrefix, strlen(kLegacySlowPrefix)) &&
-        matcher(kSlowTag)) {
-      return true;
-    }
     return false;
   };
+
+  // Legacy "disabled-by-default-*" categories are special. They can be
+  // enabled individually or by a pattern but only when the pattern starts
+  // with "disabled-by-default-" itself. In all other cases they are
+  // disabled.
+  if (!strncmp(category.name, kLegacySlowPrefix, strlen(kLegacySlowPrefix))) {
+    if (NameMatchesPatternList(config.enabled_categories(), category.name,
+                               MatchType::kExact)) {
+      return true;
+    }
+    for (const auto& pattern : config.enabled_categories()) {
+      if (!strncmp(pattern.c_str(), kLegacySlowPrefix,
+                   strlen(kLegacySlowPrefix)) &&
+          NameMatchesPattern(pattern, category.name, MatchType::kPattern)) {
+        return true;
+      }
+    }
+    return false;
+  }
 
   // First try exact matches, then pattern matches.
   const std::array<MatchType, 2> match_types = {
