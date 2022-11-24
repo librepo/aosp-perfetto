@@ -1549,44 +1549,6 @@ perfetto_filegroup(
     ],
 )
 
-# GN target: //src/trace_processor/stdlib/android:android
-perfetto_filegroup(
-    name = "src_trace_processor_stdlib_android_android",
-    srcs = [
-        "src/trace_processor/stdlib/android/binder.sql",
-    ],
-)
-
-# GN target: //src/trace_processor/stdlib/experimental:experimental
-perfetto_filegroup(
-    name = "src_trace_processor_stdlib_experimental_experimental",
-    srcs = [
-        "src/trace_processor/stdlib/experimental/android_broadcast.sql",
-    ],
-)
-
-# GN target: //src/trace_processor/stdlib:gen_amalgamated_stdlib
-perfetto_cc_amalgamated_sql(
-    name = "src_trace_processor_stdlib_gen_amalgamated_stdlib",
-    deps = [
-        ":src_trace_processor_stdlib_android_android",
-        ":src_trace_processor_stdlib_experimental_experimental",
-    ],
-    outs = [
-        "src/trace_processor/stdlib/amalgamated_stdlib.h",
-    ],
-    root_dir = "src/trace_processor/stdlib",
-    namespace = "stdlib",
-)
-
-# GN target: //src/trace_processor/stdlib:stdlib
-perfetto_filegroup(
-    name = "src_trace_processor_stdlib_stdlib",
-    srcs = [
-        "src/trace_processor/stdlib/utils.h",
-    ],
-)
-
 # GN target: //src/trace_processor/storage:storage
 perfetto_filegroup(
     name = "src_trace_processor_storage_storage",
@@ -1726,6 +1688,14 @@ perfetto_filegroup(
     srcs = [
         "src/trace_processor/util/stack_traces_util.cc",
         "src/trace_processor/util/stack_traces_util.h",
+    ],
+)
+
+# GN target: //src/trace_processor/util:stdlib
+perfetto_filegroup(
+    name = "src_trace_processor_util_stdlib",
+    srcs = [
+        "src/trace_processor/util/sql_modules.h",
     ],
 )
 
@@ -4364,7 +4334,6 @@ perfetto_cc_library(
         ":src_trace_processor_sqlite_functions_functions",
         ":src_trace_processor_sqlite_sqlite",
         ":src_trace_processor_sqlite_sqlite_minimal",
-        ":src_trace_processor_stdlib_stdlib",
         ":src_trace_processor_storage_full",
         ":src_trace_processor_storage_minimal",
         ":src_trace_processor_storage_storage",
@@ -4380,6 +4349,7 @@ perfetto_cc_library(
         ":src_trace_processor_util_protozero_to_text",
         ":src_trace_processor_util_sql_argument",
         ":src_trace_processor_util_stack_traces_util",
+        ":src_trace_processor_util_stdlib",
         ":src_trace_processor_util_util",
         ":src_trace_processor_util_zip_reader",
         ":src_trace_processor_views_views",
@@ -4447,7 +4417,6 @@ perfetto_cc_library(
                ":src_trace_processor_metrics_gen_cc_all_chrome_metrics_descriptor",
                ":src_trace_processor_metrics_gen_cc_metrics_descriptor",
                ":src_trace_processor_metrics_sql_gen_amalgamated_sql_metrics",
-               ":src_trace_processor_stdlib_gen_amalgamated_stdlib",
            ] + PERFETTO_CONFIG.deps.jsoncpp +
            PERFETTO_CONFIG.deps.sqlite +
            PERFETTO_CONFIG.deps.sqlite_ext_percentile +
@@ -4495,7 +4464,6 @@ perfetto_cc_binary(
         ":src_trace_processor_sqlite_functions_functions",
         ":src_trace_processor_sqlite_sqlite",
         ":src_trace_processor_sqlite_sqlite_minimal",
-        ":src_trace_processor_stdlib_stdlib",
         ":src_trace_processor_storage_full",
         ":src_trace_processor_storage_minimal",
         ":src_trace_processor_storage_storage",
@@ -4511,6 +4479,7 @@ perfetto_cc_binary(
         ":src_trace_processor_util_protozero_to_text",
         ":src_trace_processor_util_sql_argument",
         ":src_trace_processor_util_stack_traces_util",
+        ":src_trace_processor_util_stdlib",
         ":src_trace_processor_util_util",
         ":src_trace_processor_util_zip_reader",
         ":src_trace_processor_views_views",
@@ -4569,7 +4538,6 @@ perfetto_cc_binary(
                ":src_trace_processor_metrics_gen_cc_all_chrome_metrics_descriptor",
                ":src_trace_processor_metrics_gen_cc_metrics_descriptor",
                ":src_trace_processor_metrics_sql_gen_amalgamated_sql_metrics",
-               ":src_trace_processor_stdlib_gen_amalgamated_stdlib",
            ] + PERFETTO_CONFIG.deps.jsoncpp +
            PERFETTO_CONFIG.deps.linenoise +
            PERFETTO_CONFIG.deps.protobuf_full +
@@ -4681,7 +4649,6 @@ perfetto_cc_binary(
         ":src_trace_processor_sqlite_functions_functions",
         ":src_trace_processor_sqlite_sqlite",
         ":src_trace_processor_sqlite_sqlite_minimal",
-        ":src_trace_processor_stdlib_stdlib",
         ":src_trace_processor_storage_full",
         ":src_trace_processor_storage_minimal",
         ":src_trace_processor_storage_storage",
@@ -4697,6 +4664,7 @@ perfetto_cc_binary(
         ":src_trace_processor_util_protozero_to_text",
         ":src_trace_processor_util_sql_argument",
         ":src_trace_processor_util_stack_traces_util",
+        ":src_trace_processor_util_stdlib",
         ":src_trace_processor_util_util",
         ":src_trace_processor_util_zip_reader",
         ":src_trace_processor_views_views",
@@ -4755,7 +4723,6 @@ perfetto_cc_binary(
                ":src_trace_processor_metrics_gen_cc_all_chrome_metrics_descriptor",
                ":src_trace_processor_metrics_gen_cc_metrics_descriptor",
                ":src_trace_processor_metrics_sql_gen_amalgamated_sql_metrics",
-               ":src_trace_processor_stdlib_gen_amalgamated_stdlib",
                ":src_traceconv_gen_cc_trace_descriptor",
            ] + PERFETTO_CONFIG.deps.jsoncpp +
            PERFETTO_CONFIG.deps.sqlite +
