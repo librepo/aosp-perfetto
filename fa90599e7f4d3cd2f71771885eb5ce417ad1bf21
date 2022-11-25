@@ -205,6 +205,30 @@
       },
       "revId": "fa90599e7f4d3cd2f71771885eb5ce417ad1bf21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891c1150_e002cf18",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-25T13:49:01Z",
+      "side": 1,
+      "message": "\u003eParseField won\u0027t work because it does not provide access to the numeric value\n\n\nWDYM? Can\u0027t quite follow this sentence. \n\nLike, this one statement here wher eyou pass the syscall number, why this can\u0027t be a ParseFIeld? I\u0027m missing something probably.",
+      "parentUuid": "99067b9b_58968ae3",
+      "range": {
+        "startLine": 923,
+        "startChar": 7,
+        "endLine": 923,
+        "endChar": 25
+      },
+      "revId": "fa90599e7f4d3cd2f71771885eb5ce417ad1bf21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
