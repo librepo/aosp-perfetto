@@ -56,8 +56,7 @@ TrackEventTokenizer::TrackEventTokenizer(TraceProcessorContext* context,
 
 ModuleResult TrackEventTokenizer::TokenizeTrackDescriptorPacket(
     PacketSequenceState* state,
-    const protos::pbzero::TracePacket::Decoder& packet,
-    int64_t packet_timestamp) {
+    const protos::pbzero::TracePacket::Decoder& packet) {
   auto track_descriptor_field = packet.track_descriptor();
   protos::pbzero::TrackDescriptor::Decoder track(track_descriptor_field.data,
                                                  track_descriptor_field.size);
@@ -95,7 +94,7 @@ ModuleResult TrackEventTokenizer::TokenizeTrackDescriptorPacket(
     track_event_tracker_->ReserveDescriptorThreadTrack(
         track.uuid(), track.parent_uuid(), name_id,
         static_cast<uint32_t>(thread.pid()),
-        static_cast<uint32_t>(thread.tid()), packet_timestamp);
+        static_cast<uint32_t>(thread.tid()));
   } else if (track.has_process()) {
     protos::pbzero::ProcessDescriptor::Decoder process(track.process());
 
@@ -107,8 +106,7 @@ ModuleResult TrackEventTokenizer::TokenizeTrackDescriptorPacket(
     }
 
     track_event_tracker_->ReserveDescriptorProcessTrack(
-        track.uuid(), name_id, static_cast<uint32_t>(process.pid()),
-        packet_timestamp);
+        track.uuid(), name_id, static_cast<uint32_t>(process.pid()));
   } else if (track.has_counter()) {
     protos::pbzero::CounterDescriptor::Decoder counter(track.counter());
 
@@ -199,8 +197,7 @@ void TrackEventTokenizer::TokenizeThreadDescriptor(
 void TrackEventTokenizer::TokenizeTrackEventPacket(
     PacketSequenceState* state,
     const protos::pbzero::TracePacket::Decoder& packet,
-    TraceBlobView* packet_blob,
-    int64_t packet_timestamp) {
+    TraceBlobView* packet_blob) {
   if (PERFETTO_UNLIKELY(!packet.has_trusted_packet_sequence_id())) {
     PERFETTO_ELOG("TrackEvent packet without trusted_packet_sequence_id");
     context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
@@ -247,7 +244,7 @@ void TrackEventTokenizer::TokenizeTrackEventPacket(
     if (trace_ts.has_value())
       timestamp = trace_ts.value();
   } else if (packet.has_timestamp()) {
-    timestamp = packet_timestamp;
+    timestamp = static_cast<int64_t>(packet.timestamp());
   } else {
     PERFETTO_ELOG("TrackEvent without valid timestamp");
     context_->storage->IncrementStats(stats::track_event_tokenizer_errors);

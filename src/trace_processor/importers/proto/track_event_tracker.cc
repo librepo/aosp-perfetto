@@ -43,10 +43,8 @@ TrackEventTracker::TrackEventTracker(TraceProcessorContext* context)
 
 void TrackEventTracker::ReserveDescriptorProcessTrack(uint64_t uuid,
                                                       StringId name,
-                                                      uint32_t pid,
-                                                      int64_t timestamp) {
+                                                      uint32_t pid) {
   DescriptorTrackReservation reservation;
-  reservation.min_timestamp = timestamp;
   reservation.pid = pid;
   reservation.name = name;
 
@@ -67,18 +65,14 @@ void TrackEventTracker::ReserveDescriptorProcessTrack(uint64_t uuid,
     context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
     return;
   }
-
-  it->second.min_timestamp = std::min(it->second.min_timestamp, timestamp);
 }
 
 void TrackEventTracker::ReserveDescriptorThreadTrack(uint64_t uuid,
                                                      uint64_t parent_uuid,
                                                      StringId name,
                                                      uint32_t pid,
-                                                     uint32_t tid,
-                                                     int64_t timestamp) {
+                                                     uint32_t tid) {
   DescriptorTrackReservation reservation;
-  reservation.min_timestamp = timestamp;
   reservation.parent_uuid = parent_uuid;
   reservation.pid = pid;
   reservation.tid = tid;
@@ -101,8 +95,6 @@ void TrackEventTracker::ReserveDescriptorThreadTrack(uint64_t uuid,
     context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
     return;
   }
-
-  it->second.min_timestamp = std::min(it->second.min_timestamp, timestamp);
 }
 
 void TrackEventTracker::ReserveDescriptorCounterTrack(
@@ -408,9 +400,8 @@ TrackEventTracker::ResolveDescriptorTrackImpl(
 
       PERFETTO_DLOG("Detected tid reuse (pid: %" PRIu32 " tid: %" PRIu32
                     ") from track descriptors (old uuid: %" PRIu64
-                    " new uuid: %" PRIu64 " timestamp: %" PRId64 ")",
-                    *reservation.pid, *reservation.tid, old_uuid, uuid,
-                    reservation.min_timestamp);
+                    " new uuid: %" PRIu64 ")",
+                    *reservation.pid, *reservation.tid, old_uuid, uuid);
 
       utid = context_->process_tracker->StartNewThread(base::nullopt,
                                                        *reservation.tid);
@@ -439,9 +430,8 @@ TrackEventTracker::ResolveDescriptorTrackImpl(
 
       PERFETTO_DLOG("Detected pid reuse (pid: %" PRIu32
                     ") from track descriptors (old uuid: %" PRIu64
-                    " new uuid: %" PRIu64 " timestamp: %" PRId64 ")",
-                    *reservation.pid, old_uuid, uuid,
-                    reservation.min_timestamp);
+                    " new uuid: %" PRIu64 ")",
+                    *reservation.pid, old_uuid, uuid);
 
       upid = context_->process_tracker->StartNewProcess(
           base::nullopt, base::nullopt, *reservation.pid, kNullStringId,

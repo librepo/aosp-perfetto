@@ -33,7 +33,6 @@ class SystemProbesModule : public ProtoImporterModule {
 
   ModuleResult TokenizePacket(const protos::pbzero::TracePacket::Decoder&,
                               TraceBlobView* packet,
-                              int64_t packet_timestamp,
                               PacketSequenceState*,
                               uint32_t field_id) override;
 

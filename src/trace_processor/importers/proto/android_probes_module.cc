@@ -99,7 +99,6 @@ AndroidProbesModule::AndroidProbesModule(TraceProcessorContext* context)
 ModuleResult AndroidProbesModule::TokenizePacket(
     const protos::pbzero::TracePacket_Decoder&,
     TraceBlobView* packet,
-    int64_t packet_timestamp,
     PacketSequenceState* state,
     uint32_t field_id) {
   protos::pbzero::TracePacket::Decoder decoder(packet->data(),
@@ -167,7 +166,7 @@ ModuleResult AndroidProbesModule::TokenizePacket(
     int64_t actual_ts =
         data.has_timestamp_ms()
             ? static_cast<int64_t>(data.timestamp_ms()) * 1000000
-            : packet_timestamp;
+            : static_cast<int64_t>(decoder.timestamp());
 
     protozero::HeapBuffered<protos::pbzero::TracePacket> data_packet;
     data_packet->set_timestamp(static_cast<uint64_t>(actual_ts));

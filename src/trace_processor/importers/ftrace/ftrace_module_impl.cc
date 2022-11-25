@@ -36,7 +36,6 @@ FtraceModuleImpl::FtraceModuleImpl(TraceProcessorContext* context)
 ModuleResult FtraceModuleImpl::TokenizePacket(
     const protos::pbzero::TracePacket::Decoder& decoder,
     TraceBlobView* packet,
-    int64_t /*packet_timestamp*/,
     PacketSequenceState* seq_state,
     uint32_t field_id) {
   switch (field_id) {
