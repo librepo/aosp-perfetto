@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f936e755_38bbf766",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-25T16:05:42Z",
+      "side": 1,
+      "message": "I have a good idea on how to refactor this to be better. Let\u0027s discuss offline.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 1
+      },
+      "revId": "69324d60f4db16eb66e901325f794412b88aa358",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "940a5d24_940051e8",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-25T16:05:42Z",
+      "side": 1,
+      "message": "Can this be private btw?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "69324d60f4db16eb66e901325f794412b88aa358",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b128e7f_fe626ac9",
+        "filename": "src/trace_processor/trace_sorter_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-25T16:05:42Z",
+      "side": 1,
+      "message": "All of this can deffo be private.",
+      "range": {
+        "startLine": 79,
+        "startChar": 34,
+        "endLine": 97,
+        "endChar": 0
+      },
+      "revId": "69324d60f4db16eb66e901325f794412b88aa358",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f9b762_6ffd550e",
+        "filename": "src/trace_processor/trace_sorter_queue.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-25T16:05:42Z",
+      "side": 1,
+      "message": "You can just inline sizeof(T) instead of having this method.",
+      "range": {
+        "startLine": 153,
+        "startChar": 5,
+        "endLine": 158,
+        "endChar": 5
+      },
+      "revId": "69324d60f4db16eb66e901325f794412b88aa358",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
