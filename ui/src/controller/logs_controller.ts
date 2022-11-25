@@ -84,7 +84,9 @@ async function updateLogEntries(
           prio,
           ifnull(tag, '[NULL]') as tag,
           ifnull(msg, '[NULL]') as msg,
-          is_highlighted
+          is_msg_highlighted,
+          is_process_highlighted,
+          ifnull(process_name, '') as process_name
         from filtered_logs
         where ${vizSqlBounds}
         order by ts
@@ -96,15 +98,25 @@ async function updateLogEntries(
   const tags = [];
   const messages = [];
   const isHighlighted = [];
+  const processName = [];
 
-  const it = rowsResult.iter(
-      {ts: NUM, prio: NUM, tag: STR, msg: STR, is_highlighted: NUM});
+  const it = rowsResult.iter({
+    ts: NUM,
+    prio: NUM,
+    tag: STR,
+    msg: STR,
+    is_msg_highlighted: NUM,
+    is_process_highlighted: NUM,
+    process_name: STR,
+  });
   for (; it.valid(); it.next()) {
     timestamps.push(it.ts);
     priorities.push(it.prio);
     tags.push(it.tag);
     messages.push(it.msg);
-    isHighlighted.push(it.is_highlighted === 1);
+    isHighlighted.push(
+        it.is_msg_highlighted === 1 || it.is_process_highlighted === 1);
+    processName.push(it.process_name);
   }
 
   return {
@@ -114,6 +126,7 @@ async function updateLogEntries(
     tags,
     messages,
     isHighlighted,
+    processName,
   };
 }
 
@@ -242,12 +255,15 @@ export class LogsController extends Controller<'main'> {
       this.logFilteringCriteria = globals.state.logFilteringCriteria;
       await this.engine.query('drop view if exists filtered_logs');
 
-      let selectedRows = `select *,
+      let selectedRows = `select prio, ts, tag, msg,
+          process.name as process_name,
           ${
           LogsController.composeGlobMatch(
               this.logFilteringCriteria.isCollapsedByTextEntry,
               this.logFilteringCriteria.textEntry)}
           from android_logs
+          left join thread using(utid)
+          left join process using(upid)
           where prio >= ${this.logFilteringCriteria.minimumLevel}`;
       if (this.logFilteringCriteria.tags.length) {
         selectedRows += ` and tag in (${
@@ -255,8 +271,9 @@ export class LogsController extends Controller<'main'> {
       }
 
       // We extract only the rows which will be visible.
-      await this.engine.query(`create view filtered_logs as select * from (${
-          selectedRows}) where is_chosen is 1`);
+      await this.engine.query(`create view filtered_logs as select *
+        from (${selectedRows})
+        where is_msg_chosen is 1 or is_process_chosen is 1`);
     }
 
     if (needBoundsUpdate) {
@@ -286,15 +303,24 @@ export class LogsController extends Controller<'main'> {
   private static composeGlobMatch(isCollaped: boolean, textEntry: string) {
     if (isCollaped) {
       // If the entries are collapsed, we won't highlight any lines.
-      return `msg glob ${
-          escapeGlob(textEntry)} as is_chosen, 0 as is_highlighted`;
+      return `msg glob ${escapeGlob(textEntry)} as is_msg_chosen,
+        (process.name is not null and process.name glob ${
+          escapeGlob(textEntry)}) as is_process_chosen,
+        0 as is_msg_highlighted,
+        0 as is_process_highlighted`;
     } else if (!textEntry) {
       // If there is no text entry, we will show al lines, but won't highlight
       // any.
-      return `1 as is_chosen, 0 as is_highlighted`;
+      return `1 as is_msg_chosen,
+        1 as is_process_chosen,
+        0 as is_msg_highlighted,
+        0 as is_process_highlighted`;
     } else {
-      return `1 as is_chosen, msg glob ${
-          escapeGlob(textEntry)} as is_highlighted`;
+      return `1 as is_msg_chosen,
+        1 as is_process_chosen,
+        msg glob ${escapeGlob(textEntry)} as is_msg_highlighted,
+        (process.name is not null and process.name glob ${
+          escapeGlob(textEntry)}) as is_process_highlighted`;
     }
   }
 }
