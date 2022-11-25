@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98874abc_66eb4777",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-25T12:08:36Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s put this on hold. Might not be needed after all.\nWe can discuss later if we want this regardless just to make tracing_service_impl.h easier to scroll. But at this point it\u0027s unnecessary as I\u0027m not pursuing the TracingSession vs TracingSession{Data,Runtime} split anymore",
+      "revId": "97be61003327cf65376baaaf0dbc6acd81eb3f86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
