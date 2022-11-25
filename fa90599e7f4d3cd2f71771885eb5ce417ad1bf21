@@ -229,6 +229,30 @@
       },
       "revId": "fa90599e7f4d3cd2f71771885eb5ce417ad1bf21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "288cc32a_3721dda2",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-25T14:14:09Z",
+      "side": 1,
+      "message": "Sorry I totally get why that might have been a bit confusing. I know I am not using the parsed value here either.\n\nIn a follow up patchset I wanted do the following:\n```\nint64_t syscall_id \u003d 0;\nif (!ParseIntArrayField(field_id, 0, 1, start, end, message, \u0026syscall_id)) {\n  return false;\n}\n... // do something with syscall_id\n```\n\nThat\u0027s something I cannot achieve with invoking the existing `ParseField` unless we expand its signature to be something like:\n```\n  static bool ParseField(const Field\u0026 field,\n                         const uint8_t* start,\n                         const uint8_t* end,\n                         const ProtoTranslationTable* table,\n                         protozero::Message* message,\n                         FtraceMetadata* metadata,\n                         int64_t* int_value \u003d nullptr,\n                         uint64_t* uint_value \u003d nullptr,\n                         std::string* string_value \u003d nullptr);\n```\n\nI can do that of course. In that case `ParseUintArrayField` could also be simplified to a simple proxy to `ParseField` using a temporary Field object.",
+      "parentUuid": "891c1150_e002cf18",
+      "range": {
+        "startLine": 923,
+        "startChar": 7,
+        "endLine": 923,
+        "endChar": 25
+      },
+      "revId": "fa90599e7f4d3cd2f71771885eb5ce417ad1bf21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
