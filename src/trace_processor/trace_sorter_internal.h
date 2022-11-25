@@ -19,6 +19,7 @@
 
 #include <deque>
 #include "perfetto/base/logging.h"
+#include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/parser_types.h"
 
 namespace perfetto {
@@ -107,12 +108,6 @@ struct TrackEventDataDescriptor {
         packed_value_ & static_cast<uint64_t>(~(3 << kBitsForCounterValues)));
   }
 
-  uint64_t AppendedSize() const {
-    return sizeof(TracePacketData) +
-           8l * (/*counter_value*/ 1 + HasThreadTimestamp() +
-                 HasThreadInstructionCount() + NumberOfCounterValues());
-  }
-
  private:
   // uint8_t would be enough to hold all of the required data, but we need 8
   // bytes type for alignment.
@@ -145,9 +140,6 @@ class TypedMemoryAccessor {
     PERFETTO_DCHECK(!options.skipped_sequence_state);
     return EvictUnchecked<T>(&ptr);
   }
-  static uint64_t AppendSize(const T&) {
-    return static_cast<uint64_t>(sizeof(T));
-  }
 
   static base::Optional<TraceBlobView> GetTraceBlobView(const T&) {
     return base::nullopt;
@@ -155,6 +147,51 @@ class TypedMemoryAccessor {
   static base::Optional<RefPtr<PacketSequenceStateGeneration>> GetSequenceState(
       const T&) {
     return base::nullopt;
+  }
+};
+
+// Responsibe for accessing memory in the queue related to TracePacketData.
+// Appends the struct more efficiently by compressing and decompressing some
+// of TrackEventData attributes.
+template <>
+class TypedMemoryAccessor<TracePacketData> {
+ public:
+  static char* Append(char* ptr, TracePacketData tpd, AppendOptions options) {
+    if (options.skip_trace_blob_view) {
+      // Noop: keep this empty branch to keep consistency with Evict.
+    } else {
+      ptr = AppendUnchecked<TraceBlobView>(ptr, std::move(tpd.packet));
+    }
+    if (options.skip_sequence_state) {
+      // Noop: keep this empty branch to keep consistency with Evict.
+    } else {
+      ptr = AppendUnchecked<RefPtr<PacketSequenceStateGeneration>>(
+          ptr, tpd.sequence_state);
+    }
+    return ptr;
+  }
+  static TracePacketData Evict(char* ptr, EvictSkippedFields fields) {
+    TracePacketData tpd;
+    if (fields.skipped_trace_blob_view) {
+      tpd.packet = std::move(*fields.skipped_trace_blob_view);
+    } else {
+      tpd.packet = EvictUnchecked<TraceBlobView>(&ptr);
+    }
+    if (fields.skipped_sequence_state) {
+      tpd.sequence_state = std::move(*fields.skipped_sequence_state);
+    } else {
+      tpd.sequence_state =
+          EvictUnchecked<RefPtr<PacketSequenceStateGeneration>>(&ptr);
+    }
+    return tpd;
+  }
+
+  static TraceBlobView GetTraceBlobView(const TracePacketData& tpd) {
+    return tpd.packet.copy();
+  }
+  static RefPtr<PacketSequenceStateGeneration> GetSequenceState(
+      const TracePacketData& tpd) {
+    return tpd.sequence_state;
   }
 };
 
@@ -167,19 +204,8 @@ class TypedMemoryAccessor<TrackEventData> {
   static char* Append(char* ptr, TrackEventData ted, AppendOptions options) {
     auto ted_desc = TrackEventDataDescriptor(ted);
     ptr = AppendUnchecked(ptr, ted_desc);
-
-    TraceBlobView& packet = ted.trace_packet_data.packet;
-    if (options.skip_trace_blob_view) {
-      // Noop: keep this empty branch to keep consistency with Evict.
-    } else {
-      ptr = AppendUnchecked<TraceBlobView>(ptr, std::move(packet));
-    }
-    if (options.skip_sequence_state) {
-      // Noop: keep this empty branch to keep consistency with Evict.
-    } else {
-      ptr = AppendUnchecked<RefPtr<PacketSequenceStateGeneration>>(
-          ptr, ted.trace_packet_data.sequence_state);
-    }
+    ptr = TypedMemoryAccessor<TracePacketData>::Append(
+        ptr, std::move(ted.trace_packet_data), options);
     ptr = AppendUnchecked<double>(ptr, ted.counter_value);
     if (ted_desc.HasThreadTimestamp()) {
       ptr = AppendUnchecked<int64_t>(ptr, ted.thread_timestamp.value());
@@ -197,18 +223,8 @@ class TypedMemoryAccessor<TrackEventData> {
     auto ted_desc = EvictUnchecked<TrackEventDataDescriptor>(&ptr);
 
     TrackEventData ted({}, {});
-    if (fields.skipped_trace_blob_view) {
-      ted.trace_packet_data.packet = std::move(*fields.skipped_trace_blob_view);
-    } else {
-      ted.trace_packet_data.packet = EvictUnchecked<TraceBlobView>(&ptr);
-    }
-    if (fields.skipped_sequence_state) {
-      ted.trace_packet_data.sequence_state =
-          std::move(*fields.skipped_sequence_state);
-    } else {
-      ted.trace_packet_data.sequence_state =
-          EvictUnchecked<RefPtr<PacketSequenceStateGeneration>>(&ptr);
-    }
+    ted.trace_packet_data =
+        TypedMemoryAccessor<TracePacketData>::Evict(ptr, std::move(fields));
 
     ted.counter_value = EvictUnchecked<double>(&ptr);
     if (ted_desc.HasThreadTimestamp()) {
@@ -224,17 +240,14 @@ class TypedMemoryAccessor<TrackEventData> {
   }
 
   static TraceBlobView GetTraceBlobView(const TrackEventData& ted) {
-    return ted.trace_packet_data.packet.copy();
+    return TypedMemoryAccessor<TracePacketData>::GetTraceBlobView(
+        ted.trace_packet_data);
   }
 
   static RefPtr<PacketSequenceStateGeneration> GetSequenceState(
       const TrackEventData& ted) {
-    return ted.trace_packet_data.sequence_state;
-  }
-
-  static uint64_t AppendSize(const TrackEventData& value) {
-    return static_cast<uint64_t>(sizeof(TrackEventDataDescriptor)) +
-           TrackEventDataDescriptor(value).AppendedSize();
+    return TypedMemoryAccessor<TracePacketData>::GetSequenceState(
+        ted.trace_packet_data);
   }
 };
 
