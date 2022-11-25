@@ -253,6 +253,30 @@
       },
       "revId": "fa90599e7f4d3cd2f71771885eb5ce417ad1bf21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53745cf4_f4594ad7",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-25T15:02:49Z",
+      "side": 1,
+      "message": "Maybe to elaborate on this idea a bit further - this is what I would suggest:\n\n```\ntemplate \u003ctypename T\u003e\nstruct OptionalValueHolder {\n  inline OptionalValueHolder(T* value_ptr) : value_ptr_(value_ptr) {}\n  inline OptionalValueHolder\u0026 operator\u003d(T value) {\n    if (value_ptr_)\n      *value_ptr_ \u003d value;\n    return *this;\n  }\n\n private:\n  T* value_ptr_;\n};\n\nbool CpuReader::ParseField(const Field\u0026 field,\n                           const uint8_t* start,\n                           const uint8_t* end,\n                           const ProtoTranslationTable* table,\n                           protozero::Message* message,\n                           FtraceMetadata* metadata,\n                           int64_t* int_value,\n                           uint64_t* uint_value) {\n  ...\n  \n  OptionalValueHolder\u003cint64_t\u003e int_holder(int_value);\n  OptionalValueHolder\u003cuint64_t\u003e uint_holder(uint_value);\n  switch (field.strategy) {\n    case kUint8ToUint32:\n    case kUint8ToUint64:\n      uint_holder \u003d ReadIntoVarInt\u003cuint8_t\u003e(field_start, field_id, message);\n      return true;\n    case kUint16ToUint32:\n  ...\n}\n```",
+      "parentUuid": "288cc32a_3721dda2",
+      "range": {
+        "startLine": 923,
+        "startChar": 7,
+        "endLine": 923,
+        "endChar": 25
+      },
+      "revId": "fa90599e7f4d3cd2f71771885eb5ce417ad1bf21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
