@@ -36,6 +36,7 @@ struct FuchsiaThreadInfo {
 // the binary record after arbitrary reordering.
 class FuchsiaRecord {
  public:
+  FuchsiaRecord() = default;
   explicit FuchsiaRecord(TraceBlobView record_view)
       : record_view_(std::move(record_view)) {}
 

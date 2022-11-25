@@ -46,12 +46,22 @@ struct TracePacketData {
 };
 
 struct TrackEventData {
+  TrackEventData() = default;
   TrackEventData(TraceBlobView pv,
                  RefPtr<PacketSequenceStateGeneration> generation)
       : trace_packet_data{std::move(pv), std::move(generation)} {}
 
   explicit TrackEventData(TracePacketData tpd)
       : trace_packet_data(std::move(tpd)) {}
+
+  uint64_t CountNumCounterValues() const {
+    for (uint32_t i = 0; i < TrackEventData::kMaxNumExtraCounters; ++i) {
+      if (std::equal_to<double>()(extra_counter_values[i], 0)) {
+        return i;
+      }
+    }
+    return TrackEventData::kMaxNumExtraCounters;
+  }
 
   static constexpr size_t kMaxNumExtraCounters = 8;
 

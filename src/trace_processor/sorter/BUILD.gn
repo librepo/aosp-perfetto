@@ -22,7 +22,7 @@ source_set("sorter") {
   sources = [
     "trace_sorter.cc",
     "trace_sorter.h",
-    "trace_sorter_internal.h",
+    "trace_sorter_compression.h",
     "trace_sorter_queue.h",
   ]
   deps = [
