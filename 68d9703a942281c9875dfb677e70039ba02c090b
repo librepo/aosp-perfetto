@@ -346,6 +346,30 @@
       },
       "revId": "68d9703a942281c9875dfb677e70039ba02c090b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fbdd138_1985ed96",
+        "filename": "tools/check_sql_module_comments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-25T09:56:29Z",
+      "side": 1,
+      "message": "I don\u0027t want to do type, because I\u0027m not sure I\u0027m going to need it. I\u0027ll update this presubmit check if needed.",
+      "parentUuid": "4c78195c_4cfe4e03",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "68d9703a942281c9875dfb677e70039ba02c090b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
