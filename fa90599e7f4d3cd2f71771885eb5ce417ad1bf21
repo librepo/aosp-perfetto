@@ -277,6 +277,30 @@
       },
       "revId": "fa90599e7f4d3cd2f71771885eb5ce417ad1bf21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c5d84b8_2512a397",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-25T16:47:40Z",
+      "side": 1,
+      "message": "I\u0027d avoid introducing/changing helpers since we\u0027re in a special-cased codepath, and we only need to deal with 32 bit vs 64 bit long/ulongs. I think it\u0027s simpler to follow if we read the values into local variables, and then serialise them explicitly.\n\nI\u0027m thinking something like (not tested thoroughly, please double-check):\n\n```\nbool CpuReader::ParseSysEnter(const Event\u0026 info,\n                              const uint8_t* start,\n                              const uint8_t*,                 // end,\n                              const FtraceDataSourceConfig*,  // ds_config,\n                              protozero::Message* message,\n                              FtraceMetadata* /* metadata */) {\n  if (info.fields.size() !\u003d 2)\n    return false;\n  // TODO: bounds check (something simple like\n  // \"start + info.fields[0].ftrace_size + info.fields[1].ftrace_size \u003c\u003d end)\n\n  // field:long id;\n  const Field\u0026 id_field \u003d info.fields[0];\n  if (id_field.ftrace_type !\u003d kFtraceInt32 \u0026\u0026\n      id_field.ftrace_type !\u003d kFtraceInt64) {\n    return false;\n  }\n  int64_t syscall_id \u003d ReadSignedFtraceValue(start + id_field.ftrace_offset,\n                                             id_field.ftrace_type);\n  message-\u003eAppendVarInt(id_field.proto_field_id, syscall_id);\n\n  //    field:unsigned long args[6];\n  // proto_translation_table will only allow exactly 6-element array, so we can\n  // make the same hard assumption here.\n  const Field\u0026 args_field \u003d info.fields[1];\n  uint32_t arg_count \u003d 6; \n  size_t element_size \u003d 0; \n  if (args_field.ftrace_type \u003d\u003d kFtraceUint32) {\n    element_size \u003d 4u;\n  } else if (args_field.ftrace_type \u003d\u003d kFtraceUint64) {\n    element_size \u003d 8u;\n  } else {\n    return false;\n  }\n  for (uint32_t i \u003d 0; i \u003c arg_count; i++) {\n    const uint8_t* element_ptr \u003d\n        start + args_field.ftrace_offset + i * element_size;\n    uint64_t arg_value \u003d 0; \n    if (element_size \u003d\u003d 8) { \n      arg_value \u003d ReadValue\u003cuint64_t\u003e(element_ptr);\n    } else {\n      arg_value \u003d ReadValue\u003cuint32_t\u003e(element_ptr);\n    }    \n    message-\u003eAppendVarInt(args_field.proto_field_id, arg_value);\n  }\n  return true;\n}\n```\nIf we get to a point where we need to add generic array support to ParseField, we\u0027ll revisit this code.",
+      "parentUuid": "53745cf4_f4594ad7",
+      "range": {
+        "startLine": 923,
+        "startChar": 7,
+        "endLine": 923,
+        "endChar": 25
+      },
+      "revId": "fa90599e7f4d3cd2f71771885eb5ce417ad1bf21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

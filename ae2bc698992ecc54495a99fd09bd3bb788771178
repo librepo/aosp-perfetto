@@ -16,6 +16,92 @@
       "message": "Okay this seems to have reached a good state. Thanks so much for the patience.\n\nI only have some final question about that ParseField vs using the new parse...array functions, but it\u0027s not a big deal.\nI\u0027d just kindly ask Hector, Lalit, Ryan or Daniele to have a final pass / opinions on that.\nNOTE for folks I added here: I don\u0027t need/want ALL FOUR of you! Plz self-organize and pick one of you depending on availability ;-)",
       "revId": "ae2bc698992ecc54495a99fd09bd3bb788771178",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91d74952_83c05d70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-25T16:47:40Z",
+      "side": 1,
+      "message": "Hi, taking over since Primiano\u0027s bandwidth is limited. Overall approach looks good, though I\u0027d like to stress that as soon as your platform/kernel has good-enough ebpf/eprobes support, you should consider using that to resolve fds at tracepoint time (to minimise inconsistencies due to async scraping).",
+      "revId": "ae2bc698992ecc54495a99fd09bd3bb788771178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfc1de21_b7b4d15d",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-25T16:47:40Z",
+      "side": 1,
+      "message": "optional: unless the extra encoding space is a blocker for your particular use-case, I\u0027d start serialising arguments by default (i.e. get rid of this option). The syscall tracing is already sufficiently verbose/inefficient in its encoding that this extra footprint doesn\u0027t warrant a config option in my opinion.\n\nIf we decide in the future that syscall tracing bandwidth is very important, we\u0027d start with bigger changes (e.g. moving to a dedicated columnar layout with packed repeated fields) than just omitting the args.\n\nBut feel free to keep as is to reduce review churn. Then worst case is we remove the option later.\n\n(Side-note: the added size is not necessarily 48 bytes, it can be more or less depending on the actual values of the fields since protobuf varints use progressively more bytes as the magnitude of the number grows (7 bits of the value per varint byte), + proto tags).",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 42
+      },
+      "revId": "ae2bc698992ecc54495a99fd09bd3bb788771178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bbf59fe_168a49f2",
+        "filename": "src/tools/ftrace_proto_gen/proto_gen_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-25T16:47:40Z",
+      "side": 1,
+      "message": "nit: calling this \"is_repeated\" will be more intuitive within the context of protobufs",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "ae2bc698992ecc54495a99fd09bd3bb788771178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f637a18_0d2a780f",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-25T16:47:40Z",
+      "side": 1,
+      "message": "The \"args\" table supports arrays, we should use that instead of inventing bespoke names. Example: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/importers/json/json_utils.cc;l\u003d172;drc\u003dc15b9a45ad0a9a3f8e71a6e9cdd9b4c13d4a9e29",
+      "range": {
+        "startLine": 1574,
+        "startChar": 8,
+        "endLine": 1574,
+        "endChar": 63
+      },
+      "revId": "ae2bc698992ecc54495a99fd09bd3bb788771178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
