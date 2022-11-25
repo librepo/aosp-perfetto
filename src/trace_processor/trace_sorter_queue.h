@@ -64,7 +64,7 @@ class VariadicQueue {
   ValueReference Append(T value) {
     PERFETTO_DCHECK(!mem_blocks_.empty());
 
-    uint64_t size = Block::AppendSize<T>(value);
+    uint64_t size = Block::AppendSize<T>();
     if (PERFETTO_UNLIKELY(!mem_blocks_.back().HasSpace(size))) {
       mem_blocks_.emplace_back(Block(block_size_));
     }
@@ -117,13 +117,10 @@ class VariadicQueue {
       static_assert(alignof(T) <= 8,
                     "Class must have at most 8 byte alignment");
       PERFETTO_DCHECK(offset_ % 8 == 0);
-      PERFETTO_DCHECK(HasSpace(AppendSize(value)));
+      PERFETTO_DCHECK(HasSpace(AppendSize<T>()));
 
       char* storage_begin_ptr = reinterpret_cast<char*>(storage_.get());
       char* ptr = storage_begin_ptr + offset_;
-#if PERFETTO_DCHECK_IS_ON()
-      ptr = AppendUnchecked(ptr, TypedMemoryAccessor<T>::AppendSize(value));
-#endif
 
       auto tbv = TypedMemoryAccessor<T>::GetTraceBlobView(value);
       auto seq_state = TypedMemoryAccessor<T>::GetSequenceState(value);
@@ -146,29 +143,18 @@ class VariadicQueue {
       PERFETTO_DCHECK(offset % 8 == 0);
 
       char* ptr = reinterpret_cast<char*>(storage_.get()) + offset;
-      uint64_t size = 0;
-#if PERFETTO_DCHECK_IS_ON()
-      size = EvictUnchecked<uint64_t>(&ptr);
-#endif
 
       EvictSkippedFields fields =
           CreateEvictSkippedFields(&ptr, blob_compressed, seq_compressed);
       T value = TypedMemoryAccessor<T>::Evict(ptr, std::move(fields));
-      PERFETTO_DCHECK(size == TypedMemoryAccessor<T>::AppendSize(value));
+
       num_elements_evicted_++;
       return value;
     }
 
     template <typename T>
-    static uint64_t AppendSize(const T& value) {
-#if PERFETTO_DCHECK_IS_ON()
-      // On debug runs for each append of T we also append the sizeof(T) to the
-      // queue for sanity check, which we later evict and compare with object
-      // size. This value needs to be added to general size of an object.
-      return sizeof(uint64_t) + TypedMemoryAccessor<T>::AppendSize(value);
-#else
-      return TypedMemoryAccessor<T>::AppendSize(value);
-#endif
+    static uint64_t AppendSize() {
+      return sizeof(T);
     }
 
     uint32_t offset() const { return offset_; }
