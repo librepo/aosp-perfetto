@@ -165,3 +165,23 @@ SELECT CREATE_FUNCTION(
       AND STR_SPLIT(STR_SPLIT(slice_name, " filter=", 1), " reason=", 0) != "speed-profile"
   '
 );
+
+-- Given a launch id, return if unlock is running by systemui during the launch.
+SELECT CREATE_FUNCTION(
+  'IS_UNLOCK_RUNNING_DURING_LAUNCH(launch_id LONG)',
+  'BOOL',
+  '
+    SELECT EXISTS(
+      SELECT slice.name
+      FROM slice, launches
+      INNER JOIN thread_track ON slice.track_id = thread_track.id
+      INNER JOIN thread USING(utid)
+      INNER JOIN process USING(upid)
+      WHERE launches.id = $launch_id
+      AND slice.name = "KeyguardUpdateMonitor#onAuthenticationSucceeded"
+      AND process.name = "com.android.systemui"
+      AND slice.ts >= launches.ts
+      AND (slice.ts + slice.dur) <= launches.ts_end
+    )
+  '
+);
