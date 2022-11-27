@@ -62,9 +62,7 @@ class PERFETTO_EXPORT_COMPONENT TraceProcessor : public TraceProcessorStorage {
   // "camera/cpu/metrics.sql" you can import it (run the file) using "SELECT
   // IMPORT('camera.cpu.metrics');". The first word of the string has to be a
   // module name and there can be only one module registered with a given name.
-  virtual base::Status RegisterSqlModule(
-      const std::string& module_name,
-      const std::vector<std::pair<std::string, std::string>>& files) = 0;
+  virtual base::Status RegisterSqlModule(SqlModule sql_module) = 0;
 
   // Registers a metric at the given path which will run the specified SQL.
   virtual base::Status RegisterMetric(const std::string& path,

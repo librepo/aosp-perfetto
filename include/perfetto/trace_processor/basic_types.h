@@ -209,6 +209,12 @@ struct PERFETTO_EXPORT_COMPONENT SqlValue {
   Type type = kNull;
 };
 
+struct SqlModule {
+  const std::string& module_name;
+  const std::vector<std::pair<std::string, std::string>>& files;
+  bool override_stdlib_module;
+};
+
 }  // namespace trace_processor
 }  // namespace perfetto
 
