@@ -345,6 +345,7 @@ fastrpc/fastrpc_dma_stat
 dpu/tracing_mark_write
 g2d/tracing_mark_write
 mali/tracing_mark_write
+mali/mali_CSG_SLOT_CLEANED
 dmabuf_heap/dma_heap_stat
 cpuhp/cpuhp_pause
 sched/sched_pi_setprio
