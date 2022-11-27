@@ -11,3 +11,4 @@ message MaliTracingMarkWriteFtraceEvent {
   optional uint32 type = 3;
   optional int32 value = 4;
 }
+message MaliMaliCSGSLOTCLEANEDFtraceEvent {}

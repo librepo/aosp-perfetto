@@ -24,7 +24,7 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
-std::array<FtraceMessageDescriptor, 467> descriptors{{
+std::array<FtraceMessageDescriptor, 468> descriptors{{
     {nullptr, 0, {}},
     {nullptr, 0, {}},
     {nullptr, 0, {}},
@@ -3780,6 +3780,13 @@ std::array<FtraceMessageDescriptor, 467> descriptors{{
             {"pid", ProtoSchemaType::kInt32},
             {"type", ProtoSchemaType::kUint32},
             {"value", ProtoSchemaType::kInt32},
+        },
+    },
+    {
+        "mali_mali_CSG_SLOT_CLEANED",
+        0,
+        {
+            {},
         },
     },
     {

@@ -1,0 +1,18 @@
+name: mali_CSG_SLOT_CLEANED
+ID: 1693
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:u64 info_val;	offset:8;	size:8;	signed:0;
+	field:pid_t kctx_tgid;	offset:16;	size:4;	signed:1;
+	field:u32 kctx_id;	offset:20;	size:4;	signed:0;
+	field:u8 group_handle;	offset:24;	size:1;	signed:0;
+	field:s8 csg_nr;	offset:25;	size:1;	signed:1;
+	field:u8 slot_prio;	offset:26;	size:1;	signed:0;
+	field:s8 csi_index;	offset:27;	size:1;	signed:1;
+
+print fmt: "kctx=%d_%u group=%u slot=%d prio=%u info=0x%llx", REC->kctx_tgid, REC->kctx_id, REC->group_handle, REC->csg_nr, REC->slot_prio, REC->info_val
+
