@@ -71,9 +71,7 @@ class TraceProcessorImpl : public TraceProcessor,
   base::Status RegisterMetric(const std::string& path,
                               const std::string& sql) override;
 
-  base::Status RegisterSqlModule(
-      const std::string& module_name,
-      const std::vector<std::pair<std::string, std::string>>& files) override;
+  base::Status RegisterSqlModule(SqlModule sql_module) override;
 
   base::Status ExtendMetricsProto(const uint8_t* data, size_t size) override;
 
