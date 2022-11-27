@@ -220,6 +220,8 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       iostat_tracker_(context),
       sched_wakeup_name_id_(context->storage->InternString("sched_wakeup")),
       sched_waking_name_id_(context->storage->InternString("sched_waking")),
+      mali_CSG_SLOT_CLEANED_id_(
+          context->storage->InternString("mali_CSG_SLOT_CLEANED")),
       cpu_id_(context->storage->InternString("cpu")),
       cpu_freq_name_id_(context->storage->InternString("cpufreq")),
       gpu_freq_name_id_(context->storage->InternString("gpufreq")),
@@ -983,6 +985,10 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       }
       case FtraceEvent::kTrustyEnqueueNopFieldNumber: {
         ParseTrustyEnqueueNop(pid, ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kMaliMaliCSGSLOTCLEANEDFieldNumber: {
+        ParseMaliCsgSlotCleaned(pid, ts);
         break;
       }
       default:
@@ -2558,6 +2564,14 @@ void FtraceParser::ParseTrustyIrq(uint32_t pid,
 
   context_->slice_tracker->Scoped(timestamp, track, trusty_category_id_,
                                   name_generic, 0);
+}
+
+void FtraceParser::ParseMaliCsgSlotCleaned(uint32_t pid, int64_t timestamp) {
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+
+  context_->slice_tracker->Scoped(timestamp, track_id,
+                                  mali_CSG_SLOT_CLEANED_id_, kNullStringId, 0);
 }
 
 void FtraceParser::ParseTrustyIpcHandleEvent(uint32_t pid,
