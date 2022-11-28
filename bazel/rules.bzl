@@ -311,6 +311,34 @@ def perfetto_cc_amalgamated_sql(name, deps, outs, root_dir, namespace,
         **kwargs,
     )
 
+def perfetto_cc_stdlib_docs(name, deps, outs, root_dir, **kwargs):
+    if PERFETTO_CONFIG.root[:2] != "//":
+        fail("Expected PERFETTO_CONFIG.root to start with //")
+
+    cmd = [
+        "$(location gen_stdlib_docs_py)",
+        "--root-dir",
+        PERFETTO_CONFIG.root[2:] + "/" + root_dir,
+        "--json-out=$@",
+        "$(SRCS)",
+    ]
+
+    perfetto_genrule(
+        name = name + "_gen",
+        cmd = " ".join(cmd),
+        exec_tools = [
+            ":gen_stdlib_docs_py",
+        ],
+        srcs = deps,
+        outs = outs,
+    )
+
+    perfetto_cc_library(
+        name = name,
+        hdrs = [":" + name + "_gen"],
+        **kwargs,
+    )
+
 # +----------------------------------------------------------------------------+
 # | Misc utility functions                                                     |
 # +----------------------------------------------------------------------------+

@@ -25,3 +25,11 @@ perfetto_amalgamated_sql_header("gen_amalgamated_stdlib") {
   generated_header = "amalgamated_stdlib.h"
   namespace = "stdlib"
 }
+
+perfetto_stdlib_docs("gen_stdlib_docs") {
+  deps = [
+    "android",
+    "experimental",
+  ]
+  generated_json = "stdlib_docs.json"
+}
