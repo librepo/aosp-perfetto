@@ -42,6 +42,22 @@ SELECT CREATE_FUNCTION(
   '
 );
 
+SELECT CREATE_FUNCTION(
+  -- Function prototype: takes a formatted chrome scheduler task name and
+  -- returns a readable task name.
+  '{{function_prefix}}PARSE_NAVIGATION_IPC(full_name STRING)',
+  -- Returns the summary of the provided list of java slice names.
+  'STRING',
+  '
+    CASE
+      WHEN $full_name = "content.mojom.FrameHost message (hash=2168461044)" THEN "FrameHost::BeginNavigation"
+      WHEN $full_name = "content.mojom.FrameHost message (hash=3561497419)" THEN "FrameHost::DidCommitProvisionalLoad"
+      WHEN $full_name = "content.mojom.FrameHost message (hash=1421450774)" THEN "FrameHost::DidCommitSameDocumentNavigation"
+      WHEN $full_name = "content.mojom.FrameHost message (hash=368650583)" THEN "FrameHost::DidStopLoading"
+    END
+  '
+);
+
 -- Create |chrome_mojo_slices_tbl| table, containing a subset of slice
 -- table with the slices corresponding to mojo messages.
 --
@@ -128,7 +144,9 @@ WITH
               ".onLayout", ""),
           ".onMeasure", ""),
         ".Layout", ""),
-      ".Measure", "") AS name
+      ".Measure", "") AS name,
+      ts,
+      dur
     FROM
       {{slice_table_name}} s1
     WHERE category = "Java" AND dur > 0
@@ -137,7 +155,7 @@ WITH
   -- what exactly this view is doing.
   interesting_java_slices AS (
     SELECT
-      id, name
+      id, name, ts, dur
     FROM java_slices_with_trimmed_names
     WHERE NOT name IN (
       -- AndroidX.
@@ -333,12 +351,7 @@ WITH
   navigation_tasks AS (
   SELECT
     printf("%s (%s)",
-      CASE
-        WHEN full_name = 'content.mojom.FrameHost message (hash=2168461044)' THEN 'FrameHost::BeginNavigation'
-        WHEN full_name = 'content.mojom.FrameHost message (hash=3561497419)' THEN 'FrameHost::DidCommitProvisionalLoad'
-        WHEN full_name = 'content.mojom.FrameHost message (hash=1421450774)' THEN 'FrameHost::DidCommitSameDocumentNavigation'
-        WHEN full_name = 'content.mojom.FrameHost message (hash=368650583)' THEN 'FrameHost::DidStopLoading'
-      END,
+      {{function_prefix}}PARSE_NAVIGATION_IPC(full_name),
       IFNULL({{function_prefix}}EXTRACT_FRAME_TYPE(id), 'unknown frame type')) AS full_name,
       'navigation_task' AS task_type,
       id
