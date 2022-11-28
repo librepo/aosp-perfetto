@@ -1,4 +1,4 @@
-# Copyright (C) 2019 The Android Open Source Project
+# Copyright (C) 2022 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -19,6 +19,7 @@ load(
     "@perfetto//bazel:rules.bzl",
     "perfetto_build_config_cc_library",
     "perfetto_cc_amalgamated_sql",
+    "perfetto_cc_stdlib_docs",
     "perfetto_cc_binary",
     "perfetto_cc_ipc_library",
     "perfetto_cc_library",

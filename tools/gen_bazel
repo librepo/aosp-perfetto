@@ -555,6 +555,24 @@ def gen_cc_amalgamated_sql(target):
 
   return [label]
 
+def gen_cc_stdlib_docs(target):
+  label = BazelLabel(
+      get_bazel_label_name(target.name), 'perfetto_cc_stdlib_docs')
+
+  def find_arg(name):
+    for i, arg in enumerate(target.args):
+      if arg.startswith(f'--{name}'):
+        return target.args[i + 1]
+
+  label.comment = target.name
+  label.root_dir = gn_utils.label_to_path(find_arg('root-dir'))
+
+  label.deps += sorted(
+      ':' + get_bazel_label_name(x) for x in target.source_set_deps)
+  label.outs += target.outputs
+
+  return [label]
+
 
 def gen_target(gn_target):
   if gn_target.type == 'proto_library':
@@ -564,6 +582,8 @@ def gen_target(gn_target):
       return custom_actions[gn_target.name](gn_target)
     if gn_target.custom_action_type == 'sql_amalgamation':
       return gen_cc_amalgamated_sql(gn_target)
+    if gn_target.custom_action_type == 'stdlib_docs':
+      return gen_cc_stdlib_docs(gn_target)
     if gn_target.custom_action_type == 'cc_proto_descriptor':
       return gen_cc_proto_descriptor(gn_target)
     return []
@@ -652,7 +672,7 @@ def generate_build(gn_desc, targets, extras):
   project_root = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
   tool_name = os.path.relpath(os.path.abspath(__file__), project_root)
   res = '''
-# Copyright (C) 2019 The Android Open Source Project
+# Copyright (C) 2022 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -673,6 +693,7 @@ load(
     "@perfetto//bazel:rules.bzl",
     "perfetto_build_config_cc_library",
     "perfetto_cc_amalgamated_sql",
+    "perfetto_cc_stdlib_docs",
     "perfetto_cc_binary",
     "perfetto_cc_ipc_library",
     "perfetto_cc_library",
