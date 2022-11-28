@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92fb602d_cef6c8b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-28T18:33:02Z",
+      "side": 1,
+      "message": "This brings up again running presubmit on CI. LGTM for this though 😊",
+      "revId": "e91170cb8bc8272e385d5c0d041d015c6d3060e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
