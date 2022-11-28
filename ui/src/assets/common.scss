@@ -209,66 +209,75 @@ button.close {
 }
 
 .query-table {
-    width: 100%;
-    font-size: 14px;
-    border: 0;
-    &.pivot-table{
-      thead, i {
-        cursor: pointer;
-        td.drop-location {
-          background-color: hsla(210, 38%, 95%, 1);
-        }
-        .total-aggregation {
-          white-space: pre;
-          font-weight: 600;
-          font-size: 12px
-        }
+  width: 100%;
+  font-size: 14px;
+  border: 0;
+  &.pivot-table{
+    thead, i {
+      cursor: pointer;
+      td.drop-location {
+        background-color: hsla(210, 38%, 95%, 1);
       }
-      td {
-        height: 25px;
-      }
-      .disabled {
-        cursor: default;
-      }
-      .indent {
-        display: inline-block;
-        // 24px is the width of expand_more/expand_less icon to pad out cells
-        // without the button
-        width: 24px;
+      .total-aggregation {
+        white-space: pre;
+        font-weight: 600;
+        font-size: 12px
       }
     }
-    thead td {
-        position: sticky;
-        top: 0;
-        background-color: hsl(214, 22%, 90%);
-        color: #262f3c;
-        text-align: center;
-        padding: 1px 3px;
-        border-style: solid;
-        border-color: #fff;
-        border-right-width: 1px;
-        border-left-width: 1px;
+    td {
+      height: 25px;
     }
-    tbody tr {
-        @include transition();
-        background-color: hsl(214, 22%, 100%);
-        font-family: var(--monospace-font);
-        &:nth-child(even) {
-            background-color: hsl(214, 22%, 95%);
-        }
-        td:first-child {
-            padding-left: 5px;
-        }
-        td:last-child {
-            padding-right: 5px;
-        }
-        &:hover {
-            background-color: hsl(214, 22%, 90%);
-        }
-        &[clickable] {
-          cursor: pointer;
-        }
+    .disabled {
+      cursor: default;
     }
+    .indent {
+      display: inline-block;
+      // 24px is the width of expand_more/expand_less icon to pad out cells
+      // without the button
+      width: 24px;
+    }
+  }
+  thead td {
+    position: sticky;
+    top: 0;
+    background-color: hsl(214, 22%, 90%);
+    color: #262f3c;
+    text-align: center;
+    padding: 1px 3px;
+    border-style: solid;
+    border-color: #fff;
+    border-right-width: 1px;
+    border-left-width: 1px;
+  }
+  thead td.aggregation {
+    background-color: hsl(150, 42%, 90%);
+  }
+  tbody tr {
+    td.aggregation {
+      background-color: hsl(150, 42%, 100%);
+    }
+    @include transition();
+    background-color: hsl(214, 22%, 100%);
+    font-family: var(--monospace-font);
+    &:nth-child(even) {
+      background-color: hsl(214, 22%, 95%);
+      td.aggregation {
+        background-color: hsl(150, 42%, 95%);
+      }
+    }
+    td:first-child {
+      padding-left: 5px;
+    }
+    td:last-child {
+      padding-right: 5px;
+    }
+    &:hover {
+      background-color: hsl(214, 22%, 90%);
+    }
+    &[clickable] {
+      cursor: pointer;
+    }
+  }
 }
 
 .query-error {
