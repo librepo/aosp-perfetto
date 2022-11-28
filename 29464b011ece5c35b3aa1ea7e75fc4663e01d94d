@@ -199,6 +199,30 @@
       },
       "revId": "29464b011ece5c35b3aa1ea7e75fc4663e01d94d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04bd8a00_afc7650e",
+        "filename": "src/trace_processor/metrics/sql/chrome/cpu_powerups.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1961723
+      },
+      "writtenOn": "2022-11-28T16:06:48Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "d4d101d3_7a1781a3",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "29464b011ece5c35b3aa1ea7e75fc4663e01d94d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
