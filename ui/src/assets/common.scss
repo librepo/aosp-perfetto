@@ -236,12 +236,21 @@ button.close {
     border-right-width: 1px;
     border-left-width: 1px;
   }
+  thead td.aggregation {
+    background-color: hsl(150, 42%, 90%);
+  }
   tbody tr {
+    td.aggregation {
+      background-color: hsl(150, 42%, 100%);
+    }
     @include transition();
     background-color: hsl(214, 22%, 100%);
     font-family: var(--monospace-font);
     &:nth-child(even) {
       background-color: hsl(214, 22%, 95%);
+      td.aggregation {
+        background-color: hsl(150, 42%, 95%);
+      }
     }
     td:first-child {
       padding-left: 5px;
