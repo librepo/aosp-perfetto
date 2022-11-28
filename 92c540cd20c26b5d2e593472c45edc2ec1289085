@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe500d4_9e16dc12",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-28T15:29:45Z",
+      "side": 1,
+      "message": "Can you not use SLICES_FOR_LAUNCH_AND_SLICE_NAME instead of creating a new function?",
+      "range": {
+        "startLine": 435,
+        "startChar": 45,
+        "endLine": 436,
+        "endChar": 58
+      },
+      "revId": "92c540cd20c26b5d2e593472c45edc2ec1289085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
