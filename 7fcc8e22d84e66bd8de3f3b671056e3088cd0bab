@@ -16,6 +16,24 @@
       "message": "lgtm, thanks.\n\nRight now the pivot table context menu is quite confusing — we would probably want to rethink the UX there a bit before enabling on Stable, as it took me a bit to realise that to add a second aggregation you just need to add another column.",
       "revId": "7fcc8e22d84e66bd8de3f3b671056e3088cd0bab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8979633_85ed5d5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-11-28T12:01:23Z",
+      "side": 1,
+      "message": "I\u0027m not sure whether I see other options to be honest? It\u0027s possible to add \"add another function to the same column\" in aggregation context menu, but IMO this is going to complicate the menus even further.\n\nIf you have a concrete suggestion, don\u0027t forget to file a bug adding it to http://b/hotlists/4639602 so that it\u0027s not forgotten about when we\u0027re going to flip the flag.",
+      "parentUuid": "fcbe1632_0c130b83",
+      "revId": "7fcc8e22d84e66bd8de3f3b671056e3088cd0bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
