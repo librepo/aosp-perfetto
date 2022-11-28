@@ -97,4 +97,7 @@ android_startup {
     startup_type: "hot"
     slow_start_reason: "GC Activity"
   }
+  tags {
+    name: "GC Activity"
+  }
 }
