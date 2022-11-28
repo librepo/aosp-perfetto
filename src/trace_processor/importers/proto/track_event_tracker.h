@@ -132,6 +132,10 @@ class TrackEventTracker {
 
   void OnFirstPacketOnSequence(uint32_t packet_sequence_id);
 
+  void SetReliableRangeStart(int64_t reliable_range_start_us) {
+    reliable_range_start_us_ = reliable_range_start_us;
+  }
+
  private:
   struct DescriptorTrackReservation {
     uint64_t parent_uuid = 0;
@@ -239,6 +243,8 @@ class TrackEventTracker {
   const StringId descriptor_source_ = kNullStringId;
 
   const StringId default_descriptor_track_name_ = kNullStringId;
+
+  base::Optional<int64_t> reliable_range_start_us_;
 
   TraceProcessorContext* const context_;
 };

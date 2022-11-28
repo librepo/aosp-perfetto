@@ -34,6 +34,7 @@
 #include "protos/perfetto/trace/track_event/chrome_thread_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/counter_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/process_descriptor.pbzero.h"
+#include "protos/perfetto/trace/track_event/reliable_range.pbzero.h"
 #include "protos/perfetto/trace/track_event/thread_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
@@ -53,6 +54,22 @@ TrackEventTokenizer::TrackEventTokenizer(TraceProcessorContext* context,
           context_->storage->InternString("thread_time")),
       counter_name_thread_instruction_count_id_(
           context_->storage->InternString("thread_instruction_count")) {}
+
+ModuleResult TrackEventTokenizer::TokenizeReliableRangePacket(
+    PacketSequenceState* /*state*/,
+    const protos::pbzero::TracePacket::Decoder& packet,
+    int64_t /*packet_timestamp*/) {
+  auto reliable_range_field = packet.reliable_range();
+  protos::pbzero::ReliableRange::Decoder reliable_range(
+      reliable_range_field.data, reliable_range_field.size);
+  if (!reliable_range.has_start_us()) {
+    PERFETTO_ELOG("ReliableRange packet without start_us");
+    context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
+    return ModuleResult::Handled();
+  }
+  track_event_tracker_->SetReliableRangeStart(reliable_range.start_us());
+  return ModuleResult::Handled();
+}
 
 ModuleResult TrackEventTokenizer::TokenizeTrackDescriptorPacket(
     PacketSequenceState* state,
