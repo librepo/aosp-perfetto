@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91128d59_b163d2e9",
+        "filename": "src/trace_processor/stdlib/chrome/cpu_powerups.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1961723
+      },
+      "writtenOn": "2022-11-28T16:07:44Z",
+      "side": 1,
+      "message": "This view doesn\u0027t need to be external - added the \u0027internal\u0027 prefix.",
+      "parentUuid": "c612dc3f_753c1e47",
+      "range": {
+        "startLine": 100,
+        "startChar": 21,
+        "endLine": 100,
+        "endChar": 46
+      },
+      "revId": "b96e63d09090095be1991ed5e169b1021fd2270e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f5dccb4_b2ff7907",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-21T16:25:22Z",
       "side": 1,
       "message": "The internal tables/views doesn\u0027t need the schema added. The schema will be used for docs generation and things named with internal_ are not going to be documented.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 48
+      },
+      "revId": "b96e63d09090095be1991ed5e169b1021fd2270e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44306aae_f009c80f",
+        "filename": "src/trace_processor/stdlib/chrome/cpu_powerups.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1961723
+      },
+      "writtenOn": "2022-11-28T16:07:44Z",
+      "side": 1,
+      "message": "I\u0027ve removed the documentation directives.",
+      "parentUuid": "8f5dccb4_b2ff7907",
       "range": {
         "startLine": 136,
         "startChar": 0,
