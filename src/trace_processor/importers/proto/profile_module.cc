@@ -66,7 +66,6 @@ ProfileModule::~ProfileModule() = default;
 
 ModuleResult ProfileModule::TokenizePacket(const TracePacket::Decoder& decoder,
                                            TraceBlobView* packet,
-                                           int64_t /*packet_timestamp*/,
                                            PacketSequenceState* state,
                                            uint32_t field_id) {
   switch (field_id) {

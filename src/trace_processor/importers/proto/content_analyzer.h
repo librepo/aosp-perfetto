@@ -41,7 +41,6 @@ class ContentAnalyzerModule : public ProtoImporterModule {
 
   ModuleResult TokenizePacket(const protos::pbzero::TracePacket_Decoder&,
                               TraceBlobView* packet,
-                              int64_t packet_timestamp,
                               PacketSequenceState*,
                               uint32_t field_id) override;
 

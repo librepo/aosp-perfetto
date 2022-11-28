@@ -46,7 +46,6 @@ MetadataModule::MetadataModule(TraceProcessorContext* context)
 ModuleResult MetadataModule::TokenizePacket(
     const protos::pbzero::TracePacket::Decoder& decoder,
     TraceBlobView*,
-    int64_t,
     PacketSequenceState*,
     uint32_t field_id) {
   switch (field_id) {
