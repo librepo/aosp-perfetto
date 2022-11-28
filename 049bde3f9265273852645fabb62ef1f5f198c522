@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "53889c01_f74eeaa1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-28T13:24:52Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 13,
+        "startChar": 33,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "049bde3f9265273852645fabb62ef1f5f198c522",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bffd7455_5cb060d4",
@@ -14,6 +37,46 @@
       "writtenOn": "2022-11-25T16:29:51Z",
       "side": 1,
       "message": "Ptal.",
+      "revId": "049bde3f9265273852645fabb62ef1f5f198c522",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9d8af8e_db6fa28e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-28T13:24:52Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "049bde3f9265273852645fabb62ef1f5f198c522",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9411a17a_8f4ac5e2",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-28T13:24:52Z",
+      "side": 1,
+      "message": "nit: could do with some comments explaining what the deal is and what all the columns are.",
+      "range": {
+        "startLine": 547,
+        "startChar": 10,
+        "endLine": 563,
+        "endChar": 11
+      },
       "revId": "049bde3f9265273852645fabb62ef1f5f198c522",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
