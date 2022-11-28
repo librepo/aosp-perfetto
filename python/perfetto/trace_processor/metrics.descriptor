@@ -622,10 +622,15 @@ maxRuntime$
 name (	RnameY
 threads (2?.perfetto.protos.AndroidSimpleperfMetric.PerfEventMetric.ThreadRthreads
 total (Rtotal
-Ø+
-4protos/perfetto/metrics/android/startup_metric.protoperfetto.protos6protos/perfetto/metrics/android/process_metadata.proto"Ö*
+]
+)protos/perfetto/metrics/common/tags.protoperfetto.protos"
+	MetricTag
+name (	Rname
+³,
+4protos/perfetto/metrics/android/startup_metric.protoperfetto.protos6protos/perfetto/metrics/android/process_metadata.proto)protos/perfetto/metrics/common/tags.proto"†+
 AndroidStartupMetricG
-startup (2-.perfetto.protos.AndroidStartupMetric.StartupRstartupó
+startup (2-.perfetto.protos.AndroidStartupMetric.StartupRstartup.
+tags (2.perfetto.protos.MetricTagRtagsó
 TaskStateBreakdown$
 running_dur_ns (RrunningDurNs&
 runnable_dur_ns (RrunnableDurNs?

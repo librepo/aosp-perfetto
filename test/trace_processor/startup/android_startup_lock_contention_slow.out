@@ -11,8 +11,8 @@ android_startup {
         runnable_dur_ns: 0
         uninterruptible_sleep_dur_ns: 0
         interruptible_sleep_dur_ns: 0
-	uninterruptible_io_sleep_dur_ns: 0
-	uninterruptible_non_io_sleep_dur_ns: 0
+        uninterruptible_io_sleep_dur_ns: 0
+        uninterruptible_non_io_sleep_dur_ns: 0
       }
       other_processes_spawned_count: 0
       time_bind_application {
@@ -68,9 +68,18 @@ android_startup {
       installd_dur_ns: 0
       dex2oat_dur_ns: 0
     }
+    startup_type: "cold"
     slow_start_reason: "Time spent in bindApplication"
     slow_start_reason: "Main Thread - Lock contention"
     slow_start_reason: "Main Thread - Monitor contention"
-    startup_type: "cold"
+  }
+  tags {
+    name: "Time spent in bindApplication"
+  }
+  tags {
+    name: "Main Thread - Lock contention"
+  }
+  tags {
+    name: "Main Thread - Monitor contention"
   }
 }
