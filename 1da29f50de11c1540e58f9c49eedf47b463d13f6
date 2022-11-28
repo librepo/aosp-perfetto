@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b30e191_531edad7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-28T18:02:19Z",
+      "side": 1,
+      "message": "pta(nother)l - I had to rebase on top of Octavian\u0027s change. Thanks!",
+      "revId": "1da29f50de11c1540e58f9c49eedf47b463d13f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
