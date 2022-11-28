@@ -255,6 +255,7 @@ sql_tables_md = "${target_gen_dir}/sql-tables.md"
 
 nodejs_script("gen_sql_tables_md") {
   script = "src/gen_sql_tables_reference.js"
+  deps = [ "../../src/trace_processor/stdlib:gen_amalgamated_stdlib_json_docs" ]
   inputs = src_sql_tables
   outputs = [ sql_tables_md ]
   args = [
