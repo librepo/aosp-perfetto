@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58b3ffee_2f1e9b6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-11-28T18:29:51Z",
+      "side": 1,
+      "message": "Ah thanks for the cleanup. \nHowever, I banned snprintf a while ago because many people (including myself) keep forgetting that, in case of truncation, the return value of snprintf is the \"(unrestricted) len that would have been written if the storage was bigger\" not \"the amount of bytes written\". This led to exciting bugs in our codebase.\n\nIt\u0027s weird you didn\u0027t get a presubmit warning, we should have a presubmit for that.\n\nAnyways, I saw that we have other instances of sprintf in our codebase. Likely you didn\u0027t hit them because they are not built with chrome. But given we keep building with -Weverything I guess we\u0027ll hit this soon as well.\n\nI took the liberty of rewriting this CL and getting rid of all sprintf instances in our codebase.\n\nhttps://android-review.git.corp.google.com/c/platform/external/perfetto/+/2320549",
+      "revId": "57c5bdd5557e54398917efa9d118f85b42d07c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
