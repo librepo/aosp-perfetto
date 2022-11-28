@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665f2347_59bd83fc",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-28T15:03:51Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be a reference. Generally very bad practice to have a struct which takes a ref.",
+      "range": {
+        "startLine": 212,
+        "startChar": 18,
+        "endLine": 213,
+        "endChar": 26
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c3812b5_317f8f2e",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-28T15:03:51Z",
+      "side": 1,
+      "message": "allow_module_override - in the comment here, also make a note this needs enable_dev_features to be set otherwise we\u0027ll throw an error.",
+      "range": {
+        "startLine": 215,
+        "startChar": 7,
+        "endLine": 215,
+        "endChar": 29
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "979a7b03_fdeabdae",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-28T15:03:51Z",
+      "side": 1,
+      "message": "All of this (class and fields) needs documentation.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 2
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb86c97_4397ba6b",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-28T15:03:51Z",
+      "side": 1,
+      "message": "This error message should be more helpful i.e. specified dev_features, setting override flag - even talk about the shell flags (prefacing of course with a note that this is relevant if using shell.",
+      "range": {
+        "startLine": 1023,
+        "startChar": 70,
+        "endLine": 1026,
+        "endChar": 22
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c44e79b1_49e1ea0d",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-28T15:03:51Z",
+      "side": 1,
+      "message": "Add and override should live next to each other. Actually all the standard library stuff should be grouped: maybe we need to start having sub-headings actually. This would be a good place to start.",
+      "range": {
+        "startLine": 741,
+        "startChar": 67,
+        "endLine": 745,
+        "endChar": 50
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d11f89_ce7f88dd",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-28T15:03:51Z",
+      "side": 1,
+      "message": "OPT_ADD_SQL_MODULE",
+      "range": {
+        "startLine": 800,
+        "startChar": 18,
+        "endLine": 801,
+        "endChar": 19
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38623353_41a6925b",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-28T15:03:51Z",
+      "side": 1,
+      "message": "OVERRIDE_SQL_MODULE",
+      "range": {
+        "startLine": 804,
+        "startChar": 24,
+        "endLine": 805,
+        "endChar": 31
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f11801_39a7bc15",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-28T15:03:51Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be add-sql-module",
+      "range": {
+        "startLine": 827,
+        "startChar": 8,
+        "endLine": 827,
+        "endChar": 18
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09402631_f02487e6",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-28T15:03:51Z",
+      "side": 1,
+      "message": "Why just stdlib?",
+      "range": {
+        "startLine": 835,
+        "startChar": 75,
+        "endLine": 837,
+        "endChar": 35
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66fead38_b7be3ad1",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-28T15:03:51Z",
+      "side": 1,
+      "message": "override is a keyword in C++ so pretty sure this should throw a compile error.",
+      "range": {
+        "startLine": 1147,
+        "startChar": 53,
+        "endLine": 1147,
+        "endChar": 61
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24785d17_a50043a9",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-28T15:03:51Z",
+      "side": 1,
+      "message": "I\u0027d group and factor all the stdlib stuff into its own function. It\u0027s long/complicated enough to deserve it.",
+      "range": {
+        "startLine": 1578,
+        "startChar": 3,
+        "endLine": 1585,
+        "endChar": 0
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
