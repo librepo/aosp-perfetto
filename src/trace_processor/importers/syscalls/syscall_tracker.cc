@@ -51,7 +51,7 @@ void SyscallTracker::SetArchitecture(Architecture arch) {
         sys_write_string_id_ = id;
     } else {
       char unknown_str[64];
-      sprintf(unknown_str, "sys_%zu", i);
+      snprintf(unknown_str, sizeof(unknown_str), "sys_%zu", i);
       id = context_->storage->InternString(unknown_str);
     }
     arch_syscall_to_string_id_[i] = id;

@@ -400,7 +400,7 @@ void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
       if (eid < metatrace::EVENTS_MAX) {
         name_id = context_->storage->InternString(metatrace::kEventNames[eid]);
       } else {
-        sprintf(fallback, "Event %d", eid);
+        snprintf(fallback, sizeof(fallback), "Event %d", eid);
         name_id = context_->storage->InternString(fallback);
       }
     } else if (event.has_event_name_iid()) {
@@ -419,7 +419,7 @@ void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
         name_id =
             context_->storage->InternString(metatrace::kCounterNames[cid]);
       } else {
-        sprintf(fallback, "Counter %d", cid);
+        snprintf(fallback, sizeof(fallback), "Counter %d", cid);
         name_id = context_->storage->InternString(fallback);
       }
     } else {

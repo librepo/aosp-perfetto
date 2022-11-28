@@ -1728,7 +1728,7 @@ void FtraceParser::ParseScmCallStart(int64_t timestamp,
   protos::pbzero::ScmCallStartFtraceEvent::Decoder evt(blob.data, blob.size);
 
   char str[64];
-  sprintf(str, "scm id=%#" PRIx64, evt.x0());
+  snprintf(str, sizeof(str), "scm id=%#" PRIx64, evt.x0());
   StringId name_id = context_->storage->InternString(str);
   context_->slice_tracker->Begin(timestamp, track_id, kNullStringId, name_id);
 }
@@ -2146,7 +2146,7 @@ void FtraceParser::ParseInetSockSetState(int64_t timestamp,
   }
   uint32_t stream = skaddr_to_stream_[evt.skaddr()];
   char stream_str[64];
-  sprintf(stream_str, "TCP stream#%" PRIu32 "", stream);
+  snprintf(stream_str, sizeof(stream_str), "TCP stream#%" PRIu32 "", stream);
   StringId stream_id = context_->storage->InternString(stream_str);
 
   StringId slice_name_id;
