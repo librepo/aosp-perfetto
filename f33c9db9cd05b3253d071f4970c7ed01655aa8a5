@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ba44f00_81295048",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-28T13:23:26Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "f33c9db9cd05b3253d071f4970c7ed01655aa8a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3738d56a_7b3e7070",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 7
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-28T13:23:26Z",
+      "side": 1,
+      "message": "Couple small things with the CSS here:\nhttps://screenshot.googleplex.com/3GWPVZyqWezd8qf",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 5
+      },
+      "revId": "f33c9db9cd05b3253d071f4970c7ed01655aa8a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08bb0747_a7543d35",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-28T13:23:26Z",
+      "side": 1,
+      "message": "nit: Can we name this `is_highlighted` (either directly or using `as isHighlighted`)? That way the TypeScript below (`it.is_highlighted`) doesn\u0027t break the code style convention.",
+      "range": {
+        "startLine": 87,
+        "startChar": 10,
+        "endLine": 87,
+        "endChar": 24
+      },
+      "revId": "f33c9db9cd05b3253d071f4970c7ed01655aa8a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7af45cd5_c44c0946",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-28T13:23:26Z",
+      "side": 1,
+      "message": "nit: !\u003d\u003d 0 is probably slightly better, then it matches the behaviour of `!!foo` when `foo \u003d\u003d\u003d 2`",
+      "range": {
+        "startLine": 107,
+        "startChar": 23,
+        "endLine": 107,
+        "endChar": 46
+      },
+      "revId": "f33c9db9cd05b3253d071f4970c7ed01655aa8a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e72ebe2_4a2fc42f",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-28T13:23:26Z",
+      "side": 1,
+      "message": "nit: this is getting a bit long, could we extract it into a variable.",
+      "range": {
+        "startLine": 247,
+        "startChar": 10,
+        "endLine": 249,
+        "endChar": 50
+      },
+      "revId": "f33c9db9cd05b3253d071f4970c7ed01655aa8a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa874fb_082c4a7c",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-28T13:23:26Z",
+      "side": 1,
+      "message": "nit: all",
+      "range": {
+        "startLine": 292,
+        "startChar": 49,
+        "endLine": 292,
+        "endChar": 51
+      },
+      "revId": "f33c9db9cd05b3253d071f4970c7ed01655aa8a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cf5c752_8cb5360a",
+        "filename": "ui/src/frontend/logs_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-28T13:23:26Z",
+      "side": 1,
+      "message": "Could this go in `external/perfetto/ui/src/frontend/css_constants.ts`? This will make it easier for Dart and folks to restyle this.",
+      "range": {
+        "startLine": 123,
+        "startChar": 59,
+        "endLine": 123,
+        "endChar": 68
+      },
+      "revId": "f33c9db9cd05b3253d071f4970c7ed01655aa8a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaa7b788_0b413138",
+        "filename": "ui/src/frontend/logs_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-28T13:23:26Z",
+      "side": 1,
+      "message": "In the non-highlight case maybe we can not override this and then we don\u0027t have to worry about matching the background.",
+      "range": {
+        "startLine": 123,
+        "startChar": 71,
+        "endLine": 123,
+        "endChar": 78
+      },
+      "revId": "f33c9db9cd05b3253d071f4970c7ed01655aa8a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
