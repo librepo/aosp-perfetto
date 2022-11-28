@@ -239,7 +239,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
         const value = row[aggregationIndex(treeDepth, j, treeDepth)];
         const renderedValue = this.renderCell(
             result.metadata.aggregationColumns[j].column, value);
-        renderedCells.push(m('td', renderedValue));
+        renderedCells.push(m('td.aggregation', renderedValue));
       }
 
       renderedCells.push(this.renderDrillDownCell(area, drillFilters));
@@ -557,6 +557,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
             }),
             m(ReorderableCellGroup, {
               cells: aggregationTableHeaders,
+              extraClass: '.aggregation',
               onReorder:
                   (from: number, to: number, direction: DropDirection) => {
                     globals.dispatch(Actions.changePivotTableAggregationOrder(
