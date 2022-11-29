@@ -1715,6 +1715,14 @@ void TrackEventParser::ParseTrackEvent(int64_t ts,
                                        const TrackEventData* event_data,
                                        ConstBytes blob,
                                        uint32_t packet_sequence_id) {
+  const auto range_of_interest_start_us =
+      track_event_tracker_->GetRangeOfInterestStartUs();
+  if (context_->config.crop_track_events && range_of_interest_start_us &&
+      ts < *range_of_interest_start_us) {
+    // The event is outside of the range of interest, and cropping is enabled.
+    // So we ingore the event.
+    return;
+  }
   util::Status status =
       EventImporter(this, ts, event_data, std::move(blob), packet_sequence_id)
           .Import();
