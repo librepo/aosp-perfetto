@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5da7527_c21d4a47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-29T20:05:55Z",
+      "side": 1,
+      "message": "Looks reasonable. Posted some thoughts on the change, but it wouldn\u0027t be a problem to submit as is.",
+      "revId": "70e04c4e80cf9a0d2196f7f8df9dc0cc2d2021ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0232e90a_4aa1ffad",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-29T20:05:55Z",
+      "side": 1,
+      "message": "At first glance, I don\u0027t like that we\u0027re appending to pid_fds even when not using \"resolve_process_fds\". Exposing the syscall args/ret data in the trace is generally applicable, but the fd scraping affecting all users of syscall tracing is slightly suboptimal. OTOH it might be simpler to take the hit than trying to properly track \"are any of the concurrent ftrace data sources using fd scraping?\".\n\n-\u003e Having thought about it, fine to keep as is. Still posting the comment to note that it\u0027s something that was considered.",
+      "range": {
+        "startLine": 933,
+        "startChar": 4,
+        "endLine": 933,
+        "endChar": 11
+      },
+      "revId": "70e04c4e80cf9a0d2196f7f8df9dc0cc2d2021ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ec1903_e110c4b6",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-29T20:05:55Z",
+      "side": 1,
+      "message": "nit: comment feels redundant given that it\u0027s a local function and has 3 lines of code.\n\nOr even just make it a function-local lambda.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 54
+      },
+      "revId": "70e04c4e80cf9a0d2196f7f8df9dc0cc2d2021ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20976ba8_6d738197",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-29T20:05:55Z",
+      "side": 1,
+      "message": "No action needed: passing thought, I wonder if also looking for sys_close(fd) from syscall_enter would be a good hedge since the closed fd becomes a likely candidate for reuse, and code doing fd closing is also likely to be creating new ones.",
+      "range": {
+        "startLine": 474,
+        "startChar": 42,
+        "endLine": 474,
+        "endChar": 65
+      },
+      "revId": "70e04c4e80cf9a0d2196f7f8df9dc0cc2d2021ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcc68718_d6d7ff97",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-29T20:05:55Z",
+      "side": 1,
+      "message": "Unsurprisingly, this is a very small subset of calls that create fds, but we also can\u0027t expect to cover all of them. After all, of this is best-effort acceleration to the ps data source\u0027s relatively infrequent scraping.\n\nBut we should have a comment (maybe on the function declaration, or maybe at the callsite, not sure) clearly stating that this only handles a couple of common syscalls and makes no guarantees on completeness. Right now the callsites and function names might mislead a reader to think this is more sophisticated than it is.",
+      "range": {
+        "startLine": 477,
+        "startChar": 0,
+        "endLine": 482,
+        "endChar": 51
+      },
+      "revId": "70e04c4e80cf9a0d2196f7f8df9dc0cc2d2021ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45161692_513978ef",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-29T20:05:55Z",
+      "side": 1,
+      "message": "Can we please avoid default args, this hides the scope of the change and encumbers refactoring.",
+      "range": {
+        "startLine": 53,
+        "startChar": 52,
+        "endLine": 53,
+        "endChar": 78
+      },
+      "revId": "70e04c4e80cf9a0d2196f7f8df9dc0cc2d2021ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7849ca68_4b4de682",
+        "filename": "src/traced/probes/ftrace/ftrace_metadata.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-29T20:05:55Z",
+      "side": 1,
+      "message": "Design question: if we reduced this to just tracking the pids (as in, if a process made a respective syscall in the traced_probes tick period, rescan all of its fds), would it be too expensive? And/or devolve into efffectively scraping everything every tick? At least for your usecase, since it\u0027ll all depend on the activity of a particular system.\n\nThe monitored syscall list is so sparse that I wonder how effective it is in practice.",
+      "range": {
+        "startLine": 153,
+        "startChar": 28,
+        "endLine": 153,
+        "endChar": 51
+      },
+      "revId": "70e04c4e80cf9a0d2196f7f8df9dc0cc2d2021ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

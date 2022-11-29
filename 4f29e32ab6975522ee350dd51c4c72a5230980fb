@@ -127,6 +127,30 @@
       },
       "revId": "4f29e32ab6975522ee350dd51c4c72a5230980fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a48174d_78e77af5",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-29T20:05:55Z",
+      "side": 1,
+      "message": "Fwiw the space of bitness and raw_syscalls is full of edge cases. Some examples: \n* there can be both 32 and 64 bit userspace processes on a system, raw_syscalls doesn\u0027t specify the process bitness. And the bitness is in general (surprisingly) difficult enough to find out that perfetto doesn\u0027t have that info, and makes naive assumptions instead.\n* on x86-64 you can still call 32 bit syscalls as a 64 bit process. \"strace\" even upstreamed a new ptrace syscall arg (PTRACE_GET_SYSCALL_INFO) to try to account for such obscurity.\n\nSo it\u0027s also fine to make a simplifying assumption here, but it\u0027d be useful to have a comment that informs the reader. Otherwise folks reading the code will go \"hmm, what\u0027s done for 32bit vs 64bit?\", or even mistakenly think that the edge cases are covered.",
+      "parentUuid": "9942dd4e_6c60e93e",
+      "range": {
+        "startLine": 968,
+        "startChar": 9,
+        "endLine": 968,
+        "endChar": 16
+      },
+      "revId": "4f29e32ab6975522ee350dd51c4c72a5230980fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

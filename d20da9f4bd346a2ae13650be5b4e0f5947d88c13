@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94f573ff_a7e90ae5",
+        "filename": "src/traced/probes/ftrace/cpu_reader_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3018,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-29T20:05:55Z",
+      "side": 0,
+      "message": "nit: please keep the trailing space since it\u0027s part of the xxd data itself (0x20 \u003d space)",
+      "range": {
+        "startLine": 3018,
+        "startChar": 71,
+        "endLine": 3018,
+        "endChar": 72
+      },
+      "revId": "d20da9f4bd346a2ae13650be5b4e0f5947d88c13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
