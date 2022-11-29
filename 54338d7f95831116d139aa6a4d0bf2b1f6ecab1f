@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c86a7fa_3f8e8be5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1958229
+      },
+      "writtenOn": "2022-11-29T11:19:23Z",
+      "side": 1,
+      "message": "trusty_ipc_poll_end",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "54338d7f95831116d139aa6a4d0bf2b1f6ecab1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "968165b8_dbc028e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1958229
+      },
+      "writtenOn": "2022-11-29T11:19:23Z",
+      "side": 1,
+      "message": "tipc poll",
+      "range": {
+        "startLine": 9,
+        "startChar": 40,
+        "endLine": 9,
+        "endChar": 42
+      },
+      "revId": "54338d7f95831116d139aa6a4d0bf2b1f6ecab1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea09f1b_6ad8d7dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1958229
+      },
+      "writtenOn": "2022-11-29T11:19:23Z",
+      "side": 1,
+      "message": "Also, remove",
+      "range": {
+        "startLine": 10,
+        "startChar": 38,
+        "endLine": 10,
+        "endChar": 44
+      },
+      "revId": "54338d7f95831116d139aa6a4d0bf2b1f6ecab1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7319423e_1c9da965",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1958229
+      },
+      "writtenOn": "2022-11-29T11:19:23Z",
+      "side": 1,
+      "message": "event",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "54338d7f95831116d139aa6a4d0bf2b1f6ecab1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68281079_a13fd936",
+        "filename": "src/traced/probes/ftrace/event_info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958229
+      },
+      "writtenOn": "2022-11-29T11:19:23Z",
+      "side": 1,
+      "message": "The format of the file and that of ftrace_descriptors.cc is not proper. \nPlease run git cl format, amend the suggested changes and upload again.",
+      "revId": "54338d7f95831116d139aa6a4d0bf2b1f6ecab1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c1208e_23e2c391",
+        "filename": "src/traced/probes/ftrace/test/data/synthetic/events/trusty/trusty_ipc_poll/format",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958229
+      },
+      "writtenOn": "2022-11-29T11:19:23Z",
+      "side": 1,
+      "message": "The event to be removed is poll_end, not the poll. So, restore this file.",
+      "revId": "54338d7f95831116d139aa6a4d0bf2b1f6ecab1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
