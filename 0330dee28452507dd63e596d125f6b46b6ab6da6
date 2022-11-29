@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bf0cafa_fd947d16",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-29T12:13:27Z",
+      "side": 1,
+      "message": "For flexibility, should we use an enum in the vein of drop_ftrace_data_before? Also feel like the naming should be consistent with `drop_ftrace_data_before` as well?",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 33
+      },
+      "revId": "0330dee28452507dd63e596d125f6b46b6ab6da6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5324c9d8_fd2e621f",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 11689,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-29T12:13:27Z",
+      "side": 1,
+      "message": "If this is specific to TrackEvent, this should have a prefix to the class/field name which reflects that.",
+      "range": {
+        "startLine": 11689,
+        "startChar": 4,
+        "endLine": 11689,
+        "endChar": 19
+      },
+      "revId": "0330dee28452507dd63e596d125f6b46b6ab6da6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcfc3551_e1451a01",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-29T12:13:27Z",
+      "side": 1,
+      "message": "You can just pass `packet.range_of_interest()` to this.",
+      "range": {
+        "startLine": 64,
+        "startChar": 61,
+        "endLine": 65,
+        "endChar": 64
+      },
+      "revId": "0330dee28452507dd63e596d125f6b46b6ab6da6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20bd5fa6_238498a7",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-29T12:13:27Z",
+      "side": 1,
+      "message": "Please don\u0027t ELOG - it just creates spam and trace processor should be as quiet as possible. Just rely on the stat.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 61
+      },
+      "revId": "0330dee28452507dd63e596d125f6b46b6ab6da6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f33305_cfc223e2",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-29T12:13:27Z",
+      "side": 1,
+      "message": "Just `range_of_interest_start_us()`",
+      "range": {
+        "startLine": 139,
+        "startChar": 26,
+        "endLine": 139,
+        "endChar": 51
+      },
+      "revId": "0330dee28452507dd63e596d125f6b46b6ab6da6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d356349_502e90e8",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_reliable_range.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-29T12:13:27Z",
+      "side": 1,
+      "message": "Can we make this a function in the standard library and start using it here? Specifically getting an int_value from the metadata table for a given name.",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 83
+      },
+      "revId": "0330dee28452507dd63e596d125f6b46b6ab6da6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4151bf53_642649fe",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-29T12:13:27Z",
+      "side": 1,
+      "message": "Hmmmmmm this is getting a tad worrying that we are piling on flags here. We need to watch this closely before testing gets out of hand because of the combinatorial explosion in the number of flags we test with.",
+      "range": {
+        "startLine": 167,
+        "startChar": 27,
+        "endLine": 169,
+        "endChar": 28
+      },
+      "revId": "0330dee28452507dd63e596d125f6b46b6ab6da6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
