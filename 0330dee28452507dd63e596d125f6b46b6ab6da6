@@ -345,6 +345,30 @@
       },
       "revId": "0330dee28452507dd63e596d125f6b46b6ab6da6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4812b2c_27a5d51a",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2022-11-29T14:56:46Z",
+      "side": 1,
+      "message": "Yes, analyze-trace-proto-content should go soon.",
+      "parentUuid": "8dc327e2_c6737430",
+      "range": {
+        "startLine": 167,
+        "startChar": 27,
+        "endLine": 169,
+        "endChar": 28
+      },
+      "revId": "0330dee28452507dd63e596d125f6b46b6ab6da6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09e27fce_ea3e21e6",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11104,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2022-11-29T14:56:46Z",
+      "side": 1,
+      "message": "I would expect an |end_us| to represent a range, but it looks like we\u0027re only cropping on the left?",
+      "range": {
+        "startLine": 11104,
+        "startChar": 18,
+        "endLine": 11104,
+        "endChar": 26
+      },
+      "revId": "5426dce81eecc6e3b473768e2c56d02bcdb6ddee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
