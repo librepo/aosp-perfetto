@@ -113,10 +113,15 @@ DROP VIEW IF EXISTS chrome_reliable_range;
 CREATE VIEW chrome_reliable_range
 AS
 SELECT
-  MAX(thread_start, data_loss_free_start) AS start,
-  IIF(thread_start >= data_loss_free_start,
-      'First slice for utid=' || limiting_utid,
-      'Missing process data for upid=' || limiting_upid) AS reason,
+  -- If the trace has a cropping packet, we don't want to recompute the reliable
+  -- based on cropped track events - the result might be incorrect.g
+  IFNULL((SELECT int_value FROM metadata WHERE name = 'range_of_interest_start_us'),
+         MAX(thread_start, data_loss_free_start)) AS start,
+  IIF((SELECT int_value FROM metadata WHERE name = 'range_of_interest_start_us') IS NOT NULL,
+      'Range of interest packet',
+      IIF(thread_start >= data_loss_free_start,
+          'First slice for utid=' || limiting_utid,
+          'Missing process data for upid=' || limiting_upid)) AS reason,
   limiting_upid AS debug_limiting_upid,
   limiting_utid AS debug_limiting_utid
 FROM
