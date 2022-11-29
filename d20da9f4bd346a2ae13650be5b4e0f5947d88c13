@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f1ae869_6c4b140b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-29T17:30:11Z",
+      "side": 1,
+      "message": "LGTM, will look at the other patch shortly.",
+      "revId": "d20da9f4bd346a2ae13650be5b4e0f5947d88c13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

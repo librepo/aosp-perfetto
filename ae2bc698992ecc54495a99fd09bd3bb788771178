@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "932157ed_16d5ec61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-29T17:30:11Z",
+      "side": 1,
+      "message": "Yeah, I understand wanting to get as much done with existing functionality as possible, even if there are limitations. My main worry here is that this data will be unreliable due to the async resolution of fds. And I wouldn\u0027t want to be in a place where I have to second-guess whether the trace data is wrong while investigating something. But again, not pushing back on the change, let\u0027s see if it proves to be good enough in practice (and put appropriate warnings on the fd scraping config options so that any other users coming across it are aware of the limitations).\n\nAgreed that ebpf is clumsy to get working outside of local scripting tools. Eprobes might make it simpler to craft a derived tracepoint that\u0027ll be easy to plug into Perfetto, but that requires quite recent kernels. Something to keep in mind if this feature keeps seeing use.",
+      "parentUuid": "9e20ea05_63e0e1c5",
+      "revId": "ae2bc698992ecc54495a99fd09bd3bb788771178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfc1de21_b7b4d15d",
@@ -184,6 +202,30 @@
       "side": 1,
       "message": "I might be missing something but reading that code the only array handling I see is tracking of the array index via `GetNextArrayEntryIndex`/`IncrementArrayEntryIndex`.\n\nApart from that the key of the args entry is still build up manually and interned afterwards, see https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/importers/json/json_utils.cc;l\u003d173;drc\u003dc15b9a45ad0a9a3f8e71a6e9cdd9b4c13d4a9e29\n\nAs such I do not see much gain especially since we have a less dynamic set of args here compared to a generic json document. As such we can benefit from interning the args only once compared to on every arg added.",
       "parentUuid": "2f637a18_0d2a780f",
+      "range": {
+        "startLine": 1574,
+        "startChar": 8,
+        "endLine": 1574,
+        "endChar": 63
+      },
+      "revId": "ae2bc698992ecc54495a99fd09bd3bb788771178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53efa464_2035e879",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-29T17:30:11Z",
+      "side": 1,
+      "message": "It\u0027s mostly that there is a convention for repeated args (one flat_key and different child_keys, e.g. args[0], args[1], etc), so it\u0027d be nice to follow it. That\u0027s the approach recommended by the primary author of trace_processor (Lalit).\n\nPersonally I\u0027m less opinitionated here, as I expect you to be the only users of this feature (for now?). But it\u0027ll be harder to change the conventions if someone starts depending on the args in queries/metrics.\n\nSo I\u0027d say try sketching up a repeated args version locally, and if it looks to messy, keep this as is. Fwiw I don\u0027t think reinterning costs are significant enough to avoid, but we\u0027d need to profile the code to know for sure.",
+      "parentUuid": "3ea36e38_5a641409",
       "range": {
         "startLine": 1574,
         "startChar": 8,
