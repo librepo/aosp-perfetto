@@ -95,6 +95,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ececed4_b6580a69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-11-29T16:51:50Z",
+      "side": 1,
+      "message": "I\u0027ll look at the contents once Padmanaha\u0027s lgtm\u0027d the patch, but wanted to note that you should run the patch through \"git cl format\" (which will require chromium depot tools, see https://perfetto.dev/docs/contributing/getting-started#contributing) to avoid the big changes to regenerated files.",
+      "revId": "54338d7f95831116d139aa6a4d0bf2b1f6ecab1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68281079_a13fd936",
         "filename": "src/traced/probes/ftrace/event_info.cc",
         "patchSetId": 2
