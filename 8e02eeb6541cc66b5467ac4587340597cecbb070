@@ -16,6 +16,24 @@
       "message": "Thanks for putting this together!\n\nThe main high-level question that I have is whether we would want this in chrome_tasks.sql or in a separate script?\n\nGiven that chrome_tasks.sql is used in a bunch of places, being able to explicitly describe the list of prerequisites (in terms of categories). I wonder it makes sense to have two separate scripts and tables (i.e. chrome_tasks and chrome_long_tasks) and refactor the code here to share the data between them?",
       "revId": "8e02eeb6541cc66b5467ac4587340597cecbb070",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab078576_32eef9cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-11-29T16:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9040ee91_c5e27301",
+      "revId": "8e02eeb6541cc66b5467ac4587340597cecbb070",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
