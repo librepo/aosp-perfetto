@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc54a861_864f60ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1006805
+      },
+      "writtenOn": "2022-11-29T17:13:43Z",
+      "side": 1,
+      "message": "This is getting close to being the last blocker on https://bugs.chromium.org/p/chromium/issues/detail?id\u003d983223#c40 (and it still needs to roll through DEPS). It\u0027d be good if it could land soon 😊",
+      "revId": "934f8df1096242c4d61d54a00abc1a18ed1e6e16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
