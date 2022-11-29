@@ -301,6 +301,30 @@
       },
       "revId": "fa90599e7f4d3cd2f71771885eb5ce417ad1bf21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2474199_a858016a",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-29T09:54:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c5d84b8_2512a397",
+      "range": {
+        "startLine": 923,
+        "startChar": 7,
+        "endLine": 923,
+        "endChar": 25
+      },
+      "revId": "fa90599e7f4d3cd2f71771885eb5ce417ad1bf21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
