@@ -1690,6 +1690,90 @@ class TrackDecider {
     await this.addKernelThreadGrouping(
         this.engine.getProxy('TrackDecider::addKernelThreadGrouping'));
 
+    {
+      await this.engine.query(`
+      create table post_nav_slices as 
+      select 
+        s1.id as nav_id,
+        s2.id as slice_id,
+        s2.track_id,
+        s2.ts,
+        s2.dur,
+        s2.id,
+        s2.depth,
+        s2.name
+      from slice as s1 
+      join following_flow(s1.id) as f
+      join ancestor_slice(f.slice_out) as s2 
+      where s1.name = 'chrome::Navigate'
+      group by 1, 2`);
+
+      const result = await this.engine.query(`
+      select
+        nav_id,
+        track_id
+      from post_nav_slices
+      group by 1, 2`);
+
+      const it = result.iter({
+        nav_id: NUM,
+        track_id: NUM,
+      });
+
+      const navigations: {[nav_id: number]: string} = {};
+
+      for (; it.valid(); it.next()) {
+        if (navigations[it.nav_id] === undefined) {
+          const uuid = uuidv4();
+          navigations[it.nav_id] = uuid;
+
+          const summaryTrackId = uuidv4();
+          const groupName = `chrome::Navigate (id=${it.nav_id})`;
+
+          await this.engine.query(`
+          create table post_nav_slices_${it.nav_id} as
+          select *
+          from post_nav_slices
+          where nav_id = ${it.nav_id}
+          `);
+
+          this.tracksToAdd.push({
+            id: summaryTrackId,
+            engineId: this.engineId,
+            kind: NULL_TRACK_KIND,
+            trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
+            name: groupName,
+            trackGroup: undefined,
+            config: {},
+          });
+
+          const addGroup = Actions.addTrackGroup({
+            engineId: this.engineId,
+            summaryTrackId,
+            name: groupName,
+            id: uuid, 
+            collapsed: true,
+          });
+          this.addTrackGroupActions.push(addGroup);
+        }
+
+        this.tracksToAdd.push({
+          engineId: this.engineId,
+          kind: 'GenericSliceTrack',
+          name: `Track ${it.track_id}`,
+          trackGroup: navigations[it.nav_id],
+          trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
+          config: {
+            sqlTrackId: it.track_id,
+            sqlTableName: `post_nav_slices_${it.nav_id}`,
+            sliceHeight: 5,
+            showNames: false,
+          },
+        });
+      }
+    }
+
+
     // Create the per-process track groups. Note that this won't necessarily
     // create a track per process. If a process has been completely idle and has
     // no sched events, no track group will be emitted.

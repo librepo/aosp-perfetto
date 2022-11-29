@@ -21,6 +21,9 @@ import {NewTrackArgs} from '../../frontend/track';
 
 export interface GenericSliceTrackConfig {
   sqlTrackId: number;
+  sqlTableName?: string;
+  sliceHeight?: number;
+  showNames?: boolean;
 }
 
 export interface GenericSliceTrackTypes extends NamedSliceTrackTypes {
@@ -40,7 +43,7 @@ export class GenericSliceTrack extends NamedSliceTrack<GenericSliceTrackTypes> {
   async initSqlTable(tableName: string): Promise<void> {
     const sql = `create view ${tableName} as
     select ts, dur, id, depth, ifnull(name, '') as name
-    from slice where track_id = ${this.config.sqlTrackId}`;
+    from ${this.config.sqlTableName ? this.config.sqlTableName : 'slice'} where track_id = ${this.config.sqlTrackId}`;
     await this.engine.query(sql);
   }
 }

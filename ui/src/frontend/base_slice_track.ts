@@ -160,7 +160,10 @@ type CastInternal<S extends Slice> = S&SliceInternal;
 export interface BaseSliceTrackTypes {
   slice: Slice;
   row: BaseSliceRow;
-  config: {};
+  config: {
+    sliceHeight?: number;
+    showNames?: boolean;
+  };
 }
 
 export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
@@ -387,6 +390,9 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
     ctx.font = '12px Roboto Condensed';
     ctx.textBaseline = 'middle';
     for (const slice of vizSlices) {
+      if (this.config.showNames === false)
+        continue;
+
       if ((slice.flags & SLICE_FLAGS_INSTANT) || !slice.title ||
           slice.w < SLICE_MIN_WIDTH_FOR_TEXT_PX) {
         continue;
@@ -404,6 +410,9 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
     ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
     ctx.font = '10px Roboto Condensed';
     for (const slice of vizSlices) {
+      if (this.config.showNames === false)
+        continue;
+
       if (slice.w < SLICE_MIN_WIDTH_FOR_TEXT_PX || !slice.subTitle ||
           (slice.flags & SLICE_FLAGS_INSTANT)) {
         continue;
@@ -701,7 +710,7 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
     if (lay.heightMode === 'FIXED') {
       trackHeight = lay.fixedHeight;
     } else {
-      trackHeight = 2 * lay.padding + rows * (lay.sliceHeight + lay.rowSpacing);
+      trackHeight = 2 * lay.padding + rows * (this.config.sliceHeight || lay.sliceHeight + lay.rowSpacing);
     }
 
     // Compute the slice height.
@@ -713,7 +722,7 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
       rowSpacing = Math.max(lay.rowSpacing, rowHeight - sliceHeight);
       rowSpacing = Math.floor(rowSpacing * 2) / 2;
     } else {
-      sliceHeight = lay.sliceHeight;
+      sliceHeight = this.config.sliceHeight || lay.sliceHeight;
     }
     this.computedSliceHeight = sliceHeight;
     this.computedTrackHeight = trackHeight;
