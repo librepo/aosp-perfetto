@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22ad5a70_62cd3b68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-29T14:47:18Z",
+      "side": 1,
+      "message": "@hjd@google.com I took the chance to play with a map of tid to pid mappings a bit. It seems to work reasonably well. I also pushed If5bf8e9e084e7f2520512c3be3ce741dd63c95d9 as WIP to see how an fd table could look like.",
+      "revId": "cf774d2871d252cc9f98776d2ea07bd2f5c8f631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
