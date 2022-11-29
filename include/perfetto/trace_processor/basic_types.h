@@ -132,6 +132,11 @@ struct PERFETTO_EXPORT_COMPONENT Config {
   // When set to true, trace processor will be augmented with a bunch of helpful
   // features for local development such as extra SQL fuctions.
   bool enable_dev_features = false;
+
+  // When set to true, trace processor ignores track events outside of the
+  // "range of interest", which is specified in a special TracePacket.
+  // If a "range of interest" is not provided, this flag is a noop.
+  bool crop_track_events = false;
 };
 
 // Represents a dynamically typed value returned by SQL.
