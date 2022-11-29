@@ -369,6 +369,30 @@
       },
       "revId": "0330dee28452507dd63e596d125f6b46b6ab6da6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb369afc_6163b390",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-11-29T14:59:05Z",
+      "side": 1,
+      "message": "Hang on that\u0027s a problem in itself though. Are we going to have this enabled by default then? Isn\u0027t that a big memory regression though? (since we\u0027re going to have a separate table keeping track of every packet ingested).",
+      "parentUuid": "c4812b2c_27a5d51a",
+      "range": {
+        "startLine": 167,
+        "startChar": 27,
+        "endLine": 169,
+        "endChar": 28
+      },
+      "revId": "0330dee28452507dd63e596d125f6b46b6ab6da6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
