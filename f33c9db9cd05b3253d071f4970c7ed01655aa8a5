@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "108b8133_1fa97f23",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 7
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-29T15:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3738d56a_7b3e7070",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 5
+      },
+      "revId": "f33c9db9cd05b3253d071f4970c7ed01655aa8a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08bb0747_a7543d35",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-28T13:23:26Z",
       "side": 1,
       "message": "nit: Can we name this `is_highlighted` (either directly or using `as isHighlighted`)? That way the TypeScript below (`it.is_highlighted`) doesn\u0027t break the code style convention.",
+      "range": {
+        "startLine": 87,
+        "startChar": 10,
+        "endLine": 87,
+        "endChar": 24
+      },
+      "revId": "f33c9db9cd05b3253d071f4970c7ed01655aa8a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7137915_2c00562c",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-29T15:24:32Z",
+      "side": 1,
+      "message": "Here you mean call it `isHighlighted`? If yes, done.",
+      "parentUuid": "08bb0747_a7543d35",
       "range": {
         "startLine": 87,
         "startChar": 10,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46a015e9_c5a7cbf5",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-29T15:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7af45cd5_c44c0946",
+      "range": {
+        "startLine": 107,
+        "startChar": 23,
+        "endLine": 107,
+        "endChar": 46
+      },
+      "revId": "f33c9db9cd05b3253d071f4970c7ed01655aa8a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e72ebe2_4a2fc42f",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5efeb4_5c775097",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-29T15:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e72ebe2_4a2fc42f",
+      "range": {
+        "startLine": 247,
+        "startChar": 10,
+        "endLine": 249,
+        "endChar": 50
+      },
+      "revId": "f33c9db9cd05b3253d071f4970c7ed01655aa8a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fa874fb_082c4a7c",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-11-28T13:23:26Z",
       "side": 1,
       "message": "nit: all",
+      "range": {
+        "startLine": 292,
+        "startChar": 49,
+        "endLine": 292,
+        "endChar": 51
+      },
+      "revId": "f33c9db9cd05b3253d071f4970c7ed01655aa8a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82f4a160_b30ef595",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-29T15:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fa874fb_082c4a7c",
       "range": {
         "startLine": 292,
         "startChar": 49,
@@ -169,6 +289,54 @@
       "writtenOn": "2022-11-28T13:23:26Z",
       "side": 1,
       "message": "In the non-highlight case maybe we can not override this and then we don\u0027t have to worry about matching the background.",
+      "range": {
+        "startLine": 123,
+        "startChar": 71,
+        "endLine": 123,
+        "endChar": 78
+      },
+      "revId": "f33c9db9cd05b3253d071f4970c7ed01655aa8a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5045c68_c430386a",
+        "filename": "ui/src/frontend/logs_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-29T15:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cf5c752_8cb5360a",
+      "range": {
+        "startLine": 123,
+        "startChar": 59,
+        "endLine": 123,
+        "endChar": 68
+      },
+      "revId": "f33c9db9cd05b3253d071f4970c7ed01655aa8a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "551cb719_ccb830c7",
+        "filename": "ui/src/frontend/logs_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-29T15:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaa7b788_0b413138",
       "range": {
         "startLine": 123,
         "startChar": 71,
