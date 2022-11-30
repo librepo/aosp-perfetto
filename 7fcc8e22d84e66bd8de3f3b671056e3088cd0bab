@@ -34,6 +34,24 @@
       "parentUuid": "fcbe1632_0c130b83",
       "revId": "7fcc8e22d84e66bd8de3f3b671056e3088cd0bab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "401d5f0f_622fd9ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-30T06:54:06Z",
+      "side": 1,
+      "message": "To be honest, it\u0027s not immediately clear to me how to improve situations here — the solutions here would probably require a bit of a rethink of the exact UX / UI surface for the pivot table customisation. Given that the implementation of this shouldn\u0027t be difficult (it\u0027s a question of how to configure the menu), so I\u0027d probably recommend grabbing Primiano for an hour once the rest of the blockers are out of the way.",
+      "parentUuid": "e8979633_85ed5d5d",
+      "revId": "7fcc8e22d84e66bd8de3f3b671056e3088cd0bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
