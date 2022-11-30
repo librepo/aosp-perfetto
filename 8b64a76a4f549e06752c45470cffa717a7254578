@@ -46,6 +46,30 @@
       },
       "revId": "8b64a76a4f549e06752c45470cffa717a7254578",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee5a4ca_4ac3809a",
+        "filename": "src/trace_processor/stdlib/chrome/cpu_powerups.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-30T14:09:40Z",
+      "side": 1,
+      "message": "Unfortunately presubmits from web interface are not the same as presubmits from depot tools. If you have depot tools installed, you can just run `git cl presubmit`. It also runs every time you do `git cl upload`.",
+      "parentUuid": "518bef03_2f12308d",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "8b64a76a4f549e06752c45470cffa717a7254578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
