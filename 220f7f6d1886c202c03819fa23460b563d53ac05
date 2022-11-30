@@ -16,6 +16,24 @@
       "message": "Friendly ping on this.",
       "revId": "220f7f6d1886c202c03819fa23460b563d53ac05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a693a1_f6f37f68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-11-30T18:00:06Z",
+      "side": 1,
+      "message": "Oh, sorry, I thought I approved this, LGTM!",
+      "parentUuid": "ad63c396_b8eeb64b",
+      "revId": "220f7f6d1886c202c03819fa23460b563d53ac05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
