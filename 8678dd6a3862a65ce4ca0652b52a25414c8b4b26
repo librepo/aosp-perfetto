@@ -111,6 +111,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f7500f_21cc4b21",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks_template.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-11-30T18:45:17Z",
+      "side": 1,
+      "message": "Sure, this makes sense; for a bit of context on why I\u0027d pulled this out: I planned on using this, rather than chrome_mojo_slices_tbl for some of the browser interval calculations\n\nDone.",
+      "parentUuid": "9cf655d4_3f1bea54",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "8678dd6a3862a65ce4ca0652b52a25414c8b4b26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34f87f87_2fa6f5c9",
@@ -124,6 +148,24 @@
       "writtenOn": "2022-11-30T11:34:16Z",
       "side": 1,
       "message": "Same comment as above, let\u0027s reuse tables from chrome_tasks using CREATE_VIEW_FUNCTION\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql;l\u003d115?q\u003dchrome_tasks\u0026ss\u003dchromium",
+      "revId": "8678dd6a3862a65ce4ca0652b52a25414c8b4b26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d63064f_4f1a7bc8",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks_template.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-11-30T18:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34f87f87_2fa6f5c9",
       "revId": "8678dd6a3862a65ce4ca0652b52a25414c8b4b26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
