@@ -22,6 +22,30 @@
       },
       "revId": "8b64a76a4f549e06752c45470cffa717a7254578",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "518bef03_2f12308d",
+        "filename": "src/trace_processor/stdlib/chrome/cpu_powerups.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1967915
+      },
+      "writtenOn": "2022-11-30T14:06:11Z",
+      "side": 1,
+      "message": "I ran the presubmit check from the web interface.  It passed without errors: https://android-build.googleplex.com/builds/presubmit-status?change_id\u003d2300339\u0026revision_id\u003d9\u0026host\u003dandroid\u0026id\u003d6640779705876480.\n\nHow do I run the new presubmit checks?",
+      "parentUuid": "910d5648_e3af28bb",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "8b64a76a4f549e06752c45470cffa717a7254578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
