@@ -66,6 +66,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1bd41abb_f1c04cf2",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-30T15:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0ec1903_e110c4b6",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 54
+      },
+      "revId": "70e04c4e80cf9a0d2196f7f8df9dc0cc2d2021ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "20976ba8_6d738197",
         "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
         "patchSetId": 4
@@ -77,6 +101,30 @@
       "writtenOn": "2022-11-29T20:05:55Z",
       "side": 1,
       "message": "No action needed: passing thought, I wonder if also looking for sys_close(fd) from syscall_enter would be a good hedge since the closed fd becomes a likely candidate for reuse, and code doing fd closing is also likely to be creating new ones.",
+      "range": {
+        "startLine": 474,
+        "startChar": 42,
+        "endLine": 474,
+        "endChar": 65
+      },
+      "revId": "70e04c4e80cf9a0d2196f7f8df9dc0cc2d2021ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef35572a_f7ff4f87",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-30T15:04:37Z",
+      "side": 1,
+      "message": "Absolutely correct, I have it on my list to do a follow up change. This would add tracking of fds getting closed and hence potentially recycled. I just did not want to blow this patch series up even further.",
+      "parentUuid": "20976ba8_6d738197",
       "range": {
         "startLine": 474,
         "startChar": 42,
@@ -110,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17adcc87_5e0c54b6",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-30T15:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcc68718_d6d7ff97",
+      "range": {
+        "startLine": 477,
+        "startChar": 0,
+        "endLine": 482,
+        "endChar": 51
+      },
+      "revId": "70e04c4e80cf9a0d2196f7f8df9dc0cc2d2021ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45161692_513978ef",
@@ -133,6 +205,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b06728_f74f4b55",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-30T15:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45161692_513978ef",
+      "range": {
+        "startLine": 53,
+        "startChar": 52,
+        "endLine": 53,
+        "endChar": 78
+      },
+      "revId": "70e04c4e80cf9a0d2196f7f8df9dc0cc2d2021ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7849ca68_4b4de682",
@@ -146,6 +242,30 @@
       "writtenOn": "2022-11-29T20:05:55Z",
       "side": 1,
       "message": "Design question: if we reduced this to just tracking the pids (as in, if a process made a respective syscall in the traced_probes tick period, rescan all of its fds), would it be too expensive? And/or devolve into efffectively scraping everything every tick? At least for your usecase, since it\u0027ll all depend on the activity of a particular system.\n\nThe monitored syscall list is so sparse that I wonder how effective it is in practice.",
+      "range": {
+        "startLine": 153,
+        "startChar": 28,
+        "endLine": 153,
+        "endChar": 51
+      },
+      "revId": "70e04c4e80cf9a0d2196f7f8df9dc0cc2d2021ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9901ee6a_b8f634d1",
+        "filename": "src/traced/probes/ftrace/ftrace_metadata.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-30T15:04:37Z",
+      "side": 1,
+      "message": "I can see the benefit in that approach cause we would not end up managing that list of syscalls we monitor for new fds.\n\nLooking at the automotive use case I come from with a lot of I/O happening to serve and consume all of the different signals, I could see that list of pids we need to rescan to be quite big.  The cost might be manageable though because I cache those fds already scraped (and hence bail out quickly). As such the main cost to be paid would be iterating all entries in the /proc/\u003cpid\u003e/fd directory.\n\nLet me try to quantify this a bit - how do you feel about doing this as a rework in a follow up?",
+      "parentUuid": "7849ca68_4b4de682",
       "range": {
         "startLine": 153,
         "startChar": 28,

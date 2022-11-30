@@ -151,6 +151,30 @@
       },
       "revId": "4f29e32ab6975522ee350dd51c4c72a5230980fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e511a1_b2864aa1",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-30T15:04:37Z",
+      "side": 1,
+      "message": "I changed that to a variable set of syscall ids configured in the ftrace config muxer since PS3 in an attempt to make this more well defined by relying on `SyscallTable` also used in other places.",
+      "parentUuid": "6a48174d_78e77af5",
+      "range": {
+        "startLine": 968,
+        "startChar": 9,
+        "endLine": 968,
+        "endChar": 16
+      },
+      "revId": "4f29e32ab6975522ee350dd51c4c72a5230980fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
