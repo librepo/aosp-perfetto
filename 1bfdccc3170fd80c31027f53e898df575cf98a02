@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f14f24_8a20da02",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-30T09:49:31Z",
+      "side": 1,
+      "message": "Small question: why can\u0027t importers have it\u0027s own BUILD file? It looks like we are usually using them together.",
+      "range": {
+        "startLine": 99,
+        "startChar": 5,
+        "endLine": 99,
+        "endChar": 14
+      },
+      "revId": "1bfdccc3170fd80c31027f53e898df575cf98a02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
