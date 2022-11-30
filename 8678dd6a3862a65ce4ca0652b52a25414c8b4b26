@@ -73,6 +73,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "417e69f6_eb82bb11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-11-30T11:34:16Z",
+      "side": 1,
+      "message": "Let\u0027s add a test with the new trace category to make reasoning with the result easier?\n\nYou can record a trace locally while scrolling during navigation to ensure some long running tasks?\n\nYou can record traces locally using ```tools/record_android_trace```\n\nhttps://perfetto.dev/docs/quickstart/android-tracing\n\nI suggest copying the config from the perfetto UI and appending your categories to it before using the tool to record the trace.\n\nAlso another suggestion is recording a short trace to avoid timeouts in test infra when merging the test.",
+      "revId": "8678dd6a3862a65ce4ca0652b52a25414c8b4b26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf655d4_3f1bea54",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks_template.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-11-30T11:34:16Z",
+      "side": 1,
+      "message": "This is not the only format for mojom messages.\n\nI suggest encapsulating tables inside chrome_tasks.sql like this table [1], into a CREATE_VIEW_FUNCTION [2] and reusing across both scripts, you can send the category and task name as parameters and use name GLOB for matching [3].\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql;l\u003d50?q\u003dchrome_tasks\u0026ss\u003dchromium\n\n[2] https://perfetto.dev/docs/analysis/metrics#create_view_function-\n\n[3] https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql;l\u003d83?q\u003dchrome_tasks\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "8678dd6a3862a65ce4ca0652b52a25414c8b4b26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34f87f87_2fa6f5c9",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks_template.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-11-30T11:34:16Z",
+      "side": 1,
+      "message": "Same comment as above, let\u0027s reuse tables from chrome_tasks using CREATE_VIEW_FUNCTION\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql;l\u003d115?q\u003dchrome_tasks\u0026ss\u003dchromium",
+      "revId": "8678dd6a3862a65ce4ca0652b52a25414c8b4b26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fcb09568_72f7a244",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks_template.sql",
         "patchSetId": 6
