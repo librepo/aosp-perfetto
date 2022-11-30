@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c934c682_88756e99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-30T08:02:01Z",
+      "side": 1,
+      "message": "Bonus questions for you all to think about: which functions or tables would make sense to share between chrome_long_tasks.sql and chrome_tasks.sql?",
+      "parentUuid": "ee1a5243_d4ee4375",
+      "revId": "8678dd6a3862a65ce4ca0652b52a25414c8b4b26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcb09568_72f7a244",
