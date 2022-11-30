@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e2a62b_65a24bfc",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-30T14:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94d7d413_fd071a00",
+      "range": {
+        "startLine": 1163,
+        "startChar": 31,
+        "endLine": 1163,
+        "endChar": 53
+      },
+      "revId": "3748984170833cb47687ed4b125181e3758b551b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83be4b63_dbf3dd84",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d3afa7c_44f5a8b6",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-30T14:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83be4b63_dbf3dd84",
+      "range": {
+        "startLine": 155,
+        "startChar": 39,
+        "endLine": 155,
+        "endChar": 43
+      },
+      "revId": "3748984170833cb47687ed4b125181e3758b551b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d1bacdc_38c9c604",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-11-30T13:55:30Z",
       "side": 1,
       "message": "nit: here can do\n\n```\n{\n  \u0027class\u0027: isStale ? \u0027stale\u0027 : \u0027\u0027,\n  style,\n  // ...\n}\n```",
+      "range": {
+        "startLine": 133,
+        "startChar": 16,
+        "endLine": 133,
+        "endChar": 31
+      },
+      "revId": "3748984170833cb47687ed4b125181e3758b551b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53fd77d7_bc511aed",
+        "filename": "ui/src/frontend/logs_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-30T14:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d1bacdc_38c9c604",
       "range": {
         "startLine": 133,
         "startChar": 16,
