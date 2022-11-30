@@ -70,6 +70,30 @@
       },
       "revId": "8b64a76a4f549e06752c45470cffa717a7254578",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ace20021_bfae4a44",
+        "filename": "src/trace_processor/stdlib/chrome/cpu_powerups.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1961723
+      },
+      "writtenOn": "2022-11-30T14:34:13Z",
+      "side": 1,
+      "message": "I see; done.\n\nI needed to use \u0027git cl presubmit -all\u0027 (aosp/2322014 to fix).",
+      "parentUuid": "1ee5a4ca_4ac3809a",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "8b64a76a4f549e06752c45470cffa717a7254578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
