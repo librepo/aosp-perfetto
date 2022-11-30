@@ -44,9 +44,9 @@ class MetadataModule : public ProtoImporterModule {
                             uint32_t field_id) override;
 
  private:
-  void ParseChromeBenchmarkMetadata(ConstBytes);
-  void ParseChromeMetadataPacket(ConstBytes);
   void ParseTrigger(int64_t ts, ConstBytes);
+  void ParseTraceConfig(const protos::pbzero::TraceConfig_Decoder&) override;
+  void ParseTraceUuid(ConstBytes);
 
   TraceProcessorContext* context_;
   StringId producer_name_key_id_ = kNullStringId;
