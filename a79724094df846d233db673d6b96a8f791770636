@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f8939c_6d382eac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1978765
+      },
+      "writtenOn": "2022-11-30T00:50:36Z",
+      "side": 1,
+      "message": "Adding myself to cc",
+      "revId": "a79724094df846d233db673d6b96a8f791770636",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
