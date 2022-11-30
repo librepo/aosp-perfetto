@@ -14,6 +14,11 @@
 
 import {createEmptyRecordConfig} from '../controller/record_config_types';
 import {
+  sliceDurColumn,
+  sliceNameColumn,
+  sliceThreadDurColumn,
+} from '../frontend/pivot_table_redux_query_generator';
+import {
   Aggregation,
 } from '../frontend/pivot_table_redux_types';
 import {
@@ -52,23 +57,23 @@ export const COUNT_AGGREGATION: Aggregation = {
   aggregationFunction: 'COUNT',
   // Exact column is ignored for count aggregation because it does not matter
   // what to count, use empty strings.
-  column: {kind: 'regular', table: '', column: ''},
+  column: {kind: 'regular', table: '', column: '', readableName: ''},
 };
 
 export function createEmptyNonSerializableState(): NonSerializableState {
   return {
     pivotTableRedux: {
       queryResult: null,
-      selectedSlicePivots: [{kind: 'regular', table: 'slice', column: 'name'}],
+      selectedSlicePivots: [sliceNameColumn],
       selectedPivots: [],
       selectedAggregations: [
         {
           aggregationFunction: 'SUM',
-          column: {kind: 'regular', table: 'slice', column: 'dur'},
+          column: sliceDurColumn,
         },
         {
           aggregationFunction: 'SUM',
-          column: {kind: 'regular', table: 'slice', column: 'thread_dur'},
+          column: sliceThreadDurColumn,
         },
         COUNT_AGGREGATION,
       ],
@@ -76,7 +81,7 @@ export function createEmptyNonSerializableState(): NonSerializableState {
       queryRequested: false,
       argumentNames: [],
       sortCriteria: {
-        column: {kind: 'regular', table: 'slice', column: 'dur'},
+        column: sliceDurColumn,
         order: 'DESC',
       },
     },

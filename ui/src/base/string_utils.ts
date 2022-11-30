@@ -115,3 +115,10 @@ export function binaryDecode(str: string): Uint8Array {
 export function sqliteString(str: string): string {
   return `'${str.replace(/'/g, '\'\'')}'`;
 }
+
+export function startFromUppercase(s: string): string {
+  if (s.length > 0) {
+    return s.substring(0, 1).toUpperCase() + s.substring(1);
+  }
+  return s;
+}
