@@ -15,6 +15,9 @@
 import {Patch, produce} from 'immer';
 import * as m from 'mithril';
 
+// XXX:
+import '../common/selection';
+
 import {defer} from '../base/deferred';
 import {assertExists, reportError, setErrorHandler} from '../base/logging';
 import {Actions, DeferredAction, StateActions} from '../common/actions';
