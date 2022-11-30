@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "26eebee9_96ae7c03",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-30T13:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53889c01_f74eeaa1",
+      "range": {
+        "startLine": 13,
+        "startChar": 33,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "049bde3f9265273852645fabb62ef1f5f198c522",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bffd7455_5cb060d4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -71,6 +95,30 @@
       "writtenOn": "2022-11-28T13:24:52Z",
       "side": 1,
       "message": "nit: could do with some comments explaining what the deal is and what all the columns are.",
+      "range": {
+        "startLine": 547,
+        "startChar": 10,
+        "endLine": 563,
+        "endChar": 11
+      },
+      "revId": "049bde3f9265273852645fabb62ef1f5f198c522",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d5f55d_e3897df9",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-11-30T13:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9411a17a_8f4ac5e2",
       "range": {
         "startLine": 547,
         "startChar": 10,
