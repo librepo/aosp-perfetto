@@ -16,6 +16,29 @@
       "message": "PTAL thanks!",
       "revId": "e2867268d5f6184c14a41032a390980c4406fbd4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521b583c_6fcb1ddc",
+        "filename": "src/trace_processor/sqlite/functions/create_view_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-30T09:56:50Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we use new messaging system for it?",
+      "range": {
+        "startLine": 459,
+        "startChar": 6,
+        "endLine": 459,
+        "endChar": 9
+      },
+      "revId": "e2867268d5f6184c14a41032a390980c4406fbd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
