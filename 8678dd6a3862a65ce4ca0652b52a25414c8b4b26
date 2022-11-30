@@ -90,6 +90,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9d5f1dd_2dd6084a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-11-30T18:47:29Z",
+      "side": 1,
+      "message": "I removed the template, and just utilized the slice table directly - not sure if this will be a problem?",
+      "parentUuid": "3de3bb79_bedb80dc",
+      "revId": "8678dd6a3862a65ce4ca0652b52a25414c8b4b26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa89d5b8_4f1405cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-11-30T18:47:29Z",
+      "side": 1,
+      "message": "Will include in a subsequent upload.",
+      "parentUuid": "417e69f6_eb82bb11",
+      "revId": "8678dd6a3862a65ce4ca0652b52a25414c8b4b26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cf655d4_3f1bea54",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks_template.sql",
         "patchSetId": 6
