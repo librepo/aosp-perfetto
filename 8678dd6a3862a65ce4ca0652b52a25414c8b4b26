@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3de3bb79_bedb80dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-11-30T08:00:37Z",
+      "side": 1,
+      "message": "One high-level comment: let\u0027s avoid adding a template here (we don\u0027t need in `chrome_tasks` either, tbh and it makes it a lot harder to work with).",
+      "revId": "8678dd6a3862a65ce4ca0652b52a25414c8b4b26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fcb09568_72f7a244",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks_template.sql",
         "patchSetId": 6
