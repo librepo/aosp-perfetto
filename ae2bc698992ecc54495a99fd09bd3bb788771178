@@ -234,6 +234,30 @@
       },
       "revId": "ae2bc698992ecc54495a99fd09bd3bb788771178",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f6e2e04_3e4e3c89",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-11-30T08:50:47Z",
+      "side": 1,
+      "message": "Ah now I get it. Hah - that\u0027s funny cause I originally had this as \"arg[0]\" but Primiano suggested to use \"arg0\" to avoid the need for escaping when writing tp queries (see https://android-review.googlesource.com/c/platform/external/perfetto/+/2309446/comment/b2ad88f5_5dbd056b/) so we are somewhat getting a full circle here ;)\n\nI can change that back and use plural \"args\", no problem.",
+      "parentUuid": "53efa464_2035e879",
+      "range": {
+        "startLine": 1574,
+        "startChar": 8,
+        "endLine": 1574,
+        "endChar": 63
+      },
+      "revId": "ae2bc698992ecc54495a99fd09bd3bb788771178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
