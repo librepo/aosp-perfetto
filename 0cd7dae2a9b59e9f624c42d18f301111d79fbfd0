@@ -16,6 +16,23 @@
       "message": "Ptal.",
       "revId": "0cd7dae2a9b59e9f624c42d18f301111d79fbfd0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8be6be5_ff38e031",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-11-30T13:57:16Z",
+      "side": 1,
+      "message": "As discussed:\n- to get a trace with process info also enable \u0027Scheduling details\u0027 (or anything that causes the `name: \"linux.process_stats\"` data source to be enabled).\n- Both the tag and process name fields are a bit small",
+      "revId": "0cd7dae2a9b59e9f624c42d18f301111d79fbfd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
