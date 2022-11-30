@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a57bc81d_33ba7c46",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-30T10:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "665f2347_59bd83fc",
+      "range": {
+        "startLine": 212,
+        "startChar": 18,
+        "endLine": 213,
+        "endChar": 26
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c3812b5_317f8f2e",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-28T15:03:51Z",
       "side": 1,
       "message": "allow_module_override - in the comment here, also make a note this needs enable_dev_features to be set otherwise we\u0027ll throw an error.",
+      "range": {
+        "startLine": 215,
+        "startChar": 7,
+        "endLine": 215,
+        "endChar": 29
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df8be56f_b5b4f06e",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-30T10:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c3812b5_317f8f2e",
       "range": {
         "startLine": 215,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42373059_de4c3381",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-30T10:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "979a7b03_fdeabdae",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 2
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0eb86c97_4397ba6b",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-28T15:03:51Z",
       "side": 1,
       "message": "This error message should be more helpful i.e. specified dev_features, setting override flag - even talk about the shell flags (prefacing of course with a note that this is relevant if using shell.",
+      "range": {
+        "startLine": 1023,
+        "startChar": 70,
+        "endLine": 1026,
+        "endChar": 22
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd9c645c_96adeb59",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-30T10:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb86c97_4397ba6b",
       "range": {
         "startLine": 1023,
         "startChar": 70,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22d92044_5c9c9ca4",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-30T10:55:04Z",
+      "side": 1,
+      "message": "I don\u0027t agree. I think the dev stuff should be separated from normal stuff and we shouldn\u0027t encourage people to use it. It\u0027s not supported and we can\u0027t guarantee it will always be perfectly stable, whilst standard flags are treated and major API. I agree with grouping, but I think this should be the first division.",
+      "parentUuid": "c44e79b1_49e1ea0d",
+      "range": {
+        "startLine": 741,
+        "startChar": 67,
+        "endLine": 745,
+        "endChar": 50
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98d11f89_ce7f88dd",
         "filename": "src/trace_processor/trace_processor_shell.cc",
         "patchSetId": 3
@@ -129,6 +249,30 @@
       "writtenOn": "2022-11-28T15:03:51Z",
       "side": 1,
       "message": "OPT_ADD_SQL_MODULE",
+      "range": {
+        "startLine": 800,
+        "startChar": 18,
+        "endLine": 801,
+        "endChar": 19
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79acc9e7_035eae45",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-30T10:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98d11f89_ce7f88dd",
       "range": {
         "startLine": 800,
         "startChar": 18,
@@ -152,6 +296,30 @@
       "writtenOn": "2022-11-28T15:03:51Z",
       "side": 1,
       "message": "OVERRIDE_SQL_MODULE",
+      "range": {
+        "startLine": 804,
+        "startChar": 24,
+        "endLine": 805,
+        "endChar": 31
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3967727f_2617b085",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-30T10:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38623353_41a6925b",
       "range": {
         "startLine": 804,
         "startChar": 24,
@@ -187,6 +355,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "302ac424_19c32ba5",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-30T10:55:04Z",
+      "side": 1,
+      "message": "Same as \u0027query-file\u0027 is not called \u0027run-query-file\u0027. We are holding the \u0027sql-module\u0027 in this variable, not adding the sql-module.",
+      "parentUuid": "19f11801_39a7bc15",
+      "range": {
+        "startLine": 827,
+        "startChar": 8,
+        "endLine": 827,
+        "endChar": 18
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09402631_f02487e6",
         "filename": "src/trace_processor/trace_processor_shell.cc",
         "patchSetId": 3
@@ -198,6 +390,30 @@
       "writtenOn": "2022-11-28T15:03:51Z",
       "side": 1,
       "message": "Why just stdlib?",
+      "range": {
+        "startLine": 835,
+        "startChar": 75,
+        "endLine": 837,
+        "endChar": 35
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac081b9_00e7c465",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-30T10:55:04Z",
+      "side": 1,
+      "message": "Everything shipped with trace processor will be in stdlib, and everything else will have to be passed in the shell. Do you think somebody will first specify their own module and then override it in one go? If yes, I can change the name, but I\u0027m not that convinced.",
+      "parentUuid": "09402631_f02487e6",
       "range": {
         "startLine": 835,
         "startChar": 75,
@@ -231,6 +447,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ecf420_ad74f60c",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-30T10:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66fead38_b7be3ad1",
+      "range": {
+        "startLine": 1147,
+        "startChar": 53,
+        "endLine": 1147,
+        "endChar": 61
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24785d17_a50043a9",
@@ -244,6 +484,30 @@
       "writtenOn": "2022-11-28T15:03:51Z",
       "side": 1,
       "message": "I\u0027d group and factor all the stdlib stuff into its own function. It\u0027s long/complicated enough to deserve it.",
+      "range": {
+        "startLine": 1578,
+        "startChar": 3,
+        "endLine": 1585,
+        "endChar": 0
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f810f7_6cf1ce9f",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-30T10:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24785d17_a50043a9",
       "range": {
         "startLine": 1578,
         "startChar": 3,
