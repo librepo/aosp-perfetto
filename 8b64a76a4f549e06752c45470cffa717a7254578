@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "910d5648_e3af28bb",
+        "filename": "src/trace_processor/stdlib/chrome/cpu_powerups.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-11-30T09:45:29Z",
+      "side": 1,
+      "message": "Did you run presubmit? This should fail now - the view/table name has to start with module name. Here: chrome_cpu_power_slice. We are enforcing it to help prevent name duplications. \n\nI got this when I run presubmit:\n```\nInvalid name in module cpu_power_slice. View/table name has to begin with chrome_.\n/usr/local/google/home/mayzner/perfetto/src/trace_processor/stdlib/chrome/cpu_powerups.sql:\n\"CREATE VIEW cpu_power_slice AS\"\nInvalid name in module cpu_power_first_sched_slice_after_powerup. View/table name has to begin with chrome_.\n/usr/local/google/home/mayzner/perfetto/src/trace_processor/stdlib/chrome/cpu_powerups.sql:\n\"CREATE TABLE cpu_power_first_sched_slice_after_powerup AS\"\nInvalid name in module cpu_power_first_toplevel_slice_after_powerup. View/table name has to begin with chrome_.\n/usr/local/google/home/mayzner/perfetto/src/trace_processor/stdlib/chrome/cpu_powerups.sql:\n\"CREATE VIEW cpu_power_first_toplevel_slice_after_powerup AS\"\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "8b64a76a4f549e06752c45470cffa717a7254578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
