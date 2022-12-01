@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b49b2d96_55759623",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-12-01T16:38:17Z",
+      "side": 1,
+      "message": "I\u0027ve renamed the counter to mention range of interest explicitly.",
+      "parentUuid": "592f09cd_9eca1f9b",
+      "range": {
+        "startLine": 1726,
+        "startChar": 15,
+        "endLine": 1726,
+        "endChar": 49
+      },
+      "revId": "3c1b015aca06b161ab9484d19ae36459a63e5e03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b8ed68b_7f2a316d",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "Should be good to rebase now.",
       "parentUuid": "2b8ed68b_7f2a316d",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 49
+      },
+      "revId": "3c1b015aca06b161ab9484d19ae36459a63e5e03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b928cae4_6eaf3b3d",
+        "filename": "src/trace_processor/sqlite/functions/import.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-12-01T16:38:17Z",
+      "side": 1,
+      "message": "Rebased, marking as resolved.",
+      "parentUuid": "6d1ccf7b_cbc1319c",
       "range": {
         "startLine": 79,
         "startChar": 0,
