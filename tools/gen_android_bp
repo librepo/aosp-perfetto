@@ -767,6 +767,35 @@ def create_proto_modules(blueprint, gn, target):
   return source_module
 
 
+def create_tp_tables_module(blueprint, gn, target):
+  bp_module_name = label_to_module_name(target.name)
+  module = Module('genrule', bp_module_name, target.name)
+  module.tool_files = set([
+      'tools/gen_tp_table_headers.py',
+  ])
+  module.cmd = ' '.join([
+      '$(location tools/gen_tp_table_headers.py)',
+      '--gen-dir=$(genDir)',
+      '--inputs',
+      '$(in)',
+      '--outputs',
+      '$(out)',
+  ])
+  for dep in target.deps:
+    module.tool_files.update([
+      gn_utils.label_to_path(src) for src in gn.get_target(dep).sources
+    ])
+  module.out.update(target.outputs)
+  module.genrule_headers.add(module.name)
+
+  srcs = [gn_utils.label_to_path(src) for src in target.sources]
+  module.tool_files.update(srcs)
+  module.srcs.update(srcs)
+
+  blueprint.add_module(module)
+  return module
+
+
 def create_amalgamated_sql_module(blueprint, gn, target):
   bp_module_name = label_to_module_name(target.name)
 
@@ -905,6 +934,8 @@ def create_modules_from_target(blueprint, gn, gn_target_name):
   elif target.type == 'action':
     if target.custom_action_type == 'sql_amalgamation':
       return create_amalgamated_sql_module(blueprint, gn, target)
+    if target.custom_action_type == 'tp_tables':
+      return create_tp_tables_module(blueprint, gn, target)
 
     if target.custom_action_type == 'cc_proto_descriptor':
       module = create_cc_proto_descriptor_module(blueprint, target)
