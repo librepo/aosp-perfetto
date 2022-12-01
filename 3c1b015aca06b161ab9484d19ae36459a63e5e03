@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "592f09cd_9eca1f9b",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-01T14:59:29Z",
+      "side": 1,
+      "message": "Is this stat only for this particular drop? We shouldn\u0027t reuse this for anything else so I suggest making explicit the drop is due to range of interest.",
+      "range": {
+        "startLine": 1726,
+        "startChar": 15,
+        "endLine": 1726,
+        "endChar": 49
+      },
+      "revId": "3c1b015aca06b161ab9484d19ae36459a63e5e03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b8ed68b_7f2a316d",
         "filename": "src/trace_processor/sqlite/functions/import.cc",
         "patchSetId": 15
@@ -19,6 +42,99 @@
         "startChar": 0,
         "endLine": 79,
         "endChar": 49
+      },
+      "revId": "3c1b015aca06b161ab9484d19ae36459a63e5e03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d1ccf7b_cbc1319c",
+        "filename": "src/trace_processor/sqlite/functions/import.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-01T14:59:29Z",
+      "side": 1,
+      "message": "Should be good to rebase now.",
+      "parentUuid": "2b8ed68b_7f2a316d",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 49
+      },
+      "revId": "3c1b015aca06b161ab9484d19ae36459a63e5e03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b83681dd_c9554f34",
+        "filename": "src/trace_processor/stdlib/android/BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-01T14:59:29Z",
+      "side": 1,
+      "message": "This should be in a new folder called common or similar. Also I would just call it metadata instead of metadata_utils",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "3c1b015aca06b161ab9484d19ae36459a63e5e03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce8f6b1b_c97188ab",
+        "filename": "src/trace_processor/stdlib/android/metadata_utils.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-01T14:59:29Z",
+      "side": 1,
+      "message": "This needs proper documentation. mayzner@ knows what the format of this should be so will be able to advise.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 68
+      },
+      "revId": "3c1b015aca06b161ab9484d19ae36459a63e5e03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a88e2a8_4b02de88",
+        "filename": "src/trace_processor/stdlib/android/metadata_utils.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-01T14:59:29Z",
+      "side": 1,
+      "message": "Anna: what should the naming of this be? If we move to common, are we planning on enforcing the \"common\" prefix for this function? Should we allow common to not have any prefix?",
+      "range": {
+        "startLine": 18,
+        "startChar": 23,
+        "endLine": 20,
+        "endChar": 0
       },
       "revId": "3c1b015aca06b161ab9484d19ae36459a63e5e03",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
