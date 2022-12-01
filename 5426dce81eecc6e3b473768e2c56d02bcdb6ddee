@@ -46,6 +46,30 @@
       },
       "revId": "5426dce81eecc6e3b473768e2c56d02bcdb6ddee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "798a3fa9_0015bf40",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11104,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-12-01T14:21:31Z",
+      "side": 1,
+      "message": "As discussed offline - let\u0027s keep only start for now, and add the end when we have a use case for it.",
+      "parentUuid": "e1cc6536_c27b8425",
+      "range": {
+        "startLine": 11104,
+        "startChar": 18,
+        "endLine": 11104,
+        "endChar": 26
+      },
+      "revId": "5426dce81eecc6e3b473768e2c56d02bcdb6ddee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

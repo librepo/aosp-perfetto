@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b8ed68b_7f2a316d",
+        "filename": "src/trace_processor/sqlite/functions/import.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-12-01T14:21:31Z",
+      "side": 1,
+      "message": "This is aosp/2323313, I\u0027ll rebase this CL before submitting.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 49
+      },
+      "revId": "3c1b015aca06b161ab9484d19ae36459a63e5e03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

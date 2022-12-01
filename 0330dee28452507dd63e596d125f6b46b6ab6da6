@@ -318,6 +318,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b95303_948be57b",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_reliable_range.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-12-01T14:21:31Z",
+      "side": 1,
+      "message": "I\u0027ve added `EXTRACT_INT_METADATA` to the standard library.",
+      "parentUuid": "29b920d2_894c35fc",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 83
+      },
+      "revId": "0330dee28452507dd63e596d125f6b46b6ab6da6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4151bf53_642649fe",
@@ -403,6 +427,30 @@
       "side": 1,
       "message": "Hang on that\u0027s a problem in itself though. Are we going to have this enabled by default then? Isn\u0027t that a big memory regression though? (since we\u0027re going to have a separate table keeping track of every packet ingested).",
       "parentUuid": "c4812b2c_27a5d51a",
+      "range": {
+        "startLine": 167,
+        "startChar": 27,
+        "endLine": 169,
+        "endChar": 28
+      },
+      "revId": "0330dee28452507dd63e596d125f6b46b6ab6da6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c524fbf_8ba0da92",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-12-01T14:21:31Z",
+      "side": 1,
+      "message": "Discussed offline - keeping these two flags because they\u0027re no other (good) options. I agree that we want to avoid introducing even more in the future.",
+      "parentUuid": "bb369afc_6163b390",
       "range": {
         "startLine": 167,
         "startChar": 27,
