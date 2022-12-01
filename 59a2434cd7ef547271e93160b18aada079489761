@@ -70,6 +70,138 @@
       "parentUuid": "520cf400_787c4d79",
       "revId": "59a2434cd7ef547271e93160b18aada079489761",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fa51bcc_10620d1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-01T16:38:02Z",
+      "side": 1,
+      "message": "I didn\u0027t think through all edge cases, but this looks reasonable to land and iterate upon as needed. Posted some small comments.\n\nOh an as an aside, if you\u0027re ever investigating trace sizes, if you build the \"tools\" target in perfetto, you can run `out/.../protoprofile /tmp/trace /tmp/pprof` to get a size breakdown of the proto broken down by the proto messages. You can then look at the resulting file on e.g. https://www.speedscope.app/ (just switch to the \"left heavy\" view mode in the top-left corner).",
+      "revId": "59a2434cd7ef547271e93160b18aada079489761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f59dc24c_d917af8f",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-01T16:38:02Z",
+      "side": 1,
+      "message": "Btw, I tried this code on my laptop (2020ish thinkpad carbon) and the initial fd scrape took 130ms, of which 11ms was spent in sys_readlink, but 106ms was spent in sys_getdents64. So the procfs directory listings are the slower part here.",
+      "range": {
+        "startLine": 122,
+        "startChar": 29,
+        "endLine": 122,
+        "endChar": 34
+      },
+      "revId": "59a2434cd7ef547271e93160b18aada079489761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afa4107c_e976896f",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-01T16:38:02Z",
+      "side": 1,
+      "message": "Is there a reason this isn\u0027t part of the loop in WriteAllProcesses?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 24
+      },
+      "revId": "59a2434cd7ef547271e93160b18aada079489761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a324f6_cc312044",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-01T16:38:02Z",
+      "side": 1,
+      "message": "Alternative to consider (perhaps for a future iteration): if there\u0027s a lot of scraping, having a packet per pid might add up in proto nesting overheads in terms of trace size. One option would be to pass a reference to the full container and do the iteration over pids here instead of at the callsite, thereby packing all scraped pid/fds in one packet.\n\nBut again, we don\u0027t need to change this until it becomes a problem.",
+      "range": {
+        "startLine": 207,
+        "startChar": 29,
+        "endLine": 207,
+        "endChar": 34
+      },
+      "revId": "59a2434cd7ef547271e93160b18aada079489761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4fea15_848d7299",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-01T16:38:02Z",
+      "side": 1,
+      "message": "nit: I think this can be shortened to `.emplace(pid, pid)`",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 49
+      },
+      "revId": "59a2434cd7ef547271e93160b18aada079489761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0143d313_74fe89a2",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-01T16:38:02Z",
+      "side": 1,
+      "message": "I think we\u0027d want toclear `tids_to_pids_` here as well for consistency with other pid caching/tracking? \n\n(This is something a config can specify to periodically ask the producers to invalidate internings or other cached state (mostly for ring buffer traces where data gets overwritten.)",
+      "range": {
+        "startLine": 670,
+        "startChar": 29,
+        "endLine": 670,
+        "endChar": 50
+      },
+      "revId": "59a2434cd7ef547271e93160b18aada079489761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
