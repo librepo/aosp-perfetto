@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c651ad_2522fcf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-01T08:10:11Z",
+      "side": 1,
+      "message": "This one seems to be blocking submission of I67e8fe55934228a1621b39bf8e32645615dbde10 and Ie41964b4fd48bf2fb73b6dfd1cfe8753506ab7be as the CI apparently wants to submit the full set of changes at once instead of one after the other.\n\n@hjd@google.com, @rsavitski@google.com any concerns with submitting this one as well?",
+      "revId": "59a2434cd7ef547271e93160b18aada079489761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
