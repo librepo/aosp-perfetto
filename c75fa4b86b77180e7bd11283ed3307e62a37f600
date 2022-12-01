@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b9347d_f8cf3a38",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-12-01T17:31:01Z",
+      "side": 1,
+      "message": "metadata",
+      "range": {
+        "startLine": 124,
+        "startChar": 21,
+        "endLine": 124,
+        "endChar": 28
+      },
+      "revId": "c75fa4b86b77180e7bd11283ed3307e62a37f600",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
