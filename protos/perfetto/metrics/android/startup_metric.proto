@@ -19,6 +19,7 @@ syntax = "proto2";
 package perfetto.protos;
 
 import "protos/perfetto/metrics/android/process_metadata.proto";
+import "protos/perfetto/metrics/common/tags.proto";
 
 // Android app startup metrics.
 message AndroidStartupMetric {
@@ -278,4 +279,9 @@ message AndroidStartupMetric {
   }
 
   repeated Startup startup = 1;
+
+  // Tags aggregating all the |slow_start_reason| fields for each |startup|.
+  // Exists at the outer level (instead of inside |startup|) to give trace
+  // processor embedders a standard way to query the tags for a metric.
+  repeated MetricTag tags = 2;
 }

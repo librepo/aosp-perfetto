@@ -32,4 +32,10 @@ android_startup {
     slow_start_reason: "Broadcast dispatched count"
     slow_start_reason: "Broadcast received count"
   }
+  tags {
+    name: "Broadcast dispatched count"
+  }
+  tags {
+    name: "Broadcast received count"
+  }
 }

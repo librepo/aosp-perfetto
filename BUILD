@@ -2611,6 +2611,7 @@ perfetto_proto_library(
     visibility = PERFETTO_CONFIG.public_visibility,
     deps = [
         ":protos_perfetto_metrics_android_protos",
+        ":protos_perfetto_metrics_common_protos",
         ":protos_perfetto_metrics_protos",
     ],
 )
@@ -2704,6 +2705,7 @@ perfetto_proto_library(
     deps = [
         ":protos_perfetto_metrics_android_protos",
         ":protos_perfetto_metrics_chrome_protos",
+        ":protos_perfetto_metrics_common_protos",
         ":protos_perfetto_metrics_custom_options_protos",
         ":protos_perfetto_metrics_protos",
     ],
@@ -3427,9 +3429,21 @@ perfetto_proto_library(
     ],
     deps = [
         ":protos_perfetto_metrics_android_protos",
+        ":protos_perfetto_metrics_common_protos",
         ":protos_perfetto_metrics_custom_options_protos",
         ":protos_perfetto_metrics_protos",
     ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
+)
+
+# GN target: //protos/perfetto/metrics/common:source_set
+perfetto_proto_library(
+    name = "protos_perfetto_metrics_common_protos",
+    srcs = [
+        "protos/perfetto/metrics/common/tags.proto",
+    ],
+    visibility = [
+        PERFETTO_CONFIG.proto_library_visibility,
+    ],
 )
 
 # GN target: //protos/perfetto/metrics:custom_options_source_set
@@ -3467,6 +3481,7 @@ perfetto_proto_library(
     ],
     deps = [
         ":protos_perfetto_metrics_android_protos",
+        ":protos_perfetto_metrics_common_protos",
     ],
 )
 

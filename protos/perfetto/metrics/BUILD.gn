@@ -20,7 +20,10 @@ perfetto_proto_library("@TYPE@") {
     "lite",
     "source_set",
   ]
-  deps = [ "android:@TYPE@" ]
+  deps = [
+    "android:@TYPE@",
+    "common:@TYPE@",
+  ]
   sources = [ "metrics.proto" ]
 }
 

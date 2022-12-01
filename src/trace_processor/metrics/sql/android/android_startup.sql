@@ -80,6 +80,167 @@ SELECT CREATE_FUNCTION(
   '
 );
 
+-- Returns a repeated field of all long binder transaction protos for
+-- a given launch id.
+SELECT CREATE_FUNCTION(
+  'BINDER_TRANSACTION_PROTO_FOR_LAUNCH(launch_id INT)',
+  'PROTO',
+  '
+    SELECT RepeatedField(
+      AndroidStartupMetric_BinderTransaction(
+        "duration", STARTUP_SLICE_PROTO(s.slice_dur),
+        "thread", s.thread_name,
+        "destination_thread", EXTRACT_ARG(s.arg_set_id, "destination name"),
+        "destination_process", process.name,
+        "flags", EXTRACT_ARG(s.arg_set_id, "flags"),
+        "code", EXTRACT_ARG(s.arg_set_id, "code"),
+        "data_size", EXTRACT_ARG(s.arg_set_id, "data_size")
+      )
+    )
+    FROM SLICES_FOR_LAUNCH_AND_SLICE_NAME($launch_id, "binder transaction") s
+    JOIN process ON (
+      EXTRACT_ARG(s.arg_set_id, "destination process") = process.pid
+    )
+    WHERE s.slice_dur > 5e7
+  '
+);
+
+SELECT CREATE_VIEW_FUNCTION(
+  'SLOW_START_REASONS_FOR_LAUNCH(launch_id INT)',
+  'slow_cause STRING',
+  '
+    WITH launch_arguments AS (
+      SELECT ts, ts_end, package FROM launches WHERE id = $launch_id
+    )
+    SELECT "dex2oat running during launch" AS slow_cause
+    WHERE
+      DUR_OF_PROCESS_RUNNING_CONCURRENT_TO_LAUNCH($launch_id, "*dex2oat64") > 20e6
+
+    UNION ALL
+    SELECT "installd running during launch" AS slow_cause
+    WHERE
+      DUR_OF_PROCESS_RUNNING_CONCURRENT_TO_LAUNCH($launch_id, "*installd") > 150e6
+
+    UNION ALL
+    SELECT "Main Thread - Time spent in Running state"
+    AS slow_cause
+    WHERE MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE($launch_id, "Running") > 150e6
+
+    UNION ALL
+    SELECT "Main Thread - Time spent in Runnable state" AS slow_cause
+    WHERE MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE($launch_id, "R") > 1e8
+
+    UNION ALL
+    SELECT "Main Thread - Time spent in interruptible sleep state"
+    AS slow_cause
+    WHERE MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE($launch_id, "S") > 250e6
+
+    UNION ALL
+    SELECT "Main Thread - Time spent in Blocking I/O"
+    WHERE MAIN_THREAD_TIME_FOR_LAUNCH_STATE_AND_IO_WAIT($launch_id, "D*", true) > 300e6
+
+    UNION ALL
+    SELECT "Time spent in OpenDexFilesFromOat*"
+    AS slow_cause
+    WHERE DUR_SUM_FOR_LAUNCH_AND_SLICE($launch_id, "OpenDexFilesFromOat*") > 1e6
+
+    UNION ALL
+    SELECT "Time spent in bindApplication"
+    AS slow_cause
+    WHERE DUR_SUM_FOR_LAUNCH_AND_SLICE($launch_id, "bindApplication") > 10e6
+
+    UNION ALL
+    SELECT "Time spent in view inflation"
+    AS slow_cause
+    WHERE DUR_SUM_FOR_LAUNCH_AND_SLICE($launch_id, "inflate") > 600e6
+
+    UNION ALL
+    SELECT "Time spent in ResourcesManager#getResources"
+    AS slow_cause
+    WHERE DUR_SUM_FOR_LAUNCH_AND_SLICE(
+      $launch_id, "ResourcesManager#getResources") > 10e6
+
+    UNION ALL
+    SELECT "Time spent verifying classes"
+    AS slow_cause
+    WHERE DUR_SUM_FOR_LAUNCH_AND_SLICE($launch_id, "VerifyClass*") > 10e6
+
+    UNION ALL
+    SELECT "JIT Activity"
+    AS slow_cause
+    WHERE THREAD_TIME_FOR_LAUNCH_STATE_AND_THREAD(
+      $launch_id,
+      "Running",
+      "Jit thread pool"
+    ) > 120e6
+
+    UNION ALL
+    SELECT "Main Thread - Lock contention"
+    AS slow_cause
+    WHERE DUR_SUM_MAIN_THREAD_FOR_LAUNCH_AND_SLICE(
+      $launch_id,
+      "Lock contention on*"
+    ) > 25e6
+
+    UNION ALL
+    SELECT "Main Thread - Monitor contention"
+    AS slow_cause
+    WHERE DUR_SUM_MAIN_THREAD_FOR_LAUNCH_AND_SLICE(
+      $launch_id,
+      "Lock contention on a monitor*"
+    ) > 40e6
+
+    UNION ALL
+    SELECT "GC Activity"
+    WHERE TOTAL_GC_TIME_BY_LAUNCH($launch_id) > 0
+
+    UNION ALL
+    SELECT "JIT compiled methods"
+    WHERE (
+      SELECT COUNT(1)
+      FROM SLICES_FOR_LAUNCH_AND_SLICE_NAME($launch_id, "JIT compiling*")
+      WHERE thread_name = "Jit thread pool"
+    ) > 40
+
+    UNION ALL
+    SELECT "Broadcast dispatched count"
+    WHERE COUNT_SLICES_CONCURRENT_TO_LAUNCH(
+      $launch_id,
+      "Broadcast dispatched*"
+    ) > 10
+
+    UNION ALL
+    SELECT "Broadcast received count"
+    WHERE COUNT_SLICES_CONCURRENT_TO_LAUNCH(
+      $launch_id,
+      "broadcastReceiveReg*"
+    ) > 10
+
+    UNION ALL
+    SELECT "No baseline or cloud profiles"
+    FROM launch_arguments
+    WHERE MISSING_BASELINE_PROFILE_FOR_LAUNCH($launch_id, package)
+
+    UNION ALL
+    SELECT "Startup running concurrent to launch"
+    WHERE EXISTS(
+      SELECT l.package
+      FROM launches l
+      JOIN launch_arguments
+      WHERE l.id != $launch_id
+        AND IS_SPANS_OVERLAPPING(
+          l.ts, l.ts_end, launch_arguments.ts, launch_arguments.ts_end)
+    )
+
+    UNION ALL
+    SELECT "Main Thread - Binder transactions blocked"
+    WHERE (
+      SELECT COUNT(1)
+      FROM BINDER_TRANSACTION_REPLY_SLICES_FOR_LAUNCH(launches.id, 2e7)
+    ) > 0
+  '
+);
+
 -- Define the view
 DROP VIEW IF EXISTS startup_view;
 CREATE VIEW startup_view AS
@@ -299,134 +460,9 @@ SELECT
       'dex2oat_dur_ns',
         DUR_OF_PROCESS_RUNNING_CONCURRENT_TO_LAUNCH(launches.id, '*dex2oat64')
     ),
-    'slow_start_reason', (SELECT RepeatedField(slow_cause)
-      FROM (
-        SELECT 'dex2oat running during launch' AS slow_cause
-        WHERE
-          DUR_OF_PROCESS_RUNNING_CONCURRENT_TO_LAUNCH(launches.id, '*dex2oat64') > 20e6
-
-        UNION ALL
-        SELECT 'installd running during launch' AS slow_cause
-        WHERE
-          DUR_OF_PROCESS_RUNNING_CONCURRENT_TO_LAUNCH(launches.id, '*installd') > 150e6
-
-        UNION ALL
-        SELECT 'Main Thread - Time spent in Running state'
-        AS slow_cause
-        WHERE MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE(launches.id, 'Running') > 150e6
-
-        UNION ALL
-        SELECT 'Main Thread - Time spent in Runnable state'
-        AS slow_cause
-        WHERE MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE(launches.id, 'R') > 1e8
-
-        UNION ALL
-        SELECT 'Main Thread - Time spent in interruptible sleep state'
-        AS slow_cause
-        WHERE MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE(launches.id, 'S') > 250e6
-
-        UNION ALL
-        SELECT 'Main Thread - Time spent in Blocking I/O'
-        WHERE MAIN_THREAD_TIME_FOR_LAUNCH_STATE_AND_IO_WAIT(launches.id, 'D*', true) > 300e6
-
-        UNION ALL
-        SELECT 'Time spent in OpenDexFilesFromOat*'
-        AS slow_cause
-        WHERE DUR_SUM_FOR_LAUNCH_AND_SLICE(launches.id, 'OpenDexFilesFromOat*') > 1e6
-
-        UNION ALL
-        SELECT 'Time spent in bindApplication'
-        AS slow_cause
-        WHERE DUR_SUM_FOR_LAUNCH_AND_SLICE(launches.id, 'bindApplication') > 10e6
-
-        UNION ALL
-        SELECT 'Time spent in view inflation'
-        AS slow_cause
-        WHERE DUR_SUM_FOR_LAUNCH_AND_SLICE(launches.id, 'inflate') > 600e6
-
-        UNION ALL
-        SELECT 'Time spent in ResourcesManager#getResources'
-        AS slow_cause
-        WHERE DUR_SUM_FOR_LAUNCH_AND_SLICE(
-          launches.id, 'ResourcesManager#getResources') > 10e6
-
-        UNION ALL
-        SELECT 'Time spent verifying classes'
-        AS slow_cause
-        WHERE DUR_SUM_FOR_LAUNCH_AND_SLICE(launches.id, 'VerifyClass*') > 10e6
-
-        UNION ALL
-        SELECT 'JIT Activity'
-        AS slow_cause
-        WHERE THREAD_TIME_FOR_LAUNCH_STATE_AND_THREAD(
-          launches.id,
-          'Running',
-          'Jit thread pool'
-        ) > 120e6
-
-        UNION ALL
-        SELECT 'Main Thread - Lock contention'
-        AS slow_cause
-        WHERE DUR_SUM_MAIN_THREAD_FOR_LAUNCH_AND_SLICE(
-          launches.id,
-          'Lock contention on*'
-        ) > 25e6
-
-        UNION ALL
-        SELECT 'Main Thread - Monitor contention'
-        AS slow_cause
-        WHERE DUR_SUM_MAIN_THREAD_FOR_LAUNCH_AND_SLICE(
-          launches.id,
-          'Lock contention on a monitor*'
-        ) > 40e6
-
-        UNION ALL
-        SELECT 'GC Activity'
-        WHERE TOTAL_GC_TIME_BY_LAUNCH(launches.id) > 0
-
-        UNION ALL
-        SELECT 'JIT compiled methods'
-        WHERE (
-          SELECT COUNT(1)
-          FROM SLICES_FOR_LAUNCH_AND_SLICE_NAME(launches.id, 'JIT compiling*')
-          WHERE thread_name = 'Jit thread pool'
-        ) > 40
-
-        UNION ALL
-        SELECT 'Broadcast dispatched count'
-        WHERE COUNT_SLICES_CONCURRENT_TO_LAUNCH(
-          launches.id,
-          'Broadcast dispatched*'
-        ) > 10
-
-        UNION ALL
-        SELECT 'Broadcast received count'
-        WHERE COUNT_SLICES_CONCURRENT_TO_LAUNCH(
-          launches.id,
-          'broadcastReceiveReg*'
-        ) > 10
-
-        UNION ALL
-        SELECT 'No baseline or cloud profiles'
-        WHERE MISSING_BASELINE_PROFILE_FOR_LAUNCH(launches.id, launches.package)
-
-        UNION ALL
-        SELECT 'Startup running concurrent to launch'
-        WHERE EXISTS(
-          SELECT package
-          FROM launches l
-          WHERE l.id != launches.id
-            AND IS_SPANS_OVERLAPPING(l.ts, l.ts_end, launches.ts, launches.ts_end)
-        )
-
-        UNION ALL
-        SELECT 'Main Thread - Binder transactions blocked'
-        WHERE (
-          SELECT COUNT(1)
-          FROM BINDER_TRANSACTION_REPLY_SLICES_FOR_LAUNCH(launches.id, 2e7)
-        ) > 0
-
-      )
+    'slow_start_reason', (
+      SELECT RepeatedField(slow_cause)
+      FROM SLOW_START_REASONS_FOR_LAUNCH(launches.id)
     )
   ) AS startup
 FROM launches;
@@ -447,5 +483,15 @@ SELECT
   AndroidStartupMetric(
     'startup', (
       SELECT RepeatedField(startup) FROM startup_view
+    ),
+    'tags', (
+      SELECT RepeatedField(MetricTag(
+        'name', name 
+      ))
+      FROM (
+        SELECT DISTINCT slow_cause AS name
+        FROM launches
+        JOIN SLOW_START_REASONS_FOR_LAUNCH(launches.id)
+      )
     )
   );

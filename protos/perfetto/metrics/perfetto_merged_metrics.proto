@@ -1331,6 +1331,33 @@ message AndroidSimpleperfMetric {
 
 // End of protos/perfetto/metrics/android/simpleperf.proto
 
+// Begin of protos/perfetto/metrics/common/tags.proto
+
+// A common use of trace-based metrics is to "tag" traces with problems found
+// by aggregating the events in a trace and comparing those values against
+// predefined "known-bad" thresholds.
+//
+// This proto defines a generic proto message for representing tags. Metrics
+// which want to expose tags should have a repeated field called `tags` of type
+// `MetricTag` inside their top level message. e.g.
+//
+// message MySpecialMetric {
+//   optional double value = 1;
+//   repeated MetricTag tags = 2;
+// }
+//
+// TODO(lalitm): one option for removing the field name restriction is
+// switching to a proto-annotation based system. As for writing this (Nov 2022),
+// the complexity here doesn't seem worth it but it may become so in the
+// future.
+message MetricTag {
+  // Required field providing the name of the tag. Can be any valid proto
+  // string.
+  optional string name = 1;
+}
+
+// End of protos/perfetto/metrics/common/tags.proto
+
 // Begin of protos/perfetto/metrics/android/startup_metric.proto
 
 // Android app startup metrics.
@@ -1591,6 +1618,11 @@ message AndroidStartupMetric {
   }
 
   repeated Startup startup = 1;
+
+  // Tags aggregating all the |slow_start_reason| fields for each |startup|.
+  // Exists at the outer level (instead of inside |startup|) to give trace
+  // processor embedders a standard way to query the tags for a metric.
+  repeated MetricTag tags = 2;
 }
 
 // End of protos/perfetto/metrics/android/startup_metric.proto

@@ -17,17 +17,17 @@ android_startup {
       other_processes_spawned_count: 1
       time_activity_manager {
         dur_ns: 8000000000
-        dur_ms: 8000
+        dur_ms: 8000.0
       }
       time_activity_start {
         dur_ns: 2000000000
-        dur_ms: 2000
+        dur_ms: 2000.0
       }
       time_activity_resume {
         dur_ns: 1000000000
-        dur_ms: 1000
+        dur_ms: 1000.0
       }
-      dur_ms: 108000
+      dur_ms: 108000.0
     }
     activity_hosting_process_count: 1
     process {
@@ -46,7 +46,7 @@ android_startup {
     }
     report_fully_drawn {
       dur_ns: 198000000000
-      dur_ms: 198000
+      dur_ms: 198000.0
     }
     event_timestamps {
       intent_received: 102000000000
@@ -67,5 +67,17 @@ android_startup {
     slow_start_reason: "Main Thread - Time spent in Runnable state"
     slow_start_reason: "Main Thread - Time spent in interruptible sleep state"
     slow_start_reason: "Main Thread - Time spent in Blocking I/O"
+  }
+  tags {
+    name: "Main Thread - Time spent in Running state"
+  }
+  tags {
+    name: "Main Thread - Time spent in Runnable state"
+  }
+  tags {
+    name: "Main Thread - Time spent in interruptible sleep state"
+  }
+  tags {
+    name: "Main Thread - Time spent in Blocking I/O"
   }
 }
