@@ -91,6 +91,16 @@ class Table {
     std::vector<Column> columns;
   };
 
+  // Represents a descriptor for a column. Used for creating tables (see
+  // Create).
+  struct ColumnDescriptor {
+    const char* name;
+    ColumnType type;
+    uint32_t flags;
+    RowMap id_storage;
+    ColumnStorageBase* storage;
+  };
+
   Table();
   virtual ~Table();
 
@@ -98,6 +108,16 @@ class Table {
   // the Table pointer in each column in the table.
   Table(Table&& other) noexcept { *this = std::move(other); }
   Table& operator=(Table&& other) noexcept;
+
+  // Creates a table with the columns with the given name, type and storage.
+  //
+  // Note to callers: this is a very advanced method which requires
+  // |descriptors| to be meet many subtle preconidtions which cannot be verified
+  // dynamically. Prefer to use the macro tables instead which handle this logic
+  // for you.
+  static Table CreateAdvanced(StringPool*,
+                              std::vector<ColumnDescriptor>,
+                              uint32_t row_count);
 
   // Filters the Table using the specified filter constraints.
   Table Filter(
@@ -149,17 +169,17 @@ class Table {
   const Column& GetColumn(uint32_t idx) const { return columns_[idx]; }
 
   // Returns the column index with the given name or base::nullopt otherwise.
-  base::Optional<uint32_t> GetColumnIndexByName(const char* name) const {
-    auto it = std::find_if(
-        columns_.begin(), columns_.end(),
-        [name](const Column& col) { return strcmp(col.name(), name) == 0; });
+  base::Optional<uint32_t> GetColumnIndexByName(const std::string& name) const {
+    auto it =
+        std::find_if(columns_.begin(), columns_.end(),
+                     [name](const Column& col) { return col.name() == name; });
     if (it == columns_.end())
       return base::nullopt;
     return static_cast<uint32_t>(std::distance(columns_.begin(), it));
   }
 
   // Returns the column with the given name or nullptr otherwise.
-  const Column* GetColumnByName(const char* name) const {
+  const Column* GetColumnByName(const std::string& name) const {
     base::Optional<uint32_t> opt_idx = GetColumnIndexByName(name);
     if (!opt_idx)
       return nullptr;
@@ -167,12 +187,12 @@ class Table {
   }
 
   template <typename T>
-  const TypedColumn<T>& GetTypedColumnByName(const char* name) const {
+  const TypedColumn<T>& GetTypedColumnByName(const std::string& name) const {
     return *TypedColumn<T>::FromColumn(GetColumnByName(name));
   }
 
   template <typename T>
-  const IdColumn<T>& GetIdColumnByName(const char* name) const {
+  const IdColumn<T>& GetIdColumnByName(const std::string& name) const {
     return *IdColumn<T>::FromColumn(GetColumnByName(name));
   }
 

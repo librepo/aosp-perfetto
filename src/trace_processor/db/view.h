@@ -109,30 +109,27 @@ class View {
 
   // References a new table which should be introduced into the view by joining
   // it with an existing table.
-  //
-  // Note that all |const char*| varaibles below should be long lived string
-  // literals (generally coming from macro defintions).
   struct JoinTable {
     // The table which is being joined into this view. This table will be
     // on the RHS of the join.
-    Table* table;
+    const Table* table;
 
     // The name of this table; only used to allow referencing this table in
     // later |Join| structs.
-    const char* table_name;
+    std::string table_name;
 
     // The name of the id column |table|.
     // Note: in practice this will always be "id" but we allow specifiying it
     // to allow generality.
-    const char* col;
+    std::string col;
 
     // A table previously introduced into this view which will act as the LHS of
     // the join.
-    const char* prev_table_name;
+    std::string prev_table_name;
 
     // The name of the column in the table given by |prev_table_name| which will
     // contain ids for |table|.
-    const char* prev_col;
+    std::string prev_col;
 
     // Set of bitwise-ORed flags modifying how the join should be perfomed. See
     // |JoinFlag| enum for potential flags.
@@ -142,13 +139,13 @@ class View {
   // Stores information about an output column for this view.
   struct OutputColumn {
     // The name of the column being exposed.
-    const char* col_name;
+    std::string col_name;
 
     // The name of the source table this column comes from.
-    const char* source_table_name;
+    std::string source_table_name;
 
     // The name of the column in the source table.
-    const char* source_col_name;
+    std::string source_col_name;
   };
 
   View();
@@ -162,11 +159,11 @@ class View {
   virtual ~View();
 
   // Creates a new View from the given parameters.
-  base::Status Create(Table* root_table,
-                      const char* root_table_name,
-                      std::initializer_list<JoinTable> joins,
-                      std::initializer_list<OutputColumn> columns,
-                      View* view);
+  static base::Status Create(const Table* root_table,
+                             std::string root_table_name,
+                             std::vector<JoinTable> joins,
+                             std::vector<OutputColumn> columns,
+                             View* view);
 
   Table Query(const std::vector<Constraint>& cs,
               const std::vector<Order>& ob,
@@ -180,10 +177,10 @@ class View {
  protected:
   // Constructor variant of Create, exposed for subclasses; any errors will
   // simply be PERFETTO_FATAL-ed.
-  View(Table* root_table,
-       const char* root_table_name,
-       std::initializer_list<JoinTable> joins,
-       std::initializer_list<OutputColumn> columns);
+  View(const Table* root_table,
+       std::string root_table_name,
+       std::vector<JoinTable> joins,
+       std::vector<OutputColumn> columns);
 
  private:
   // The tables participating in a view laid out in a tree structure.
@@ -203,7 +200,7 @@ class View {
     // For all except the root node, this table will always be on the right side
     // of the join for its parent and the left side of the join for any nodes in
     // |children|.
-    Table* table;
+    const Table* table;
 
     // The index of the id column in |table|.
     // In practice, this will always be zero (as id columns are implicitly the

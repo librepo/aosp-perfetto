@@ -30,12 +30,12 @@
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/status.h"
 #include "perfetto/trace_processor/trace_processor.h"
+#include "src/trace_processor/db/view.h"
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
 #include "src/trace_processor/sqlite/functions/create_function.h"
-#include "src/trace_processor/sqlite/functions/create_view_function.h"
-#include "src/trace_processor/sqlite/functions/import.h"
 #include "src/trace_processor/sqlite/query_cache.h"
 #include "src/trace_processor/sqlite/scoped_db.h"
+#include "src/trace_processor/sqlite/sqlite_registration_tracker.h"
 #include "src/trace_processor/trace_processor_storage_impl.h"
 #include "src/trace_processor/util/sql_modules.h"
 
@@ -111,11 +111,19 @@ class TraceProcessorImpl : public TraceProcessor,
   void RegisterDbTable(const Table& table) {
     DbSqliteTable::RegisterTable(*db_, query_cache_.get(), &table,
                                  Table::Name());
+    sqlite_registration_tracker_.OnStaticTableRegistered(Table::Name(), table);
   }
 
   void RegisterDynamicTable(std::unique_ptr<DynamicTableGenerator> generator) {
     DbSqliteTable::RegisterTable(*db_, query_cache_.get(),
                                  std::move(generator));
+  }
+
+  void RegisterDynamicTableWithInitializer(
+      const std::string& name,
+      std::function<DbSqliteTable::DynamicTableGeneratorInitFn> init_fn) {
+    DbSqliteTable::RegisterTable(*db_, query_cache_.get(), name,
+                                 std::move(init_fn));
   }
 
   template <typename View>
@@ -127,10 +135,14 @@ class TraceProcessorImpl : public TraceProcessor,
   // everything else.
   ScopedDb db_;
 
+  // Tracks objects registered with SQLite (e.g. tables).
+  SqliteRegistrationTracker sqlite_registration_tracker_;
+
   // State necessary for CREATE_FUNCTION invocations. We store this here as we
   // need to finalize any prepared statements *before* we destroy the database.
   CreateFunction::State create_function_state_;
 
+  // Cache for query results from tables.
   std::unique_ptr<QueryCache> query_cache_;
 
   DescriptorPool pool_;

@@ -22,6 +22,7 @@
 #include "src/trace_processor/sqlite/query_cache.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
 #include "src/trace_processor/tp_metatrace.h"
+#include "src/trace_processor/util/status_macros.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -131,14 +132,15 @@ DbSqliteTable::DbSqliteTable(sqlite3*, Context context)
     : cache_(context.cache),
       computation_(context.computation),
       static_table_(context.static_table),
-      generator_(std::move(context.generator)) {}
+      generator_(std::move(context.generator)),
+      generator_init_fn_(std::move(context.generator_init_fn)) {}
 DbSqliteTable::~DbSqliteTable() = default;
 
 void DbSqliteTable::RegisterTable(sqlite3* db,
                                   QueryCache* cache,
                                   const Table* table,
                                   const std::string& name) {
-  Context context{cache, TableComputation::kStatic, table, nullptr};
+  Context context{cache, TableComputation::kStatic, table, nullptr, {}};
   SqliteTable::Register<DbSqliteTable, Context>(db, std::move(context), name);
 }
 
@@ -153,18 +155,37 @@ void DbSqliteTable::RegisterTable(
   bool requires_args = !status.ok();
 
   std::string table_name = generator->TableName();
+  auto init_fn = [](int, const char* const*,
+                    std::unique_ptr<DynamicTableGenerator>&) {
+    return base::OkStatus();
+  };
   Context context{cache, TableComputation::kDynamic, nullptr,
-                  std::move(generator)};
+                  std::move(generator), std::move(init_fn)};
   SqliteTable::Register<DbSqliteTable, Context>(
       db, std::move(context), table_name, false, requires_args);
 }
 
-base::Status DbSqliteTable::Init(int, const char* const*, Schema* schema) {
+void DbSqliteTable::RegisterTable(
+    sqlite3* db,
+    QueryCache* cache,
+    const std::string& name,
+    std::function<DynamicTableGeneratorInitFn> init_fn) {
+  Context context{cache, TableComputation::kDynamic, nullptr, nullptr,
+                  std::move(init_fn)};
+  SqliteTable::Register<DbSqliteTable, Context>(db, std::move(context), name,
+                                                false, true);
+}
+
+base::Status DbSqliteTable::Init(int argc,
+                                 const char* const* argv,
+                                 Schema* schema) {
   switch (computation_) {
     case TableComputation::kStatic:
       schema_ = static_table_->ComputeSchema();
       break;
     case TableComputation::kDynamic:
+      RETURN_IF_ERROR(generator_init_fn_(argc, argv, generator_));
+      PERFETTO_CHECK(generator_);
       schema_ = generator_->CreateSchema();
       break;
   }

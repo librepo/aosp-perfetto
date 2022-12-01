@@ -32,6 +32,7 @@ namespace sql_argument {
 // SqlValue::Type::kLong). This allows more accurate type checking
 // and, when lots of values are stored, reduced memory usage.
 enum class Type {
+  kId,
   kBool,
   kInt,
   kUint,

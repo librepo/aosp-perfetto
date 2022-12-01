@@ -31,6 +31,7 @@
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "src/trace_processor/dynamic/ancestor_generator.h"
+#include "src/trace_processor/dynamic/columnar_table_generator.h"
 #include "src/trace_processor/dynamic/connected_flow_generator.h"
 #include "src/trace_processor/dynamic/descendant_generator.h"
 #include "src/trace_processor/dynamic/experimental_annotated_stack_generator.h"
@@ -39,6 +40,7 @@
 #include "src/trace_processor/dynamic/experimental_flat_slice_generator.h"
 #include "src/trace_processor/dynamic/experimental_sched_upid_generator.h"
 #include "src/trace_processor/dynamic/experimental_slice_layout_generator.h"
+#include "src/trace_processor/dynamic/sql_mixin_table_generator.h"
 #include "src/trace_processor/dynamic/view_generator.h"
 #include "src/trace_processor/importers/additional_modules.h"
 #include "src/trace_processor/importers/android_bugreport/android_bugreport_parser.h"
@@ -767,9 +769,6 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   WindowOperatorTable::RegisterTable(*db_, storage);
   CreateViewFunction::RegisterTable(*db_);
 
-  // New style tables but with some custom logic.
-  SqliteRawTable::RegisterTable(*db_, query_cache_.get(), &context_);
-
   // Tables dynamically generated at query time.
   RegisterDynamicTable(std::unique_ptr<ExperimentalFlamegraphGenerator>(
       new ExperimentalFlamegraphGenerator(&context_)));
@@ -808,10 +807,34 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   RegisterDynamicTable(std::unique_ptr<ExperimentalFlatSliceGenerator>(
       new ExperimentalFlatSliceGenerator(&context_)));
 
+  // Dynamic tables with inializers.
+  RegisterDynamicTableWithInitializer(
+      "COLUMNAR_TABLE",
+      [this](int argc, const char* const* argv,
+             std::unique_ptr<DynamicTableGenerator>& generator) {
+        return ColumnarTableGenerator::Create(
+            this, context_.storage->mutable_string_pool(),
+            &sqlite_registration_tracker_, argc, argv, generator);
+      });
+  RegisterDynamicTableWithInitializer(
+      "MIXIN_TABLE", [this](int argc, const char* const* argv,
+                            std::unique_ptr<DynamicTableGenerator>& generator) {
+        return SqlMixinTableGenerator::Create(sqlite_registration_tracker_,
+                                              argc, argv, generator);
+      });
+
   // Views.
   RegisterView(storage->thread_slice_view());
 
-  // New style db-backed tables.
+  // DB-backed tables but with some custom logic.
+  // Note: Do *not* add any more things here. Modern convention is to use
+  // dynamic tables or functions if you want custom logic.
+  // TODO(lalitm): migrate this to dynamic tables/functions if possible.
+  SqliteRawTable::RegisterTable(*db_, query_cache_.get(), &context_);
+  sqlite_registration_tracker_.OnStaticTableRegistered(tables::RawTable::Name(),
+                                                       storage->raw_table());
+
+  // DB-backed tables.
   // Note: if adding a table here which might potentially contain many rows
   // (O(rows in sched/slice/counter)), then consider calling ShrinkToFit on
   // that table in TraceStorage::ShrinkToFitTables.

@@ -28,7 +28,9 @@ bool IsValidName(base::StringView str) {
 }
 
 base::Optional<Type> ParseType(base::StringView str) {
-  if (str == "BOOL") {
+  if (str == "ID") {
+    return Type::kId;
+  } else if (str == "BOOL") {
     return Type::kBool;
   } else if (str == "INT") {
     return Type::kInt;
@@ -53,6 +55,8 @@ base::Optional<Type> ParseType(base::StringView str) {
 const char* TypeToHumanFriendlyString(sql_argument::Type type) {
   using Type = sql_argument::Type;
   switch (type) {
+    case Type::kId:
+      return "ID";
     case Type::kBool:
       return "BOOL";
     case Type::kInt:
@@ -78,6 +82,7 @@ const char* TypeToHumanFriendlyString(sql_argument::Type type) {
 SqlValue::Type TypeToSqlValueType(sql_argument::Type type) {
   using Type = sql_argument::Type;
   switch (type) {
+    case Type::kId:
     case Type::kBool:
     case Type::kInt:
     case Type::kUint:

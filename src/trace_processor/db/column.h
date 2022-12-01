@@ -222,7 +222,7 @@ class Column {
   static constexpr uint32_t kNoCrossTableInheritFlags = Column::Flag::kSetId;
 
   template <typename T>
-  Column(const char* name,
+  Column(std::string name,
          ColumnStorage<T>* storage,
          /* Flag */ uint32_t flags,
          Table* table,
@@ -242,7 +242,7 @@ class Column {
          Table* table,
          uint32_t col_idx_in_table,
          uint32_t row_map_idx,
-         const char* name = nullptr);
+         std::string name = "");
 
   // Columns are movable but not copyable.
   Column(Column&&) noexcept = default;
@@ -362,7 +362,7 @@ class Column {
   const ColumnStorageOverlay& overlay() const;
 
   // Returns the name of the column.
-  const char* name() const { return name_; }
+  const std::string& name() const { return name_; }
 
   // Returns the type of this Column in terms of SqlValue::Type.
   SqlValue::Type type() const { return ToSqlValueType(type_); }
@@ -488,7 +488,7 @@ class Column {
   friend class View;
 
   // Base constructor for this class which all other constructors call into.
-  Column(const char* name,
+  Column(std::string name,
          ColumnType type,
          uint32_t flags,
          Table* table,
@@ -703,7 +703,7 @@ class Column {
   ColumnType type_ = ColumnType::kInt64;
   ColumnStorageBase* storage_ = nullptr;
 
-  const char* name_ = nullptr;
+  std::string name_;
   uint32_t flags_ = Flag::kNoFlag;
   const Table* table_ = nullptr;
   uint32_t index_in_table_ = 0;

@@ -166,7 +166,7 @@ class TypedColumn : public Column {
       return static_cast<Output*>(column);
     } else {
       PERFETTO_FATAL("Unsafe to convert Column TypedColumn (%s)",
-                     column->name());
+                     column->name().c_str());
     }
   }
 
@@ -210,7 +210,7 @@ class IdColumn : public Column {
       return static_cast<const IdColumn<Id>*>(column);
     } else {
       PERFETTO_FATAL("Unsafe to convert Column to IdColumn (%s)",
-                     column->name());
+                     column->name().c_str());
     }
   }
 

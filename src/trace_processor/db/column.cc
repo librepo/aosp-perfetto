@@ -27,8 +27,8 @@ Column::Column(const Column& column,
                Table* table,
                uint32_t col_idx,
                uint32_t overlay_idx,
-               const char* name)
-    : Column(name ? name : column.name_,
+               std::string name)
+    : Column(name.empty() ? column.name_ : std::move(name),
              column.type_,
              column.flags_ & ~kNoCrossTableInheritFlags,
              table,
@@ -36,7 +36,7 @@ Column::Column(const Column& column,
              overlay_idx,
              column.storage_) {}
 
-Column::Column(const char* name,
+Column::Column(std::string name,
                ColumnType type,
                uint32_t flags,
                Table* table,

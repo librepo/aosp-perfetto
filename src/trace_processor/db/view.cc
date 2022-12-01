@@ -50,17 +50,17 @@ View::View(std::unique_ptr<TableNode> root,
 
 View::~View() = default;
 
-base::Status View::Create(Table* root_table,
-                          const char* root_table_name,
-                          std::initializer_list<JoinTable> joins,
-                          std::initializer_list<OutputColumn> cols,
+base::Status View::Create(const Table* root_table,
+                          std::string root_table_name,
+                          std::vector<JoinTable> joins,
+                          std::vector<OutputColumn> cols,
                           View* view) {
   // Insert the node for the root table; the column indices being nullopt
   // indicates this is the root.
   std::unique_ptr<TableNode> root_node(
       new TableNode{root_table, base::nullopt, base::nullopt, JoinFlag::kNoFlag,
                     TableNode::Children{}});
-  base::FlatHashMap<base::StringView, TableNode*> node_map;
+  base::FlatHashMap<std::string, TableNode*> node_map;
   node_map.Insert(root_table_name, root_node.get());
 
   // Verify that all the joins are well-formed and build the join-tree
@@ -73,31 +73,46 @@ base::Status View::Create(Table* root_table,
       return base::ErrStatus(
           "View has table %s joining with table %s which was not "
           "previously defined",
-          join.table_name, join.prev_table_name);
+          join.table_name.c_str(), join.prev_table_name.c_str());
     }
     TableNode* prev_node = *prev_node_it;
 
     // Verify that the previous table's column exists.
     base::Optional<uint32_t> opt_prev_col_idx =
-        prev_node->table->GetColumnIndexByName(join.prev_col);
+        prev_node->table->GetColumnIndexByName(join.prev_col.c_str());
     if (!opt_prev_col_idx) {
       return base::ErrStatus(
           "View references column %s in table %s which does not exist",
-          join.prev_col, join.prev_table_name);
+          join.prev_col.c_str(), join.prev_table_name.c_str());
     }
 
     // Verify that the current table's column exists.
     base::Optional<uint32_t> opt_col_idx =
-        join.table->GetColumnIndexByName(join.col);
+        join.table->GetColumnIndexByName(join.col.c_str());
     if (!opt_col_idx) {
       return base::ErrStatus(
           "View references column %s in table %s which does not exist",
-          join.col, join.table_name);
+          join.col.c_str(), join.table_name.c_str());
     }
 
-    // TODO(lalitm): add some extra checks about the columns being joined here
-    // (i.e. right column being an id, left column being non-nullable, neither
-    // column being a dummy column etc, neither column is hidden etc.).
+    // Verify that the previous table's column is well formed.
+    const Column& prev_col = prev_node->table->GetColumn(*opt_prev_col_idx);
+    if (prev_col.IsDummy() || prev_col.IsId() || prev_col.IsNullable() ||
+        prev_col.type() != SqlValue::Type::kLong) {
+      return base::ErrStatus(
+          "View references column %s in table %s which cannot appear on the "
+          "left side of a join",
+          join.prev_col.c_str(), join.prev_table_name.c_str());
+    }
+
+    // Verify that the current table's column is well formed.
+    const Column& col = join.table->GetColumn(*opt_col_idx);
+    if (!col.IsId() || col.IsNullable() || col.IsHidden() || col.IsHidden()) {
+      return base::ErrStatus(
+          "View references column %s in table %s which cannot appear on the "
+          "right side of a join",
+          join.col.c_str(), join.table_name.c_str());
+    }
 
     // Build the node and insert it into the map.
     prev_node->children.emplace_back(
@@ -108,7 +123,7 @@ base::Status View::Create(Table* root_table,
         node_map.Insert(join.table_name, prev_node->children.back().get());
     if (!it_and_inserted.second) {
       return base::ErrStatus("View has duplicate table name %s",
-                             join.table_name);
+                             join.table_name.c_str());
     }
   }
 
@@ -116,9 +131,10 @@ base::Status View::Create(Table* root_table,
   {
     base::FlatSet<base::StringView> col_names;
     for (const OutputColumn& col : cols) {
-      auto it_and_inserted = col_names.insert(col.col_name);
+      auto it_and_inserted = col_names.insert(col.col_name.c_str());
       if (!it_and_inserted.second) {
-        return base::ErrStatus("View has duplicate column %s", col.col_name);
+        return base::ErrStatus("View has duplicate column %s",
+                               col.col_name.c_str());
       }
 
       TableNode** node_it = node_map.Find(col.source_table_name);
@@ -126,15 +142,16 @@ base::Status View::Create(Table* root_table,
         return base::ErrStatus(
             "View references table %s as source for column %s which does "
             "not exist",
-            col.source_table_name, col.col_name);
+            col.source_table_name.c_str(), col.col_name.c_str());
       }
 
       const TableNode* node = *node_it;
-      if (!node->table->GetColumnIndexByName(col.source_col_name)) {
+      if (!node->table->GetColumnIndexByName(col.source_col_name.c_str())) {
         return base::ErrStatus(
             "View references column %s in table %s as source for column %s "
             "which does not exist",
-            col.source_col_name, col.source_table_name, col.col_name);
+            col.source_col_name.c_str(), col.source_table_name.c_str(),
+            col.col_name.c_str());
       }
     }
   }
@@ -146,7 +163,7 @@ base::Status View::Create(Table* root_table,
   for (const OutputColumn& col : cols) {
     const TableNode* node = *node_map.Find(col.source_table_name);
     uint32_t table_col_idx =
-        *node->table->GetColumnIndexByName(col.source_col_name);
+        *node->table->GetColumnIndexByName(col.source_col_name.c_str());
 
     const Column& table_col = node->table->GetColumn(table_col_idx);
     PERFETTO_DCHECK(!table_col.IsHidden());
@@ -156,13 +173,13 @@ base::Status View::Create(Table* root_table,
     // side instead. Add this as a future optimization or detect it and
     // error out.
 
-    base::StringView source_table_name(col.source_table_name);
     schema.columns.emplace_back(Table::Schema::Column{
         col.col_name, table_col.type(),
-        source_table_name == root_table_name ? table_col.IsId() : false,
-        source_table_name == root_table_name ? table_col.IsSorted() : false,
+        col.source_table_name == root_table_name ? table_col.IsId() : false,
+        col.source_table_name == root_table_name ? table_col.IsSorted() : false,
         table_col.IsHidden(),
-        source_table_name == root_table_name ? table_col.IsSetId() : false});
+        col.source_table_name == root_table_name ? table_col.IsSetId()
+                                                 : false});
 
     uint32_t output_idx = static_cast<uint32_t>(schema.columns.size() - 1);
     source_col_by_output_idx[output_idx] = {node, table_col_idx};
@@ -173,10 +190,10 @@ base::Status View::Create(Table* root_table,
   return base::OkStatus();
 }
 
-View::View(Table* root_table,
-           const char* root_table_name,
-           std::initializer_list<JoinTable> joins,
-           std::initializer_list<OutputColumn> columns) {
+View::View(const Table* root_table,
+           std::string root_table_name,
+           std::vector<JoinTable> joins,
+           std::vector<OutputColumn> columns) {
   base::Status status = Create(root_table, root_table_name, std::move(joins),
                                std::move(columns), this);
   if (!status.ok()) {

@@ -220,6 +220,7 @@ class SqliteTable : public sqlite3_vtab {
                         char** pzErr) {
       auto* xdesc = static_cast<TableDescriptor<Context>*>(arg);
       auto table = xdesc->factory(xdb, std::move(xdesc->context));
+      PERFETTO_ELOG("Create %p", static_cast<void*>(table.get()));
 
       // SQLite guarantees that argv[0] will be the "module" name: this is the
       // same as |table_name| passed to the Register function.
@@ -251,15 +252,19 @@ class SqliteTable : public sqlite3_vtab {
 
       return SQLITE_OK;
     };
-    auto destroy_fn = [](sqlite3_vtab* t) {
-      delete static_cast<TTable*>(t);
-      return SQLITE_OK;
-    };
 
     module->xCreate = create_fn;
     module->xConnect = create_fn;
-    module->xDisconnect = destroy_fn;
-    module->xDestroy = destroy_fn;
+    module->xDisconnect = [](sqlite3_vtab* t) {
+      PERFETTO_ELOG("Disconnect %p", static_cast<void*>(t));
+      delete static_cast<TTable*>(t);
+      return SQLITE_OK;
+    };
+    module->xDestroy = [](sqlite3_vtab* t) {
+      PERFETTO_ELOG("Destroy %p", static_cast<void*>(t));
+      delete static_cast<TTable*>(t);
+      return SQLITE_OK;
+    };
     module->xOpen = [](sqlite3_vtab* t, sqlite3_vtab_cursor** c) {
       return static_cast<TTable*>(t)->OpenInternal(c);
     };

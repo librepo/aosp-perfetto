@@ -26,8 +26,6 @@ if (enable_perfetto_trace_processor_sqlite) {
       "sql_stats_table.h",
       "sqlite_raw_table.cc",
       "sqlite_raw_table.h",
-      "sqlite_utils.cc",
-      "sqlite_utils.h",
       "stats_table.cc",
       "stats_table.h",
       "window_operator_table.cc",
@@ -59,6 +57,7 @@ if (enable_perfetto_trace_processor_sqlite) {
       "scoped_db.h",
       "sqlite_table.cc",
       "sqlite_table.h",
+      "sqlite_utils.cc",
       "sqlite_utils.h",
     ]
     deps = [
@@ -67,6 +66,18 @@ if (enable_perfetto_trace_processor_sqlite) {
       "../../../gn:sqlite",
       "../../../include/perfetto/trace_processor",
       "../../base",
+    ]
+  }
+
+  source_set("sqlite_registration_tracker") {
+    sources = [
+      "sqlite_registration_tracker.cc",
+      "sqlite_registration_tracker.h",
+    ]
+    deps = [
+      "../../../gn:default_deps",
+      "../../base",
+      "../db",
     ]
   }
 

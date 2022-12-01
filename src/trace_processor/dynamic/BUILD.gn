@@ -16,6 +16,8 @@ source_set("dynamic") {
   sources = [
     "ancestor_generator.cc",
     "ancestor_generator.h",
+    "columnar_table_generator.cc",
+    "columnar_table_generator.h",
     "connected_flow_generator.cc",
     "connected_flow_generator.h",
     "descendant_generator.cc",
@@ -36,22 +38,27 @@ source_set("dynamic") {
     "experimental_slice_layout_generator.h",
     "flamegraph_construction_algorithms.cc",
     "flamegraph_construction_algorithms.h",
+    "sql_mixin_table_generator.cc",
+    "sql_mixin_table_generator.h",
     "view_generator.cc",
     "view_generator.h",
   ]
   deps = [
     "../../../gn:default_deps",
     "../../../gn:sqlite",
+    "../../../include/perfetto/trace_processor",
     "../../base",
     "../containers",
     "../db",
     "../importers/proto:full",
     "../importers/proto:minimal",
     "../sqlite:sqlite_minimal",
+    "../sqlite:sqlite_registration_tracker",
     "../storage",
     "../tables",
     "../types",
     "../util",
+    "../util:sql_argument",
   ]
 }
 

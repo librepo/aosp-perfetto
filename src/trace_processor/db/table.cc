@@ -135,5 +135,19 @@ Table Table::Sort(const std::vector<Order>& od) const {
   return table;
 }
 
+Table Table::CreateAdvanced(StringPool* pool,
+                            std::vector<ColumnDescriptor> extensions,
+                            uint32_t row_count) {
+  Table table(pool);
+  table.row_count_ = row_count;
+  for (const auto& extension : extensions) {
+    table.columns_.emplace_back(
+        Column(extension.name, extension.type, extension.flags, &table,
+               table.GetColumnCount(), 0, extension.storage));
+  }
+  table.overlays_.emplace_back(ColumnStorageOverlay(row_count));
+  return table;
+}
+
 }  // namespace trace_processor
 }  // namespace perfetto

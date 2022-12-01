@@ -108,6 +108,12 @@ class DbSqliteTable : public SqliteTable {
     double cost;
     uint32_t rows;
   };
+
+  using DynamicTableGeneratorInitFn =
+      base::Status(int argc,
+                   const char* const* argv,
+                   std::unique_ptr<DynamicTableGenerator>&);
+
   struct Context {
     QueryCache* cache;
     TableComputation computation;
@@ -117,6 +123,7 @@ class DbSqliteTable : public SqliteTable {
 
     // Only valid when computation == TableComputation::kDynamic.
     std::unique_ptr<DynamicTableGenerator> generator;
+    std::function<DynamicTableGeneratorInitFn> generator_init_fn;
   };
 
   static void RegisterTable(sqlite3* db,
@@ -127,6 +134,11 @@ class DbSqliteTable : public SqliteTable {
   static void RegisterTable(sqlite3* db,
                             QueryCache* cache,
                             std::unique_ptr<DynamicTableGenerator> generator);
+
+  static void RegisterTable(sqlite3* db,
+                            QueryCache* cache,
+                            const std::string& name,
+                            std::function<DynamicTableGeneratorInitFn> init_fn);
 
   DbSqliteTable(sqlite3*, Context context);
   virtual ~DbSqliteTable() override;
@@ -165,8 +177,12 @@ class DbSqliteTable : public SqliteTable {
   // Only valid when computation_ == TableComputation::kStatic.
   const Table* static_table_ = nullptr;
 
-  // Only valid when computation_ == TableComputation::kDynamic.
+  // Only valid after Init has completed *and*
+  // computation_ == TableComputation::kDynamic.
   std::unique_ptr<DynamicTableGenerator> generator_;
+
+  // Only valid when computation_ == TableComputation::kDynamic.
+  std::function<DynamicTableGeneratorInitFn> generator_init_fn_;
 };
 
 }  // namespace trace_processor
