@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab31d49_ad5048e4",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-12-01T19:02:33Z",
+      "side": 1,
+      "message": "How about we move the contents of OnTracingDisabled into a new private method and call that both from here and from OnTracingDisabled?",
+      "range": {
+        "startLine": 1264,
+        "startChar": 2,
+        "endLine": 1264,
+        "endChar": 19
+      },
+      "revId": "5c9eaac817da091e90d25268b870867bf791c064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

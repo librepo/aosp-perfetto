@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98d9fcfd_6fdc889a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-12-01T19:02:33Z",
+      "side": 1,
+      "message": "Thanks!\n\nI\u0027ve checked most of the uses of `tracing_sessions_` and I haven\u0027t found any problems with the new state, but it\u0027s easy to miss one, so I\u0027d appreciate another set of eyes.",
+      "revId": "25533d1726b636c5f4c1cc4b64d2128d77241a5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0ae6b9_8b2a2b64",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-12-01T19:02:33Z",
+      "side": 1,
+      "message": "I\u0027d skip if the session is CLONED_READ_ONLY as an optimization, there\u0027s no point in scraping the smb",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 74
+      },
+      "revId": "25533d1726b636c5f4c1cc4b64d2128d77241a5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e99de63_77629f93",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-12-01T19:02:33Z",
+      "side": 1,
+      "message": "Skip if tracing session is CLONED_READ_ONLY?",
+      "revId": "25533d1726b636c5f4c1cc4b64d2128d77241a5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
