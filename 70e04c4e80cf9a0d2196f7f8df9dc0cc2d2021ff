@@ -274,6 +274,30 @@
       },
       "revId": "70e04c4e80cf9a0d2196f7f8df9dc0cc2d2021ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c313c98_82cd91ed",
+        "filename": "src/traced/probes/ftrace/ftrace_metadata.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-01T04:32:41Z",
+      "side": 1,
+      "message": "Happy if we land this as is and iterate later if deemed necessary. Also, to clarify, I was not insisting on the \"pid only\" tracking, just considering what we can simplify.",
+      "parentUuid": "9901ee6a_b8f634d1",
+      "range": {
+        "startLine": 153,
+        "startChar": 28,
+        "endLine": 153,
+        "endChar": 51
+      },
+      "revId": "70e04c4e80cf9a0d2196f7f8df9dc0cc2d2021ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
