@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4628650d_54c4acf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-01T19:23:33Z",
+      "side": 1,
+      "message": "Daniele: since Alex is in MTV, can I ask for your stamp?",
+      "revId": "1999e1fcd45707d52c7c4d964e3fbd6a5bab7a80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
