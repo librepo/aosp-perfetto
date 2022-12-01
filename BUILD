@@ -1758,6 +1758,14 @@ perfetto_filegroup(
     ],
 )
 
+# GN target: //src/trace_processor/stdlib/chrome:chrome
+perfetto_filegroup(
+    name = "src_trace_processor_stdlib_chrome_chrome",
+    srcs = [
+        "src/trace_processor/stdlib/chrome/cpu_powerups.sql",
+    ],
+)
+
 # GN target: //src/trace_processor/stdlib/experimental:experimental
 perfetto_filegroup(
     name = "src_trace_processor_stdlib_experimental_experimental",
@@ -1771,6 +1779,7 @@ perfetto_cc_amalgamated_sql(
     name = "src_trace_processor_stdlib_gen_amalgamated_stdlib",
     deps = [
         ":src_trace_processor_stdlib_android_android",
+        ":src_trace_processor_stdlib_chrome_chrome",
         ":src_trace_processor_stdlib_experimental_experimental",
     ],
     outs = [
