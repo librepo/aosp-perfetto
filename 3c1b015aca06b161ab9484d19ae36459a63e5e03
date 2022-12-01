@@ -167,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7328caa5_0fc5b0ed",
+        "filename": "src/trace_processor/stdlib/android/metadata_utils.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-01T17:23:11Z",
+      "side": 1,
+      "message": "This is WIP, but current function schema should follow rules:\n- We are mostly following markdown schema.\n- The comment is a part directly above the `SELECT CREATE_FUNCTION(`, with each line starting with `-- `.\n- Comment has to start with at least one line of text, this will be treated as function description. \n- After the description we have arguments, with each new argument line starting with `-- @arg {name} {type} {desc}`. Arg can have multiline description, just continue desc string to the next line.\n-- After args we have res, as `-- @res {type}`.",
+      "parentUuid": "ce8f6b1b_c97188ab",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 68
+      },
+      "revId": "3c1b015aca06b161ab9484d19ae36459a63e5e03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a88e2a8_4b02de88",
         "filename": "src/trace_processor/stdlib/android/metadata_utils.sql",
         "patchSetId": 15
@@ -178,6 +202,30 @@
       "writtenOn": "2022-12-01T14:59:29Z",
       "side": 1,
       "message": "Anna: what should the naming of this be? If we move to common, are we planning on enforcing the \"common\" prefix for this function? Should we allow common to not have any prefix?",
+      "range": {
+        "startLine": 18,
+        "startChar": 23,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "3c1b015aca06b161ab9484d19ae36459a63e5e03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e777552_a768c3e5",
+        "filename": "src/trace_processor/stdlib/android/metadata_utils.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-01T17:23:11Z",
+      "side": 1,
+      "message": "I agree with common not having a prefix. I think there is a lot lower risk of having functions from different modules conflicting, and that was the reasoning behind enforcing module name at the beginning.",
+      "parentUuid": "1a88e2a8_4b02de88",
       "range": {
         "startLine": 18,
         "startChar": 23,
