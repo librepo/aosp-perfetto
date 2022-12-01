@@ -1,0 +1,36 @@
+[sqlfluff]
+large_file_skip_byte_limit = 2000000
+rules = L001, L002, L003, L004, L005, L006, L007, L008, L009, L010, L012, L017, L018, L019, L020, L021, L023, L038, L039, L040, L041, L043, L049, L052, L061
+# L046
+
+[sqlfluff:rules]
+tab_space_size = 2
+max_line_length = 80
+indent_unit = space
+allow_scalar = True
+single_table_references = consistent
+unquoted_identifiers_policy = all
+
+[sqlfluff:layout:type:binary_operator]
+line_position = leading
+
+[sqlfluff:rules:L010]
+capitalisation_policy = upper
+
+[sqlfluff:rules:L040]
+capitalisation_policy = upper
+
+[sqlfluff:rules:L052]
+multiline_newline = False
+require_final_semicolon = True
+
+[sqlfluff:rules:L054]
+group_by_and_order_by_style = explicit
+
+[sqlfluff:rules:L064]
+force_enable = True
+preferred_quoted_literal_style = single_quotes
+
+[sqlfluff:templater:jinja:context]
+dur_causes_jank_ms=0
+duration_causing_jank_ms=0
