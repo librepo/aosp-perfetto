@@ -76,9 +76,8 @@ base::Status Import::Run(Import::Context* ctx,
   }
 
   auto import_iter = ctx->tp->ExecuteQuery(module_file->sql);
-  bool import_has_more = import_iter.Next();
-  if (import_has_more)
-    return base::ErrStatus("IMPORT: Imported file returning values.");
+  while (import_iter.Next()) {
+  }
   {
     auto status = import_iter.Status();
     if (!status.ok())
