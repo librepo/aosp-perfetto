@@ -33,6 +33,23 @@
       "message": "PTAL thanks!",
       "revId": "55a0e6d7d480c7a3ff9f4e8d540660ab5a19ccd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed8ada65_67d78bc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-01T18:16:53Z",
+      "side": 1,
+      "message": "JFYI Hector is out until January. Maybe Octavian feels comfortable reviewing this?",
+      "revId": "55a0e6d7d480c7a3ff9f4e8d540660ab5a19ccd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
