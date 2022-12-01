@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e729da_ba413692",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-12-01T16:26:48Z",
+      "side": 1,
+      "message": "Great! I left a couple small comments mostly on the CSS / layout but other than those lgtm Thanks!",
+      "revId": "5ed9d0d9228f8e9911ecf2116a3019d39b11eda7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a0f784e_a8d4b4e4",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 9
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-12-01T16:26:48Z",
+      "side": 1,
+      "message": "nit: Could we left align the labels?",
+      "range": {
+        "startLine": 421,
+        "startChar": 4,
+        "endLine": 421,
+        "endChar": 23
+      },
+      "revId": "5ed9d0d9228f8e9911ecf2116a3019d39b11eda7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3767c0c0_7f25ed65",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 9
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-12-01T16:26:48Z",
+      "side": 1,
+      "message": "So when you make the window narrower all the log message gets cut off : https://screenshot.googleplex.com/BRxx4uvm2MzcBuJ (I think this must have also happened before based on the CSS but I guess it\u0027s more noticeable now since the tag + process take up a lot of space). Probably the CSS should have overflow scroll so in the worst case you can scroll to the right.",
+      "revId": "5ed9d0d9228f8e9911ecf2116a3019d39b11eda7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f874d436_2c3ab34e",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 9
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-12-01T16:26:48Z",
+      "side": 1,
+      "message": "Given we\u0027re so pushed for space we should probably keep this tiny: https://screenshot.googleplex.com/n39nseCTcCBSACx\n\nIf we have to make the column title more cryptic or even drop it entirely that\u0027s fine.",
+      "range": {
+        "startLine": 578,
+        "startChar": 0,
+        "endLine": 578,
+        "endChar": 22
+      },
+      "revId": "5ed9d0d9228f8e9911ecf2116a3019d39b11eda7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5381d8e_7e63ff0e",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 9
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2022-12-01T16:26:48Z",
+      "side": 1,
+      "message": "Layout is a bit sad when there is no process names: https://screenshot.googleplex.com/3MQ5ekcctcLKGfx",
+      "range": {
+        "startLine": 584,
+        "startChar": 0,
+        "endLine": 587,
+        "endChar": 9
+      },
+      "revId": "5ed9d0d9228f8e9911ecf2116a3019d39b11eda7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
