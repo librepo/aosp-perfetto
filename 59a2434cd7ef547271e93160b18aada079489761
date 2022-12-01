@@ -52,6 +52,24 @@
       "parentUuid": "5a970891_a2f28281",
       "revId": "59a2434cd7ef547271e93160b18aada079489761",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33042505_d3d85c53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-01T14:01:25Z",
+      "side": 1,
+      "message": "Let me rekick the CIs and I\u0027ll submit the two parent changes on your behalf if the failures look unrelated.",
+      "parentUuid": "520cf400_787c4d79",
+      "revId": "59a2434cd7ef547271e93160b18aada079489761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
