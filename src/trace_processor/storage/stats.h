@@ -134,6 +134,11 @@ namespace stats {
   F(traced_total_buffers,               kSingle,  kInfo,     kTrace,    ""),   \
   F(traced_tracing_sessions,            kSingle,  kInfo,     kTrace,    ""),   \
   F(track_event_parser_errors,          kSingle,  kInfo,     kAnalysis, ""),   \
+  F(track_event_parser_packets_dropped, kSingle,  kInfo,     kAnalysis,        \
+      "The number of intentionally dropped TrackEvent packets during trace "   \
+      "parsing. This can happen for example if the trace has a "               \
+      "TrackEventRangeOfInterest packet, and track event dropping is "         \
+      "enabled."),                                                             \
   F(track_event_tokenizer_errors,       kSingle,  kInfo,     kAnalysis, ""),   \
   F(track_event_thread_invalid_end,     kSingle,  kError,    kTrace,           \
       "The end event for a thread track does not match a track event "         \
