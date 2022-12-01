@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a33d0c_c76bba99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-01T05:16:16Z",
+      "side": 1,
+      "message": "FTR the \"PerfettoStartupTracingApiTest\" on perfetto-ci seems like a pre-existing failure, so don\u0027t worry about that one.",
+      "revId": "b984fe2ad1a1663ba15ac2be1a8bc8756193a5ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
