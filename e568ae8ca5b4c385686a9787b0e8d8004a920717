@@ -56,6 +56,30 @@
       },
       "revId": "e568ae8ca5b4c385686a9787b0e8d8004a920717",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74bf6c0c_4b1d8a6d",
+        "filename": "gn/perfetto_tp_tables.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-01T20:30:45Z",
+      "side": 1,
+      "message": "I discussed with hector. The problem is twofold 1) this is a common problem and pattern in a lot of our codebase 2) we need a central place to put all of this config instead of creating in templates.\n\nLet\u0027s look into this in a followup.",
+      "parentUuid": "1d16c2a4_6a7a1f78",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "e568ae8ca5b4c385686a9787b0e8d8004a920717",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
