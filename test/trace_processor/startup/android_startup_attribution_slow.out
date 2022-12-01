@@ -17,33 +17,33 @@ android_startup {
       other_processes_spawned_count: 0
       time_activity_manager {
         dur_ns: 2000000000
-        dur_ms: 2000
+        dur_ms: 2000.0
       }
       time_activity_resume {
         dur_ns: 5000000000
-        dur_ms: 5000
+        dur_ms: 5000.0
       }
       dur_ms: 999999900000.0
       time_dex_open {
         dur_ns: 20000000000
-        dur_ms: 20000
+        dur_ms: 20000.0
       }
       time_verify_class {
         dur_ns: 40000000000
-        dur_ms: 40000
+        dur_ms: 40000.0
       }
       jit_compiled_methods: 41
       time_jit_thread_pool_on_cpu {
         dur_ns: 20000000000
-        dur_ms: 20000
+        dur_ms: 20000.0
       }
       time_gc_total {
         dur_ns: 130000000000
-        dur_ms: 130000
+        dur_ms: 130000.0
       }
       time_gc_on_cpu {
         dur_ns: 50000000000
-        dur_ms: 50000
+        dur_ms: 50000.0
       }
     }
     activity_hosting_process_count: 1
@@ -79,5 +79,20 @@ android_startup {
     slow_start_reason: "JIT Activity"
     slow_start_reason: "GC Activity"
     slow_start_reason: "JIT compiled methods"
+  }
+  tags {
+    name: "Time spent in OpenDexFilesFromOat*"
+  }
+  tags {
+    name: "Time spent verifying classes"
+  }
+  tags {
+    name: "JIT Activity"
+  }
+  tags {
+    name: "GC Activity"
+  }
+  tags {
+    name: "JIT compiled methods"
   }
 }

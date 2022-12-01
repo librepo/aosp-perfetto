@@ -135,4 +135,13 @@ android_startup {
     slow_start_reason: "Startup running concurrent to launch"
     startup_concurrent_to_launch: "com.google.android.deskclock"
   }
+  tags {
+    name: "dex2oat running during launch"
+  }
+  tags {
+    name: "installd running during launch"
+  }
+  tags {
+    name: "Startup running concurrent to launch"
+  }
 }
