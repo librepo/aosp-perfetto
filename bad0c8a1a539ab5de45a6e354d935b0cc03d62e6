@@ -260,6 +260,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cda2057_a1705185",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-02T09:25:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31117c2e_977c2065",
+      "range": {
+        "startLine": 741,
+        "startChar": 67,
+        "endLine": 745,
+        "endChar": 50
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98d11f89_ce7f88dd",
@@ -425,6 +449,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e5978e7_86cdc4d4",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-02T09:25:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8614f74_d6e7fc41",
+      "range": {
+        "startLine": 827,
+        "startChar": 8,
+        "endLine": 827,
+        "endChar": 18
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09402631_f02487e6",
@@ -486,6 +534,30 @@
       "side": 1,
       "message": "I don\u0027t see the need to restrict this to just stdlib. It just seems neater if we\u0027re generic about this.",
       "parentUuid": "3ac081b9_00e7c465",
+      "range": {
+        "startLine": 835,
+        "startChar": 75,
+        "endLine": 837,
+        "endChar": 35
+      },
+      "revId": "bad0c8a1a539ab5de45a6e354d935b0cc03d62e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d58a7384_5229f18a",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-02T09:25:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3710a6fa_87ad8201",
       "range": {
         "startLine": 835,
         "startChar": 75,
