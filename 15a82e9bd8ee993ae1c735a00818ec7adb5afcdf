@@ -56,6 +56,30 @@
       },
       "revId": "15a82e9bd8ee993ae1c735a00818ec7adb5afcdf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4beffc66_1e7b04fb",
+        "filename": "src/traced/probes/ftrace/ftrace_metadata.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-02T15:42:13Z",
+      "side": 1,
+      "message": "I wanted to get an easy handle to get all fds collected for a given pid. Using a flat set of pairs would only allow me to iterate all fds sorted by pid right?",
+      "parentUuid": "8bbe8a73_14d8664a",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 20
+      },
+      "revId": "15a82e9bd8ee993ae1c735a00818ec7adb5afcdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
