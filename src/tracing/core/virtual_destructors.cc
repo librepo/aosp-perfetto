@@ -36,6 +36,9 @@ SharedMemory::~SharedMemory() = default;
 SharedMemory::Factory::~Factory() = default;
 SharedMemoryArbiter::~SharedMemoryArbiter() = default;
 
+// TODO(primiano): remove this once CloneSession() is pure virtual.
+void ConsumerEndpoint::CloneSession(TracingSessionID) {}
+
 #if !PERFETTO_IS_AT_LEAST_CPP17()
 constexpr size_t TracingService::kDefaultShmSize;
 constexpr size_t TracingService::kDefaultShmPageSize;
