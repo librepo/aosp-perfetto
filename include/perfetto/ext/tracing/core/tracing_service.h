@@ -192,7 +192,8 @@ class PERFETTO_EXPORT_COMPONENT ConsumerEndpoint {
   // Clones an existing tracing session and attaches to it. The session is
   // cloned in read-only mode and can only be used to read a snapshot of an
   // existing tracing session. Will invoke Consumer::OnSessionCloned().
-  // TODO(primiano): make pure virtual after various 3way patches.
+  // If TracingSessionID == kBugreportSessionId (0xff...ff) the session with the
+  // highest bugreport score is cloned (if any exists).
   virtual void CloneSession(TracingSessionID);
 
   // Requests all data sources to flush their data immediately and invokes the
