@@ -18,6 +18,69 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce4802b_29bd968b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-12-02T07:59:11Z",
+      "side": 1,
+      "message": "Nice, not as invasive as I was imagining :)",
+      "revId": "25533d1726b636c5f4c1cc4b64d2128d77241a5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ca211a_12cf2614",
+        "filename": "include/perfetto/ext/base/circular_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-12-02T07:59:11Z",
+      "side": 1,
+      "message": "explicit?",
+      "range": {
+        "startLine": 194,
+        "startChar": 2,
+        "endLine": 194,
+        "endChar": 15
+      },
+      "revId": "25533d1726b636c5f4c1cc4b64d2128d77241a5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88a67a01_104f6389",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-12-02T07:59:11Z",
+      "side": 1,
+      "message": "Should we exit(1) here or is that handled elsewhere?",
+      "range": {
+        "startLine": 1258,
+        "startChar": 4,
+        "endLine": 1258,
+        "endChar": 10
+      },
+      "revId": "25533d1726b636c5f4c1cc4b64d2128d77241a5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d0ae6b9_8b2a2b64",
@@ -54,6 +117,69 @@
       "writtenOn": "2022-12-01T19:02:33Z",
       "side": 1,
       "message": "Skip if tracing session is CLONED_READ_ONLY?",
+      "revId": "25533d1726b636c5f4c1cc4b64d2128d77241a5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de1e2511_d91fdf4d",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3532,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-12-02T07:59:11Z",
+      "side": 1,
+      "message": "Do we need to worry about the state of the source session? Can you clone a clone? (It seems like you can)",
+      "range": {
+        "startLine": 3532,
+        "startChar": 2,
+        "endLine": 3532,
+        "endChar": 16
+      },
+      "revId": "25533d1726b636c5f4c1cc4b64d2128d77241a5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae0257ab_10cfa47e",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3540,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-12-02T07:59:11Z",
+      "side": 1,
+      "message": "Check that the consumer doesn\u0027t already have a tracing_session_id_.",
+      "revId": "25533d1726b636c5f4c1cc4b64d2128d77241a5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd542ccf_3a98162b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3583,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-12-02T07:59:11Z",
+      "side": 1,
+      "message": "Let\u0027s add a reminder comment near the field definitions of TracingServiceImpl::TracingSession so that any new fields that get added also get handled here.",
+      "range": {
+        "startLine": 3583,
+        "startChar": 5,
+        "endLine": 3583,
+        "endChar": 9
+      },
       "revId": "25533d1726b636c5f4c1cc4b64d2128d77241a5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
