@@ -30,6 +30,7 @@ action_foreach("configs") {
     "atrace.cfg",
     "background.cfg",
     "bad_config.cfg",
+    "bugreport.cfg",
     "camera.cfg",
     "client_api.cfg",
     "ftrace.cfg",
