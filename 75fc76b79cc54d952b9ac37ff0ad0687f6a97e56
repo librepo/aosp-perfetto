@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da058c04_1a8ae176",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-02T14:56:29Z",
+      "side": 1,
+      "message": "Looks like the new test is failing at least on perfetto-ci.",
+      "revId": "75fc76b79cc54d952b9ac37ff0ad0687f6a97e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "390b6f31_39bcc70b",
@@ -72,6 +89,30 @@
       "side": 1,
       "message": "It\u0027s two different sets of messages we write. In the loop above we do `ProcessTree` messages whereas below we do `ProcessStats`. From following the existing code and protobuf zero docs I had understood it is more efficient to not interleave two messages. If that is incorrect it should be perfectly fine to merge the two loops of course.",
       "parentUuid": "390b6f31_39bcc70b",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 3
+      },
+      "revId": "75fc76b79cc54d952b9ac37ff0ad0687f6a97e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5933abb_eb6c65bf",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-02T14:56:29Z",
+      "side": 1,
+      "message": "Ah, sorry, I didn\u0027t check and had assumed it\u0027d be the same proto message. Fine to keep split.",
+      "parentUuid": "2e1722f6_ac654cc4",
       "range": {
         "startLine": 147,
         "startChar": 0,
