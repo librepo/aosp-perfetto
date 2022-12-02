@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca9d012b_6360614a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-12-02T13:21:43Z",
+      "side": 1,
+      "message": "I\u0027ve added some handling for input to browser intervals for long task tracking and testing; https://chromium-review.googlesource.com/c/chromium/src/+/4071005 is the corresponding patch in Chromium.\n\nPlease consider this a WIP update until I add the requested tests.",
+      "revId": "87f2442e804ab85bf759fb62912039b35b386842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
