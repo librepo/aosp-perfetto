@@ -16,6 +16,46 @@
       "message": "Clean rebase",
       "revId": "15a82e9bd8ee993ae1c735a00818ec7adb5afcdf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da6541cb_0117a34c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-02T14:21:17Z",
+      "side": 1,
+      "message": "I\u0027m going to bypass presubmit here because the test failure seems unrelated ([DEVICE_UNAVAILABLE|520750|LOST_SYSTEM_UNDER_TEST]: Could not find device 26221FDF6001TZ)",
+      "revId": "15a82e9bd8ee993ae1c735a00818ec7adb5afcdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bbe8a73_14d8664a",
+        "filename": "src/traced/probes/ftrace/ftrace_metadata.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-02T14:21:17Z",
+      "side": 1,
+      "message": "not an issue here, let\u0027s land the CL as-is, but how come this is not a FlatSet\u003cpair\u003cpid, uint64\u003e\u003e ?\n\nLet\u0027s discuss it separately to avoid blocking this CL too much.",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 20
+      },
+      "revId": "15a82e9bd8ee993ae1c735a00818ec7adb5afcdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
