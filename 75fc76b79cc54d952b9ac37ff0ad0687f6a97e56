@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b66cb230_4d4e3d42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-02T12:13:45Z",
+      "side": 1,
+      "message": "Addressed your comments, rebased and added (very) basic test coverage.",
+      "revId": "75fc76b79cc54d952b9ac37ff0ad0687f6a97e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

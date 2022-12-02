@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93e55217_4ddb28c5",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-02T12:13:45Z",
+      "side": 1,
+      "message": "Thanks for doing this. I got sidetracked on a different topic and had no chance to collect this data yet. But I would say your findings indicate sufficiently that scraping all fds for a PID seen in a syscall might generate too much overhead. That is unless we find a more efficient alternative to obtain all fds of a process.",
+      "parentUuid": "f59dc24c_d917af8f",
+      "range": {
+        "startLine": 122,
+        "startChar": 29,
+        "endLine": 122,
+        "endChar": 34
+      },
+      "revId": "59a2434cd7ef547271e93160b18aada079489761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afa4107c_e976896f",
@@ -125,6 +149,30 @@
       "writtenOn": "2022-12-01T16:38:02Z",
       "side": 1,
       "message": "Is there a reason this isn\u0027t part of the loop in WriteAllProcesses?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 24
+      },
+      "revId": "59a2434cd7ef547271e93160b18aada079489761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "417739e3_4094d937",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-02T12:13:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afa4107c_e976896f",
       "range": {
         "startLine": 126,
         "startChar": 0,
@@ -158,6 +206,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc85d7ad_542af31d",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-02T12:13:45Z",
+      "side": 1,
+      "message": "No worries, I did that right away. It is a valid concern, easy to do now and even more easy to miss later.",
+      "parentUuid": "40a324f6_cc312044",
+      "range": {
+        "startLine": 207,
+        "startChar": 29,
+        "endLine": 207,
+        "endChar": 34
+      },
+      "revId": "59a2434cd7ef547271e93160b18aada079489761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c4fea15_848d7299",
@@ -181,6 +253,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e90970_cb0103ec",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-02T12:13:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c4fea15_848d7299",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 49
+      },
+      "revId": "59a2434cd7ef547271e93160b18aada079489761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0143d313_74fe89a2",
@@ -194,6 +290,30 @@
       "writtenOn": "2022-12-01T16:38:02Z",
       "side": 1,
       "message": "I think we\u0027d want toclear `tids_to_pids_` here as well for consistency with other pid caching/tracking? \n\n(This is something a config can specify to periodically ask the producers to invalidate internings or other cached state (mostly for ring buffer traces where data gets overwritten.)",
+      "range": {
+        "startLine": 670,
+        "startChar": 29,
+        "endLine": 670,
+        "endChar": 50
+      },
+      "revId": "59a2434cd7ef547271e93160b18aada079489761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14730424_7543c97e",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-02T12:13:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0143d313_74fe89a2",
       "range": {
         "startLine": 670,
         "startChar": 29,
