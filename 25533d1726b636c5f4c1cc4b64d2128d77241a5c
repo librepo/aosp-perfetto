@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2147acb_d38413e9",
+        "filename": "include/perfetto/ext/base/circular_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-02T14:54:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88ca211a_12cf2614",
+      "range": {
+        "startLine": 194,
+        "startChar": 2,
+        "endLine": 194,
+        "endChar": 15
+      },
+      "revId": "25533d1726b636c5f4c1cc4b64d2128d77241a5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88a67a01_104f6389",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-12-02T07:59:11Z",
       "side": 1,
       "message": "Should we exit(1) here or is that handled elsewhere?",
+      "range": {
+        "startLine": 1258,
+        "startChar": 4,
+        "endLine": 1258,
+        "endChar": 10
+      },
+      "revId": "25533d1726b636c5f4c1cc4b64d2128d77241a5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05ee7555_ddb01c17",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-02T14:54:04Z",
+      "side": 1,
+      "message": "We handle it properly (by exiting after the task runner quits). We seem to do the same elsewhere.",
+      "parentUuid": "88a67a01_104f6389",
       "range": {
         "startLine": 1258,
         "startChar": 4,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2c62802_4f8e4498",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-02T14:54:04Z",
+      "side": 1,
+      "message": "I think this is already a no-op, ScrapeSharedMemoryBuffers will return very quickly.\nWhen it inspects the session_buffers, no producer can possibly be attached to any of the buffers, because the cloned buffers get new IDs, and no other producer can know about them.\nSo we should hit the `  if (!producer_in_session) return;`",
+      "parentUuid": "1d0ae6b9_8b2a2b64",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 74
+      },
+      "revId": "25533d1726b636c5f4c1cc4b64d2128d77241a5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e99de63_77629f93",
@@ -117,6 +189,24 @@
       "writtenOn": "2022-12-01T19:02:33Z",
       "side": 1,
       "message": "Skip if tracing session is CLONED_READ_ONLY?",
+      "revId": "25533d1726b636c5f4c1cc4b64d2128d77241a5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d650bb39_bf19b8fa",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-02T14:54:04Z",
+      "side": 1,
+      "message": "Oooooh very well spotted.",
+      "parentUuid": "5e99de63_77629f93",
       "revId": "25533d1726b636c5f4c1cc4b64d2128d77241a5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -144,6 +234,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e23195_790f9cd6",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3532,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-02T14:54:04Z",
+      "side": 1,
+      "message": "Gooood question. TBH can be an interesting thing to do although I don\u0027t see a good reason for doing it. I don\u0027t see a good reason to prevent it, as it will re-clone the buffers and the cloned session is a subset of a real one in terms of data and complexity.\nFor sure it\u0027s okay to clone a tracing session in any of the other states.",
+      "parentUuid": "de1e2511_d91fdf4d",
+      "range": {
+        "startLine": 3532,
+        "startChar": 2,
+        "endLine": 3532,
+        "endChar": 16
+      },
+      "revId": "25533d1726b636c5f4c1cc4b64d2128d77241a5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae0257ab_10cfa47e",
@@ -161,6 +275,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed81f3ad_75064dc9",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3540,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-02T14:54:04Z",
+      "side": 1,
+      "message": "Oh very good point. Done.",
+      "parentUuid": "ae0257ab_10cfa47e",
+      "revId": "25533d1726b636c5f4c1cc4b64d2128d77241a5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd542ccf_3a98162b",
@@ -174,6 +306,30 @@
       "writtenOn": "2022-12-02T07:59:11Z",
       "side": 1,
       "message": "Let\u0027s add a reminder comment near the field definitions of TracingServiceImpl::TracingSession so that any new fields that get added also get handled here.",
+      "range": {
+        "startLine": 3583,
+        "startChar": 5,
+        "endLine": 3583,
+        "endChar": 9
+      },
+      "revId": "25533d1726b636c5f4c1cc4b64d2128d77241a5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ee9bcf_ab1f2777",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3583,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-02T14:54:04Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "cd542ccf_3a98162b",
       "range": {
         "startLine": 3583,
         "startChar": 5,
