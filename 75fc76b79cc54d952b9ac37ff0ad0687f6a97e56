@@ -16,6 +16,46 @@
       "message": "Addressed your comments, rebased and added (very) basic test coverage.",
       "revId": "75fc76b79cc54d952b9ac37ff0ad0687f6a97e56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2a6498_ccb3801b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-02T14:32:01Z",
+      "side": 1,
+      "message": "LGTM, if the review roundtrip latency is an issue, we can address the remaining nit in a followup.",
+      "revId": "75fc76b79cc54d952b9ac37ff0ad0687f6a97e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "390b6f31_39bcc70b",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-02T14:32:01Z",
+      "side": 1,
+      "message": "When I asked about moving WriteFds into this function, I expected it to end up in this loop since it\u0027s doing the per-process iteration (and the data would end up in the same packet). Are there hidden dependencies why it can\u0027t be? If so, let\u0027s have a short comment.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 3
+      },
+      "revId": "75fc76b79cc54d952b9ac37ff0ad0687f6a97e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
