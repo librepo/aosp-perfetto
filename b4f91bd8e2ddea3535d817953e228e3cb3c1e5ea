@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46885f5e_aca326e4",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-02T18:20:38Z",
+      "side": 1,
+      "message": "Can we split this into two sections: metrics and modules.",
+      "range": {
+        "startLine": 763,
+        "startChar": 0,
+        "endLine": 764,
+        "endChar": 4
+      },
+      "revId": "b4f91bd8e2ddea3535d817953e228e3cb3c1e5ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "845d089d_c5c7fd81",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-02T18:20:38Z",
+      "side": 1,
+      "message": "Still talking about stdlib - I thought this was going to be changed to not reference stdlib?",
+      "range": {
+        "startLine": 782,
+        "startChar": 51,
+        "endLine": 787,
+        "endChar": 57
+      },
+      "revId": "b4f91bd8e2ddea3535d817953e228e3cb3c1e5ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b503b269_2071a2ec",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-02T18:20:38Z",
+      "side": 1,
+      "message": "Please keep this organized in the same way as the help text.",
+      "range": {
+        "startLine": 815,
+        "startChar": 42,
+        "endLine": 841,
+        "endChar": 59
+      },
+      "revId": "b4f91bd8e2ddea3535d817953e228e3cb3c1e5ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae14694_404f9239",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-02T18:20:38Z",
+      "side": 1,
+      "message": "As above - grouping here should be same as help text.",
+      "range": {
+        "startLine": 908,
+        "startChar": 0,
+        "endLine": 951,
+        "endChar": 15
+      },
+      "revId": "b4f91bd8e2ddea3535d817953e228e3cb3c1e5ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcae0903_ea632a1b",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-02T18:20:38Z",
+      "side": 1,
+      "message": "nit: braces.",
+      "range": {
+        "startLine": 1158,
+        "startChar": 38,
+        "endLine": 1161,
+        "endChar": 41
+      },
+      "revId": "b4f91bd8e2ddea3535d817953e228e3cb3c1e5ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
