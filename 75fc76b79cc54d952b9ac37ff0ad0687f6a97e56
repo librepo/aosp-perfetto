@@ -70,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97da3d09_de1bdb30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-02T16:10:55Z",
+      "side": 1,
+      "message": "Linux is using \"/tmp/perfetto-XXXXXXXX/1/fd/5\" for the fake proc dir but on Android this becomes \"/data/local/tmp/perfetto-XXXXXXXX/1/fd/5\" and the latter did not fit into the `StackString\u003c64\u003e` used within `WriteFds`.\n\nShould be good now.",
+      "parentUuid": "88c3f69f_d35e2422",
+      "revId": "75fc76b79cc54d952b9ac37ff0ad0687f6a97e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "390b6f31_39bcc70b",
