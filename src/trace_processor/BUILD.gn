@@ -167,8 +167,9 @@ if (enable_perfetto_trace_processor_sqlite) {
       "importers/ninja",
       "importers/proto:minimal",
       "metrics",
+      "prelude/functions",
+      "prelude/operators",
       "sqlite",
-      "sqlite/functions",
       "stdlib:gen_amalgamated_stdlib",
       "storage",
       "tables",
@@ -268,16 +269,16 @@ perfetto_unittest_source_set("unittests") {
     "importers/proto:unittests",
     "rpc:unittests",
     "sorter:unittests",
-    "sqlite/functions:unittests",
     "tables:unittests",
     "types:unittests",
-    "util:descriptors",
     "util:unittests",
     "views:unittests",
   ]
   if (enable_perfetto_trace_processor_sqlite) {
     deps += [
       "dynamic:unittests",
+      "prelude/functions:unittests",
+      "prelude/operators:unittests",
       "sqlite:unittests",
     ]
   }
