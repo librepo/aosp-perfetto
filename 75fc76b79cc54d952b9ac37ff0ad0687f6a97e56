@@ -56,6 +56,30 @@
       },
       "revId": "75fc76b79cc54d952b9ac37ff0ad0687f6a97e56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e1722f6_ac654cc4",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-02T14:46:23Z",
+      "side": 1,
+      "message": "It\u0027s two different sets of messages we write. In the loop above we do `ProcessTree` messages whereas below we do `ProcessStats`. From following the existing code and protobuf zero docs I had understood it is more efficient to not interleave two messages. If that is incorrect it should be perfectly fine to merge the two loops of course.",
+      "parentUuid": "390b6f31_39bcc70b",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 3
+      },
+      "revId": "75fc76b79cc54d952b9ac37ff0ad0687f6a97e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
