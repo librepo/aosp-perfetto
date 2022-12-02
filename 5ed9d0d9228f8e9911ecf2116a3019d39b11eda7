@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafec643_6950869e",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 9
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-12-02T17:24:57Z",
+      "side": 1,
+      "message": "Yes, that\u0027s in row-header.",
+      "parentUuid": "9a0f784e_a8d4b4e4",
+      "range": {
+        "startLine": 421,
+        "startChar": 4,
+        "endLine": 421,
+        "endChar": 23
+      },
+      "revId": "5ed9d0d9228f8e9911ecf2116a3019d39b11eda7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3767c0c0_7f25ed65",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-12-01T16:26:48Z",
       "side": 1,
       "message": "So when you make the window narrower all the log message gets cut off : https://screenshot.googleplex.com/BRxx4uvm2MzcBuJ (I think this must have also happened before based on the CSS but I guess it\u0027s more noticeable now since the tag + process take up a lot of space). Probably the CSS should have overflow scroll so in the worst case you can scroll to the right.",
+      "revId": "5ed9d0d9228f8e9911ecf2116a3019d39b11eda7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91b70a47_2cf966f5",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 9
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-12-02T17:24:57Z",
+      "side": 1,
+      "message": "I made the cell to be `overflow: scroll`.",
+      "parentUuid": "3767c0c0_7f25ed65",
       "revId": "5ed9d0d9228f8e9911ecf2116a3019d39b11eda7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9904c4a_c1e017a0",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 9
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-12-02T17:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f874d436_2c3ab34e",
+      "range": {
+        "startLine": 578,
+        "startChar": 0,
+        "endLine": 578,
+        "endChar": 22
+      },
+      "revId": "5ed9d0d9228f8e9911ecf2116a3019d39b11eda7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5381d8e_7e63ff0e",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-12-01T16:26:48Z",
       "side": 1,
       "message": "Layout is a bit sad when there is no process names: https://screenshot.googleplex.com/3MQ5ekcctcLKGfx",
+      "range": {
+        "startLine": 584,
+        "startChar": 0,
+        "endLine": 587,
+        "endChar": 9
+      },
+      "revId": "5ed9d0d9228f8e9911ecf2116a3019d39b11eda7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2a5698_1c478748",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 9
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-12-02T17:24:57Z",
+      "side": 1,
+      "message": "Are you suggesting to remove the \u0027Process name\u0027 column when there are no process names?\n\nI\u0027ve added logic for this.",
+      "parentUuid": "c5381d8e_7e63ff0e",
       "range": {
         "startLine": 584,
         "startChar": 0,
