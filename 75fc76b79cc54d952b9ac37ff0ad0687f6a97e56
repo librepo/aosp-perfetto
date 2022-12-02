@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c3f69f_d35e2422",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-02T15:43:53Z",
+      "side": 1,
+      "message": "That\u0027s a bummer. It works fine on Linux but apparently has issues on Android. I am wondering if we run into a permissions issue here. I added some additional error logging to understand exactly what\u0027s going wrong there.",
+      "parentUuid": "da058c04_1a8ae176",
+      "revId": "75fc76b79cc54d952b9ac37ff0ad0687f6a97e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "390b6f31_39bcc70b",
