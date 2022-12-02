@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2212a775_7bad2f1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-02T15:03:52Z",
+      "side": 1,
+      "message": "I\u0027m an idiot, the thing that needed non-pure-virtual is OnSessionCLoned, not CloneSession",
+      "revId": "fc8106b9db795d2f151f938d7308423e3abda89d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
