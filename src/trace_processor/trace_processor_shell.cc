@@ -687,11 +687,13 @@ struct CommandLineOptions {
   std::string query_file_path;
   std::string pre_metrics_path;
   std::string sqlite_file_path;
+  std::string sql_module_path;
   std::string metric_names;
   std::string metric_output;
   std::string trace_file_path;
   std::string port_number;
   std::string override_stdlib_path;
+  std::string override_stdlib_module_path;
   std::vector<std::string> raw_metric_extensions;
   bool launch_shell = false;
   bool enable_httpd = false;
@@ -737,15 +739,6 @@ Options:
  -e, --export FILE                    Export the contents of trace processor
                                       into an SQLite database after running any
                                       metrics or queries specified.
- --run-metrics x,y,z                  Runs a comma separated list of metrics and
-                                      prints the result as a TraceMetrics proto
-                                      to stdout. The specified can either be
-                                      in-built metrics or SQL/proto files of
-                                      extension metrics.
- --metrics-output=[binary|text|json]  Allows the output of --run-metrics to be
-                                      specified in either proto binary, proto
-                                      text format or JSON format (default: proto
-                                      text).
  -m, --metatrace FILE                 Enables metatracing of trace processor
                                       writing the resulting trace into FILE.
  --metatrace-buffer-capacity N        Sets metatrace event buffer to capture
@@ -755,27 +748,47 @@ Options:
  --full-sort                          Forces the trace processor into performing
                                       a full sort ignoring any windowing
                                       logic.
- --metric-extension DISK_PATH@VIRTUAL_PATH
-                                      Loads metric proto and sql files from
-                                      DISK_PATH/protos and DISK_PATH/sql
-                                      respectively, and mounts them onto
-                                      VIRTUAL_PATH.
- --dev                                Enables features which are reserved for
-                                      local development use only and
-                                      *should not* be enabled on production
-                                      builds. The features behind this flag can
-                                      break at any time without any warning.
- --override-stdlib=[path_to_stdlib]   Will override trace_processor/stdlib with
-                                      passed contents. The outer directory will
-                                      be ignored. Only allowed when --dev is
-                                      specified.
  --no-ftrace-raw                      Prevents ingestion of typed ftrace events
                                       into the raw table. This significantly
                                       reduces the memory usage of trace
                                       processor when loading traces containing
                                       ftrace events.
 --analyze-trace-proto-content         Enables trace proto content analysis in
-                                      trace processor.)",
+                                      trace processor.
+ --dev                                Enables features which are reserved for
+                                      local development use only and
+                                      *should not* be enabled on production
+                                      builds. The features behind this flag can
+                                      break at any time without any warning.
+
+SQL 
+ --add-sql-module MODULE_PATH         Files from the directory will be treated
+                                      as a new SQL module and can be used for
+                                      IMPORT. The name of the directory is the
+                                      module name.
+ --run-metrics x,y,z                  Runs a comma separated list of metrics and
+                                      prints the result as a TraceMetrics proto
+                                      to stdout. The specified can either be
+                                      in-built metrics or SQL/proto files of
+                                      extension metrics.
+ --metrics-output=[binary|text|json]  Allows the output of --run-metrics to be
+                                      specified in either proto binary, proto
+                                      text format or JSON format (default: proto
+                                      text).
+ --metric-extension DISK_PATH@VIRTUAL_PATH
+                                      Loads metric proto and sql files from
+                                      DISK_PATH/protos and DISK_PATH/sql
+                                      respectively, and mounts them onto
+                                      VIRTUAL_PATH.
+ --override-stdlib-module MODULE_PATH Will override
+                                      trace_processor/stdlib/{module} with
+                                      passed contents. The outer directory will
+                                      specify the module name. Only allowed when
+                                      --dev is specified.
+ --override-stdlib=[path_to_stdlib]   Will override trace_processor/stdlib with
+                                      passed contents. The outer directory will
+                                      be ignored. Only allowed when --dev is
+                                      specified.)",
                 argv[0]);
 }
 
@@ -787,9 +800,11 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
     OPT_METRICS_OUTPUT,
     OPT_FORCE_FULL_SORT,
     OPT_HTTP_PORT,
+    OPT_ADD_SQL_MODULE,
     OPT_METRIC_EXTENSION,
     OPT_DEV,
     OPT_OVERRIDE_STDLIB,
+    OPT_OVERRIDE_SQL_MODULE,
     OPT_NO_FTRACE_RAW,
     OPT_METATRACE_BUFFER_CAPACITY,
     OPT_METATRACE_CATEGORIES,
@@ -811,6 +826,7 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
        OPT_METATRACE_BUFFER_CAPACITY},
       {"metatrace-categories", required_argument, nullptr,
        OPT_METATRACE_CATEGORIES},
+      {"add-sql-module", required_argument, nullptr, OPT_ADD_SQL_MODULE},
       {"run-metrics", required_argument, nullptr, OPT_RUN_METRICS},
       {"pre-metrics", required_argument, nullptr, OPT_PRE_METRICS},
       {"metrics-output", required_argument, nullptr, OPT_METRICS_OUTPUT},
@@ -819,6 +835,8 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
       {"metric-extension", required_argument, nullptr, OPT_METRIC_EXTENSION},
       {"dev", no_argument, nullptr, OPT_DEV},
       {"override-stdlib", required_argument, nullptr, OPT_OVERRIDE_STDLIB},
+      {"override-stdlib-module", required_argument, nullptr,
+       OPT_OVERRIDE_SQL_MODULE},
       {"no-ftrace-raw", no_argument, nullptr, OPT_NO_FTRACE_RAW},
       {"analyze-trace-proto-content", no_argument, nullptr,
        OPT_ANALYZE_TRACE_PROTO_CONTENT},
@@ -888,6 +906,11 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
       continue;
     }
 
+    if (option == OPT_ADD_SQL_MODULE) {
+      command_line_options.sql_module_path = optarg;
+      continue;
+    }
+
     if (option == OPT_RUN_METRICS) {
       command_line_options.metric_names = optarg;
       continue;
@@ -920,6 +943,11 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
 
     if (option == OPT_OVERRIDE_STDLIB) {
       command_line_options.override_stdlib_path = optarg;
+      continue;
+    }
+
+    if (option == OPT_OVERRIDE_SQL_MODULE) {
+      command_line_options.override_stdlib_module_path = optarg;
       continue;
     }
 
@@ -1118,6 +1146,49 @@ base::Status ParseMetricExtensionPaths(
   return CheckForDuplicateMetricExtension(metric_extensions);
 }
 
+base::Status IncludeSqlModule(std::string root, bool allow_override) {
+  // Remove trailing slash
+  if (root.back() == '/')
+    root = root.substr(0, root.length() - 1);
+
+  if (!base::FileExists(root))
+    return base::ErrStatus("Directory %s does not exist.", root.c_str());
+
+  // Get module name
+  size_t last_slash = root.rfind('/');
+  if (last_slash == std::string::npos || root.find(".") != std::string::npos)
+    return base::ErrStatus("Module path must point to the directory: %s",
+                           root.c_str());
+
+  std::string module_name = root.substr(last_slash + 1);
+
+  std::vector<std::string> paths;
+  RETURN_IF_ERROR(base::ListFilesRecursive(root, paths));
+  sql_modules::NameToModule modules;
+  for (const auto& path : paths) {
+    if (base::GetFileExtension(path) != ".sql")
+      continue;
+
+    std::string filename = root + "/" + path;
+    std::string file_contents;
+    if (!base::ReadFile(filename, &file_contents))
+      return base::ErrStatus("Cannot read file %s", filename.c_str());
+
+    std::string import_key =
+        module_name + "." + sql_modules::GetImportKey(path);
+    modules.Insert(module_name, {})
+        .first->push_back({import_key, file_contents});
+  }
+  for (auto module_it = modules.GetIterator(); module_it; ++module_it) {
+    auto status = g_tp->RegisterSqlModule(
+        {module_it.key(), module_it.value(), allow_override});
+    if (!status.ok())
+      return status;
+  }
+
+  return base::OkStatus();
+}
+
 base::Status LoadOverridenStdlib(std::string root) {
   // Remove trailing slash
   if (root.back() == '/') {
@@ -1145,7 +1216,7 @@ base::Status LoadOverridenStdlib(std::string root) {
     modules.Insert(module, {}).first->push_back({import_key, file_contents});
   }
   for (auto module_it = modules.GetIterator(); module_it; ++module_it) {
-    g_tp->RegisterSqlModule(module_it.key(), module_it.value());
+    g_tp->RegisterSqlModule({module_it.key(), module_it.value(), true});
   }
 
   return base::OkStatus();
@@ -1424,6 +1495,35 @@ base::Status MaybeWriteMetatrace(const std::string& metatrace_path) {
   return base::OkStatus();
 }
 
+base::Status MaybeUpdateSqlModules(const CommandLineOptions& options) {
+  if (!options.override_stdlib_path.empty()) {
+    if (!options.dev)
+      return base::ErrStatus("Overriding stdlib requires --dev flag");
+
+    auto status = LoadOverridenStdlib(options.override_stdlib_path);
+    if (!status.ok())
+      return base::ErrStatus("Couldn't override stdlib: %s",
+                             status.c_message());
+  }
+
+  if (!options.override_stdlib_module_path.empty()) {
+    if (!options.dev)
+      return base::ErrStatus("Overriding stdlib modules requires --dev flag");
+
+    auto status = IncludeSqlModule(options.override_stdlib_module_path, true);
+    if (!status.ok())
+      return base::ErrStatus("Couldn't override stdlib module: %s",
+                             status.c_message());
+  }
+
+  if (!options.sql_module_path.empty()) {
+    auto status = IncludeSqlModule(options.sql_module_path, false);
+    if (!status.ok())
+      return base::ErrStatus("Couldn't add SQL module: %s", status.c_message());
+  }
+  return base::OkStatus();
+}
+
 base::Status TraceProcessorMain(int argc, char** argv) {
   CommandLineOptions options = ParseCommandLineOptions(argc, argv);
 
@@ -1449,14 +1549,11 @@ base::Status TraceProcessorMain(int argc, char** argv) {
   std::unique_ptr<TraceProcessor> tp = TraceProcessor::CreateInstance(config);
   g_tp = tp.get();
 
-  if (!options.override_stdlib_path.empty()) {
-    if (!options.dev)
-      return base::ErrStatus("Overriding stdlib requires --dev flag");
-
-    auto status = LoadOverridenStdlib(options.override_stdlib_path);
-    if (!status.ok())
-      return base::ErrStatus("Couldn't override stdlib: %s",
-                             status.c_message());
+  {
+    base::Status status = MaybeUpdateSqlModules(options);
+    if (!status.ok()) {
+      return status;
+    }
   }
 
   // Enable metatracing as soon as possible.
