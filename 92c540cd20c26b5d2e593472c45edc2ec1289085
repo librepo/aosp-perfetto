@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d83731_d495a37a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-12-03T02:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64bb073b_75b79eb1",
+      "revId": "92c540cd20c26b5d2e593472c45edc2ec1289085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abe500d4_9e16dc12",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-11-28T15:29:45Z",
       "side": 1,
       "message": "Can you not use SLICES_FOR_LAUNCH_AND_SLICE_NAME instead of creating a new function?",
+      "range": {
+        "startLine": 435,
+        "startChar": 45,
+        "endLine": 436,
+        "endChar": 58
+      },
+      "revId": "92c540cd20c26b5d2e593472c45edc2ec1289085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ab33dc_200d9393",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-12-03T02:59:47Z",
+      "side": 1,
+      "message": "SLICES_FOR_LAUNCH_AND_SLICE_NAME is based on thread_slices_for_all_launches from launch_threads instead of all threads, I was not able to find the systemui keyguard succeeded slice from the output of SLICES_FOR_LAUNCH_AND_SLICE_NAME().",
+      "parentUuid": "abe500d4_9e16dc12",
       "range": {
         "startLine": 435,
         "startChar": 45,
