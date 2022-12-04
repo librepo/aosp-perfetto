@@ -16,6 +16,24 @@
       "message": "Can you please add a description of what you are trying to do, a feature request(if there is a related one) and a screenshot of the end result(if you have one).",
       "revId": "47ac17c90fc30a46580c77dd05fe01f7957e90c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c39ff0f8_ac73eb94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2022-12-04T15:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0f4b761_56309fdf",
+      "revId": "47ac17c90fc30a46580c77dd05fe01f7957e90c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
