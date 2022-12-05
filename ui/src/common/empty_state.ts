@@ -76,7 +76,7 @@ export function createEmptyNonSerializableState(): NonSerializableState {
       queryRequested: false,
       argumentNames: [],
       sortCriteria: {
-        column: {kind: 'regular', table: 'slice', column: 'dur'},
+        aggregationIndex: 0,
         order: 'DESC',
       },
     },

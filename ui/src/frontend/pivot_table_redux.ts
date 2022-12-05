@@ -49,7 +49,6 @@ import {
   columnKey,
   PivotTree,
   TableColumn,
-  tableColumnEquals,
 } from './pivot_table_redux_types';
 import {PopupMenuButton, PopupMenuItem} from './popup_menu';
 import {DropDirection, ReorderableCellGroup} from './reorderable_cells';
@@ -258,12 +257,13 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
     return m('tr', overallValuesRow);
   }
 
-  sortingItem(column: TableColumn, order: SortDirection): PopupMenuItem {
+  sortingItem(aggregationIndex: number, order: SortDirection): PopupMenuItem {
     return {
       itemType: 'regular',
       text: order === 'DESC' ? 'Highest first' : 'Lowest first',
       callback() {
-        globals.dispatch(Actions.setPivotTableSortColumn({column, order}));
+        globals.dispatch(
+            Actions.setPivotTableSortColumn({aggregationIndex, order}));
         globals.dispatch(
             Actions.setPivotTableQueryRequested({queryRequested: true}));
       },
@@ -317,19 +317,18 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
   renderAggregationHeaderCell(
       aggregation: Aggregation, index: number,
       removeItem: boolean): m.Children {
-    const column = aggregation.column;
     const popupItems: PopupMenuItem[] = [];
     const state = globals.state.nonSerializableState.pivotTableRedux;
     let icon = 'more_horiz';
     if (state.sortCriteria === undefined ||
-        !tableColumnEquals(column, state.sortCriteria.column)) {
+        index !== state.sortCriteria.aggregationIndex) {
       popupItems.push(
-          this.sortingItem(column, 'DESC'), this.sortingItem(column, 'ASC'));
+          this.sortingItem(index, 'DESC'), this.sortingItem(index, 'ASC'));
     } else {
       // Table is already sorted by the same column, return one item with
       // opposite direction.
       popupItems.push(this.sortingItem(
-          column, state.sortCriteria.order === 'DESC' ? 'ASC' : 'DESC'));
+          index, state.sortCriteria.order === 'DESC' ? 'ASC' : 'DESC'));
       icon = state.sortCriteria.order === 'DESC' ? 'arrow_drop_down' :
                                                    'arrow_drop_up';
     }

@@ -1086,9 +1086,10 @@ export const StateActions = {
   },
 
   setPivotTableSortColumn(
-      state: StateDraft, args: {column: TableColumn, order: SortDirection}) {
+      state: StateDraft,
+      args: {aggregationIndex: number, order: SortDirection}) {
     state.nonSerializableState.pivotTableRedux.sortCriteria = {
-      column: args.column,
+      aggregationIndex: args.aggregationIndex,
       order: args.order,
     };
   },

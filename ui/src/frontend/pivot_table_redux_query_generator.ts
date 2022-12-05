@@ -30,7 +30,6 @@ import {
   Aggregation,
   AggregationFunction,
   TableColumn,
-  tableColumnEquals,
 } from './pivot_table_redux_types';
 
 export interface Table {
@@ -228,9 +227,7 @@ export function generateQueryFromState(
     const fn = outerAggregation(sliceTableAggregations[i].aggregationFunction);
     outerAggregations.push(`${fn}(${agg}) as ${aggregationAlias(i)}`);
 
-    if (sortCriteria !== undefined &&
-        tableColumnEquals(
-            sliceTableAggregations[i].column, sortCriteria.column)) {
+    if (sortCriteria !== undefined && i === sortCriteria.aggregationIndex) {
       sortClauses.push(`${aggregationAlias(i)} ${sortCriteria.order}`);
     }
   }
