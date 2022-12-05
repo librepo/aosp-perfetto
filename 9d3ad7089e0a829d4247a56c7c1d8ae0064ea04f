@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa069ce8_d3124664",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-05T16:21:51Z",
+      "side": 1,
+      "message": "Quick first pass. Table itself is uncontroversial but I\u0027d recommend making sure it\u0027s fit for your purposes. Do you have an example query that gives the expected results for a trace with the scraped fds and syscall tracing?",
+      "revId": "9d3ad7089e0a829d4247a56c7c1d8ae0064ea04f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
