@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50cae1a7_db81b850",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-05T17:23:16Z",
+      "side": 1,
+      "message": "Sure, this is how I would do my analysis:\n1. Let\u0027s assume that using the UI I identified some syscall slice with the following attributes:\n```\nsys_read at 4s 598ms 872us 134ns\n    tid \u003d 451\n    ret \u003d 39\n    args\n        [0] \u003d 4\n        [1] \u003d 540468224936\n        [2] \u003d 1024\n        [3] \u003d 0\n        [4] \u003d 540468228408\n        [5] \u003d 540468229936\n    slice id \u003d 129434\n```\n2. So first I want to figure the upid the tid belongs to:\n```\nSELECT * FROM thread WHERE tid \u003d 451;\n    upid \u003d 244\n```\n3. With that I can check the resolved fds:\n```\nSELECT * FROM filedescriptor WHERE fd \u003d 4 AND upid \u003d 244;\n    1799    filedescriptor  4   94500969240 244 /dev/ttyHS1\n    3397    filedescriptor  4   95001127052 244 /dev/ttyHS1\n    5003    filedescriptor  4   95500981322 244 /dev/ttyHS1\n    6609    filedescriptor  4   96000300593 244 /dev/ttyHS1\n    8215    filedescriptor  4   96501029968 244 /dev/ttyHS1\n    9821    filedescriptor  4   97000967989 244 /dev/ttyHS1\n    11427   filedescriptor  4   97500778301 244 /dev/ttyHS1\n    13034   filedescriptor  4   98000836686 244 /dev/ttyHS1\n    14640   filedescriptor  4   98501030123 244 /dev/ttyHS1\n    16246   filedescriptor  4   99000726790 244 /dev/ttyHS1\n    17852   filedescriptor  4   99500215019 244 /dev/ttyHS1\n```\n4. So apparently that syscall was reading from the tty. If we would have had multiple fd candidates for different files I could also have resolved the slice id to its timestamp to see which scrape iteration fits best - which would be the fds with row ids 14640 or 16246 here:\n```\nSELECT ts FROM slices WHERE id \u003d 129434;\n    ts \u003d 98708330436\n```",
+      "parentUuid": "fa069ce8_d3124664",
+      "revId": "9d3ad7089e0a829d4247a56c7c1d8ae0064ea04f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfa71a6e_39a3a009",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1f4da7_99df6bff",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-05T17:23:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfa71a6e_39a3a009",
+      "range": {
+        "startLine": 151,
+        "startChar": 10,
+        "endLine": 152,
+        "endChar": 56
+      },
+      "revId": "9d3ad7089e0a829d4247a56c7c1d8ae0064ea04f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1a70a35_682a6579",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-12-05T16:26:07Z",
       "side": 1,
       "message": "Please don\u0027t do this here. Do this in systemprobestracker and use GetOrCreateProcess to convert a pid to a upid.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 0
+      },
+      "revId": "9d3ad7089e0a829d4247a56c7c1d8ae0064ea04f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f096b04_41ed25a5",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-05T17:23:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1a70a35_682a6579",
       "range": {
         "startLine": 143,
         "startChar": 0,

@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a50bc53_ff821065",
+        "filename": "src/trace_processor/tables/metadata_tables.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-05T17:23:16Z",
+      "side": 1,
+      "message": "Right, recycling was not covered yet. I don\u0027t see a reliable way to make use of the ts as part of a query (the fd might get scraped before the syscall in case it was opened long ago but also afterwards in case scraping passes it only after the event got recorded). It will help a human with correlating the best fd in case there are multiple candidates though.",
+      "parentUuid": "711aac52_3feb94a3",
+      "range": {
+        "startLine": 159,
+        "startChar": 8,
+        "endLine": 159,
+        "endChar": 44
+      },
+      "revId": "b6eca02bc5f73f85e5091825fdb14b2b14355140",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49c5a952_8773b085",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-12-05T16:21:51Z",
       "side": 1,
       "message": "You shouldn\u0027t need any of this, the macro already creates a proper table. The \"x/internal_x\" view things are backwards compatibility for tables that were renamed/reworked before (to keep old queries working).\n\nSee for example https://cs.android.com/search?q\u003dperf_sample_table%7Cperfsampletable%20file:%5Eexternal%2Fperfetto%20-f:flamegraph",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 41
+      },
+      "revId": "b6eca02bc5f73f85e5091825fdb14b2b14355140",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "528cd5e1_1a4f9291",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-05T17:23:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "49c5a952_8773b085",
       "range": {
         "startLine": 297,
         "startChar": 0,
