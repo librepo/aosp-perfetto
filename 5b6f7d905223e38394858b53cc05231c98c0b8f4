@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a639f46_030cea3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-05T07:33:42Z",
+      "side": 1,
+      "message": "This patch seems to have broken the filtering — now when loading the build I end up always getting the pivot for the entire slice table regardless of which set of tracks I end up selecting.",
+      "revId": "5b6f7d905223e38394858b53cc05231c98c0b8f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
