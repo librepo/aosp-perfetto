@@ -52,6 +52,7 @@ CLEANUP_OLD_DIRS = [
     'buildtools/emsdk',  # Moved to buildtools/{mac,linux64}/emsdk
     'buildtools/test_data',  # Moved to test/data by r.android.com/1539381 .
     'buildtools/d8',  # Removed by r.android.com/1424334 .
+    'buildtools/clang_format',  # Removed by r.android.com/2327603 .
 ]
 
 # Dependencies required to build code on the host or when targeting desktop OS.
@@ -82,26 +83,26 @@ BUILD_DEPS_TOOLCHAIN_HOST = [
     # clang-format
     # From https://chromium.googlesource.com/chromium/src/buildtools/+/refs/heads/master/mac/clang-format.sha1
     Dependency(
-        'buildtools/mac/clang-format',
+        'third_party/clang-format/clang-format',
         'https://storage.googleapis.com/chromium-clang-format/62bde1baa7196ad9df969fc1f06b66360b1a927b',
         '6df686a937443cbe6efc013467a7ba5f98d3f187eb7765bb7abc6ce47626cf66',
         'darwin', 'all'),
     # From https://chromium.googlesource.com/chromium/src/buildtools/+/refs/heads/master/linux64/clang-format.sha1
     Dependency(
-        'buildtools/linux64/clang-format',
+        'third_party/clang-format/clang-format',
         'https://storage.googleapis.com/chromium-clang-format/1baf0089e895c989a311b6a38ed94d0e8be4c0a7',
         'd02a97a87e8c28898033aaf5986967b24dc47ebd5b376e1cd93e5009f22cd75e',
         'linux', 'x64'),
     # From https://chromium.googlesource.com/chromium/src/buildtools/+/refs/heads/master/win/clang-format.exe.sha1
     Dependency(
-        'buildtools/win/clang-format.exe',
+        'third_party/clang-format/clang-format.exe',
         'https://storage.googleapis.com/chromium-clang-format/d4afd4eba27022f5f6d518133aebde57281677c9',
         '2ba1b4d3ade90ea80316890b598ab5fc16777572be26afec6ce23117da121b80',
         'windows', 'x64'),
 
     # Keep the SHA1 in sync with |clang_format_rev| in chromium //buildtools/DEPS.
     Dependency(
-        'buildtools/clang_format/script',
+        'third_party/clang-format/script',
         'https://chromium.googlesource.com/chromium/llvm-project/cfe/tools/clang-format.git',
         '96636aa0e9f047f17447f2d45a094d0b59ed7917', 'all', 'all'),
 
