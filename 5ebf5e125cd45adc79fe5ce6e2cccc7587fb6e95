@@ -22,6 +22,30 @@
       },
       "revId": "5ebf5e125cd45adc79fe5ce6e2cccc7587fb6e95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bcda176_91226702",
+        "filename": "ui/src/frontend/pivot_table_redux_query_generator.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-12-05T15:22:25Z",
+      "side": 1,
+      "message": "PTAL",
+      "parentUuid": "78acde36_3495a35a",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 0
+      },
+      "revId": "5ebf5e125cd45adc79fe5ce6e2cccc7587fb6e95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
