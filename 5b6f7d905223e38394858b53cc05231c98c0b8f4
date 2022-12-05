@@ -16,6 +16,47 @@
       "message": "This patch seems to have broken the filtering — now when loading the build I end up always getting the pivot for the entire slice table regardless of which set of tracks I end up selecting.",
       "revId": "5b6f7d905223e38394858b53cc05231c98c0b8f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa06f16_6fea83d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-05T07:38:35Z",
+      "side": 1,
+      "message": "(otherwise lgtm!)",
+      "parentUuid": "0a639f46_030cea3a",
+      "revId": "5b6f7d905223e38394858b53cc05231c98c0b8f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491c2cf4_1a214762",
+        "filename": "ui/src/frontend/pivot_table_redux_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-05T07:38:35Z",
+      "side": 1,
+      "message": "The next step to simplify this further would be to get rid of joins and just create a view which contains the necessary joins behind the scenes and then just have the pivot table simply work with the resulting view.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 0
+      },
+      "revId": "5b6f7d905223e38394858b53cc05231c98c0b8f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
