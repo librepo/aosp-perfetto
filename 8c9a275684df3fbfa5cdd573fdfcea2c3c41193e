@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2d1613_a390ff71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-05T07:30:20Z",
+      "side": 1,
+      "message": "It\u0027s probably makes sense to figure out whether we want to use the same style as existing / launched tables in Perfetto UI (see my comment in aosp/2320154).",
+      "revId": "8c9a275684df3fbfa5cdd573fdfcea2c3c41193e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
