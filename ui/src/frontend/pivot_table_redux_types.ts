@@ -41,6 +41,7 @@ export interface RegularColumn {
   kind: 'regular';
   table: string;
   column: string;
+  readableName: string;
 }
 
 export interface ArgumentColumn {

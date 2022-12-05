@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import {sqliteString} from '../base/string_utils';
+import {sqliteString, startFromUppercase} from '../base/string_utils';
 import {
   Area,
   PivotTableReduxQuery,
@@ -29,66 +29,116 @@ import {globals} from './globals';
 import {
   Aggregation,
   AggregationFunction,
+  RegularColumn,
   TableColumn,
   tableColumnEquals,
 } from './pivot_table_redux_types';
 
 export interface Table {
   name: string;
-  columns: string[];
+  columns: RegularColumn[];
 }
 
-export const sliceTable = {
-  name: 'slice',
-  columns: ['type', 'ts', 'dur', 'category', 'name', 'depth'],
+// Small helper class to construct instances of Table more succinctly.
+// Specifically, it helps to avoid typing the table name in every RegularColumn
+// object added to a collection.
+class TableBuilder {
+  name: string;
+  columns: RegularColumn[] = [];
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  addColumn(name: string, readableName?: string) {
+    this.columns.push({
+      kind: 'regular',
+      table: this.name,
+      column: name,
+      readableName: readableName ?? startFromUppercase(name.replace(/_/g, ' ')),
+    });
+  }
+
+  add(column: RegularColumn) {
+    this.columns.push(column);
+  }
+
+  build(): Table {
+    return {
+      name: this.name,
+      columns: this.columns,
+    };
+  }
+}
+
+function buildTable(
+    name: string, builderCallback: (builder: TableBuilder) => void): Table {
+  const builder = new TableBuilder(name);
+  builderCallback(builder);
+  return builder.build();
+}
+
+export const sliceNameColumn: RegularColumn = {
+  kind: 'regular',
+  table: 'slice',
+  column: 'name',
+  readableName: 'Name',
 };
 
+export const sliceDurColumn: RegularColumn = {
+  kind: 'regular',
+  table: 'slice',
+  column: 'dur',
+  readableName: 'Duration',
+};
+
+export const sliceThreadDurColumn: RegularColumn = {
+  kind: 'regular',
+  table: 'slice',
+  column: 'thread_dur',
+  readableName: 'Thread duration',
+};
+
+export const sliceTable = buildTable('slice', (builder) => {
+  builder.add(sliceNameColumn);
+  builder.addColumn('category');
+  builder.addColumn('ts', 'Timestamp');
+  builder.add(sliceDurColumn);
+  builder.addColumn('depth');
+});
+
 // Columns of `slice` table available for aggregation.
-export const sliceAggregationColumns = [
-  'ts',
-  'dur',
-  'depth',
-  'thread_ts',
-  'thread_dur',
-  'thread_instruction_count',
-  'thread_instruction_delta',
-];
+export const sliceAggregationColumns =
+    buildTable('slice', (builder) => {
+      builder.addColumn('ts', 'Timestamp');
+      builder.add(sliceDurColumn);
+      builder.addColumn('depth');
+      builder.addColumn('thread_ts', 'Thread timestamp');
+      builder.add(sliceThreadDurColumn);
+      builder.addColumn('thread_instruction_count');
+      builder.addColumn('thread_instruction_delta');
+    }).columns;
 
 // List of available tables to query, used to populate selectors of pivot
 // columns in the UI.
 export const tables: Table[] = [
   sliceTable,
-  {
-    name: 'process',
-    columns: [
-      'type',
-      'pid',
-      'name',
-      'parent_upid',
-      'uid',
-      'android_appid',
-      'cmdline',
-    ],
-  },
-  {name: 'thread', columns: ['type', 'name', 'tid', 'upid', 'is_main_thread']},
-  {name: 'thread_track', columns: ['type', 'name', 'utid']},
+  buildTable(
+      'thread',
+      (builder) => {
+        builder.addColumn('name', 'Thread name');
+        builder.addColumn('utid', 'Unique thread ID');
+        builder.addColumn('tid', 'Thread ID');
+      }),
+  buildTable(
+      'process',
+      (builder) => {
+        builder.addColumn('name', 'Process name');
+        builder.addColumn('upid', 'Unique process ID');
+        builder.addColumn('pid', 'Process ID');
+        builder.addColumn('uid', 'User ID');
+      }),
 ];
-
-// Queried "table column" is either:
-// 1. A real one, represented as object with table and column name.
-// 2. Pseudo-column 'count' that's rendered as '1' in SQL to use in queries like
-// `select sum(1), name from slice group by name`.
-
-export interface RegularColumn {
-  kind: 'regular';
-  table: string;
-  column: string;
-}
-
-export interface ArgumentColumn {
-  kind: 'argument';
-  argument: string;
-}
 
 function outerAggregation(fn: AggregationFunction): AggregationFunction {
   if (fn === 'COUNT') {

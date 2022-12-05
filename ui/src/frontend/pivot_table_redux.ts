@@ -48,6 +48,7 @@ import {
   AggregationFunction,
   columnKey,
   PivotTree,
+  RegularColumn,
   TableColumn,
   tableColumnEquals,
 } from './pivot_table_redux_types';
@@ -94,6 +95,9 @@ function readableColumnName(column: TableColumn) {
     case 'argument':
       return `Argument ${column.argument}`;
     case 'regular':
+      if (column.readableName !== undefined) {
+        return column.readableName;
+      }
       return `${column.table}.${column.column}`;
   }
 }
@@ -293,13 +297,13 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
     };
   }
 
-  aggregationPopupTableGroup(table: string, columns: string[], index: number):
-      PopupMenuItem|undefined {
+  aggregationPopupTableGroup(
+      table: string, columns: RegularColumn[], index: number): PopupMenuItem
+      |undefined {
     const items = [];
     for (const column of columns) {
-      const tableColumn: TableColumn = {kind: 'regular', table, column};
       items.push(this.aggregationPopupItem(
-          {aggregationFunction: 'SUM', column: tableColumn}, index));
+          {aggregationFunction: 'SUM', column}, index));
     }
 
     if (items.length === 0) {
@@ -446,21 +450,16 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
       });
     }
 
+    const group: PopupMenuItem[] = [];
     for (const table of tables) {
-      const group: PopupMenuItem[] = [];
-      for (const columnName of table.columns) {
-        const column: TableColumn = {
-          kind: 'regular',
-          table: table.name,
-          column: columnName,
-        };
+      for (const column of table.columns) {
         if (selectedPivots.has(columnKey(column))) {
           continue;
         }
 
         group.push({
           itemType: 'regular',
-          text: columnName,
+          text: column.readableName,
           callback() {
             globals.dispatch(
                 Actions.setPivotTablePivotSelected({column, selected: true}));
@@ -469,13 +468,13 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
           },
         });
       }
-      items.push({
-        itemType: 'group',
-        itemId: `pivot-${table.name}`,
-        text: `Add ${table.name} pivot`,
-        children: group,
-      });
     }
+    items.push({
+      itemType: 'group',
+      itemId: 'pivot',
+      text: `Add pivot`,
+      children: group,
+    });
 
     return [
       readableColumnName(pivot),
