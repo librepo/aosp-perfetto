@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82351b3_cb70c4a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-12-05T01:17:07Z",
+      "side": 1,
+      "message": "Still lgtm!",
+      "revId": "76fa4060093021188e2d2b7d9b18a8785f3cd6de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "356c05a6_75a33bbd",
+        "filename": "src/protozero/filtering/message_filter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-12-05T01:17:07Z",
+      "side": 1,
+      "message": "explicit",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 15
+      },
+      "revId": "76fa4060093021188e2d2b7d9b18a8785f3cd6de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
