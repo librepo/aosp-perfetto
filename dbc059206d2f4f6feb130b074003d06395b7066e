@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc30b1a2_f116798f",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 1591,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-05T16:51:35Z",
+      "side": 1,
+      "message": "I think the name of this is just not descriptive enough. I have no idea what \"extract_from_apk\" means as a field name, and my gut feeling that this would be a optional bool not repeated string.\n\nAlso should this live in OptimizationStatus instead?",
+      "range": {
+        "startLine": 1589,
+        "startChar": 0,
+        "endLine": 1591,
+        "endChar": 42
+      },
+      "revId": "dbc059206d2f4f6feb130b074003d06395b7066e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
