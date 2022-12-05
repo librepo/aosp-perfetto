@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39364551_e2a79efd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-12-05T09:42:50Z",
+      "side": 1,
+      "message": "We need OWNERS approval, PTAL!",
+      "revId": "4975633a2c63dcecd75fde3d44ce3aaa603d342e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
