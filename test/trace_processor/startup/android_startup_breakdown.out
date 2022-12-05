@@ -83,10 +83,10 @@ android_startup {
       location: "/system/framework/oat/arm/com.google.android.calendar.odex"
     }
     optimization_status {
-      odex_status: "io-error-no-oat"
+      odex_status: "up-to-date"
       compilation_filter: "run-from-apk"
       compilation_reason: "unknown"
-      location: "error"
+      location: "com.google.android.calendar/base.apk"
     }
     event_timestamps {
       intent_received: 102000000000
@@ -108,6 +108,7 @@ android_startup {
     slow_start_reason: "Time spent in view inflation"
     slow_start_reason: "Time spent in ResourcesManager#getResources"
     slow_start_reason: "No baseline or cloud profiles"
+    slow_start_reason: "Dexopt state is run-from-apk"
     startup_type: "cold"
   }
 }

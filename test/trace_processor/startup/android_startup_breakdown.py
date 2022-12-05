@@ -84,7 +84,7 @@ trace.add_atrace_begin(
     ts=to_s(200),
     tid=3,
     pid=3,
-    buf='location=error status=io-error-no-oat ' \
+    buf='location=com.google.android.calendar/base.apk status=up-to-date ' \
         'filter=run-from-apk reason=unknown')
 trace.add_atrace_end(ts=to_s(202), tid=3, pid=3)
 trace.add_atrace_begin(
