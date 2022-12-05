@@ -1,0 +1,37 @@
+From 772e5d3709579eefa3c9daa5554d2f7183155c29 Mon Sep 17 00:00:00 2001
+From: Daeho Jeong <daehojeong@google.com>
+Date: Mon, 5 Dec 2022 13:06:35 -0800
+Subject: [PATCH 2/2] add diskstat to disk category
+
+Bug: 256188072
+Signed-off-by: Daeho Jeong <daehojeong@google.com>
+---
+ src/perfetto_cmd/config.cc | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/src/perfetto_cmd/config.cc b/src/perfetto_cmd/config.cc
+index 56a8f061a..34f6b5765 100644
+--- a/src/perfetto_cmd/config.cc
++++ b/src/perfetto_cmd/config.cc
+@@ -132,6 +132,18 @@ bool CreateConfigFromOptions(const ConfigOptions& options,
+       frame_timeline->mutable_config()->set_name(
+           "android.surfaceflinger.frametimeline");
+     }
++
++    // For the disk category, add the diskstat data source
++    // to figure out disk io statistics.
++    if (category == "disk") {
++      protos::gen::SysStatsConfig cfg;
++      cfg.set_diskstat_period_ms(1000);
++
++      auto* sys_stats_ds = config->add_data_sources();
++      sys_stats_ds->mutable_config()->set_name("linux.sys_stats");
++      sys_stats_ds->mutable_config()->set_sys_stats_config_raw(
++          cfg.SerializeAsString());
++    }
+   }
+ 
+   config->set_duration_ms(static_cast<unsigned int>(duration_ms));
+-- 
+2.39.0.rc0.267.gcb52ba06e7-goog
+

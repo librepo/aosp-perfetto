@@ -1,0 +1,28 @@
+From 885e43e7c9ae4dba746deba5de8e861de1d3dd18 Mon Sep 17 00:00:00 2001
+From: Daeho Jeong <daehojeong@google.com>
+Date: Mon, 5 Dec 2022 12:25:14 -0800
+Subject: [PATCH 1/2] trace_config: add f2fs_iostat and f2fs_iostat_latency to
+ disk category
+
+Bug: 256188072
+Signed-off-by: Daeho Jeong <daehojeong@google.com>
+---
+ src/traced/probes/ftrace/ftrace_config_muxer.cc | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/traced/probes/ftrace/ftrace_config_muxer.cc b/src/traced/probes/ftrace/ftrace_config_muxer.cc
+index 763361435..1281adf62 100644
+--- a/src/traced/probes/ftrace/ftrace_config_muxer.cc
++++ b/src/traced/probes/ftrace/ftrace_config_muxer.cc
+@@ -317,6 +317,8 @@ std::set<GroupAndName> FtraceConfigMuxer::GetFtraceEvents(
+         InsertEvent("f2fs", "f2fs_sync_file_exit", &events);
+         InsertEvent("f2fs", "f2fs_write_begin", &events);
+         InsertEvent("f2fs", "f2fs_write_end", &events);
++        InsertEvent("f2fs", "f2fs_iostat", &events);
++        InsertEvent("f2fs", "f2fs_iostat_latency", &events);
+         InsertEvent("ext4", "ext4_da_write_begin", &events);
+         InsertEvent("ext4", "ext4_da_write_end", &events);
+         InsertEvent("ext4", "ext4_sync_file_enter", &events);
+-- 
+2.39.0.rc0.267.gcb52ba06e7-goog
+
