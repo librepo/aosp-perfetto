@@ -16,6 +16,52 @@
       "message": "Quick first pass. Table itself is uncontroversial but I\u0027d recommend making sure it\u0027s fit for your purposes. Do you have an example query that gives the expected results for a trace with the scraped fds and syscall tracing?",
       "revId": "9d3ad7089e0a829d4247a56c7c1d8ae0064ea04f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfa71a6e_39a3a009",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-05T16:26:07Z",
+      "side": 1,
+      "message": "Trace processor should never log per event - it\u0027s far too spammy. Usually we don\u0027t use stats to track this but in this case this is so normal and expected I wouldn\u0027t bother with anything and just have a null row.",
+      "range": {
+        "startLine": 151,
+        "startChar": 10,
+        "endLine": 152,
+        "endChar": 56
+      },
+      "revId": "9d3ad7089e0a829d4247a56c7c1d8ae0064ea04f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1a70a35_682a6579",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-05T16:26:07Z",
+      "side": 1,
+      "message": "Please don\u0027t do this here. Do this in systemprobestracker and use GetOrCreateProcess to convert a pid to a upid.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 0
+      },
+      "revId": "9d3ad7089e0a829d4247a56c7c1d8ae0064ea04f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
