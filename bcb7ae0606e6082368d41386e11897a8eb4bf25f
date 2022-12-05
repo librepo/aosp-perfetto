@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e08dce_54040811",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-05T17:00:00Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "bcb7ae0606e6082368d41386e11897a8eb4bf25f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4fcf00b_94cfc604",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-05T17:00:00Z",
+      "side": 1,
+      "message": "No longer just stdlib module",
+      "range": {
+        "startLine": 767,
+        "startChar": 37,
+        "endLine": 767,
+        "endChar": 70
+      },
+      "revId": "bcb7ae0606e6082368d41386e11897a8eb4bf25f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
