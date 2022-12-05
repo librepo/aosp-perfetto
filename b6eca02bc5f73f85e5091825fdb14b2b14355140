@@ -16,6 +16,23 @@
       "message": "Internally we had just used the scraped fds to directly visualize the path as part of the args array in the UI using a handcrafted list of syscalls. However for submitting here I suggested some additional approaches to Hector:\n\n\u003e For the trace processor side I am still wondering which way is the best:\n\n\u003e 1. Introduce a new table holding tid|fd|path so queries can start to include filedescriptors which would not only limit this to syscalls but also allow other analysis like \"who was using that file\".\n\u003e 2. For any arguments recorded in syscalls as of I67e8fe55934228a1621b39bf8e32645615dbde10 check if they match onto an fd and note the respective underlying path. Unless we start to maintain which arguments of a syscall are actual fds, this will only be an educated guess at best. It will also have the challenage that fds will only be scraped after they were created so we might see some syscalls for which we have no fds resolved yet.\n\nThis changeset is implementing the table suggested in 1. which I would think good to have no matter what.",
       "revId": "b6eca02bc5f73f85e5091825fdb14b2b14355140",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd66e20_f2d6a456",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-05T16:17:31Z",
+      "side": 1,
+      "message": "Ah I just figured that\u0027s a leftover from a previous iteration.",
+      "revId": "b6eca02bc5f73f85e5091825fdb14b2b14355140",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
