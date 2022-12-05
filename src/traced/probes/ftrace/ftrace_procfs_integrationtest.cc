@@ -87,13 +87,13 @@ void FtraceProcfsIntegrationTest::SetUp() {
 
   ftrace_->DisableAllEvents();
   ftrace_->ClearTrace();
-  ftrace_->EnableTracing();
+  ftrace_->SetTracingOn(true);
 }
 
 void FtraceProcfsIntegrationTest::TearDown() {
   ftrace_->DisableAllEvents();
   ftrace_->ClearTrace();
-  ftrace_->DisableTracing();
+  ftrace_->SetTracingOn(false);
 }
 
 TEST_F(FtraceProcfsIntegrationTest, ANDROID_ONLY_TEST(CreateWithBadPath)) {
@@ -126,10 +126,10 @@ TEST_F(FtraceProcfsIntegrationTest, ANDROID_ONLY_TEST(EnableDisableEvent)) {
 TEST_F(FtraceProcfsIntegrationTest, ANDROID_ONLY_TEST(EnableDisableTracing)) {
   EXPECT_TRUE(ftrace_->IsTracingEnabled());
   ftrace_->WriteTraceMarker("Before");
-  ftrace_->DisableTracing();
+  ftrace_->SetTracingOn(false);
   EXPECT_FALSE(ftrace_->IsTracingEnabled());
   ftrace_->WriteTraceMarker("During");
-  ftrace_->EnableTracing();
+  ftrace_->SetTracingOn(true);
   EXPECT_TRUE(ftrace_->IsTracingEnabled());
   ftrace_->WriteTraceMarker("After");
   EXPECT_THAT(GetTraceOutput(), HasSubstr("Before"));
@@ -168,7 +168,7 @@ TEST_F(FtraceProcfsIntegrationTest, ANDROID_ONLY_TEST(CanSetBufferSize)) {
 TEST_F(FtraceProcfsIntegrationTest,
        ANDROID_ONLY_TEST(FtraceControllerHardReset)) {
   ftrace_->SetCpuBufferSizeInPages(4ul);
-  ftrace_->EnableTracing();
+  ftrace_->SetTracingOn(true);
   ftrace_->EnableEvent("sched", "sched_switch");
   ftrace_->WriteTraceMarker("Hello, World!");
 
