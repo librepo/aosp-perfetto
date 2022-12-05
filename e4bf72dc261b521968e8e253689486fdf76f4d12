@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cbe96e4_694e53cb",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-05T18:37:13Z",
+      "side": 1,
+      "message": "Is there any harm in using `GetOrCreateProcess`? As you\u0027ve noticed, we haven\u0027t had a need for `GetProcessOrNull`, so I wonder what\u0027s special here.\n\nThe procfs scraper only emits packets for processes that actually exist on the system, so it isn\u0027t wrong to create their process entries, and it removes implicit dependencies on when the fd packets are parsed relative to other pid-carrying packets that do create process entries.",
+      "range": {
+        "startLine": 550,
+        "startChar": 41,
+        "endLine": 550,
+        "endChar": 57
+      },
+      "revId": "e4bf72dc261b521968e8e253689486fdf76f4d12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d39bd2ef_8a417581",
+        "filename": "src/trace_processor/tables/metadata_tables.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-05T18:37:13Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 153,
+        "startChar": 54,
+        "endLine": 153,
+        "endChar": 58
+      },
+      "revId": "e4bf72dc261b521968e8e253689486fdf76f4d12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a3df07e_f8039213",
+        "filename": "src/trace_processor/tables/metadata_tables.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-05T18:37:13Z",
+      "side": 1,
+      "message": "Perhaps s/seen/collected.",
+      "range": {
+        "startLine": 154,
+        "startChar": 60,
+        "endLine": 154,
+        "endChar": 64
+      },
+      "revId": "e4bf72dc261b521968e8e253689486fdf76f4d12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
