@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78acde36_3495a35a",
+        "filename": "ui/src/frontend/pivot_table_redux_query_generator.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-05T07:49:19Z",
+      "side": 1,
+      "message": "As far as exposing the information to the user in this UI is concerned, we should consider specific tables to be the implementation detail and we should not show them to the user (e.g. \"why utid is under thread_track?\"), so let\u0027s just expose a flat list of slice-related concepts:\n\n- Name\n- Category\n- Timestamp\n- Duration\n- Depth\n- Thread name\n- utid\n- tid\n- Process name\n- upid\n- pid\n- uid\n\nWe\u0027ll at some point should figure out how to scale this further, but even there we would need to think from the user perspective rather than the trace processor tables.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 0
+      },
+      "revId": "5ebf5e125cd45adc79fe5ce6e2cccc7587fb6e95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
