@@ -209,7 +209,7 @@ message AndroidStartupMetric {
     optional int64 dex2oat_dur_ns = 7;
   }
 
-  // Next id: 19
+  // Next id: 20
   message Startup {
     // Random id uniquely identifying an app startup in this trace.
     optional uint32 startup_id = 1;
@@ -273,6 +273,9 @@ message AndroidStartupMetric {
     // A list of identified potential causes for slow startup.
     // Optional.
     repeated string slow_start_reason = 17;
+
+    // Name of slices with the compilation state of "run_from_apk".
+    repeated string extract_from_apk =19;
 
     reserved 10;
   }
