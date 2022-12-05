@@ -283,6 +283,10 @@ SELECT
       WHERE l.id != launches.id
         AND IS_SPANS_OVERLAPPING(l.ts, l.ts_end, launches.ts, launches.ts_end)
     ),
+    'extract_from_apk', (
+      SELECT RepeatedField(slice_name)
+      FROM RUN_FROM_APK_FOR_LAUNCH(launches.id)
+     ),
     'system_state', AndroidStartupMetric_SystemState(
       'dex2oat_running',
       DUR_OF_PROCESS_RUNNING_CONCURRENT_TO_LAUNCH(launches.id, '*dex2oat64') > 0,
@@ -409,6 +413,13 @@ SELECT
         UNION ALL
         SELECT 'No baseline or cloud profiles'
         WHERE MISSING_BASELINE_PROFILE_FOR_LAUNCH(launches.id, launches.package)
+
+        UNION ALL
+        SELECT 'Compilation state is run_from_apk'
+        WHERE ( 
+          SELECT COUNT(1)
+          FROM RUN_FROM_APK_FOR_LAUNCH(launches.id)
+        ) > 0
 
         UNION ALL
         SELECT 'Startup running concurrent to launch'
