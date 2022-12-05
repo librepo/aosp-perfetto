@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99f8c434_25919098",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-05T07:28:10Z",
+      "side": 1,
+      "message": "Could we use the same table style as the details of the area selection are currently using?\n\nI find it to be more consistent with the rest of the Perfetto UI, m ore visually pleasing and more useful in cases when one has non-trivial amount of data to display.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "050c399dc6b0680207789f8baba64ca74f0eb0b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
