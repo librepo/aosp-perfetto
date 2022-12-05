@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb8571c6_028356ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-12-05T13:16:56Z",
+      "side": 1,
+      "message": "Should be fixed now",
+      "parentUuid": "3aa06f16_6fea83d8",
+      "revId": "5b6f7d905223e38394858b53cc05231c98c0b8f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "491c2cf4_1a214762",
@@ -49,6 +67,30 @@
       "writtenOn": "2022-12-05T07:38:35Z",
       "side": 1,
       "message": "The next step to simplify this further would be to get rid of joins and just create a view which contains the necessary joins behind the scenes and then just have the pivot table simply work with the resulting view.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 0
+      },
+      "revId": "5b6f7d905223e38394858b53cc05231c98c0b8f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a4d513_62320cb2",
+        "filename": "ui/src/frontend/pivot_table_redux_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-12-05T13:16:56Z",
+      "side": 1,
+      "message": "Yeah I\u0027ve been thinking that we might actually be able to use exp_thread_slice actually: we\u0027ll need to query what kind of track is selected (async or thread, in the future sched or plugin one) in order to determine which table is going to be used (and which columns). Out of scope for this CL IMO though, but I took a note.",
+      "parentUuid": "491c2cf4_1a214762",
       "range": {
         "startLine": 172,
         "startChar": 0,
