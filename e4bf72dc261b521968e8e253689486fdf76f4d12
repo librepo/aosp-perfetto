@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da708405_0194a769",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-06T11:08:04Z",
+      "side": 1,
+      "message": "Pushed a patch to improve the procfs scraper at https://android-review.googlesource.com/c/platform/external/perfetto/+/2330333",
+      "parentUuid": "c02f4969_e04fde90",
+      "range": {
+        "startLine": 550,
+        "startChar": 41,
+        "endLine": 550,
+        "endChar": 57
+      },
+      "revId": "e4bf72dc261b521968e8e253689486fdf76f4d12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d39bd2ef_8a417581",
