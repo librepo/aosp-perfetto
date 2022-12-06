@@ -22,6 +22,30 @@
       },
       "revId": "714100c0638f9e21297eeed1350f8e2a5d609c43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb33147d_746e7eea",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-12-06T16:14:41Z",
+      "side": 1,
+      "message": "Oh good point\nInitially I was storing the `Aggregation` object to compare to, but then ran into a problem that there can be two identical columns with the same aggregation. Drag\u0027n\u0027drop definitely should take this into account; I\u0027ve changed the logic of drag\u0027n\u0027drop implementation so that the translation between two indices is easier to compute.\n\nThere was a similar issue with removal of aggregations, I\u0027ve fixed that as well.",
+      "parentUuid": "9cfbeb3f_992b8183",
+      "range": {
+        "startLine": 455,
+        "startChar": 18,
+        "endLine": 455,
+        "endChar": 42
+      },
+      "revId": "714100c0638f9e21297eeed1350f8e2a5d609c43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
