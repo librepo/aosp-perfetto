@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb4ca5a_bc830a3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-12-06T11:09:48Z",
+      "side": 1,
+      "message": "I think most likely what you ran into is trying to change the order between slice and non-slice pivot. This distinction somewhat made sense in the previous query generation code, but is not necessary now (and probably never did make much sense from UI point of view). I\u0027ve sent a separate patch to fix that: https://r.android.com/2330334",
+      "parentUuid": "141025d8_fe32644e",
+      "revId": "ff8657ebe7be4c2c483807159fb6e804cf0640f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59cb1f86_00df469a",
