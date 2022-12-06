@@ -16,6 +16,23 @@
       "message": "Onto lalit, as hjd@ is out",
       "revId": "69bde062f1a58c38ee7329d213bfe53c16d0bf95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a2a52a5_839fcaaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-06T20:29:48Z",
+      "side": 1,
+      "message": "TH failures are unrelated",
+      "revId": "69bde062f1a58c38ee7329d213bfe53c16d0bf95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
