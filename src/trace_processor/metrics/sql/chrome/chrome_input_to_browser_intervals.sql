@@ -22,6 +22,7 @@
 
 SELECT RUN_METRIC(
   'chrome/chrome_input_to_browser_intervals_template.sql',
+  'mojo_table', 'chrome_mojo_slices_tbl',
   'slice_table_name', 'slice',
   'function_prefix', ''
 );

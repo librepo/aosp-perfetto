@@ -42,6 +42,68 @@ SELECT CREATE_FUNCTION(
   '
 );
 
+SELECT CREATE_VIEW_FUNCTION(
+  'ROOT_JAVA_SLICES(name STRING)',
+  'id INT, kind STRING, ts LONG, dur LONG, name STRING',
+  'SELECT
+      id,
+      (CASE name
+        WHEN $name THEN "SingleThreadProxy::BeginMainFrame"
+        ELSE "Choreographer"
+       END) AS kind,
+      ts,
+      dur,
+      name
+    FROM slice
+    WHERE
+      (name GLOB "Looper.dispatch: android.view.Choreographer$FrameHandler*")
+      OR (name = $name
+        AND EXTRACT_ARG(arg_set_id, "task.posted_from.file_name") = "cc/trees/single_thread_proxy.cc"
+        AND EXTRACT_ARG(arg_set_id, "task.posted_from.function_name") = "ScheduledActionSendBeginMainFrame")
+  '
+);
+
+SELECT CREATE_VIEW_FUNCTION(
+  'QUERY_MOJO_IPC(category STRING, name STRING)',
+  'interface_name STRING, ipc_hash INT, message_type STRING, id INT',
+  'SELECT
+      EXTRACT_ARG(s.arg_set_id, "chrome_mojo_event_info.mojo_interface_tag") AS interface_name,
+      EXTRACT_ARG(arg_set_id, "chrome_mojo_event_info.ipc_hash") AS ipc_hash,
+      CASE
+        WHEN category = "toplevel" THEN
+          CASE name
+            WHEN "Receive mojo message" THEN "message"
+            WHEN "Receive mojo reply" THEN "reply"
+          END
+        WHEN category = "scheduler.long_tasks" THEN
+            CASE
+              WHEN EXTRACT_ARG(arg_set_id, "chrome_mojo_event_info.is_reply") THEN "reply"
+              ELSE "message"
+            END
+      END AS message_type,
+      s.id
+    FROM slice s
+    WHERE
+      category = $category
+      AND name GLOB $name
+  '
+);
+
+SELECT CREATE_FUNCTION(
+  -- Function prototype: takes a formatted chrome scheduler task name and
+  -- returns a readable task name.
+  '{{function_prefix}}PARSE_NAVIGATION_IPC(full_name STRING)',
+  'STRING',
+  'SELECT
+    CASE
+      WHEN $full_name = "content.mojom.FrameHost message (hash=2168461044)" THEN "FrameHost::BeginNavigation"
+      WHEN $full_name = "content.mojom.FrameHost message (hash=3561497419)" THEN "FrameHost::DidCommitProvisionalLoad"
+      WHEN $full_name = "content.mojom.FrameHost message (hash=1421450774)" THEN "FrameHost::DidCommitSameDocumentNavigation"
+      WHEN $full_name = "content.mojom.FrameHost message (hash=368650583)" THEN "FrameHost::DidStopLoading"
+    END
+  '
+);
+
 -- Create |chrome_mojo_slices_tbl| table, containing a subset of slice
 -- table with the slices corresponding to mojo messages.
 --
@@ -49,53 +111,43 @@ SELECT CREATE_FUNCTION(
 DROP TABLE IF EXISTS chrome_mojo_slices_tbl;
 CREATE TABLE chrome_mojo_slices_tbl AS
 WITH
--- Select all new-style (post crrev.com/c/3270337) mojo slices and
--- generate |full_name| for them.
--- If extended tracing is enabled, the slice name will have the full method
--- name (i.e. "Receive content::mojom::FrameHost::DidStopLoading") and we
--- should use it as a full name.
--- If extended tracing is not enabled, we should include the interface name
--- and method hash into the full name.
-new_mojo_slices AS (
-  SELECT
-    EXTRACT_ARG(s.arg_set_id, "chrome_mojo_event_info.mojo_interface_tag") AS interface_name,
-    EXTRACT_ARG(arg_set_id, "chrome_mojo_event_info.ipc_hash") AS ipc_hash,
-    CASE name
-      WHEN "Receive mojo message" THEN "message"
-      WHEN "Receive mojo reply" THEN "reply"
-    END AS message_type,
-    s.id
-  FROM {{slice_table_name}} s
-  WHERE
-    category = "toplevel"
-    AND name GLOB 'Receive *'
-),
--- Select old-style slices for channel-associated mojo events.
-old_associated_mojo_slices AS (
-  SELECT
-    s.name AS interface_name,
-    {{function_prefix}}EXTRACT_MOJO_IPC_HASH(s.id) AS ipc_hash,
-    "message" AS message_type,
-    s.id
-  FROM {{slice_table_name}} s
-  WHERE
-    category = "mojom"
-    AND name GLOB '*.mojom.*'
-),
--- Select old-style slices for non-(channel-associated) mojo events.
-old_non_associated_mojo_slices AS (
-  SELECT
-    COALESCE(
-      EXTRACT_ARG(s.arg_set_id, "chrome_mojo_event_info.watcher_notify_interface_tag"),
-      EXTRACT_ARG(s.arg_set_id, "chrome_mojo_event_info.mojo_interface_tag")
-    ) AS interface_name,
-    {{function_prefix}}EXTRACT_MOJO_IPC_HASH(s.id) AS ipc_hash,
-    "message" AS message_type,
-    s.id
-  FROM {{slice_table_name}} s
-  WHERE
-    category = "toplevel" AND name = "Connector::DispatchMessage"
-)
+  -- Select all new-style (post crrev.com/c/3270337) mojo slices and
+  -- generate |full_name| for them.
+  -- If extended tracing is enabled, the slice name will have the full method
+  -- name (i.e. "Receive content::mojom::FrameHost::DidStopLoading") and we
+  -- should use it as a full name.
+  -- If extended tracing is not enabled, we should include the interface name
+  -- and method hash into the full name.
+  new_mojo_slices AS (
+    SELECT * FROM
+    QUERY_MOJO_IPC("toplevel", 'Receive *')
+  ),
+  -- Select old-style slices for channel-associated mojo events.
+  old_associated_mojo_slices AS (
+    SELECT
+      s.name AS interface_name,
+      {{function_prefix}}EXTRACT_MOJO_IPC_HASH(s.id) AS ipc_hash,
+      "message" AS message_type,
+      s.id
+    FROM {{slice_table_name}} s
+    WHERE
+      category = "mojom"
+      AND name GLOB '*.mojom.*'
+  ),
+  -- Select old-style slices for non-(channel-associated) mojo events.
+  old_non_associated_mojo_slices AS (
+    SELECT
+      COALESCE(
+        EXTRACT_ARG(s.arg_set_id, "chrome_mojo_event_info.watcher_notify_interface_tag"),
+        EXTRACT_ARG(s.arg_set_id, "chrome_mojo_event_info.mojo_interface_tag")
+      ) AS interface_name,
+      {{function_prefix}}EXTRACT_MOJO_IPC_HASH(s.id) AS ipc_hash,
+      "message" AS message_type,
+      s.id
+    FROM {{slice_table_name}} s
+    WHERE
+      category = "toplevel" AND name = "Connector::DispatchMessage"
+  )
 -- Merge all mojo slices.
 SELECT * FROM new_mojo_slices
 UNION ALL
@@ -128,18 +180,20 @@ java_slices_with_trimmed_names AS (
             ".onLayout", ""),
           ".onMeasure", ""),
         ".Layout", ""),
-      ".Measure", "") AS name
-  FROM
-    {{slice_table_name}} s1
-  WHERE category = "Java" AND dur > 0
-),
--- We filter out generic slices from various UI frameworks which don't tell us much about
--- what exactly this view is doing.
-interesting_java_slices AS (
-  SELECT
-    id, name
-  FROM java_slices_with_trimmed_names
-  WHERE NOT name IN (
+      ".Measure", "") AS name,
+      ts,
+      dur
+    FROM
+      {{slice_table_name}} s1
+    WHERE category = "Java" AND dur > 0
+  ),
+  -- We filter out generic slices from various UI frameworks which don't tell us much about
+  -- what exactly this view is doing.
+  interesting_java_slices AS (
+    SELECT
+      id, name, ts, dur
+    FROM java_slices_with_trimmed_names
+    WHERE NOT name IN (
       -- AndroidX.
       "FitWindowsFrameLayout",
       "FitWindowsLinearLayout",
@@ -200,29 +254,19 @@ JOIN {{slice_table_name}} s2 USING (id);
 DROP VIEW IF EXISTS chrome_slices_with_java_views_internal;
 CREATE VIEW chrome_slices_with_java_views_internal AS
 WITH
--- Select UI thread BeginMainFrames and Choreographer frames.
-root_slices AS (
-  SELECT
-    id,
-    (CASE name
-        WHEN 'ThreadControllerImpl::RunTask' THEN 'SingleThreadProxy::BeginMainFrame'
-        ELSE 'Choreographer'
-      END) AS kind
-  FROM {{slice_table_name}}
-  WHERE
-    (name GLOB 'Looper.dispatch: android.view.Choreographer$FrameHandler*')
-    OR (name = 'ThreadControllerImpl::RunTask'
-      AND EXTRACT_ARG(arg_set_id, 'task.posted_from.file_name') = 'cc/trees/single_thread_proxy.cc'
-      AND EXTRACT_ARG(arg_set_id, 'task.posted_from.function_name') = 'ScheduledActionSendBeginMainFrame')
-),
--- Intermediate step to allow us to sort java view names.
-root_slice_and_java_view_not_grouped AS (
-  SELECT
-    s1.id, s1.kind, s3.name AS java_view_name
-  FROM root_slices s1
-  JOIN descendant_slice(s1.id) s2
-  JOIN chrome_java_views_internal s3 ON s2.id = s3.id
-)
+  -- Select UI thread BeginMainFrames and Choreographer frames.
+  root_slices AS (
+    SELECT * FROM ROOT_JAVA_SLICES('ThreadControllerImpl::RunTask')
+    WHERE name != 'LongTaskTracker'
+  ),
+  -- Intermediate step to allow us to sort java view names.
+  root_slice_and_java_view_not_grouped AS (
+    SELECT
+      s1.id, s1.kind, s3.name AS java_view_name
+    FROM root_slices s1
+    JOIN descendant_slice(s1.id) s2
+    JOIN chrome_java_views_internal s3 ON s2.id = s3.id
+  )
 SELECT
   s1.id,
   s1.kind,
@@ -333,12 +377,7 @@ scheduler_tasks_with_mojo AS (
 navigation_tasks AS (
   SELECT
     printf("%s (%s)",
-      CASE
-        WHEN full_name = 'content.mojom.FrameHost message (hash=2168461044)' THEN 'FrameHost::BeginNavigation'
-        WHEN full_name = 'content.mojom.FrameHost message (hash=3561497419)' THEN 'FrameHost::DidCommitProvisionalLoad'
-        WHEN full_name = 'content.mojom.FrameHost message (hash=1421450774)' THEN 'FrameHost::DidCommitSameDocumentNavigation'
-        WHEN full_name = 'content.mojom.FrameHost message (hash=368650583)' THEN 'FrameHost::DidStopLoading'
-      END,
+      {{function_prefix}}PARSE_NAVIGATION_IPC(full_name),
       IFNULL({{function_prefix}}EXTRACT_FRAME_TYPE(id), 'unknown frame type')) AS full_name,
     'navigation_task' AS task_type,
     id
