@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "141025d8_fe32644e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-06T07:55:56Z",
+      "side": 1,
+      "message": "Also, drag and drop of pivoted columns (but not aggregated) seems to be broken?",
+      "revId": "ff8657ebe7be4c2c483807159fb6e804cf0640f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59cb1f86_00df469a",
         "filename": "ui/src/frontend/pivot_table_redux_query_generator.ts",
         "patchSetId": 2
