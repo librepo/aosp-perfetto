@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e6b70ad_2972dc3e",
+        "filename": "src/protozero/filtering/message_filter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-06T16:59:02Z",
+      "side": 1,
+      "message": "Same here. it\u0027s quite rare that one wants a copy of this object, so it should be copied explicitly, not accidentally by forgetting to pass a \u0026\n\n https://godbolt.org/z/osqjWqo4r",
+      "parentUuid": "0697799b_9febf662",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "a618518fb82d2a20c58754f3e12fbe8eb3aa7743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99f8efc4_09f07b4c",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-06T15:13:20Z",
       "side": 1,
       "message": "Each(Property(\u0026protos::gen::TracePacket::has_timestamp, false))\n\nto avoid the double negative?",
+      "range": {
+        "startLine": 4026,
+        "startChar": 6,
+        "endLine": 4026,
+        "endChar": 75
+      },
+      "revId": "a618518fb82d2a20c58754f3e12fbe8eb3aa7743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ecde779_bf6cbc11",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4026,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-06T16:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99f8efc4_09f07b4c",
       "range": {
         "startLine": 4026,
         "startChar": 6,
