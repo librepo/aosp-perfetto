@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aae23e3_8effc090",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-06T14:02:07Z",
+      "side": 1,
+      "message": "I tried running this locally and have observed incorrect-looking packets (using `tools/traceconv text /tmp/trace /tmp/txt`) . I don\u0027t know whether the issue is introduced in this patch or in one of the already merged ones. Don\u0027t quite have the time to help with debugging right now, leaving it to you to double-check.\n\nThe packet in question had one process entry, but many unrelated processes\u0027 fds collated in the repeated field (5k fds total, definitely not from that process).\n\nSo the packet was loosely like:\n```\npacket {\n  timestamp: 94835282625769\n  process_stats {\n    processes {\n      pid: 3426\n      fds {\n        fd: 0\n        path: \"/dev/null\"\n      }\n      fds {\n        fd: 1\n        path: \"socket:[26528]\"\n      }\n      ... fd2, fd3, fd4, etc\n      fds {\n        fd: 0\n        path: \"something-completely-unrelated\"\n      }\n      ... fd1, fd2, etc\n      fds {\n        fd: 0\n        path: \"yet-another-unrelated-path\"\n... and so on\n```",
+      "revId": "d83a66c0c2483ca3bc99b75e728ee69016920a92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
