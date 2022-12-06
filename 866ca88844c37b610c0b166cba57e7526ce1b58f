@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6aface4_026bddde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2022-12-06T10:18:55Z",
+      "side": 1,
+      "message": "Thanks! Next time, please run the presubmit so we can see the change.",
+      "revId": "866ca88844c37b610c0b166cba57e7526ce1b58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
