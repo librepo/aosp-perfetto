@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74dbe369_7df57fe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-06T15:02:48Z",
+      "side": 1,
+      "message": "Onto lalit, as hjd@ is out",
+      "revId": "69bde062f1a58c38ee7329d213bfe53c16d0bf95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
