@@ -29,7 +29,6 @@ import {globals} from './globals';
 import {
   Aggregation,
   TableColumn,
-  tableColumnEquals,
 } from './pivot_table_redux_types';
 
 export interface Table {
@@ -162,9 +161,7 @@ export function generateQueryFromState(
       globals.state.nonSerializableState.pivotTableRedux.sortCriteria;
   const sortClauses: string[] = [];
   for (let i = 0; i < sliceTableAggregations.length; i++) {
-    if (sortCriteria !== undefined &&
-        tableColumnEquals(
-            sliceTableAggregations[i].column, sortCriteria.column)) {
+    if (sortCriteria !== undefined && i === sortCriteria.aggregationIndex) {
       sortClauses.push(`${aggregationAlias(i)} ${sortCriteria.order}`);
     }
   }

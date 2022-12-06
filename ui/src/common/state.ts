@@ -452,7 +452,7 @@ export interface PivotTableReduxState {
   selectedAggregations: Aggregation[];
 
   // Present if the result should be sorted, and in which direction.
-  sortCriteria?: {column: TableColumn, order: SortDirection};
+  sortCriteria?: {aggregationIndex: number, order: SortDirection};
 
   // Whether the pivot table results should be constrained to the selected area.
   constrainToArea: boolean;

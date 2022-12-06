@@ -24,9 +24,14 @@ import {
   tableColumnEquals,
   toggleEnabled,
 } from '../frontend/pivot_table_redux_types';
-import {DropDirection} from '../frontend/reorderable_cells';
 
 import {randomColor} from './colorizer';
+import {
+  computeIntervals,
+  DropDirection,
+  performReordering,
+  translateIndex,
+} from './dragndrop_logic';
 import {createEmptyState} from './empty_state';
 import {DEFAULT_VIEWING_OPTION, PERF_SAMPLES_KEY} from './flamegraph_util';
 import {traceEventBegin, traceEventEnd, TraceEventScope} from './metatracing';
@@ -1052,8 +1057,18 @@ export const StateActions = {
   },
 
   removePivotTableAggregation(state: StateDraft, args: {index: number}) {
-    state.nonSerializableState.pivotTableRedux.selectedAggregations.splice(
-        args.index, 1);
+    const pivotTableState = state.nonSerializableState.pivotTableRedux;
+    if (pivotTableState.sortCriteria !== undefined) {
+      if (pivotTableState.sortCriteria.aggregationIndex > args.index) {
+        // Sorted column is to the right of removed column, decrement the index
+        // of the aggregation column on which the table in sorted on.
+        pivotTableState.sortCriteria.aggregationIndex -= 1;
+      } else if (pivotTableState.sortCriteria.aggregationIndex === args.index) {
+        // Column that was sorted on is removed, stop sorting at all.
+        pivotTableState.sortCriteria = undefined;
+      }
+    }
+    pivotTableState.selectedAggregations.splice(args.index, 1);
   },
 
   setPivotTableQueryRequested(
@@ -1086,9 +1101,10 @@ export const StateActions = {
   },
 
   setPivotTableSortColumn(
-      state: StateDraft, args: {column: TableColumn, order: SortDirection}) {
+      state: StateDraft,
+      args: {aggregationIndex: number, order: SortDirection}) {
     state.nonSerializableState.pivotTableRedux.sortCriteria = {
-      column: args.column,
+      aggregationIndex: args.aggregationIndex,
       order: args.order,
     };
   },
@@ -1113,31 +1129,37 @@ export const StateActions = {
   changePivotTablePivotOrder(
       state: StateDraft,
       args: {from: number, to: number, direction: DropDirection}) {
-    moveElement(
-        state.nonSerializableState.pivotTableRedux.selectedPivots,
-        args.from,
-        args.to,
-        args.direction);
+    const pivots = state.nonSerializableState.pivotTableRedux.selectedPivots;
+    state.nonSerializableState.pivotTableRedux.selectedPivots =
+        performReordering(
+            computeIntervals(pivots.length, args.from, args.to, args.direction),
+            pivots);
   },
 
   changePivotTableSlicePivotOrder(
       state: StateDraft,
       args: {from: number, to: number, direction: DropDirection}) {
-    moveElement(
-        state.nonSerializableState.pivotTableRedux.selectedSlicePivots,
-        args.from,
-        args.to,
-        args.direction);
+    const pivots =
+        state.nonSerializableState.pivotTableRedux.selectedSlicePivots;
+    state.nonSerializableState.pivotTableRedux.selectedSlicePivots =
+        performReordering(
+            computeIntervals(pivots.length, args.from, args.to, args.direction),
+            pivots);
   },
 
   changePivotTableAggregationOrder(
       state: StateDraft,
       args: {from: number, to: number, direction: DropDirection}) {
-    moveElement(
-        state.nonSerializableState.pivotTableRedux.selectedAggregations,
-        args.from,
-        args.to,
-        args.direction);
+    const pivotTableState = state.nonSerializableState.pivotTableRedux;
+    const aggregations = pivotTableState.selectedAggregations;
+    const intervals = computeIntervals(
+        aggregations.length, args.from, args.to, args.direction);
+    if (pivotTableState.sortCriteria !== undefined) {
+      pivotTableState.sortCriteria.aggregationIndex = translateIndex(
+          intervals, pivotTableState.sortCriteria.aggregationIndex);
+    }
+    pivotTableState.selectedAggregations =
+        performReordering(intervals, aggregations);
   },
 
   setMinimumLogLevel(state: StateDraft, args: {minimumLevel: number}) {
@@ -1164,22 +1186,6 @@ export const StateActions = {
         !state.logFilteringCriteria.hideNonMatching;
   },
 };
-
-// Move element at `from` index to `direction` of `to` element.
-// Implements logic for reordering table columns via drag'n'drop.
-function moveElement<T>(
-    array: Draft<T[]>, from: number, to: number, direction: DropDirection) {
-  // New location of the "to" element: would be shifted by minus one if "from"
-  // element comes before it.
-  const newTo = to - ((from < to) ? 1 : 0);
-
-  // The resulting index where the "from" element has to be spliced in to.
-  const insertionPoint = newTo + ((direction === 'right') ? 1 : 0);
-
-  const fromElement = array[from];
-  array.splice(from, 1);
-  array.splice(insertionPoint, 0, fromElement);
-}
 
 // When we are on the frontend side, we don't really want to execute the
 // actions above, we just want to serialize them and marshal their
