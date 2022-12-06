@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cfbeb3f_992b8183",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-06T08:07:52Z",
+      "side": 1,
+      "message": "What should happen here if the user drag\u0027n\u0027drops the columns?",
+      "range": {
+        "startLine": 455,
+        "startChar": 18,
+        "endLine": 455,
+        "endChar": 42
+      },
+      "revId": "714100c0638f9e21297eeed1350f8e2a5d609c43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
