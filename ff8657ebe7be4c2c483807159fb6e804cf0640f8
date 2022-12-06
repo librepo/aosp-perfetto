@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd247ca_65494d48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-06T07:55:25Z",
+      "side": 1,
+      "message": "A few of other things (in no particular order) that I noticed when playing with the build and I found to be annoying (most of them are probably follow-ups, but would be great if you could file bugs for ones which are not tracked):\n\n- The state of collapsed / expanded pivots is not preserved between refreshes — this is particularly annoying paired with the next one.\n\n- Expanded pivots is probably not the best default option — to start with, I want to see an overview and collapsed pivot tree is much better for that.\n\n- The order of items in the context menu can be improved:\n  - For pivots, I expect the \"Remove\" / \"Add pivot\" / \"Add argument pivot\" order.\n  - For aggregations, it\u0027s \"Change sort order\" / \"Remove\" / \"Change aggregation function\" / \"Add new aggregation\"\n  \n- Re: names of actions in the aggregation column context menu: it will be good to ensure that they are all verbs. \"Highest first\" / \"Lowest first\" should probably be something like \"Sort (ascending)\" and \"Sort (descending)\", while \"MIN\" / \"MAX\" should probably be \"Change aggregation function\" submenu.\n\n- If the height of the bottom panel is too small, the full menu isn\u0027t shown — would be great to support scrolling there.\n\n- It will be quite useful to add \"Percent of total\" aggregation function — it\u0027s just like SUM, but also normalised by the total sum of the values in this column.",
+      "revId": "ff8657ebe7be4c2c483807159fb6e804cf0640f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59cb1f86_00df469a",
+        "filename": "ui/src/frontend/pivot_table_redux_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-06T07:55:25Z",
+      "side": 1,
+      "message": "It feels strange that there is |name| in the Table and also |table| in the RegularColumn.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 27
+      },
+      "revId": "ff8657ebe7be4c2c483807159fb6e804cf0640f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57553b55_e0c52c44",
+        "filename": "ui/src/frontend/pivot_table_redux_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-06T07:55:25Z",
+      "side": 1,
+      "message": "And this point might be a good one to actually add a view and move to just querying  the columns on the view, which should simplify the code here considerably — we won\u0027t need a builder anymore and would be able to just have a static config declaration.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 0
+      },
+      "revId": "ff8657ebe7be4c2c483807159fb6e804cf0640f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
