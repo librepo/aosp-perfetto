@@ -74,7 +74,8 @@ class FtraceController {
   // The passed Observer must outlive the returned FtraceController instance.
   static std::unique_ptr<FtraceController> Create(base::TaskRunner*,
                                                   Observer*,
-                                                  bool preserve_ftrace_buffer);
+                                                  bool preserve_ftrace_buffer,
+                                                  const std::string& instance_name = "");
   virtual ~FtraceController();
 
   void DisableAllEvents();

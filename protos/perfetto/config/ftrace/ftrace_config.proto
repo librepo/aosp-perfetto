@@ -18,7 +18,7 @@ syntax = "proto2";
 
 package perfetto.protos;
 
-// Next id: 24.
+// Next id: 25.
 message FtraceConfig {
   repeated string ftrace_events = 1;
   repeated string atrace_categories = 2;
@@ -159,4 +159,7 @@ message FtraceConfig {
   // traces, if ftrace has been separately configured (e.g. via kernel
   // commandline).
   optional bool preserve_ftrace_buffer = 23;
+
+  // Name of the ftrace instance.
+  optional string instance_name = 24;
 }

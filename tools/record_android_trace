@@ -423,6 +423,9 @@ def main():
   help = 'sched/sched_switch kmem/kmem (see --list-ftrace)'
   grp.add_argument('_', metavar='Ftrace events', nargs='*', help=help)
 
+  help = 'enter, exit, host_hcall, host_mem_aborthost_smc'
+  grp.add_argument('hyp_events', metavar='Hypervisor events', nargs='*', help=help)
+
   help = 'Lists all the categories available'
   grp.add_argument('--list', action='store_true', help=help)
 

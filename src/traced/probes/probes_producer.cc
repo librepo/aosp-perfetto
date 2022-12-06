@@ -130,7 +130,8 @@ ProbesProducer::CreateDSInstance<FtraceDataSource>(
   // Lazily create on the first instance.
   if (!ftrace_) {
     ftrace_ = FtraceController::Create(task_runner_, this,
-                                       ftrace_config.preserve_ftrace_buffer());
+                                       ftrace_config.preserve_ftrace_buffer(),
+                                       ftrace_config.instance_name());
 
     if (!ftrace_) {
       PERFETTO_ELOG("Failed to create FtraceController");

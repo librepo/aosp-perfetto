@@ -140,9 +140,11 @@ bool HardResetFtraceState() {
 std::unique_ptr<FtraceController> FtraceController::Create(
     base::TaskRunner* runner,
     Observer* observer,
-    bool preserve_ftrace_buffer) {
+    bool preserve_ftrace_buffer,
+    // std::string_view?
+    const std::string& instance_name) {
   std::unique_ptr<FtraceProcfs> ftrace_procfs =
-      FtraceProcfs::CreateGuessingMountPoint("", preserve_ftrace_buffer);
+      FtraceProcfs::CreateGuessingMountPoint(instance_name, preserve_ftrace_buffer);
 
   if (!ftrace_procfs)
     return nullptr;
