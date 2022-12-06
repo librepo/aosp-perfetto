@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46a52d76_4c1a66a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-12-06T16:03:04Z",
+      "side": 1,
+      "message": "The latest upload includes all of the processing + metric generation. Tests to be added subsequently.",
+      "revId": "9075c67aaff93df912baa34fe38ce2d9232746d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
