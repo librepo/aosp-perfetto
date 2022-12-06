@@ -80,6 +80,30 @@
       },
       "revId": "15a82e9bd8ee993ae1c735a00818ec7adb5afcdf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a43cf9_721fa59a",
+        "filename": "src/traced/probes/ftrace/ftrace_metadata.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-06T23:53:32Z",
+      "side": 1,
+      "message": "well they will be sorted by pid and fd, which means you can lookup for ($PID, 0), and keep going until you see another pid. unordered_map is very pointery and not quite efficient.",
+      "parentUuid": "4beffc66_1e7b04fb",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 20
+      },
+      "revId": "15a82e9bd8ee993ae1c735a00818ec7adb5afcdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
