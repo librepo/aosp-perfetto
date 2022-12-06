@@ -99,6 +99,30 @@
       },
       "revId": "5b6f7d905223e38394858b53cc05231c98c0b8f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc744ba_2953ac3e",
+        "filename": "ui/src/frontend/pivot_table_redux_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-06T06:41:32Z",
+      "side": 1,
+      "message": "Yep, we\u0027ll definitely need to think on how to convert an area selection into a group of pivots (we probably would want to have a separate one for sched events, while we would want to keep async slices and thread slices in the same table). In particular, I\u0027ve been thinking whether we would want to have a Chrome-specific plugin for rendering Chrome-specific tracks and adding Chrome-specific information.\n\nHowever, all of that is a very big overkill when we talk about pivoting slices — view with a bunch of left joins (and better upcoming TP support for left joins) is the right answer here.\n\nAnd yeah, all of this is definitely out of scope for this patch.",
+      "parentUuid": "e8a4d513_62320cb2",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 0
+      },
+      "revId": "5b6f7d905223e38394858b53cc05231c98c0b8f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
