@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5cba88f_234cab8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-06T11:34:44Z",
+      "side": 1,
+      "message": "I would ask Primiano to take this just to double check. Fine from my side.",
+      "revId": "3842e18b1e5498ebad3e2f0e1c9b8caa2cda2a41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
