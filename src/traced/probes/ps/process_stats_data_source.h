@@ -127,7 +127,7 @@ class ProcessStatsDataSource : public ProbesDataSource {
   void WriteAllProcessStats();
   bool WriteMemCounters(int32_t pid, const std::string& proc_status);
   void WriteFds(int32_t pid);
-  void WriteSingleFd(int32_t tid, uint64_t fd);
+  void WriteSingleFd(int32_t pid, uint64_t fd);
   bool ShouldWriteThreadStats(int32_t pid);
   void WriteThreadStats(int32_t pid, int32_t tid);
 
@@ -174,6 +174,7 @@ class ProcessStatsDataSource : public ProbesDataSource {
   uint64_t cache_ticks_ = 0;
   protos::pbzero::ProcessStats* cur_ps_stats_ = nullptr;
   protos::pbzero::ProcessStats_Process* cur_ps_stats_process_ = nullptr;
+  int32_t cur_ps_stats_process_pid_ = 0;
   std::vector<bool> skip_stats_for_pids_;
 
   // Cached process stats per process. Cleared every |cache_ttl_ticks_| *
