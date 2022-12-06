@@ -16,6 +16,23 @@
       "message": "Ping hjd@",
       "revId": "1e273c3cafd4c8b42c48361adc2b361add80a23c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8496c2af_73fed5e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2022-12-06T18:45:55Z",
+      "side": 1,
+      "message": "+altimin@ do you want to approve since hector is OOO?",
+      "revId": "1e273c3cafd4c8b42c48361adc2b361add80a23c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
