@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9242d91a_e716e75f",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-06T13:36:17Z",
+      "side": 1,
+      "message": "Yes, let\u0027s make sure the fd scraper only emits data for processes (tgids) if it doesn\u0027t already (which I assumed was already the case when writing the comment).",
+      "parentUuid": "da708405_0194a769",
+      "range": {
+        "startLine": 550,
+        "startChar": 41,
+        "endLine": 550,
+        "endChar": 57
+      },
+      "revId": "e4bf72dc261b521968e8e253689486fdf76f4d12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d39bd2ef_8a417581",
