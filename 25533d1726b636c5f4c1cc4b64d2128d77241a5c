@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57a5014c_75894d16",
+        "filename": "include/perfetto/ext/base/circular_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-12-06T15:13:20Z",
+      "side": 1,
+      "message": "Nit\n\nFrom: https://google.github.io/styleguide/cppguide.html\n\n\"As an exception, copy and move constructors should not be explicit\"\n\nAny reason for the explicit?",
+      "parentUuid": "c2147acb_d38413e9",
+      "range": {
+        "startLine": 194,
+        "startChar": 2,
+        "endLine": 194,
+        "endChar": 15
+      },
+      "revId": "25533d1726b636c5f4c1cc4b64d2128d77241a5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88a67a01_104f6389",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 5
