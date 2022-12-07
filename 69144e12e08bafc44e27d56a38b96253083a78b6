@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92161508_0954081c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-12-07T22:50:52Z",
+      "side": 1,
+      "message": "I made that change here, but can split it off if you\u0027d prefer.\n\nI tried to reuse `groupKernelWakelocks` which does a similar thing. It uses a regex so it works for networking and wakelocks. The network regex will match the Nettrace events and the ftrace based network counters (e.g. rmnet Transmitted KB). I also did a quick BatchTraceProcessor query and I don\u0027t see anything else matched.\n\nOne thing I noticed was that `groupGlobalUfsCmdTagTracks` was very similar, but didn\u0027t add a null track like the kernel one did. Which of the two patterns is right? Do you want me to remove `groupGlobalUfsCmdTagTracks` and update callers to use `groupTracksByRegex` as well?",
+      "parentUuid": "84643167_7302a3d9",
+      "revId": "69144e12e08bafc44e27d56a38b96253083a78b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec9774c1_86ab57ff",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71600404_0df99747",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-12-07T22:50:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec9774c1_86ab57ff",
+      "range": {
+        "startLine": 428,
+        "startChar": 33,
+        "endLine": 428,
+        "endChar": 56
+      },
+      "revId": "69144e12e08bafc44e27d56a38b96253083a78b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "feb4ce26_8b5fdfd4",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-12-07T13:30:04Z",
       "side": 1,
       "message": "nit: feels like this would be useful to be its own function.",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 0
+      },
+      "revId": "69144e12e08bafc44e27d56a38b96253083a78b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f375fb03_cad98ace",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-12-07T22:50:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feb4ce26_8b5fdfd4",
       "range": {
         "startLine": 481,
         "startChar": 0,
