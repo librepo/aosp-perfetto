@@ -25,55 +25,58 @@ import re
 import sys
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ERRORS = 0
 
 
-def check(path):
-
-  # Get module name
-  module_name = path.split('/stdlib/')[-1].split('/')[0]
-
-  with open(path) as f:
-    lines = [l.strip() for l in f.readlines()]
-
-  # Check that CREATE VIEW/TABLE has a matching schema before it.
-  errors = 0
-  obj_type, obj_name, schema_cols, schema_desc = None, None, False, False
-  for i in range(len(lines)):
-    m = re.match(
+# Check that CREATE VIEW/TABLE has a matching schema before it.
+def check_create_table_view(path, module, lines):
+  global ERRORS
+  obj_name, schema_cols, schema_desc = None, False, False
+  for i, line in enumerate(lines):
+    create_line = re.match(
         r'^CREATE (?:VIRTUAL )?(TABLE|VIEW)?'
-        r'(?:IF NOT EXISTS)? (.*) (?:AS|USING).*', lines[i])
+        r'(?:IF NOT EXISTS)? (.*) (?:AS|USING).*', line)
 
     # Ignore all lines that don't create an object
-    if m is None:
+    if create_line is None:
       continue
 
-    obj_name = m.group(2)
+    obj_name = create_line.group(2)
 
     # Ignore 'internal_' tables|views
     if re.match(r'^internal_.*', obj_name):
       continue
 
     # Check whether the name starts with module_name
-    if not re.match(f'^{module_name}_.*', obj_name):
-      sys.stderr.write(f"Invalid name in module {obj_name}. "
-                       f"View/table name has to begin with {module_name}_.\n")
-      sys.stderr.write(('%s:\n"%s"\n') % (path, lines[i]))
-      errors += 1
+    starts_with_module_name = re.match(f'^{module}_.*', obj_name)
+    if module == 'common':
+      if starts_with_module_name:
+        sys.stderr.write(
+            f"Invalid name in module {obj_name}. "
+            f"In module 'common' the name shouldn't start with 'common_'.\n")
+        ERRORS += 1
+    else:
+      if not starts_with_module_name:
+        sys.stderr.write(f"Invalid name in module {obj_name}. "
+                         f"View/table name has to begin with {module}_.\n")
+        sys.stderr.write(f'{path}:\n"{line}"\n')
+        ERRORS += 1
 
     # Validate the schema before the create line.
     lines_over_create = lines[i - 1::-1]
-    for line in lines_over_create:
-      # Ignore empty lines, or only '--' line.
-      if not line or line == '--':
+    for comment_line in lines_over_create:
+      # Ignore only '--' line.
+      if comment_line == '--':
         continue
 
       # Break on SQL lines (lines with words without '--' at the beginning)
-      if not line.startswith('--'):
+      # and empty lines.
+      if not line or not comment_line.startswith('--'):
         break
 
       # Look for '-- @column' line as a column description
-      m = re.match(r'^-- @column[ \t]+(\w+)[ \t]+(.*)', line)
-      if m is not None:
+      create_line = re.match(r'^-- @column[ \t]+(\w+)[ \t]+(.*)', comment_line)
+      if create_line is not None:
         schema_cols = True
         continue
 
@@ -84,22 +87,170 @@ def check(path):
 
     if not schema_cols or not schema_desc:
       sys.stderr.write((f"Missing documentation schema for {obj_name}\n"))
-      sys.stderr.write(('%s:\n"%s"\n') % (path, lines[i]))
-      errors += 1
-    d_type, d_name, schema_cols, schema_desc = None, None, False, False
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      ERRORS += 1
+    obj_name, schema_cols, schema_desc = None, False, False
 
-  return errors
+  return
+
+
+def parse_args(args_str):
+  global ERRORS
+  args = {}
+  arg_pattern = r"\s*([a-z_]*)\s*([A-Z]*)\s*"
+  for arg_str in args_str.split(","):
+    m = re.match(arg_pattern, arg_str)
+    if m is None:
+      sys.stderr.write(f"Wrong arguments formatting for '{arg_str}'\n")
+      ERRORS += 1
+      continue
+    args[m.group(1)] = m.group(2)
+  return args
+
+
+# Check that CREATE_FUNCTION has a matching schema before it.
+def match_create_functions(path):
+  with open(path, "r") as f:
+    file_str = f.read()
+
+  create_function_pattern = (
+      r"SELECT\s*CREATE_FUNCTION\(\s*"
+      r"'([A-Z_]*)\s*\(([\s\S]*)\)',\s*'([A-Z]*)',\s*'([\s\S]*)'\s*\);")
+  functions = {}
+  for match in re.finditer(create_function_pattern, file_str):
+    line_id = file_str[:match.start()].count('\n')
+    functions[line_id] = dict(
+        name=match.group(1),
+        args=parse_args(match.group(2)),
+        ret_type=match.group(3),
+        sql=match.group(4))
+  return dict(sorted(functions.items()))
+
+
+def check_function_docs(path, rev_lines, fun_data):
+  global ERRORS
+  has_ret, has_args, has_desc = False, False, False
+  for line in rev_lines:
+    # Break if the comment is finished
+    if not line or not line.startswith('--'):
+      break
+
+    # Ignore empty lines
+    if line == "--":
+      continue
+
+    if line.startswith('-- @ret'):
+      if has_ret:
+        sys.stderr.write(f"Function can only return one element: '{line}'\n")
+        sys.stderr.write(f'{path}:\n"{line}"\n')
+        ERRORS += 1
+        continue
+
+      m = re.match(r"^-- @ret ([A-Z]*)\s*.*", line)
+      if m is None:
+        sys.stderr.write("The return docs formatting is wrong. It should be:\n"
+                         "-- @ret [A-Z]* {desc}\n")
+        sys.stderr.write(f'{path}:\n"{line}"\n')
+        ERRORS += 1
+        continue
+
+      if fun_data['ret_type'] != m.group(1):
+        sys.stderr.write(
+            f"The code specifies {fun_data['ret_type']} as return type, "
+            f"but its {m.group(1)} in docs.")
+        sys.stderr.write(f'{path}:\n"{line}"\n')
+        ERRORS += 1
+        continue
+
+      has_ret = True
+      continue
+
+    if line.startswith('-- @arg'):
+      if not has_ret:
+        sys.stderr.write(
+            f"Arguments should be specified before return: '{line}'\n")
+        sys.stderr.write(f'{path}:\n"{line}"\n')
+        ERRORS += 1
+        continue
+
+      m = re.match(r"^-- @arg ([a-z_]*)\s*([A-Z]*)\s*.*", line)
+      if m is None:
+        sys.stderr.write("The arg docs formatting is wrong. It should be:\n"
+                         "-- @arg [a-z_]* [A-Z]* {desc}\n")
+        sys.stderr.write(f'{path}:\n"{line}"\n')
+        ERRORS += 1
+        continue
+
+      arg_name, arg_type = m.group(1), m.group(2)
+      if arg_name not in fun_data['args']:
+        sys.stderr.write(
+            f"There is not argument '{arg_name} specified in code.")
+        sys.stderr.write(f'{path}:\n"{line}"\n')
+        ERRORS += 1
+        continue
+
+      if arg_type != fun_data['args'][arg_name]:
+        sys.stderr.write(
+            f"In the code, the type of '{arg_name} is "
+            f"{fun_data['args'][arg_name]}, but according to the docs "
+            f"it is '{arg_type}.")
+        sys.stderr.write(f'{path}:\n"{line}"\n')
+        ERRORS += 1
+        continue
+
+      has_args = True
+      continue
+
+    if has_args:
+      has_desc = True
+      return
+
+  if not has_ret:
+    sys.stderr.write(f"Return value was not specified in the documentation "
+                     f"of function '{fun_data['name']}'")
+    sys.stderr.write(f'{path}')
+    ERRORS += 1
+    return
+
+  if not has_args:
+    sys.stderr.write(f"Arguments were not specified in the documentation "
+                     f"of function '{fun_data['name']}'")
+    sys.stderr.write(f'{path}')
+    ERRORS += 1
+    return
+
+
+def check_create_functions(path, module, lines):
+  matched_create_functions = match_create_functions(path)
+  if not bool(matched_create_functions):
+    return
+
+  for line_id, fun_data in matched_create_functions.items():
+    check_function_docs(path, lines[line_id - 1::-1], fun_data)
+
+
+def check(path):
+
+  # Get module name
+  module_name = path.split('/stdlib/')[-1].split('/')[0]
+
+  with open(path) as f:
+    lines = [l.strip() for l in f.readlines()]
+
+  check_create_table_view(path, module_name, lines)
+  check_create_functions(path, module_name, lines)
+  return ERRORS
 
 
 def main():
-  errors = 0
+  global ERRORS
   metrics_sources = os.path.join(ROOT_DIR, 'src', 'trace_processor', 'stdlib')
   for root, _, files in os.walk(metrics_sources, topdown=True):
     for f in files:
       path = os.path.join(root, f)
       if path.endswith('.sql'):
-        errors += check(path)
-  return 0 if errors == 0 else 1
+        ERRORS += check(path)
+  return 0 if ERRORS == 0 else 1
 
 
 if __name__ == '__main__':

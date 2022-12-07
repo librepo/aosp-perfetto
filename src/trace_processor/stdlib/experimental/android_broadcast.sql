@@ -16,7 +16,6 @@
 
 -- Provides a list of broadcast names and processes they were sent to by the
 -- system_server process on U+ devices.
---
 -- @column type          The name of the broadcast type which was sent.
 -- @column process_name  The process name the broadcast was sent to.
 -- @column queue_name    The name of the broacast queue the broadcast was
