@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "613170dc_22302408",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-12-07T08:41:47Z",
+      "side": 1,
+      "message": "nit: line width",
+      "range": {
+        "startLine": 11,
+        "startChar": 72,
+        "endLine": 11,
+        "endChar": 74
+      },
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "39782447_309e41a8",
@@ -14,6 +37,224 @@
       "writtenOn": "2022-12-07T01:32:01Z",
       "side": 1,
       "message": "Hi chinglinyu@ and primiano@, wondering if you can help me to have a quick review on the CL to see if I am on the right track. Thanks!",
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c8f811_3cbd8a9c",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-12-07T08:41:47Z",
+      "side": 1,
+      "message": "Return base::StripSuffix(current_tracer, \"\\n\"); This is clearer than pop_back() and the extra copy will be elided.",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 24
+      },
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5a5b053_a559ac13",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-12-07T08:41:47Z",
+      "side": 1,
+      "message": "This forces the value of tracing_on to be changed to its saved state. I think we should be nice to other potential users:\n\n* If tracing_on is already 1 in the beginning, and we didn\u0027t flip it form 0 to 1, leave it as-is and don\u0027t do anything.\n* If we flipped the value from 0 to 1, we can flip it back to 0 if no user is using tracefs. This can be observed by comparing the values in current_tracer and set_event values.\n\nWDYT?",
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd4e51d3_723c0de3",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-12-07T08:41:47Z",
+      "side": 1,
+      "message": "base::StripSuffix().",
+      "range": {
+        "startLine": 443,
+        "startChar": 0,
+        "endLine": 444,
+        "endChar": 27
+      },
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b0864a_ecf9dabf",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-12-07T08:41:47Z",
+      "side": 1,
+      "message": "Use \u003d\u003d for std::string comparison: current_tracer \u003d\u003d \"nop\"",
+      "range": {
+        "startLine": 450,
+        "startChar": 9,
+        "endLine": 450,
+        "endChar": 51
+      },
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b0b2135_825f5598",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-12-07T08:41:47Z",
+      "side": 1,
+      "message": "nit: \"Enable\" and \"On\" are redundant. The comment says that it\u0027s controlling the on or off of the trace buffer. Maybe EnableTraceBuffer()/DisableTraceBuffer(), or SetTracingEnabled(bool enabled).",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 25
+      },
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f27fe739_340bad64",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-12-07T08:41:47Z",
+      "side": 1,
+      "message": "nit: Save/Restore are typically used other than Backup/Restore.",
+      "range": {
+        "startLine": 141,
+        "startChar": 7,
+        "endLine": 141,
+        "endChar": 14
+      },
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa770407_e1d04889",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-12-07T08:41:47Z",
+      "side": 1,
+      "message": "Here we separate the ideas\n- trace buffer enabled (as seen in tracing_on)\n- tracing available (from events/enable and current_tracer) that tracefs is currently unused by non-perfetto.\n\nWe should add comment in this header to make distinction explicit.",
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76a047fd_a36e511c",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-12-07T08:41:47Z",
+      "side": 1,
+      "message": "disabled, or more available as this method name indicates.",
+      "range": {
+        "startLine": 147,
+        "startChar": 22,
+        "endLine": 147,
+        "endChar": 29
+      },
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeba9483_bf77ea42",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-12-07T08:41:47Z",
+      "side": 1,
+      "message": "More specifically, traced_probes now has function tracing and event tracing. current_tracer is used for function tracing and events/enable indicates the event tracing is in use.",
+      "range": {
+        "startLine": 147,
+        "startChar": 5,
+        "endLine": 147,
+        "endChar": 18
+      },
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f3feb99_95d8b022",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-12-07T08:41:47Z",
+      "side": 1,
+      "message": "saved_tracing_on_ if you are going to use SaveTracingOn() and RestoreTracingOn().",
+      "range": {
+        "startLine": 195,
+        "startChar": 7,
+        "endLine": 195,
+        "endChar": 27
+      },
       "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
