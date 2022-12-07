@@ -70,6 +70,24 @@
       "parentUuid": "8f15f7ea_3bd6ca76",
       "revId": "d83a66c0c2483ca3bc99b75e728ee69016920a92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "274a0ef5_d326a5dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-07T14:25:05Z",
+      "side": 1,
+      "message": "Ooh, I see. I haven\u0027t looked at the procfs scraper code that closely before. Now that I have, I\u0027m very much not a fan of these member pointers (as in, the existing code).\n\nI think I\u0027d prefer not to introduce `cur_ps_stats_process_pid_` as is, it\u0027s extra state that we need to be careful to keep in sync. Let\u0027s maybe merge just the \"skip tids\" fixup and the proper breaking up of process packets. And I\u0027ll look at sketching up a followup that just removes GetOrCreateStatsProcess, as I think all of its callers should have a good idea of where the process packets need to be started and stopped anyway.",
+      "parentUuid": "ef5d08d7_ddaf5320",
+      "revId": "d83a66c0c2483ca3bc99b75e728ee69016920a92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
