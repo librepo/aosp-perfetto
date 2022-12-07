@@ -81,19 +81,19 @@ class FtraceProcfsIntegrationTest : public testing::Test {
 void FtraceProcfsIntegrationTest::SetUp() {
   ftrace_ = FtraceProcfs::Create(GetFtracePath());
   ASSERT_TRUE(ftrace_);
-  if (ftrace_->IsTracingEnabled()) {
+  if (!ftrace_->IsTracingAvailable()) {
     GTEST_SKIP() << "Something else is using ftrace, skipping";
   }
 
   ftrace_->DisableAllEvents();
   ftrace_->ClearTrace();
-  ftrace_->EnableTracing();
+  ftrace_->EnableTracingOn();
 }
 
 void FtraceProcfsIntegrationTest::TearDown() {
   ftrace_->DisableAllEvents();
   ftrace_->ClearTrace();
-  ftrace_->DisableTracing();
+  ftrace_->DisableTracingOn();
 }
 
 TEST_F(FtraceProcfsIntegrationTest, ANDROID_ONLY_TEST(CreateWithBadPath)) {
@@ -124,13 +124,13 @@ TEST_F(FtraceProcfsIntegrationTest, ANDROID_ONLY_TEST(EnableDisableEvent)) {
 }
 
 TEST_F(FtraceProcfsIntegrationTest, ANDROID_ONLY_TEST(EnableDisableTracing)) {
-  EXPECT_TRUE(ftrace_->IsTracingEnabled());
+  EXPECT_FALSE(ftrace_->IsTracingAvailable());
   ftrace_->WriteTraceMarker("Before");
-  ftrace_->DisableTracing();
-  EXPECT_FALSE(ftrace_->IsTracingEnabled());
+  ftrace_->DisableTracingOn();
+  EXPECT_TRUE(ftrace_->IsTracingAvailable());
   ftrace_->WriteTraceMarker("During");
-  ftrace_->EnableTracing();
-  EXPECT_TRUE(ftrace_->IsTracingEnabled());
+  ftrace_->EnableTracingOn();
+  EXPECT_FALSE(ftrace_->IsTracingAvailable());
   ftrace_->WriteTraceMarker("After");
   EXPECT_THAT(GetTraceOutput(), HasSubstr("Before"));
   EXPECT_THAT(GetTraceOutput(), Not(HasSubstr("During")));
@@ -168,7 +168,7 @@ TEST_F(FtraceProcfsIntegrationTest, ANDROID_ONLY_TEST(CanSetBufferSize)) {
 TEST_F(FtraceProcfsIntegrationTest,
        ANDROID_ONLY_TEST(FtraceControllerHardReset)) {
   ftrace_->SetCpuBufferSizeInPages(4ul);
-  ftrace_->EnableTracing();
+  ftrace_->EnableTracingOn();
   ftrace_->EnableEvent("sched", "sched_switch");
   ftrace_->WriteTraceMarker("Hello, World!");
 

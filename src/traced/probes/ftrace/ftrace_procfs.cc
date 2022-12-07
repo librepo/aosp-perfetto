@@ -173,6 +173,14 @@ std::string FtraceProcfs::ReadEventFormat(const std::string& group,
   return ReadFileIntoString(path);
 }
 
+std::string FtraceProcfs::GetCurrentTracer() {
+  std::string path = root_ + "current_tracer";
+  std::string current_tracer = ReadFileIntoString(path);
+  // Strip the tailed newline
+  current_tracer.pop_back();
+  return current_tracer;
+}
+
 bool FtraceProcfs::SetCurrentTracer(const std::string& tracer) {
   std::string path = root_ + "current_tracer";
   return WriteToFile(path, tracer);
@@ -400,30 +408,47 @@ bool FtraceProcfs::SetCpuBufferSizeInPages(size_t pages) {
   return WriteNumberToFile(path, pages * (base::kPageSize / 1024ul));
 }
 
-bool FtraceProcfs::EnableTracing() {
-  KernelLogWrite("perfetto: enabled ftrace\n");
-  PERFETTO_LOG("enabled ftrace in %s", root_.c_str());
+bool FtraceProcfs::EnableTracingOn() {
+  KernelLogWrite("perfetto: enabled trace ring buffer\n");
+  PERFETTO_LOG("Enabled trace ring buffer in %s", root_.c_str());
   std::string path = root_ + "tracing_on";
   return WriteToFile(path, "1");
 }
 
-bool FtraceProcfs::DisableTracing() {
-  KernelLogWrite("perfetto: disabled ftrace\n");
-  PERFETTO_LOG("disabled ftrace in %s", root_.c_str());
+bool FtraceProcfs::DisableTracingOn() {
+  KernelLogWrite("perfetto: disabled trace ring buffer\n");
+  PERFETTO_LOG("Disabled trace ring buffer in %s", root_.c_str());
   std::string path = root_ + "tracing_on";
   return WriteToFile(path, "0");
 }
 
-bool FtraceProcfs::SetTracingOn(bool enable) {
-  return enable ? EnableTracing() : DisableTracing();
+void FtraceProcfs::BackupTracingOn() {
+  original_tracing_on_ = ReadOneCharFromFile(root_ + "tracing_on");
 }
 
-bool FtraceProcfs::IsTracingEnabled() {
-  std::string path = root_ + "tracing_on";
-  char tracing_on = ReadOneCharFromFile(path);
-  if (tracing_on == '\0')
-    PERFETTO_PLOG("Failed to read %s", path.c_str());
-  return tracing_on == '1';
+void FtraceProcfs::RestoreTracingOn() {
+  if (original_tracing_on_ == '1') {
+    if (!EnableTracingOn())
+      PERFETTO_ELOG("Failed to enable ftrace ring buffer.");
+  } else {
+    if (!DisableTracingOn())
+      PERFETTO_ELOG("Failed to disable ftrace ring buffer.");
+  }
+}
+
+bool FtraceProcfs::IsTracingAvailable() {
+  std::string current_tracer = GetCurrentTracer();
+  std::string events_enable_path = root_ + "events/enable";
+  std::string events_enable = ReadFileIntoString(events_enable_path);
+  // Trim the tailed newline.
+  events_enable.pop_back();
+
+  // Ftrace tracing is available if current_tracer == "nop" and events/enable ==
+  // "0".
+  // events/enable could be 0, 1, X or 0*. 0* means events would be
+  // dynamically enabled so we need to treat as event tracing is in use.
+  return strcmp(current_tracer.c_str(), "nop") == 0 &&
+         strcmp(events_enable.c_str(), "0") == 0;
 }
 
 bool FtraceProcfs::SetClock(const std::string& clock_name) {

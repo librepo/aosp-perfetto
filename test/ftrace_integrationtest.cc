@@ -85,7 +85,7 @@ class PerfettoFtraceIntegrationTest : public ::testing::Test {
       // Recent kernels set tracing_on=1 by default. On Android this is
       // disabled by initrc scripts. Be tolerant on Linux where we don't have
       // that and force disable ftrace.
-      ftrace_procfs_->SetTracingOn(false);
+      ftrace_procfs_->DisableTracingOn();
     }
 #endif
   }
@@ -173,7 +173,8 @@ TEST_F(PerfettoFtraceIntegrationTest, TestFtraceFlush) {
   helper.StartTracing(trace_config);
 
   // Wait for traced_probes to start.
-  helper.WaitFor([&] { return ftrace_procfs_->IsTracingEnabled(); }, "ftrace");
+  helper.WaitFor([&] { return !ftrace_procfs_->IsTracingAvailable(); },
+                 "ftrace");
 
   // Do a first flush just to synchronize with the producer. The problem here
   // is that, on a Linux workstation, the producer can take several seconds just
