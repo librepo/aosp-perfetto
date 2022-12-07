@@ -16,6 +16,52 @@
       "message": "This is a another proposal that popped into my head after the discussion we had on https://android-review.googlesource.com/c/platform/external/perfetto/+/2314998/comment/8bbe8a73_14d8664a/.",
       "revId": "887c51dbf54234529fc671799f14edc487e94b1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b39f92c_c73b0bc4",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-07T16:37:45Z",
+      "side": 1,
+      "message": "this isn\u0027t parent_pid but rather the tgid",
+      "range": {
+        "startLine": 169,
+        "startChar": 12,
+        "endLine": 169,
+        "endChar": 22
+      },
+      "revId": "887c51dbf54234529fc671799f14edc487e94b1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e6f00e_38b4238c",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-07T16:37:45Z",
+      "side": 1,
+      "message": "I like deduping the containers, but I really don\u0027t like custom comparators that check only a subset of a struct. This is very easy to overlook when reading/writing code.\n\nOTOH FlatSet seems like the right storage class here. Tell you what, let\u0027s land this but with a  `// TODO(rsavitski): add comparator support to FlatSet` comment.\n\nOr a different approach would be to keep the structs separate, but also make tids_to_pids writes happen only if fd scraping is on, since that\u0027s the only user of this.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 5
+      },
+      "revId": "887c51dbf54234529fc671799f14edc487e94b1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
