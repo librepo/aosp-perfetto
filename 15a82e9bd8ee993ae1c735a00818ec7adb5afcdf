@@ -104,6 +104,30 @@
       },
       "revId": "15a82e9bd8ee993ae1c735a00818ec7adb5afcdf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e127fcb_19aa63ad",
+        "filename": "src/traced/probes/ftrace/ftrace_metadata.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-07T08:47:27Z",
+      "side": 1,
+      "message": "Understood. Thanks for pointing this out. Please see https://android-review.googlesource.com/c/platform/external/perfetto/+/2332004.",
+      "parentUuid": "b5a43cf9_721fa59a",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 20
+      },
+      "revId": "15a82e9bd8ee993ae1c735a00818ec7adb5afcdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
