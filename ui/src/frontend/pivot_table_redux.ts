@@ -162,7 +162,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
     renderedCells.push(
         m('td', {colspan}, button, `${path[path.length - 1].nextKey}`));
 
-    for (let i = 0; i < tree.aggregates.length; i++) {
+    for (let i = 0; i < result.metadata.aggregationColumns.length; i++) {
       const renderedValue = this.renderCell(
           result.metadata.aggregationColumns[i].column, tree.aggregates[i]);
       renderedCells.push(m('td', renderedValue));
@@ -247,7 +247,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
         [m('td.total-values',
            {'colspan': queryResult.metadata.pivotColumns.length},
            m('strong', 'Total values:'))];
-    for (let i = 0; i < queryResult.tree.aggregates.length; i++) {
+    for (let i = 0; i < queryResult.metadata.aggregationColumns.length; i++) {
       overallValuesRow.push(
           m('td',
             this.renderCell(
@@ -299,7 +299,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
     for (const column of columns) {
       const tableColumn: TableColumn = {kind: 'regular', table, column};
       items.push(this.aggregationPopupItem(
-          {aggregationFunction: 'SUM', column: tableColumn}, index));
+          {aggregationFunction: 'TOTAL', column: tableColumn}, index));
     }
 
     if (items.length === 0) {
@@ -333,7 +333,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
       icon = state.sortCriteria.order === 'DESC' ? 'arrow_drop_down' :
                                                    'arrow_drop_up';
     }
-    const otherAggs: AggregationFunction[] = ['SUM', 'MAX', 'MIN'];
+    const otherAggs: AggregationFunction[] = ['TOTAL', 'MAX', 'MIN', 'AVG'];
     if (aggregation.aggregationFunction !== 'COUNT') {
       for (const otherAgg of otherAggs) {
         if (aggregation.aggregationFunction === otherAgg) {

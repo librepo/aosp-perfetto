@@ -27,16 +27,12 @@ import {
   PivotTableReduxState,
 } from '../common/state';
 import {
-  aggregationIndex,
   generateQueryFromState,
 } from '../frontend/pivot_table_redux_query_generator';
-import {
-  Aggregation,
-  PivotTree,
-} from '../frontend/pivot_table_redux_types';
 
 import {Controller} from './controller';
 import {globals} from './globals';
+import {PivotTableTreeBuilder} from './pivot_table_tree_builder';
 
 export const PIVOT_TABLE_REDUX_FLAG = featureFlags.register({
   id: 'pivotTableRedux',
@@ -45,97 +41,6 @@ export const PIVOT_TABLE_REDUX_FLAG = featureFlags.register({
   // Enabled in canary and autopush by default.
   defaultValue: getCurrentChannel() !== DEFAULT_CHANNEL,
 });
-
-// Auxiliary class to build the tree from query response.
-class TreeBuilder {
-  private readonly root: PivotTree;
-  pivotColumns: number;
-  aggregateColumns: Aggregation[];
-
-  constructor(
-      pivotColumns: number, aggregateColumns: Aggregation[],
-      firstRow: ColumnType[]) {
-    this.pivotColumns = pivotColumns;
-    this.aggregateColumns = aggregateColumns;
-    this.root = this.createNode(firstRow);
-    let tree = this.root;
-    for (let i = 0; i + 1 < this.pivotColumns; i++) {
-      const value = firstRow[i];
-      tree = this.insertChild(tree, value, this.createNode(firstRow));
-    }
-    tree.rows.push(firstRow);
-  }
-
-  // Add incoming row to the tree being built.
-  ingestRow(row: ColumnType[]) {
-    let tree = this.root;
-    this.updateAggregates(tree, row);
-    for (let i = 0; i + 1 < this.pivotColumns; i++) {
-      const nextTree = tree.children.get(row[i]);
-      if (nextTree === undefined) {
-        // Insert the new node into the tree, and make variable `tree` point
-        // to the newly created node.
-        tree = this.insertChild(tree, row[i], this.createNode(row));
-      } else {
-        this.updateAggregates(nextTree, row);
-        tree = nextTree;
-      }
-    }
-    tree.rows.push(row);
-  }
-
-  build(): PivotTree {
-    return this.root;
-  }
-
-  updateAggregates(tree: PivotTree, row: ColumnType[]) {
-    for (let i = 0; i < this.aggregateColumns.length; i++) {
-      const agg = this.aggregateColumns[i];
-
-      const currAgg = tree.aggregates[i];
-      const childAgg = row[aggregationIndex(this.pivotColumns, i)];
-      if (typeof currAgg === 'number' && typeof childAgg === 'number') {
-        switch (agg.aggregationFunction) {
-          case 'COUNT':
-          case 'SUM':
-            tree.aggregates[i] = currAgg + childAgg;
-            break;
-          case 'MAX':
-            tree.aggregates[i] = Math.max(currAgg, childAgg);
-            break;
-          case 'MIN':
-            tree.aggregates[i] = Math.min(currAgg, childAgg);
-            break;
-        }
-      }
-    }
-  }
-
-  // Helper method that inserts child node into the tree and returns it, used
-  // for more concise modification of local variable pointing to the current
-  // node being built.
-  insertChild(tree: PivotTree, key: ColumnType, child: PivotTree): PivotTree {
-    tree.children.set(key, child);
-
-    return child;
-  }
-
-  // Initialize PivotTree from a row.
-  createNode(row: ColumnType[]): PivotTree {
-    const aggregates = [];
-
-    for (let j = 0; j < this.aggregateColumns.length; j++) {
-      aggregates.push(row[aggregationIndex(this.pivotColumns, j)]);
-    }
-
-    return {
-      isCollapsed: false,
-      children: new Map(),
-      aggregates,
-      rows: [],
-    };
-  }
-}
 
 function createEmptyQueryResult(metadata: PivotTableReduxQueryMetadata):
     PivotTableReduxResult {
@@ -224,10 +129,7 @@ export class PivotTableReduxController extends Controller<{}> {
       return;
     }
 
-    const treeBuilder = new TreeBuilder(
-        query.metadata.pivotColumns.length,
-        query.metadata.aggregationColumns,
-        nextRow());
+    const treeBuilder = new PivotTableTreeBuilder(query.metadata, nextRow());
     while (it.valid()) {
       treeBuilder.ingestRow(nextRow());
     }
