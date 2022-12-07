@@ -16,6 +16,24 @@
       "message": "Remove checks here since SetupConfig would change the state for events/enable to \"X\" while enabling individual ftrace events.",
       "revId": "c3fda14f2fbd4cbe3530cf57f5b01a27ce8c0db4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "375da6a3_2234ee88",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-12-07T01:32:01Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "cfd1410b_f858c9e7",
+      "revId": "c3fda14f2fbd4cbe3530cf57f5b01a27ce8c0db4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

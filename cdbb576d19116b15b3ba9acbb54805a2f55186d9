@@ -33,6 +33,24 @@
       "message": "Rename/update description of methods for enabling/disabling tracing_on, and call SetTracingOn instead of EnableTracingOn/DisableTracingOn",
       "revId": "cdbb576d19116b15b3ba9acbb54805a2f55186d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e9a6395_fcd91087",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-12-07T01:32:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af5c5a60_a5c5dfc4",
+      "revId": "cdbb576d19116b15b3ba9acbb54805a2f55186d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39782447_309e41a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-12-07T01:32:01Z",
+      "side": 1,
+      "message": "Hi chinglinyu@ and primiano@, wondering if you can help me to have a quick review on the CL to see if I am on the right track. Thanks!",
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
