@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71288c17_ddacb16e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-07T09:27:49Z",
+      "side": 1,
+      "message": "This is a another proposal that popped into my head after the discussion we had on https://android-review.googlesource.com/c/platform/external/perfetto/+/2314998/comment/8bbe8a73_14d8664a/.",
+      "revId": "887c51dbf54234529fc671799f14edc487e94b1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
