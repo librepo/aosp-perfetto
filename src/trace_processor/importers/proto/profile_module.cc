@@ -514,8 +514,6 @@ void ProfileModule::ParseDeobfuscationMapping(int64_t,
   auto opt_package_name_id = context_->storage->string_pool().GetId(
       deobfuscation_mapping.package_name());
   auto opt_memfd_id = context_->storage->string_pool().GetId("memfd");
-  if (!opt_package_name_id && !opt_memfd_id)
-    return;
 
   for (auto class_it = deobfuscation_mapping.obfuscated_classes(); class_it;
        ++class_it) {
@@ -523,6 +521,13 @@ void ProfileModule::ParseDeobfuscationMapping(int64_t,
     base::FlatHashMap<StringId, StringId> obfuscated_to_deobfuscated_members;
     for (auto member_it = cls.obfuscated_methods(); member_it; ++member_it) {
       protos::pbzero::ObfuscatedMember::Decoder member(*member_it);
+      obfuscated_to_deobfuscated_members[context_->storage->InternString(
+          member.obfuscated_name())] =
+          context_->storage->InternString(member.deobfuscated_name());
+
+      if (!opt_package_name_id && !opt_memfd_id) {
+        continue;
+      }
       std::string merged_obfuscated = cls.obfuscated_name().ToStdString() +
                                       "." +
                                       member.obfuscated_name().ToStdString();
@@ -560,9 +565,6 @@ void ProfileModule::ParseDeobfuscationMapping(int64_t,
             context_->storage->InternString(
                 base::StringView(merged_deobfuscated)));
       }
-      obfuscated_to_deobfuscated_members[context_->storage->InternString(
-          member.obfuscated_name())] =
-          context_->storage->InternString(member.deobfuscated_name());
     }
     // Members can contain a class name (e.g "ClassA.FunctionF")
     deobfuscation_mapping_table.AddClassTranslation(
