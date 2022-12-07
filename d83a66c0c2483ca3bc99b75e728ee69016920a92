@@ -52,6 +52,24 @@
       "parentUuid": "5001634d_1b0bc093",
       "revId": "d83a66c0c2483ca3bc99b75e728ee69016920a92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef5d08d7_ddaf5320",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1898490
+      },
+      "writtenOn": "2022-12-07T08:12:18Z",
+      "side": 1,
+      "message": "Yes, I managed to reproduce. The fix is contained in the diff from PS2 to PS3. The issue was the initial sweep over all processes (process_stats_data_source.cc, line 175ff) which did not reset `cur_ps_stats_process_` on each new PID and hence `GetOrCreateStatsProcess` kept on returning the same message no matter what PID was passed.",
+      "parentUuid": "8f15f7ea_3bd6ca76",
+      "revId": "d83a66c0c2483ca3bc99b75e728ee69016920a92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
