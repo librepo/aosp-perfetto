@@ -206,16 +206,19 @@ void ProcessStatsDataSource::OnRenamePids(const base::FlatSet<int32_t>& pids) {
 }
 
 void ProcessStatsDataSource::OnFds(
-    const std::unordered_map<pid_t, base::FlatSet<uint64_t>>& fds) {
+    const base::FlatSet<std::pair<pid_t, uint64_t>>& fds) {
   if (!resolve_process_fds_)
     return;
 
-  for (const auto& pid_fds : fds) {
-    const auto pid = pid_fds.first;
-    cur_ps_stats_process_ = nullptr;
-    for (const auto fd : pid_fds.second) {
-      WriteSingleFd(pid, fd);
+  pid_t last_pid = 0;
+  for (const auto& pid_fd : fds) {
+    const auto pid = pid_fd.first;
+    const auto fd = pid_fd.second;
+    if (last_pid != pid) {
+      cur_ps_stats_process_ = nullptr;
+      last_pid = pid;
     }
+    WriteSingleFd(pid, fd);
   }
   FinalizeCurPacket();
 }
