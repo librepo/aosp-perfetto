@@ -46,17 +46,29 @@ export const PIVOT_TABLE_REDUX_FLAG = featureFlags.register({
   defaultValue: getCurrentChannel() !== DEFAULT_CHANNEL,
 });
 
+function expectNumber(value: ColumnType): number {
+  if (typeof value === 'number') {
+    return value;
+  }
+  throw new Error();
+}
+
 // Auxiliary class to build the tree from query response.
 class TreeBuilder {
   private readonly root: PivotTree;
-  pivotColumns: number;
-  aggregateColumns: Aggregation[];
+  queryMetadata: PivotTableReduxQueryMetadata;
+
+  get pivotColumns(): number {
+    return this.queryMetadata.pivotColumns.length;
+  }
+
+  get aggregateColumns(): Aggregation[] {
+    return this.queryMetadata.aggregationColumns;
+  }
 
   constructor(
-      pivotColumns: number, aggregateColumns: Aggregation[],
-      firstRow: ColumnType[]) {
-    this.pivotColumns = pivotColumns;
-    this.aggregateColumns = aggregateColumns;
+      queryMetadata: PivotTableReduxQueryMetadata, firstRow: ColumnType[]) {
+    this.queryMetadata = queryMetadata;
     this.root = this.createNode(firstRow);
     let tree = this.root;
     for (let i = 0; i + 1 < this.pivotColumns; i++) {
@@ -89,6 +101,13 @@ class TreeBuilder {
   }
 
   updateAggregates(tree: PivotTree, row: ColumnType[]) {
+    const countIndex = this.queryMetadata.countIndex;
+    const treeCount =
+        countIndex >= 0 ? expectNumber(tree.aggregates[countIndex]) : 0;
+    const rowCount = countIndex >= 0 ?
+        expectNumber(row[aggregationIndex(this.pivotColumns, countIndex)]) :
+        0;
+
     for (let i = 0; i < this.aggregateColumns.length; i++) {
       const agg = this.aggregateColumns[i];
 
@@ -97,7 +116,7 @@ class TreeBuilder {
       if (typeof currAgg === 'number' && typeof childAgg === 'number') {
         switch (agg.aggregationFunction) {
           case 'COUNT':
-          case 'SUM':
+          case 'TOTAL':
             tree.aggregates[i] = currAgg + childAgg;
             break;
           case 'MAX':
@@ -106,6 +125,12 @@ class TreeBuilder {
           case 'MIN':
             tree.aggregates[i] = Math.min(currAgg, childAgg);
             break;
+          case 'AVG': {
+            const currSum = currAgg * treeCount;
+            const addSum = childAgg * rowCount;
+            tree.aggregates[i] = (currSum + addSum) / (treeCount + rowCount);
+            break;
+          }
         }
       }
     }
@@ -126,6 +151,10 @@ class TreeBuilder {
 
     for (let j = 0; j < this.aggregateColumns.length; j++) {
       aggregates.push(row[aggregationIndex(this.pivotColumns, j)]);
+    }
+    if (this.queryMetadata.lastHiddenCount) {
+      aggregates.push(row[aggregationIndex(
+          this.pivotColumns, this.aggregateColumns.length)]);
     }
 
     return {
@@ -224,10 +253,7 @@ export class PivotTableReduxController extends Controller<{}> {
       return;
     }
 
-    const treeBuilder = new TreeBuilder(
-        query.metadata.pivotColumns.length,
-        query.metadata.aggregationColumns,
-        nextRow());
+    const treeBuilder = new TreeBuilder(query.metadata, nextRow());
     while (it.valid()) {
       treeBuilder.ingestRow(nextRow());
     }

@@ -63,11 +63,11 @@ export function createEmptyNonSerializableState(): NonSerializableState {
       selectedPivots: [],
       selectedAggregations: [
         {
-          aggregationFunction: 'SUM',
+          aggregationFunction: 'TOTAL',
           column: {kind: 'regular', table: 'slice', column: 'dur'},
         },
         {
-          aggregationFunction: 'SUM',
+          aggregationFunction: 'TOTAL',
           column: {kind: 'regular', table: 'slice', column: 'thread_dur'},
         },
         COUNT_AGGREGATION,
