@@ -5068,13 +5068,7 @@ std::array<FtraceMessageDescriptor, 467> descriptors{{
             {"srv_name", ProtoSchemaType::kString},
         },
     },
-    {
-        "trusty_ipc_poll_end",
-        0,
-        {
-            {},
-        },
-    },
+    {nullptr, 0, {}},
     {
         "trusty_ipc_read",
         2,
@@ -5096,6 +5090,7 @@ std::array<FtraceMessageDescriptor, 467> descriptors{{
             {"srv_name", ProtoSchemaType::kString},
         },
     },
+    {nullptr, 0, {}},
     {
         "trusty_ipc_rx",
         3,
@@ -5104,13 +5099,6 @@ std::array<FtraceMessageDescriptor, 467> descriptors{{
             {"buf_id", ProtoSchemaType::kUint64},
             {"chan", ProtoSchemaType::kUint32},
             {"srv_name", ProtoSchemaType::kString},
-        },
-    },
-    {
-        "trusty_ipc_tx",
-        0,
-        {
-            {},
         },
     },
     {
