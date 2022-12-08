@@ -81,6 +81,33 @@ class FtraceParser {
   void ParseMaliTracingMarkWrite(int64_t timestamp,
                                  uint32_t pid,
                                  protozero::ConstBytes);
+
+  class VirtioGpuQueue {
+    StringId num_free_id_;
+    StringId latency_id_;
+    StringId queue_track_id_;
+    TraceProcessorContext* context_;
+
+    std::map<uint32_t, int64_t> start_timestamps_;
+
+   public:
+    VirtioGpuQueue(TraceProcessorContext* context, const char* name);
+
+    void HandleNumFree(int64_t timestamp, uint32_t num_free);
+    void HandleCmdQueue(int64_t timestamp,
+                        uint32_t seqno,
+                        uint32_t type,
+                        uint64_t fence_id,
+                        uint32_t ctx_id);
+    void HandleCmdResponse(int64_t timestamp, uint32_t seqno);
+  };
+
+  void ParseVirtioGpuCmdQueue(int64_t timestamp,
+                              uint32_t pid,
+                              protozero::ConstBytes);
+  void ParseVirtioGpuCmdResponse(int64_t timestamp,
+                                 uint32_t pid,
+                                 protozero::ConstBytes blob);
   void ParseIonHeapGrowOrShrink(int64_t timestamp,
                                 uint32_t pid,
                                 protozero::ConstBytes,
@@ -339,6 +366,9 @@ class FtraceParser {
   const StringId syscall_ret_id_;
   const StringId syscall_args_id_;
   std::vector<StringId> syscall_arg_name_ids_;
+
+  VirtioGpuQueue virtgpu_control_queue_;
+  VirtioGpuQueue virtgpu_cursor_queue_;
 
   struct FtraceMessageStrings {
     // The string id of name of the event field (e.g. sched_switch's id).

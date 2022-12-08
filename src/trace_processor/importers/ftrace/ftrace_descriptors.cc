@@ -24,7 +24,7 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
-std::array<FtraceMessageDescriptor, 467> descriptors{{
+std::array<FtraceMessageDescriptor, 469> descriptors{{
     {nullptr, 0, {}},
     {nullptr, 0, {}},
     {nullptr, 0, {}},
@@ -3560,11 +3560,10 @@ std::array<FtraceMessageDescriptor, 467> descriptors{{
     },
     {
         "sys_enter",
-        2,
+        1,
         {
             {},
             {"id", ProtoSchemaType::kInt64},
-            {"args", ProtoSchemaType::kUint64},
         },
     },
     {
@@ -5148,6 +5147,38 @@ std::array<FtraceMessageDescriptor, 467> descriptors{{
             {"nr_migrated", ProtoSchemaType::kUint64},
             {"nr_reclaimed", ProtoSchemaType::kUint64},
             {"pfn", ProtoSchemaType::kUint64},
+        },
+    },
+    {
+        "virtio_gpu_cmd_queue",
+        9,
+        {
+            {},
+            {"ctx_id", ProtoSchemaType::kUint32},
+            {"dev", ProtoSchemaType::kInt32},
+            {"fence_id", ProtoSchemaType::kUint64},
+            {"flags", ProtoSchemaType::kUint32},
+            {"name", ProtoSchemaType::kString},
+            {"num_free", ProtoSchemaType::kUint32},
+            {"seqno", ProtoSchemaType::kUint32},
+            {"type", ProtoSchemaType::kUint32},
+            {"vq", ProtoSchemaType::kUint32},
+        },
+    },
+    {
+        "virtio_gpu_cmd_response",
+        9,
+        {
+            {},
+            {"ctx_id", ProtoSchemaType::kUint32},
+            {"dev", ProtoSchemaType::kInt32},
+            {"fence_id", ProtoSchemaType::kUint64},
+            {"flags", ProtoSchemaType::kUint32},
+            {"name", ProtoSchemaType::kString},
+            {"num_free", ProtoSchemaType::kUint32},
+            {"seqno", ProtoSchemaType::kUint32},
+            {"type", ProtoSchemaType::kUint32},
+            {"vq", ProtoSchemaType::kUint32},
         },
     },
 }};

@@ -40,6 +40,7 @@
 #include "protos/perfetto/trace/ftrace/mdss.pbzero.h"
 #include "protos/perfetto/trace/ftrace/power.pbzero.h"
 #include "protos/perfetto/trace/ftrace/sched.pbzero.h"
+#include "protos/perfetto/trace/ftrace/virtio_gpu.pbzero.h"
 #include "protos/perfetto/trace/ftrace/workqueue.pbzero.h"
 
 namespace perfetto {
