@@ -25,6 +25,7 @@
 #include <sstream>
 #include <string>
 
+#include "ftrace_procfs.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/string_splitter.h"
@@ -101,7 +102,9 @@ std::unique_ptr<FtraceProcfs> FtraceProcfs::CreateGuessingMountPoint(
 std::unique_ptr<FtraceProcfs> FtraceProcfs::Create(
     const std::string& root,
     bool preserve_ftrace_buffer) {
-  if (!preserve_ftrace_buffer && !CheckRootPath(root)) {
+  // /sys/kernel/tracing/hyp doesn't have the trace file yet. so skip the check.
+  if (!preserve_ftrace_buffer && root != "/sys/kernel/tracing/hyp/" &&
+      !CheckRootPath(root)) {
     return nullptr;
   }
   return std::unique_ptr<FtraceProcfs>(new FtraceProcfs(root));
@@ -135,13 +138,16 @@ bool FtraceProcfs::SetSyscallFilter(const std::set<size_t>& filter) {
 bool FtraceProcfs::EnableEvent(const std::string& group,
                                const std::string& name) {
   std::string path = root_ + "events/" + group + "/" + name + "/enable";
+  PERFETTO_DLOG("FtraceProcfs::EnableEvent path = %s", path.c_str());
 
   // Create any required triggers for the ftrace event being enabled.
   // Some ftrace events (synthetic events) need to set up an event trigger
   MaybeSetUpEventTriggers(group, name);
 
-  if (WriteToFile(path, "1"))
+  if (WriteToFile(path, "1\n"))
     return true;
+  else
+    PERFETTO_DPLOG("FtraceProcfs::EnableEvent(path = %s) failed", path.c_str());
   path = root_ + "set_event";
   return AppendToFile(path, group + ":" + name);
 }
@@ -170,6 +176,8 @@ bool FtraceProcfs::DisableAllEvents() {
 std::string FtraceProcfs::ReadEventFormat(const std::string& group,
                                           const std::string& name) const {
   std::string path = root_ + "events/" + group + "/" + name + "/format";
+  PERFETTO_DLOG("FtraceProcfs::ReadEventFormat, group = %s name = %s path = %s",
+                group.c_str(), name.c_str(), path.c_str());
   return ReadFileIntoString(path);
 }
 
@@ -344,6 +352,7 @@ std::vector<std::string> FtraceProcfs::ReadEnabledEvents() {
 }
 
 std::string FtraceProcfs::ReadPageHeaderFormat() const {
+  // TODO(ioffe): hypervisor ftrace doesn't have this, should it?
   std::string path = root_ + "events/header_page";
   return ReadFileIntoString(path);
 }
@@ -404,6 +413,7 @@ bool FtraceProcfs::EnableTracing() {
   KernelLogWrite("perfetto: enabled ftrace\n");
   PERFETTO_LOG("enabled ftrace in %s", root_.c_str());
   std::string path = root_ + "tracing_on";
+  PERFETTO_LOG("path: %s", path.c_str());
   return WriteToFile(path, "1");
 }
 
@@ -502,6 +512,10 @@ base::ScopedFile FtraceProcfs::OpenPipeForCpu(size_t cpu) {
   return base::OpenFile(path, O_RDONLY | O_NONBLOCK);
 }
 
+std::string FtraceProcfs::PipeForCpu(size_t cpu) {
+  return root_ + "per_cpu/cpu" + std::to_string(cpu) + "/trace_pipe_raw";
+}
+
 char FtraceProcfs::ReadOneCharFromFile(const std::string& path) {
   base::ScopedFile fd = base::OpenFile(path, O_RDONLY);
   PERFETTO_CHECK(fd);
@@ -572,6 +586,7 @@ uint32_t FtraceProcfs::ReadEventId(const std::string& group,
 
 // static
 bool FtraceProcfs::CheckRootPath(const std::string& root) {
+  // TODO(ioffe): hypersvisor ftrace doesn't have trace file, it probably should
   base::ScopedFile fd = base::OpenFile(root + "trace", O_RDONLY);
   return static_cast<bool>(fd);
 }
