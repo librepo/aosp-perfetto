@@ -571,10 +571,12 @@ size_t ComputeCpuBufferSizeInPages(size_t requested_buffer_size_kb) {
 
 FtraceConfigMuxer::FtraceConfigMuxer(
     FtraceProcfs* ftrace,
+    FtraceProcfs* hyp_ftrace,
     ProtoTranslationTable* table,
     SyscallTable syscalls,
     std::map<std::string, std::vector<GroupAndName>> vendor_events)
     : ftrace_(ftrace),
+      hyp_ftrace_(hyp_ftrace),
       table_(table),
       syscalls_(std::move(syscalls)),
       current_state_(),
@@ -585,6 +587,7 @@ FtraceConfigMuxer::~FtraceConfigMuxer() = default;
 FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request,
                                               FtraceSetupErrors* errors) {
   EventFilter filter;
+  // TODO(ioffe): should we do similar checks for hyp_ftrace_?
   bool is_ftrace_enabled = ftrace_->IsTracingEnabled();
   if (ds_configs_.empty()) {
     PERFETTO_DCHECK(active_configs_.empty());
@@ -635,6 +638,7 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request,
 
   for (const auto& group_and_name : events) {
     const Event* event = table_->GetOrCreateEvent(group_and_name);
+    bool is_hyp = strcmp(event->group, "hyp") == 0;
     if (!event) {
       PERFETTO_DLOG("Can't enable %s, event not known",
                     group_and_name.ToString().c_str());
@@ -661,7 +665,17 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request,
       filter.AddEnabledEvent(event->ftrace_event_id);
       continue;
     }
-    if (ftrace_->EnableEvent(event->group, event->name)) {
+    PERFETTO_DLOG(
+        "FtraceConfigMuxer::SetupConfig event: group = %s, name = %s, is_hyp = "
+        "%d",
+        event->group, event->name, is_hyp);
+    bool enabled;
+    if (is_hyp) {
+      enabled = hyp_ftrace_->EnableEvent(event->group, event->name);
+    } else {
+      enabled = ftrace_->EnableEvent(event->group, event->name);
+    }
+    if (enabled) {
       current_state_.ftrace_events.AddEnabledEvent(event->ftrace_event_id);
       filter.AddEnabledEvent(event->ftrace_event_id);
     } else {
@@ -751,6 +765,10 @@ bool FtraceConfigMuxer::ActivateConfig(FtraceConfigId id) {
     }
     if (!ftrace_->EnableTracing()) {
       PERFETTO_ELOG("Failed to enable ftrace.");
+      return false;
+    }
+    if (!hyp_ftrace_->EnableTracing()) {
+      PERFETTO_PLOG("Failed to enable hyp ftrace.");
       return false;
     }
   }

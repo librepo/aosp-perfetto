@@ -461,3 +461,5 @@ trusty/trusty_ipc_tx
 trusty/trusty_enqueue_nop
 cma/cma_alloc_start
 cma/cma_alloc_info
+hyp/host_smc
+hyp/host_hcall

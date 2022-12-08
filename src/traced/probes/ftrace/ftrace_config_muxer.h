@@ -106,6 +106,7 @@ class FtraceConfigMuxer {
   // should outlive this instance.
   FtraceConfigMuxer(
       FtraceProcfs* ftrace,
+      FtraceProcfs* hyp_ftrace,
       ProtoTranslationTable* table,
       SyscallTable syscalls,
       std::map<std::string, std::vector<GroupAndName>> vendor_events);
@@ -224,6 +225,7 @@ class FtraceConfigMuxer {
 
   FtraceConfigId last_id_ = 1;
   FtraceProcfs* ftrace_;
+  FtraceProcfs* hyp_ftrace_;
   ProtoTranslationTable* table_;
   SyscallTable syscalls_;
 
