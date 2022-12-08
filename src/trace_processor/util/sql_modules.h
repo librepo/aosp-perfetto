@@ -50,18 +50,18 @@ inline std::string ReplaceSlashWithDot(std::string str) {
   return str;
 }
 
-inline std::string GetImportKey(std::string path) {
-  base::StringView path_view(path);
-  auto path_no_extension = path_view.substr(0, path_view.rfind('.'));
-  return ReplaceSlashWithDot(path_no_extension.ToStdString());
-}
-
 inline std::string GetModuleName(std::string str) {
   size_t found = str.find('.');
   if (found == std::string::npos) {
     return str;
   }
   return str.substr(0, found);
+}
+
+inline std::string GetImportKey(std::string path) {
+  base::StringView path_view(path);
+  auto path_no_extension = path_view.substr(0, path_view.rfind('.'));
+  return ReplaceSlashWithDot(path_no_extension.ToStdString());
 }
 
 }  // namespace sql_modules
