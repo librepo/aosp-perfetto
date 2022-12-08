@@ -97,6 +97,7 @@ class FtraceController {
  protected:
   // Protected for testing.
   FtraceController(std::unique_ptr<FtraceProcfs>,
+                   std::unique_ptr<FtraceProcfs>,
                    std::unique_ptr<ProtoTranslationTable>,
                    std::unique_ptr<FtraceConfigMuxer>,
                    base::TaskRunner*,
@@ -135,6 +136,7 @@ class FtraceController {
   base::ScopedFile cpu_zero_stats_fd_;
   std::unique_ptr<LazyKernelSymbolizer> symbolizer_;
   std::unique_ptr<FtraceProcfs> ftrace_procfs_;
+  std::unique_ptr<FtraceProcfs> hyp_procfs_;
   std::unique_ptr<ProtoTranslationTable> table_;
   std::unique_ptr<FtraceConfigMuxer> ftrace_config_muxer_;
   std::unique_ptr<FtraceClockSnapshot> ftrace_clock_snapshot_;

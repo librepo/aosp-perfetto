@@ -28,6 +28,7 @@
 #include <string>
 #include <utility>
 
+#include "ftrace_controller.h"
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/base/time.h"
@@ -40,7 +41,6 @@
 #include "src/traced/probes/ftrace/atrace_hal_wrapper.h"
 #include "src/traced/probes/ftrace/cpu_reader.h"
 #include "src/traced/probes/ftrace/cpu_stats_parser.h"
-#include "src/traced/probes/ftrace/vendor_tracepoints.h"
 #include "src/traced/probes/ftrace/event_info.h"
 #include "src/traced/probes/ftrace/ftrace_config_muxer.h"
 #include "src/traced/probes/ftrace/ftrace_data_source.h"
@@ -48,6 +48,7 @@
 #include "src/traced/probes/ftrace/ftrace_procfs.h"
 #include "src/traced/probes/ftrace/ftrace_stats.h"
 #include "src/traced/probes/ftrace/proto_translation_table.h"
+#include "src/traced/probes/ftrace/vendor_tracepoints.h"
 
 namespace perfetto {
 namespace {
@@ -147,8 +148,16 @@ std::unique_ptr<FtraceController> FtraceController::Create(
   if (!ftrace_procfs)
     return nullptr;
 
+  std::unique_ptr<FtraceProcfs> hyp_procfs =
+      FtraceProcfs::CreateGuessingMountPoint("hyp/", preserve_ftrace_buffer);
+
+  // TODO(ioffe): should we only create this if hyp events are requested?
+  if (!hyp_procfs)
+    return nullptr;
+
   auto table = ProtoTranslationTable::Create(
-      ftrace_procfs.get(), GetStaticEventInfo(), GetStaticCommonFieldsInfo());
+      ftrace_procfs.get(), hyp_procfs.get(), GetStaticEventInfo(),
+      GetStaticCommonFieldsInfo());
 
   if (!table)
     return nullptr;
@@ -174,11 +183,12 @@ std::unique_ptr<FtraceController> FtraceController::Create(
       std::unique_ptr<FtraceConfigMuxer>(new FtraceConfigMuxer(
           ftrace_procfs.get(), table.get(), std::move(syscalls), vendor_evts));
   return std::unique_ptr<FtraceController>(new FtraceController(
-      std::move(ftrace_procfs), std::move(table), std::move(model), runner,
-      observer, preserve_ftrace_buffer));
+      std::move(ftrace_procfs), std::move(hyp_procfs), std::move(table),
+      std::move(model), runner, observer, preserve_ftrace_buffer));
 }
 
 FtraceController::FtraceController(std::unique_ptr<FtraceProcfs> ftrace_procfs,
+                                   std::unique_ptr<FtraceProcfs> hyp_procfs,
                                    std::unique_ptr<ProtoTranslationTable> table,
                                    std::unique_ptr<FtraceConfigMuxer> model,
                                    base::TaskRunner* task_runner,
@@ -188,6 +198,7 @@ FtraceController::FtraceController(std::unique_ptr<FtraceProcfs> ftrace_procfs,
       observer_(observer),
       symbolizer_(new LazyKernelSymbolizer()),
       ftrace_procfs_(std::move(ftrace_procfs)),
+      hyp_procfs_(std::move(hyp_procfs)),
       table_(std::move(table)),
       ftrace_config_muxer_(std::move(model)),
       ftrace_clock_snapshot_(new FtraceClockSnapshot()),
@@ -236,6 +247,8 @@ void FtraceController::StartIfNeeded() {
         ftrace_procfs_->OpenPipeForCpu(cpu)));
     per_cpu_.emplace_back(std::move(reader), period_page_quota);
   }
+
+  // TODO(ioffe): also register per cpu readers for hyp_procfs_
 
   // Start the repeating read tasks.
   auto generation = ++generation_;

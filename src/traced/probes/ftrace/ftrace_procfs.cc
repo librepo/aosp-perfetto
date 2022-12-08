@@ -101,7 +101,9 @@ std::unique_ptr<FtraceProcfs> FtraceProcfs::CreateGuessingMountPoint(
 std::unique_ptr<FtraceProcfs> FtraceProcfs::Create(
     const std::string& root,
     bool preserve_ftrace_buffer) {
-  if (!preserve_ftrace_buffer && !CheckRootPath(root)) {
+  // /sys/kernel/tracing/hyp doesn't have the trace file yet. so skip the check.
+  if (!preserve_ftrace_buffer && root != "/sys/kernel/tracing/hyp/" &&
+      !CheckRootPath(root)) {
     return nullptr;
   }
   return std::unique_ptr<FtraceProcfs>(new FtraceProcfs(root));
@@ -344,6 +346,7 @@ std::vector<std::string> FtraceProcfs::ReadEnabledEvents() {
 }
 
 std::string FtraceProcfs::ReadPageHeaderFormat() const {
+  // TODO(ioffe): hypervisor ftrace doesn't have this, should it?
   std::string path = root_ + "events/header_page";
   return ReadFileIntoString(path);
 }
@@ -572,6 +575,7 @@ uint32_t FtraceProcfs::ReadEventId(const std::string& group,
 
 // static
 bool FtraceProcfs::CheckRootPath(const std::string& root) {
+  // TODO(ioffe): hypersvisor ftrace doesn't have trace file, it probably should
   base::ScopedFile fd = base::OpenFile(root + "trace", O_RDONLY);
   return static_cast<bool>(fd);
 }
