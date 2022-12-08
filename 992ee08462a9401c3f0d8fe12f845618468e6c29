@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a93de6e6_fc732652",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T18:28:07Z",
+      "side": 1,
+      "message": "Can you attach the screenshot here of what it looks like?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "992ee08462a9401c3f0d8fe12f845618468e6c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d0c487_08c15eb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T18:28:07Z",
+      "side": 1,
+      "message": "LGTM % some small nits and an optional suggestion.",
+      "revId": "992ee08462a9401c3f0d8fe12f845618468e6c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e15026b_f514b2dd",
+        "filename": "src/trace_processor/stdlib/common/parent_slice.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T18:28:07Z",
+      "side": 1,
+      "message": "nit: provided",
+      "range": {
+        "startLine": 16,
+        "startChar": 37,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "992ee08462a9401c3f0d8fe12f845618468e6c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58edd213_6724260c",
+        "filename": "src/trace_processor/stdlib/common/parent_slice.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T18:28:07Z",
+      "side": 1,
+      "message": "ancestor is more accurate. This function was badly named tbh: should be HAS_ANCESTOR_SLICE_WITH_NAME.",
+      "range": {
+        "startLine": 16,
+        "startChar": 25,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "992ee08462a9401c3f0d8fe12f845618468e6c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab0a411_8df8c677",
+        "filename": "src/trace_processor/stdlib/common/parent_slice.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T18:28:07Z",
+      "side": 1,
+      "message": "nit: id of the slice to check parents of.",
+      "range": {
+        "startLine": 18,
+        "startChar": 29,
+        "endLine": 18,
+        "endChar": 37
+      },
+      "revId": "992ee08462a9401c3f0d8fe12f845618468e6c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484d9a3b_f4ef3d93",
+        "filename": "src/trace_processor/stdlib/common/parent_slice.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T18:28:07Z",
+      "side": 1,
+      "message": "Name of potential ancestor_slice",
+      "range": {
+        "startLine": 19,
+        "startChar": 28,
+        "endLine": 19,
+        "endChar": 59
+      },
+      "revId": "992ee08462a9401c3f0d8fe12f845618468e6c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d58f151d_f486b3db",
+        "filename": "src/trace_processor/util/sql_modules.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T18:28:07Z",
+      "side": 1,
+      "message": "Why move?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "992ee08462a9401c3f0d8fe12f845618468e6c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f50624_506f58bb",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T18:28:07Z",
+      "side": 1,
+      "message": "Soooooooo you said you\u0027d add some comments here? 😊",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 72
+      },
+      "revId": "992ee08462a9401c3f0d8fe12f845618468e6c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de18dc63_e35a0bac",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T18:28:07Z",
+      "side": 1,
+      "message": "Hmmmmmmmmmm super not a fan of this. Every function should have an error count and return it. Globals make debugging impossible and Python is already a bad language for this.",
+      "range": {
+        "startLine": 264,
+        "startChar": 11,
+        "endLine": 265,
+        "endChar": 15
+      },
+      "revId": "992ee08462a9401c3f0d8fe12f845618468e6c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908db961_e70279ee",
+        "filename": "tools/gen_stdlib_docs.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T18:28:07Z",
+      "side": 1,
+      "message": "gen_stdlib_docs_json should be the name of this file. Also it would have been really cool if we were able to reuse this work in check_sql_modules rather than having regexes in both places. I don\u0027t think it\u0027s easy to do that tho but if possible I would look into it.",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "992ee08462a9401c3f0d8fe12f845618468e6c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
