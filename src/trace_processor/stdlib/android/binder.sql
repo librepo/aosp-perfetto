@@ -12,7 +12,6 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
---
 
 -- Count Binder transactions per process.
 --
@@ -23,14 +22,15 @@
 --
 CREATE VIEW android_binder_metrics_by_process AS
 SELECT
-  process.name AS process_name,
-  process.pid AS pid,
+  PROCESS.name AS process_name,
+  PROCESS.pid AS pid,
   slice.name AS slice_name,
   COUNT(*) AS event_count
-FROM slice
-INNER JOIN thread_track ON slice.track_id = thread_track.id
-INNER JOIN thread ON thread.utid = thread_track.utid
-INNER JOIN process ON thread.upid = process.upid
+FROM
+  slice
+  INNER JOIN thread_track ON slice.track_id = thread_track.id
+  INNER JOIN thread ON thread.utid = thread_track.utid
+  INNER JOIN PROCESS ON thread.upid = PROCESS.upid
 WHERE
   slice.name GLOB 'binder*'
 GROUP BY
