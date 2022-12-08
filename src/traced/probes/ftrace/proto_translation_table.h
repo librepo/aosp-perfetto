@@ -92,11 +92,13 @@ class ProtoTranslationTable {
   // before std:move'ing them into the ProtoTranslationTable.
   static std::unique_ptr<ProtoTranslationTable> Create(
       const FtraceProcfs* ftrace_procfs,
+      const FtraceProcfs* hyp_procfs,
       std::vector<Event> events,
       std::vector<Field> common_fields);
   virtual ~ProtoTranslationTable();
 
   ProtoTranslationTable(const FtraceProcfs* ftrace_procfs,
+                        const FtraceProcfs* hyp_procfs,
                         const std::vector<Event>& events,
                         std::vector<Field> common_fields,
                         FtracePageHeaderSpec ftrace_page_header_spec,
@@ -181,6 +183,7 @@ class ProtoTranslationTable {
                                    Event& event);
 
   const FtraceProcfs* ftrace_procfs_;
+  const FtraceProcfs* hyp_procfs_;
   std::deque<Event> events_;
   size_t largest_id_;
   std::map<GroupAndName, const Event*> group_and_name_to_event_;
