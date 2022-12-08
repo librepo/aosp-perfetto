@@ -410,11 +410,25 @@ ProtoTranslationTable::DefaultPageHeaderSpecForTesting() {
 // static
 std::unique_ptr<ProtoTranslationTable> ProtoTranslationTable::Create(
     const FtraceProcfs* ftrace_procfs,
+    const FtraceProcfs* hyp_procfs,
     std::vector<Event> events,
     std::vector<Field> common_fields) {
   bool common_fields_processed = false;
   uint16_t common_fields_end = 0;
 
+  // Not s ure why common_fields is passed to the Create, since it doesn't seem
+  // to be used in the ftrace_controller. However we want hyp events to be as
+  // close to regular ftrace events as possible, so we simulate the handling of
+  // common_fields.
+  // TODO(ioffe): do we need it?
+  bool hyp_common_fields_processed = false;
+  uint16_t hyp_common_fields_end = 0;
+  std::vector<Field> hyp_common_fields;
+
+  // Although /sys/kernel/tracing/hyp doesn't have a header_page yet, it
+  // actually follows the same format as regular ftrace, so we can just re-use
+  // the page_header.
+  // TODO(ioffe): but we should add /sys/kernel/tracing/hyp/events/header_page
   std::string page_header = ftrace_procfs->ReadPageHeaderFormat();
   bool ftrace_header_parsed = false;
   FtracePageHeaderSpec header_spec{};
@@ -440,8 +454,14 @@ std::unique_ptr<ProtoTranslationTable> ProtoTranslationTable::Create(
     PERFETTO_DCHECK(event.proto_field_id);
     PERFETTO_DCHECK(!event.ftrace_event_id);
 
-    std::string contents =
-        ftrace_procfs->ReadEventFormat(event.group, event.name);
+    bool hyp_event = strcmp(event.group, "hyp") == 0;
+    // TODO(ioffe): here we need to delegate to hyp_procfs for hyp events.
+    std::string contents;
+    if (hyp_event) {
+      hyp_procfs->ReadEventFormat(event.group, event.name);
+    } else {
+      ftrace_procfs->ReadEventFormat(event.group, event.name);
+    }
     FtraceEvent ftrace_event;
     if (contents.empty() || !ParseFtraceEvent(contents, &ftrace_event)) {
       if (!strcmp(event.group, "ftrace") && !strcmp(event.name, "print")) {
@@ -476,16 +496,27 @@ std::unique_ptr<ProtoTranslationTable> ProtoTranslationTable::Create(
 
     event.ftrace_event_id = ftrace_event.id;
 
-    if (!common_fields_processed) {
+    // TODO(ioffe): here we also need to handle hyp ftrace common fields
+    if (!common_fields_processed && !hyp_event) {
       common_fields_end =
           MergeFields(ftrace_event.common_fields, &common_fields, event.name);
       common_fields_processed = true;
     }
 
+    if (!hyp_common_fields_processed && hyp_event) {
+      hyp_common_fields_end = MergeFields(ftrace_event.common_fields,
+                                          &hyp_common_fields, event.name);
+      hyp_common_fields_processed = true;
+    }
+
     uint16_t fields_end =
         MergeFields(ftrace_event.fields, &event.fields, event.name);
 
-    event.size = std::max<uint16_t>(fields_end, common_fields_end);
+    if (hyp_event) {
+      event.size = std::max<uint16_t>(fields_end, common_fields_end);
+    } else {
+      event.size = std::max<uint16_t>(fields_end, hyp_common_fields_end);
+    }
   }
 
   events.erase(std::remove_if(events.begin(), events.end(),
@@ -503,19 +534,21 @@ std::unique_ptr<ProtoTranslationTable> ProtoTranslationTable::Create(
   PrintkMap printk_formats = ParsePrintkFormats(text);
 
   auto table = std::unique_ptr<ProtoTranslationTable>(new ProtoTranslationTable(
-      ftrace_procfs, events, std::move(common_fields), header_spec,
+      ftrace_procfs, hyp_procfs, events, std::move(common_fields), header_spec,
       compact_sched, std::move(printk_formats)));
   return table;
 }
 
 ProtoTranslationTable::ProtoTranslationTable(
     const FtraceProcfs* ftrace_procfs,
+    const FtraceProcfs* hyp_procfs,
     const std::vector<Event>& events,
     std::vector<Field> common_fields,
     FtracePageHeaderSpec ftrace_page_header_spec,
     CompactSchedEventFormat compact_sched_format,
     PrintkMap printk_formats)
     : ftrace_procfs_(ftrace_procfs),
+      hyp_procfs_(hyp_procfs),
       events_(BuildEventsDeque(events)),
       largest_id_(events_.size() - 1),
       common_fields_(std::move(common_fields)),
@@ -532,13 +565,26 @@ ProtoTranslationTable::ProtoTranslationTable(
 
 const Event* ProtoTranslationTable::GetOrCreateEvent(
     const GroupAndName& group_and_name) {
+  PERFETTO_DLOG("GetOrCreateEvent: group = %s name = %s",
+                group_and_name.group().c_str(), group_and_name.name().c_str());
   const Event* event = GetEvent(group_and_name);
   if (event)
     return event;
+  bool is_hyp = group_and_name.group() == "hyp";
+
+  PERFETTO_DLOG("GetOrCreateEvent: is_hyp = %d", is_hyp);
+
   // The ftrace event does not already exist so a new one will be created
   // by parsing the format file.
-  std::string contents = ftrace_procfs_->ReadEventFormat(group_and_name.group(),
-                                                         group_and_name.name());
+  std::string contents;
+  if (is_hyp) {
+    contents = hyp_procfs_->ReadEventFormat(group_and_name.group(),
+                                            group_and_name.name());
+  } else {
+    contents = ftrace_procfs_->ReadEventFormat(group_and_name.group(),
+                                               group_and_name.name());
+  }
+  PERFETTO_DLOG("GetOrCreateEvent: contents = %s", contents.c_str());
   if (contents.empty())
     return nullptr;
   FtraceEvent ftrace_event = {};

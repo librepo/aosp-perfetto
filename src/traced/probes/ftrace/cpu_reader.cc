@@ -164,12 +164,14 @@ CpuReader::CpuReader(size_t cpu,
                      const ProtoTranslationTable* table,
                      LazyKernelSymbolizer* symbolizer,
                      const FtraceClockSnapshot* ftrace_clock_snapshot,
-                     base::ScopedFile trace_fd)
+                     base::ScopedFile trace_fd,
+                     const std::string& pipe_path)
     : cpu_(cpu),
       table_(table),
       symbolizer_(symbolizer),
       ftrace_clock_snapshot_(ftrace_clock_snapshot),
-      trace_fd_(std::move(trace_fd)) {
+      trace_fd_(std::move(trace_fd)),
+      pipe_path_(pipe_path) {
   PERFETTO_CHECK(trace_fd_);
   PERFETTO_CHECK(SetBlocking(*trace_fd_, false));
 }
@@ -181,6 +183,7 @@ size_t CpuReader::ReadCycle(
     size_t parsing_buf_size_pages,
     size_t max_pages,
     const std::set<FtraceDataSource*>& started_data_sources) {
+  PERFETTO_DLOG("CpuReader::ReadCycle started pipe = %s", pipe_path_.c_str());
   PERFETTO_DCHECK(max_pages > 0 && parsing_buf_size_pages > 0);
   metatrace::ScopedEvent evt(metatrace::TAG_FTRACE,
                              metatrace::FTRACE_CPU_READ_CYCLE);
@@ -217,6 +220,8 @@ size_t CpuReader::ReadAndProcessBatch(
     size_t max_pages,
     bool first_batch_in_cycle,
     const std::set<FtraceDataSource*>& started_data_sources) {
+  PERFETTO_DLOG("CpuReader::ReadAndProcessBatch started pipe = %s",
+                pipe_path_.c_str());
   size_t pages_read = 0;
   {
     metatrace::ScopedEvent evt(metatrace::TAG_FTRACE,
@@ -303,7 +308,8 @@ size_t CpuReader::ReadAndProcessBatch(
       const uint8_t* curr_page =
           parsing_buf + (first_bad_page_idx * base::kPageSize);
       LogInvalidPage(curr_page, base::kPageSize);
-      PERFETTO_FATAL("Failed to parse ftrace page");
+      PERFETTO_FATAL("Failed to parse ftrace page pipe = %s",
+                     pipe_path_.c_str());
     }
   }
 
@@ -322,6 +328,7 @@ size_t CpuReader::ProcessPagesForDataSource(
     LazyKernelSymbolizer* symbolizer,
     const FtraceClockSnapshot* ftrace_clock_snapshot,
     protos::pbzero::FtraceClock ftrace_clock) {
+  PERFETTO_DLOG("CpuReader::ProcessPagesForDataSource started");
   // Allocate the buffer for compact scheduler events (which will be unused if
   // the compact option isn't enabled).
   CompactSchedBuffer compact_sched;
@@ -332,6 +339,10 @@ size_t CpuReader::ProcessPagesForDataSource(
 
   // This function is called after the contents of a FtraceBundle are written.
   auto finalize_cur_packet = [&] {
+    PERFETTO_DLOG(
+        "CpuReader::ProcessPagesForDataSource finalize_cur_packet called, "
+        "symbolize_ksyms = %d",
+        ds_config->symbolize_ksyms);
     PERFETTO_DCHECK(packet);
     if (compact_sched_enabled)
       compact_sched.WriteAndReset(bundle);
@@ -398,6 +409,10 @@ size_t CpuReader::ProcessPagesForDataSource(
   };  // finalize_cur_packet().
 
   auto start_new_packet = [&](bool lost_events) {
+    PERFETTO_DLOG(
+        "CpuReader::ProcessPagesForDataSource start_new_packet called "
+        "lost_events = %d",
+        lost_events);
     if (packet)
       finalize_cur_packet();
     packet = trace_writer->NewTracePacket();
@@ -431,6 +446,24 @@ size_t CpuReader::ProcessPagesForDataSource(
     if (!page_header.has_value() || page_header->size == 0 ||
         parse_pos >= curr_page_end ||
         parse_pos + page_header->size > curr_page_end) {
+      PERFETTO_DLOG(
+          "CpuReader::ProcessPagesForDataSource early break! "
+          "page_header.has_value() = %d",
+          page_header.has_value());
+      if (page_header.has_value()) {
+        PERFETTO_DLOG(
+            "CpuReader::ProcessPagesForDataSource early break! "
+            "page_header->size = %zu",
+            page_header->size);
+        PERFETTO_DLOG(
+            "CpuReader::ProcessPagesForDataSource early break! parse_pos = %p "
+            "curr_page_end = %p",
+            parse_pos, curr_page_end);
+        PERFETTO_DLOG(
+            "CpuReader::ProcessPagesForDataSource early break! parse_pos + "
+            "page_header->size = %p curr_page_end = %p",
+            parse_pos + page_header->size, curr_page_end);
+      }
       break;
     }
 
@@ -454,6 +487,10 @@ size_t CpuReader::ProcessPagesForDataSource(
                          &compact_sched, bundle, metadata);
 
     if (evt_size != page_header->size) {
+      PERFETTO_DLOG(
+          "CpuReader::ProcessPagesForDataSource after ParsePagePayload break! "
+          "evt_size = %zu page_header->size = %zu",
+          evt_size, page_header->size);
       break;
     }
   }
@@ -479,6 +516,8 @@ size_t CpuReader::ProcessPagesForDataSource(
 base::Optional<CpuReader::PageHeader> CpuReader::ParsePageHeader(
     const uint8_t** ptr,
     uint16_t page_header_size_len) {
+  PERFETTO_DLOG("CpuReader::ParsePageHeader ptr = %p page_header_size_len = %u",
+                ptr, page_header_size_len);
   // Mask for the data length portion of the |commit| field. Note that the
   // kernel implementation never explicitly defines the boundary (beyond using
   // bits 30 and 31 as flags), but 27 bits are mentioned as sufficient in the
@@ -491,16 +530,25 @@ base::Optional<CpuReader::PageHeader> CpuReader::ParsePageHeader(
   const uint8_t* end_of_page = *ptr + base::kPageSize;
   PageHeader page_header;
   if (!CpuReader::ReadAndAdvance<uint64_t>(ptr, end_of_page,
-                                           &page_header.timestamp))
+                                           &page_header.timestamp)) {
+    PERFETTO_DLOG(
+        "CpuReader::ParsePageHeader failed to read page header timestamp ptr = "
+        "%p",
+        ptr);
     return base::nullopt;
+  }
 
   uint32_t size_and_flags;
 
   // On little endian, we can just read a uint32_t and reject the rest of the
   // number later.
   if (!CpuReader::ReadAndAdvance<uint32_t>(
-          ptr, end_of_page, base::AssumeLittleEndian(&size_and_flags)))
+          ptr, end_of_page, base::AssumeLittleEndian(&size_and_flags))) {
+    PERFETTO_DLOG(
+        "CpuReader::ParsePageHeader failed to read size_and_flags ptr = %p",
+        ptr);
     return base::nullopt;
+  }
 
   page_header.size = size_and_flags & kDataSizeMask;
   page_header.lost_events = bool(size_and_flags & kMissedEventsFlag);
@@ -526,6 +574,7 @@ size_t CpuReader::ParsePagePayload(const uint8_t* start_of_payload,
                                    CompactSchedBuffer* compact_sched_buffer,
                                    FtraceEventBundle* bundle,
                                    FtraceMetadata* metadata) {
+  PERFETTO_DLOG("CpuReader::ParsePagePayload started!");
   const uint8_t* ptr = start_of_payload;
   const uint8_t* const end = ptr + page_header->size;
 
@@ -533,13 +582,17 @@ size_t CpuReader::ParsePagePayload(const uint8_t* start_of_payload,
 
   while (ptr < end) {
     EventHeader event_header;
-    if (!ReadAndAdvance(&ptr, end, &event_header))
+    if (!ReadAndAdvance(&ptr, end, &event_header)) {
+      PERFETTO_DLOG("CpuReader::ParsePagePayload failed ReadAndAdvance ptr: %p",
+                    ptr);
       return 0;
+    }
 
     timestamp += event_header.time_delta;
 
     switch (event_header.type_or_length) {
       case kTypePadding: {
+        PERFETTO_DLOG("CpuReader::ParsePagePayload parsing padding");
         // Left over page padding or discarded event.
         if (event_header.time_delta == 0) {
           // Not clear what the correct behaviour is in this case.
@@ -547,37 +600,56 @@ size_t CpuReader::ParsePagePayload(const uint8_t* start_of_payload,
           return 0;
         }
         uint32_t length = 0;
-        if (!ReadAndAdvance<uint32_t>(&ptr, end, &length))
+        if (!ReadAndAdvance<uint32_t>(&ptr, end, &length)) {
+          PERFETTO_DLOG(
+              "CpuReader::ParsePagePayload failed to read length ptr: %p", ptr);
           return 0;
+        }
         // length includes itself (4 bytes)
-        if (length < 4)
+        if (length < 4) {
+          PERFETTO_DLOG("CpuReader::ParsePagePayload length %d < 4",
+                        (int)length);
           return 0;
+        }
         ptr += length - 4;
         break;
       }
       case kTypeTimeExtend: {
+        PERFETTO_DLOG("CpuReader::ParsePagePayload parsing time extend");
         // Extend the time delta.
         uint32_t time_delta_ext = 0;
-        if (!ReadAndAdvance<uint32_t>(&ptr, end, &time_delta_ext))
+        if (!ReadAndAdvance<uint32_t>(&ptr, end, &time_delta_ext)) {
+          PERFETTO_DLOG(
+              "CpuReader::ParsePagePayload failed to read time_delta_ext ptr: "
+              "%p",
+              ptr);
           return 0;
+        }
         timestamp += (static_cast<uint64_t>(time_delta_ext)) << 27;
         break;
       }
       case kTypeTimeStamp: {
+        PERFETTO_DLOG("CpuReader::ParsePagePayload parsing timestamp");
         // Absolute timestamp. This was historically partially implemented, but
         // not written. Kernels 4.17+ reimplemented this record, changing its
         // size in the process. We assume the newer layout. Parsed the same as
         // kTypeTimeExtend, except that the timestamp is interpreted as an
         // absolute, instead of a delta on top of the previous state.
         uint32_t time_delta_ext = 0;
-        if (!ReadAndAdvance<uint32_t>(&ptr, end, &time_delta_ext))
+        if (!ReadAndAdvance<uint32_t>(&ptr, end, &time_delta_ext)) {
+          PERFETTO_DLOG(
+              "CpuReader::ParsePagePayload failed to read time_delta_ext ptr: "
+              "%p",
+              ptr);
           return 0;
+        }
         timestamp = event_header.time_delta +
                     (static_cast<uint64_t>(time_delta_ext) << 27);
         break;
       }
       // Data record:
       default: {
+        PERFETTO_DLOG("CpuReader::ParsePagePayload parsing data record");
         PERFETTO_CHECK(event_header.type_or_length <= kTypeDataTypeLengthMax);
         // type_or_length is <=28 so it represents the length of a data
         // record. if == 0, this is an extended record and the size of the
@@ -585,7 +657,12 @@ size_t CpuReader::ParsePagePayload(const uint8_t* start_of_payload,
         // Kernel's include/linux/ring_buffer.h
         uint32_t event_size = 0;
         if (event_header.type_or_length == 0) {
+          PERFETTO_DLOG(
+              "CpuReader::ParsePagePayload event_header.type_or_length == 0");
           if (!ReadAndAdvance<uint32_t>(&ptr, end, &event_size)) {
+            PERFETTO_DLOG(
+                "CpuReader::ParsePagePayload failed to read event_size ptr: %p",
+                ptr);
             return 0;
           }
           // Size includes the size field itself. Special case for invalid
@@ -596,25 +673,42 @@ size_t CpuReader::ParsePagePayload(const uint8_t* start_of_payload,
           if (PERFETTO_UNLIKELY(event_size == 0 &&
                                 event_header.time_delta == 0 &&
                                 ZeroPaddedPageTail(ptr, end))) {
+            PERFETTO_DLOG(
+                "CpuReader::ParsePagePayload special case for b/204564312.");
             return static_cast<size_t>(page_header->size);
           } else if (PERFETTO_UNLIKELY(event_size < 4)) {
+            PERFETTO_DLOG("CpuReader::ParsePagePayload event_size: %d < 4",
+                          (int)event_size);
             return 0;
           }
           event_size -= 4;
         } else {
           event_size = 4 * event_header.type_or_length;
         }
+        PERFETTO_DLOG("CpuReader::ParsePagePayload next event_size = %u",
+                      event_size);
         const uint8_t* start = ptr;
         const uint8_t* next = ptr + event_size;
 
-        if (next > end)
+        if (next > end) {
+          PERFETTO_DLOG("CpuReader::ParsePagePayload next (%p) > end (%p)",
+                        next, end);
           return 0;
+        }
 
         uint16_t ftrace_event_id;
-        if (!ReadAndAdvance<uint16_t>(&ptr, end, &ftrace_event_id))
+        if (!ReadAndAdvance<uint16_t>(&ptr, end, &ftrace_event_id)) {
+          PERFETTO_DLOG(
+              "CpuReader::ParsePagePayload failed to read ftrace_event_id ptr: "
+              "%p",
+              ptr);
           return 0;
+        }
 
         if (ds_config->event_filter.IsEventEnabled(ftrace_event_id)) {
+          PERFETTO_DLOG(
+              "CpuReader::ParsePagePayload ftrace_event_id %u is enabled",
+              ftrace_event_id);
           // Special-cased handling of some scheduler events when compact format
           // is enabled.
           bool compact_sched_enabled = ds_config->compact_sched.enabled;
@@ -659,6 +753,9 @@ size_t CpuReader::ParsePagePayload(const uint8_t* start_of_payload,
             event->set_timestamp(timestamp);
             if (!ParseEvent(ftrace_event_id, start, next, table, ds_config,
                             event, metadata))
+              PERFETTO_DLOG(
+                  "CpuReader::ParsePagePayload failed to parse ftrace event %d",
+                  ftrace_event_id);
               return 0;
           }
         }
