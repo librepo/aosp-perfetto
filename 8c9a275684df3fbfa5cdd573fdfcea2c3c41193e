@@ -34,6 +34,24 @@
       "parentUuid": "fc2d1613_a390ff71",
       "revId": "8c9a275684df3fbfa5cdd573fdfcea2c3c41193e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b115cd59_faeae912",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-08T19:40:42Z",
+      "side": 1,
+      "message": "It might not necessarily be the colour in the strictest sense — we can use bold font and/or adding some explicit \"Pivot\" / \"Aggregation\" text.",
+      "parentUuid": "5730751d_d58531a7",
+      "revId": "8c9a275684df3fbfa5cdd573fdfcea2c3c41193e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
