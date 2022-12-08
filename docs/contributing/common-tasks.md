@@ -14,6 +14,27 @@ The checklists below show how to achieve some common tasks in the codebase.
 
 Here is an [example change](https://android-review.googlesource.com/c/platform/external/perfetto/+/1290645) which added the `ion/ion_stat` event.
 
+## Contribute to SQL standard library
+
+1. Add or edit an SQL file inside `perfetto/src/trace_processor/stdlib/`.
+2. For a new file inside an existing module add the file to the corresponding `BUILD.gn`.
+3. For a new module (subdirectory of `/stdlib/`), module name (directory name) has to be added to the list in `/stdlib/BUILD.gn`.
+
+Files inside the standard library have to be formatted in a very specific way, as its structure is used to generate documentation. There are presubmit checks, but they are not infallible. 
+
+- Running the file cannot generate any data. There can be only `CREATE_FUNCTION` or `CREATE TABLE/VIEW` inside. 
+- The name of each table/view/function needs to start with `{module_name}_` or `{internal_}`. Views/tables are supposed to be `[a-z_]`, while functions are `[A-Z_]`. Internal objects are not supposed to be used for `IMPORT`.
+  - The only exception is `common` module. The name of functions/views/tables inside shouldn't be prefixed with `common_`, as they are supposed to be module agnostic and widely used. 
+- Each non internal object has to follow a specific documentation schema. The schema is a comment directly over the SQL which creates it, without empty lines. Any text is going to be parsed as markdown, so usage of markdown functionality (code, links, lists) is encouraged. Whitespaces in anything apart from descriptions are ignored, so comments can be formatted neatly. If the line with description exceeds 80 chars, description can be continued in following lines.
+  - Table/view: each has to have object description and list of columns. 
+    - Description is any text over columns. 
+    - For each column there has to be a comment line `-- @col {col name} {col description}`.
+  - Functions: each has to have a function description, list of arguments (names, types, description) and description of return value in this order.
+    - Function description is any text over arguments.
+    - For each argument there has to be a comment line `-- @arg {arg name} {arg type} {arg description}`. Arg name should follow `[a-z_]*`, arg type has to be exactly the same as specified in the function, so `[A-Z]*`. 
+    - Return comment is `-- @ret {return type} {return description}`. Return type should be exactly the same as specified in the function, so `[A-Z]*`.
+
+
 ## {#new-metric} Add a new trace-based metric
 
 1. Create the proto file containing the metric in the [protos/perfetto/metrics](/protos/perfetto/metrics) folder. The appropriate` BUILD.gn` file should be updated as well.
