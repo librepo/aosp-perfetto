@@ -262,6 +262,9 @@ class FtraceParser {
   void ParseTrustyIpcTx(uint32_t pid, int64_t ts, protozero::ConstBytes);
   void ParseTrustyIpcRx(uint32_t pid, int64_t ts, protozero::ConstBytes);
   void ParseTrustyEnqueueNop(uint32_t pid, int64_t ts, protozero::ConstBytes);
+  void ParseMaliKcpuCqsSet(uint32_t pid, int64_t ts);
+  void ParseMaliKcpuCqsWaitStart(uint32_t pid, int64_t ts);
+  void ParseMaliKcpuCqsWaitEnd(uint32_t pid, int64_t ts);
 
   TraceProcessorContext* context_;
   RssStatTracker rss_stat_tracker_;
@@ -270,6 +273,9 @@ class FtraceParser {
 
   const StringId sched_wakeup_name_id_;
   const StringId sched_waking_name_id_;
+  const StringId mali_KCPU_CQS_SET_id_;
+  const StringId mali_KCPU_CQS_WAIT_START_id_;
+  const StringId mali_KCPU_CQS_WAIT_END_id_;
   const StringId cpu_id_;
   const StringId cpu_freq_name_id_;
   const StringId gpu_freq_name_id_;

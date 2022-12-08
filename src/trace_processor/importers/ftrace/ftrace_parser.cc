@@ -221,6 +221,9 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       iostat_tracker_(context),
       sched_wakeup_name_id_(context->storage->InternString("sched_wakeup")),
       sched_waking_name_id_(context->storage->InternString("sched_waking")),
+      mali_KCPU_CQS_SET_id_(context->storage->InternString("mali_KCPU_CQS_SET")),
+      mali_KCPU_CQS_WAIT_START_id_(context->storage->InternString("mali_KCPU_CQS_WAIT_START")),
+      mali_KCPU_CQS_WAIT_END_id_(context->storage->InternString("mali_KCPU_CQS_WAIT_END")),
       cpu_id_(context->storage->InternString("cpu")),
       cpu_freq_name_id_(context->storage->InternString("cpufreq")),
       gpu_freq_name_id_(context->storage->InternString("gpufreq")),
@@ -987,6 +990,19 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         ParseTrustyEnqueueNop(pid, ts, fld_bytes);
         break;
       }
+      case FtraceEvent::kMaliMaliKCPUCQSSETFieldNumber: {
+        ParseMaliKcpuCqsSet(pid, ts);
+        break;
+      }
+      case FtraceEvent::kMaliMaliKCPUCQSWAITSTARTFieldNumber: {
+        ParseMaliKcpuCqsWaitStart(pid, ts);
+        break;
+      }
+      case FtraceEvent::kMaliMaliKCPUCQSWAITENDFieldNumber: {
+        ParseMaliKcpuCqsWaitEnd(pid, ts);
+        break;
+      }
+
       default:
         break;
     }
@@ -2578,6 +2594,24 @@ void FtraceParser::ParseTrustyIrq(uint32_t pid,
 
   context_->slice_tracker->Scoped(timestamp, track, trusty_category_id_,
                                   name_generic, 0);
+}
+
+void FtraceParser::ParseMaliKcpuCqsSet(uint32_t pid, int64_t timestamp) {
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  context_->slice_tracker->Scoped(timestamp, track_id, mali_KCPU_CQS_SET_id_, kNullStringId, 0);
+}
+
+void FtraceParser::ParseMaliKcpuCqsWaitStart(uint32_t pid, int64_t timestamp) {
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  context_->slice_tracker->Begin(timestamp, track_id, mali_KCPU_CQS_SET_id_, kNullStringId);
+}
+
+void FtraceParser::ParseMaliKcpuCqsWaitEnd(uint32_t pid, int64_t timestamp) {
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  context_->slice_tracker->End(timestamp, track_id, mali_KCPU_CQS_SET_id_, kNullStringId);
 }
 
 void FtraceParser::ParseTrustyIpcHandleEvent(uint32_t pid,
