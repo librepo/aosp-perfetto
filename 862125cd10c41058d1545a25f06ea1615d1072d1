@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a47bc3_26eeb769",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T19:20:24Z",
+      "side": 1,
+      "message": "Can we put this in a separate change after people chime in on the thread? You can commit your change regardless tbh given there is already inconsistency everywhere.",
+      "range": {
+        "startLine": 45,
+        "startChar": 25,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd2828d_91a72773",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T19:20:24Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 23,
+        "startChar": 187,
+        "endLine": 23,
+        "endChar": 188
+      },
+      "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7acbe7b2_e8c1f280",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T19:20:24Z",
+      "side": 1,
+      "message": "must be",
+      "range": {
+        "startLine": 26,
+        "startChar": 107,
+        "endLine": 26,
+        "endChar": 125
+      },
+      "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f25174fe_44f8f4df",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T19:20:24Z",
+      "side": 1,
+      "message": "When a module is imported (using the `IMPORT` function), objects prefixed with `internal` should not be used.",
+      "range": {
+        "startLine": 26,
+        "startChar": 166,
+        "endLine": 26,
+        "endChar": 177
+      },
+      "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39513673_f2de74bd",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T19:20:24Z",
+      "side": 1,
+      "message": "should not",
+      "range": {
+        "startLine": 27,
+        "startChar": 85,
+        "endLine": 27,
+        "endChar": 94
+      },
+      "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a320449d_c6c3e2b2",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T19:20:24Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 27,
+        "startChar": 25,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4eed15b_493fd5db",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T19:20:24Z",
+      "side": 1,
+      "message": "be prefixed with an SQL commnet follwoing a particular documentation schema (e.g. similar to javadoc)",
+      "range": {
+        "startLine": 28,
+        "startChar": 34,
+        "endLine": 28,
+        "endChar": 72
+      },
+      "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97d8834_6839fd27",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T19:20:24Z",
+      "side": 1,
+      "message": "Every",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 6
+      },
+      "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdeba067_62036d55",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T19:20:24Z",
+      "side": 1,
+      "message": "This is really great but we should also have an example of this. Also I wonder if we should split this into it\u0027s own \"codelab\" on adding an SQLite module. I was planning on adding one for events and since you are already writing in a style which matches that, I think it would be good.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
