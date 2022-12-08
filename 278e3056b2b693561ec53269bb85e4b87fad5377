@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9cd3873_9b20a9a0",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-12-08T02:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77fd8b88_62942f9a",
+      "range": {
+        "startLine": 480,
+        "startChar": 44,
+        "endLine": 481,
+        "endChar": 48
+      },
+      "revId": "278e3056b2b693561ec53269bb85e4b87fad5377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6e5e338_b019392b",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-12-08T02:28:20Z",
       "side": 1,
       "message": "nit: can this not be interned in the constructor",
+      "range": {
+        "startLine": 483,
+        "startChar": 51,
+        "endLine": 484,
+        "endChar": 48
+      },
+      "revId": "278e3056b2b693561ec53269bb85e4b87fad5377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db86cf7_087e4ac5",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2022-12-08T02:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6e5e338_b019392b",
       "range": {
         "startLine": 483,
         "startChar": 51,
