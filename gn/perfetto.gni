@@ -125,7 +125,7 @@ start_daemons_for_testing = !perfetto_build_with_android
 # at the build-system level. This allows to opt-in into the various services
 # and tools.
 
-perfetto_force_dlog_default = ""
+perfetto_force_dlog_default = "on"
 if (build_with_chromium) {
   perfetto_force_dlog_default = "off"
 }

@@ -164,12 +164,14 @@ CpuReader::CpuReader(size_t cpu,
                      const ProtoTranslationTable* table,
                      LazyKernelSymbolizer* symbolizer,
                      const FtraceClockSnapshot* ftrace_clock_snapshot,
-                     base::ScopedFile trace_fd)
+                     base::ScopedFile trace_fd,
+                     const std::string& pipe_path)
     : cpu_(cpu),
       table_(table),
       symbolizer_(symbolizer),
       ftrace_clock_snapshot_(ftrace_clock_snapshot),
-      trace_fd_(std::move(trace_fd)) {
+      trace_fd_(std::move(trace_fd)),
+      pipe_path_(pipe_path) {
   PERFETTO_CHECK(trace_fd_);
   PERFETTO_CHECK(SetBlocking(*trace_fd_, false));
 }
@@ -303,7 +305,8 @@ size_t CpuReader::ReadAndProcessBatch(
       const uint8_t* curr_page =
           parsing_buf + (first_bad_page_idx * base::kPageSize);
       LogInvalidPage(curr_page, base::kPageSize);
-      PERFETTO_FATAL("Failed to parse ftrace page");
+      PERFETTO_FATAL("Failed to parse ftrace page pipe = %s",
+                     pipe_path_.c_str());
     }
   }
 
