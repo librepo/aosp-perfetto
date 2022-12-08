@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "84826f38_b9305a46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-12-08T01:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "613170dc_22302408",
+      "range": {
+        "startLine": 11,
+        "startChar": 72,
+        "endLine": 11,
+        "endChar": 74
+      },
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "39782447_309e41a8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd950869_1ac059df",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-12-08T01:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1c8f811_3cbd8a9c",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 24
+      },
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5a5b053_a559ac13",
@@ -83,6 +131,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9a2850d_54a50609",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-12-08T01:53:32Z",
+      "side": 1,
+      "message": "1. I think I should add the check in EnableTraceBuffer. However I am not sure if ftrace actually does anything if we write 1 to tracing_on while the it is already 1.\n2. It only happens while other applications try to access ftrace while perfetto is running. I think it would not be worthy to do at this point since we are going to use separated instance, and also it would be many edge cases since perfetto can use event tracing and function_graph, and even more in the future.",
+      "parentUuid": "a5a5b053_a559ac13",
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd4e51d3_723c0de3",
         "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
         "patchSetId": 3
@@ -94,6 +160,30 @@
       "writtenOn": "2022-12-07T08:41:47Z",
       "side": 1,
       "message": "base::StripSuffix().",
+      "range": {
+        "startLine": 443,
+        "startChar": 0,
+        "endLine": 444,
+        "endChar": 27
+      },
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3dd4ee6_97fc94b2",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-12-08T01:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd4e51d3_723c0de3",
       "range": {
         "startLine": 443,
         "startChar": 0,
@@ -127,6 +217,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "343114c4_47fbfb31",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-12-08T01:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94b0864a_ecf9dabf",
+      "range": {
+        "startLine": 450,
+        "startChar": 9,
+        "endLine": 450,
+        "endChar": 51
+      },
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b0b2135_825f5598",
@@ -140,6 +254,30 @@
       "writtenOn": "2022-12-07T08:41:47Z",
       "side": 1,
       "message": "nit: \"Enable\" and \"On\" are redundant. The comment says that it\u0027s controlling the on or off of the trace buffer. Maybe EnableTraceBuffer()/DisableTraceBuffer(), or SetTracingEnabled(bool enabled).",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 25
+      },
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7d900b2_c0f5d153",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-12-08T01:53:32Z",
+      "side": 1,
+      "message": "Done, my first thought was these functions set up `tracing_on` so it should be named as Enable/DisableTracingOn, but using Enable/DisableTraceBuffer should be more clear to other developers.",
+      "parentUuid": "8b0b2135_825f5598",
       "range": {
         "startLine": 135,
         "startChar": 7,
@@ -173,6 +311,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05bf463b_e2dd631b",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-12-08T01:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f27fe739_340bad64",
+      "range": {
+        "startLine": 141,
+        "startChar": 7,
+        "endLine": 141,
+        "endChar": 14
+      },
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa770407_e1d04889",
@@ -186,6 +348,24 @@
       "writtenOn": "2022-12-07T08:41:47Z",
       "side": 1,
       "message": "Here we separate the ideas\n- trace buffer enabled (as seen in tracing_on)\n- tracing available (from events/enable and current_tracer) that tracefs is currently unused by non-perfetto.\n\nWe should add comment in this header to make distinction explicit.",
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba4f25ae_4cedb9fa",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-12-08T01:53:32Z",
+      "side": 1,
+      "message": "Done by adding more context for IsTracingAvailable. I feel the current comment for tracing_on related methods are good enough..",
+      "parentUuid": "fa770407_e1d04889",
       "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -236,6 +416,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "554d71f1_b4d6bfc6",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-12-08T01:53:32Z",
+      "side": 1,
+      "message": "Done by adding more context in the comment.",
+      "parentUuid": "eeba9483_bf77ea42",
+      "range": {
+        "startLine": 147,
+        "startChar": 5,
+        "endLine": 147,
+        "endChar": 18
+      },
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e9d8bca_6c9132b0",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-12-08T01:53:32Z",
+      "side": 1,
+      "message": "Done, sorry for the typo",
+      "parentUuid": "76a047fd_a36e511c",
+      "range": {
+        "startLine": 147,
+        "startChar": 22,
+        "endLine": 147,
+        "endChar": 29
+      },
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f3feb99_95d8b022",
@@ -249,6 +477,30 @@
       "writtenOn": "2022-12-07T08:41:47Z",
       "side": 1,
       "message": "saved_tracing_on_ if you are going to use SaveTracingOn() and RestoreTracingOn().",
+      "range": {
+        "startLine": 195,
+        "startChar": 7,
+        "endLine": 195,
+        "endChar": 27
+      },
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9495324e_5b3047f0",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-12-08T01:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f3feb99_95d8b022",
       "range": {
         "startLine": 195,
         "startChar": 7,
