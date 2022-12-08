@@ -122,6 +122,21 @@ SELECT CREATE_FUNCTION(
   '
 );
 
+SELECT CREATE_FUNCTION(
+  'DUR_SUM_FOR_PROCESS_DURING_LAUNCH(launch_id LONG, process_name STRING)',
+  'INT',
+  '
+    SELECT SUM(slice.dur)
+    FROM slice, launches
+    INNER JOIN thread_track ON slice.track_id = thread_track.id
+    INNER JOIN thread USING(utid)
+    INNER JOIN process USING(upid)
+    WHERE launches.id = $launch_id
+      AND process.name = $process_name
+      AND slice.ts BETWEEN launches.ts AND launches.ts_end
+  '
+);
+
 -- Given a launch id and GLOB for a slice name, returns the startup slice proto by
 -- taking the duration between the start of the launch and start of the slice.
 -- If multiple slices match, picks the latest one which started during the launch.

@@ -430,6 +430,11 @@ SELECT
         SELECT 'Unlock running during launch'
         WHERE IS_UNLOCK_RUNNING_DURING_LAUNCH(launches.id)
 
+        SELECT 'AiAi running during launch'
+        WHERE DUR_SUM_FOR_PROCESS_DURING_LAUNCH(launches.id, 'com.google.android.as') > 100e6
+          AND (DUR_SUM_FOR_PROCESS_DURING_LAUNCH(launches.id, 'com.google.android.as') * 100
+            / (launches.ts_end - launches.ts)) > 5
+
       )
     )
   ) AS startup
