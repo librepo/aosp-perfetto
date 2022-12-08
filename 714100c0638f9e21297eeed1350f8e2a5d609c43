@@ -70,6 +70,30 @@
       },
       "revId": "714100c0638f9e21297eeed1350f8e2a5d609c43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "048ba127_c58a3e33",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-12-08T12:11:02Z",
+      "side": 1,
+      "message": "Good idea, RegularColumn is a wrong place (these are used for pivots, which can\u0027t be sorted at the moment; changing that even if desired would be out of scope for this CL); but moving sorting direction to Aggregation works nicely.\n\nI still left the change to the way the reordering is performed even though it\u0027s not strictly necessary anymore: I think the logic is way easier to follow and will enable easier mapping of indices if that ever will be necessary again.",
+      "parentUuid": "3d683b6f_25feb0d2",
+      "range": {
+        "startLine": 455,
+        "startChar": 18,
+        "endLine": 455,
+        "endChar": 42
+      },
+      "revId": "714100c0638f9e21297eeed1350f8e2a5d609c43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
