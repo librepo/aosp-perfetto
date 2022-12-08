@@ -426,6 +426,12 @@ SELECT
           FROM BINDER_TRANSACTION_REPLY_SLICES_FOR_LAUNCH(launches.id, 2e7)
         ) > 0
 
+        UNION ALL
+        SELECT 'AiAi running during launch'
+	WHERE DUR_SUM_FOR_PROCESS_DURING_LAUNCH(launches.id, 'com.google.android.as') > 100e6
+          AND (DUR_SUM_FOR_PROCESS_DURING_LAUNCH(launches.id, 'com.google.android.as') * 100
+            / (launches.ts_end - launches.ts)) > 5
+
       )
     )
   ) AS startup
