@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c81ad247_8956cbc0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1961239
+      },
+      "writtenOn": "2022-12-08T05:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "968165b8_dbc028e1",
+      "range": {
+        "startLine": 9,
+        "startChar": 40,
+        "endLine": 9,
+        "endChar": 42
+      },
+      "revId": "54338d7f95831116d139aa6a4d0bf2b1f6ecab1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c05c22c_2c7d1cc6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1961239
+      },
+      "writtenOn": "2022-12-08T05:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c86a7fa_3f8e8be5",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "54338d7f95831116d139aa6a4d0bf2b1f6ecab1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ea09f1b_6ad8d7dc",
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0d7f3b7_0d5b8823",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1961239
+      },
+      "writtenOn": "2022-12-08T05:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ea09f1b_6ad8d7dc",
+      "range": {
+        "startLine": 10,
+        "startChar": 38,
+        "endLine": 10,
+        "endChar": 44
+      },
+      "revId": "54338d7f95831116d139aa6a4d0bf2b1f6ecab1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7319423e_1c9da965",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-29T11:19:23Z",
       "side": 1,
       "message": "event",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "54338d7f95831116d139aa6a4d0bf2b1f6ecab1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c210ed3_2a2be4ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1961239
+      },
+      "writtenOn": "2022-12-08T05:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7319423e_1c9da965",
       "range": {
         "startLine": 12,
         "startChar": 0,
@@ -127,6 +223,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb80daf2_dec75c90",
+        "filename": "src/traced/probes/ftrace/event_info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1961239
+      },
+      "writtenOn": "2022-12-08T05:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68281079_a13fd936",
+      "revId": "54338d7f95831116d139aa6a4d0bf2b1f6ecab1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44c1208e_23e2c391",
@@ -140,6 +254,24 @@
       "writtenOn": "2022-11-29T11:19:23Z",
       "side": 1,
       "message": "The event to be removed is poll_end, not the poll. So, restore this file.",
+      "revId": "54338d7f95831116d139aa6a4d0bf2b1f6ecab1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b28b08e2_bb019f76",
+        "filename": "src/traced/probes/ftrace/test/data/synthetic/events/trusty/trusty_ipc_poll/format",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1961239
+      },
+      "writtenOn": "2022-12-08T05:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44c1208e_23e2c391",
       "revId": "54338d7f95831116d139aa6a4d0bf2b1f6ecab1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
