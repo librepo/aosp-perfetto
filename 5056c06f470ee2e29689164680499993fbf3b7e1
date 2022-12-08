@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63c9a84c_f3ee695c",
+        "filename": "src/tools/ftrace_proto_gen/event_list",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-08T14:19:23Z",
+      "side": 0,
+      "message": "Removing parsing code in `ftrace_parser.cc` is fine, but you can no longer remove events from here (and hence the generated protos) because it\u0027d change the following CMA events\u0027 proto field ids.\n\nWhat you can do is prepend the two deprecated events\u0027 names with \"removed \", as you can see above in the file.",
+      "range": {
+        "startLine": 456,
+        "startChar": 0,
+        "endLine": 460,
+        "endChar": 20
+      },
+      "revId": "5056c06f470ee2e29689164680499993fbf3b7e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
