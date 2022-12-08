@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0022e3c4_25a21065",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T02:28:20Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "278e3056b2b693561ec53269bb85e4b87fad5377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77fd8b88_62942f9a",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T02:28:20Z",
+      "side": 1,
+      "message": "nit: can this not be interned in the constructor",
+      "range": {
+        "startLine": 480,
+        "startChar": 44,
+        "endLine": 481,
+        "endChar": 48
+      },
+      "revId": "278e3056b2b693561ec53269bb85e4b87fad5377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e5e338_b019392b",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-08T02:28:20Z",
+      "side": 1,
+      "message": "nit: can this not be interned in the constructor",
+      "range": {
+        "startLine": 483,
+        "startChar": 51,
+        "endLine": 484,
+        "endChar": 48
+      },
+      "revId": "278e3056b2b693561ec53269bb85e4b87fad5377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
