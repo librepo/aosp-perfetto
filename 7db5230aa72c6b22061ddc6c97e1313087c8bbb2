@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ab8df5e_4defd74a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-12-08T15:17:58Z",
+      "side": 1,
+      "message": "I\u0027d like to understand two things first:\n- Where these package names are normally coming from\n- Why they\u0027re missing in some traces\n\nI don\u0027t understand them from this CL.\n\nI want to make sure that we\u0027re fixing the right problem (as opposed to adding a workaround for things being broken somewhere in those traces etc.).",
+      "parentUuid": "e6ed40af_ffabd3b2",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "7db5230aa72c6b22061ddc6c97e1313087c8bbb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d933eda_11c1a3cf",
         "filename": "src/trace_processor/importers/proto/profile_module.cc",
         "patchSetId": 3
