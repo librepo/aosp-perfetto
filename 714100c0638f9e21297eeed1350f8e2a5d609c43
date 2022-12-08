@@ -46,6 +46,30 @@
       },
       "revId": "714100c0638f9e21297eeed1350f8e2a5d609c43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d683b6f_25feb0d2",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-08T10:05:35Z",
+      "side": 1,
+      "message": "Hm, I wonder if it would be simpler to just store the \"is sorted\" information as a part of the column description (RegularColumn class) itself? Then we won\u0027t need to think about maintaining the consistency when adding or removing a column.",
+      "parentUuid": "cb33147d_746e7eea",
+      "range": {
+        "startLine": 455,
+        "startChar": 18,
+        "endLine": 455,
+        "endChar": 42
+      },
+      "revId": "714100c0638f9e21297eeed1350f8e2a5d609c43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
