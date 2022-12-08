@@ -6409,6 +6409,27 @@ message MaliTracingMarkWriteFtraceEvent {
   optional uint32 type = 3;
   optional int32 value = 4;
 }
+message MaliMaliKCPUCQSSETFtraceEvent {
+  optional uint32 id = 1;
+  optional uint64 info_val1 = 2;
+  optional uint64 info_val2 = 3;
+  optional uint32 kctx_id = 4;
+  optional int32 kctx_tgid = 5;
+}
+message MaliMaliKCPUCQSWAITSTARTFtraceEvent {
+  optional uint32 id = 1;
+  optional uint64 info_val1 = 2;
+  optional uint64 info_val2 = 3;
+  optional uint32 kctx_id = 4;
+  optional int32 kctx_tgid = 5;
+}
+message MaliMaliKCPUCQSWAITENDFtraceEvent {
+  optional uint32 id = 1;
+  optional uint64 info_val1 = 2;
+  optional uint64 info_val2 = 3;
+  optional uint32 kctx_id = 4;
+  optional int32 kctx_tgid = 5;
+}
 
 // End of protos/perfetto/trace/ftrace/mali.proto
 
@@ -7112,7 +7133,8 @@ message TrustyIpcPollFtraceEvent {
   optional uint32 poll_mask = 2;
   optional string srv_name = 3;
 }
-message TrustyIpcPollEndFtraceEvent {}
+message TrustyIpcPollEndFtraceEvent {
+}
 message TrustyIpcReadFtraceEvent {
   optional uint32 chan = 1;
   optional string srv_name = 2;
@@ -7129,7 +7151,8 @@ message TrustyIpcRxFtraceEvent {
   optional uint32 chan = 2;
   optional string srv_name = 3;
 }
-message TrustyIpcTxFtraceEvent {}
+message TrustyIpcTxFtraceEvent {
+}
 message TrustyEnqueueNopFtraceEvent {
   optional uint32 arg1 = 1;
   optional uint32 arg2 = 2;
@@ -7866,6 +7889,9 @@ message FtraceEvent {
     TrustyEnqueueNopFtraceEvent trusty_enqueue_nop = 464;
     CmaAllocStartFtraceEvent cma_alloc_start = 465;
     CmaAllocInfoFtraceEvent cma_alloc_info = 466;
+    MaliMaliKCPUCQSSETFtraceEvent mali_mali_KCPU_CQS_SET = 467;
+    MaliMaliKCPUCQSWAITSTARTFtraceEvent mali_mali_KCPU_CQS_WAIT_START = 468;
+    MaliMaliKCPUCQSWAITENDFtraceEvent mali_mali_KCPU_CQS_WAIT_END = 469;
   }
 }
 
