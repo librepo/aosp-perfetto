@@ -461,3 +461,6 @@ trusty/trusty_ipc_tx
 trusty/trusty_enqueue_nop
 cma/cma_alloc_start
 cma/cma_alloc_info
+mali/mali_KCPU_CQS_SET
+mali/mali_KCPU_CQS_WAIT_START
+mali/mali_KCPU_CQS_WAIT_END
