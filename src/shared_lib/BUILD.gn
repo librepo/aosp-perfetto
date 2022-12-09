@@ -17,17 +17,22 @@ shared_library("libperfetto_c") {
     "../../gn:default_deps",
     "../../include/perfetto/protozero",
     "../../include/perfetto/public:protozero",
+    "../base",
     "../tracing:client_api",
     "../tracing:platform_impl",
   ]
   sources = [
     "data_source.cc",
     "heap_buffer.cc",
+    "intern_map.cc",
+    "intern_map.h",
     "pb_decoder.cc",
     "producer.cc",
     "stream_writer.cc",
     "stream_writer.h",
+    "thread_utils.cc",
     "tracing_session.cc",
+    "track_event.cc",
   ]
   defines = [ "PERFETTO_SHLIB_SDK_IMPLEMENTATION" ]
 }
