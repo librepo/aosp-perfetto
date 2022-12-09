@@ -12,10 +12,26 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-shared_library("libperfetto_c") {
+import("../../gn/test.gni")
+
+source_set("intern_map") {
   deps = [
     "../../gn:default_deps",
+    "../../include/perfetto/public",
+    "../base",
+  ]
+  sources = [
+    "intern_map.cc",
+    "intern_map.h",
+  ]
+}
+
+shared_library("libperfetto_c") {
+  deps = [
+    ":intern_map",
+    "../../gn:default_deps",
     "../../include/perfetto/protozero",
+    "../base",
     "../tracing:client_api",
     "../tracing:platform_impl",
   ]
@@ -26,8 +42,22 @@ shared_library("libperfetto_c") {
     "producer.cc",
     "stream_writer.cc",
     "stream_writer.h",
+    "thread_utils.cc",
     "tracing_session.cc",
+    "track_event.cc",
   ]
   public_deps = [ "../../include/perfetto/public" ]
   defines = [ "PERFETTO_SHLIB_SDK_IMPLEMENTATION" ]
+}
+
+perfetto_unittest_source_set("unittests") {
+  testonly = true
+  deps = [
+    ":intern_map",
+    "../../gn:default_deps",
+    "../../gn:gtest_and_gmock",
+    "../base",
+    "../base:test_support",
+  ]
+  sources = [ "intern_map_unittest.cc" ]
 }
