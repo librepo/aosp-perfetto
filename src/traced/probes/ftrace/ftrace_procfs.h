@@ -64,6 +64,7 @@ class FtraceProcfs {
 
   virtual std::string ReadPageHeaderFormat() const;
 
+  std::string GetCurrentTracer();
   // Sets the "current_tracer". Might fail with EBUSY if tracing pipes have
   // already been opened for reading.
   bool SetCurrentTracer(const std::string& tracer);
@@ -130,19 +131,24 @@ class FtraceProcfs {
   // Writes the string |str| as an event into the trace buffer.
   bool WriteTraceMarker(const std::string& str);
 
-  // Enable tracing.
-  bool EnableTracing();
+  // Enable trace ring buffer.
+  bool EnableTraceBuffer();
 
-  // Disables tracing, does not clear the buffer.
-  bool DisableTracing();
+  // Disables trace ring buffer, does not clear the buffer.
+  bool DisableTraceBuffer();
 
-  // Enables/disables tracing, does not clear the buffer.
-  bool SetTracingOn(bool enable);
+  // Backup tracing_on.
+  void SaveTracingOn();
 
-  // Returns true iff tracing is enabled.
-  // Necessarily racy: another program could enable/disable tracing at any
-  // point.
-  bool IsTracingEnabled();
+  // Restore tracing_on to its original state.
+  void RestoreTracingOn();
+
+  // Returns true if ftrace tracing is available.
+  // Ftrace tracing is available iff "/current_tracer" is "nop", indicates
+  // function tracing is not in use, and
+  // "/events/enable" is "0", indicates event tracing is not in use. Necessarily
+  // racy: another program could enable/disable tracing at any point.
+  bool IsTracingAvailable();
 
   // Set the clock. |clock_name| should be one of the names returned by
   // AvailableClocks. Setting the clock clears the buffer.
@@ -185,6 +191,9 @@ class FtraceProcfs {
   bool WriteNumberToFile(const std::string& path, size_t value);
 
   const std::string root_;
+
+  // Backup for the original tracing_on.
+  char saved_tracing_on_;
 };
 
 }  // namespace perfetto
