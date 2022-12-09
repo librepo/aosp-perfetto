@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f36aa2_9ac657b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-09T18:44:22Z",
+      "side": 1,
+      "message": "Anna: please take this and let me know if you run into any trouble.",
+      "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
