@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474fc271_8c41c841",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2693,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-09T17:03:19Z",
+      "side": 1,
+      "message": "Can we instead make this a numeric guardrail which sets the value? Feel more comfortable with that than specifying a bool override.",
+      "range": {
+        "startLine": 2690,
+        "startChar": 0,
+        "endLine": 2693,
+        "endChar": 53
+      },
+      "revId": "ac6cfa8920bdf46a8ff711cedecf45be2b379697",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
