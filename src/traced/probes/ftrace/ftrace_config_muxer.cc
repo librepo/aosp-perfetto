@@ -585,16 +585,23 @@ FtraceConfigMuxer::~FtraceConfigMuxer() = default;
 FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request,
                                               FtraceSetupErrors* errors) {
   EventFilter filter;
-  bool is_ftrace_enabled = ftrace_->IsTracingEnabled();
+  bool is_tracing_available = ftrace_->IsTracingAvailable();
   if (ds_configs_.empty()) {
     PERFETTO_DCHECK(active_configs_.empty());
 
     // If someone outside of perfetto is using ftrace give up now.
-    if (!request.preserve_ftrace_buffer() && is_ftrace_enabled &&
+    if (!request.preserve_ftrace_buffer() && !is_tracing_available &&
         !IsOldAtrace()) {
       PERFETTO_ELOG("ftrace in use by non-Perfetto.");
       return 0;
     }
+
+    // Disable tracing ring buffer so no samples would be kept in record while
+    // setup ftrace. We need a backup for tracing_on's original state so we can
+    // restore it at the end.
+    ftrace_->SaveTracingOn();
+    if (!request.preserve_ftrace_buffer())
+      ftrace_->DisableTraceBuffer();
 
     // Setup ftrace, without starting it. Setting buffers can be quite slow
     // (up to hundreds of ms).
@@ -603,7 +610,7 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request,
     SetupBufferSize(request);
   } else {
     // Did someone turn ftrace off behind our back? If so give up.
-    if (!active_configs_.empty() && !is_ftrace_enabled && !IsOldAtrace()) {
+    if (!active_configs_.empty() && is_tracing_available && !IsOldAtrace()) {
       PERFETTO_ELOG("ftrace disabled by non-Perfetto.");
       return 0;
     }
@@ -742,18 +749,10 @@ bool FtraceConfigMuxer::ActivateConfig(FtraceConfigId id) {
     return false;
   }
 
-  if (active_configs_.empty()) {
-    if (!ds_configs_.at(id).preserve_ftrace_buffer &&
-        ftrace_->IsTracingEnabled() && !IsOldAtrace()) {
-      // If someone outside of perfetto is using ftrace give up now.
-      PERFETTO_ELOG("ftrace in use by non-Perfetto.");
-      return false;
-    }
-    if (!ftrace_->EnableTracing()) {
-      PERFETTO_ELOG("Failed to enable ftrace.");
-      return false;
-    }
-  }
+  // Enable tracing_on to activate ftrace ring buffer before activate the first
+  // config.
+  if (active_configs_.empty())
+    ftrace_->EnableTraceBuffer();
 
   active_configs_.insert(id);
   return true;
@@ -804,14 +803,14 @@ bool FtraceConfigMuxer::RemoveConfig(FtraceConfigId config_id) {
       current_state_.ftrace_events.DisableEvent(event->ftrace_event_id);
   }
 
-  // If there aren't any more active configs, disable ftrace.
+  // If there aren't any more active configs, restore tracing_on.
   auto active_it = active_configs_.find(config_id);
   if (active_it != active_configs_.end()) {
     active_configs_.erase(active_it);
     if (active_configs_.empty()) {
-      // This was the last active config, disable ftrace.
-      if (!ftrace_->DisableTracing())
-        PERFETTO_ELOG("Failed to disable ftrace.");
+      // This was the last active config, restore tracing_on to its original
+      // state.
+      ftrace_->RestoreTracingOn();
     }
   }
 
