@@ -43,6 +43,7 @@ def CheckChange(input, output):
         files_to_skip=[
             'Android[.]bp',
             '.*[.]json$',
+            '.*[.]md',
             '.*[.]sql$',
             '.*[.]out$',
             'test/trace_processor/.*/index$',
