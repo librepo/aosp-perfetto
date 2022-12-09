@@ -1834,6 +1834,7 @@ perfetto_filegroup(
 perfetto_filegroup(
     name = "src_trace_processor_stdlib_android_android",
     srcs = [
+        "src/trace_processor/stdlib/android/battery.sql",
         "src/trace_processor/stdlib/android/binder.sql",
     ],
 )
