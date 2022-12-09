@@ -65,6 +65,7 @@ class TracingMuxerImpl;
 class TrackEventCategoryRegistry;
 template <typename, const internal::TrackEventCategoryRegistry*>
 class TrackEventDataSource;
+class ShlibTrackEvent;
 }  // namespace internal
 
 // Base class with the virtual methods to get start/stop notifications.
@@ -673,6 +674,7 @@ class DataSource : public DataSourceBase {
   }
 
  private:
+  friend internal::ShlibTrackEvent;
   // Traits for customizing the behavior of a specific trace point.
   struct DefaultTracePointTraits {
     // By default, every call to DataSource::Trace() will record trace events
