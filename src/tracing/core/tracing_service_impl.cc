@@ -678,7 +678,8 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
       }
       buf_size_sum += buf.size_kb();
     }
-    if (buf_size_sum > kGuardrailsMaxTracingBufferSizeKb) {
+    if (!cfg.guardrail_overrides().ignore_max_tracing_buffer_size() &&
+        buf_size_sum > kGuardrailsMaxTracingBufferSizeKb) {
       MaybeLogUploadEvent(
           cfg, uuid,
           PerfettoStatsdAtom::kTracedEnableTracingBufferSizeTooLarge);
