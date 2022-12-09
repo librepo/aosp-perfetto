@@ -27,7 +27,10 @@ namespace shlib {
 void ResetForTesting() {
   auto* muxer = static_cast<internal::TracingMuxerImpl*>(
       internal::TracingMuxerImpl::instance_);
-  muxer->DoOnReset([] { perfetto::shlib::ResetDataSourceTls(); });
+  muxer->DoOnReset([] {
+    perfetto::shlib::ResetDataSourceTls();
+    perfetto::shlib::ResetTrackEventTls();
+  });
   perfetto::Tracing::ResetForTesting();
 }
 
