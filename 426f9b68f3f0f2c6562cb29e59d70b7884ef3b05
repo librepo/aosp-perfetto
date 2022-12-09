@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43293b87_e89f4131",
+        "filename": "tools/gen_stdlib_docs_json.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-09T18:28:58Z",
+      "side": 1,
+      "message": "Hmmmmm this is going to have a lot of problems outside of GN. I guess this is fine for now but generally this is a bad idea.",
+      "range": {
+        "startLine": 21,
+        "startChar": 35,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "426f9b68f3f0f2c6562cb29e59d70b7884ef3b05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
