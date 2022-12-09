@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bb44d45d_3b985d3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-09T11:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a93de6e6_fc732652",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "992ee08462a9401c3f0d8fe12f845618468e6c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b3d0c487_08c15eb1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -87,6 +111,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f62ced1c_0c69597d",
+        "filename": "src/trace_processor/stdlib/common/parent_slice.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-09T11:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58edd213_6724260c",
+      "range": {
+        "startLine": 16,
+        "startChar": 25,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "992ee08462a9401c3f0d8fe12f845618468e6c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c66906a3_d4413cba",
+        "filename": "src/trace_processor/stdlib/common/parent_slice.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-09T11:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e15026b_f514b2dd",
+      "range": {
+        "startLine": 16,
+        "startChar": 37,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "992ee08462a9401c3f0d8fe12f845618468e6c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ab0a411_8df8c677",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-12-08T18:28:07Z",
       "side": 1,
       "message": "nit: id of the slice to check parents of.",
+      "range": {
+        "startLine": 18,
+        "startChar": 29,
+        "endLine": 18,
+        "endChar": 37
+      },
+      "revId": "992ee08462a9401c3f0d8fe12f845618468e6c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1965598c_802c7159",
+        "filename": "src/trace_processor/stdlib/common/parent_slice.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-09T11:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ab0a411_8df8c677",
       "range": {
         "startLine": 18,
         "startChar": 29,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45743128_b85bf07a",
+        "filename": "src/trace_processor/stdlib/common/parent_slice.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-09T11:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "484d9a3b_f4ef3d93",
+      "range": {
+        "startLine": 19,
+        "startChar": 28,
+        "endLine": 19,
+        "endChar": 59
+      },
+      "revId": "992ee08462a9401c3f0d8fe12f845618468e6c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d58f151d_f486b3db",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-12-08T18:28:07Z",
       "side": 1,
       "message": "Why move?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "992ee08462a9401c3f0d8fe12f845618468e6c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93be3d46_b7cb9afd",
+        "filename": "src/trace_processor/util/sql_modules.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-09T11:47:36Z",
+      "side": 1,
+      "message": "For some time there was a need for this. There were many iterations here",
+      "parentUuid": "d58f151d_f486b3db",
       "range": {
         "startLine": 60,
         "startChar": 0,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc922b2_9383f47a",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-09T11:47:36Z",
+      "side": 1,
+      "message": "There were comments some iterations ago. I\u0027ll add them",
+      "parentUuid": "21f50624_506f58bb",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 72
+      },
+      "revId": "992ee08462a9401c3f0d8fe12f845618468e6c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de18dc63_e35a0bac",
@@ -202,6 +370,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "173afa21_19e7b95f",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-09T11:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de18dc63_e35a0bac",
+      "range": {
+        "startLine": 264,
+        "startChar": 11,
+        "endLine": 265,
+        "endChar": 15
+      },
+      "revId": "992ee08462a9401c3f0d8fe12f845618468e6c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "908db961_e70279ee",
@@ -215,6 +407,30 @@
       "writtenOn": "2022-12-08T18:28:07Z",
       "side": 1,
       "message": "gen_stdlib_docs_json should be the name of this file. Also it would have been really cool if we were able to reuse this work in check_sql_modules rather than having regexes in both places. I don\u0027t think it\u0027s easy to do that tho but if possible I would look into it.",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "992ee08462a9401c3f0d8fe12f845618468e6c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5caf1ad1_4732d12b",
+        "filename": "tools/gen_stdlib_docs.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-09T11:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "908db961_e70279ee",
       "range": {
         "startLine": 1,
         "startChar": 1,
