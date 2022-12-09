@@ -20,13 +20,16 @@
 #include "perfetto/tracing/backend_type.h"
 #include "perfetto/tracing/tracing.h"
 #include "src/shared_lib/data_source.h"
+#include "src/shared_lib/track_event.h"
 
 namespace perfetto {
 namespace shlib {
 
 void ResetForTesting() {
-  perfetto::Tracing::ResetForTesting(
-      [] { perfetto::shlib::ResetDataSourceTls(); });
+  perfetto::Tracing::ResetForTesting([] {
+    perfetto::shlib::ResetDataSourceTls();
+    perfetto::shlib::ResetTrackEventTls();
+  });
 }
 
 }  // namespace shlib
