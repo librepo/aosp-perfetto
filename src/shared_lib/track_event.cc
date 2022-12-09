@@ -1,0 +1,1027 @@
+/*
+ * Copyright (C) 2022 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "perfetto/public/abi/track_event_abi.h"
+#include "perfetto/public/abi/track_event_hl_abi.h"
+#include "perfetto/public/abi/track_event_ll_abi.h"
+
+#include <algorithm>
+#include <atomic>
+#include <limits>
+#include <mutex>
+
+#include "perfetto/ext/base/optional.h"
+#include "perfetto/ext/base/string_view.h"
+#include "perfetto/protozero/contiguous_memory_range.h"
+#include "perfetto/public/compiler.h"
+#include "perfetto/tracing/data_source.h"
+#include "perfetto/tracing/internal/basic_types.h"
+#include "perfetto/tracing/internal/data_source_internal.h"
+#include "perfetto/tracing/internal/track_event_data_source.h"
+#include "perfetto/tracing/internal/track_event_internal.h"
+#include "perfetto/tracing/internal/track_event_interned_fields.h"
+#include "protos/perfetto/common/data_source_descriptor.gen.h"
+#include "protos/perfetto/common/track_event_descriptor.pbzero.h"
+#include "protos/perfetto/config/track_event/track_event_config.gen.h"
+#include "protos/perfetto/trace/trace_packet.pbzero.h"
+#include "protos/perfetto/trace/track_event/track_event.pbzero.h"
+#include "src/shared_lib/intern_map.h"
+
+struct PerfettoTeRegisteredCategoryImpl* perfetto_te_all_categories;
+
+PERFETTO_ATOMIC(bool) * perfetto_te_all_categories_enabled;
+
+uint64_t perfetto_te_process_track_uuid;
+
+struct PerfettoTeRegisteredCategoryImpl {
+  struct Callback {
+    PerfettoTeRegisteredCategoryImplCb cb;
+    void* user_arg;
+  };
+  std::atomic<bool> flag{false};
+  std::atomic<uint8_t> instances{0};
+  PerfettoTeCategoryGroup* group = nullptr;
+  std::unique_ptr<uint64_t[]> cat_iids;
+  size_t num_cat_iids;
+  std::vector<Callback> callbacks;
+};
+
+enum class MatchType { kExact, kPattern };
+
+static bool NameMatchesPattern(const std::string& pattern,
+                               const perfetto::base::StringView& name,
+                               MatchType match_type) {
+  // To avoid pulling in all of std::regex, for now we only support a single "*"
+  // wildcard at the end of the pattern.
+  size_t i = pattern.find('*');
+  if (i != std::string::npos) {
+    if (match_type != MatchType::kPattern)
+      return false;
+    return name.substr(0, i) ==
+           perfetto::base::StringView(pattern).substr(0, i);
+  }
+  return name == perfetto::base::StringView(pattern);
+}
+
+static bool NameMatchesPatternList(const std::vector<std::string>& patterns,
+                                   const perfetto::base::StringView& name,
+                                   MatchType match_type) {
+  for (const auto& pattern : patterns) {
+    if (NameMatchesPattern(pattern, name, match_type))
+      return true;
+  }
+  return false;
+}
+
+static bool IsSingleCategoryEnabled(
+    const PerfettoTeCategory& c,
+    const perfetto::protos::gen::TrackEventConfig& config) {
+  auto has_matching_tag = [&](std::function<bool(const char*)> matcher) {
+    for (size_t i = 0; i < c.num_tags; ++i) {
+      if (matcher(c.tags[i]))
+        return true;
+    }
+    return false;
+  };
+  // First try exact matches, then pattern matches.
+  const std::array<MatchType, 2> match_types = {
+      {MatchType::kExact, MatchType::kPattern}};
+  for (auto match_type : match_types) {
+    // 1. Enabled categories.
+    if (NameMatchesPatternList(config.enabled_categories(), c.name,
+                               match_type)) {
+      return true;
+    }
+
+    // 2. Enabled tags.
+    if (has_matching_tag([&](const char* tag) {
+          return NameMatchesPatternList(config.enabled_tags(), tag, match_type);
+        })) {
+      return true;
+    }
+
+    // 3. Disabled categories.
+    if (NameMatchesPatternList(config.disabled_categories(), c.name,
+                               match_type)) {
+      return false;
+    }
+
+    // 4. Disabled tags.
+    if (has_matching_tag([&](const char* tag) {
+          return NameMatchesPatternList(config.disabled_tags(), tag,
+                                        match_type);
+        })) {
+      return false;
+    }
+  }
+
+  // If nothing matched, enable the category by default.
+  return true;
+}
+
+static bool IsCategoryGroupEnabled(
+    const PerfettoTeCategoryGroup& group,
+    const perfetto::protos::gen::TrackEventConfig& config) {
+  for (size_t i = 0; i < group.n_cats; ++i) {
+    const PerfettoTeCategory& c = *group.cats[i];
+    if (IsSingleCategoryEnabled(c, config)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static bool IsRegisteredCategoryEnabled(
+    const PerfettoTeRegisteredCategoryImpl& cat,
+    const perfetto::protos::gen::TrackEventConfig& config) {
+  if (!cat.group) {
+    return false;
+  }
+  return IsCategoryGroupEnabled(*cat.group, config);
+}
+
+static void EnableRegisteredCategory(PerfettoTeRegisteredCategoryImpl* cat,
+                                     uint32_t instance_index) {
+  PERFETTO_DCHECK(instance_index < perfetto::internal::kMaxDataSourceInstances);
+  // Matches the acquire_load in DataSource::Trace().
+  uint8_t old = cat->instances.fetch_or(
+      static_cast<uint8_t>(1u << instance_index), std::memory_order_release);
+  if (!old) {
+    cat->flag.store(true, std::memory_order_relaxed);
+  }
+  for (const auto& callback : cat->callbacks) {
+    callback.cb(cat, instance_index, /*created=*/true,
+                /*global_state_changed=*/!old, callback.user_arg);
+  }
+}
+
+static void DisableRegisteredCategory(PerfettoTeRegisteredCategoryImpl* cat,
+                                      uint32_t instance_index) {
+  PERFETTO_DCHECK(instance_index < perfetto::internal::kMaxDataSourceInstances);
+  // Matches the acquire_load in DataSource::Trace().
+  cat->instances.fetch_and(static_cast<uint8_t>(~(1u << instance_index)),
+                           std::memory_order_release);
+  bool global_state_changed = false;
+  if (!cat->instances.load(std::memory_order_relaxed)) {
+    cat->flag.store(false, std::memory_order_relaxed);
+    global_state_changed = true;
+  }
+  for (const auto& callback : cat->callbacks) {
+    callback.cb(cat, instance_index, /*created=*/false, global_state_changed,
+                callback.user_arg);
+  }
+}
+
+static void SerializeCategoryGroup(
+    const PerfettoTeCategoryGroup& grp,
+    perfetto::protos::pbzero::TrackEventDescriptor* ted) {
+  for (size_t i = 0; i < grp.n_cats; ++i) {
+    auto* category = grp.cats[i];
+    auto c = ted->add_available_categories();
+    c->set_name(category->name);
+    if (category->desc)
+      c->set_description(category->desc);
+    for (size_t j = 0; j < category->num_tags; ++j) {
+      c->add_tags(category->tags[j]);
+    }
+  }
+}
+
+namespace perfetto {
+namespace internal {
+
+struct ShlibTrackEventIncrementalState {
+  struct PerfettoTeLlImplIncr pub = {};
+  // TODO(ddiproietto): Do not depend on the C++ TrackEvent.
+  TrackEventIncrementalState internal;
+  base::FlatSet<uint64_t> seen_track_uuids;
+  // Map from serialized representation of a dynamic category to its enabled
+  // state.
+  base::FlatHashMap<std::string, bool> dynamic_categories;
+  InternMap iids;
+};
+
+struct ShlibTrackEventTlsState {
+  template <typename TraceContext>
+  explicit ShlibTrackEventTlsState(const TraceContext& trace_context)
+      : internal(trace_context) {
+    pub.default_clock_id = internal.default_clock;
+    pub.timestamp_unit_multiplier = internal.timestamp_unit_multiplier;
+  }
+  struct PerfettoTeLlImplTls pub;
+  // TODO(ddiproietto): Do not depend on the C++ TrackEvent.
+  TrackEventTlsState internal;
+};
+
+struct ShlibTrackEventDataSourceTraits
+    : public perfetto::DefaultDataSourceTraits {
+  using IncrementalStateType = ShlibTrackEventIncrementalState;
+  using TlsStateType = ShlibTrackEventTlsState;
+
+  // Use a one shared TLS slot so that all track event data sources write into
+  // the same sequence and share interning dictionaries.
+  static DataSourceThreadLocalState* GetDataSourceTLS(DataSourceStaticState*,
+                                                      TracingTLS* root_tls) {
+    return &root_tls->track_event_tls;
+  }
+};
+
+class ShlibTrackEvent
+    : public perfetto::DataSource<ShlibTrackEvent,
+                                  ShlibTrackEventDataSourceTraits> {
+ public:
+  ~ShlibTrackEvent() override;
+  void OnSetup(const DataSourceBase::SetupArgs& args) override {
+    const std::string& config_raw = args.config->track_event_config_raw();
+    bool ok = config_.ParseFromArray(config_raw.data(), config_raw.size());
+    if (!ok) {
+      PERFETTO_LOG("Failed to parse config");
+    }
+    inst_id_ = args.internal_instance_index;
+  }
+
+  void OnStart(const DataSourceBase::StartArgs&) override {
+    GlobalState::Instance().OnStart(config_, inst_id_);
+  }
+
+  void OnStop(const DataSourceBase::StopArgs&) override {
+    GlobalState::Instance().OnStop(inst_id_);
+  }
+
+  const perfetto::protos::gen::TrackEventConfig& GetConfig() const {
+    return config_;
+  }
+
+  static void Init() {
+    // TODO(ddiproietto): It should be possible to call this more than once.
+    {
+      // TODO(ddiproietto): Do not depend on the the C++ track event data source
+      // internals.
+      TrackRegistry::InitializeInstance();
+      perfetto_te_process_track_uuid = Track::FromPointer(nullptr).parent_uuid;
+    }
+    DataSourceDescriptor dsd =
+        GlobalState::Instance().GenerateDescriptorFromCategories();
+    Register(dsd);
+  }
+
+  static void RegisterCategory(PerfettoTeRegisteredCategoryImpl* cat) {
+    GlobalState::Instance().RegisterCategory(cat);
+  }
+
+  static void UpdateDescriptorFromCategories() {
+    DataSourceDescriptor dsd =
+        GlobalState::Instance().GenerateDescriptorFromCategories();
+    UpdateDescriptor(dsd);
+  }
+
+  static void UnregisterCategory(PerfettoTeRegisteredCategoryImpl* cat) {
+    GlobalState::Instance().UnregisterCategory(cat);
+  }
+
+  static bool CategoryRegisterCb(struct PerfettoTeRegisteredCategoryImpl* cat,
+                                 PerfettoTeRegisteredCategoryImplCb cb,
+                                 void* user_arg) {
+    return GlobalState::Instance().CategoryRegisterCb(cat, cb, user_arg);
+  }
+
+  static bool CategoryUnregisterCb(struct PerfettoTeRegisteredCategoryImpl* cat,
+                                   PerfettoTeRegisteredCategoryImplCb cb,
+                                   void* user_arg) {
+    return GlobalState::Instance().CategoryUnregisterCb(cat, cb, user_arg);
+  }
+
+  static DataSourceTypeState* GetType();
+
+  static DataSourceThreadLocalState** GetTlsState();
+
+ private:
+  struct GlobalState {
+    static GlobalState& Instance() {
+      static GlobalState* instance = new GlobalState();
+      return *instance;
+    }
+
+    void OnStart(const perfetto::protos::gen::TrackEventConfig& config,
+                 uint32_t instance_id) {
+      std::lock_guard<std::mutex> lock(mu_);
+      EnableRegisteredCategory(perfetto_te_all_categories, instance_id);
+      for (PerfettoTeRegisteredCategoryImpl* cat : categories_) {
+        if (IsRegisteredCategoryEnabled(*cat, config)) {
+          EnableRegisteredCategory(cat, instance_id);
+        }
+      }
+    }
+
+    void OnStop(uint32_t instance_id) {
+      std::lock_guard<std::mutex> lock(GlobalState::Instance().mu_);
+      for (PerfettoTeRegisteredCategoryImpl* cat :
+           GlobalState::Instance().categories_) {
+        DisableRegisteredCategory(cat, instance_id);
+      }
+      DisableRegisteredCategory(perfetto_te_all_categories, instance_id);
+    }
+
+    void RegisterCategory(PerfettoTeRegisteredCategoryImpl* cat) {
+      {
+        std::lock_guard<std::mutex> lock(mu_);
+        Trace([cat](TraceContext ctx) {
+          auto ds = ctx.GetDataSourceLocked();
+
+          if (IsRegisteredCategoryEnabled(*cat, ds->GetConfig())) {
+            EnableRegisteredCategory(cat, ds->inst_id_);
+          }
+        });
+        categories_.push_back(cat);
+        cat->cat_iids.reset(new uint64_t[cat->group->n_cats]);
+        cat->num_cat_iids = cat->group->n_cats;
+        for (size_t i = 0; i < cat->group->n_cats; ++i) {
+          cat->cat_iids[i] = ++GlobalState::Instance().interned_categories_;
+        }
+      }
+    }
+
+    void UnregisterCategory(PerfettoTeRegisteredCategoryImpl* cat) {
+      std::lock_guard<std::mutex> lock(mu_);
+      categories_.erase(
+          std::remove(categories_.begin(), categories_.end(), cat),
+          categories_.end());
+    }
+
+    bool CategoryRegisterCb(struct PerfettoTeRegisteredCategoryImpl* cat,
+                            PerfettoTeRegisteredCategoryImplCb cb,
+                            void* user_arg) {
+      std::lock_guard<std::mutex> lock(mu_);
+      for (const auto& registered_cb : cat->callbacks) {
+        if (registered_cb.cb == cb && registered_cb.user_arg == user_arg) {
+          return false;
+        }
+      }
+      PerfettoTeRegisteredCategoryImpl::Callback callback;
+      callback.cb = cb;
+      callback.user_arg = user_arg;
+      cat->callbacks.push_back(std::move(callback));
+
+      bool first = true;
+      uint8_t active_instances = cat->instances.load(std::memory_order_relaxed);
+      for (PerfettoInstanceIndex i = 0; i < kMaxDataSourceInstances; i++) {
+        if ((active_instances & (1 << i)) == 0) {
+          continue;
+        }
+        cb(cat, i, true, first, user_arg);
+        first = false;
+      }
+      return true;
+    }
+
+    bool CategoryUnregisterCb(struct PerfettoTeRegisteredCategoryImpl* cat,
+                              PerfettoTeRegisteredCategoryImplCb cb,
+                              void* user_arg) {
+      std::lock_guard<std::mutex> lock(mu_);
+      for (auto it = cat->callbacks.begin(); it < cat->callbacks.end(); it++) {
+        if (it->cb == cb && it->user_arg == user_arg) {
+          cat->callbacks.erase(it);
+          return true;
+        }
+      }
+      return false;
+    }
+
+    DataSourceDescriptor GenerateDescriptorFromCategories() const {
+      DataSourceDescriptor dsd;
+      dsd.set_name("track_event");
+
+      protozero::HeapBuffered<perfetto::protos::pbzero::TrackEventDescriptor>
+          ted;
+      for (PerfettoTeRegisteredCategoryImpl* cat : categories_) {
+        SerializeCategoryGroup(*cat->group, ted.get());
+      }
+      dsd.set_track_event_descriptor_raw(ted.SerializeAsString());
+      return dsd;
+    }
+
+   private:
+    GlobalState() : interned_categories_(0) {
+      perfetto_te_all_categories = new PerfettoTeRegisteredCategoryImpl;
+      perfetto_te_all_categories_enabled = &perfetto_te_all_categories->flag;
+    }
+
+    // Guards categories and interned_categories;
+    std::mutex mu_;
+    std::vector<PerfettoTeRegisteredCategoryImpl*> categories_;
+    uint64_t interned_categories_;
+  };
+
+  uint32_t inst_id_;
+  perfetto::protos::gen::TrackEventConfig config_;
+};
+
+ShlibTrackEvent::~ShlibTrackEvent() = default;
+
+}  // namespace internal
+}  // namespace perfetto
+
+PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(
+    perfetto::internal::ShlibTrackEvent,
+    perfetto::internal::TrackEventDataSourceTraits);
+
+PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(
+    perfetto::internal::ShlibTrackEvent,
+    perfetto::internal::TrackEventDataSourceTraits);
+
+perfetto::internal::DataSourceTypeState*
+perfetto::internal::ShlibTrackEvent::GetType() {
+  return &static_data_;
+}
+
+perfetto::internal::DataSourceThreadLocalState**
+perfetto::internal::ShlibTrackEvent::GetTlsState() {
+  return &tls_state_;
+}
+
+namespace {
+
+using perfetto::internal::TrackEventInternal;
+
+perfetto::protos::pbzero::TrackEvent::Type EventType(int32_t type) {
+  using Type = perfetto::protos::pbzero::TrackEvent::Type;
+  static_assert(PERFETTO_TE_TYPE_SLICE_BEGIN ==
+                    static_cast<int32_t>(Type::TYPE_SLICE_BEGIN),
+                "Constant mismatch");
+  static_assert(
+      PERFETTO_TE_TYPE_SLICE_END == static_cast<int32_t>(Type::TYPE_SLICE_END),
+      "Constant mismatch");
+  static_assert(
+      PERFETTO_TE_TYPE_INSTANT == static_cast<int32_t>(Type::TYPE_INSTANT),
+      "Constant mismatch");
+  static_assert(
+      PERFETTO_TE_TYPE_COUNTER == static_cast<int32_t>(Type::TYPE_COUNTER),
+      "Constant mismatch");
+  return static_cast<Type>(type);
+}
+
+void WriteTrackEvent(perfetto::internal::ShlibTrackEventIncrementalState* incr,
+                     perfetto::protos::pbzero::TrackEvent* event,
+                     PerfettoTeRegisteredCategoryImpl* cat,
+                     perfetto::protos::pbzero::TrackEvent::Type type,
+                     const char* name,
+                     PerfettoTeHlExtra* extra_data,
+                     PerfettoTeRegisteredTrackImpl* track,
+                     PerfettoTeCategoryGroup* dynamic_cat) {
+  if (type != perfetto::protos::pbzero::TrackEvent::TYPE_UNSPECIFIED) {
+    event->set_type(type);
+  }
+
+  if (!dynamic_cat &&
+      type != perfetto::protos::pbzero::TrackEvent::TYPE_SLICE_END &&
+      type != perfetto::protos::pbzero::TrackEvent::TYPE_COUNTER) {
+    for (size_t i = 0; i < cat->num_cat_iids; ++i) {
+      uint64_t iid = cat->cat_iids[i];
+      uint64_t stored_iid = incr->iids.Find(
+          perfetto::protos::pbzero::InternedData::kEventCategoriesFieldNumber,
+          &iid, sizeof(iid));
+      if (stored_iid == 0) {
+        incr->iids.Insert(
+            perfetto::protos::pbzero::InternedData::kEventCategoriesFieldNumber,
+            &iid, sizeof(iid));
+        auto* ser =
+            incr->internal.serialized_interned_data->add_event_categories();
+        ser->set_iid(iid);
+        ser->set_name(cat->group->cats[i]->name);
+      }
+      event->add_category_iids(iid);
+    }
+  }
+
+  if (type != perfetto::protos::pbzero::TrackEvent::TYPE_SLICE_END) {
+    if (name) {
+      const void* str = name;
+      size_t len = strlen(name);
+      auto iid = incr->iids.Find(
+          perfetto::protos::pbzero::InternedData::kEventNamesFieldNumber, str,
+          len);
+      if (iid == 0) {
+        iid = incr->iids.Insert(
+            perfetto::protos::pbzero::InternedData::kEventNamesFieldNumber, str,
+            len);
+        auto* ser = incr->internal.serialized_interned_data->add_event_names();
+        ser->set_iid(iid);
+        ser->set_name(name);
+      }
+      event->set_name_iid(iid);
+    }
+  }
+
+  if (dynamic_cat &&
+      type != perfetto::protos::pbzero::TrackEvent::TYPE_SLICE_END &&
+      type != perfetto::protos::pbzero::TrackEvent::TYPE_COUNTER) {
+    for (size_t i = 0; i < dynamic_cat->n_cats; ++i) {
+      event->add_categories(dynamic_cat->cats[i]->name);
+    }
+  }
+  if (track) {
+    event->set_track_uuid(track->uuid);
+  }
+
+  for (auto* it = extra_data; it; it = it->next) {
+    if (it->type == PERFETTO_TE_HL_EXTRA_TYPE_INT64_COUNTER &&
+        type == perfetto::protos::pbzero::TrackEvent::TYPE_COUNTER) {
+      event->set_counter_value(
+          reinterpret_cast<struct PerfettoTeHlExtraCounter*>(it)
+              ->value.int64_value);
+    } else if (it->type == PERFETTO_TE_HL_EXTRA_TYPE_DOUBLE_COUNTER) {
+      event->set_double_counter_value(
+          reinterpret_cast<struct PerfettoTeHlExtraCounter*>(it)
+              ->value.double_value);
+    }
+  }
+
+  for (auto* it = extra_data; it; it = it->next) {
+    if (it->type == PERFETTO_TE_HL_EXTRA_TYPE_DEBUG_ARG_BOOL ||
+        it->type == PERFETTO_TE_HL_EXTRA_TYPE_DEBUG_ARG_UINT64 ||
+        it->type == PERFETTO_TE_HL_EXTRA_TYPE_DEBUG_ARG_INT64 ||
+        it->type == PERFETTO_TE_HL_EXTRA_TYPE_DEBUG_ARG_DOUBLE ||
+        it->type == PERFETTO_TE_HL_EXTRA_TYPE_DEBUG_ARG_STRING ||
+        it->type == PERFETTO_TE_HL_EXTRA_TYPE_DEBUG_ARG_POINTER) {
+      auto* debug_arg = reinterpret_cast<struct PerfettoTeHlExtraDebugArg*>(it);
+      auto* dbg = event->add_debug_annotations();
+
+      {
+        const void* str = debug_arg->name;
+        size_t len = strlen(debug_arg->name);
+        auto iid = incr->iids.Find(perfetto::protos::pbzero::InternedData::
+                                       kDebugAnnotationNamesFieldNumber,
+                                   str, len);
+        if (iid == 0) {
+          iid = incr->iids.Insert(perfetto::protos::pbzero::InternedData::
+                                      kDebugAnnotationNamesFieldNumber,
+                                  str, len);
+          auto* ser = incr->internal.serialized_interned_data
+                          ->add_debug_annotation_names();
+          ser->set_iid(iid);
+          ser->set_name(debug_arg->name);
+        }
+        dbg->set_name_iid(iid);
+      }
+      if (it->type == PERFETTO_TE_HL_EXTRA_TYPE_DEBUG_ARG_BOOL) {
+        dbg->set_bool_value(debug_arg->value.bool_value);
+      } else if (it->type == PERFETTO_TE_HL_EXTRA_TYPE_DEBUG_ARG_UINT64) {
+        dbg->set_uint_value(debug_arg->value.uint64_value);
+      } else if (it->type == PERFETTO_TE_HL_EXTRA_TYPE_DEBUG_ARG_INT64) {
+        dbg->set_int_value(debug_arg->value.int64_value);
+      } else if (it->type == PERFETTO_TE_HL_EXTRA_TYPE_DEBUG_ARG_DOUBLE) {
+        dbg->set_double_value(debug_arg->value.double_value);
+      } else if (it->type == PERFETTO_TE_HL_EXTRA_TYPE_DEBUG_ARG_STRING) {
+        dbg->set_string_value(debug_arg->value.string_value);
+      } else if (it->type == PERFETTO_TE_HL_EXTRA_TYPE_DEBUG_ARG_POINTER) {
+        dbg->set_pointer_value(debug_arg->value.pointer_value);
+      }
+    }
+  }
+
+  for (auto* it = extra_data; it; it = it->next) {
+    if (it->type == PERFETTO_TE_HL_EXTRA_TYPE_FLOW) {
+      event->add_flow_ids(
+          reinterpret_cast<struct PerfettoTeHlExtraFlow*>(it)->id);
+    }
+  }
+
+  for (auto* it = extra_data; it; it = it->next) {
+    if (it->type == PERFETTO_TE_HL_EXTRA_TYPE_TERMINATING_FLOW) {
+      event->add_terminating_flow_ids(
+          reinterpret_cast<struct PerfettoTeHlExtraFlow*>(it)->id);
+    }
+  }
+}
+
+}  // namespace
+
+struct PerfettoTeRegisteredCategoryImpl* PerfettoTeRegisteredCategoryImplCreate(
+    struct PerfettoTeCategoryGroup* grp) {
+  auto* cat = new PerfettoTeRegisteredCategoryImpl;
+  cat->group = grp;
+  perfetto::internal::ShlibTrackEvent::RegisterCategory(cat);
+  return cat;
+}
+
+void PerfettoTeUpdateDescriptor() {
+  perfetto::internal::ShlibTrackEvent::UpdateDescriptorFromCategories();
+}
+
+bool PerfettoTeRegisteredCategoryImplRegisterCb(
+    struct PerfettoTeRegisteredCategoryImpl* cat,
+    PerfettoTeRegisteredCategoryImplCb cb,
+    void* user_arg) {
+  return perfetto::internal::ShlibTrackEvent::CategoryRegisterCb(cat, cb,
+                                                                 user_arg);
+}
+
+bool PerfettoTeRegisteredCategoryImplUnregisterCb(
+    struct PerfettoTeRegisteredCategoryImpl* cat,
+    PerfettoTeRegisteredCategoryImplCb cb,
+    void* user_arg) {
+  return perfetto::internal::ShlibTrackEvent::CategoryUnregisterCb(cat, cb,
+                                                                   user_arg);
+}
+
+PERFETTO_ATOMIC(bool) * PerfettoTeRegisteredCategoryImplGetEnabled(
+                            struct PerfettoTeRegisteredCategoryImpl* cat) {
+  return &cat->flag;
+}
+
+void PerfettoTeRegisteredCategoryGetIids(
+    struct PerfettoTeRegisteredCategoryImpl* cat,
+    uint64_t iids[]) {
+  for (size_t i = 0; i < cat->num_cat_iids; i++) {
+    iids[i] = cat->cat_iids[i];
+  }
+}
+
+void PerfettoTeRegisteredCategoryImplDestroy(
+    struct PerfettoTeRegisteredCategoryImpl* cat) {
+  perfetto::internal::ShlibTrackEvent::UnregisterCategory(cat);
+  delete cat;
+}
+
+void PerfettoTeInit(void) {
+  perfetto::internal::ShlibTrackEvent::Init();
+}
+
+struct PerfettoTeTimestamp PerfettoTeGetTimestamp(void) {
+  struct PerfettoTeTimestamp ret;
+  perfetto::TraceTimestamp ts = TrackEventInternal::GetTraceTime();
+  ret.clock_id = ts.clock_id;
+  ret.value = ts.value;
+  return ret;
+}
+
+struct TracePointTraits {
+  struct TracePointData {
+    struct PerfettoTeRegisteredCategoryImpl* enabled;
+  };
+  static constexpr std::atomic<uint8_t>* GetActiveInstances(
+      TracePointData data) {
+    return &data.enabled->instances;
+  }
+};
+
+static bool IsDynamicCategoryEnabled(
+    uint32_t inst_idx,
+    perfetto::internal::ShlibTrackEventIncrementalState* incr_state,
+    const struct PerfettoTeCategoryGroup& grp) {
+  constexpr size_t kMaxCacheSize = 20;
+  perfetto::internal::DataSourceTypeState* ds =
+      perfetto::internal::ShlibTrackEvent::GetType();
+  auto& cache = incr_state->dynamic_categories;
+  protozero::HeapBuffered<perfetto::protos::pbzero::TrackEventDescriptor> ted;
+  SerializeCategoryGroup(grp, ted.get());
+  std::string serialized = ted.SerializeAsString();
+  auto* cached = cache.Find(serialized);
+  if (cached) {
+    return *cached;
+  }
+
+  auto* internal_state = ds->GetDataSourceStaticState()->TryGet(inst_idx);
+  if (!internal_state)
+    return false;
+  std::unique_lock<std::recursive_mutex> lock(internal_state->lock);
+  auto* sds = static_cast<perfetto::internal::ShlibTrackEvent*>(
+      internal_state->data_source.get());
+
+  bool res = IsCategoryGroupEnabled(grp, sds->GetConfig());
+  if (cache.size() < kMaxCacheSize) {
+    cache[serialized] = res;
+  }
+  return res;
+}
+
+static void AdvanceToFirstEnabledDynamicCategory(
+    perfetto::internal::DataSourceTypeState::InstancesIterator* ii,
+    perfetto::internal::DataSourceThreadLocalState* tls_state,
+    perfetto::internal::ShlibTrackEventIncrementalState* incr_state,
+    struct PerfettoTeRegisteredCategoryImpl* cat,
+    const PerfettoTeCategoryGroup& dyn_cat) {
+  perfetto::internal::DataSourceTypeState* ds =
+      perfetto::internal::ShlibTrackEvent::GetType();
+  for (; ii->instance;
+       ds->NextIteration</*Traits=*/TracePointTraits>(ii, tls_state, {cat})) {
+    if (IsDynamicCategoryEnabled(ii->i, incr_state, dyn_cat)) {
+      break;
+    }
+  }
+}
+
+static void InstanceOp(
+    perfetto::internal::DataSourceTypeState* ds,
+    perfetto::internal::DataSourceTypeState::InstancesIterator* ii,
+    perfetto::internal::DataSourceThreadLocalState* tls_state,
+    struct PerfettoTeRegisteredCategoryImpl* cat,
+    perfetto::protos::pbzero::TrackEvent::Type type,
+    const char* name,
+    struct PerfettoTeHlExtra* extra_data) {
+  if (!ii->instance) {
+    return;
+  }
+
+  struct PerfettoTeRegisteredTrackImpl* track = nullptr;
+  struct PerfettoTeHlExtraTimestamp* custom_timestamp = nullptr;
+  struct PerfettoTeCategoryGroup* dynamic_cat = nullptr;
+  perfetto::base::Optional<int64_t> int_counter;
+  perfetto::base::Optional<double> double_counter;
+
+  for (auto* it = extra_data; it; it = it->next) {
+    if (it->type == PERFETTO_TE_HL_EXTRA_TYPE_REGISTERED_TRACK) {
+      auto* cast =
+          reinterpret_cast<struct PerfettoTeHlExtraRegisteredTrack*>(it);
+      track = cast->track;
+    } else if (it->type == PERFETTO_TE_HL_EXTRA_TYPE_TIMESTAMP) {
+      custom_timestamp =
+          reinterpret_cast<struct PerfettoTeHlExtraTimestamp*>(it);
+    } else if (it->type == PERFETTO_TE_HL_EXTRA_TYPE_DYNAMIC_CATEGORY) {
+      dynamic_cat =
+          reinterpret_cast<struct PerfettoTeHlExtraDynamicCategory*>(it)->cat;
+    } else if (it->type == PERFETTO_TE_HL_EXTRA_TYPE_INT64_COUNTER) {
+      int_counter = reinterpret_cast<struct PerfettoTeHlExtraCounter*>(it)
+                        ->value.int64_value;
+    } else if (it->type == PERFETTO_TE_HL_EXTRA_TYPE_DOUBLE_COUNTER) {
+      double_counter = reinterpret_cast<struct PerfettoTeHlExtraCounter*>(it)
+                           ->value.double_value;
+    }
+  }
+
+  perfetto::TraceTimestamp ts;
+  if (custom_timestamp) {
+    ts.clock_id = custom_timestamp->timestamp.clock_id;
+    ts.value = custom_timestamp->timestamp.value;
+  } else {
+    ts = TrackEventInternal::GetTraceTime();
+  }
+
+  const auto& track_event_tls =
+      *static_cast<perfetto::internal::ShlibTrackEventTlsState*>(
+          ii->instance->data_source_custom_tls.get());
+
+  auto* incr_state =
+      static_cast<perfetto::internal::ShlibTrackEventIncrementalState*>(
+          ds->GetIncrementalState(ii->instance, ii->i));
+  TrackEventInternal::ResetIncrementalStateIfRequired(
+      ii->instance->trace_writer.get(), &incr_state->internal,
+      track_event_tls.internal, ts);
+
+  if (PERFETTO_UNLIKELY(dynamic_cat)) {
+    AdvanceToFirstEnabledDynamicCategory(ii, tls_state, incr_state, cat,
+                                         *dynamic_cat);
+    if (!ii->instance) {
+      return;
+    }
+  }
+
+  if (track) {
+    if (incr_state->seen_track_uuids.insert(track->uuid).second) {
+      auto packet = ii->instance->trace_writer->NewTracePacket();
+      auto* track_descriptor = packet->set_track_descriptor();
+      track_descriptor->AppendRawProtoBytes(track->descriptor,
+                                            track->descriptor_size);
+    }
+  }
+
+  {
+    auto packet = TrackEventInternal::NewTracePacket(
+        ii->instance->trace_writer.get(), &incr_state->internal,
+        track_event_tls.internal, ts);
+    incr_state->pub.last_timestamp_ns = incr_state->internal.last_timestamp_ns;
+    auto* track_event = packet->set_track_event();
+    WriteTrackEvent(incr_state, track_event, cat, type, name, extra_data, track,
+                    dynamic_cat);
+    track_event->Finalize();
+
+    if (!incr_state->internal.serialized_interned_data.empty()) {
+      auto ranges = incr_state->internal.serialized_interned_data.GetRanges();
+      packet->AppendScatteredBytes(
+          perfetto::protos::pbzero::TracePacket::kInternedDataFieldNumber,
+          ranges.data(), ranges.size());
+      incr_state->internal.serialized_interned_data.Reset();
+    }
+  }
+
+  bool flush = false;
+  for (auto* it = extra_data; it; it = it->next) {
+    if (it->type == PERFETTO_TE_HL_EXTRA_TYPE_FLUSH) {
+      flush = true;
+    }
+  }
+  if (PERFETTO_UNLIKELY(flush)) {
+    ii->instance->trace_writer->Flush();
+  }
+}
+
+void PerfettoTeHlEmitImpl(struct PerfettoTeRegisteredCategoryImpl* cat,
+                          int32_t type,
+                          const char* name,
+                          struct PerfettoTeHlExtra* extra_data) {
+  uint8_t cached_instances = TracePointTraits::GetActiveInstances({cat})->load(
+      std::memory_order_relaxed);
+  if (!cached_instances) {
+    return;
+  }
+
+  perfetto::internal::DataSourceTypeState* ds =
+      perfetto::internal::ShlibTrackEvent::GetType();
+
+  perfetto::internal::DataSourceThreadLocalState*& tls_state =
+      *perfetto::internal::ShlibTrackEvent::GetTlsState();
+
+  if (!ds->TracePrologue<perfetto::internal::TrackEventDataSourceTraits>(
+          &tls_state)) {
+    return;
+  }
+
+  for (perfetto::internal::DataSourceTypeState::InstancesIterator ii =
+           ds->StartIteration<TracePointTraits>(cached_instances, tls_state,
+                                                {cat});
+       ii.instance;
+       ds->NextIteration</*Traits=*/TracePointTraits>(&ii, tls_state, {cat})) {
+    InstanceOp(ds, &ii, tls_state, cat, EventType(type), name, extra_data);
+  }
+  ds->TraceEpilogue(tls_state);
+}
+
+static void FillIterator(
+    const perfetto::internal::DataSourceTypeState::InstancesIterator* ii,
+    const struct PerfettoTeTimestamp* ts,
+    struct PerfettoTeLlImplIterator* iterator) {
+  perfetto::internal::DataSourceTypeState* ds =
+      perfetto::internal::ShlibTrackEvent::GetType();
+
+  auto& track_event_tls =
+      *static_cast<perfetto::internal::ShlibTrackEventTlsState*>(
+          ii->instance->data_source_custom_tls.get());
+
+  auto* incr_state =
+      static_cast<perfetto::internal::ShlibTrackEventIncrementalState*>(
+          ds->GetIncrementalState(ii->instance, ii->i));
+  perfetto::TraceTimestamp tts;
+  tts.clock_id = ts->clock_id;
+  tts.value = ts->value;
+  TrackEventInternal::ResetIncrementalStateIfRequired(
+      ii->instance->trace_writer.get(), &incr_state->internal,
+      track_event_tls.internal, tts);
+  incr_state->pub.last_timestamp_ns = incr_state->internal.last_timestamp_ns;
+
+  iterator->incr = reinterpret_cast<struct PerfettoTeLlImplIncr*>(incr_state);
+  iterator->tls = &track_event_tls.pub;
+}
+
+struct PerfettoTeLlImplIterator PerfettoTeLlImplStart(
+    struct PerfettoTeRegisteredCategoryImpl* cat,
+    const struct PerfettoTeTimestamp* ts) {
+  struct PerfettoTeLlImplIterator ret = {};
+  uint8_t cached_instances = TracePointTraits::GetActiveInstances({cat})->load(
+      std::memory_order_relaxed);
+  if (!cached_instances) {
+    return ret;
+  }
+
+  perfetto::internal::DataSourceTypeState* ds =
+      perfetto::internal::ShlibTrackEvent::GetType();
+
+  perfetto::internal::DataSourceThreadLocalState*& tls_state =
+      *perfetto::internal::ShlibTrackEvent::GetTlsState();
+
+  if (!ds->TracePrologue<perfetto::internal::TrackEventDataSourceTraits>(
+          &tls_state)) {
+    return ret;
+  }
+
+  perfetto::internal::DataSourceTypeState::InstancesIterator ii =
+      ds->StartIteration<TracePointTraits>(cached_instances, tls_state, {cat});
+
+  ret.ds.inst_id = ii.i;
+  tls_state->root_tls->cached_instances = ii.cached_instances;
+  ret.ds.tracer = reinterpret_cast<struct PerfettoDsTracerImpl*>(ii.instance);
+  if (!ret.ds.tracer) {
+    ds->TraceEpilogue(tls_state);
+    return ret;
+  }
+
+  FillIterator(&ii, ts, &ret);
+
+  ret.ds.tls = reinterpret_cast<struct PerfettoDsTypeTlsImpl*>(tls_state);
+  return ret;
+}
+
+void PerfettoTeLlImplNext(struct PerfettoTeRegisteredCategoryImpl* cat,
+                          const struct PerfettoTeTimestamp* ts,
+                          struct PerfettoTeLlImplIterator* iterator) {
+  auto* tls = reinterpret_cast<perfetto::internal::DataSourceThreadLocalState*>(
+      iterator->ds.tls);
+
+  perfetto::internal::DataSourceTypeState::InstancesIterator ii;
+  ii.i = iterator->ds.inst_id;
+  ii.cached_instances = tls->root_tls->cached_instances;
+  ii.instance =
+      reinterpret_cast<perfetto::internal::DataSourceInstanceThreadLocalState*>(
+          iterator->ds.tracer);
+
+  perfetto::internal::DataSourceTypeState* ds =
+      perfetto::internal::ShlibTrackEvent::GetType();
+
+  auto* incr_state =
+      static_cast<perfetto::internal::ShlibTrackEventIncrementalState*>(
+          ds->GetIncrementalState(ii.instance, ii.i));
+  incr_state->internal.last_timestamp_ns = incr_state->pub.last_timestamp_ns;
+
+  ds->NextIteration</*Traits=*/TracePointTraits>(&ii, tls, {cat});
+
+  iterator->ds.inst_id = ii.i;
+  tls->root_tls->cached_instances = ii.cached_instances;
+  iterator->ds.tracer =
+      reinterpret_cast<struct PerfettoDsTracerImpl*>(ii.instance);
+
+  if (!iterator->ds.tracer) {
+    ds->TraceEpilogue(tls);
+    return;
+  }
+
+  FillIterator(&ii, ts, iterator);
+}
+
+void PerfettoTeLlImplBreak(struct PerfettoTeRegisteredCategoryImpl*,
+                           struct PerfettoTeLlImplIterator* iterator) {
+  auto* tls = reinterpret_cast<perfetto::internal::DataSourceThreadLocalState*>(
+      iterator->ds.tls);
+
+  perfetto::internal::DataSourceTypeState* ds =
+      perfetto::internal::ShlibTrackEvent::GetType();
+
+  auto* incr_state =
+      static_cast<perfetto::internal::ShlibTrackEventIncrementalState*>(
+          ds->GetIncrementalState(
+              reinterpret_cast<
+                  perfetto::internal::DataSourceInstanceThreadLocalState*>(
+                  iterator->ds.tracer),
+              iterator->ds.inst_id));
+
+  incr_state->internal.last_timestamp_ns = incr_state->pub.last_timestamp_ns;
+
+  ds->TraceEpilogue(tls);
+}
+
+bool PerfettoTeLlImplDynCatEnabled(
+    struct PerfettoDsTracerImpl* tracer,
+    PerfettoInstanceIndex inst_id,
+    const struct PerfettoTeCategoryGroup* dyn_cat) {
+  perfetto::internal::DataSourceTypeState* ds =
+      perfetto::internal::ShlibTrackEvent::GetType();
+
+  auto* tls_inst =
+      reinterpret_cast<perfetto::internal::DataSourceInstanceThreadLocalState*>(
+          tracer);
+
+  auto* incr_state =
+      static_cast<perfetto::internal::ShlibTrackEventIncrementalState*>(
+          ds->GetIncrementalState(tls_inst, inst_id));
+
+  return IsDynamicCategoryEnabled(inst_id, incr_state, *dyn_cat);
+}
+
+bool PerfettoTeLlImplTrackSeen(struct PerfettoTeLlImplIncr* incr,
+                               uint64_t uuid) {
+  auto* incr_state =
+      reinterpret_cast<perfetto::internal::ShlibTrackEventIncrementalState*>(
+          incr);
+
+  return !incr_state->seen_track_uuids.insert(uuid).second;
+}
+
+uint64_t PerfettoTeLlImplIntern(struct PerfettoTeLlImplIncr* incr,
+                                int32_t type,
+                                const void* data,
+                                size_t data_size,
+                                bool* seen) {
+  auto* incr_state =
+      reinterpret_cast<perfetto::internal::ShlibTrackEventIncrementalState*>(
+          incr);
+
+  uint64_t iid = incr_state->iids.Find(type, data, data_size);
+  if (iid != 0) {
+    *seen = true;
+  } else {
+    *seen = false;
+    iid = incr_state->iids.Insert(type, data, data_size);
+  }
+  return iid;
+}
