@@ -59,6 +59,7 @@ class TrackEventConfig;
 }  // namespace gen
 namespace pbzero {
 class DebugAnnotation;
+class TrackEventDescriptor;
 }  // namespace pbzero
 }  // namespace protos
 
@@ -280,6 +281,14 @@ class PERFETTO_EXPORT_COMPONENT TrackEventInternal {
 #endif
   }
 
+  static protozero::MessageHandle<protos::pbzero::TracePacket> NewTracePacket(
+      TraceWriterBase*,
+      TrackEventIncrementalState*,
+      const TrackEventTlsState& tls_state,
+      TraceTimestamp,
+      uint32_t seq_flags =
+          protos::pbzero::TracePacket::SEQ_NEEDS_INCREMENTAL_STATE);
+
   static int GetSessionCount();
 
   // Represents the default track for the calling thread.
@@ -290,14 +299,6 @@ class PERFETTO_EXPORT_COMPONENT TrackEventInternal {
                                     TrackEventIncrementalState* incr_state,
                                     const TrackEventTlsState& tls_state,
                                     const TraceTimestamp& timestamp);
-
-  static protozero::MessageHandle<protos::pbzero::TracePacket> NewTracePacket(
-      TraceWriterBase*,
-      TrackEventIncrementalState*,
-      const TrackEventTlsState& tls_state,
-      TraceTimestamp,
-      uint32_t seq_flags =
-          protos::pbzero::TracePacket::SEQ_NEEDS_INCREMENTAL_STATE);
 
   static protos::pbzero::DebugAnnotation* AddDebugAnnotation(
       perfetto::EventContext*,
