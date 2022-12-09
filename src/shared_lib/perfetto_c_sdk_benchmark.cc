@@ -27,8 +27,15 @@
 #include "perfetto/public/abi/tracing_session_abi.h"
 #include "perfetto/public/data_source.h"
 #include "perfetto/public/pb_msg.h"
+#include "perfetto/public/te_category_macros.h"
+#include "perfetto/public/te_macros.h"
+#include "perfetto/public/track_event.h"
 
 PERFETTO_DS_TYPE(custom);
+
+#define BENCHMARK_CATEGORIES(C, G) C(benchmark_cat, "benchmark", "")
+
+PERFETTO_TE_CATEGORIES_DEFINE(BENCHMARK_CATEGORIES)
 
 namespace {
 
@@ -210,14 +217,105 @@ void BM_CSDK_DataSource_DifferentPacketSize(benchmark::State& state) {
   PerfettoTracingSessionImplDelete(tracing_session);
 }
 
+void BM_CSDK_TeDisabled(benchmark::State& state) {
+  while (state.KeepRunning()) {
+    PERFETTO_TE(benchmark_cat, PERFETTO_TE_SLICE_BEGIN("DisabledEvent"));
+    benchmark::ClobberMemory();
+  }
+}
+
+void BM_CSDK_TeBasic(benchmark::State& state) {
+  struct PerfettoTracingSessionImpl* tracing_session =
+      StartTracing("track_event");
+
+  while (state.KeepRunning()) {
+    PERFETTO_TE(benchmark_cat, PERFETTO_TE_SLICE_BEGIN("Event"));
+    benchmark::ClobberMemory();
+  }
+
+  PerfettoTracingSessionImplStopBlocking(tracing_session);
+
+  // XXX check that it's not empty.
+
+  PerfettoTracingSessionImplDelete(tracing_session);
+}
+
+void BM_CSDK_TeDebugAnnotations(benchmark::State& state) {
+  struct PerfettoTracingSessionImpl* tracing_session =
+      StartTracing("track_event");
+
+  while (state.KeepRunning()) {
+    PERFETTO_TE(benchmark_cat, PERFETTO_TE_SLICE_BEGIN("Event"),
+                PERFETTO_TE_ARG_UINT64("value", 42));
+    benchmark::ClobberMemory();
+  }
+
+  PerfettoTracingSessionImplStopBlocking(tracing_session);
+
+  // XXX check that it's not empty.
+
+  PerfettoTracingSessionImplDelete(tracing_session);
+}
+
+void BM_CSDK_TeLlDisabled(benchmark::State& state) {
+  while (state.KeepRunning()) {
+    PERFETTO_TE(benchmark_cat, PERFETTO_TE_SLICE_BEGIN("DisabledEvent"),
+                PERFETTO_TE_FORCE_LL());
+    benchmark::ClobberMemory();
+  }
+}
+
+void BM_CSDK_TeLlBasic(benchmark::State& state) {
+  struct PerfettoTracingSessionImpl* tracing_session =
+      StartTracing("track_event");
+
+  while (state.KeepRunning()) {
+    PERFETTO_TE(benchmark_cat, PERFETTO_TE_SLICE_BEGIN("Event"),
+                PERFETTO_TE_FORCE_LL());
+    benchmark::ClobberMemory();
+  }
+
+  PerfettoTracingSessionImplStopBlocking(tracing_session);
+
+  // XXX check that it's not empty.
+
+  PerfettoTracingSessionImplDelete(tracing_session);
+}
+
+void BM_CSDK_TeLlDebugAnnotations(benchmark::State& state) {
+  struct PerfettoTracingSessionImpl* tracing_session =
+      StartTracing("track_event");
+
+  while (state.KeepRunning()) {
+    PERFETTO_TE(benchmark_cat, PERFETTO_TE_SLICE_BEGIN("Event"),
+                PERFETTO_TE_ARG_UINT64("value", 42), PERFETTO_TE_FORCE_LL());
+    benchmark::ClobberMemory();
+  }
+
+  PerfettoTracingSessionImplStopBlocking(tracing_session);
+
+  // XXX check that it's not empty.
+
+  PerfettoTracingSessionImplDelete(tracing_session);
+}
+
 }  // namespace
 
 BENCHMARK(BM_CSDK_DataSource_Disabled);
 BENCHMARK(BM_CSDK_DataSource_DifferentPacketSize)->Range(1, 1000);
+BENCHMARK(BM_CSDK_DataSource_Disabled);
+BENCHMARK(BM_CSDK_TeDisabled);
+BENCHMARK(BM_CSDK_TeBasic);
+BENCHMARK(BM_CSDK_TeDebugAnnotations);
+BENCHMARK(BM_CSDK_TeLlDisabled);
+BENCHMARK(BM_CSDK_TeLlBasic);
+BENCHMARK(BM_CSDK_TeLlDebugAnnotations);
 
 int main(int argc, char** argv) {
   PerfettoProducerInit(PERFETTO_BACKEND_IN_PROCESS);
   PerfettoDsTypeRegister(&custom, kDataSourceName, PerfettoDsTypeNoCallbacks());
+  PerfettoTeInit();
+  PERFETTO_TE_REGISTER_CATEGORIES(BENCHMARK_CATEGORIES);
 
   benchmark::Initialize(&argc, argv);
   if (benchmark::ReportUnrecognizedArguments(argc, argv))
