@@ -133,7 +133,10 @@ if (enable_perfetto_benchmarks) {
     testonly = true
     deps = perfetto_benchmarks_targets
   }
-  all_targets += [ ":perfetto_benchmarks" ]
+  all_targets += [
+    ":perfetto_benchmarks",
+    "src/shared_lib/test:perfetto_shlib_benchmarks",
+  ]
 }
 
 if (enable_perfetto_fuzzers) {
