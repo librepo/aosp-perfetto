@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f5193b_1a1f2f25",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-09T12:02:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a7a47bc3_26eeb769",
+      "range": {
+        "startLine": 45,
+        "startChar": 25,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acd2828d_91a72773",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-08T19:20:24Z",
       "side": 1,
       "message": "nit: space",
+      "range": {
+        "startLine": 23,
+        "startChar": 187,
+        "endLine": 23,
+        "endChar": 188
+      },
+      "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2e10e76_975ae9a9",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-09T12:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acd2828d_91a72773",
       "range": {
         "startLine": 23,
         "startChar": 187,
@@ -93,6 +141,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cabb310_6f19169e",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-09T12:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f25174fe_44f8f4df",
+      "range": {
+        "startLine": 26,
+        "startChar": 166,
+        "endLine": 26,
+        "endChar": 177
+      },
+      "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fddbf30d_c975ad63",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-09T12:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7acbe7b2_e8c1f280",
+      "range": {
+        "startLine": 26,
+        "startChar": 107,
+        "endLine": 26,
+        "endChar": 125
+      },
+      "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39513673_f2de74bd",
@@ -134,6 +230,54 @@
         "startChar": 25,
         "endLine": 27,
         "endChar": 26
+      },
+      "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f719a7d5_3f5ae514",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-09T12:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a320449d_c6c3e2b2",
+      "range": {
+        "startLine": 27,
+        "startChar": 25,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62de3dd6_2ccea1c2",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-09T12:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39513673_f2de74bd",
+      "range": {
+        "startLine": 27,
+        "startChar": 85,
+        "endLine": 27,
+        "endChar": 94
       },
       "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -185,6 +329,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "270288bf_7e631221",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-09T12:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d97d8834_6839fd27",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 6
+      },
+      "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9022427_4a4f3a77",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-09T12:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4eed15b_493fd5db",
+      "range": {
+        "startLine": 28,
+        "startChar": 34,
+        "endLine": 28,
+        "endChar": 72
+      },
+      "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdeba067_62036d55",
@@ -198,6 +390,30 @@
       "writtenOn": "2022-12-08T19:20:24Z",
       "side": 1,
       "message": "This is really great but we should also have an example of this. Also I wonder if we should split this into it\u0027s own \"codelab\" on adding an SQLite module. I was planning on adding one for events and since you are already writing in a style which matches that, I think it would be good.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c14b39_dca6df3b",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-09T12:02:30Z",
+      "side": 1,
+      "message": "I added an example. I don\u0027t agree with creating the colab for new modules: adding a new module should not be a popular thing to do and looking at other modules should be enough for anybody who might be interested.",
+      "parentUuid": "cdeba067_62036d55",
       "range": {
         "startLine": 29,
         "startChar": 0,
