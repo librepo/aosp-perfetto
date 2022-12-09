@@ -422,6 +422,30 @@
       },
       "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cebde8db_9a368eba",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-09T18:26:43Z",
+      "side": 1,
+      "message": "Adding a new module: sure not so common. However, adding a new query to an existing module: I think that\u0027s more popular than you imagine. For now, this is fine. Let\u0027s look at this later.",
+      "parentUuid": "40c14b39_dca6df3b",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "862125cd10c41058d1545a25f06ea1615d1072d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
