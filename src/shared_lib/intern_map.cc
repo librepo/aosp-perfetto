@@ -1,0 +1,52 @@
+/*
+ * Copyright (C) 2023 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "src/shared_lib/intern_map.h"
+
+#include <vector>
+
+namespace perfetto {
+InternMap::InternMap() = default;
+
+InternMap::~InternMap() {
+  std::vector<char*> to_free;
+  for (const auto& elem : map_) {
+    void* value = const_cast<void*>(elem.first.non_inline_value());
+    if (value) {
+      to_free.push_back(static_cast<char*>(value));
+    }
+  }
+  map_.clear();
+  for (char* value : to_free) {
+    delete[] value;
+  }
+}
+
+InternMap::FindOrAssignRes InternMap::FindOrAssign(int32_t type,
+                                                   const void* value,
+                                                   size_t value_size) {
+  // This would be more efficient with heterogeneous lookups, but C++17 doesn't
+  // support that.
+  auto it = map_.find(Key::NonOwning(type, value, value_size));
+  if (it != map_.end()) {
+    return {it->second, false};
+  }
+  uint64_t iid = ++last_iid_by_type_[type];
+  it = map_.emplace(Key::Owning(type, value, value_size), iid).first;
+  return {iid, true};
+}
+
+}  // namespace perfetto
