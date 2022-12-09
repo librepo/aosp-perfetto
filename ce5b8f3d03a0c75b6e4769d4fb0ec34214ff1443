@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf8e488_524da2cc",
+        "filename": "protos/perfetto/trace/ftrace/mali.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1687091
+      },
+      "writtenOn": "2022-12-09T21:12:51Z",
+      "side": 1,
+      "message": "yeeeaaah...",
+      "parentUuid": "8e23fb66_ba47b67c",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 14,
+        "endChar": 37
+      },
+      "revId": "ce5b8f3d03a0c75b6e4769d4fb0ec34214ff1443",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a160e985_390ac1be",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-09T21:02:08Z",
       "side": 1,
       "message": "these need to be added to the end of this file. As it stands right now, you will break a significant amount of Perfetto given the protobuf field renaming 😊",
+      "range": {
+        "startLine": 347,
+        "startChar": 23,
+        "endLine": 350,
+        "endChar": 27
+      },
+      "revId": "ce5b8f3d03a0c75b6e4769d4fb0ec34214ff1443",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4ba98ac_6bb0c5c8",
+        "filename": "src/tools/ftrace_proto_gen/event_list",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1687091
+      },
+      "writtenOn": "2022-12-09T21:12:51Z",
+      "side": 1,
+      "message": "ouchie, I\u0027ve made the change!",
+      "parentUuid": "a160e985_390ac1be",
       "range": {
         "startLine": 347,
         "startChar": 23,
