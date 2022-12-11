@@ -16,6 +16,7 @@
 
 -- Create the base tables and views containing the launch spans.
 SELECT RUN_METRIC('android/startup/launches.sql');
+SELECT IMPORT('android.startup.launches');
 
 -- Define the helper functions which will be used throught the remainder
 -- of the metric.
@@ -179,7 +180,7 @@ SELECT
       LAUNCH_TO_MAIN_THREAD_SLICE_PROTO(launches.id, 'bindApplication'),
       'time_activity_manager', (
         SELECT STARTUP_SLICE_PROTO(l.ts - launches.ts)
-        FROM launching_events l
+        FROM android_launching_events l
         WHERE l.ts BETWEEN launches.ts AND launches.ts + launches.dur
       ),
       'time_post_fork',

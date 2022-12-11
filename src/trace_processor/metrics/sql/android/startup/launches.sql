@@ -15,54 +15,25 @@
 
 -- Define process metadata functions.
 SELECT RUN_METRIC('android/process_metadata.sql');
+SELECT IMPORT('android.process_metadata');
+
+SELECT IMPORT('common.slices');
+SELECT IMPORT('android.startup.launches');
 
 -- The start of the launching event corresponds to the end of the AM handling
 -- the startActivity intent, whereas the end corresponds to the first frame drawn.
 -- Only successful app launches have a launching event.
 DROP TABLE IF EXISTS launching_events;
 CREATE TABLE launching_events AS
-SELECT
-  ts,
-  dur,
-  ts + dur AS ts_end,
-  STR_SPLIT(s.name, ": ", 1) AS package_name
-FROM slice s
-JOIN process_track t ON s.track_id = t.id
-JOIN process USING(upid)
-WHERE
-  s.name GLOB 'launching: *'
-  AND (process.name IS NULL OR process.name = 'system_server');
-
-SELECT CREATE_FUNCTION(
-  'SLICE_COUNT(slice_glob STRING)',
-  'INT',
-  'SELECT COUNT(1) FROM slice WHERE name GLOB $slice_glob'
-);
+SELECT * FROM android_launching_events;
 
 -- All activity launches in the trace, keyed by ID.
 -- Populated by different scripts depending on the platform version / contents.
 -- See android/startup/launches*.sql
 DROP TABLE IF EXISTS launches;
-CREATE TABLE launches(
-  id INTEGER PRIMARY KEY,
-  ts BIGINT,
-  ts_end BIGINT,
-  dur BIGINT,
-  package STRING,
-  launch_type STRING
-);
-
--- Note: on Q, we didn't have Android fingerprints but we *did*
--- have ActivityMetricsLogger events so we will use this approach
--- if we see any such events.
-SELECT CASE
-  WHEN SLICE_COUNT('launchingActivity#*:*') > 0
-    THEN RUN_METRIC('android/startup/launches_minsdk33.sql')
-  WHEN SLICE_COUNT('MetricsLogger:*') > 0
-    THEN RUN_METRIC('android/startup/launches_minsdk29.sql')
-  ELSE RUN_METRIC('android/startup/launches_maxsdk28.sql')
-  END;
-
+CREATE TABLE launches AS
+SELECT * FROM android_launches
+;
 -- Create a table containing only the slices which are necessary for determining
 -- whether a launch happened
 DROP TABLE IF EXISTS launch_indicator_slices;
@@ -117,7 +88,7 @@ WITH launch_with_type AS MATERIALIZED (
       LAUNCH_INDICATOR_SLICE_COUNT(l.ts, l.ts_end, t.utid, 'activityStart') AS a_start,
       LAUNCH_INDICATOR_SLICE_COUNT(l.ts, l.ts_end, t.utid, 'activityResume') AS a_resume
     FROM launches l
-    JOIN process_metadata_table p ON (
+    JOIN android_process_metadata_table p ON (
       l.package = p.package_name
       -- If the package list data source was not enabled in the trace, nothing
       -- will match the above constraint so also match any process whose name
