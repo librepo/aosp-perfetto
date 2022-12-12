@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c78fbb94_c5cba329",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-12T17:17:49Z",
+      "side": 1,
+      "message": "What does this column represent \"ts_before_show_on_screen\" is just the start of the submission, what do we need it for, I know this isn\u0027t part of the CL just a bit confused why we\u0027re storing its time.",
+      "range": {
+        "startLine": 42,
+        "startChar": 87,
+        "endLine": 42,
+        "endChar": 111
+      },
+      "revId": "5ad8149d9957edd50c63e3c18bbe88d0477d7925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
