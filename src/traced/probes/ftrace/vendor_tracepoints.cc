@@ -23,8 +23,9 @@
 #include <string>
 #include <vector>
 
+#include "perfetto/base/status.h"
 #include "perfetto/ext/base/file_utils.h"
-#include "protos/perfetto/android_vendor/atrace_categories.gen.h"
+#include "perfetto/ext/base/scoped_file.h"
 #include "src/traced/probes/ftrace/atrace_hal_wrapper.h"
 #include "src/traced/probes/ftrace/ftrace_procfs.h"
 #include "src/traced/probes/ftrace/proto_translation_table.h"
@@ -52,6 +53,32 @@ std::vector<GroupAndName> DiscoverTracepoints(AtraceHalWrapper* hal,
   return events;
 }
 
+base::Status ParseEventPath(base::StringView path,
+                            std::vector<GroupAndName>* category) {
+  while (!path.empty() && (path.at(0) == ' ' || path.at(0) == '\t')) {
+    path = path.substr(1);
+  }
+  size_t pos = path.find('/');
+  if (pos == path.npos) {
+    return base::ErrStatus("Ftrace event path not in group/event format");
+  }
+  base::StringView group = path.substr(0, pos);
+  if (group.empty()) {
+    return base::ErrStatus("Ftrace event path group is empty");
+  }
+  base::StringView name = path.substr(pos + 1);
+  pos = name.find('/');
+  if (pos != name.npos) {
+    return base::ErrStatus("Ftrace event path has extra / in event name");
+  }
+  if (name.empty()) {
+    return base::ErrStatus("Ftrace event name empty");
+  }
+
+  category->push_back(GroupAndName(group.ToStdString(), name.ToStdString()));
+  return base::OkStatus();
+}
+
 }  // namespace
 
 std::map<std::string, std::vector<GroupAndName>>
@@ -66,26 +93,48 @@ DiscoverVendorTracepointsWithHal(AtraceHalWrapper* hal, FtraceProcfs* ftrace) {
 base::Status DiscoverVendorTracepointsWithFile(
     const std::string& vendor_atrace_categories_path,
     std::map<std::string, std::vector<GroupAndName>>* categories_map) {
-  std::string contents;
-  bool res = base::ReadFile(vendor_atrace_categories_path, &contents);
-  if (!res) {
+  base::ScopedFstream f =
+      base::OpenFstream(vendor_atrace_categories_path.c_str(), "r");
+  if (!f) {
     return base::ErrStatus("Cannot read vendor atrace file: %s (errno: %d, %s)",
                            vendor_atrace_categories_path.c_str(), errno,
                            strerror(errno));
   }
-  protos::atrace::gen::Categories categories;
-  res = categories.ParseFromString(contents);
-  if (!res) {
-    return base::Status("Cannot parse vendor atrace file");
-  }
-  for (const protos::atrace::gen::Category& cat : categories.categories()) {
-    std::vector<GroupAndName> events;
-    for (const protos::atrace::gen::FtraceGroup& group : cat.groups()) {
-      for (const std::string& event : group.events()) {
-        events.push_back(GroupAndName(group.name(), event));
-      }
+  std::vector<GroupAndName>* category = nullptr;
+  char* linebuf = nullptr;
+  size_t linesize = 0;
+  for (;;) {
+    ssize_t size = getline(&linebuf, &linesize, f.get());
+    if (size == -1) {
+      free(linebuf);
+      break;
     }
-    (*categories_map)[cat.name()] = std::move(events);
+    base::StringView line(linebuf, static_cast<size_t>(size));
+    if (line.EndsWith("\n")) {
+      line = line.substr(0, line.size() - 1);
+    }
+    if (line.empty()) {
+      continue;
+    }
+    char firstchar = line.at(0);
+    if (firstchar == '\t' || firstchar == ' ') {
+      // The line begins with a whitespace. It should contain an ftrace event
+      // path, part of a previously defined category.
+      if (category == nullptr) {
+        free(linebuf);
+        return base::ErrStatus(
+            "Ftrace event path before category. Malformed vendor atrace file");
+      }
+      base::StringView path = line.substr(1);
+      base::Status status = ParseEventPath(path, category);
+      if (!status.ok()) {
+        free(linebuf);
+        return status;
+      }
+    } else {
+      // The line doesn't begin with a whitespace. Start a new category.
+      category = &(*categories_map)[line.ToStdString()];
+    }
   }
   return base::OkStatus();
 }
