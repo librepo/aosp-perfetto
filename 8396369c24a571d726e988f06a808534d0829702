@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3824f7d5_d36c390e",
+        "filename": "tools/java_heap_dump",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-12-12T15:41:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0881daae_077f8692",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 28
+      },
+      "revId": "8396369c24a571d726e988f06a808534d0829702",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68e1fbcc_66ed88e9",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-12T12:10:37Z",
       "side": 1,
       "message": "I would use seconds instead of minutes",
+      "range": {
+        "startLine": 254,
+        "startChar": 7,
+        "endLine": 254,
+        "endChar": 22
+      },
+      "revId": "8396369c24a571d726e988f06a808534d0829702",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3b07650_f539ead7",
+        "filename": "tools/java_heap_dump",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-12-12T15:41:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68e1fbcc_66ed88e9",
       "range": {
         "startLine": 254,
         "startChar": 7,
