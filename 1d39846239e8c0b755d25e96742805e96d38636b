@@ -149,6 +149,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9de65cc5_9abd9322",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2022-12-12T08:37:55Z",
+      "side": 1,
+      "message": "\u003e  I think it would not be worthy to do at this point since we are going to use separated instance\nSeparate tracefs instance may not arrive as fast as we expect: the patches will land on the latest kernel, and we may need to backport the patches to all supported kernel versions. Anyway it\u0027s still worth doing this right regardless of the decision of separate tracefs instances.",
+      "parentUuid": "e9a2850d_54a50609",
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd4e51d3_723c0de3",
         "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
         "patchSetId": 3
