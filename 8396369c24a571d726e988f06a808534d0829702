@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0881daae_077f8692",
+        "filename": "tools/java_heap_dump",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-12-12T12:10:37Z",
+      "side": 1,
+      "message": "I think these functions dealt with unreleased versions of android before the sdk number was incremented and we kind of have the same problem here.\n\nI would revert this part of the change and:\n\n* Add \u0027UpsideDownCake\u0027: 34 to the SDK dictionary above. This is speculative on the SDK number bump, but it\u0027s the best we can do right now.\n* Use `not release_or_newer(\u0027UpsideDownCake\u0027)` instead of `sdk() \u003c\u003d 32` below.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 28
+      },
+      "revId": "8396369c24a571d726e988f06a808534d0829702",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68e1fbcc_66ed88e9",
+        "filename": "tools/java_heap_dump",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-12-12T12:10:37Z",
+      "side": 1,
+      "message": "I would use seconds instead of minutes",
+      "range": {
+        "startLine": 254,
+        "startChar": 7,
+        "endLine": 254,
+        "endChar": 22
+      },
+      "revId": "8396369c24a571d726e988f06a808534d0829702",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
