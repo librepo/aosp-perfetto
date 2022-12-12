@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da85a8ea_848de317",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-12T17:29:28Z",
+      "side": 1,
+      "message": "Exciting to have a prototype. Lets keep diging into this by looking at more traces and using them as tests.",
+      "revId": "30b9c6d157b8b7017caab1ff517970160061c733",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab3b9e8_83e40e0c",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-12T17:29:28Z",
+      "side": 1,
+      "message": "Why is this value always the same? If its always the same do we need it?",
+      "range": {
+        "startLine": 27,
+        "startChar": 72,
+        "endLine": 27,
+        "endChar": 81
+      },
+      "revId": "30b9c6d157b8b7017caab1ff517970160061c733",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f730dbd2_803d2f34",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause_helper.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-12T17:29:28Z",
+      "side": 1,
+      "message": "When I first suggested a template it was like a lot of repeated tables, if its a single repeated view one forward and back, perhaps we don\u0027t need the template?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 44
+      },
+      "revId": "30b9c6d157b8b7017caab1ff517970160061c733",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
