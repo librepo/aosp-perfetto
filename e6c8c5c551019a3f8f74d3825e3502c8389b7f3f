@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e286069f_5c08e378",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-12T12:45:06Z",
+      "side": 1,
+      "message": "Overall very nice! Looking quite good!",
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72b209b_787085d5",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-12T12:45:06Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this happen in launches.sql?",
+      "range": {
+        "startLine": 18,
+        "startChar": 50,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df7a8402_b1e84bcd",
+        "filename": "src/trace_processor/stdlib/android/battery.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-12T12:45:06Z",
+      "side": 1,
+      "message": "This is too generic. We need a better name here but then I need to understand what data this contains. Let\u0027s discuss offline.",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 32
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e950af5_6b2c8ff4",
+        "filename": "src/trace_processor/stdlib/android/process_metadata.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-12T12:45:06Z",
+      "side": 1,
+      "message": "A single line comment here would still be useful I think.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9444db7f_ef330687",
+        "filename": "src/trace_processor/stdlib/android/process_metadata.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-12T12:45:06Z",
+      "side": 1,
+      "message": "android_process_metadata\n\nAlso I feel this should probably be an internal table and we should have a function for this instead but I\u0027m not 100% sure. I need to understand more how this is used.",
+      "range": {
+        "startLine": 29,
+        "startChar": 13,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94d7f715_6c2d2699",
+        "filename": "src/trace_processor/stdlib/android/startup/launches.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-12T12:45:06Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd235e23_fd526288",
+        "filename": "src/trace_processor/stdlib/android/startup/launches.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-12T12:45:06Z",
+      "side": 1,
+      "message": "This is very clever! Nice work. However, they should probably live in different files TBH.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 2
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c0f9b53_ef43a823",
+        "filename": "src/trace_processor/stdlib/android/startup/launches.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-12T12:45:06Z",
+      "side": 1,
+      "message": "This should be merged together into a single statement.",
+      "range": {
+        "startLine": 251,
+        "startChar": 43,
+        "endLine": 254,
+        "endChar": 66
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67abf109_489bf3fc",
+        "filename": "src/trace_processor/stdlib/common/slices.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-12T12:45:06Z",
+      "side": 1,
+      "message": "This should be call slice_helpers or similar.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452a8b74_86a88400",
+        "filename": "src/trace_processor/stdlib/common/slices.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-12T12:45:06Z",
+      "side": 1,
+      "message": "This probably doesn\u0027t belong here. Should be in another file which deals with timestamps of generic stuff.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 3
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
