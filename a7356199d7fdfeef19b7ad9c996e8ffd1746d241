@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f79763_b550bc81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-12-12T12:43:22Z",
+      "side": 1,
+      "message": "Thanks, basically LGTM. Couple high level comments:\n\n1. I\u0027m not a huge fan of the -1 special session id value. Can we instead add an extra field to CloneSessionRequest? Sorry, I realize this requires an extra cross-repo change\n\n2. The code in the tracing service used to write into a temporary file and then rename it. I\u0027m, not sure why that was the case, but why don\u0027t we need to do the same here?",
+      "revId": "a7356199d7fdfeef19b7ad9c996e8ffd1746d241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
