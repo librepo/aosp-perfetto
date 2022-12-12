@@ -30,4 +30,30 @@ SELECT
       LIMIT 1
     );
   '
-  );
+);
+
+-- Count slices with specified name.
+--
+-- @arg slice_glob STRING Name of the slices to counted.
+-- @ret INT               Number of slices with the name.
+SELECT CREATE_FUNCTION(
+  'SLICE_COUNT(slice_glob STRING)',
+  'INT',
+  'SELECT COUNT(1) FROM slice WHERE name GLOB $slice_glob'
+);
+
+-- Checks whether two spans are overlapping.
+--
+-- @arg ts1 LONG      Start of first span.
+-- @arg ts_end1 LONG  End of first span.
+-- @arg ts2 LONG      Start of second span.
+-- @arg ts_end2 LONG  End of second span.
+-- @ret BOOL          Whether two spans are overlapping.
+SELECT CREATE_FUNCTION(
+  'IS_SPANS_OVERLAPPING(ts1 LONG, ts_end1 LONG, ts2 LONG, ts_end2 LONG)',
+  'BOOL',
+  '
+    SELECT (IIF($ts1 < $ts2, $ts2, $ts1)
+      < IIF($ts_end1 < $ts_end2, $ts_end1, $ts_end2))
+  '
+);
