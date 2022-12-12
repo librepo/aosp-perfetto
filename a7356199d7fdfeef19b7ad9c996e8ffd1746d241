@@ -34,6 +34,24 @@
       "parentUuid": "21f79763_b550bc81",
       "revId": "a7356199d7fdfeef19b7ad9c996e8ffd1746d241",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f763af28_2ec13bf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-12-12T19:07:11Z",
+      "side": 1,
+      "message": "\u003e IMHO this is a pragmatic enough approach. I tried the other first, but was just a bunch of pluming all over the places for a very niche use case. I\u0027d really like to stick with this option as this is really bugreport being weird (and in some sense, can be seen as a somewhat special tracing session).\n\nFair enough :-) I\u0027d go for the other approach, but this is my personal preference.\n\n\u003e I think was me being paranoid and avoid exposing a half written file.\nIn any case, dumpstate waits for perfetto to exit [1] so we should be fine here.\n\nAh, good to know.\n\n\u003e TBH if we do the atomic rename trick, we should do it consistently, not just for bugreports.\nBUt then that\u0027s a change that has the potential of breaking some obscure user, so I didn\u0027t feel too adventurous.\n\nNo, I don\u0027t think we should do this, I was just curious why we did the rename in the first place.\n\nThanks, I\u0027ll take another look when the build is fixed.",
+      "parentUuid": "00bccbc4_89483fb2",
+      "revId": "a7356199d7fdfeef19b7ad9c996e8ffd1746d241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
