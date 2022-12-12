@@ -377,6 +377,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e0cb307_eaf45b24",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-12-12T08:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8eec85a_b6caba1d",
+      "range": {
+        "startLine": 91,
+        "startChar": 46,
+        "endLine": 93,
+        "endChar": 127
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "409ec238_0987fd4e",
@@ -390,6 +414,30 @@
       "writtenOn": "2022-11-09T10:33:20Z",
       "side": 1,
       "message": "Do we need this view?\n\nCould we just do a\n\nsource, name, COUNT(*)\nGROUP BY 1, 2\n\nWhere source is either \u0027next\u0027 or \u0027prev\u0027?",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 14
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e84ccf_b6af1406",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-12-12T08:06:18Z",
+      "side": 1,
+      "message": "Not relevant anymore",
+      "parentUuid": "409ec238_0987fd4e",
       "range": {
         "startLine": 95,
         "startChar": 0,
@@ -602,6 +650,30 @@
       "side": 1,
       "message": "I think its fine to report them as separate causes in a table, but we need to pick one to determine the \"cause\" otherwise we\u0027re just making a rank list of issues, and double counting potentially when both next and prev jank is the same stage (overweighting).\n\nI\u0027m not sure I fully understand why we are using delta percent at all, but why not max(next_jank_cause_duration, prev_jank_cause_duration)?",
       "parentUuid": "6ef6ebde_e6df5282",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 14
+      },
+      "revId": "81f0e0acaad8d93f13815143d36289a810d53be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d92c865f_619fb26a",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-12-12T08:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a21a1a15_88bb0d97",
       "range": {
         "startLine": 228,
         "startChar": 0,
