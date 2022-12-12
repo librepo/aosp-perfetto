@@ -14,6 +14,8 @@
 -- limitations under the License.
 --
 
+SELECT IMPORT('android.startup.launches');
+
 -- Create the base CPU span join table.
 SELECT RUN_METRIC('android/android_cpu_agg.sql');
 SELECT RUN_METRIC('android/cpu_info.sql');
@@ -24,7 +26,7 @@ SELECT RUN_METRIC('android/cpu_info.sql');
 DROP VIEW IF EXISTS launches_span_join_safe;
 CREATE VIEW launches_span_join_safe AS
 SELECT ts, dur, id AS launch_id
-FROM launches;
+FROM android_launches;
 
 -- Span join the CPU table with the launches table to get the
 -- breakdown per-cpu.
