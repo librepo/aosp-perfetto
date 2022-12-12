@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01dff71f_0e9a2c80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-12T11:31:42Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "12f84f76ed9cbdffce2647530192c53c6eb43a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a25ae28d_f0dbf473",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-12T11:31:42Z",
+      "side": 1,
+      "message": "Don\u0027t need to do this. It\u0027s pythonic just do do `if not line_to_match_dict`",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 33
+      },
+      "revId": "12f84f76ed9cbdffce2647530192c53c6eb43a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f048669d_ec6d9a23",
+        "filename": "tools/gen_stdlib_docs_json.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-12T11:31:42Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 138,
+        "startChar": 9,
+        "endLine": 138,
+        "endChar": 34
+      },
+      "revId": "12f84f76ed9cbdffce2647530192c53c6eb43a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
