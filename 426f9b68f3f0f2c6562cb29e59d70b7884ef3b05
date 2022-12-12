@@ -22,6 +22,30 @@
       },
       "revId": "426f9b68f3f0f2c6562cb29e59d70b7884ef3b05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69b1e470_069c733a",
+        "filename": "tools/gen_stdlib_docs_json.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-12T13:03:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "43293b87_e89f4131",
+      "range": {
+        "startLine": 21,
+        "startChar": 35,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "426f9b68f3f0f2c6562cb29e59d70b7884ef3b05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
