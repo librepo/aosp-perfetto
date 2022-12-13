@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9abfd75c_9386bfab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-13T23:05:25Z",
+      "side": 1,
+      "message": "r",
+      "revId": "69b549c885cd3634197882a54fc9d20b7540be8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "580ac61c_8ecc8ddd",
+        "filename": "test/trace_processor/graphics/mali.textproto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-13T23:05:25Z",
+      "side": 1,
+      "message": "You don\u0027t need this",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 73
+      },
+      "revId": "69b549c885cd3634197882a54fc9d20b7540be8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc5ae94_c5ba0b5e",
+        "filename": "test/trace_processor/graphics/mali.textproto",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-13T23:05:25Z",
+      "side": 1,
+      "message": "Why are we parsing generic event here? This should be the strongly typed ftrace protos you added in last CL.",
+      "range": {
+        "startLine": 8,
+        "startChar": 15,
+        "endLine": 16,
+        "endChar": 7
+      },
+      "revId": "69b549c885cd3634197882a54fc9d20b7540be8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79fd7179_27f7a45a",
+        "filename": "test/trace_processor/graphics/mali_test.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-13T23:05:25Z",
+      "side": 1,
+      "message": "LIKE is banned in trace processor. Please use GLOB",
+      "range": {
+        "startLine": 1,
+        "startChar": 38,
+        "endLine": 1,
+        "endChar": 42
+      },
+      "revId": "69b549c885cd3634197882a54fc9d20b7540be8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
