@@ -115,7 +115,7 @@ def match_create_functions(sql):
   errors = 0
 
   line_to_match_dict = match_pattern(create_function_pattern(), sql)
-  if line_to_match_dict:
+  if not line_to_match_dict:
     return []
 
   functions = {}
@@ -132,84 +132,133 @@ def match_create_functions(sql):
   return dict(sorted(functions.items()))
 
 
-def check_function_docs(path, rev_comment, fun_data):
+def check_function_docs(path, comment, fun_data):
   errors = 0
   has_ret, has_args, has_desc = False, False, False
 
-  for line in rev_comment:
-    # Break if the comment is finished
-    if not line or not line.startswith('--'):
-      break
-
+  next_block = 0
+  # Get documentation
+  for i, line in enumerate(comment[next_block:]):
     # Ignore empty lines
     if line == "--":
       continue
 
-    if line.startswith('-- @ret'):
-      if has_ret:
-        sys.stderr.write(f"Function can only return one element: '{line}'\n")
-        sys.stderr.write(f'{path}:\n"{line}"\n')
-        errors += 1
-        continue
-
-      m = re.match(function_return_pattern(), line)
-      if m is None:
-        sys.stderr.write("The return docs formatting is wrong. It should be:\n"
-                         "-- @ret [A-Z]* {desc}\n")
-        sys.stderr.write(f'{path}:\n"{line}"\n')
-        errors += 1
-        continue
-
-      if fun_data['ret_type'] != m.group(1):
-        sys.stderr.write(
-            f"The code specifies {fun_data['ret_type']} as return type, "
-            f"but its {m.group(1)} in docs.\n")
-        sys.stderr.write(f'{path}:\n"{line}"\n')
-        errors += 1
-        continue
-
-      has_ret = True
-      continue
-
-    if line.startswith('-- @arg'):
-      if not has_ret:
-        sys.stderr.write(
-            f"Arguments should be specified before return: '{line}'\n")
-        sys.stderr.write(f'{path}:\n"{line}"\n')
-        errors += 1
-        continue
-
-      m = re.match(args_pattern(), line)
-      if m is None:
-        sys.stderr.write("The arg docs formatting is wrong. It should be:\n"
-                         "-- @arg [a-z_]* [A-Z]* {desc}\n")
-        sys.stderr.write(f'{path}:\n"{line}"\n')
-        errors += 1
-        continue
-
-      arg_name, arg_type = m.group(1), m.group(2)
-      if arg_name not in fun_data['args']:
-        sys.stderr.write(
-            f"There is not argument '{arg_name} specified in code.\n")
-        sys.stderr.write(f'{path}:\n"{line}"\n')
-        errors += 1
-        continue
-
-      if arg_type != fun_data['args'][arg_name]:
-        sys.stderr.write(
-            f"In the code, the type of '{arg_name} is "
-            f"{fun_data['args'][arg_name]}, but according to the docs "
-            f"it is '{arg_type}.\n")
-        sys.stderr.write(f'{path}:\n"{line}"\n')
-        errors += 1
-        continue
-
-      has_args = True
-      continue
-
-    if has_args:
+    m = re.match('^-- @([a-z]*)', line)
+    if m is None:
       has_desc = True
+      continue
+
+    line_type = m.group(1)
+    if line_type == 'arg':
+      next_block = i
+      break
+
+    if line_type == 'ret':
+      sys.stderr.write(f"Return has to be after args.\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
       return errors
+
+    sys.stderr.write(f"Comment type '{line_type}' is not a valid schema.\n")
+    sys.stderr.write(f'{path}:\n"{line}"\n')
+    errors += 1
+    return errors
+
+  # Get args
+  for i, line in enumerate(comment[next_block:]):
+    # Ignore empty lines
+    if line == "--":
+      continue
+
+    m = re.match('^-- @([a-z]*)', line)
+    if m is None:
+      continue
+
+    line_type = m.group(1)
+    if line_type == 'ret':
+      next_block = next_block + i
+      break
+
+    if line_type != 'arg':
+      sys.stderr.write(f"Comment type '{line_type}' is not a valid schema.\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
+      return errors
+
+    m = re.match(args_pattern(), line)
+    if m is None:
+      sys.stderr.write("The arg docs formatting is wrong. It should be:\n"
+                       "-- @arg [a-z_]* [A-Z]* {desc}\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
+      continue
+
+    arg_name, arg_type = m.group(1), m.group(2)
+    if arg_name not in fun_data['args']:
+      sys.stderr.write(
+          f"There is not argument '{arg_name}' specified in code.\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
+      continue
+
+    if arg_type != fun_data['args'][arg_name]:
+      sys.stderr.write(
+          f"In the code, the type of '{arg_name}' is "
+          f"'{fun_data['args'][arg_name]}', but according to the docs "
+          f"it is '{arg_type}'.\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
+      continue
+
+    has_args = True
+    continue
+
+  # Get return
+  for i, line in enumerate(comment[next_block:]):
+    if line == "--":
+      continue
+
+    m = re.match('^-- @([a-z]*)', line)
+    if m is None:
+      continue
+
+    line_type = m.group(1)
+    if line_type == 'arg':
+      sys.stderr.write(f"Args can't be specified after ret.\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
+      return errors
+
+    if line_type != 'ret':
+      sys.stderr.write(f"Comment type '{line_type}' is not a valid schema.\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
+      return errors
+
+    if has_ret:
+      sys.stderr.write(f"Function can only return one element: '{line}'\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
+      continue
+
+    m = re.match(function_return_pattern(), line)
+    if m is None:
+      sys.stderr.write("The return docs formatting is wrong. It should be:\n"
+                       "-- @ret [A-Z]* {desc}\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
+      continue
+
+    if fun_data['ret_type'] != m.group(1):
+      sys.stderr.write(
+          f"The code specifies {fun_data['ret_type']} as return type, "
+          f"but its {m.group(1)} in docs.\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
+      continue
+
+    has_ret = True
+    continue
 
   if not has_ret:
     sys.stderr.write(f"Return value was not specified in the documentation "
@@ -230,6 +279,8 @@ def check_function_docs(path, rev_comment, fun_data):
     sys.stderr.write(f'{path}')
     errors += 1
     return errors
+
+  return errors
 
 
 def check_create_functions(path, module, sql):
@@ -253,7 +304,8 @@ def check_create_functions(path, module, sql):
                        f"should start with '{module.upper()}_'\n")
       sys.stderr.write(f'{path}')
       errors += 1
-    errors += check_function_docs(path, lines[line_id - 1::-1], fun_data)
+    comment = fetch_comment(lines[line_id - 1::-1])
+    errors += check_function_docs(path, comment, fun_data)
 
   return errors
 
