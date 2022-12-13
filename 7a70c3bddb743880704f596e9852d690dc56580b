@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cba0f65_be9c6a1b",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-13T19:47:04Z",
+      "side": 1,
+      "message": "CLOCK_BOOTTIME is highly preferred because it \"counts\" during system suspend (otherwise it\u0027s the same as CLOCK_MONOTONIC iirc), which is very useful when collecting and showing system traces as otherwise you might not realise that events were actually ~hours of wallclock time apart due to a suspend.\n\nHowever this means that if a trace has data under both boottime and other clocks, there are discontinuities after the device unsuspends. Perfetto has periodic \"clock snapshots\" that try to serve as points where clock domains can be reconciled, but that\u0027s imperfect since it\u0027s done from userspace (both because clocks are read one by one, and because the userspace process doesn\u0027t know when exactly an unsuspend happens). So clock sync is quite disappointing in practice, even between globally consistent clocks such as clock_monotonic and clock_boottime.\n\nThat\u0027s a limitation on Perfetto side. We\u0027ve wanted to add a tracepoint or similar to the kernel that would give us a set of clocks after post-unsuspend-adjustment for a while now. Kernel tracing maintainers were supportive, but we haven\u0027t found the engineering bandwidth to actually do it yet.\n\nPart of my comment was that we need to be mindful of these limitations when considering how to get useful data/visualisation out of a mixed kernel+hyp trace.\n\nre: which clock corresponds to `cntpct_el0` on ARM64 - I\u0027d also need to do a kernel dive since the clocks have N different names (tracing vs perf-event vs scheduling code each have their own terminology for the same underlying clocks), so I keep forgetting which is which.",
+      "parentUuid": "ffc2353d_e5b55b79",
+      "range": {
+        "startLine": 709,
+        "startChar": 12,
+        "endLine": 709,
+        "endChar": 44
+      },
+      "revId": "7a70c3bddb743880704f596e9852d690dc56580b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62e69b7a_7e29fb58",
         "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
         "patchSetId": 4
