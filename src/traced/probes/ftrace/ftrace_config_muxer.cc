@@ -49,14 +49,16 @@ constexpr size_t kAllSyscallsId = kMaxSyscalls + 1;
 // and FtraceConfigMuxer::SetupClock() should be also changed accordingly.
 constexpr const char* kClocks[] = {"boot", "global", "local"};
 
-void AddEventGroup(const ProtoTranslationTable* table,
-                   const std::string& group,
-                   std::set<GroupAndName>* to) {
+void AddEventGroup(
+    const ProtoTranslationTable* table,
+    const std::string& group,
+    std::map<GroupAndName, FtraceConfigMuxer::EventErrorHandling>* to) {
   const std::vector<const Event*>* events = table->GetEventsByGroup(group);
   if (!events)
     return;
   for (const Event* event : *events)
-    to->insert(GroupAndName(group, event->name));
+    to->emplace(GroupAndName(group, event->name),
+                FtraceConfigMuxer::EventErrorHandling::kReport);
 }
 
 std::set<GroupAndName> ReadEventsInGroupFromFs(
@@ -103,25 +105,27 @@ void IntersectInPlace(const std::vector<std::string>& unsorted_a,
 
 // This is just to reduce binary size and stack frame size of the insertions.
 // It effectively undoes STL's set::insert inlining.
-void PERFETTO_NO_INLINE InsertEvent(const char* group,
-                                    const char* name,
-                                    std::set<GroupAndName>* dst) {
-  dst->insert(GroupAndName(group, name));
+void PERFETTO_NO_INLINE InsertEvent(
+    const char* group,
+    const char* name,
+    std::map<GroupAndName, FtraceConfigMuxer::EventErrorHandling>* dst) {
+  dst->emplace(GroupAndName(group, name),
+               FtraceConfigMuxer::EventErrorHandling::kReport);
 }
 
 }  // namespace
 
-std::set<GroupAndName> FtraceConfigMuxer::GetFtraceEvents(
-    const FtraceConfig& request,
-    const ProtoTranslationTable* table) {
-  std::set<GroupAndName> events;
+std::map<GroupAndName, FtraceConfigMuxer::EventErrorHandling>
+FtraceConfigMuxer::GetFtraceEvents(const FtraceConfig& request,
+                                   const ProtoTranslationTable* table) {
+  std::map<GroupAndName, EventErrorHandling> events;
   for (const auto& config_value : request.ftrace_events()) {
     std::string group;
     std::string name;
     std::tie(group, name) = EventToStringGroupAndName(config_value);
     if (name == "*") {
       for (const auto& event : ReadEventsInGroupFromFs(*ftrace_, group))
-        events.insert(event);
+        events.emplace(event, EventErrorHandling::kReport);
     } else if (group.empty()) {
       // If there is no group specified, find an event with that name and
       // use it's group.
@@ -133,9 +137,10 @@ std::set<GroupAndName> FtraceConfigMuxer::GetFtraceEvents(
             name.c_str());
         continue;
       }
-      events.insert(GroupAndName(e->group, e->name));
+      events.emplace(GroupAndName(e->group, e->name),
+                     EventErrorHandling::kReport);
     } else {
-      events.insert(GroupAndName(group, name));
+      events.emplace(GroupAndName(group, name), EventErrorHandling::kReport);
     }
   }
   if (RequiresAtrace(request)) {
@@ -379,8 +384,7 @@ std::set<GroupAndName> FtraceConfigMuxer::GetFtraceEvents(
 
       if (category == "regulators") {
         AddEventGroup(table, "regulator", &events);
-        events.insert(
-            GroupAndName("regulator", "regulator_set_voltage_complete"));
+        InsertEvent("regulator", "regulator_set_voltage_complete", &events);
         InsertEvent("regulator", "regulator_set_voltage", &events);
         InsertEvent("regulator", "regulator_enable_delay", &events);
         InsertEvent("regulator", "regulator_enable_complete", &events);
@@ -407,8 +411,7 @@ std::set<GroupAndName> FtraceConfigMuxer::GetFtraceEvents(
 
       if (category == "pagecache") {
         AddEventGroup(table, "filemap", &events);
-        events.insert(
-            GroupAndName("filemap", "mm_filemap_delete_from_page_cache"));
+        InsertEvent("filemap", "mm_filemap_delete_from_page_cache", &events);
         InsertEvent("filemap", "mm_filemap_add_to_page_cache", &events);
         InsertEvent("filemap", "filemap_set_wb_err", &events);
         InsertEvent("filemap", "file_check_and_advance_wb_err", &events);
@@ -449,8 +452,10 @@ std::set<GroupAndName> FtraceConfigMuxer::GetFtraceEvents(
   // If throttle_rss_stat: true, use the rss_stat_throttled event if supported
   if (request.throttle_rss_stat() && ftrace_->SupportsRssStatThrottled()) {
     auto it = std::find_if(
-        events.begin(), events.end(), [](const GroupAndName& event) {
-          return event.group() == "kmem" && event.name() == "rss_stat";
+        events.begin(), events.end(),
+        [](const std::pair<GroupAndName, EventErrorHandling>& event) {
+          return event.first.group() == "kmem" &&
+                 event.first.name() == "rss_stat";
         });
 
     if (it != events.end()) {
@@ -609,7 +614,8 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request,
     }
   }
 
-  std::set<GroupAndName> events = GetFtraceEvents(request, table_);
+  std::map<GroupAndName, EventErrorHandling> events =
+      GetFtraceEvents(request, table_);
 
   // Vendors can provide a set of extra ftrace categories to be enabled when a
   // specific atrace category is used (e.g. "gfx" -> ["my_hw/my_custom_event",
@@ -618,7 +624,7 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request,
   for (const std::string& category : request.atrace_categories()) {
     if (vendor_events_.count(category)) {
       for (const GroupAndName& event : vendor_events_[category]) {
-        events.insert(event);
+        events.emplace(event, EventErrorHandling::kIgnore);
       }
     }
   }
@@ -633,13 +639,18 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request,
     UpdateAtrace(request, errors ? &errors->atrace_errors : nullptr);
   }
 
-  for (const auto& group_and_name : events) {
+  for (const auto& it : events) {
+    const GroupAndName& group_and_name = it.first;
+    EventErrorHandling err_handling = it.second;
     const Event* event = table_->GetOrCreateEvent(group_and_name);
     if (!event) {
-      PERFETTO_DLOG("Can't enable %s, event not known",
-                    group_and_name.ToString().c_str());
-      if (errors)
-        errors->unknown_ftrace_events.push_back(group_and_name.ToString());
+      if (err_handling != EventErrorHandling::kIgnore) {
+        PERFETTO_DLOG("Can't enable %s, event not known",
+                      group_and_name.ToString().c_str());
+        if (errors) {
+          errors->unknown_ftrace_events.push_back(group_and_name.ToString());
+        }
+      }
       continue;
     }
     // Niche option to skip events that are in the config, but don't have a
@@ -665,9 +676,13 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request,
       current_state_.ftrace_events.AddEnabledEvent(event->ftrace_event_id);
       filter.AddEnabledEvent(event->ftrace_event_id);
     } else {
-      PERFETTO_DPLOG("Failed to enable %s.", group_and_name.ToString().c_str());
-      if (errors)
-        errors->failed_ftrace_events.push_back(group_and_name.ToString());
+      if (err_handling != EventErrorHandling::kIgnore) {
+        PERFETTO_DPLOG("Failed to enable %s.",
+                       group_and_name.ToString().c_str());
+        if (errors) {
+          errors->failed_ftrace_events.push_back(group_and_name.ToString());
+        }
+      }
     }
   }
 
