@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a30b3e_a5aece2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-12-13T15:27:24Z",
+      "side": 1,
+      "message": "Following up as I\u0027ve added a test based on review comments on crev.com/4071005\n\nFriendly ping on getting this reviewed, thanks!",
+      "revId": "1e9221d8fb5b687a2b833a5b78c3a5aa8da112e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
