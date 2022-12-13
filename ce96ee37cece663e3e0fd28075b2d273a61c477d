@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaeb3fef_1cb17309",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-12-13T16:36:42Z",
+      "side": 1,
+      "message": "Note I also reworked the test to check for the actual desired scraping behavior, instead of relying on indirect evidence like the number of allocated chunks.",
+      "revId": "ce96ee37cece663e3e0fd28075b2d273a61c477d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -33,6 +33,24 @@
       "message": "Could we do this in TrackEventInternal::NewTracePacket?\n\nAlternatively, since this seems a little brittle wrt. other data sources using the trace writer directly, WDYT about comparing trace_writer-\u003ewritten() instead of setting/clearing a boolean in TraceContext::AddEmptyTracePacket()? (i.e. checking if any additional data was written since the last empty packet was emitted, and if not, skip writing another one)",
       "revId": "69f726e0db23406b609f17c963ff2614d847069a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3046f95b_eeca35f0",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-12-13T16:36:42Z",
+      "side": 1,
+      "message": "Comparing written bytes sounds more robust indeed, thanks for the idea!",
+      "parentUuid": "039a03d6_73391409",
+      "revId": "69f726e0db23406b609f17c963ff2614d847069a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
