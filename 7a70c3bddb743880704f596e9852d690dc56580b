@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ffc2353d_e5b55b79",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1951687
+      },
+      "writtenOn": "2022-12-13T18:19:19Z",
+      "side": 1,
+      "message": "The hypervisor timestamp is created from the arm64 cntpct_el0 counter (the arch timer) and converts the value to ns using the same data as sched_clock().\n\nNow, AFAIK (I\u0027ll double check), that timer is coherent accross CPUs, and local -\u003e sched_clock(). So despite the name, on arm64 it seems alright to compare CPU traces using that clock.\n\nWhat is the rational being using boottime by default? I\u0027m not familiar with the timekeeping framework, but a quick look seems to indicate the same sched_clock() is used anyway. A quick experiment shows a constant offset between both clocks ... but I don\u0027t see any advantage using [boot].\n\nAs per the monotonicity, I don\u0027t think there are any guarantee, the timer resolution is such that you can read it several times in a row and not see any change: here\u0027s an example on a Pixel6:\n\n```\n[    0.000000] sched_clock: 56 bits at 24MHz, resolution 40ns\n```",
+      "parentUuid": "76a5cd47_bd915252",
+      "range": {
+        "startLine": 709,
+        "startChar": 12,
+        "endLine": 709,
+        "endChar": 44
+      },
+      "revId": "7a70c3bddb743880704f596e9852d690dc56580b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62e69b7a_7e29fb58",
         "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
         "patchSetId": 4
