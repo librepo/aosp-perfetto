@@ -83,6 +83,7 @@ message TraceProcessorRpc {
     TPM_ENABLE_METATRACE = 8;
     TPM_DISABLE_AND_READ_METATRACE = 9;
     TPM_GET_STATUS = 10;
+    TPM_SET_CONFIG = 11;
   }
 
   oneof type {
@@ -112,6 +113,8 @@ message TraceProcessorRpc {
     ComputeMetricArgs compute_metric_args = 105;
     // For TPM_ENABLE_METATRACE.
     EnableMetatraceArgs enable_metatrace_args = 106;
+
+    SetConfigArgs set_config_args = 107;
 
     // TraceProcessorMethod response args.
     // For TPM_APPEND_TRACE_DATA.
@@ -276,4 +279,12 @@ message DisableAndReadMetatraceResult {
 // in descriptor.proto.
 message DescriptorSet {
   repeated DescriptorProto descriptors = 1;
+}
+
+message SetConfigArgs {
+  enum DropTrackEventDataBefore {
+    NO_DROP = 0;
+    TRACK_EVENT_RANGE_OF_INTEREST = 1;
+  }
+  optional DropTrackEventDataBefore drop_track_event_data_before = 1;
 }

@@ -22,6 +22,7 @@ import {
   ComputeMetricResult,
   DisableAndReadMetatraceResult,
   QueryArgs,
+  SetConfigArgs,
 } from './protos';
 import {NUM, NUM_NULL, STR} from './query_result';
 import {
@@ -74,6 +75,7 @@ export abstract class Engine {
   private rxBuf = new ProtoRingBuffer();
   private pendingParses = new Array<Deferred<void>>();
   private pendingEOFs = new Array<Deferred<void>>();
+  private pendingSetConfigs = new Array<Deferred<void>>();
   private pendingQueries = new Array<WritableQueryResult>();
   private pendingRestoreTables = new Array<Deferred<void>>();
   private pendingComputeMetrics = new Array<Deferred<ComputeMetricResult>>();
@@ -170,6 +172,9 @@ export abstract class Engine {
       case TPM.TPM_FINALIZE_TRACE_DATA:
         assertExists(this.pendingEOFs.shift()).resolve();
         break;
+      case TPM.TPM_SET_CONFIG:
+        assertExists(this.pendingSetConfigs.shift()).resolve();
+        break;
       case TPM.TPM_RESTORE_INITIAL_TABLES:
         assertExists(this.pendingRestoreTables.shift()).resolve();
         break;
@@ -240,6 +245,20 @@ export abstract class Engine {
     rpc.request = TPM.TPM_FINALIZE_TRACE_DATA;
     this.rpcSendRequest(rpc);
     return asyncRes;  // Linearize with the worker.
+  }
+
+  setConfig(cropTrackEvents: boolean): Promise<void> {
+    const asyncRes = defer<void>();
+    this.pendingSetConfigs.push(asyncRes);
+    const rpc = TraceProcessorRpc.create();
+    rpc.request = TPM.TPM_SET_CONFIG;
+    const args = rpc.setConfigArgs = new SetConfigArgs();
+    if (cropTrackEvents) {
+      args.dropTrackEventDataBefore =
+          SetConfigArgs.DropTrackEventDataBefore.TRACK_EVENT_RANGE_OF_INTEREST;
+    }
+    this.rpcSendRequest(rpc);
+    return asyncRes;
   }
 
   // Resets the trace processor state by destroying any table/views created by

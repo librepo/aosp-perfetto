@@ -148,6 +148,13 @@ const ENABLE_CHROME_RELIABLE_RANGE_ANNOTATION_FLAG = featureFlags.register({
   defaultValue: false,
 });
 
+const CROP_TRACK_EVENTS_FLAG = featureFlags.register({
+  id: 'cropTrackEvents',
+  name: 'cropTrackEvents',
+  description: 'Crop track events',
+  defaultValue: false,
+});
+
 // A local storage key where the indication that JSON warning has been shown is
 // stored.
 const SHOWN_JSON_WARNING_KEY = 'shownJsonWarning';
@@ -340,6 +347,10 @@ export class TraceController extends Controller<States> {
       const enginePort = resetEngineWorker();
       engine = new WasmEngineProxy(
         this.engineId, enginePort, LoadingManager.getInstance);
+      if (CROP_TRACK_EVENTS_FLAG.get()) {
+        console.log('Resetting Trace Processor with track events cropping');
+        engine.setConfig(true);
+      }
     }
     this.engine = engine;
 
@@ -347,6 +358,7 @@ export class TraceController extends Controller<States> {
       this.engine.enableMetatrace(
           assertExists(getEnabledMetatracingCategories()));
     }
+
     frontendGlobals.bottomTabList =
         new BottomTabList(engine.getProxy('BottomTabList'));
 
