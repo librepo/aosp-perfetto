@@ -1,0 +1,43 @@
+packet { system_info { utsname { sysname: "Linux" release: "5.10.0" } } }
+
+packet {
+  ftrace_events {
+    cpu: 2
+    event {
+      timestamp: 751796307210
+      pid: 2857
+      generic {
+        event_name: "mali_KCPU_CQS_WAIT_START"
+        field { name: "info_val1" uint_value: 1 }
+        field { name: "info_val2" uint_value: 0 }
+        field { name: "kctx_tgid" int_value: 2201 }
+        field { name: "kctx_id" uint_value: 10 }
+        field { name: "id" uint_value: 0 }
+      }
+    }
+    event {
+      timestamp: 751800621175
+      pid: 2857
+      generic {
+        event_name: "mali_KCPU_CQS_WAIT_END"
+        field { name: "info_val1" uint_value: 412313493488 }
+        field { name: "info_val2" uint_value: 0 }
+        field { name: "kctx_tgid" int_value: 2201 }
+        field { name: "kctx_id" uint_value: 10 }
+        field { name: "id" uint_value: 0 }
+      }
+    }
+    event {
+      timestamp: 751800638997
+      pid: 2857
+      generic {
+        event_name: "mali_KCPU_CQS_SET"
+        field { name: "info_val1" uint_value: 412313493480 }
+        field { name: "info_val2" uint_value: 0 }
+        field { name: "kctx_tgid" int_value: 2201 }
+        field { name: "kctx_id" uint_value: 10 }
+        field { name: "id" uint_value: 0 }
+      }
+    }
+  }
+}
