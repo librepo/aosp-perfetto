@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b2a050_d3739211",
+        "filename": "test/trace_processor/graphics/mali.textproto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687091
+      },
+      "writtenOn": "2022-12-13T23:50:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "580ac61c_8ecc8ddd",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 73
+      },
+      "revId": "69b549c885cd3634197882a54fc9d20b7540be8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fc5ae94_c5ba0b5e",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76bd4107_6c7a4d14",
+        "filename": "test/trace_processor/graphics/mali.textproto",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1687091
+      },
+      "writtenOn": "2022-12-13T23:50:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fc5ae94_c5ba0b5e",
+      "range": {
+        "startLine": 8,
+        "startChar": 15,
+        "endLine": 16,
+        "endChar": 7
+      },
+      "revId": "69b549c885cd3634197882a54fc9d20b7540be8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79fd7179_27f7a45a",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-12-13T23:05:25Z",
       "side": 1,
       "message": "LIKE is banned in trace processor. Please use GLOB",
+      "range": {
+        "startLine": 1,
+        "startChar": 38,
+        "endLine": 1,
+        "endChar": 42
+      },
+      "revId": "69b549c885cd3634197882a54fc9d20b7540be8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d246d10b_978d6f07",
+        "filename": "test/trace_processor/graphics/mali_test.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687091
+      },
+      "writtenOn": "2022-12-13T23:50:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79fd7179_27f7a45a",
       "range": {
         "startLine": 1,
         "startChar": 38,
