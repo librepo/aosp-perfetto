@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "69f726e0db23406b609f17c963ff2614d847069a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "039a03d6_73391409",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-12-13T15:29:43Z",
+      "side": 1,
+      "message": "Could we do this in TrackEventInternal::NewTracePacket?\n\nAlternatively, since this seems a little brittle wrt. other data sources using the trace writer directly, WDYT about comparing trace_writer-\u003ewritten() instead of setting/clearing a boolean in TraceContext::AddEmptyTracePacket()? (i.e. checking if any additional data was written since the last empty packet was emitted, and if not, skip writing another one)",
+      "revId": "69f726e0db23406b609f17c963ff2614d847069a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
