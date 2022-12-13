@@ -599,6 +599,7 @@ class TrackEventDataSource
             WriteTrackEventArgs(std::move(event_ctx),
                                 std::forward<Arguments>(args)...);
           }  // event_ctx
+          ctx.tls_inst_->last_packet_was_empty = false;
         });
   }
 
