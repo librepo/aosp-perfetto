@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306517f5_c20868db",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_descriptors.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5093,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-13T18:03:08Z",
+      "side": 1,
+      "message": "this shouldn\u0027t have moved in the array, did you make a manual edit?\n\nTry rerunning:\n* tools/gen_all\n* tools/run_ftrace_proto_gen",
+      "range": {
+        "startLine": 5093,
+        "startChar": 3,
+        "endLine": 5093,
+        "endChar": 21
+      },
+      "revId": "c7de7456556fc536b9cd4db0e9fb57ea6c332cf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
