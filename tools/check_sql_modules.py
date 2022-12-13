@@ -21,6 +21,7 @@ from __future__ import division
 from __future__ import print_function
 
 import os
+import typing
 import re
 import sys
 from sql_modules_utils import *
@@ -28,71 +29,122 @@ from sql_modules_utils import *
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-# Check that CREATE VIEW/TABLE has a matching schema before it.
-def check_create_table_view(path, module, sql):
-  errors = 0
-  obj_name, schema_cols, schema_desc = None, False, False
-  lines = sql.split('\n')
-  for i, line in enumerate(lines):
-    create_line = re.match(create_table_view_pattern(), line)
+class TableViewDocs:
 
-    # Ignore all lines that don't create an object
-    if create_line is None:
-      continue
+  def __init__(self, columns: list, path: str):
+    self.columns = columns
+    self.path = path
 
-    obj_name = create_line.group(2)
+  def create_from_comment(path: str, comment: list, module: str, matches):
+    obj_type, name = matches[:2]
+    if re.match(r'^internal_.*', name):
+      return 0, None
 
-    # Ignore 'internal_' tables|views
-    if re.match(r'^internal_.*', obj_name):
-      continue
-
-    # Check whether the name starts with module_name
-    starts_with_module_name = re.match(f'^{module}_.*', obj_name)
-    if module == 'common':
-      if starts_with_module_name:
-        sys.stderr.write(
-            f"Invalid name in module {obj_name}. "
-            f"In module 'common' the name shouldn't start with 'common_'.\n")
-        errors += 1
-    else:
-      if not starts_with_module_name:
-        sys.stderr.write(f"Invalid name in module {obj_name}. "
-                         f"View/table name has to begin with {module}_.\n")
-        sys.stderr.write(f'{path}:\n"{line}"\n')
-        errors += 1
-
-    # Validate the schema before the create line.
-    for comment_line in fetch_comment(lines[i - 1::-1]):
+    errors = validate_name(name, module)
+    has_desc, has_cols = False, False
+    col_start = 0
+    for i, line in enumerate(comment):
       # Ignore only '--' line.
-      if comment_line == '--':
+      if line == '--':
         continue
 
       # Break on SQL lines (lines with words without '--' at the beginning)
       # and empty lines.
-      if not line or not comment_line.startswith('--'):
+      if not line or not line.startswith('--'):
         break
 
-      # Look for '-- @column' line as a column description
-      column_line = re.match(column_pattern(), comment_line)
-      if column_line is not None:
-        if not schema_desc:
-          sys.stderr.write(f"Columns needs to be defined after description.\n")
-          sys.stderr.write(f'{path}:\n"{comment_line}"\n')
-          errors += 1
-          continue
-
-        schema_cols = True
+      if line.startswith('-- @column'):
+        col_start = i
         continue
 
-      # The only  option left is a description, but it has to be after
-      # schema columns.
-      schema_desc = True
+      if line.startswith('-- @'):
+        sys.stderr.write(f"Wrong schema in {obj_type} '{name}'.\n")
+        sys.stderr.write(f'{path}:\n"{line}"\n')
+        return errors + 1, None
 
-    if not schema_cols:
-      sys.stderr.write((f"Missing documentation schema for {obj_name}\n"))
+      if col_start == 0:
+        has_desc = True
+
+    if not has_desc:
+      sys.stderr.write(f"No description in {obj_type} '{name}'.\n")
       sys.stderr.write(f'{path}:\n"{line}"\n')
-      errors += 1
-    obj_name, schema_cols, schema_desc = None, False, False
+      return errors + 1, None
+
+    if col_start == 0:
+      sys.stderr.write(f"No columns for {obj_type} '{name}'.\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      return errors + 1, None
+
+    return errors, TableViewDocs(comment[col_start:], path)
+
+  def check_comment(self):
+    errors = 0
+    for line in self.columns:
+      # Ignore only '--' line.
+      if line == '--' or not line.startswith('-- @column'):
+        continue
+
+      # Look for '-- @column' line as a column description
+      line = re.match(column_pattern(), line)
+      if not line:
+        sys.stderr.write(f"Wrong column description.\n")
+        sys.stderr.write(f'{self.path}:\n"{line}"\n')
+        errors += 1
+        continue
+
+      return errors
+
+    sys.stderr.write((f"Missing columns for {obj_name}\n"))
+    sys.stderr.write(f'{self.path}:\n"{line}"\n')
+    return errors + 1
+
+
+class FunctionDocs:
+
+  def __init__(self, code_data: str, module: str, name: str, desc: str,
+               args: list, ret_type: str, ret_name: str):
+    self.code_data = code_data
+    self.module = module
+    self.name = name
+    self.desc = desc
+    self.args = args
+    self.ret_type = ret_type
+    self.ret_name = ret_name
+
+
+# Check whether the name starts with module_name
+def validate_name(name, module, upper=False):
+  module_pattern = f'^{module}_.*'
+  if upper:
+    module_pattern = module_pattern.upper()
+  starts_with_module_name = re.match(module_pattern, name)
+  if module == 'common':
+    if starts_with_module_name:
+      sys.stderr.write(f"Invalid name in module {name}. "
+                       f"In module 'common' the name shouldn't "
+                       f"start with '{module_patern}'.\n")
+      return 1
+  else:
+    if not starts_with_module_name:
+      sys.stderr.write(f"Invalid name in module {name}. "
+                       f"Name has to begin with '{module_pattern}'.\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      return 1
+  return 0
+
+
+# Check that CREATE VIEW/TABLE has a matching schema before it.
+def check_create_table_view(path, module, sql):
+  line_id_to_match = match_pattern(create_table_view_pattern(), sql)
+  lines = sql.split('\n')
+  errors = 0
+  for line_id, matches in line_id_to_match.items():
+    comment = fetch_comment(lines[line_id - 1::-1])
+    views_errors, x = TableViewDocs.create_from_comment(path, comment, module,
+                                                        matches)
+    errors += views_errors
+    if x:
+      errors += x.check_comment()
 
   return errors
 
@@ -115,7 +167,7 @@ def match_create_functions(sql):
   errors = 0
 
   line_to_match_dict = match_pattern(create_function_pattern(), sql)
-  if line_to_match_dict:
+  if not line_to_match_dict:
     return []
 
   functions = {}
@@ -132,84 +184,133 @@ def match_create_functions(sql):
   return dict(sorted(functions.items()))
 
 
-def check_function_docs(path, rev_comment, fun_data):
+def check_function_docs(path, comment, fun_data):
   errors = 0
   has_ret, has_args, has_desc = False, False, False
 
-  for line in rev_comment:
-    # Break if the comment is finished
-    if not line or not line.startswith('--'):
-      break
-
+  next_block = 0
+  # Get documentation
+  for i, line in enumerate(comment[next_block:]):
     # Ignore empty lines
     if line == "--":
       continue
 
-    if line.startswith('-- @ret'):
-      if has_ret:
-        sys.stderr.write(f"Function can only return one element: '{line}'\n")
-        sys.stderr.write(f'{path}:\n"{line}"\n')
-        errors += 1
-        continue
-
-      m = re.match(function_return_pattern(), line)
-      if m is None:
-        sys.stderr.write("The return docs formatting is wrong. It should be:\n"
-                         "-- @ret [A-Z]* {desc}\n")
-        sys.stderr.write(f'{path}:\n"{line}"\n')
-        errors += 1
-        continue
-
-      if fun_data['ret_type'] != m.group(1):
-        sys.stderr.write(
-            f"The code specifies {fun_data['ret_type']} as return type, "
-            f"but its {m.group(1)} in docs.\n")
-        sys.stderr.write(f'{path}:\n"{line}"\n')
-        errors += 1
-        continue
-
-      has_ret = True
-      continue
-
-    if line.startswith('-- @arg'):
-      if not has_ret:
-        sys.stderr.write(
-            f"Arguments should be specified before return: '{line}'\n")
-        sys.stderr.write(f'{path}:\n"{line}"\n')
-        errors += 1
-        continue
-
-      m = re.match(args_pattern(), line)
-      if m is None:
-        sys.stderr.write("The arg docs formatting is wrong. It should be:\n"
-                         "-- @arg [a-z_]* [A-Z]* {desc}\n")
-        sys.stderr.write(f'{path}:\n"{line}"\n')
-        errors += 1
-        continue
-
-      arg_name, arg_type = m.group(1), m.group(2)
-      if arg_name not in fun_data['args']:
-        sys.stderr.write(
-            f"There is not argument '{arg_name} specified in code.\n")
-        sys.stderr.write(f'{path}:\n"{line}"\n')
-        errors += 1
-        continue
-
-      if arg_type != fun_data['args'][arg_name]:
-        sys.stderr.write(
-            f"In the code, the type of '{arg_name} is "
-            f"{fun_data['args'][arg_name]}, but according to the docs "
-            f"it is '{arg_type}.\n")
-        sys.stderr.write(f'{path}:\n"{line}"\n')
-        errors += 1
-        continue
-
-      has_args = True
-      continue
-
-    if has_args:
+    m = re.match('^-- @([a-z]*)', line)
+    if m is None:
       has_desc = True
+      continue
+
+    line_type = m.group(1)
+    if line_type == 'arg':
+      next_block = i
+      break
+
+    if line_type == 'ret':
+      sys.stderr.write(f"Return has to be after args.\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
       return errors
+
+    sys.stderr.write(f"Comment type '{line_type}' is not a valid schema.\n")
+    sys.stderr.write(f'{path}:\n"{line}"\n')
+    errors += 1
+    return errors
+
+  # Get args
+  for i, line in enumerate(comment[next_block:]):
+    # Ignore empty lines
+    if line == "--":
+      continue
+
+    m = re.match('^-- @([a-z]*)', line)
+    if m is None:
+      continue
+
+    line_type = m.group(1)
+    if line_type == 'ret':
+      next_block = next_block + i
+      break
+
+    if line_type != 'arg':
+      sys.stderr.write(f"Comment type '{line_type}' is not a valid schema.\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
+      return errors
+
+    m = re.match(args_pattern(), line)
+    if m is None:
+      sys.stderr.write("The arg docs formatting is wrong. It should be:\n"
+                       "-- @arg [a-z_]* [A-Z]* {desc}\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
+      continue
+
+    arg_name, arg_type = m.group(1), m.group(2)
+    if arg_name not in fun_data['args']:
+      sys.stderr.write(
+          f"There is not argument '{arg_name}' specified in code.\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
+      continue
+
+    if arg_type != fun_data['args'][arg_name]:
+      sys.stderr.write(
+          f"In the code, the type of '{arg_name}' is "
+          f"'{fun_data['args'][arg_name]}', but according to the docs "
+          f"it is '{arg_type}'.\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
+      continue
+
+    has_args = True
+    continue
+
+  # Get return
+  for i, line in enumerate(comment[next_block:]):
+    if line == "--":
+      continue
+
+    m = re.match('^-- @([a-z]*)', line)
+    if m is None:
+      continue
+
+    line_type = m.group(1)
+    if line_type == 'arg':
+      sys.stderr.write(f"Args can't be specified after ret.\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
+      return errors
+
+    if line_type != 'ret':
+      sys.stderr.write(f"Comment type '{line_type}' is not a valid schema.\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
+      return errors
+
+    if has_ret:
+      sys.stderr.write(f"Function can only return one element: '{line}'\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
+      continue
+
+    m = re.match(function_return_pattern(), line)
+    if m is None:
+      sys.stderr.write("The return docs formatting is wrong. It should be:\n"
+                       "-- @ret [A-Z]* {desc}\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
+      continue
+
+    if fun_data['ret_type'] != m.group(1):
+      sys.stderr.write(
+          f"The code specifies {fun_data['ret_type']} as return type, "
+          f"but its {m.group(1)} in docs.\n")
+      sys.stderr.write(f'{path}:\n"{line}"\n')
+      errors += 1
+      continue
+
+    has_ret = True
+    continue
 
   if not has_ret:
     sys.stderr.write(f"Return value was not specified in the documentation "
@@ -230,6 +331,8 @@ def check_function_docs(path, rev_comment, fun_data):
     sys.stderr.write(f'{path}')
     errors += 1
     return errors
+
+  return errors
 
 
 def check_create_functions(path, module, sql):
@@ -253,7 +356,8 @@ def check_create_functions(path, module, sql):
                        f"should start with '{module.upper()}_'\n")
       sys.stderr.write(f'{path}')
       errors += 1
-    errors += check_function_docs(path, lines[line_id - 1::-1], fun_data)
+    comment = fetch_comment(lines[line_id - 1::-1])
+    errors += check_function_docs(path, comment, fun_data)
 
   return errors
 
