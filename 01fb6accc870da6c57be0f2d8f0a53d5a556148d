@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e922402_b8486daa",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-13T15:52:06Z",
+      "side": 1,
+      "message": "Fwiw this code is going to change as we\u0027re relaxing the archaic reliance on tracing_on (b/261149730). The purpose of it was to do best-effort coexistence with manual use of the root tracefs instance by systrace scripts or manual shell commands.\n\nI think it\u0027s fine to not bother with \"hyp/ looks to already be in use\" checks, as long as traced_probes doesn\u0027t get stuck.",
+      "range": {
+        "startLine": 591,
+        "startChar": 36,
+        "endLine": 591,
+        "endChar": 52
+      },
+      "revId": "01fb6accc870da6c57be0f2d8f0a53d5a556148d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc68f522_640b3e15",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-13T15:52:06Z",
+      "side": 1,
+      "message": "We should avoid any [significant] extra state/steps for platforms that don\u0027t have hyp/, as for those that do, poking at the \"instance\" lazily sounds desirable since most tracing won\u0027t use this.\n\nBut if the such ends up too messy, we can reconsider.",
+      "range": {
+        "startLine": 154,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 73
+      },
+      "revId": "01fb6accc870da6c57be0f2d8f0a53d5a556148d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bbe158a_268b2b54",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-13T15:52:06Z",
+      "side": 1,
+      "message": "Is it guaranteed to always match the host\u0027s header? I\u0027d uphold that invariant for everyone\u0027s sanity if we\u0027re pretending to be a special tracefs instance. Diverging on ring buffer ABI between host and hyp is just going to bite us at some point.\n\nAnd if we know that the headers will match, we don\u0027t strictly need the header_page file (at least from perfetto\u0027s pov).",
+      "range": {
+        "startLine": 355,
+        "startChar": 2,
+        "endLine": 355,
+        "endChar": 65
+      },
+      "revId": "01fb6accc870da6c57be0f2d8f0a53d5a556148d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f84b6a4_f49d53a5",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-13T15:52:06Z",
+      "side": 1,
+      "message": "Not necessary perfetto, but it\u0027d be useful for manual use of hyp tracing from the shell.",
+      "range": {
+        "startLine": 589,
+        "startChar": 2,
+        "endLine": 589,
+        "endChar": 80
+      },
+      "revId": "01fb6accc870da6c57be0f2d8f0a53d5a556148d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

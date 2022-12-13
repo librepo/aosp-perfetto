@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be262af_b63363d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-13T15:52:06Z",
+      "side": 1,
+      "message": "Initial thoughts from a skim. Generally unsurprising and seems reasonable.\n\nHighlighting:\n* we need a plan for timestamp handling.\n* pretending that \"hyp\" is a special group in \"ftrace_events\" proto is a bit too hacky, need to iterate on that.",
+      "revId": "9b4f4b270acfdabe0e95322466de67cb13494ed5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

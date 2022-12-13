@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37322fbb_7b8cc848",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-13T15:52:06Z",
+      "side": 1,
+      "message": "Something not clear from this code, but a super-important topic since timestamping and clock synchronisation is very complex in reality: how does the hypervisor timestamp the ring buffer entries?\n\nThe root tracefs has /sys/kernel/tracing/trace_clock that\u0027s settable (I think that\u0027s even separately settable per tracefs instance), but perfetto always asks for CLOCK_BOOTTIME by default (at some point we might make this configurable via the protobuf config).\n\nDoes the hypervisor always use a given clock? Is it configurable? We need to think carefully about not just how to serialise the timestamps, but also make sure the trace analysis handles them correctly.",
+      "range": {
+        "startLine": 709,
+        "startChar": 12,
+        "endLine": 709,
+        "endChar": 44
+      },
+      "revId": "7a70c3bddb743880704f596e9852d690dc56580b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e69b7a_7e29fb58",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-13T15:52:06Z",
+      "side": 1,
+      "message": "The common fields are used in the binary-\u003eproto transcoding in cpu_reader, which is why they\u0027re part of the ProtoTranslationTable.\n\nWe only actually transcode the common_pid field atm (other fields are potentially useful, but niche enough to not be worth the extra encoded trace size) - https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/traced/probes/ftrace/event_info_constants.cc;l\u003d37;drc\u003d7762ef107963a82c6af0a3e0139411c3d9f0f75e.\n\nIf we don\u0027t care about hyp\u0027s common_type in the perfetto trace, we could skip common field handling for hyp events entirely for now. Since the non-common events still specify a byte offset from the start of the event. In other words ProtoTranslationTable doesn\u0027t need to recognise all of the common fields to handle the event-specific ones.\n\n(We do technically want common_pid even for these hypervisor events in the perfetto trace, as trace parsing depends on events having a pid. But I suppose we\u0027ll default to pid\u003d0, and that doesn\u0027t need explicit encoding in the trace since it\u0027s the default for the numeric proto field.)\n\nOn that note, I wonder if it\u0027s worth having the hypervisor pretend that it has the same common fields as the host kernel (even if it\u0027s just padding). Downside being \"wasted\" ringbuffer capacity, upside being fewer surprises since normally the common fields are like the event/page headers - always the same across all events for a given kernel. Would need to think about it a bit more.",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 40
+      },
+      "revId": "7a70c3bddb743880704f596e9852d690dc56580b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f4139e_20c086a0",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-13T15:52:06Z",
+      "side": 1,
+      "message": "I can see how it\u0027s convenient to propagate \"is_hyp\" by pretending it is its own group, but that\u0027s quite hacky since there\u0027s nothing stopping the kernel (or even kernel modules?) from creating a \"hyp\" event group in the root tracefs.\n\nI\u0027d need to take a closer look at the code to make concrete suggestions, but I think we need something less hacky here.\n\nMaybe an acceptable middle point is having a separate proto field at the config level (so instead of ftrace_events: \"foo/bar\", it\u0027s hypervisor_events: \"hyp_call\") and then converting that to a known-to-be-invalid special group string in the muxer(?), (\"$special-pkvm-hypervisor-group$\" or whatever) so that we can plumb the special knowledge through existing strings. Just the naive fist idea though.",
+      "range": {
+        "startLine": 573,
+        "startChar": 2,
+        "endLine": 573,
+        "endChar": 48
+      },
+      "revId": "7a70c3bddb743880704f596e9852d690dc56580b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
