@@ -52,7 +52,7 @@ SELECT CREATE_FUNCTION(
              UNION
              SELECT slice.id as id FROM PRECEDING_FLOW(($id)) flow
         	 JOIN slice ON flow.slice_out = slice.id) candidates
-    JOIN chrome_mojo_slices_tbl mojo
+    JOIN {{mojo_table}} mojo
     ON mojo.id = candidates.id
       OR (SELECT COUNT() FROM ancestor_slice(candidates.id) parents
       WHERE parents.id = mojo.id) > 0))'
