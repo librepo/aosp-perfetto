@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76a5cd47_bd915252",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-13T16:21:31Z",
+      "side": 1,
+      "message": "Ah, found a mention that the hypervisor can only offer \"local\" clock (I think that\u0027s per-cpu, so no global monotonicity guarantees?). So the hyp ftrace perfetto trace packets will need to indicate that the timestamp is in a different domain, plus we\u0027ll need to ensure that the trace_processor can translate the timestamps back to boottime (and then be sad about the lack of truly synchronous clock snapshots). I\u0027m being brief here, this probably warrants its own section in the design doc, as here be dragons.",
+      "parentUuid": "37322fbb_7b8cc848",
+      "range": {
+        "startLine": 709,
+        "startChar": 12,
+        "endLine": 709,
+        "endChar": 44
+      },
+      "revId": "7a70c3bddb743880704f596e9852d690dc56580b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62e69b7a_7e29fb58",
         "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
         "patchSetId": 4
