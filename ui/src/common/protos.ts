@@ -66,6 +66,7 @@ import QueryServiceStateResponse =
     protos.perfetto.protos.QueryServiceStateResponse;
 // Trace Processor protos.
 import QueryArgs = protos.perfetto.protos.QueryArgs;
+import SetConfigArgs = protos.perfetto.protos.SetConfigArgs;
 import StatusResult = protos.perfetto.protos.StatusResult;
 import ComputeMetricArgs = protos.perfetto.protos.ComputeMetricArgs;
 import ComputeMetricResult = protos.perfetto.protos.ComputeMetricResult;
@@ -118,6 +119,7 @@ export {
   QueryServiceStateRequest,
   QueryServiceStateResponse,
   QueryArgs,
+  SetConfigArgs,
   StatCounters,
   StatusResult,
   SysStatsConfig,

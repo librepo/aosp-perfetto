@@ -97,8 +97,8 @@ Rpc::Rpc(std::unique_ptr<TraceProcessor> preloaded_instance)
 Rpc::Rpc() : Rpc(nullptr) {}
 Rpc::~Rpc() = default;
 
-void Rpc::ResetTraceProcessor() {
-  trace_processor_ = TraceProcessor::CreateInstance(Config());
+void Rpc::ResetTraceProcessor(const Config& config) {
+  trace_processor_ = TraceProcessor::CreateInstance(config);
   bytes_parsed_ = bytes_last_progress_ = 0;
   t_parse_started_ = base::GetWallTimeNs().count();
   // Deliberately not resetting the RPC channel state (rxbuf_, {tx,rx}_seq_id_).
@@ -244,7 +244,6 @@ void Rpc::ParseRpcRequest(const uint8_t* data, size_t len) {
       using protos::pbzero::MetatraceCategories;
       protozero::ConstBytes args = req.enable_metatrace_args();
       EnableMetatrace(args.data, args.size);
-
       Response resp(tx_seq_id_++, req_type);
       resp.Send(rpc_response_fn_);
       break;
@@ -259,6 +258,13 @@ void Rpc::ParseRpcRequest(const uint8_t* data, size_t len) {
       Response resp(tx_seq_id_++, req_type);
       std::vector<uint8_t> status = GetStatus();
       resp->set_status()->AppendRawProtoBytes(status.data(), status.size());
+      resp.Send(rpc_response_fn_);
+      break;
+    }
+    case RpcProto::TPM_SET_CONFIG: {
+      Response resp(tx_seq_id_++, req_type);
+      protozero::ConstBytes args = req.set_config_args();
+      SetConfig(args.data, args.size);
       resp.Send(rpc_response_fn_);
       break;
     }
@@ -305,6 +311,17 @@ void Rpc::NotifyEndOfFile() {
   trace_processor_->NotifyEndOfFile();
   eof_ = true;
   MaybePrintProgress();
+}
+
+void Rpc::SetConfig(const uint8_t* args, size_t len) {
+  protos::pbzero::SetConfigArgs::Decoder set_config_args(args, len);
+  Config config;
+  if (set_config_args.drop_track_event_data_before() ==
+      protos::pbzero::SetConfigArgs::TRACK_EVENT_RANGE_OF_INTEREST) {
+    config.drop_track_event_data_before =
+        DropTrackEventDataBefore::kTrackEventRangeOfInterest;
+  }
+  ResetTraceProcessor(config);
 }
 
 void Rpc::MaybePrintProgress() {
