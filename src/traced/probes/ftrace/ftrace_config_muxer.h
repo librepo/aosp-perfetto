@@ -150,7 +150,14 @@ class FtraceConfigMuxer {
     SetupClock(request);
   }
 
-  std::set<GroupAndName> GetFtraceEventsForTesting(
+  // What to do if there's an error enabling an event.
+  enum class EventErrorHandling {
+    // Report the error.
+    kReport,
+    // Ignore the error.
+    kIgnore,
+  };
+  std::map<GroupAndName, EventErrorHandling> GetFtraceEventsForTesting(
       const FtraceConfig& request,
       const ProtoTranslationTable* table) {
     return GetFtraceEvents(request, table);
@@ -199,8 +206,9 @@ class FtraceConfigMuxer {
   // group/* -> Will read the fs and add all events in group.
   // event -> Will look up the event to find the group.
   // atrace category -> Will add events in that category.
-  std::set<GroupAndName> GetFtraceEvents(const FtraceConfig& request,
-                                         const ProtoTranslationTable*);
+  std::map<GroupAndName, EventErrorHandling> GetFtraceEvents(
+      const FtraceConfig& request,
+      const ProtoTranslationTable*);
 
   // Returns true if the event filter has at least one event from group.
   bool FilterHasGroup(const EventFilter& filter, const std::string& group);

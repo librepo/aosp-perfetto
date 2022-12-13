@@ -29,13 +29,16 @@
 using testing::_;
 using testing::AnyNumber;
 using testing::Contains;
+using testing::Each;
 using testing::ElementsAreArray;
 using testing::Eq;
 using testing::Invoke;
 using testing::IsEmpty;
+using testing::Key;
 using testing::MatchesRegex;
 using testing::NiceMock;
 using testing::Not;
+using testing::Pair;
 using testing::Return;
 using testing::UnorderedElementsAre;
 
@@ -941,11 +944,13 @@ TEST_F(FtraceConfigMuxerTest, GetFtraceEvents) {
   FtraceConfigMuxer model(&ftrace, table_.get(), GetSyscallTable(), {});
 
   FtraceConfig config = CreateFtraceConfig({"sched/sched_switch"});
-  std::set<GroupAndName> events =
+  std::map<GroupAndName, FtraceConfigMuxer::EventErrorHandling> events =
       model.GetFtraceEventsForTesting(config, table_.get());
 
-  EXPECT_THAT(events, Contains(GroupAndName("sched", "sched_switch")));
-  EXPECT_THAT(events, Not(Contains(GroupAndName("ftrace", "print"))));
+  EXPECT_THAT(events, Contains(Key(GroupAndName("sched", "sched_switch"))));
+  EXPECT_THAT(events, Not(Contains(Key(GroupAndName("ftrace", "print")))));
+  EXPECT_THAT(events,
+              Each(Pair(_, FtraceConfigMuxer::EventErrorHandling::kReport)));
 }
 
 TEST_F(FtraceConfigMuxerTest, GetFtraceEventsAtrace) {
@@ -954,12 +959,15 @@ TEST_F(FtraceConfigMuxerTest, GetFtraceEventsAtrace) {
 
   FtraceConfig config = CreateFtraceConfig({});
   *config.add_atrace_categories() = "sched";
-  std::set<GroupAndName> events =
+  std::map<GroupAndName, FtraceConfigMuxer::EventErrorHandling> events =
       model.GetFtraceEventsForTesting(config, table_.get());
 
-  EXPECT_THAT(events, Contains(GroupAndName("sched", "sched_switch")));
-  EXPECT_THAT(events, Contains(GroupAndName("sched", "sched_cpu_hotplug")));
-  EXPECT_THAT(events, Contains(GroupAndName("ftrace", "print")));
+  EXPECT_THAT(events, Contains(Key(GroupAndName("sched", "sched_switch"))));
+  EXPECT_THAT(events,
+              Contains(Key(GroupAndName("sched", "sched_cpu_hotplug"))));
+  EXPECT_THAT(events, Contains(Key(GroupAndName("ftrace", "print"))));
+  EXPECT_THAT(events,
+              Each(Pair(_, FtraceConfigMuxer::EventErrorHandling::kReport)));
 }
 
 TEST_F(FtraceConfigMuxerTest, GetFtraceEventsAtraceCategories) {
@@ -969,17 +977,21 @@ TEST_F(FtraceConfigMuxerTest, GetFtraceEventsAtraceCategories) {
   FtraceConfig config = CreateFtraceConfig({});
   *config.add_atrace_categories() = "sched";
   *config.add_atrace_categories() = "memreclaim";
-  std::set<GroupAndName> events =
+  std::map<GroupAndName, FtraceConfigMuxer::EventErrorHandling> events =
       model.GetFtraceEventsForTesting(config, table_.get());
 
-  EXPECT_THAT(events, Contains(GroupAndName("sched", "sched_switch")));
-  EXPECT_THAT(events, Contains(GroupAndName("sched", "sched_cpu_hotplug")));
-  EXPECT_THAT(events, Contains(GroupAndName("cgroup", "cgroup_mkdir")));
-  EXPECT_THAT(events, Contains(GroupAndName("vmscan",
-                                            "mm_vmscan_direct_reclaim_begin")));
+  EXPECT_THAT(events, Contains(Key(GroupAndName("sched", "sched_switch"))));
   EXPECT_THAT(events,
-              Contains(GroupAndName("lowmemorykiller", "lowmemory_kill")));
-  EXPECT_THAT(events, Contains(GroupAndName("ftrace", "print")));
+              Contains(Key(GroupAndName("sched", "sched_cpu_hotplug"))));
+  EXPECT_THAT(events, Contains(Key(GroupAndName("cgroup", "cgroup_mkdir"))));
+  EXPECT_THAT(
+      events,
+      Contains(Key(GroupAndName("vmscan", "mm_vmscan_direct_reclaim_begin"))));
+  EXPECT_THAT(events,
+              Contains(Key(GroupAndName("lowmemorykiller", "lowmemory_kill"))));
+  EXPECT_THAT(events, Contains(Key(GroupAndName("ftrace", "print"))));
+  EXPECT_THAT(events,
+              Each(Pair(_, FtraceConfigMuxer::EventErrorHandling::kReport)));
 }
 
 // Tests the enabling fallback logic that tries to use the "set_event" interface
