@@ -25,7 +25,7 @@ def create_table_view_pattern():
 
 
 def column_pattern():
-  return r'^-- @column[ \t]+(\w+)[ \t]+(.*)'
+  return r'^-- @column\s*([a-z_\d]*)\s*(.*)'
 
 
 def create_function_pattern():
@@ -36,6 +36,18 @@ def create_function_pattern():
           r"([A-Za-z_\d, ]*)\)',\s*"
           # Type: [A-Z]* between two '.
           r"'([A-Z]*)',\s*"
+          # Sql: Anything between ' and ');. We are catching \'.
+          r"'([\s\S]*?)'\s*\);")
+
+
+def create_view_function_pattern():
+  return (r"SELECT\s*CREATE_VIEW_FUNCTION\(\s*"
+          # Function name: we are matching everything [A-Z]* between ' and ).
+          r"'([A-Z_\d]*)\s*\("
+          # Args: anything before closing bracket with '.
+          r"([A-Za-z_\d, ]*)\)',\s*"
+          # Type: [A-Z]* between two '.
+          r"'([A-Za-z_\d, ]*)\)',\s*"
           # Sql: Anything between ' and ');. We are catching \'.
           r"'([\s\S]*?)'\s*\);")
 
