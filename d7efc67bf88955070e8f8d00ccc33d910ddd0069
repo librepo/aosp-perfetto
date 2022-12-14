@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2b11d77_97e8bdb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2022-12-14T17:21:18Z",
+      "side": 1,
+      "message": "Do you mean having ProtoContentAnalyzer in context unconditionally? (in which case it must live in importers/proto:minimal)\nI think implementing ProtoContentAnalyzer as a concrete class means it needs to depend directly on SizeProfileComputer (which is currently in importers/proto:full and would also need to be in importers/proto:minimal). \n\nIn an earlier patchset, I had moved SizeProfileComputer to importers/proto:minimal so we could depend on it directly, though hjd@ suggested I make an interface.\nhttps://android-review.git.corp.google.com/c/platform/external/perfetto/+/2273847/11/src/trace_processor/BUILD.gn",
+      "parentUuid": "2a85fb8a_c943e945",
+      "revId": "d7efc67bf88955070e8f8d00ccc33d910ddd0069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4b0ca8e_49a8cf06",
         "filename": "src/trace_processor/BUILD.gn",
         "patchSetId": 22
@@ -48,6 +66,30 @@
       "writtenOn": "2022-12-14T15:38:27Z",
       "side": 1,
       "message": "This needs to be rebased.",
+      "range": {
+        "startLine": 148,
+        "startChar": 38,
+        "endLine": 150,
+        "endChar": 45
+      },
+      "revId": "d7efc67bf88955070e8f8d00ccc33d910ddd0069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c681771_54ac7e53",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 22
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2022-12-14T17:21:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4b0ca8e_49a8cf06",
       "range": {
         "startLine": 148,
         "startChar": 38,
