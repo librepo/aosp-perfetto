@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "240381bb_ef46e6a3",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-14T16:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06420963_39eb48c6",
+      "range": {
+        "startLine": 41,
+        "startChar": 64,
+        "endLine": 42,
+        "endChar": 73
+      },
+      "revId": "d3b5c2e5aad93800c9894be5a431f0d155ea3f7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64a7f8cc_35f1ded4",
@@ -87,6 +111,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89827864_1f677885",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-14T16:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cd3a04f_5e302a2c",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 29
+      },
+      "revId": "d3b5c2e5aad93800c9894be5a431f0d155ea3f7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd639f79_024b98e4",
@@ -100,6 +148,30 @@
       "writtenOn": "2022-12-14T14:35:33Z",
       "side": 1,
       "message": "Asa bove.",
+      "range": {
+        "startLine": 95,
+        "startChar": 15,
+        "endLine": 98,
+        "endChar": 34
+      },
+      "revId": "d3b5c2e5aad93800c9894be5a431f0d155ea3f7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7dbafac_aa898d40",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-14T16:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd639f79_024b98e4",
       "range": {
         "startLine": 95,
         "startChar": 15,
@@ -133,6 +205,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b705b639_4e437f7f",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-14T16:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "414d7c13_09cc8fde",
+      "range": {
+        "startLine": 104,
+        "startChar": 38,
+        "endLine": 140,
+        "endChar": 29
+      },
+      "revId": "d3b5c2e5aad93800c9894be5a431f0d155ea3f7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0caae6d4_88061e0c",
@@ -146,6 +242,30 @@
       "writtenOn": "2022-12-14T14:35:33Z",
       "side": 1,
       "message": "You\u0027re trying to do too much in one loop. I\u0027d structure this as follows: first loop find the bounds for arg and column. Second loop, iterate through the bounds you found and do the verification. That will make this code a lot simpler.",
+      "range": {
+        "startLine": 181,
+        "startChar": 33,
+        "endLine": 215,
+        "endChar": 0
+      },
+      "revId": "d3b5c2e5aad93800c9894be5a431f0d155ea3f7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32502932_fc301432",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-14T16:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0caae6d4_88061e0c",
       "range": {
         "startLine": 181,
         "startChar": 33,
