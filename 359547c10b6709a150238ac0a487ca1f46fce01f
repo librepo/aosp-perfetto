@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f44ebc5f_c4e72695",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T17:31:08Z",
+      "side": 1,
+      "message": "Great this is so much better. Thanks LGTM!",
+      "revId": "359547c10b6709a150238ac0a487ca1f46fce01f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

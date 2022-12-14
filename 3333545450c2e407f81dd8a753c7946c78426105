@@ -567,6 +567,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b816778_055b8da5",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T17:31:08Z",
+      "side": 1,
+      "message": "I think yes. It\u0027s more \"standard\" python. I\u0027d never even seen this way of creating dicts before.",
+      "parentUuid": "b0cfadd1_2a555668",
+      "range": {
+        "startLine": 126,
+        "startChar": 16,
+        "endLine": 126,
+        "endChar": 65
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "042b4faa_b203a8c1",
         "filename": "tools/check_sql_modules.py",
         "patchSetId": 6
