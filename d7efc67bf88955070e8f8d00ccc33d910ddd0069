@@ -79,6 +79,23 @@
       },
       "revId": "d7efc67bf88955070e8f8d00ccc33d910ddd0069",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ee6f83_7476ec8b",
+        "filename": "src/trace_processor/tables/trace_proto_tables.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2022-12-14T16:57:41Z",
+      "side": 1,
+      "message": "Moving discussion from https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2295577/16/src/trace_processor/tables/trace_proto_tables.h\n+altimin@ WDYT of re-using args table for annotations?",
+      "revId": "d7efc67bf88955070e8f8d00ccc33d910ddd0069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
