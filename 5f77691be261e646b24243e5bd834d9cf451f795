@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "404ea095_5899c1b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-12-14T16:00:53Z",
+      "side": 1,
+      "message": "Marking as resolved.",
+      "parentUuid": "295db053_0c0b22bf",
+      "revId": "5f77691be261e646b24243e5bd834d9cf451f795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb1606f6_91692afc",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ba2de0_9e431834",
+        "filename": "src/trace_processor/rpc/rpc.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-12-14T16:00:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb1606f6_91692afc",
+      "range": {
+        "startLine": 321,
+        "startChar": 16,
+        "endLine": 333,
+        "endChar": 0
+      },
+      "revId": "5f77691be261e646b24243e5bd834d9cf451f795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0d5b1f5_345a2870",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-12-14T15:07:08Z",
       "side": 1,
       "message": "This should definitely be true by default.",
+      "range": {
+        "startLine": 161,
+        "startChar": 77,
+        "endLine": 162,
+        "endChar": 22
+      },
+      "revId": "5f77691be261e646b24243e5bd834d9cf451f795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3614531_715a13e8",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-12-14T16:00:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0d5b1f5_345a2870",
       "range": {
         "startLine": 161,
         "startChar": 77,
