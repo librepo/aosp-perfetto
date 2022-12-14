@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b79bf0ad_ca2626f6",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-14T16:46:20Z",
+      "side": 1,
+      "message": "Acquainted myself with a bit of the kernel timekeeping code since yesterday. I agree that if the hypervisor timestamps the entries with the same derivation as sched_clock(), then it\u0027ll be equivalent to the \"local\" tracefs clock (`trace_clock_local()` in kernel/trace/trace_clock.c, not to be confused with local_clock()). \n\nWe most likely want to continue using boottime for the root tracefs (i.e. host tracing) in perfetto (and we need to choose a single clock when multiplexing multiple perfetto tracing sessions over the root instance). And while I can\u0027t tell for sure, I believe sched_clock() and clock_boottime will continuously drift apart, as they have independent timekeeping scaling/offsets. So even if we figure out how to read sched_clock() from userspace and periodically write out clock snapshot packets (https://perfetto.dev/docs/concepts/clock-sync) for sched-\u003eboot conversions, we\u0027d still have some amounts of continuous drift, as well as the aforementioned discontinuities around the unsuspend path (see `__timekeeping_inject_sleeptime()` in kernel/time/timekeeping.c).\n\nre: monotonicity: I\u0027ve used the term loosely, sorry. My concern is mostly with time going backwards across CPUs while two parts of some paired event (begin+end) happen on different CPUs, making the trace analysis discard the \"end\" that is observed before the \"begin\" in timestamp order. Might be a purely theoretical concern for the platforms that will use hyp tracing.\n\nAt the end of the day we probably don\u0027t need true ns-level accuracy of the timestamp sync, but we need to gather some experimental data to see how bad the relative sched\u003c-\u003eboot drift is (on these specific platforms).",
+      "parentUuid": "8cba0f65_be9c6a1b",
+      "range": {
+        "startLine": 709,
+        "startChar": 12,
+        "endLine": 709,
+        "endChar": 44
+      },
+      "revId": "7a70c3bddb743880704f596e9852d690dc56580b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62e69b7a_7e29fb58",
         "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
         "patchSetId": 4
