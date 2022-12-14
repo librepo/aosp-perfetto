@@ -33,6 +33,23 @@
       "message": "+altimin@ do you want to approve since hector is OOO?",
       "revId": "1e273c3cafd4c8b42c48361adc2b361add80a23c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f521f59a_e5aa1d63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-12-14T13:00:08Z",
+      "side": 1,
+      "message": "Lalit offered to take over reviews please while Hector is out 😊 Thank you!",
+      "revId": "1e273c3cafd4c8b42c48361adc2b361add80a23c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
