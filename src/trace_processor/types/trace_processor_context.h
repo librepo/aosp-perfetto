@@ -55,11 +55,11 @@ class HeapProfileTracker;
 class PerfSampleTracker;
 class MetadataTracker;
 class ProtoImporterModule;
-class TrackEventModule;
 class ProcessTracker;
 class SliceTracker;
 class SliceTranslationTable;
 class FlowTracker;
+class TrackEventModule;
 class TraceParser;
 class TraceSorter;
 class TraceStorage;
@@ -117,6 +117,7 @@ class TraceProcessorContext {
   std::unique_ptr<Destructible> systrace_parser;         // SystraceParser
   std::unique_ptr<Destructible> thread_state_tracker;    // ThreadStateTracker
   std::unique_ptr<Destructible> i2c_tracker;             // I2CTracker
+  std::unique_ptr<Destructible> content_analyzer;        // ProtoContentAnalyzer
 
   // These fields are trace readers which will be called by |forwarding_parser|
   // once the format of the trace is discovered. They are placed here as they
