@@ -165,6 +165,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e418a965_278ad046",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2022-12-14T01:09:26Z",
+      "side": 1,
+      "message": "Let\u0027s do this in the future, I would like to just focus on fix the check for ftrace availability in this CL. Thanks for your suggestion for handling multiple instances we might need.",
+      "parentUuid": "9de65cc5_9abd9322",
+      "revId": "1d39846239e8c0b755d25e96742805e96d38636b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd4e51d3_723c0de3",
