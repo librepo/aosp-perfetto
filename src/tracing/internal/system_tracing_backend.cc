@@ -36,14 +36,15 @@ namespace perfetto {
 namespace internal {
 
 // static
-TracingBackend* SystemTracingBackend::GetInstance() {
-  static auto* instance = new SystemTracingBackend();
+TracingBackend* ProducerOnlySystemTracingBackend::GetInstance() {
+  static auto* instance = new ProducerOnlySystemTracingBackend();
   return instance;
 }
 
-SystemTracingBackend::SystemTracingBackend() {}
+ProducerOnlySystemTracingBackend::ProducerOnlySystemTracingBackend() {}
 
-std::unique_ptr<ProducerEndpoint> SystemTracingBackend::ConnectProducer(
+std::unique_ptr<ProducerEndpoint>
+ProducerOnlySystemTracingBackend::ConnectProducer(
     const ConnectProducerArgs& args) {
   PERFETTO_DCHECK(args.task_runner->RunsTasksOnCurrentThread());
 
@@ -74,7 +75,32 @@ std::unique_ptr<ProducerEndpoint> SystemTracingBackend::ConnectProducer(
   return endpoint;
 }
 
-std::unique_ptr<ConsumerEndpoint> SystemTracingBackend::ConnectConsumer(
+std::unique_ptr<ConsumerEndpoint>
+ProducerOnlySystemTracingBackend::ConnectConsumer(
+    const ConnectConsumerArgs& args) {
+  base::ignore_result(args);
+  PERFETTO_FATAL("ConnectConsumer called on ProducerOnlySystemTracingBackend");
+  return nullptr;
+}
+
+// static
+TracingBackend* ConsumerOnlySystemTracingBackend::GetInstance() {
+  static auto* instance = new ConsumerOnlySystemTracingBackend();
+  return instance;
+}
+
+ConsumerOnlySystemTracingBackend::ConsumerOnlySystemTracingBackend() {}
+
+std::unique_ptr<ProducerEndpoint>
+ConsumerOnlySystemTracingBackend::ConnectProducer(
+    const ConnectProducerArgs& args) {
+  base::ignore_result(args);
+  PERFETTO_FATAL("ConnectProducer called on ConsumerOnlySystemTracingBackend");
+  return nullptr;
+}
+
+std::unique_ptr<ConsumerEndpoint>
+ConsumerOnlySystemTracingBackend::ConnectConsumer(
     const ConnectConsumerArgs& args) {
 #if PERFETTO_BUILDFLAG(PERFETTO_SYSTEM_CONSUMER)
   auto endpoint = ConsumerIPCClient::Connect(GetConsumerSocket(), args.consumer,

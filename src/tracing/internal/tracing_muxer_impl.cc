@@ -33,6 +33,7 @@
 #include "perfetto/ext/tracing/core/trace_stats.h"
 #include "perfetto/ext/tracing/core/trace_writer.h"
 #include "perfetto/ext/tracing/core/tracing_service.h"
+#include "perfetto/tracing/backend_type.h"
 #include "perfetto/tracing/buffer_exhausted_policy.h"
 #include "perfetto/tracing/core/data_source_config.h"
 #include "perfetto/tracing/core/tracing_service_state.h"
@@ -857,8 +858,10 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
   supports_multiple_data_source_instances_ =
       args.supports_multiple_data_source_instances;
 
-  auto add_backend = [this, &args](TracingBackend* backend, BackendType type) {
-    if (!backend) {
+  auto add_backend = [this, &args](TracingBackend* producer_backend,
+                                   TracingBackend* consumer_backend,
+                                   BackendType type) {
+    if (!producer_backend) {
       // We skip the log in release builds because the *_backend_fake.cc code
       // has already an ELOG before returning a nullptr.
       PERFETTO_DLOG("Backend creation failed, type %d", static_cast<int>(type));
@@ -867,7 +870,8 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
     TracingBackendId backend_id = backends_.size();
     backends_.emplace_back();
     RegisteredBackend& rb = backends_.back();
-    rb.backend = backend;
+    rb.producer_backend = producer_backend;
+    rb.consumer_backend = consumer_backend;
     rb.id = backend_id;
     rb.type = type;
     rb.producer.reset(new ProducerImpl(this, backend_id,
@@ -879,22 +883,27 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
         args.shmem_size_hint_kb * 1024;
     rb.producer_conn_args.shmem_page_size_hint_bytes =
         args.shmem_page_size_hint_kb * 1024;
-    rb.producer->Initialize(rb.backend->ConnectProducer(rb.producer_conn_args));
+    rb.producer->Initialize(
+        rb.producer_backend->ConnectProducer(rb.producer_conn_args));
   };
 
   if (args.backends & kSystemBackend) {
     PERFETTO_CHECK(args.system_backend_factory_);
-    add_backend(args.system_backend_factory_(), kSystemBackend);
+    // The consumer_backend for System is initialized lazily when
+    // CreateTracingSession is called. This is so that the linker can discard
+    // the consumer code if not needed.
+    add_backend(args.system_backend_factory_(), nullptr, kSystemBackend);
   }
 
   if (args.backends & kInProcessBackend) {
     PERFETTO_CHECK(args.in_process_backend_factory_);
-    add_backend(args.in_process_backend_factory_(), kInProcessBackend);
+    TracingBackend* backend = args.in_process_backend_factory_();
+    add_backend(backend, backend, kInProcessBackend);
   }
 
   if (args.backends & kCustomBackend) {
     PERFETTO_CHECK(args.custom_backend);
-    add_backend(args.custom_backend, kCustomBackend);
+    add_backend(args.custom_backend, args.custom_backend, kCustomBackend);
   }
 
   if (args.backends & ~(kSystemBackend | kInProcessBackend | kCustomBackend)) {
@@ -905,6 +914,7 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
   // This backend simply fails any attempt to start a tracing session.
   // NOTE: This backend instance has to be added last.
   add_backend(internal::TracingBackendFake::GetInstance(),
+              internal::TracingBackendFake::GetInstance(),
               BackendType::kUnspecifiedBackend);
 }
 
@@ -1889,7 +1899,7 @@ void TracingMuxerImpl::InitializeConsumer(TracingSessionGlobalID session_id) {
   TracingBackend::ConnectConsumerArgs conn_args;
   conn_args.consumer = consumer;
   conn_args.task_runner = task_runner_.get();
-  consumer->Initialize(backend.backend->ConnectConsumer(conn_args));
+  consumer->Initialize(backend.consumer_backend->ConnectConsumer(conn_args));
 }
 
 void TracingMuxerImpl::OnConsumerDisconnected(ConsumerImpl* consumer) {
@@ -1924,7 +1934,7 @@ void TracingMuxerImpl::OnProducerDisconnected(ProducerImpl* producer) {
       continue;
     }
     backend.producer->Initialize(
-        backend.backend->ConnectProducer(backend.producer_conn_args));
+        backend.producer_backend->ConnectProducer(backend.producer_conn_args));
     // Don't use producer-provided SMBs for the next connection unless startup
     // tracing requires it again.
     backend.producer_conn_args.use_producer_provided_smb = false;
@@ -2032,18 +2042,27 @@ std::unique_ptr<TraceWriterBase> TracingMuxerImpl::CreateTraceWriter(
 // This is called via the public API Tracing::NewTrace().
 // Can be called from any thread.
 std::unique_ptr<TracingSession> TracingMuxerImpl::CreateTracingSession(
-    BackendType requested_backend_type) {
+    BackendType requested_backend_type,
+    TracingBackend* (*system_backend_factory)()) {
   TracingSessionGlobalID session_id = ++next_tracing_session_id_;
 
   // |backend_type| can only specify one backend, not an OR-ed mask.
   PERFETTO_CHECK((requested_backend_type & (requested_backend_type - 1)) == 0);
 
   // Capturing |this| is fine because the TracingMuxer is a leaky singleton.
-  task_runner_->PostTask([this, requested_backend_type, session_id] {
+  task_runner_->PostTask([this, requested_backend_type, session_id,
+                          system_backend_factory] {
     for (RegisteredBackend& backend : backends_) {
       if (requested_backend_type && backend.type &&
           backend.type != requested_backend_type) {
         continue;
+      }
+
+      if (backend.type == kSystemBackend) {
+        if (backend.consumer_backend == nullptr) {
+          // Lazily initialize the consumer backend.
+          backend.consumer_backend = system_backend_factory();
+        }
       }
 
       TracingBackendId backend_id = backend.id;

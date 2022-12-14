@@ -133,7 +133,9 @@ class TracingMuxerImpl : public TracingMuxer {
 
   void ActivateTriggers(const std::vector<std::string>&, uint32_t) override;
 
-  std::unique_ptr<TracingSession> CreateTracingSession(BackendType);
+  std::unique_ptr<TracingSession> CreateTracingSession(
+      BackendType,
+      TracingBackend* (*system_backend_factory)());
   std::unique_ptr<StartupTracingSession> CreateStartupTracingSession(
       const TraceConfig& config,
       Tracing::SetupStartupTracingOpts);
@@ -426,8 +428,11 @@ class TracingMuxerImpl : public TracingMuxer {
   };
 
   struct RegisteredBackend {
-    // Backends are supposed to have static lifetime.
-    TracingBackend* backend = nullptr;
+    // Backends are supposed to have static lifetime. They can point to the same
+    // underlying object. `consumer_backend` can be nullptr if `type` is
+    // kSystemBackend, which means it needs to be initialized lazily.
+    TracingBackend* consumer_backend = nullptr;
+    TracingBackend* producer_backend = nullptr;
     TracingBackendId id = 0;
     BackendType type{};
 

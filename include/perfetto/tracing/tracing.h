@@ -159,18 +159,18 @@ class PERFETTO_EXPORT_COMPONENT Tracing {
     // Nothing other than the code below references the two GetInstance()
     // methods. From a linker-graph viewpoint, those GetInstance() pull in many
     // other pieces of the codebase (e.g. InProcessTracingBackend pulls the
-    // whole TracingServiceImpl, SystemTracingBackend pulls the whole //ipc
-    // layer). Due to the inline, the compiler can see through the code and
-    // realize that some branches are always not taken. When that happens, no
-    // reference to the backends' GetInstance() is emitted and that allows the
-    // linker GC to get rid of the entire set of dependencies.
+    // whole TracingServiceImpl, ProducerOnlySystemTracingBackend pulls the
+    // whole ipc layer). Due to the inline, the compiler can see through the
+    // code and realize that some branches are always not taken. When that
+    // happens, no reference to the backends' GetInstance() is emitted and that
+    // allows the linker GC to get rid of the entire set of dependencies.
     if (args.backends & kInProcessBackend) {
       args_copy.in_process_backend_factory_ =
           &internal::InProcessTracingBackend::GetInstance;
     }
     if (args.backends & kSystemBackend) {
       args_copy.system_backend_factory_ =
-          &internal::SystemTracingBackend::GetInstance;
+          &internal::ProducerOnlySystemTracingBackend::GetInstance;
     }
     InitializeInternal(args_copy);
   }
@@ -180,10 +180,25 @@ class PERFETTO_EXPORT_COMPONENT Tracing {
 
   // Start a new tracing session using the given tracing backend. Use
   // |kUnspecifiedBackend| to select an available backend automatically.
-  // For the moment this can be used only when initializing tracing in
-  // kInProcess mode. For the system mode use the 'bin/perfetto' cmdline client.
-  static std::unique_ptr<TracingSession> NewTrace(
-      BackendType = kUnspecifiedBackend);
+  static inline std::unique_ptr<TracingSession> NewTrace(
+      BackendType backend = kUnspecifiedBackend) PERFETTO_ALWAYS_INLINE {
+    // This code is inlined to allow dead-code elimination for unused consumer
+    // implementation. The logic behind it is the following:
+    // Nothing other than the code below references the GetInstance() method
+    // below. From a linker-graph viewpoint, those GetInstance() pull in many
+    // other pieces of the codebase (ConsumerOnlySystemTracingBackend pulls
+    // ConsumerIPCClient). Due to the inline, the compiler can see through the
+    // code and realize that some branches are always not taken. When that
+    // happens, no reference to the backends' GetInstance() is emitted and that
+    // allows the linker GC to get rid of the entire set of dependencies.
+    TracingBackend* (*system_backend_factory)();
+    system_backend_factory = nullptr;
+    if (backend & kSystemBackend) {
+      system_backend_factory =
+          &internal::ConsumerOnlySystemTracingBackend::GetInstance;
+    }
+    return NewTraceInternal(backend, system_backend_factory);
+  }
 
   // Shut down Perfetto, releasing any allocated OS resources (threads, files,
   // sockets, etc.). Note that Perfetto cannot be reinitialized again in the
@@ -275,6 +290,9 @@ class PERFETTO_EXPORT_COMPONENT Tracing {
 
  private:
   static void InitializeInternal(const TracingInitArgs&);
+  static std::unique_ptr<TracingSession> NewTraceInternal(
+      BackendType,
+      TracingBackend* (*system_backend_factory)());
 
   Tracing() = delete;
 };

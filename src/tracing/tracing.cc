@@ -88,9 +88,11 @@ void Tracing::ResetForTesting() {
 }
 
 //  static
-std::unique_ptr<TracingSession> Tracing::NewTrace(BackendType backend) {
+std::unique_ptr<TracingSession> Tracing::NewTraceInternal(
+    BackendType backend,
+    TracingBackend* (*system_backend_factory)()) {
   return static_cast<internal::TracingMuxerImpl*>(internal::TracingMuxer::Get())
-      ->CreateTracingSession(backend);
+      ->CreateTracingSession(backend, system_backend_factory);
 }
 
 //  static
