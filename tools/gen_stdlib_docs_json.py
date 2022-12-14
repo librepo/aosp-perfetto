@@ -53,7 +53,7 @@ def parse_columns(col_lines):
   cols = {}
   last_col_name = ""
   for line in col_lines:
-    m = re.match(r'^-- @column[ \t]+(\w+)[ \t]+(.*)', line)
+    m = re.match(column_pattern(), line)
     if m:
       cols[m.group(1)] = m.group(2)
       last_col_name = m.group(1)
@@ -68,7 +68,7 @@ def parse_comment(comment_lines):
   text_lines = []
   for i, line in enumerate(comment_lines):
     # Break if columns definition started.
-    m = re.match(r'^-- @column[ \t]+(\w+)[ \t]+(.*)', line)
+    m = re.match(column_pattern(), line)
     if m is not None:
       return dict(
           cols=parse_columns(comment_lines[i:]),
