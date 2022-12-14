@@ -132,6 +132,20 @@ class MockFtraceProcfs : public FtraceProcfs {
         .WillByDefault(Invoke(this, &MockFtraceProcfs::ReadTracingOn));
     EXPECT_CALL(*this, ReadOneCharFromFile("/root/tracing_on"))
         .Times(AnyNumber());
+
+    ON_CALL(*this, WriteToFile("/root/current_tracer", _))
+        .WillByDefault(Invoke(this, &MockFtraceProcfs::WriteCurrentTracer));
+    ON_CALL(*this, ReadFileIntoString("/root/current_tracer"))
+        .WillByDefault(Invoke(this, &MockFtraceProcfs::ReadCurrentTracer));
+    EXPECT_CALL(*this, ReadFileIntoString("/root/current_tracer"))
+        .Times(AnyNumber());
+
+    ON_CALL(*this, WriteToFile("/root/events/enable", _))
+        .WillByDefault(Invoke(this, &MockFtraceProcfs::WriteEventsEnable));
+    ON_CALL(*this, ReadFileIntoString("/root/events/enable"))
+        .WillByDefault(Invoke(this, &MockFtraceProcfs::ReadEventsEnable));
+    EXPECT_CALL(*this, ReadFileIntoString("/root/events/enable"))
+        .Times(AnyNumber());
   }
 
   bool WriteTracingOn(const std::string& /*path*/, const std::string& value) {
@@ -142,6 +156,26 @@ class MockFtraceProcfs : public FtraceProcfs {
 
   char ReadTracingOn(const std::string& /*path*/) {
     return tracing_on_ ? '1' : '0';
+  }
+
+  bool WriteCurrentTracer(const std::string& /*path*/,
+                          const std::string& value) {
+    current_tracer_ = value;
+    return true;
+  }
+
+  std::string ReadCurrentTracer(const std::string& /*path*/) {
+    return current_tracer_;
+  }
+
+  bool WriteEventsEnable(const std::string& /*path*/,
+                         const std::string& value) {
+    events_enable_ = value;
+    return true;
+  }
+
+  std::string ReadEventsEnable(const std::string& /*path*/) {
+    return events_enable_;
   }
 
   base::ScopedFile OpenPipeForCpu(size_t /*cpu*/) override {
@@ -158,7 +192,9 @@ class MockFtraceProcfs : public FtraceProcfs {
   bool is_tracing_on() { return tracing_on_; }
 
  private:
-  bool tracing_on_ = false;
+  bool tracing_on_ = true;
+  std::string current_tracer_ = "nop";
+  std::string events_enable_ = "0";
 };
 
 }  // namespace
@@ -260,8 +296,10 @@ TEST(FtraceControllerTest, OneSink) {
 
   FtraceConfig config = CreateFtraceConfig({"group/foo"});
 
+  EXPECT_CALL(*controller->procfs(), WriteToFile("/root/tracing_on", "0"));
   EXPECT_CALL(*controller->procfs(), WriteToFile(kFooEnablePath, "1"));
   EXPECT_CALL(*controller->procfs(), WriteToFile("/root/buffer_size_kb", _));
+
   auto data_source = controller->AddFakeDataSource(config);
   ASSERT_TRUE(data_source);
 
@@ -285,12 +323,10 @@ TEST(FtraceControllerTest, OneSink) {
               ClearFile(MatchesRegex("/root/per_cpu/cpu[0-9]/trace")))
       .WillRepeatedly(Return(true));
   EXPECT_CALL(*controller->procfs(), WriteToFile(kFooEnablePath, "0"));
-  EXPECT_CALL(*controller->procfs(), WriteToFile("/root/tracing_on", "0"));
   EXPECT_CALL(*controller->procfs(), WriteToFile("/root/events/enable", "0"));
-  EXPECT_TRUE(controller->procfs()->is_tracing_on());
 
   data_source.reset();
-  EXPECT_FALSE(controller->procfs()->is_tracing_on());
+  EXPECT_TRUE(controller->procfs()->is_tracing_on());
 }
 
 TEST(FtraceControllerTest, MultipleSinks) {
@@ -302,6 +338,7 @@ TEST(FtraceControllerTest, MultipleSinks) {
   // No read tasks posted as part of adding the data sources.
   EXPECT_CALL(*controller->runner(), PostDelayedTask(_, _)).Times(0);
 
+  EXPECT_CALL(*controller->procfs(), WriteToFile("/root/tracing_on", "0"));
   EXPECT_CALL(*controller->procfs(), WriteToFile("/root/buffer_size_kb", _));
   EXPECT_CALL(*controller->procfs(), WriteToFile(kFooEnablePath, "1"));
   auto data_sourceA = controller->AddFakeDataSource(configA);
@@ -322,17 +359,18 @@ TEST(FtraceControllerTest, MultipleSinks) {
   Mock::VerifyAndClearExpectations(controller->runner());
 
   data_sourceA.reset();
+  EXPECT_TRUE(controller->procfs()->is_tracing_on());
 
   // State clearing on tracing teardown.
   EXPECT_CALL(*controller->procfs(), WriteToFile(kFooEnablePath, "0"));
   EXPECT_CALL(*controller->procfs(), WriteToFile(kBarEnablePath, "0"));
   EXPECT_CALL(*controller->procfs(), WriteToFile("/root/buffer_size_kb", "4"));
-  EXPECT_CALL(*controller->procfs(), WriteToFile("/root/tracing_on", "0"));
   EXPECT_CALL(*controller->procfs(), WriteToFile("/root/events/enable", "0"));
   EXPECT_CALL(*controller->procfs(), ClearFile("/root/trace"));
   EXPECT_CALL(*controller->procfs(),
               ClearFile(MatchesRegex("/root/per_cpu/cpu[0-9]/trace")));
   data_sourceB.reset();
+  EXPECT_TRUE(controller->procfs()->is_tracing_on());
 }
 
 TEST(FtraceControllerTest, ControllerMayDieFirst) {
@@ -340,6 +378,7 @@ TEST(FtraceControllerTest, ControllerMayDieFirst) {
 
   FtraceConfig config = CreateFtraceConfig({"group/foo"});
 
+  EXPECT_CALL(*controller->procfs(), WriteToFile("/root/tracing_on", "0"));
   EXPECT_CALL(*controller->procfs(), WriteToFile("/root/buffer_size_kb", _));
   EXPECT_CALL(*controller->procfs(), WriteToFile(kFooEnablePath, "1"));
   auto data_source = controller->AddFakeDataSource(config);
@@ -354,7 +393,6 @@ TEST(FtraceControllerTest, ControllerMayDieFirst) {
   EXPECT_CALL(*controller->procfs(),
               ClearFile(MatchesRegex("/root/per_cpu/cpu[0-9]/trace")))
       .WillRepeatedly(Return(true));
-  EXPECT_CALL(*controller->procfs(), WriteToFile("/root/tracing_on", "0"));
   EXPECT_CALL(*controller->procfs(), WriteToFile("/root/buffer_size_kb", "4"));
   EXPECT_CALL(*controller->procfs(), WriteToFile("/root/events/enable", "0"));
   controller.reset();
