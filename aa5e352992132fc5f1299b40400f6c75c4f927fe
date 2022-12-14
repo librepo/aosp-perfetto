@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e21629dd_2c8b6c5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T17:49:46Z",
+      "side": 1,
+      "message": "Moving to Ioannis since Igor is out til January. PTAL thanks!",
+      "revId": "aa5e352992132fc5f1299b40400f6c75c4f927fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
