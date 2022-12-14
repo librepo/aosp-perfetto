@@ -88,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3746c44a_89c240ff",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-14T17:09:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64a7f8cc_35f1ded4",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 32
+      },
+      "revId": "d3b5c2e5aad93800c9894be5a431f0d155ea3f7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cd3a04f_5e302a2c",
