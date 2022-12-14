@@ -292,6 +292,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b368a1b9_3beeaa13",
+        "filename": "src/trace_processor/tables/trace_proto_tables.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2022-12-14T16:57:33Z",
+      "side": 1,
+      "message": "The original discussion relates to representation of annotations, but this is punted to follow-up (https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2273847). I think using args table is a good solution, but I will check with altimin@.\n\nRe. path table, Igor and I agreed using the new ExperimentalProtoPathTable is appropriate.",
+      "parentUuid": "13ea7c24_12b5b494",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "2b057609125f1670427e4aac69c569da6f723324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd63e02e_1ed6f764",
