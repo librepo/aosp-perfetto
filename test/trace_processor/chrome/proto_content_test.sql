@@ -13,7 +13,9 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
-SELECT path, total_size
+SELECT path, total_size, 
+  EXTRACT_ARG(arg_set_id, 'event.category') as event_category, 
+  EXTRACT_ARG(arg_set_id, 'event.name') as event_name
 FROM experimental_proto_content
 ORDER BY total_size DESC, path
 LIMIT 10;

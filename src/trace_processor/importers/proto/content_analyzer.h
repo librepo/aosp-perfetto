@@ -20,8 +20,8 @@
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/importers/proto/proto_importer_module.h"
+#include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
-#include "src/trace_processor/util/proto_profiler.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -30,13 +30,7 @@ namespace trace_processor {
 // an SQL table.
 class ContentAnalyzerModule : public ProtoImporterModule {
  public:
-  using PathToSamplesMap =
-      base::FlatHashMap<util::SizeProfileComputer::FieldPath,
-                        size_t,
-                        util::SizeProfileComputer::FieldPathHasher>;
-
   explicit ContentAnalyzerModule(TraceProcessorContext* context);
-
   ~ContentAnalyzerModule() override = default;
 
   ModuleResult TokenizePacket(const protos::pbzero::TracePacket_Decoder&,
@@ -44,14 +38,10 @@ class ContentAnalyzerModule : public ProtoImporterModule {
                               int64_t packet_timestamp,
                               PacketSequenceState*,
                               uint32_t field_id) override;
-
   void NotifyEndOfFile() override;
 
  private:
   TraceProcessorContext* context_;
-  DescriptorPool pool_;
-  util::SizeProfileComputer computer_;
-  PathToSamplesMap aggregated_samples_;
 };
 
 }  // namespace trace_processor
