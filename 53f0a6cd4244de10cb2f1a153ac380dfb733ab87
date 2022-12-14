@@ -16,6 +16,213 @@
       "message": "Anna: please take this and let me know if you run into any trouble.",
       "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "010675dd_cc9c0f46",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1495,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T14:14:33Z",
+      "side": 1,
+      "message": "Just don\u0027t define if you don\u0027t need this.",
+      "range": {
+        "startLine": 1495,
+        "startChar": 1,
+        "endLine": 1495,
+        "endChar": 15
+      },
+      "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c8d553e_2556dcaf",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T14:14:33Z",
+      "side": 1,
+      "message": "I\u0027d wrap this in base::StringView instead of using ToStdString().",
+      "range": {
+        "startLine": 1546,
+        "startChar": 13,
+        "endLine": 1546,
+        "endChar": 23
+      },
+      "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecfb345e_144b2349",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T14:14:33Z",
+      "side": 1,
+      "message": "Should we have a stat tracking the else branch events being dropped or do you not really mind those?",
+      "range": {
+        "startLine": 1549,
+        "startChar": 71,
+        "endLine": 1550,
+        "endChar": 3
+      },
+      "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "913a9991_f5333568",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T14:14:33Z",
+      "side": 1,
+      "message": "Just don\u0027t define the variable if you don\u0027t need it?",
+      "range": {
+        "startLine": 1557,
+        "startChar": 74,
+        "endLine": 1558,
+        "endChar": 12
+      },
+      "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce5dad07_c50f82a7",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T14:14:33Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 1559,
+        "startChar": 0,
+        "endLine": 1567,
+        "endChar": 1
+      },
+      "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e68234e9_67f5a70b",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T14:14:33Z",
+      "side": 1,
+      "message": "given the amount of code you are adding here, please extract this into a different file (similar to what v4l2 does for example).",
+      "range": {
+        "startLine": 1534,
+        "startChar": 0,
+        "endLine": 1567,
+        "endChar": 1
+      },
+      "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1453dd75_92210c8c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T14:14:33Z",
+      "side": 1,
+      "message": "Context should always be the first variable.",
+      "range": {
+        "startLine": 88,
+        "startChar": 29,
+        "endLine": 89,
+        "endChar": 36
+      },
+      "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9efa12c_e803d0b9",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T14:14:33Z",
+      "side": 1,
+      "message": "This should be base::FlatHashMap. Also please add a comment/some using declarations explaining what this is mapping from/to. Right now this feels quite mysterious.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 0
+      },
+      "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b69825c_5e5dc60e",
+        "filename": "src/trace_processor/sqlite/sqlite_raw_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T14:14:33Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem used?",
+      "range": {
+        "startLine": 42,
+        "startChar": 54,
+        "endLine": 43,
+        "endChar": 59
+      },
+      "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
