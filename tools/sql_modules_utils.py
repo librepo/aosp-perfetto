@@ -25,7 +25,7 @@ def create_table_view_pattern():
 
 
 def column_pattern():
-  return r'^-- @column[ \t]+(\w+)[ \t]+(.*)'
+  return r'^-- @column\s*([a-z_]*)\s*(.*)'
 
 
 def create_function_pattern():
