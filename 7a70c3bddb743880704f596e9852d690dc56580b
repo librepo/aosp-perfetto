@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3571cca0_138109c6",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1951687
+      },
+      "writtenOn": "2022-12-14T17:01:10Z",
+      "side": 1,
+      "message": "The arch timer is registered as the sched_clock() and feeds the local tracing clock, but it seems also the ktime boot one?\n\nI confirmed with a colleague, the arch timer (on arm64) is consistent across CPUs.\n\nNotice also it is not expected for the arch timer to not count during suspend. So overall, on arm64 the local clock looks pretty safe.",
+      "parentUuid": "8cba0f65_be9c6a1b",
+      "range": {
+        "startLine": 709,
+        "startChar": 12,
+        "endLine": 709,
+        "endChar": 44
+      },
+      "revId": "7a70c3bddb743880704f596e9852d690dc56580b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62e69b7a_7e29fb58",
         "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
         "patchSetId": 4
