@@ -16,6 +16,24 @@
       "message": "Sorry for the delay here — I started digging into this, but it took me a bit to pull thoughts together.\n\nTwo things I\u0027ve been thinking about (both from the same trace):\n- pprof using proto profile: https://pprof.corp.google.com/user-profile?id\u003d6387ea3b82467c2808c09fe1fa981cfa\u0026tab\u003dflame \n- SQL output: https://pastebin.com/SZbnpeVM\n\nThe thing that confused me most is that |total_size| actually seems to be the \"self size\" rather than actual total size – probably it\u0027s worth renaming it (and/or adding actual \"total_size\" column). And definitely let\u0027s add some documentation / comments around expectations. \n\nAlso:\n- The total trace size seems to be missing (and there is a non-trivial overhead there).\n- Might be worth adding \"number of messages encountered\" column as well (as protoprofile seems to have it).\n\nMeta-question: given that the struct here is fairly simple (and we really expect to have each node being present), I wonder if we really need two tables or if one is enough?",
       "revId": "9543e052f8b408343f24c09b11f9e885ed577c12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4354e3aa_12582182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-14T22:41:53Z",
+      "side": 1,
+      "message": "Also, could we add a trace processor diff test here? :)",
+      "parentUuid": "4f8242fe_4f9044e6",
+      "revId": "9543e052f8b408343f24c09b11f9e885ed577c12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
