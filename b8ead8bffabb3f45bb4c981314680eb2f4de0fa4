@@ -22,6 +22,30 @@
       },
       "revId": "b8ead8bffabb3f45bb4c981314680eb2f4de0fa4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9249ca84_0c4e8ea1",
+        "filename": "test/trace_processor/graphics/mali_test.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687091
+      },
+      "writtenOn": "2022-12-14T00:00:31Z",
+      "side": 1,
+      "message": "I\u0027m more concerned that the test passed with it. Is this supposed to not work?",
+      "parentUuid": "791530a1_881a4c38",
+      "range": {
+        "startLine": 1,
+        "startChar": 43,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "b8ead8bffabb3f45bb4c981314680eb2f4de0fa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
