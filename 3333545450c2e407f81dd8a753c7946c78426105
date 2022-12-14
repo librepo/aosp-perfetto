@@ -1,0 +1,579 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d632daa8_05220005",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "Comment here explaining why you\u0027re doing this would be good",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d0d1eee_966c4ed4",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "col_start \u003d None",
+      "range": {
+        "startLine": 47,
+        "startChar": 40,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02c427ce_3c98014b",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "Comment here explaining what you are trying to find in this loop would be good",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 38
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8296568_fb814af4",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "Don\u0027t you need a `and not col_start` here?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 31
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4082544_07f871e4",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "if not col_start",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 22
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ca1178_c594515a",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "Comment explaining why you\u0027re doing this",
+      "range": {
+        "startLine": 94,
+        "startChar": 34,
+        "endLine": 96,
+        "endChar": 21
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2ef6ef_5a896b0f",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "start_args, start_ret \u003d None, None",
+      "range": {
+        "startLine": 98,
+        "startChar": 52,
+        "endLine": 99,
+        "endChar": 32
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af1b618_9e437707",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "Comment explaining what you\u0027re trying to find in this loop",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 38
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab6b3ffe_ba51e3b9",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "if line_type \u003d\u003d \u0027arg\u0027 and not start_args:",
+      "range": {
+        "startLine": 111,
+        "startChar": 28,
+        "endLine": 112,
+        "endChar": 48
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71271920_3e97190c",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "if line_type \u003d\u003d \u0027ret\u0027 and not start_ret:",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 47
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0bc9419_1e357f16",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "if not start_ret or not start_args",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 41
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990a3e46_bf29b7ce",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "Isn\u0027t this just {\n \u0027name\u0027: name,\n \u0027args\u0027: args_dict,\n \u0027ret\u0027: ret,\n \u0027sql\u0027: sql\n}",
+      "range": {
+        "startLine": 126,
+        "startChar": 16,
+        "endLine": 126,
+        "endChar": 65
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "042b4faa_b203a8c1",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "Comment explaining why you\u0027re doing this",
+      "range": {
+        "startLine": 153,
+        "startChar": 38,
+        "endLine": 155,
+        "endChar": 21
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8188a3de_0d376b77",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "Better to make this None, None",
+      "range": {
+        "startLine": 158,
+        "startChar": 29,
+        "endLine": 158,
+        "endChar": 33
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c4c308_9e76cba3",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "Comment explaining what you\u0027re trying to find in this loop",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 38
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8396e9ab_e38a6836",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "if line_type \u003d\u003d \u0027arg\u0027 and not start_args:",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 16
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5334b9ba_e0a288c0",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "if not start_cols or not start_args",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 42
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f84c10e5_bb3fbabb",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "Comment explaining what this function is doing (similar to validate_name)",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 15
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b6da68_1c101320",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "comment explaining what this function is doing (similar to validate_name)",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 15
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e2ef24_2715eee6",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "comment explaining what this function is doing (similar to validate_name)",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 51
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a391e8e_2def3445",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "This is a very mysterious variable name",
+      "range": {
+        "startLine": 277,
+        "startChar": 11,
+        "endLine": 277,
+        "endChar": 20
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a8a50e_34e5a07f",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "another mysterious variable name",
+      "range": {
+        "startLine": 292,
+        "startChar": 9,
+        "endLine": 292,
+        "endChar": 18
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea5cae4_bb09e6bf",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "comment explaining what this function is doing (similar to validate_name)",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 53
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e6f1bdb_3d889919",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "this code keeps coming up - I don\u0027t know what code is referring to.",
+      "range": {
+        "startLine": 306,
+        "startChar": 2,
+        "endLine": 306,
+        "endChar": 11
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac35995_7ee9cabe",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T16:26:11Z",
+      "side": 1,
+      "message": "I have no idea what the bit inside the brackets is doing so a comment here would be quite useful...",
+      "range": {
+        "startLine": 382,
+        "startChar": 51,
+        "endLine": 383,
+        "endChar": 51
+      },
+      "revId": "3333545450c2e407f81dd8a753c7946c78426105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
