@@ -50,9 +50,9 @@ base::Status ConnectedFlowGenerator::ValidateConstraints(
     const QueryConstraints& qc) {
   const auto& cs = qc.constraints();
 
-  auto flow_id_fn = [this](const QueryConstraints::Constraint& c) {
+  auto flow_id_fn = [](const QueryConstraints::Constraint& c) {
     return c.column == static_cast<int>(
-                           context_->storage->flow_table().GetColumnCount()) &&
+                           tables::ConnectedFlowTable::ColumnIndex::start_id) &&
            sqlite_utils::IsOpEq(c.op);
   };
   bool has_flow_id_cs =
@@ -217,12 +217,21 @@ base::Status ConnectedFlowGenerator::ComputeTable(
   const auto& flow = context_->storage->flow_table();
   const auto& slice = context_->storage->slice_table();
 
-  auto it = std::find_if(cs.begin(), cs.end(), [&flow](const Constraint& c) {
-    return c.col_idx == flow.GetColumnCount() && c.op == FilterOp::kEq;
+  auto it = std::find_if(cs.begin(), cs.end(), [](const Constraint& c) {
+    return c.col_idx == tables::ConnectedFlowTable::ColumnIndex::start_id &&
+           c.op == FilterOp::kEq;
   });
-  PERFETTO_DCHECK(it != cs.end());
-  if (it == cs.end() || it->value.type != SqlValue::Type::kLong) {
-    return base::ErrStatus("invalid start_id");
+  if (it == cs.end()) {
+    return base::ErrStatus("no start id specified.");
+  }
+  if (it->value.type == SqlValue::Type::kNull) {
+    // Nothing matches a null id so return an empty table.
+    table_return =
+        tables::ConnectedFlowTable::SelectAndExtendParent(flow, {}, {});
+    return base::OkStatus();
+  }
+  if (it->value.type != SqlValue::Type::kLong) {
+    return base::ErrStatus("start id should be an integer.");
   }
 
   SliceId start_id{static_cast<uint32_t>(it->value.AsLong())};

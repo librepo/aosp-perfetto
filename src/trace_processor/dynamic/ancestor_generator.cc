@@ -148,10 +148,30 @@ base::Status AncestorGenerator::ComputeTable(
       std::find_if(cs.begin(), cs.end(), [column](const Constraint& c) {
         return c.col_idx == column && c.op == FilterOp::kEq;
       });
-  PERFETTO_DCHECK(constraint_it != cs.end());
-  if (constraint_it == cs.end() ||
-      constraint_it->value.type != SqlValue::Type::kLong) {
-    return base::ErrStatus("invalid start_id");
+  if (constraint_it == cs.end()) {
+    return base::ErrStatus("no start id specified.");
+  }
+  if (constraint_it->value.type == SqlValue::Type::kNull) {
+    // Nothing matches a null id so return an empty table.
+    switch (type_) {
+      case Ancestor::kSlice:
+        table_return = tables::AncestorSliceTable::SelectAndExtendParent(
+            context_->storage->slice_table(), {}, {});
+        break;
+      case Ancestor::kStackProfileCallsite:
+        table_return =
+            tables::AncestorStackProfileCallsiteTable::SelectAndExtendParent(
+                context_->storage->stack_profile_callsite_table(), {}, {});
+        break;
+      case Ancestor::kSliceByStack:
+        table_return = tables::AncestorSliceByStackTable::SelectAndExtendParent(
+            context_->storage->slice_table(), {}, {});
+        break;
+    }
+    return base::OkStatus();
+  }
+  if (constraint_it->value.type != SqlValue::Type::kLong) {
+    return base::ErrStatus("start id should be an integer.");
   }
 
   int64_t start_id = constraint_it->value.AsLong();
