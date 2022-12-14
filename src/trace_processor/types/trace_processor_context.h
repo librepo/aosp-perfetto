@@ -64,6 +64,7 @@ class TraceParser;
 class TraceSorter;
 class TraceStorage;
 class TrackTracker;
+class TrackEventAnalyzerModule;
 class DescriptorPool;
 
 class TraceProcessorContext {
@@ -146,6 +147,7 @@ class TraceProcessorContext {
   // all fields.
   std::vector<ProtoImporterModule*> modules_for_all_fields;
   FtraceModule* ftrace_module = nullptr;
+  TrackEventAnalyzerModule* track_analyzer = nullptr;
   TrackEventModule* track_module = nullptr;
 
   // Marks whether the uuid was read from the trace.

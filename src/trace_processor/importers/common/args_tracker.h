@@ -147,6 +147,11 @@ class ArgsTracker {
         id);
   }
 
+  BoundInserter AddArgsTo(tables::ExperimentalProtoContentTable::Id id) {
+    return AddArgsTo(
+        context_->storage->mutable_experimental_proto_content_table(), id);
+  }
+
   // Returns a CompactArgSet which contains the args inserted into this
   // ArgsTracker. Requires that every arg in this tracker was inserted for the
   // "arg_set_id" column given by |column| at the given |row_number|.

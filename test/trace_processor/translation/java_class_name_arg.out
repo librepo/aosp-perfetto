@@ -8,3 +8,5 @@
 "android_view_dump.activity.view.class_name","android_view_dump.activity[0].view[2].class_name","[NULL]","ghi"
 "android_view_dump.activity.name","android_view_dump.activity[1].name","[NULL]","B1"
 "android_view_dump.activity.view.class_name","android_view_dump.activity[1].view[0].class_name","[NULL]","class_J"
+"event.category","event.category","[NULL]","cat1"
+"event.name","event.name","[NULL]","name1"
