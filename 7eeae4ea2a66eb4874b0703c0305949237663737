@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77348925_a8491a41",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-14T14:55:11Z",
+      "side": 1,
+      "message": "Does sql support inline comments can we do:\n\nQUERY_MOJO_IPC(\n  /* cat \u003d */ \"scheduler.long_tasks\",\n  /* name \u003d */ \u0027LongTaskTracker\u0027\n  )",
+      "range": {
+        "startLine": 30,
+        "startChar": 29,
+        "endLine": 30,
+        "endChar": 30
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12eb1e32_8885e285",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-14T14:55:11Z",
+      "side": 1,
+      "message": "nit: use either \u0027 or \" consistently throughout the file. It appears like you are using \u0027\u0027 most of the time, but I don\u0027t mind either.",
+      "range": {
+        "startLine": 30,
+        "startChar": 50,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69bc159c_3a3b7454",
+        "filename": "test/trace_processor/chrome/chrome_long_tasks_delaying_input_processing_test.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-14T14:55:11Z",
+      "side": 1,
+      "message": "Can we have a diff test that ensures that chrome_tasks \u0026 chrome_long_tasks_delaying_input_processing output the same values (for tasks that have a duration \u003e x\n\n?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 41
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03b82f00_285397d6",
+        "filename": "test/trace_processor/chrome/chrome_long_tasks_delaying_input_processing_test.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-14T14:55:11Z",
+      "side": 1,
+      "message": "Might want to test more than a single slice, also slice_id is not a stable id and can change between versions so should not be used in diff tests, perhaps use ts or slice name to select a set slices to compare.",
+      "range": {
+        "startLine": 23,
+        "startChar": 17,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
