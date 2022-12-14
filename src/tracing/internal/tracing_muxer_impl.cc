@@ -2375,10 +2375,12 @@ void TracingMuxerImpl::ResetForTesting() {
     muxer->backends_.clear();
     muxer->interceptors_.clear();
 
+/*
     for (auto& ds : muxer->data_sources_) {
       ds.static_state->~DataSourceStaticState();
       new (ds.static_state) DataSourceStaticState{};
     }
+*/
     muxer->data_sources_.clear();
     muxer->next_data_source_index_ = 0;
 

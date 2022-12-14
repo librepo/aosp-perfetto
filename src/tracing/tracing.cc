@@ -83,7 +83,7 @@ void Tracing::ResetForTesting() {
     return;
   base::SetLogMessageCallback(nullptr);
   internal::TracingMuxerImpl::ResetForTesting();
-  internal::TrackRegistry::ResetForTesting();
+  // internal::TrackRegistry::ResetForTesting();
   g_was_initialized = false;
 }
 
