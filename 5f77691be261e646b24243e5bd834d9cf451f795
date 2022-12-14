@@ -16,6 +16,52 @@
       "message": "I\u0027ve renamed the RPC method, and added the other two config parameters (ingest ftrace in raw table, and analyze trace proto content). PTAL!",
       "revId": "5f77691be261e646b24243e5bd834d9cf451f795",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb1606f6_91692afc",
+        "filename": "src/trace_processor/rpc/rpc.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T15:07:08Z",
+      "side": 1,
+      "message": "As discussed we should only do this if the corresponding has_* returns true for the proto",
+      "range": {
+        "startLine": 321,
+        "startChar": 16,
+        "endLine": 333,
+        "endChar": 0
+      },
+      "revId": "5f77691be261e646b24243e5bd834d9cf451f795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d5b1f5_345a2870",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T15:07:08Z",
+      "side": 1,
+      "message": "This should definitely be true by default.",
+      "range": {
+        "startLine": 161,
+        "startChar": 77,
+        "endLine": 162,
+        "endChar": 22
+      },
+      "revId": "5f77691be261e646b24243e5bd834d9cf451f795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
