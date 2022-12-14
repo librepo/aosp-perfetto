@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbe48c8f_e0144916",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-12-14T14:25:05Z",
+      "side": 1,
+      "message": "JFYI some of the comments marked as \"Done\", are done in a local version that\u0027s not uploaded yet (have not finished a migration to BottomTab API). Since I have a bunch of questions re: comments previously posted, sending those drafts now.",
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc98bf01_f704b315",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 13
@@ -14,6 +31,30 @@
       "writtenOn": "2022-11-16T22:30:10Z",
       "side": 1,
       "message": "Let\u0027s turn this into a dedicated type to allow users to customise the context menu and use it to implement \"add argument\": \n\n```\ntype Column {\n  name: string,\n  contextMenu: ContextMenuAction[],\n}\n```",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 0
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e883305f_944b49d4",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-12-14T14:25:05Z",
+      "side": 1,
+      "message": "Currently TableData is returned by a function that does SQL request, and is not concerned with rendering at all. I don\u0027t see a way to do this change without some kind of bigger structural change, but it\u0027s hard for me to say what kind of change you have in mind - would you care to elaborate?",
+      "parentUuid": "bc98bf01_f704b315",
       "range": {
         "startLine": 437,
         "startChar": 0,
@@ -70,6 +111,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8e86e1_b3cde49a",
+        "filename": "ui/src/frontend/pivot_table_details.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-12-14T14:25:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83208e3b_e97168ff",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 32
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3ebeae7_0d3d1086",
@@ -83,6 +148,30 @@
       "writtenOn": "2022-11-16T22:30:10Z",
       "side": 1,
       "message": "Could we split this function into two: one for getting typed slice data from SQL and one for rendering it?\n\nE.g.: \n`async function getSlices(engine: Engine, filters: string[], args?: string[]): Promise\u003cSliceDetails[]\u003e`\n\nand \n\n`function slicesToTable(slices: SliceDetails[]): TableInfo`.\n\n(please also see [this](https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2240067/1/ui/src/frontend/details_helpers.ts#137) as an example why this is going to be useful :). )",
+      "range": {
+        "startLine": 65,
+        "startChar": 45,
+        "endLine": 65,
+        "endChar": 64
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff71e91_36511eb8",
+        "filename": "ui/src/frontend/pivot_table_details.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-12-14T14:25:05Z",
+      "side": 1,
+      "message": "But this function doesn\u0027t render anything? `TableData` returned is just raw data from the SQL engine with a list of columns.",
+      "parentUuid": "d3ebeae7_0d3d1086",
       "range": {
         "startLine": 65,
         "startChar": 45,
@@ -162,6 +251,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e36c4ffa_fcf161cd",
+        "filename": "ui/src/frontend/pivot_table_details.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-12-14T14:25:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fc0ffcb_6b123534",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 0
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "957809d1_f4a04bdc",
@@ -198,6 +311,30 @@
       "writtenOn": "2022-11-16T22:30:10Z",
       "side": 1,
       "message": "Could we make it look more like the table used for the old \"area selection\" summary rather than the query table? Visual information density and all of that.",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ed5b3d5_db6b1f3b",
+        "filename": "ui/src/frontend/slice_table.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-12-14T14:25:05Z",
+      "side": 1,
+      "message": "I don\u0027t get the comment about information density, there are more rows vertically than in old area selection tab. Here is side-by-side comparison: https://screenshot.googleplex.com/C2QYuLHiSLSDbpr",
+      "parentUuid": "1061b67e_9c21ae3d",
       "range": {
         "startLine": 32,
         "startChar": 9,
@@ -291,6 +428,30 @@
       "side": 1,
       "message": "I think the same comment applies to what we do for query results today 😊 I\u0027ve found myself wanting to copy some string out of a table in the past, but couldn\u0027t - because clicking selects the slice and switches the bottom tab.\n\nIf we do keep clicking on the full row, let\u0027s make sure the mouse cursor behaves correctly and indicates clickability.\n\nI also really like the hoving ability (highlighting the currently hovered row) of the pivot + query result tables, could we support this here, too?",
       "parentUuid": "2d450641_d3ffda11",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ebec80_c0cbfca4",
+        "filename": "ui/src/frontend/slice_table.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-12-14T14:25:05Z",
+      "side": 1,
+      "message": "Made a \"go to\" button and added changing the color of row on hover.",
+      "parentUuid": "b8e0d883_e3c0adef",
       "range": {
         "startLine": 100,
         "startChar": 0,
