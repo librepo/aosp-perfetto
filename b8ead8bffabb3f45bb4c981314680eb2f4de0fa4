@@ -70,6 +70,30 @@
       },
       "revId": "b8ead8bffabb3f45bb4c981314680eb2f4de0fa4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce0b4547_cdd8fffb",
+        "filename": "test/trace_processor/graphics/mali_test.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T00:03:03Z",
+      "side": 1,
+      "message": "https://ci.perfetto.dev/#!/logs/20221213235002--cls-2352322-3--linux-clang-x86_64-tsan - not sure what you mean. It\u0027s failing on the CI right now.",
+      "parentUuid": "9249ca84_0c4e8ea1",
+      "range": {
+        "startLine": 1,
+        "startChar": 43,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "b8ead8bffabb3f45bb4c981314680eb2f4de0fa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
