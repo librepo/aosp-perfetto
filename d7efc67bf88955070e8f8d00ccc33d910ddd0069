@@ -16,6 +16,69 @@
       "message": "Lalit offered to take over reviews please while Hector is out 😊 Thank you!",
       "revId": "d7efc67bf88955070e8f8d00ccc33d910ddd0069",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a85fb8a_c943e945",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T15:38:27Z",
+      "side": 1,
+      "message": "I haven\u0027t looked into the nits here because the architecture of this is not quite right. A few too many boundaries are being broken (e.g. the module system, track_event now calling a ProtoImporterModule etc).\n\nI think the structure needs to be reworked something like the following:\n1. At the heart we have the ProtoContentAnalyzer which does not implement any interface but lives in the context so can be called by anyone.\n2. We have a ProtoContentAnalyzerModule which implements ProtoImporterModule and forwards the data to ProtoContentAnalyzer\n3. In TrackEventParser, we just call ProtoContentAnalyzer directly without the overhead of an interface.\n\nDoes this make sense?",
+      "revId": "d7efc67bf88955070e8f8d00ccc33d910ddd0069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4b0ca8e_49a8cf06",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 22
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T15:38:27Z",
+      "side": 1,
+      "message": "This needs to be rebased.",
+      "range": {
+        "startLine": 148,
+        "startChar": 38,
+        "endLine": 150,
+        "endChar": 45
+      },
+      "revId": "d7efc67bf88955070e8f8d00ccc33d910ddd0069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "601e47fe_219c7ee2",
+        "filename": "src/trace_processor/importers/additional_modules.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T15:38:27Z",
+      "side": 1,
+      "message": "This just feels really off to me. We should not be doing this. This is breaking the whole module system and I don\u0027t see this as being particularly \"special\" in the same way as ftrace which really does need the exception.",
+      "range": {
+        "startLine": 38,
+        "startChar": 70,
+        "endLine": 40,
+        "endChar": 78
+      },
+      "revId": "d7efc67bf88955070e8f8d00ccc33d910ddd0069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
