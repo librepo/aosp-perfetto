@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4210d39d_8f460487",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2022-12-14T16:45:50Z",
+      "side": 0,
+      "message": "Why does this need to change to `tables::ConnectedFlowTable::ColumnIndex::start_id`? Is this orthogonal to the `null` behavior change?",
+      "range": {
+        "startLine": 221,
+        "startChar": 11,
+        "endLine": 221,
+        "endChar": 45
+      },
+      "revId": "591266c4ffd77425d8da9f8b982941e23faf115d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
