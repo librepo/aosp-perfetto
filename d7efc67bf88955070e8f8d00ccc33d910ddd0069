@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "549b2938_90a3e30d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2022-12-14T20:13:05Z",
+      "side": 1,
+      "message": "Updated: I implement ProtoContentAnalyzer to be used in TrackEventParser directly (patchset 26), though proto_profiler needs to be in importers/proto:minimal as a result.",
+      "parentUuid": "d380c449_fbe77dad",
+      "revId": "d7efc67bf88955070e8f8d00ccc33d910ddd0069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4b0ca8e_49a8cf06",
         "filename": "src/trace_processor/BUILD.gn",
         "patchSetId": 22
