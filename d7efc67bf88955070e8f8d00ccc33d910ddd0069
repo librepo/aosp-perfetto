@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d380c449_fbe77dad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T17:26:21Z",
+      "side": 1,
+      "message": "I fixed the mess with minimal vs full in the last couple of weeks removing all the cyclic dependencies so this should be a lot easier to solve.\n\nThis module should definitely remain in full not minimal: to keep this in the context, we add a \"destructible\" field to the context and a \"GetOrCreate\" method. See the many examples of this at [1]\n\n[1] https://source.corp.google.com/piper///depot/google3/third_party/perfetto/src/trace_processor/types/trace_processor_context.h;l\u003d104?q\u003df:perfetto%20f:context",
+      "parentUuid": "b2b11d77_97e8bdb8",
+      "revId": "d7efc67bf88955070e8f8d00ccc33d910ddd0069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4b0ca8e_49a8cf06",
         "filename": "src/trace_processor/BUILD.gn",
         "patchSetId": 22
