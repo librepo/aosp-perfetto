@@ -49,6 +49,305 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98fb201b_caf77f4e",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-14T15:21:51Z",
+      "side": 1,
+      "message": "This is the bit that might be worth separating into a function to ensure that chrome_tasks and chrome_long_tasks format the code in the same way.",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 40
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81fa2523_8944eb24",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-14T15:21:51Z",
+      "side": 1,
+      "message": "Instead of having a single ROOT_JAVA_SLICES function, let\u0027s split things a bit to make it easier to follow.\n\nHere we have essentially two parts:\n- Selecting the \"Looper.dispatch: android.view.Choreographer*\", emitted in Java category on the main thread.\n- Selecting cc/trees/single_thread_proxy.cc:ScheduledActionSendBeginMainFrame which are in LongTaskTracker.\n\nLet\u0027s handle these two parts explicitly:\n- Looper.dispatch: android.view.Choreographer could go into a separate table / view, created by chrome_tasks. We probably can join it with long_tasks fairly late and keep most of the code in chrome_long_tasks just working with LongTaskTracker slices, which should simplify things a lot.\n\nfor LongTaskTracker ones we just need need to share a simple function returning a string (e.g. GET_JAVA_TASK_BASE_NAME).",
+      "range": {
+        "startLine": 71,
+        "startChar": 18,
+        "endLine": 71,
+        "endChar": 34
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e302a6af_9b69a30d",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-14T15:21:51Z",
+      "side": 1,
+      "message": "Even if navigation category is enabled, it won\u0027t work for long tasks as descendant_slice is not going to find the navigation event as long tasks are on a separate track.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 0
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d71b2ed7_8d464aa3",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-14T15:21:51Z",
+      "side": 1,
+      "message": "Could we use PARSE_NAVIGATION_IPC being non-null here to avoid re-encoding this?",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 57
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521d6378_f4276818",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-14T15:21:51Z",
+      "side": 1,
+      "message": "Given that the structure of LongTaskTracker is muuuch simpler than what chrome_tasks has to deal, let\u0027s try to simplify things a bit here?\n\nI think we should be able to just do a bunch of fairly straightforward selects here:\n\n```\nselect\n  COALESCE(\n    GET_MOJO_TASK_NAME(arg_set_id),\n    GET_JAVA_TASK_NAME(...),\n    GET_SCHEDULER_TASK_NAME(...),\n  ) as task_name,\nfrom slice where name \u003d \"LongTaskTracker\"\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 47
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d0f71e_5bae74d2",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_delaying_input_processing_template.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-14T15:21:51Z",
+      "side": 1,
+      "message": "Could we use a CREATE_VIEW_FUNCTION taking a parameter rather than a template here?\n\n(CREATE_VIEW_FUNCTION functions are much easier to work with).",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 34
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba39f9d_b4dd9367",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-14T15:21:51Z",
+      "side": 1,
+      "message": "Could we add some comments here?\n\nThis is a good example of the level of details and format we would want: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/trace_processor/stdlib/chrome/cpu_powerups.sql;l\u003d30;drc\u003d7ab2ef9a29d374d4f50a17ed1e3350dec73dfe5a",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 28
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0df18a60_c375c970",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-14T15:21:51Z",
+      "side": 1,
+      "message": "nit: GET_ROOT_JAVA_SLICES or SELECT_ROOT_JAVA_SLICES (as it\u0027s a function, which should generally be a verb).",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08cac5c5_857a6f03",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-14T15:21:51Z",
+      "side": 1,
+      "message": "I wonder if it would make sense to have two similar functions rather than a single one taking the category?",
+      "range": {
+        "startLine": 67,
+        "startChar": 18,
+        "endLine": 67,
+        "endChar": 33
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5381496_40a16571",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-14T15:21:51Z",
+      "side": 1,
+      "message": "nit: SELECT_MOJO_SLICES?",
+      "range": {
+        "startLine": 67,
+        "startChar": 3,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c19cc0e1_47bf1d9a",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-14T15:21:51Z",
+      "side": 1,
+      "message": "nit: HUMAN_READABLE_NAVIGATION_TASK_NAME?",
+      "range": {
+        "startLine": 95,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 42
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec08b706_a85f4a77",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-14T15:21:51Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think that there is much point in sharing QUERY_MOJO_IPC, given that for LongTaskTracker given the list of mojo-related tasks is trivial — having a common function just complicated things a bunch here, without buying us anything substantial.",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 18
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74a4d830_1f6a4240",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-14T15:21:51Z",
+      "side": 1,
+      "message": "This is probably the bit that we would want to turn into a function to share between chrome_tasks and chrome_long_tasks, something like GET_CHILD_JAVA_VIEWS(slice_id): then both chrome_tasks and chrome_long_tasks will be able to just call it.",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 0
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69bc159c_3a3b7454",
         "filename": "test/trace_processor/chrome/chrome_long_tasks_delaying_input_processing_test.sql",
         "patchSetId": 13
