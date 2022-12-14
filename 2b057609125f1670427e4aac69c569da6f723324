@@ -270,6 +270,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13ea7c24_12b5b494",
+        "filename": "src/trace_processor/tables/trace_proto_tables.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-14T15:08:52Z",
+      "side": 1,
+      "message": "Do we have a resolution here?",
+      "parentUuid": "971222b2_7d67591b",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "2b057609125f1670427e4aac69c569da6f723324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd63e02e_1ed6f764",
         "filename": "src/trace_processor/tables/trace_proto_tables.h",
         "patchSetId": 5
