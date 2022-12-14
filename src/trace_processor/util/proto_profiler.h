@@ -20,6 +20,7 @@
 #include <algorithm>
 #include <vector>
 
+#include "perfetto/base/flat_set.h"
 #include "perfetto/ext/base/hash.h"
 #include "perfetto/protozero/field.h"
 #include "src/trace_processor/util/descriptors.h"
@@ -70,7 +71,8 @@ class SizeProfileComputer {
   };
 
   explicit SizeProfileComputer(DescriptorPool* pool,
-                               const std::string& message_type);
+                               const std::string& message_type,
+                               std::vector<std::string> message_type_filter);
 
   // Re-initializes the computer to iterate over samples (i.e. all encountered
   // field sizes) for each field path in trace proto contained in the given
@@ -110,6 +112,8 @@ class SizeProfileComputer {
     size_t unknown;
   };
   std::vector<State> state_stack_;
+
+  base::FlatSet<uint32_t> ignore_message_types_;
 };
 
 }  // namespace util
