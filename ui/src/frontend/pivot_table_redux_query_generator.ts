@@ -149,6 +149,15 @@ export function generateQueryFromState(
   const aggregations = sliceTableAggregations.map(
       (agg, index) =>
           `${aggregationExpression(agg)} as ${aggregationAlias(index)}`);
+  const hasAverage = sliceTableAggregations.findIndex(
+                         (agg) => agg.aggregationFunction === 'AVG') >= 0;
+  let countIndex = sliceTableAggregations.findIndex(
+      (agg) => agg.aggregationFunction === 'COUNT');
+  const lastHiddenCount = hasAverage && countIndex === -1;
+  if (lastHiddenCount) {
+    countIndex = aggregations.length;
+    aggregations.push('COUNT() as hidden_count');
+  }
 
   const renderedPivots =
       pivots.map((pivot) => `${pivot.table}.${pivot.column}`);
@@ -184,6 +193,8 @@ export function generateQueryFromState(
     metadata: {
       pivotColumns: pivots,
       aggregationColumns: sliceTableAggregations,
+      lastHiddenCount,
+      countIndex,
     },
   };
 }
