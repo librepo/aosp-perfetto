@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94cf1261_fe7b6f45",
+        "filename": "ui/src/controller/pivot_table_tree_builder.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-12-15T11:49:40Z",
+      "side": 1,
+      "message": "Aggregate values at root are initialized based on the first row in order for ingestRow to assume valid aggregate values to combine with. This can be changed to use neutral elements, but these are different for different aggregation functions (-Inf for MAX, Inf for MIN, zero for SUM etc) so IMO more opportunity to break something accidentally; I decided to go with current approach.",
+      "parentUuid": "d852d2f9_9824bce1",
+      "range": {
+        "startLine": 42,
+        "startChar": 51,
+        "endLine": 42,
+        "endChar": 73
+      },
+      "revId": "9998fbc194eba3d2738e1abda00e770bc0a9f380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9dd3042_c81f2a16",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-15T00:41:17Z",
       "side": 1,
       "message": "Could you help me understand why we need to store |rows| on the tree? I would have thought that just storing the aggregates in the node is enough?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 24
+      },
+      "revId": "9998fbc194eba3d2738e1abda00e770bc0a9f380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8de47dd7_8e13551a",
+        "filename": "ui/src/controller/pivot_table_tree_builder.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-12-15T11:49:40Z",
+      "side": 1,
+      "message": "The for-loop above has `i + 1 \u003c this.pivotColumns` condition to avoid the creation of tree structure for the last level. E.g. if you have only one pivot, there\u0027s going to be only one root node that will contain all rows.",
+      "parentUuid": "f9dd3042_c81f2a16",
       "range": {
         "startLine": 68,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2347f65_3dce1a96",
+        "filename": "ui/src/controller/pivot_table_tree_builder.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-12-15T11:49:40Z",
+      "side": 1,
+      "message": "This CL is a relatively small incremental change, supposed to provide pivot table functionality that\u0027s missing when compared to old slices aggregation view.\n\n(Gerrit shows bigger-than-indended diff because I have factored out tree builder into a separate file. In the new patchset I\u0027ve moved it back to old file to show it explicitly and hopefully simplify code review; I might factor it out again in follow-up instead)\n\nWhat you\u0027re suggesting is a significant refactoring/rewrite with a purpose of adding a new functionality; I would say that this is out of scope for the issue this CL is intended to address.",
+      "parentUuid": "eea58a5e_7f1f6776",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 0
+      },
+      "revId": "9998fbc194eba3d2738e1abda00e770bc0a9f380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bac4c709_22271e4c",
         "filename": "ui/src/frontend/pivot_table_redux_types.ts",
         "patchSetId": 4
@@ -83,6 +155,30 @@
       "writtenOn": "2022-12-15T00:41:17Z",
       "side": 1,
       "message": "ColumnType isn\u0027t really a great name here given that we are dealing with different columns and they do have their own types (e.g. pivot or aggregate).\n\nMaybe Value would be a good name? `children: Map\u003cValue, PivotTree\u003e;` and `aggregates: Value[]` seem more intuitive  to me.",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "9998fbc194eba3d2738e1abda00e770bc0a9f380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1289b8c_137f38c7",
+        "filename": "ui/src/frontend/pivot_table_redux_types.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2022-12-15T11:49:40Z",
+      "side": 1,
+      "message": "ColumnType is an existing type alias used all over the place in the codebase while handling SQL values; in principle I\u0027m not opposed to the renaming it (I would prefer more explicit `SqlValue` though) but it\u0027s going to be a rather big change. I would suggest you to send a separate CL for Hector to review if you feel strongly about the naming here.",
+      "parentUuid": "bac4c709_22271e4c",
       "range": {
         "startLine": 26,
         "startChar": 16,
