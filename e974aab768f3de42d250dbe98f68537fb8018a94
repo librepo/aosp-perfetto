@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d220dd1_f60b0a6f",
+        "filename": "src/trace_processor/stdlib/android/startup/launches.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-15T13:54:06Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 321,
+        "startChar": 51,
+        "endLine": 321,
+        "endChar": 52
+      },
+      "revId": "e974aab768f3de42d250dbe98f68537fb8018a94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fcaf4f7_ad1b6cff",
+        "filename": "src/trace_processor/stdlib/common/timestamps.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-15T13:54:06Z",
+      "side": 1,
+      "message": "timestamps is better than before but I\u0027d actually call this spans instead.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "e974aab768f3de42d250dbe98f68537fb8018a94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
