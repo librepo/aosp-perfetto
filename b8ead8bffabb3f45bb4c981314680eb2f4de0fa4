@@ -118,6 +118,30 @@
       },
       "revId": "b8ead8bffabb3f45bb4c981314680eb2f4de0fa4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29799c87_2868543f",
+        "filename": "test/trace_processor/graphics/mali_test.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687091
+      },
+      "writtenOn": "2022-12-15T00:39:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f386757e_f3944555",
+      "range": {
+        "startLine": 1,
+        "startChar": 43,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "b8ead8bffabb3f45bb4c981314680eb2f4de0fa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
