@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94655c7b_432e5b0d",
+        "filename": "src/trace_processor/importers/proto/content_analyzer.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2022-12-15T19:14:37Z",
+      "side": 1,
+      "message": "CQ says I can\u0027t depend on trace.descriptor in here.\nI could maybe inject this from TraceProcessorImpl, but I\u0027m not sure this is the right architecture yet.",
+      "range": {
+        "startLine": 34,
+        "startChar": 37,
+        "endLine": 34,
+        "endChar": 53
+      },
+      "revId": "5cb973b07154bef55bc42afbf3ae7b38d699fa8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
