@@ -14,6 +14,8 @@
 -- limitations under the License.
 --
 
+SELECT IMPORT('android.startup.launches');
+
 DROP VIEW IF EXISTS thread_state_extended;
 CREATE VIEW thread_state_extended AS
 SELECT
@@ -27,7 +29,7 @@ FROM thread_state;
 DROP TABLE IF EXISTS launch_threads_by_thread_state;
 CREATE VIRTUAL TABLE launch_threads_by_thread_state
 USING SPAN_JOIN(
-  launch_threads PARTITIONED utid,
+  android_launch_threads PARTITIONED utid,
   thread_state_extended PARTITIONED utid
 );
 

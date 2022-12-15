@@ -14,6 +14,8 @@
 -- limitations under the License.
 --
 
+SELECT IMPORT('android.startup.launches');
+
 -- Helper function to build a Slice proto from a duration.
 SELECT CREATE_FUNCTION('STARTUP_SLICE_PROTO(dur INT)', 'PROTO', '
   SELECT AndroidStartupMetric_Slice(
@@ -28,21 +30,21 @@ SELECT CREATE_FUNCTION('STARTUP_SLICE_PROTO(dur INT)', 'PROTO', '
 DROP VIEW IF EXISTS thread_slices_for_all_launches;
 CREATE VIEW thread_slices_for_all_launches AS
 SELECT
-  launch_threads.ts AS launch_ts,
-  launch_threads.ts + launch_threads.dur AS launch_ts_end,
-  launch_threads.launch_id AS launch_id,
-  launch_threads.utid AS utid,
-  launch_threads.thread_name AS thread_name,
-  launch_threads.is_main_thread AS is_main_thread,
+  lt.ts AS launch_ts,
+  lt.ts + lt.dur AS launch_ts_end,
+  lt.launch_id AS launch_id,
+  lt.utid AS utid,
+  lt.thread_name AS thread_name,
+  lt.is_main_thread AS is_main_thread,
   slice.arg_set_id AS arg_set_id,
   slice.id as slice_id,
   slice.name AS slice_name,
   slice.ts AS slice_ts,
   slice.dur AS slice_dur
-FROM launch_threads
+FROM android_launch_threads lt
 JOIN thread_track USING (utid)
 JOIN slice ON (slice.track_id = thread_track.id)
-WHERE slice.ts BETWEEN launch_threads.ts AND launch_threads.ts + launch_threads.dur;
+WHERE slice.ts BETWEEN lt.ts AND lt.ts + lt.dur;
 
 -- Given a launch id and GLOB for a slice name, returns columns for matching slices.
 SELECT CREATE_VIEW_FUNCTION(
@@ -201,7 +203,7 @@ SELECT CREATE_FUNCTION(
   '
     SELECT EXISTS(
       SELECT slice.name
-      FROM slice, launches
+      FROM slice, android_launches launches
       INNER JOIN thread_track ON slice.track_id = thread_track.id
       INNER JOIN thread USING(utid)
       INNER JOIN process USING(upid)
