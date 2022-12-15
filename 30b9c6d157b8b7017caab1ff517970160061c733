@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5e0aaf_40a7bfec",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-15T12:03:25Z",
+      "side": 1,
+      "message": "right but if the parameter is always the same value I was wondering if it was useful.",
+      "parentUuid": "6cea3fa8_c08a6076",
+      "range": {
+        "startLine": 27,
+        "startChar": 72,
+        "endLine": 27,
+        "endChar": 81
+      },
+      "revId": "30b9c6d157b8b7017caab1ff517970160061c733",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f730dbd2_803d2f34",
