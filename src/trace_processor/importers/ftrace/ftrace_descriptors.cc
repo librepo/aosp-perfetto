@@ -24,7 +24,7 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
-std::array<FtraceMessageDescriptor, 468> descriptors{{
+std::array<FtraceMessageDescriptor, 467> descriptors{{
     {nullptr, 0, {}},
     {nullptr, 0, {}},
     {nullptr, 0, {}},
@@ -5068,13 +5068,7 @@ std::array<FtraceMessageDescriptor, 468> descriptors{{
             {"srv_name", ProtoSchemaType::kString},
         },
     },
-    {
-        "trusty_ipc_poll_end",
-        0,
-        {
-            {},
-        },
-    },
+    {nullptr, 0, {}},
     {
         "trusty_ipc_read",
         2,
@@ -5106,13 +5100,7 @@ std::array<FtraceMessageDescriptor, 468> descriptors{{
             {"srv_name", ProtoSchemaType::kString},
         },
     },
-    {
-        "trusty_ipc_tx",
-        0,
-        {
-            {},
-        },
-    },
+    {nullptr, 0, {}},
     {
         "trusty_enqueue_nop",
         3,
@@ -5148,18 +5136,6 @@ std::array<FtraceMessageDescriptor, 468> descriptors{{
             {"nr_migrated", ProtoSchemaType::kUint64},
             {"nr_reclaimed", ProtoSchemaType::kUint64},
             {"pfn", ProtoSchemaType::kUint64},
-        },
-    },
-    {
-        "lwis_tracing_mark_write",
-        5,
-        {
-            {},
-            {"func_name", ProtoSchemaType::kString},
-            {"lwis_name", ProtoSchemaType::kString},
-            {"pid", ProtoSchemaType::kInt32},
-            {"type", ProtoSchemaType::kUint32},
-            {"value", ProtoSchemaType::kInt64},
         },
     },
 }};

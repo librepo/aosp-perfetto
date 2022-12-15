@@ -12,14 +12,13 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
+--
 
 -- Extracts an int value with the given name from the metadata table.
 --
 -- @arg name STRING The name of the metadata entry.
--- @ret LONG int_value for the given name. NULL if there's no such entry.
-SELECT
-    CREATE_FUNCTION(
-        'EXTRACT_INT_METADATA(name STRING)',
-        'LONG',
-        'SELECT int_value FROM metadata WHERE name = ($name)'
-    );
+-- @res LONG int_value for the given name. NULL if there's no such entry.
+SELECT CREATE_FUNCTION(
+    'EXTRACT_INT_METADATA(name STRING)',
+    'LONG',
+    'SELECT int_value FROM metadata WHERE name = ($name)');
