@@ -51,6 +51,24 @@
       "parentUuid": "a7531f3d_6edb5aec",
       "revId": "ad92facfadeea8a8136d7b3c93d91a0b8098d26b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "496134df_131197b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2022-12-15T14:53:19Z",
+      "side": 1,
+      "message": "AFAICT AiAi is not in the launch critical path. Assuming all components of the launch critical path (system_server, zygote, new process) do not spend time in runnable I\u0027m not sure they are directly impacted by CPU starvation (but of course that\u0027s not the whole story).\n\nIf we intend to use a lot of CPU as a proxy for other activity that might contend with the launch (I/O, memory thrashing) I could understand that. But in that case is there something special about AiAi or should this tag be emitted for any other process with similar CPU use?\n\n(btw I also realise there\u0027s prior art with dex2oat / installd running alongside the launch - both of which would likely do a lot of I/O and memory transactions)",
+      "parentUuid": "3c5f476e_8c6b8262",
+      "revId": "ad92facfadeea8a8136d7b3c93d91a0b8098d26b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
