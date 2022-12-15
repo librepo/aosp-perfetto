@@ -192,6 +192,24 @@
       "parentUuid": "c5ee6f83_7476ec8b",
       "revId": "d7efc67bf88955070e8f8d00ccc33d910ddd0069",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d25d88e_0cff325a",
+        "filename": "src/trace_processor/tables/trace_proto_tables.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2022-12-15T16:09:22Z",
+      "side": 1,
+      "message": "Correct, this shows up in diff tests, notably test/trace_processor/chrome/proto_content.out",
+      "parentUuid": "b90e570c_33845aec",
+      "revId": "d7efc67bf88955070e8f8d00ccc33d910ddd0069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
