@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33c34b94_45b676ed",
+        "filename": "BUILD",
+        "patchSetId": 28
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-15T19:40:25Z",
+      "side": 1,
+      "message": "Content analyzer *cannot* live in minimal. It causes big binary size increases which Chrome cannot tolerate.",
+      "range": {
+        "startLine": 1389,
+        "startChar": 76,
+        "endLine": 1391,
+        "endChar": 65
+      },
+      "revId": "5cb973b07154bef55bc42afbf3ae7b38d699fa8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94655c7b_432e5b0d",
         "filename": "src/trace_processor/importers/proto/content_analyzer.cc",
         "patchSetId": 28
@@ -14,6 +37,30 @@
       "writtenOn": "2022-12-15T19:14:37Z",
       "side": 1,
       "message": "CQ says I can\u0027t depend on trace.descriptor in here.\nI could maybe inject this from TraceProcessorImpl, but I\u0027m not sure this is the right architecture yet.",
+      "range": {
+        "startLine": 34,
+        "startChar": 37,
+        "endLine": 34,
+        "endChar": 53
+      },
+      "revId": "5cb973b07154bef55bc42afbf3ae7b38d699fa8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54ab874_112de2fb",
+        "filename": "src/trace_processor/importers/proto/content_analyzer.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-15T19:40:25Z",
+      "side": 1,
+      "message": "So I think what you want is actually almost this but one extra layer of indirection (mainly because sadly TrackEventParser needs to depend on this which is not necessary in most other situations like this).\n\nMainly the problem we need to solve is to move proto_analyzer *out* of minimal and into full (minimal \u003d stuff Chrome needs to include in the main chrome binary to convert to JSON).\n\nWe need to add a super-class to ProtoContentAnalyzer (called something like TrackEventAnalyzer) which is defined as follows:\n```\npublic TrackEventAnalyzer : public Destructible {\n  void ProcessTrackEvent(const TraceBlobView\u0026 packet,\n                         const SampleAnnotation\u0026 annotation);\n};\n```\n\nIn context you want to change to:\n  std::unique_ptr\u003cDestructible\u003e content_analyzer;        // ProtoContentAnalyzer\n\nThen in track_event_parser you want to do:\n```\nif (context.content_analyzer) {\n  static_cast\u003cTrackEventAnalyzer*\u003e(context.content_analyzer.get())-\u003eProcessTrackEvent(...);\n}\n```\n\nFinally you will want to add some code at [1] to populate content_analyzer field.\nYou can probably remove the GetOrCreate method after because it won\u0027t be needed anymore.\n\n[1]  https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/trace_processor_impl.cc;l\u003d700?q\u003dsrc%2Ftrace_processor%2Ftrace_processor_impl.cc",
+      "parentUuid": "94655c7b_432e5b0d",
       "range": {
         "startLine": 34,
         "startChar": 37,
