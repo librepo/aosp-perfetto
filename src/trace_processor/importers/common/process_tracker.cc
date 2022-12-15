@@ -139,6 +139,29 @@ void ProcessTracker::UpdateThreadNameByUtid(UniqueTid utid,
     thread_table->mutable_name()->Set(utid, thread_name_id);
     thread_name_priorities_[utid] = priority;
   }
+
+  updateProcessNameByUtidIfIsMainThread(utid, thread_name_id);
+}
+
+void ProcessTracker::updateProcessNameByUtidIfIsMainThread(UniqueTid utid,
+                                            StringId thread_name_id) {
+  if (thread_name_id.is_null())
+    return;
+
+  auto* thread_table = context_->storage->mutable_thread_table();
+  auto upid = thread_table->upid()[utid];
+  if (upid.has_value()) {
+    auto is_main_thread_opt = thread_table->is_main_thread()[utid];
+    bool is_main_thread = is_main_thread_opt.has_value() ?
+          is_main_thread_opt.value() : false;
+
+    // If the is_main_thread flag of the current thread is 1, the
+    // update process name is the name of the current thread
+    if (is_main_thread) {
+      auto* processes = context_->storage->mutable_process_table();
+      processes->mutable_name()->Set(upid.value(), thread_name_id);
+    }
+  }
 }
 
 bool ProcessTracker::IsThreadAlive(UniqueTid utid) {
