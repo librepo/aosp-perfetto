@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38204495_f1243643",
+        "filename": "tools/gen_stdlib_docs_json.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-15T14:11:23Z",
+      "side": 1,
+      "message": "This is just `if not docs`",
+      "range": {
+        "startLine": 364,
+        "startChar": 26,
+        "endLine": 365,
+        "endChar": 30
+      },
+      "revId": "24a3d84c5880ab47e419411c30948cfd48ec237c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
