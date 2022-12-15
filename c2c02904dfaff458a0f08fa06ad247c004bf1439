@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "805791ec_0604d6b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-15T19:28:04Z",
+      "side": 1,
+      "message": "LGTM - sorry I should have caught this in the review.",
+      "revId": "c2c02904dfaff458a0f08fa06ad247c004bf1439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77e07f0_d484ca25",
+        "filename": "protos/perfetto/trace/ftrace/lwis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-15T19:28:04Z",
+      "side": 1,
+      "message": "Looks like the ordering here is not matching the format file. Should we delete this entirely and regenerate to try and get them to match?",
+      "range": {
+        "startLine": 8,
+        "startChar": 41,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "c2c02904dfaff458a0f08fa06ad247c004bf1439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab9f31f_ada3f5fc",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_descriptors.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5163,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-15T19:28:04Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 5156,
+        "startChar": 9,
+        "endLine": 5163,
+        "endChar": 10
+      },
+      "revId": "c2c02904dfaff458a0f08fa06ad247c004bf1439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "178a3313_f987a9ff",
+        "filename": "src/traced/probes/ftrace/event_info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6459,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-15T19:28:04Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 6443,
+        "startChar": 14,
+        "endLine": 6459,
+        "endChar": 0
+      },
+      "revId": "c2c02904dfaff458a0f08fa06ad247c004bf1439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
