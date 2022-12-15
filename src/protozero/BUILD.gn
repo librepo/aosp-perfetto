@@ -30,6 +30,7 @@ perfetto_component("protozero") {
     "../base",
   ]
   sources = [
+    "gen_field_helpers.cc",
     "field.cc",
     "message.cc",
     "message_arena.cc",
