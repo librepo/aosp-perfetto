@@ -89,7 +89,7 @@ Example of view function in module `android`:
 -- @column thread_name STRING Name of thread with slice
 -- @column arg_set_id INT     Arg set id.
 SELECT CREATE_VIEW_FUNCTION(
-  'ANDROID_SLICES_FOR_LAUNCH_AND_SLICE_NAME(launch_id INT, slice_name STRING)',
+  'ANDROID_SLICES_FOR_STARTUP_AND_SLICE_NAME(launch_id INT, slice_name STRING)',
   'slice_name STRING, slice_ts INT, slice_dur INT, thread_name STRING, arg_set_id INT',
   '
     SELECT slice_name, slice_ts, slice_dur, thread_name, arg_set_id
