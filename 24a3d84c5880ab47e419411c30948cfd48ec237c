@@ -22,6 +22,30 @@
       },
       "revId": "24a3d84c5880ab47e419411c30948cfd48ec237c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "662a5aa8_35e6ca4b",
+        "filename": "tools/gen_stdlib_docs_json.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-15T19:15:54Z",
+      "side": 1,
+      "message": "No, it has different behaviour.",
+      "parentUuid": "38204495_f1243643",
+      "range": {
+        "startLine": 364,
+        "startChar": 26,
+        "endLine": 365,
+        "endChar": 30
+      },
+      "revId": "24a3d84c5880ab47e419411c30948cfd48ec237c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
