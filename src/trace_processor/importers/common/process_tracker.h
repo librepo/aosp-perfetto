@@ -89,6 +89,12 @@ class ProcessTracker {
                                       StringId thread_name_id,
                                       ThreadNamePriority priority);
 
+  // Determine whether the current thread is the main thread according to the
+  // utid of the thread. If it is the main thread, update the name of the
+  // corresponding process to the name of the current thread
+  void updateProcessNameByUtidIfIsMainThread(UniqueTid utid,
+                                            StringId thread_name_id);
+
   // Called when a thread is seen the process tree. Retrieves the matching utid
   // for the tid and the matching upid for the tgid and stores both.
   // Virtual for testing.
