@@ -14,6 +14,8 @@
 -- limitations under the License.
 --
 
+SELECT IMPORT('android.startup.launches');
+
 -- Helper function to build a Slice proto from a duration.
 SELECT CREATE_FUNCTION('STARTUP_SLICE_PROTO(dur INT)', 'PROTO', '
   SELECT AndroidStartupMetric_Slice(
@@ -27,47 +29,7 @@ SELECT CREATE_FUNCTION('STARTUP_SLICE_PROTO(dur INT)', 'PROTO', '
 -- this view should be used.
 DROP VIEW IF EXISTS thread_slices_for_all_launches;
 CREATE VIEW thread_slices_for_all_launches AS
-SELECT
-  launch_threads.ts AS launch_ts,
-  launch_threads.ts + launch_threads.dur AS launch_ts_end,
-  launch_threads.launch_id AS launch_id,
-  launch_threads.utid AS utid,
-  launch_threads.thread_name AS thread_name,
-  launch_threads.is_main_thread AS is_main_thread,
-  slice.arg_set_id AS arg_set_id,
-  slice.id as slice_id,
-  slice.name AS slice_name,
-  slice.ts AS slice_ts,
-  slice.dur AS slice_dur
-FROM launch_threads
-JOIN thread_track USING (utid)
-JOIN slice ON (slice.track_id = thread_track.id)
-WHERE slice.ts BETWEEN launch_threads.ts AND launch_threads.ts + launch_threads.dur;
-
--- Given a launch id and GLOB for a slice name, returns columns for matching slices.
-SELECT CREATE_VIEW_FUNCTION(
-  'SLICES_FOR_LAUNCH_AND_SLICE_NAME(launch_id INT, slice_name STRING)',
-  'slice_name STRING, slice_ts INT, slice_dur INT, thread_name STRING, arg_set_id INT',
-  '
-    SELECT slice_name, slice_ts, slice_dur, thread_name, arg_set_id
-    FROM thread_slices_for_all_launches
-    WHERE launch_id = $launch_id AND slice_name GLOB $slice_name
-  '
-);
-
---- Returns long binder transaction slices for a given launch id.
-SELECT CREATE_VIEW_FUNCTION(
-  'BINDER_TRANSACTION_SLICES_FOR_LAUNCH(launch_id INT, threshold DOUBLE)',
-  'id INT, slice_dur INT, thread_name STRING, process STRING, arg_set_id INT, is_main_thread BOOL',
-  '
-    SELECT slice_id as id, slice_dur, thread_name, process.name as process, s.arg_set_id, is_main_thread
-    FROM thread_slices_for_all_launches s
-    JOIN process ON (
-      EXTRACT_ARG(s.arg_set_id, "destination process") = process.pid
-    )
-    WHERE launch_id = $launch_id AND slice_name GLOB "binder transaction" AND slice_dur > $threshold
-  '
-);
+SELECT * FROM android_thread_slices_for_all_launches;
 
 
 -- Given a launch id and GLOB for a slice name,
@@ -165,7 +127,7 @@ SELECT CREATE_FUNCTION(
     SELECT (COUNT(slice_name) > 0)
     FROM (
       SELECT *
-      FROM SLICES_FOR_LAUNCH_AND_SLICE_NAME(
+      FROM ANDROID_SLICES_FOR_LAUNCH_AND_SLICE_NAME(
         $launch_id,
         "location=* status=* filter=* reason=*"
       )
@@ -187,7 +149,7 @@ SELECT CREATE_VIEW_FUNCTION(
   'name STRING',
   '
     SELECT reply.name AS name
-    FROM BINDER_TRANSACTION_SLICES_FOR_LAUNCH($launch_id, $threshold) request
+    FROM ANDROID_BINDER_TRANSACTION_SLICES_FOR_LAUNCH($launch_id, $threshold) request
     JOIN following_flow(request.id) arrow
     JOIN slice reply ON reply.id = arrow.slice_in
     WHERE reply.dur > $threshold AND request.is_main_thread
@@ -201,7 +163,7 @@ SELECT CREATE_FUNCTION(
   '
     SELECT EXISTS(
       SELECT slice.name
-      FROM slice, launches
+      FROM slice, android_launches launches
       INNER JOIN thread_track ON slice.track_id = thread_track.id
       INNER JOIN thread USING(utid)
       INNER JOIN process USING(upid)

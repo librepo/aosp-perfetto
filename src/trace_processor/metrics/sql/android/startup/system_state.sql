@@ -17,6 +17,8 @@
 -- Functions useful for filling the SystemState proto which gives
 -- context to what was happening on the system during a startup.
 
+SELECT IMPORT('android.startup.launches');
+
 -- Given a launch id and process name glob, returns the sched.dur if a process with
 -- that name was running on a CPU concurrent to that launch.
 SELECT CREATE_FUNCTION(
@@ -29,7 +31,7 @@ SELECT CREATE_FUNCTION(
       JOIN process USING (upid)
       JOIN (
         SELECT ts, ts_end
-        FROM launches
+        FROM android_launches
         WHERE id = $launch_id
       ) launch
       WHERE
@@ -48,7 +50,7 @@ SELECT CREATE_FUNCTION(
     FROM slice
     JOIN (
       SELECT ts, ts_end
-      FROM launches
+      FROM android_launches
       WHERE id = $launch_id
     ) launch
     WHERE
