@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f79d9388_b6f3ae05",
+        "filename": "protos/perfetto/trace/ftrace/lwis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-15T23:24:28Z",
+      "side": 1,
+      "message": "And afaict the reason the existing events aren\u0027t being clobbered is because the script retains the already-known protos by looking up the existing proto descriptor [1].\n\nSo I suppose I could reorder the fields manually and have ftrace_proto_gen retain that. Lemme take another look later tonight.\n\n[1] https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/tools/ftrace_proto_gen/main.cc;l\u003d172;drc\u003d7ea83c9fafd2a3af90691607490297046fa71a56",
+      "parentUuid": "90ed1029_c265d3b1",
+      "range": {
+        "startLine": 8,
+        "startChar": 41,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "c2c02904dfaff458a0f08fa06ad247c004bf1439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dab9f31f_ada3f5fc",
         "filename": "src/trace_processor/importers/ftrace/ftrace_descriptors.cc",
         "patchSetId": 5
