@@ -83,7 +83,11 @@ void Tracing::ResetForTesting() {
     return;
   base::SetLogMessageCallback(nullptr);
   internal::TracingMuxerImpl::ResetForTesting();
-  internal::TrackRegistry::ResetForTesting();
+
+  // Destroying track registry races with track descriptor emission.
+  // TODO(khokhlov): Figure out a robust way to reset tracing in tests.
+  // internal::TrackRegistry::ResetForTesting();
+
   g_was_initialized = false;
 }
 
