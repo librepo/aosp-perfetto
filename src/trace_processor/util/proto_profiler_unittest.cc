@@ -31,6 +31,23 @@ namespace {
 
 using ::testing::UnorderedElementsAreArray;
 
+using Item = std::pair<std::vector<std::string>, size_t>;
+
+std::vector<Item> MakeSampleVector(SizeProfileComputer* computer) {
+  std::vector<Item> result;
+  for (auto sample = computer->GetNext(); sample;
+       sample = computer->GetNext()) {
+    std::vector<std::string> path;
+    for (const auto& field : computer->GetPath()) {
+      if (field.has_field_name())
+        path.push_back(field.field_name());
+      path.push_back(field.type_name());
+    }
+    result.emplace_back(path, *sample);
+  }
+  return result;
+}
+
 TEST(ProtoProfiler, TestMessage) {
   protozero::HeapBuffered<protozero::test::protos::pbzero::NestedA> message;
   message->add_repeated_a()->set_value_b()->set_value_c(1);
@@ -41,21 +58,11 @@ TEST(ProtoProfiler, TestMessage) {
   DescriptorPool pool;
   pool.AddFromFileDescriptorSet(kTestMessagesDescriptor.data(),
                                 kTestMessagesDescriptor.size());
-  SizeProfileComputer computer(&pool, ".protozero.test.protos.NestedA");
+  SizeProfileComputer computer(&pool, ".protozero.test.protos.NestedA", {});
   computer.Reset(bytes.data(), bytes.size());
 
   // Convert to vector for test matcher.
-  using Item = std::pair<std::vector<std::string>, size_t>;
-  std::vector<Item> got;
-  for (auto sample = computer.GetNext(); sample; sample = computer.GetNext()) {
-    std::vector<std::string> path;
-    for (const auto& field : computer.GetPath()) {
-      if (field.has_field_name())
-        path.push_back(field.field_name());
-      path.push_back(field.type_name());
-    }
-    got.emplace_back(path, *sample);
-  }
+  std::vector<Item> got = MakeSampleVector(&computer);
   std::vector<Item> expected{
       {{"NestedA"}, 15},
       {{"NestedA", "#repeated_a", "NestedB"}, 5},
@@ -70,6 +77,34 @@ TEST(ProtoProfiler, TestMessage) {
        1},
       {{"NestedA", "#super_nested", "NestedC"}, 1},
       {{"NestedA", "#super_nested", "NestedC", "#value_c", "int32"}, 1}};
+
+  EXPECT_THAT(got, UnorderedElementsAreArray(expected));
+}
+
+TEST(ProtoProfiler, TestMessageIgnore) {
+  protozero::HeapBuffered<protozero::test::protos::pbzero::NestedA> message;
+  message->add_repeated_a()->set_value_b()->set_value_c(1);
+  message->add_repeated_a()->set_value_b()->set_value_c(2);
+  message->set_super_nested()->set_value_c(3);
+  const std::vector<uint8_t> bytes = message.SerializeAsArray();
+
+  DescriptorPool pool;
+  pool.AddFromFileDescriptorSet(kTestMessagesDescriptor.data(),
+                                kTestMessagesDescriptor.size());
+  SizeProfileComputer computer(
+      &pool, ".protozero.test.protos.NestedA",
+      {".protozero.test.protos.NestedA.NestedB.NestedC"});
+  computer.Reset(bytes.data(), bytes.size());
+
+  // Convert to vector for test matcher.
+  std::vector<Item> got = MakeSampleVector(&computer);
+  std::vector<Item> expected{
+      {{"NestedA"}, 15},
+      {{"NestedA", "#repeated_a", "NestedB"}, 5},
+      {{"NestedA", "#repeated_a", "NestedB"}, 5},
+      {{"NestedA", "#repeated_a", "NestedB", "#value_b", "NestedC"}, 2},
+      {{"NestedA", "#repeated_a", "NestedB", "#value_b", "NestedC"}, 2},
+      {{"NestedA", "#super_nested", "NestedC"}, 2}};
 
   EXPECT_THAT(got, UnorderedElementsAreArray(expected));
 }
