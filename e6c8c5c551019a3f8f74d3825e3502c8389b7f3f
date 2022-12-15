@@ -88,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22fdcf21_89217e26",
+        "filename": "src/trace_processor/stdlib/android/battery.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-15T19:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df7a8402_b1e84bcd",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 32
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e950af5_6b2c8ff4",
@@ -196,6 +220,30 @@
       "side": 1,
       "message": "Right but this is also a generic table which is used in even in G3 I believe.",
       "parentUuid": "619416e9_4270b577",
+      "range": {
+        "startLine": 29,
+        "startChar": 13,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8c2020e_4f1edd55",
+        "filename": "src/trace_processor/stdlib/android/process_metadata.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-15T19:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3330732_a227a844",
       "range": {
         "startLine": 29,
         "startChar": 13,
@@ -324,6 +372,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c8d2b7_14be17e1",
+        "filename": "src/trace_processor/stdlib/android/startup/launches.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-15T19:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ac51b9d_89e24feb",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 2
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c0f9b53_ef43a823",
@@ -408,6 +480,30 @@
       "side": 1,
       "message": "Still slice helpers seems right",
       "parentUuid": "67abf109_489bf3fc",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855195fb_a7c3c9a3",
+        "filename": "src/trace_processor/stdlib/common/slices.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-15T19:37:10Z",
+      "side": 1,
+      "message": "I don\u0027t like it. This is \u0027common\u0027 module, it is self explanatory that content of this module is basically helpers. As a user I feel better with `IMPORT(\u0027common.slices\u0027)` having slices related content than quite limiting \u0027common.slices_helpers\u0027.",
+      "parentUuid": "20e85d26_ef222e00",
       "range": {
         "startLine": 1,
         "startChar": 0,
