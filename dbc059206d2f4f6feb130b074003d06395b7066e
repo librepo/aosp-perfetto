@@ -70,6 +70,30 @@
       },
       "revId": "dbc059206d2f4f6feb130b074003d06395b7066e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5da6206_ab5af238",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 1591,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-12-15T06:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f915ab4_70c45cf8",
+      "range": {
+        "startLine": 1589,
+        "startChar": 0,
+        "endLine": 1591,
+        "endChar": 42
+      },
+      "revId": "dbc059206d2f4f6feb130b074003d06395b7066e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
