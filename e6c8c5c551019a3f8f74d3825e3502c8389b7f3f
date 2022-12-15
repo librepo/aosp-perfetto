@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27f4b97e_cd02d64d",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-15T11:17:02Z",
+      "side": 1,
+      "message": "It shouldn\u0027t even be there :)",
+      "parentUuid": "f72b209b_787085d5",
+      "range": {
+        "startLine": 18,
+        "startChar": 50,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df7a8402_b1e84bcd",
@@ -87,6 +111,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb9ff75f_16964b06",
+        "filename": "src/trace_processor/stdlib/android/process_metadata.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-15T11:17:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e950af5_6b2c8ff4",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9444db7f_ef330687",
@@ -112,6 +160,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "619416e9_4270b577",
+        "filename": "src/trace_processor/stdlib/android/process_metadata.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-15T11:17:02Z",
+      "side": 1,
+      "message": "There is a process_metadata that uses metrics in process_metadata.sql.",
+      "parentUuid": "9444db7f_ef330687",
+      "range": {
+        "startLine": 29,
+        "startChar": 13,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94d7f715_6c2d2699",
         "filename": "src/trace_processor/stdlib/android/startup/launches.sql",
         "patchSetId": 5
@@ -123,6 +195,30 @@
       "writtenOn": "2022-12-12T12:45:06Z",
       "side": 1,
       "message": "nit: whitespace",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aeadaac_47078974",
+        "filename": "src/trace_processor/stdlib/android/startup/launches.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-15T11:17:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94d7f715_6c2d2699",
       "range": {
         "startLine": 47,
         "startChar": 2,
@@ -158,6 +254,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09ab2c66_ea98053f",
+        "filename": "src/trace_processor/stdlib/android/startup/launches.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-15T11:17:02Z",
+      "side": 1,
+      "message": "I disagree. I think creating multiple files will make it more difficult to reason about in docs, and this is a new source of truth for people, not SQL anymore. Long SQL files are not that bad and this has to be run for each import so it is not more efficient.",
+      "parentUuid": "fd235e23_fd526288",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 2
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c0f9b53_ef43a823",
         "filename": "src/trace_processor/stdlib/android/startup/launches.sql",
         "patchSetId": 5
@@ -169,6 +289,30 @@
       "writtenOn": "2022-12-12T12:45:06Z",
       "side": 1,
       "message": "This should be merged together into a single statement.",
+      "range": {
+        "startLine": 251,
+        "startChar": 43,
+        "endLine": 254,
+        "endChar": 66
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "546be3d3_7c8f014c",
+        "filename": "src/trace_processor/stdlib/android/startup/launches.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-15T11:17:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c0f9b53_ef43a823",
       "range": {
         "startLine": 251,
         "startChar": 43,
@@ -215,6 +359,30 @@
       "writtenOn": "2022-12-12T12:45:06Z",
       "side": 1,
       "message": "This probably doesn\u0027t belong here. Should be in another file which deals with timestamps of generic stuff.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 3
+      },
+      "revId": "e6c8c5c551019a3f8f74d3825e3502c8389b7f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d8a41c2_f25b02dd",
+        "filename": "src/trace_processor/stdlib/common/slices.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-15T11:17:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "452a8b74_86a88400",
       "range": {
         "startLine": 44,
         "startChar": 0,
