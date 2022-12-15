@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73dff38d_0092a0ea",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1495,
+      "author": {
+        "id": 1594686
+      },
+      "writtenOn": "2022-12-15T23:49:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "010675dd_cc9c0f46",
+      "range": {
+        "startLine": 1495,
+        "startChar": 1,
+        "endLine": 1495,
+        "endChar": 15
+      },
+      "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c8d553e_2556dcaf",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-12-14T14:14:33Z",
       "side": 1,
       "message": "I\u0027d wrap this in base::StringView instead of using ToStdString().",
+      "range": {
+        "startLine": 1546,
+        "startChar": 13,
+        "endLine": 1546,
+        "endChar": 23
+      },
+      "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2342563_e272ca19",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1594686
+      },
+      "writtenOn": "2022-12-15T23:49:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6c8d553e_2556dcaf",
       "range": {
         "startLine": 1546,
         "startChar": 13,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a78acc5_5ed314eb",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1594686
+      },
+      "writtenOn": "2022-12-15T23:49:22Z",
+      "side": 1,
+      "message": "I don\u0027t anticipate there ever being a 3rd type of queue.  Cursor is a bit special because of how x11/kms worked on older hw, resulting in the expectation of various apps/frameworks to be able to update the cursor at 1000\u0027s of fps.  So it is really just \"cursor\" vs \"everything else\" (and non-cursor stuff has some expectation of ordering wrt to other cmd messages to the host)",
+      "parentUuid": "ecfb345e_144b2349",
+      "range": {
+        "startLine": 1549,
+        "startChar": 71,
+        "endLine": 1550,
+        "endChar": 3
+      },
+      "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "913a9991_f5333568",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-12-14T14:14:33Z",
       "side": 1,
       "message": "Just don\u0027t define the variable if you don\u0027t need it?",
+      "range": {
+        "startLine": 1557,
+        "startChar": 74,
+        "endLine": 1558,
+        "endChar": 12
+      },
+      "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a115de7_d985e7a6",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1594686
+      },
+      "writtenOn": "2022-12-15T23:49:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "913a9991_f5333568",
       "range": {
         "startLine": 1557,
         "startChar": 74,
@@ -156,6 +252,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ccce0de_470b564c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1594686
+      },
+      "writtenOn": "2022-12-15T23:49:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e68234e9_67f5a70b",
+      "range": {
+        "startLine": 1534,
+        "startChar": 0,
+        "endLine": 1567,
+        "endChar": 1
+      },
+      "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69f4ed4_6ccf5ec8",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1594686
+      },
+      "writtenOn": "2022-12-15T23:49:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ce5dad07_c50f82a7",
+      "range": {
+        "startLine": 1559,
+        "startChar": 0,
+        "endLine": 1567,
+        "endChar": 1
+      },
+      "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1453dd75_92210c8c",
@@ -169,6 +313,30 @@
       "writtenOn": "2022-12-14T14:14:33Z",
       "side": 1,
       "message": "Context should always be the first variable.",
+      "range": {
+        "startLine": 88,
+        "startChar": 29,
+        "endLine": 89,
+        "endChar": 36
+      },
+      "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e4fe0f1_dca5922d",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1594686
+      },
+      "writtenOn": "2022-12-15T23:49:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1453dd75_92210c8c",
       "range": {
         "startLine": 88,
         "startChar": 29,
@@ -202,6 +370,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd55f400_84d1d3d4",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1594686
+      },
+      "writtenOn": "2022-12-15T23:49:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b9efa12c_e803d0b9",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 0
+      },
+      "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b69825c_5e5dc60e",
@@ -215,6 +407,30 @@
       "writtenOn": "2022-12-14T14:14:33Z",
       "side": 1,
       "message": "This doesn\u0027t seem used?",
+      "range": {
+        "startLine": 42,
+        "startChar": 54,
+        "endLine": 43,
+        "endChar": 59
+      },
+      "revId": "53f0a6cd4244de10cb2f1a153ac380dfb733ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41384695_93eeeb93",
+        "filename": "src/trace_processor/sqlite/sqlite_raw_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1594686
+      },
+      "writtenOn": "2022-12-15T23:49:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4b69825c_5e5dc60e",
       "range": {
         "startLine": 42,
         "startChar": 54,
