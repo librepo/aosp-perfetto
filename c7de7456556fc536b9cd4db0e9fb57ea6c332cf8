@@ -46,6 +46,30 @@
       },
       "revId": "c7de7456556fc536b9cd4db0e9fb57ea6c332cf8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ad4ec5_a439df45",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_descriptors.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5093,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-15T17:36:28Z",
+      "side": 1,
+      "message": "That\u0027s really odd since the output did change when I reran the scripts locally. I\u0027ve uploaded the fixed patchset myself.",
+      "parentUuid": "8e87e3a5_2b418806",
+      "range": {
+        "startLine": 5093,
+        "startChar": 3,
+        "endLine": 5093,
+        "endChar": 21
+      },
+      "revId": "c7de7456556fc536b9cd4db0e9fb57ea6c332cf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

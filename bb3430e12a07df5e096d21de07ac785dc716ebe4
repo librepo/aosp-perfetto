@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08f32690_25408a33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-15T17:36:28Z",
+      "side": 1,
+      "message": "+Daniele for approval since I\u0027m now the author of the last patchset.",
+      "revId": "bb3430e12a07df5e096d21de07ac785dc716ebe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
