@@ -575,6 +575,6 @@ message FtraceEvent {
     TrustyEnqueueNopFtraceEvent trusty_enqueue_nop = 464;
     CmaAllocStartFtraceEvent cma_alloc_start = 465;
     CmaAllocInfoFtraceEvent cma_alloc_info = 466;
-    LwisTracingMarkWriteFtraceEvent lwis_tracing_mark_write = 467;
+    TracingMarkWriteFtraceEvent tracing_mark_write = 467;
   }
 }

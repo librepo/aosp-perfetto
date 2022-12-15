@@ -6407,7 +6407,7 @@ message LowmemoryKillFtraceEvent {
 
 // Begin of protos/perfetto/trace/ftrace/lwis.proto
 
-message LwisTracingMarkWriteFtraceEvent {
+message TracingMarkWriteFtraceEvent {
   optional int32 pid = 1;
   optional string trace_name = 2;
   optional uint32 trace_begin = 3;
@@ -7884,7 +7884,7 @@ message FtraceEvent {
     TrustyEnqueueNopFtraceEvent trusty_enqueue_nop = 464;
     CmaAllocStartFtraceEvent cma_alloc_start = 465;
     CmaAllocInfoFtraceEvent cma_alloc_info = 466;
-    LwisTracingMarkWriteFtraceEvent lwis_tracing_mark_write = 467;
+    TracingMarkWriteFtraceEvent tracing_mark_write = 467;
   }
 }
 
