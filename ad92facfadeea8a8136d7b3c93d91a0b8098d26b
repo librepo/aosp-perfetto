@@ -33,6 +33,24 @@
       "message": "Hey, is the concern that CPU is saturated? If this is the case, should we be checking that we are not being scheduled? Otherwise, in what way does AiAi specifically slow down startup (is it doing a lot of I/O for example?)",
       "revId": "ad92facfadeea8a8136d7b3c93d91a0b8098d26b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5f476e_8c6b8262",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2022-12-15T07:38:19Z",
+      "side": 1,
+      "message": "Yeah, the concern is that AiAi consumes a lot of CPU, see b/237285982. You are suggesting that we verify the launch in runnable state?",
+      "parentUuid": "a7531f3d_6edb5aec",
+      "revId": "ad92facfadeea8a8136d7b3c93d91a0b8098d26b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
