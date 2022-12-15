@@ -419,6 +419,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1565790_f0333dea",
+        "filename": "ui/src/frontend/slice_table.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-12-15T10:50:59Z",
+      "side": 1,
+      "message": "Ha I think personal opinion will differ widely here 😊\n\nMaybe it\u0027s worth combining attributes from both? One suggestion: http://screen/3CBSuX5s4tnm6YZ\n\nBased on the following hacks (probably need to be tweaked a bit if we wanted to go this route):\n\n```\n.slices-table {\n    width: auto;\n}\n\n.slices-table tbody td {\n    padding: 1px 5px;\n}\n\n.slices-table thead td {\n    ...\n    padding: 1px 5px;\n}\n\n.material-icons {\n   ...\n   line-height: 0.5;\n   position: relative;\n   top: -1px;\n}\n\n.slices-table tbody tr:nth-child(even) {\n    background-color: #f7f8fa;\n}\n```\n\nWould be nice to also add the row-highlighting hovering effects.",
+      "parentUuid": "5760d86c_066ed507",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85ffd442_43f3d38c",
         "filename": "ui/src/frontend/slice_table.ts",
         "patchSetId": 13
