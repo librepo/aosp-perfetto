@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d852d2f9_9824bce1",
+        "filename": "ui/src/controller/pivot_table_tree_builder.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-15T00:41:17Z",
+      "side": 1,
+      "message": "Why we need a separate `firstRow` here — can we just create an empty `root` Tree to start with and then just go through `ingestRow`?",
+      "range": {
+        "startLine": 42,
+        "startChar": 51,
+        "endLine": 42,
+        "endChar": 73
+      },
+      "revId": "9998fbc194eba3d2738e1abda00e770bc0a9f380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9dd3042_c81f2a16",
+        "filename": "ui/src/controller/pivot_table_tree_builder.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-15T00:41:17Z",
+      "side": 1,
+      "message": "Could you help me understand why we need to store |rows| on the tree? I would have thought that just storing the aggregates in the node is enough?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 24
+      },
+      "revId": "9998fbc194eba3d2738e1abda00e770bc0a9f380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea58a5e_7f1f6776",
+        "filename": "ui/src/controller/pivot_table_tree_builder.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-15T00:41:17Z",
+      "side": 1,
+      "message": "Given that we are dealing with this, I think it might be a good moment to think about how to deal with recomputing the pivot table without re-running the query.\n\nMy proposal would be to more explicitly separate how we store the query result and how we compute the pivot table. Then we can key the query result with the column names and then store the config mapping the columns we need to display to the column names.\n\nSo, more specifically:\n\n```\npivot_columns_desc \u003d dict(keys: pivot columns names, values: index);\nquery_result \u003d dict(\n  keys: [values of pivot columns for a given row, in pivot_columns_desc order]\n  values: dict(\n    key: tuple(raw_aggregate_column_name, operator /* SUM | COUNT | MIN | MAX */),\n    value: value)\n)\n\ntype pivot_table_config \u003d {\n  pivot: {\n    column_name: string;\n  };\n  aggregates: {\n    column_name: string;\n    operator: SUM | COUNT | MIN | MAX | AVG | PERCENT;\n  } []; \n}\n\ntype pivot_tree_node \u003d {\n  children: {[name: string]: pivot_tree_node};\n  \n  raw_aggr \u003d dict(\n    keys: tuple(raw_aggregate_column_name, operator /* SUM | COUNT | MIN | MAX */),\n    values: value,\n  )\n}\n```\n\nThen we simply compute things like AVG(column_name) for a node on the fly by querying node.get_raw_agg(column_name, SUM) / node.get_raw_agg(column_name, COUNT).\n\nThis also should make it much easier to reorder columns without updating the query — for pivot columns, we\u0027ll have to just recompute `pivot_tree`, while for reordering aggregate columns we will need to just to update the config, without changing the underlying data. \n\n(I\u0027m mentioning this because I\u0027m also quite interested in PERCENT — I find myself very often asking the \"how much the top row is responsible for\" compared to the total).",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 0
+      },
+      "revId": "9998fbc194eba3d2738e1abda00e770bc0a9f380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac4c709_22271e4c",
+        "filename": "ui/src/frontend/pivot_table_redux_types.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-15T00:41:17Z",
+      "side": 1,
+      "message": "ColumnType isn\u0027t really a great name here given that we are dealing with different columns and they do have their own types (e.g. pivot or aggregate).\n\nMaybe Value would be a good name? `children: Map\u003cValue, PivotTree\u003e;` and `aggregates: Value[]` seem more intuitive  to me.",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "9998fbc194eba3d2738e1abda00e770bc0a9f380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
