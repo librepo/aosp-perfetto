@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b483a83c_194c5146",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2022-12-15T11:35:06Z",
+      "side": 1,
+      "message": "Reflecting what I mentioned to Andrew offline recently: I wonder if it\u0027d help to capture the API design somewhere in a doc, so we can comment/iterate/align on it more easily?\n\ne.g. we could use this to document how we anticipate different usage of this table API in different areas of the UI (and their respective requirements) / what customization outside of adding actions we\u0027d want to support, etc.\n\nI don\u0027t think this is \"required\" here, since we can very easily iterate on this API even after implementation, but it might be beneficial to help us agree on the shape in advance to avoid unnecessary churn later. WDYT?\n\n(See e.g. Hector\u0027s recent doc on sorting for an example of the structure such a doc could use: go/perfetto-ui-sorting-out-sorting)",
+      "parentUuid": "5cf38bdf_e96535de",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 0
+      },
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c6f1cc9_8b62960a",
         "filename": "ui/src/frontend/favorite_slices_panel.ts",
         "patchSetId": 13
