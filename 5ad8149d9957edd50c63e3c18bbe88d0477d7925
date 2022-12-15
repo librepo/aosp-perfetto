@@ -22,6 +22,30 @@
       },
       "revId": "5ad8149d9957edd50c63e3c18bbe88d0477d7925",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecafdaf8_aa1f62f4",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2022-12-15T08:19:11Z",
+      "side": 1,
+      "message": "Removed it, thanks\nIt left from a very old version of the script, when it was time of \"SwapEndToPresentationCompositorFrame\". It was need for verification only.",
+      "parentUuid": "c78fbb94_c5cba329",
+      "range": {
+        "startLine": 42,
+        "startChar": 87,
+        "endLine": 42,
+        "endChar": 111
+      },
+      "revId": "5ad8149d9957edd50c63e3c18bbe88d0477d7925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
