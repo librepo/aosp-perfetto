@@ -15,11 +15,13 @@
 --
 
 -- Create the base tables and views containing the launch spans.
-SELECT RUN_METRIC('android/startup/launches.sql');
+SELECT IMPORT('android.startup.startups');
+SELECT RUN_METRIC('android/process_metadata.sql');
 
 -- Define the helper functions which will be used throught the remainder
 -- of the metric.
 SELECT RUN_METRIC('android/startup/slice_functions.sql');
+SELECT IMPORT('common.timestamps');
 
 -- Run all the HSC metrics.
 SELECT RUN_METRIC('android/startup/hsc.sql');
@@ -42,23 +44,23 @@ SELECT RUN_METRIC('android/startup/system_state.sql');
 -- Prefer this over process start_ts, since the process might have
 -- been preforked.
 SELECT CREATE_VIEW_FUNCTION(
-  'ZYGOTE_FORK_FOR_LAUNCH(launch_id INT)',
+  'ZYGOTE_FORK_FOR_LAUNCH(startup_id INT)',
   'ts INT, dur INT',
   '
     SELECT slice.ts, slice.dur
-    FROM launches
+    FROM android_startups l
     JOIN slice ON (
-      launches.ts < slice.ts AND
-      slice.ts + slice.dur < launches.ts_end AND
-      STR_SPLIT(slice.name, ": ", 1) = launches.package
+      l.ts < slice.ts AND
+      slice.ts + slice.dur < l.ts_end AND
+      STR_SPLIT(slice.name, ": ", 1) = l.package
     )
-    WHERE launches.id = $launch_id AND slice.name GLOB "Start proc: *"
+    WHERE l.id = $startup_id AND slice.name GLOB "Start proc: *"
   '
 );
 
 -- Returns the fully drawn slice proto given a launch id.
 SELECT CREATE_FUNCTION(
-  'REPORT_FULLY_DRAWN_FOR_LAUNCH(launch_id INT)',
+  'REPORT_FULLY_DRAWN_FOR_LAUNCH(startup_id INT)',
   'PROTO',
   '
     SELECT
@@ -67,15 +69,15 @@ SELECT CREATE_FUNCTION(
       SELECT
         launches.ts AS launch_ts,
         min(slice.ts) AS report_fully_drawn_ts
-      FROM launches
-      JOIN launch_processes ON (launches.id = launch_processes.launch_id)
+      FROM android_startups launches
+      JOIN android_startup_processes ON (launches.id = android_startup_processes.startup_id)
       JOIN thread USING (upid)
       JOIN thread_track USING (utid)
       JOIN slice ON (slice.track_id = thread_track.id)
       WHERE
         slice.name GLOB "reportFullyDrawn*" AND
         slice.ts >= launches.ts AND
-        launches.id = $launch_id
+        launches.id = $startup_id
     )
   '
 );
@@ -87,24 +89,24 @@ SELECT
   AndroidStartupMetric_Startup(
     'startup_id', launches.id,
     'startup_type', (
-      SELECT lp.launch_type
-      FROM launch_processes lp
-      WHERE lp.launch_id = launches.id
+      SELECT lp.startup_type
+      FROM android_startup_processes lp
+      WHERE lp.startup_id = launches.id
       LIMIT 1
     ),
     'package_name', launches.package,
     'process_name', (
       SELECT p.name
-      FROM launch_processes lp
+      FROM android_startup_processes lp
       JOIN process p USING (upid)
-      WHERE lp.launch_id = launches.id
+      WHERE lp.startup_id = launches.id
       LIMIT 1
     ),
     'process', (
       SELECT m.metadata
       FROM process_metadata m
-      JOIN launch_processes p USING (upid)
-      WHERE p.launch_id = launches.id
+      JOIN android_startup_processes p USING (upid)
+      WHERE p.startup_id = launches.id
       LIMIT 1
     ),
     'activities', (
@@ -115,7 +117,7 @@ SELECT
         ))
       FROM thread_slices_for_all_launches s
       WHERE
-        s.launch_id = launches.id
+        s.startup_id = launches.id
         AND (s.slice_name GLOB 'performResume:*' OR s.slice_name GLOB 'performCreate:*')
     ),
     'long_binder_transactions', (
@@ -130,12 +132,12 @@ SELECT
           "data_size", EXTRACT_ARG(s.arg_set_id, "data_size")
         )
       )
-      FROM BINDER_TRANSACTION_SLICES_FOR_LAUNCH(launches.id, 5e7) s
+      FROM ANDROID_BINDER_TRANSACTION_SLICES_FOR_STARTUP(launches.id, 5e7) s
     ),
     'zygote_new_process', EXISTS(SELECT TRUE FROM ZYGOTE_FORK_FOR_LAUNCH(launches.id)),
     'activity_hosting_process_count', (
-      SELECT COUNT(1) FROM launch_processes p
-      WHERE p.launch_id = launches.id
+      SELECT COUNT(1) FROM android_startup_processes p
+      WHERE p.startup_id = launches.id
     ),
     'event_timestamps', AndroidStartupMetric_EventTimestamps(
       'intent_received', launches.ts,
@@ -179,7 +181,7 @@ SELECT
       LAUNCH_TO_MAIN_THREAD_SLICE_PROTO(launches.id, 'bindApplication'),
       'time_activity_manager', (
         SELECT STARTUP_SLICE_PROTO(l.ts - launches.ts)
-        FROM launching_events l
+        FROM internal_startup_events l
         WHERE l.ts BETWEEN launches.ts AND launches.ts + launches.dur
       ),
       'time_post_fork',
@@ -231,7 +233,7 @@ SELECT
       'time_gc_on_cpu', (
         SELECT STARTUP_SLICE_PROTO(sum_dur)
         FROM running_gc_slices_materialized
-        WHERE launches.id = launch_id
+        WHERE launches.id = startup_id
       ),
       'time_during_start_process', (
         SELECT STARTUP_SLICE_PROTO(dur)
@@ -239,7 +241,7 @@ SELECT
       ),
       'jit_compiled_methods', (
         SELECT IIF(COUNT(1) = 0, NULL, COUNT(1))
-        FROM SLICES_FOR_LAUNCH_AND_SLICE_NAME(launches.id, 'JIT compiling*')
+        FROM ANDROID_SLICES_FOR_STARTUP_AND_SLICE_NAME(launches.id, 'JIT compiling*')
         WHERE thread_name = 'Jit thread pool'
       ),
       'other_processes_spawned_count', (
@@ -248,8 +250,8 @@ SELECT
         WHERE
           process.start_ts BETWEEN launches.ts AND launches.ts + launches.dur
           AND process.upid NOT IN (
-            SELECT upid FROM launch_processes
-            WHERE launch_processes.launch_id = launches.id
+            SELECT upid FROM android_startup_processes
+            WHERE android_startup_processes.startup_id = launches.id
           )
       )
     ),
@@ -270,7 +272,7 @@ SELECT
         ))
       FROM (
         SELECT *
-        FROM SLICES_FOR_LAUNCH_AND_SLICE_NAME(
+        FROM ANDROID_SLICES_FOR_STARTUP_AND_SLICE_NAME(
           launches.id,
           'location=* status=* filter=* reason=*'
         )
@@ -279,7 +281,7 @@ SELECT
     ),
     'startup_concurrent_to_launch', (
       SELECT RepeatedField(package)
-      FROM launches l
+      FROM android_startups l
       WHERE l.id != launches.id
         AND IS_SPANS_OVERLAPPING(l.ts, l.ts_end, launches.ts, launches.ts_end)
     ),
@@ -388,7 +390,7 @@ SELECT
         SELECT 'JIT compiled methods'
         WHERE (
           SELECT COUNT(1)
-          FROM SLICES_FOR_LAUNCH_AND_SLICE_NAME(launches.id, 'JIT compiling*')
+          FROM ANDROID_SLICES_FOR_STARTUP_AND_SLICE_NAME(launches.id, 'JIT compiling*')
           WHERE thread_name = 'Jit thread pool'
         ) > 40
 
@@ -418,7 +420,7 @@ SELECT
         SELECT 'Startup running concurrent to launch'
         WHERE EXISTS(
           SELECT package
-          FROM launches l
+          FROM android_startups l
           WHERE l.id != launches.id
             AND IS_SPANS_OVERLAPPING(l.ts, l.ts_end, launches.ts, launches.ts_end)
         )
@@ -437,7 +439,7 @@ SELECT
       )
     )
   ) AS startup
-FROM launches;
+FROM android_startups launches;
 
 DROP VIEW IF EXISTS android_startup_event;
 CREATE VIEW android_startup_event AS
@@ -447,7 +449,7 @@ SELECT
   l.ts AS ts,
   l.dur AS dur,
   l.package AS slice_name
-FROM launches l;
+FROM android_startups l;
 
 DROP VIEW IF EXISTS android_startup_output;
 CREATE VIEW android_startup_output AS
