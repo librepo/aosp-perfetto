@@ -69,6 +69,24 @@
       "parentUuid": "3c5f476e_8c6b8262",
       "revId": "ad92facfadeea8a8136d7b3c93d91a0b8098d26b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2dc9ea5_4aa58825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2022-12-16T01:59:00Z",
+      "side": 1,
+      "message": "Yeah, the idea here is similar to the idea of dex2oat/installd -- aiai does intentionally try to do some work shortly after launch (as described in the bug haiping linked), so adding this kind of check might help us quantify the impact of that and whether that work changes. \n\nI totally agree with your point about trying to map this to time in runnable -- we had some ideas (that I think didn\u0027t land due to performance reasons) around specifically checking for that on a slice by slice basis. Maybe there\u0027s more we can do here around combining those two metrics (like only call out these specifically as a slow start reason if runnable time is also high?)\n\n\u003e should this tag be emitted for any other process with similar CPU use?\nThat\u0027s an interesting idea because right now we\u0027re defining specific slow start reasons - only a few statically defined \"overlapping processes\". I wonder if it would be useful or overwhelming to potentially generalize this and include the name of the overlapping process in the reason, or something like that. (Without the name, I think we kind of have the equivalent using the \u0027high time spent in runnable\u0027 reason)",
+      "parentUuid": "496134df_131197b1",
+      "revId": "ad92facfadeea8a8136d7b3c93d91a0b8098d26b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
