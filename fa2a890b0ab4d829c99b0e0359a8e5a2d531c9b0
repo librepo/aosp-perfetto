@@ -324,6 +324,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a4db8cf_863376e4",
+        "filename": "src/trace_processor/stdlib/android/startup/internal_startups_per_sdk.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-16T12:37:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dfb5d913_957cf651",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "fa2a890b0ab4d829c99b0e0359a8e5a2d531c9b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d797ac0c_bfd981ab",
