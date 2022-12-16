@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "81baac5b_0eeff851",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-16T12:48:01Z",
+      "side": 1,
+      "message": "Yeah that is what I meant by \"won\u0027t protect against the future\", but we can at least make sure we don\u0027t break it.",
+      "parentUuid": "d4c11ea4_8421f423",
+      "range": {
+        "startLine": 134,
+        "startChar": 24,
+        "endLine": 134,
+        "endChar": 28
+      },
+      "revId": "ecd429e835e9c8dc7f8fca5237e127eaf6de4320",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cac95d84_c10f331b",
