@@ -52,6 +52,24 @@
       "parentUuid": "29591ab8_96b1be4d",
       "revId": "92ef1656ca01e7a5010030383d7c3e5e0fb8cfe8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4218ab32_96f8e781",
+        "filename": "src/trace_processor/importers/proto/content_analyzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-16T16:06:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "de896962_ba231b35",
+      "revId": "92ef1656ca01e7a5010030383d7c3e5e0fb8cfe8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
