@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde6858d_6dcc4ec4",
+        "filename": "src/traced/probes/ftrace/vendor_tracepoints.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-16T20:09:09Z",
+      "side": 1,
+      "message": "can you add a comment that shows how the path you are parsing looks like?\nThese sort of comments make the code 100x more readable for the future.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 1
+      },
+      "revId": "36699c0a76149cbb6faed5625b3dd7f52ac1d36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3856596_f9527fff",
+        "filename": "src/traced/probes/ftrace/vendor_tracepoints.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-16T20:09:09Z",
+      "side": 1,
+      "message": "nit; i\u0027d move this inside the if, as you are not making use of this pos.\nImho it\u0027s more readable if I see:\n\n```if (name.find(\u0027/\u0027) !\u003d StringView::npos) {```",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 23
+      },
+      "revId": "36699c0a76149cbb6faed5625b3dd7f52ac1d36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb30e10_140bbd86",
+        "filename": "src/traced/probes/ftrace/vendor_tracepoints.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-16T20:09:09Z",
+      "side": 1,
+      "message": "imho fstream for a text file that is limited is overkill.\n\nCan we just use base::ReadFile() (which outputs a std::string) + base::StringSplitter?",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 97,
+        "endChar": 68
+      },
+      "revId": "36699c0a76149cbb6faed5625b3dd7f52ac1d36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76857ff_f10b8877",
+        "filename": "src/traced/probes/ftrace/vendor_tracepoints.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-16T20:09:09Z",
+      "side": 1,
+      "message": "same thing here, can you add a comment showing how this file looks like? Makes code easier to reason about.",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 2
+      },
+      "revId": "36699c0a76149cbb6faed5625b3dd7f52ac1d36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b90c4754_3507046d",
+        "filename": "src/traced/probes/ftrace/vendor_tracepoints.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-16T20:09:09Z",
+      "side": 1,
+      "message": "never been a huge fan of getline, all these stdlib function end up depending and dynamically loading the locale info, which adds hidden latencies and I/O. See comment above on stringsplitter.\nAlso you end up having to deal with manual memory management, which feels like the 90s 😊",
+      "range": {
+        "startLine": 107,
+        "startChar": 19,
+        "endLine": 107,
+        "endChar": 26
+      },
+      "revId": "36699c0a76149cbb6faed5625b3dd7f52ac1d36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28257391_7b1e812e",
+        "filename": "src/traced/probes/ftrace/vendor_tracepoints.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-16T20:09:09Z",
+      "side": 1,
+      "message": "see all these lines become one if you do:\n\n`for (base::StringSplitter lines(content, \u0027\\n\u0027); lines.Next();) {`",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 5
+      },
+      "revId": "36699c0a76149cbb6faed5625b3dd7f52ac1d36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
