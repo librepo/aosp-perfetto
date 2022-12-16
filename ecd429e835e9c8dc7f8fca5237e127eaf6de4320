@@ -16,6 +16,52 @@
       "message": "LGTM, thank you for resolving this. Deferring to Stephen for deeper review as needed.",
       "revId": "ecd429e835e9c8dc7f8fca5237e127eaf6de4320",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c4b5be_1f411a18",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-16T12:16:09Z",
+      "side": 1,
+      "message": "Do we have a more recent trace, perhaps the one @hbolaria@google.com uploaded that already has this so we can add a quick diff test?\n\nIf we don\u0027t probably not worth a whole new trace since it won\u0027t protect against the future, but would be nice to verify it works with an easy diff test.",
+      "range": {
+        "startLine": 134,
+        "startChar": 24,
+        "endLine": 134,
+        "endChar": 28
+      },
+      "revId": "ecd429e835e9c8dc7f8fca5237e127eaf6de4320",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac95d84_c10f331b",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-16T12:16:09Z",
+      "side": 1,
+      "message": "All the other ones I\u0027m confident in (because they are matched with a name restriction), this one is my only concern, but I think this is still correct. We\u0027re grabbing all java categories that don\u0027t have another java or toplevel above. So even though now they match the same string this shouldn\u0027t be a problem.",
+      "range": {
+        "startLine": 260,
+        "startChar": 12,
+        "endLine": 260,
+        "endChar": 70
+      },
+      "revId": "ecd429e835e9c8dc7f8fca5237e127eaf6de4320",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
