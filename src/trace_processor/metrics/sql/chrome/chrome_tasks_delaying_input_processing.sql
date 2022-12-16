@@ -20,6 +20,8 @@
 SELECT RUN_METRIC(
   'chrome/chrome_tasks_delaying_input_processing_template.sql',
   'duration_causing_jank_ms', '{{duration_causing_jank_ms}}',
+  'mojo_table', 'chrome_mojo_slices_tbl',
+  'task_table_name', 'chrome_tasks',
   'slice_table_name', 'slice',
   'function_prefix', ''
 );

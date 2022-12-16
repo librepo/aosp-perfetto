@@ -28,6 +28,8 @@ perfetto_sql_source_set("chrome_sql") {
     "chrome_histogram_hashes.sql",
     "chrome_input_to_browser_intervals.sql",
     "chrome_input_to_browser_intervals_template.sql",
+    "chrome_long_tasks.sql",
+    "chrome_long_tasks_delaying_input_processing.sql",
     "chrome_performance_mark_hashes.sql",
     "chrome_processes.sql",
     "chrome_reliable_range.sql",

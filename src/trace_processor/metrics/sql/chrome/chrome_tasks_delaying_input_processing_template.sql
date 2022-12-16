@@ -16,11 +16,34 @@
 -- Script params:
 -- {{duration_causing_jank_ms}} : The duration of a single task that would cause
 -- jank, by delaying input from being handled on the main thread.
+-- {{task_table_name}} : The table tracking chrome tasks which will be used to
+-- determine which chrome tasks are causing the delay. One of chrome_tasks or
+-- chrome_long_tasks.
+-- {{mojo_table}} : The IPC table that contains the input IPC events.
 
 SELECT RUN_METRIC(
   'chrome/chrome_input_to_browser_intervals_template.sql',
+  'mojo_table', '{{mojo_table}}',
   'slice_table_name', '{{slice_table_name}}',
   'function_prefix', '{{function_prefix}}'
+);
+
+SELECT CREATE_VIEW_FUNCTION(
+  '{{function_prefix}}SELECT_SLOW_BROWSER_TASKS()',
+  'full_name STRING, dur INT, ts INT, id INT, upid INT, thread_dur INT',
+  'SELECT
+    task_table.full_name AS full_name,
+    task_table.dur AS dur,
+    task_table.ts AS ts,
+    task_table.id AS id,
+    task_table.upid AS upid,
+    thread_dur
+  FROM
+    {{task_table_name}} task_table
+  WHERE
+    task_table.dur >= {{duration_causing_jank_ms}} * 1e6
+    AND task_table.thread_name = "CrBrowserMain"
+  '
 );
 
 -- Get the tasks that was running for more than 8ms within windows
@@ -35,20 +58,7 @@ SELECT
   thread_dur / 1e6 AS thread_dur_ms,
   chrome_input_to_browser_intervals.window_start_id,
   chrome_input_to_browser_intervals.window_end_id
-FROM (
-  SELECT
-    chrome_tasks.full_name AS full_name,
-    chrome_tasks.dur AS dur,
-    chrome_tasks.ts AS ts,
-    chrome_tasks.id AS id,
-    chrome_tasks.upid AS upid,
-    thread_dur
-  FROM
-    chrome_tasks
-  WHERE
-    chrome_tasks.dur >= {{duration_causing_jank_ms}} * 1e6
-    AND chrome_tasks.thread_name = "CrBrowserMain"
-) tasks
+FROM ({{function_prefix}}SELECT_SLOW_BROWSER_TASKS()) tasks
 JOIN chrome_input_to_browser_intervals
   ON tasks.ts + tasks.dur > chrome_input_to_browser_intervals.window_start_ts
     AND tasks.ts + tasks.dur < chrome_input_to_browser_intervals.window_end_ts
