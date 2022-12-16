@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21dc4fed_2a4811be",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-16T11:02:18Z",
+      "side": 1,
+      "message": "We can\u0027t as it is using metric process_metadata.",
+      "parentUuid": "c0df8e81_0ac2403e",
+      "range": {
+        "startLine": 18,
+        "startChar": 42,
+        "endLine": 19,
+        "endChar": 49
+      },
+      "revId": "fa2a890b0ab4d829c99b0e0359a8e5a2d531c9b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "465177b8_15130a68",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-12-15T19:47:09Z",
       "side": 1,
       "message": "Can we move this over as well?",
+      "range": {
+        "startLine": 22,
+        "startChar": 17,
+        "endLine": 23,
+        "endChar": 57
+      },
+      "revId": "fa2a890b0ab4d829c99b0e0359a8e5a2d531c9b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41ec436d_d4f3cc41",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-16T11:02:18Z",
+      "side": 1,
+      "message": "We can\u0027t as it is using metrics. I migrated a lot of stuff from there though.",
+      "parentUuid": "465177b8_15130a68",
       "range": {
         "startLine": 22,
         "startChar": 17,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07a7726_88d7d212",
+        "filename": "src/trace_processor/metrics/sql/android/startup/launches.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-16T11:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab90e9d9_2a28ceee",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 60
+      },
+      "revId": "fa2a890b0ab4d829c99b0e0359a8e5a2d531c9b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c498443_767fd306",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e077960_44b52b6e",
+        "filename": "src/trace_processor/stdlib/android/battery.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-16T11:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c498443_767fd306",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 53
+      },
+      "revId": "fa2a890b0ab4d829c99b0e0359a8e5a2d531c9b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06fa57b5_5926a0b5",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-12-15T19:47:09Z",
       "side": 1,
       "message": "I still don\u0027t think this should include the word \"table\". We should avoid revealing implementation details about whether something is a view/table.",
+      "range": {
+        "startLine": 30,
+        "startChar": 13,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "fa2a890b0ab4d829c99b0e0359a8e5a2d531c9b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a5451ca_643579a5",
+        "filename": "src/trace_processor/stdlib/android/process_metadata.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-16T11:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06fa57b5_5926a0b5",
       "range": {
         "startLine": 30,
         "startChar": 13,
@@ -158,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe539599_b2d491b6",
+        "filename": "src/trace_processor/stdlib/android/startup/internal_startups_per_sdk.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-16T11:02:18Z",
+      "side": 1,
+      "message": "We agreed to move it into separate file. I don\u0027t think it would make it reasonably easier.",
+      "parentUuid": "597fac18_88056732",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "fa2a890b0ab4d829c99b0e0359a8e5a2d531c9b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d797ac0c_bfd981ab",
         "filename": "src/trace_processor/stdlib/android/startup/startups.sql",
         "patchSetId": 9
@@ -181,6 +325,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37a914b2_94f5a878",
+        "filename": "src/trace_processor/stdlib/android/startup/startups.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-16T11:02:18Z",
+      "side": 1,
+      "message": "I wanted to signify for reader that this is not something they should import and this is not normal. Usually we don\u0027t support importing internal objects.",
+      "parentUuid": "d797ac0c_bfd981ab",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "fa2a890b0ab4d829c99b0e0359a8e5a2d531c9b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87d9bd04_a248b2c6",
         "filename": "src/trace_processor/stdlib/android/startup/startups.sql",
         "patchSetId": 9
@@ -192,6 +360,30 @@
       "writtenOn": "2022-12-15T19:47:09Z",
       "side": 1,
       "message": "nit: whitespace",
+      "range": {
+        "startLine": 144,
+        "startChar": 51,
+        "endLine": 144,
+        "endChar": 52
+      },
+      "revId": "fa2a890b0ab4d829c99b0e0359a8e5a2d531c9b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "def4d7c7_6763a085",
+        "filename": "src/trace_processor/stdlib/android/startup/startups.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-16T11:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87d9bd04_a248b2c6",
       "range": {
         "startLine": 144,
         "startChar": 51,
