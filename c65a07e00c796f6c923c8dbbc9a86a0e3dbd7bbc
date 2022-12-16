@@ -50,6 +50,23 @@
       "message": "Sorry I think we do not want this patch.\n\nSpecifically we do not want to update the process name \u003d main thread name because very often this is not true (at least on Android). Main thread names are truncated to last 16-characters but process names have no such restriction.\n\nIf collecting traces using Perfetto, enabling the \"linux.process_stats\" data source (see [1]) is the correct way to get process names in the table.\n\n[1] https://perfetto.dev/docs/quickstart/android-tracing#recording-a-trace-through-the-cmdline",
       "revId": "c65a07e00c796f6c923c8dbbc9a86a0e3dbd7bbc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68cdc1dd_82767e9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2022-12-16T11:52:43Z",
+      "side": 1,
+      "message": "But sometimes there is a need to use \"adb shelll atrace\" to collect traces, and the process name cannot be displayed at this time",
+      "revId": "c65a07e00c796f6c923c8dbbc9a86a0e3dbd7bbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
