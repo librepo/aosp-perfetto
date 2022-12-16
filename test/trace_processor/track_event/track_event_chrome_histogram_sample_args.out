@@ -22,3 +22,5 @@
 "chrome_histogram_sample.name","chrome_histogram_sample.name","[NULL]","Memory.GPU.PeakMemoryUsage.PageLoad"
 "chrome_histogram_sample.name_hash","chrome_histogram_sample.name_hash",60,"[NULL]"
 "chrome_histogram_sample.sample","chrome_histogram_sample.sample",600,"[NULL]"
+"event.category","event.category","[NULL]","disabled-by-default-histogram_samples"
+"event.name","event.name","[NULL]","[NULL]"
