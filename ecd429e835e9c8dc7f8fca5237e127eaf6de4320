@@ -137,6 +137,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7298fc8_e1aa35d9",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-16T14:50:35Z",
+      "side": 1,
+      "message": "Yeah this either needs to be a browsertest so it runs on the CQ (but then we need to make sure we trigger all the required trace events we want to ensure work).\n\nOr a perfbot test that also triggers all we need. I.E. Add a TBMv3 metric that checks that we see certain expected slices at least once in a trace (we would have to be pretty confident they would always be there).\n\nAlso wouldn\u0027t protect sendTouchEvent because perfbots use a different input method 😞",
+      "parentUuid": "8db0c738_297027d9",
+      "range": {
+        "startLine": 134,
+        "startChar": 24,
+        "endLine": 134,
+        "endChar": 28
+      },
+      "revId": "ecd429e835e9c8dc7f8fca5237e127eaf6de4320",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cac95d84_c10f331b",
