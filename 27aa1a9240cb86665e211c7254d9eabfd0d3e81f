@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9299a6a2_3b60908e",
+        "filename": "src/trace_processor/importers/ftrace/virtio_gpu_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1594686
+      },
+      "writtenOn": "2022-12-16T21:57:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9719ebb6_c161707e",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 1
+      },
+      "revId": "27aa1a9240cb86665e211c7254d9eabfd0d3e81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10ccdb9c_eca05540",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-12-16T11:31:41Z",
       "side": 1,
       "message": "I would invert this as:\n```\nif (!start_timestamp)\n  return\n```\nto reduce nesting",
+      "range": {
+        "startLine": 198,
+        "startChar": 59,
+        "endLine": 208,
+        "endChar": 3
+      },
+      "revId": "27aa1a9240cb86665e211c7254d9eabfd0d3e81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5930b3fb_a86d7a34",
+        "filename": "src/trace_processor/importers/ftrace/virtio_gpu_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1594686
+      },
+      "writtenOn": "2022-12-16T21:57:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "10ccdb9c_eca05540",
       "range": {
         "startLine": 198,
         "startChar": 59,
