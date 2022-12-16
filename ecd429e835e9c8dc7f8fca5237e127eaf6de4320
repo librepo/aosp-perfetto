@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3690cbb0_af289b34",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-12-16T12:21:08Z",
+      "side": 1,
+      "message": "So I haven\u0027t uploaded it yet, but I\u0027ve got an example trace here with Java + toplevel/toplevel.flow both included that I\u0027ve been using for some local testing: https://ui.perfetto.dev/#!/?s\u003d801e968021d24c07e97c7b09bd436f2eb3773dc9e47d42583223fbd52677\n\nIt\u0027s testing the current implementation of LongTaskTracker, and uses a subset of the RandomScrollPool (not including detailed mojo and a few other categories).",
+      "parentUuid": "06c4b5be_1f411a18",
+      "range": {
+        "startLine": 134,
+        "startChar": 24,
+        "endLine": 134,
+        "endChar": 28
+      },
+      "revId": "ecd429e835e9c8dc7f8fca5237e127eaf6de4320",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cac95d84_c10f331b",
