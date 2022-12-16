@@ -67,6 +67,24 @@
       "message": "But sometimes there is a need to use \"adb shelll atrace\" to collect traces, and the process name cannot be displayed at this time",
       "revId": "c65a07e00c796f6c923c8dbbc9a86a0e3dbd7bbc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52f900ba_be97c01e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-16T12:32:31Z",
+      "side": 1,
+      "message": "`atrace` traces are supported on a best-effort basis and so if a feature would break how native proto traces would load, we will always prefer to keep proto traces working correctly.\n\nSince this will break native traces (by overriding/setting their process names when it should not be set), we cannot accept this patch.",
+      "parentUuid": "68cdc1dd_82767e9e",
+      "revId": "c65a07e00c796f6c923c8dbbc9a86a0e3dbd7bbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
