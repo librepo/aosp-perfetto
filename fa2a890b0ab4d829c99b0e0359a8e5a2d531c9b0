@@ -302,6 +302,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfb5d913_957cf651",
+        "filename": "src/trace_processor/stdlib/android/startup/internal_startups_per_sdk.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-16T11:40:08Z",
+      "side": 1,
+      "message": "I think each of the SDK specific stuff should live in a different file. Specifically:\nminsdk29 stuff -\u003e internal_startups_minsdk29\nmaxsd28 stuff -\u003e internal_startups_maxsdk28\nminsdk33 stuff -\u003e internal_startups_minsdk33",
+      "parentUuid": "fe539599_b2d491b6",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "fa2a890b0ab4d829c99b0e0359a8e5a2d531c9b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d797ac0c_bfd981ab",
         "filename": "src/trace_processor/stdlib/android/startup/startups.sql",
         "patchSetId": 9
@@ -337,6 +361,30 @@
       "side": 1,
       "message": "I wanted to signify for reader that this is not something they should import and this is not normal. Usually we don\u0027t support importing internal objects.",
       "parentUuid": "d797ac0c_bfd981ab",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "fa2a890b0ab4d829c99b0e0359a8e5a2d531c9b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e1888de_63732531",
+        "filename": "src/trace_processor/stdlib/android/startup/startups.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-16T11:40:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "37a914b2_94f5a878",
       "range": {
         "startLine": 18,
         "startChar": 0,
