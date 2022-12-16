@@ -34,6 +34,24 @@
       "parentUuid": "4f8242fe_4f9044e6",
       "revId": "9543e052f8b408343f24c09b11f9e885ed577c12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f1dae73_a1488903",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2022-12-16T15:58:08Z",
+      "side": 1,
+      "message": "Adding \"number of messages encountered\" and other things (min/max) should be easy, and necessary if I want to have protoprofile based on trace_processor.\nRenaming total_size is also doable (though a bit of churn).\n\nRe. total trace size: I\u0027m not sure how to go about this. Given the only thing in trace are packets however, the overhead doesn\u0027t seems actionable (is proportional to the number of packets).\n\nI considered merging both table, but in follow-up that\u0027s adding arg_set_id, this becomes a bit more confusing: it\u0027s unclear whether the chain should all have the same arguments.\nAdding diff test is reasonalbe, I\u0027m adding some in follow-up for args, but I can make another CL to also test the path.",
+      "parentUuid": "4354e3aa_12582182",
+      "revId": "9543e052f8b408343f24c09b11f9e885ed577c12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
