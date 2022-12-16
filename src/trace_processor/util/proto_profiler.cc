@@ -71,9 +71,20 @@ std::string SizeProfileComputer::Field::type_name() const {
   return GetLeafTypeName(type);
 }
 
-SizeProfileComputer::SizeProfileComputer(DescriptorPool* pool,
-                                         const std::string& message_type)
+SizeProfileComputer::SizeProfileComputer(
+    DescriptorPool* pool,
+    const std::string& message_type,
+    std::vector<std::string> message_type_filter)
     : pool_(pool) {
+  for (const auto& type : message_type_filter) {
+    auto idx = pool_->FindDescriptorIdx(type);
+    if (!idx) {
+      PERFETTO_ELOG("Cannot find descriptor for type %s", type.c_str());
+      continue;
+    }
+    ignore_message_types_.insert(*idx);
+  }
+
   auto message_idx = pool_->FindDescriptorIdx(message_type);
   if (!message_idx) {
     PERFETTO_ELOG("Cannot find descriptor for type %s", message_type.c_str());
@@ -131,6 +142,7 @@ base::Optional<size_t> SizeProfileComputer::GetNext() {
     if (type == ProtoWireType::kLengthDelimited && is_message_type) {
       auto message_idx =
           pool_->FindDescriptorIdx(field_descriptor->resolved_type_name());
+
       if (!message_idx) {
         PERFETTO_ELOG("Cannot find descriptor for type %s",
                       field_descriptor->resolved_type_name().c_str());
@@ -139,11 +151,14 @@ base::Optional<size_t> SizeProfileComputer::GetNext() {
 
       protozero::ProtoDecoder decoder(field.data(), field.size());
       const ProtoDescriptor* descriptor = &pool_->descriptors()[*message_idx];
-      state_stack_.push_back(
-          State{descriptor, std::move(decoder), field.size(), 0U});
       field_path_.emplace_back(field.id(), field_descriptor, *message_idx,
                                descriptor);
-      return GetNext();
+      if (!ignore_message_types_.count(*message_idx)) {
+        state_stack_.push_back(
+            State{descriptor, std::move(decoder), field.size(), 0U});
+        return GetNext();
+      }
+      return field_size;
     } else {
       field_path_.emplace_back(field.id(), field_descriptor,
                                field_descriptor->type(), nullptr);
