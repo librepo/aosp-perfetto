@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aadc001_5e180f4b",
+        "filename": "protos/perfetto/trace/ftrace/lwis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2022-12-16T13:01:05Z",
+      "side": 1,
+      "message": "Ok, manually reordered the fields in lwis.proto so that they match the format file, and will be kept in that order by future runs of ftrace_proto_gen.",
+      "parentUuid": "f79d9388_b6f3ae05",
+      "range": {
+        "startLine": 8,
+        "startChar": 41,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "c2c02904dfaff458a0f08fa06ad247c004bf1439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dab9f31f_ada3f5fc",
