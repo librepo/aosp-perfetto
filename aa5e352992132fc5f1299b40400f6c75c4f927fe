@@ -16,6 +16,23 @@
       "message": "Moving to Ioannis since Igor is out til January. PTAL thanks!",
       "revId": "aa5e352992132fc5f1299b40400f6c75c4f927fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4cd0e6_02adb023",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-16T13:35:19Z",
+      "side": 1,
+      "message": "Friendly ping on this!",
+      "revId": "aa5e352992132fc5f1299b40400f6c75c4f927fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
