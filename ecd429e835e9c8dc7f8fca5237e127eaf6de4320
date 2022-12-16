@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c11ea4_8421f423",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-12-16T12:27:41Z",
+      "side": 1,
+      "message": "I actually discovered another bug in the following line in local testing https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql;l\u003d248;bpv\u003d0 ...\n\nActually a test run against stale data won\u0027t protect against future data changes which is unfortuante",
+      "parentUuid": "06c4b5be_1f411a18",
+      "range": {
+        "startLine": 134,
+        "startChar": 24,
+        "endLine": 134,
+        "endChar": 28
+      },
+      "revId": "ecd429e835e9c8dc7f8fca5237e127eaf6de4320",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cac95d84_c10f331b",
