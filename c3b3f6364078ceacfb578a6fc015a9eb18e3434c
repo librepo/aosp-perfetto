@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63722d7e_f33c57b5",
+        "filename": "src/base/string_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-17T17:24:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "582cd4ab_629629b1",
+      "range": {
+        "startLine": 124,
+        "startChar": 36,
+        "endLine": 132,
+        "endChar": 73
+      },
+      "revId": "c3b3f6364078ceacfb578a6fc015a9eb18e3434c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a94f6da8_d4307622",
@@ -61,6 +85,30 @@
       "writtenOn": "2022-12-17T16:33:43Z",
       "side": 1,
       "message": "Please add tests for this.",
+      "range": {
+        "startLine": 98,
+        "startChar": 62,
+        "endLine": 123,
+        "endChar": 26
+      },
+      "revId": "c3b3f6364078ceacfb578a6fc015a9eb18e3434c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "308a1536_df76081a",
+        "filename": "src/trace_processor/util/sql_argument.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-17T17:24:52Z",
+      "side": 1,
+      "message": "Diff tests are testing it by using metrics",
+      "parentUuid": "a94f6da8_d4307622",
       "range": {
         "startLine": 98,
         "startChar": 62,
