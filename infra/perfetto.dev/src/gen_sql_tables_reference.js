@@ -192,14 +192,20 @@ function parseTablesInJson(filePath) {
 
 function overrideCppTablesWithJsonTables(cpp, json) {
   const out = [];
-  var jsonLookup = new Map(json.map(i => [i.name, i]));
+  const jsonLookup = new Map(json.map(i => [i.name, i]));
+  const jsonAdded = new Set();
   for (const table of cpp) {
     const jsonTable = jsonLookup.get(table.name);
     out.push(jsonTable === undefined ? table : jsonTable);
+    jsonAdded.add(table.name);
+  }
+  for (const table of json) {
+    if (!jsonAdded.has(table.name)) {
+      out.push(table);
+    }
   }
   return out;
 }
-
 
 function genLink(table) {
   return `[${table.name}](#${table.name})`;
