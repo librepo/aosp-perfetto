@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f61a96d2_2ad3e2cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-17T00:54:38Z",
+      "side": 1,
+      "message": "A few high-level thoughts here:\n\nAfter playing with the data, I think that we should add the annotations as the extra nodes to the tree, rather than an extra thing at the side: in most cases, we would consider the annotations a part of the flamegraph, so no point in adding it to a separate field and then trying to merge them into the structure.\n\nAlso, it feels weird to have `TracePacket.#track_event.TrackEvent` and `TrackEvent.#track_uuid.uint64` — could we merge the callstacks and ensure that the latter is emitted as `TracePacket.#track_event.TrackEvent.#track_uuid.uint64`?",
+      "revId": "39486e6de5b2c784774b4a81dc6368c78cdf61f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1217050_8a4257e7",
+        "filename": "src/trace_processor/tables/trace_proto_tables.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-17T00:54:38Z",
+      "side": 1,
+      "message": "Hm, I actually think that the arguments should be on the experimental_proto_path table, not on experimental_proto_content.\n\nThe main reason is that the additional params seem to be the property of a node in the tree (in this case — TrackEvent), rather than a leaf — e.g. `TrackEvent.#track_uuid.uint64` or `TrackEvent.#unknown.pbzero_unknown_enum_value\t`. \n\nRight now it works, because it just associates the arguments with the top of the stack (TrackEvent), so if we were to insert the args in the stack, it would be something like:\n\nTrackEvent.$category:CATEGORY.$name:name.#track_uuid.uint64\n\nHowever, we would probably want to provide additional context to the other proto messages as well: eg. we have `TracePacket.#interned_data.InternedData.#callstacks.Callstack.#frame_ids.uint64`, but we would probably want to know which thread it\u0027s coming from:\n\n`TracePacket.#interned_data.InternedData.#callstacks.Callstack.$thread_name\u003dFOO.#frame_ids.uint64`\n\nand it\u0027s quite hard to support in the current paradigm.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 75
+      },
+      "revId": "39486e6de5b2c784774b4a81dc6368c78cdf61f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
