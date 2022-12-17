@@ -18,6 +18,7 @@ import json
 import os
 import runpy
 import sys
+from typing import Any
 from typing import Dict
 from typing import List
 from typing import Optional
@@ -34,7 +35,7 @@ import python.generators.trace_processor_table.util as util
 
 
 def column_doc(table: Table, col: Column,
-               doc: Union[ColumnDoc, str]) -> Optional[Dict[str, str]]:
+               doc: Union[ColumnDoc, str]) -> Optional[Dict[str, Any]]:
   is_skippable_col = col._is_auto_added_id or col._is_auto_added_type
   if table.tabledoc.skip_id_and_type and is_skippable_col:
     return None
