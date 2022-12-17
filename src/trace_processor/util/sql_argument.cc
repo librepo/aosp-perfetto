@@ -97,8 +97,10 @@ SqlValue::Type TypeToSqlValueType(sql_argument::Type type) {
 
 base::Status ParseArgumentDefinitions(const std::string& args,
                                       std::vector<ArgumentDefinition>& out) {
-  for (const auto& arg : base::SplitString(args, ",")) {
-    const auto& arg_name_and_type = base::SplitString(arg, " ");
+  std::string trimmed_args = base::TrimWitespace(args);
+  for (const auto& arg : base::SplitString(trimmed_args, ",")) {
+    const auto& arg_name_and_type =
+        (base::SplitString(base::TrimWitespace(arg), " "));
     if (arg_name_and_type.size() != 2) {
       return base::ErrStatus(
           "argument '%s' in function prototype should be of the form `name "
@@ -106,8 +108,8 @@ base::Status ParseArgumentDefinitions(const std::string& args,
           arg.c_str());
     }
 
-    const auto& arg_name = arg_name_and_type[0];
-    const auto& arg_type_str = arg_name_and_type[1];
+    const auto& arg_name = base::TrimWitespace(arg_name_and_type[0]);
+    const auto& arg_type_str = base::TrimWitespace(arg_name_and_type[1]);
     if (!IsValidName(base::StringView(arg_name)))
       return base::ErrStatus("argument '%s' is not alphanumeric", arg.c_str());
 
