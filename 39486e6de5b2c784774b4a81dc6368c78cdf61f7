@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ddf9b184_d4be46d4",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2022-12-17T00:57:13Z",
+      "side": 1,
+      "message": "Crazy idea: I wonder if we would actually want to actually have a slice id (or, more generally, a reference to a object in a table somewhere: table name + table id) as an annotation?\n\nThis should allow us to do all kinds of cool analysis.",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 0
+      },
+      "revId": "39486e6de5b2c784774b4a81dc6368c78cdf61f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1217050_8a4257e7",
         "filename": "src/trace_processor/tables/trace_proto_tables.h",
         "patchSetId": 35
