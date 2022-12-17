@@ -117,6 +117,30 @@
       },
       "revId": "c3b3f6364078ceacfb578a6fc015a9eb18e3434c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0e30439_dce5451d",
+        "filename": "src/trace_processor/util/sql_argument.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-17T17:27:09Z",
+      "side": 1,
+      "message": "Right but this is low level enough that unittests at [1] are needed\n\n[1] external/perfetto/src/trace_processor/util/sql_argument_unittest.cc",
+      "parentUuid": "308a1536_df76081a",
+      "range": {
+        "startLine": 98,
+        "startChar": 62,
+        "endLine": 123,
+        "endChar": 26
+      },
+      "revId": "c3b3f6364078ceacfb578a6fc015a9eb18e3434c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
