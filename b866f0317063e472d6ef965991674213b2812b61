@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea3cb5b8_09cce859",
+        "filename": "tools/gn_utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-17T14:27:06Z",
+      "side": 1,
+      "message": "Isn\u0027t it the same as \"if proto_target_type:\"?",
+      "range": {
+        "startLine": 418,
+        "startChar": 25,
+        "endLine": 418,
+        "endChar": 36
+      },
+      "revId": "b866f0317063e472d6ef965991674213b2812b61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
