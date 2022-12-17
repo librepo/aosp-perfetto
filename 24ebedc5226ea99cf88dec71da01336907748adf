@@ -192,6 +192,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38f76c58_fe5f1dea",
+        "filename": "src/trace_processor/stdlib/common/slices.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-17T17:30:11Z",
+      "side": 1,
+      "message": "Right in this example sure. But what if:\n```SELECT * FROM THREAD_SLICES_FOR_GLOB_NAME(\u0027process\u0027, \u0027system_server\u0027);```\n\nThe function name is telling me that system_server/process are globs for the slice name but that\u0027s not what is happening.",
+      "parentUuid": "30fd246e_bcf3d4e8",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 16
+      },
+      "revId": "24ebedc5226ea99cf88dec71da01336907748adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "469423e3_14fbf113",
         "filename": "src/trace_processor/stdlib/common/slices.sql",
         "patchSetId": 3
