@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e51f2c69_6bc65730",
+        "filename": "src/trace_processor/stdlib/common/slices.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-17T14:27:22Z",
+      "side": 1,
+      "message": "[This also applies to all below] This needs to be indented properly (one left indent before each argument). Follow what I did here: [1] \n\nIMO also you should implement multi-line return parsing before landing this and format the return type properly.\n\n[1] https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/metrics/sql/android/startup/system_state.sql;l\u003d45?q\u003df:perfetto%20CREATE_FUNCTION%20f:sql\u0026start\u003d11",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 2
+      },
+      "revId": "24ebedc5226ea99cf88dec71da01336907748adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73161160_7459c7f7",
+        "filename": "src/trace_processor/stdlib/common/slices.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-17T14:27:22Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 76,
+        "endChar": 18
+      },
+      "revId": "24ebedc5226ea99cf88dec71da01336907748adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b2cf1f_fa0aa416",
+        "filename": "src/trace_processor/stdlib/common/slices.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-17T14:27:22Z",
+      "side": 1,
+      "message": "I\u0027m not convinced about this. It\u0027s an interesting idea ergonomic wise but I worry about people getting very surprising results if they make a mistake.\n\nDo you have an example of how you want to use this?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 16
+      },
+      "revId": "24ebedc5226ea99cf88dec71da01336907748adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "469423e3_14fbf113",
+        "filename": "src/trace_processor/stdlib/common/slices.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-17T14:27:22Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 167,
+        "startChar": 29,
+        "endLine": 173,
+        "endChar": 16
+      },
+      "revId": "24ebedc5226ea99cf88dec71da01336907748adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
