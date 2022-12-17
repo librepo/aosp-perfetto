@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af6e6629_19041411",
+        "filename": "gn/perfetto_tp_tables.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-17T17:49:21Z",
+      "side": 1,
+      "message": "Should be \u0027generate_docs\u0027 to be consistent with stdlib",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 43
+      },
+      "revId": "8d7555c951173bd93a10ad747bcb4a60a2a70e1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
