@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "582cd4ab_629629b1",
+        "filename": "src/base/string_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-17T16:34:10Z",
+      "side": 1,
+      "message": "Ah you fixed the issue but tests will still be needed!",
+      "parentUuid": "ad7133eb_e50ce5ff",
+      "range": {
+        "startLine": 124,
+        "startChar": 36,
+        "endLine": 132,
+        "endChar": 73
+      },
+      "revId": "c3b3f6364078ceacfb578a6fc015a9eb18e3434c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a94f6da8_d4307622",
         "filename": "src/trace_processor/util/sql_argument.cc",
         "patchSetId": 1
