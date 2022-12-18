@@ -214,6 +214,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df017ce2_19a0a374",
+        "filename": "src/trace_processor/stdlib/common/slices.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-18T11:40:04Z",
+      "side": 1,
+      "message": "You are right, I fixed it.",
+      "parentUuid": "38f76c58_fe5f1dea",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 16
+      },
+      "revId": "24ebedc5226ea99cf88dec71da01336907748adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "469423e3_14fbf113",
