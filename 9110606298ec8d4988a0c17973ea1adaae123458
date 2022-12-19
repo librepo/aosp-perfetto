@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81a8fa8c_e06e0823",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-19T09:59:22Z",
+      "side": 1,
+      "message": "This is extremely crucial code and I don\u0027t agree that this is enough for tests. I think you should generate a test file with proper C++ as a result, verify it by hand and then automatically match as test in test suite. I don\u0027t know if there is any logic for this already but I really think what you are doing here is dangerous.",
+      "range": {
+        "startLine": 10,
+        "startChar": 52,
+        "endLine": 12,
+        "endChar": 62
+      },
+      "revId": "9110606298ec8d4988a0c17973ea1adaae123458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431d7303_3ebb3729",
+        "filename": "python/generators/trace_processor_table/serialize.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-19T09:59:22Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 28,
+        "startChar": 19,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "9110606298ec8d4988a0c17973ea1adaae123458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2181813b_ae4068ea",
+        "filename": "python/generators/trace_processor_table/serialize.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-19T09:59:22Z",
+      "side": 1,
+      "message": "I think `i` is not verbose enough. At least `id` or `idx` please.",
+      "range": {
+        "startLine": 30,
+        "startChar": 35,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "9110606298ec8d4988a0c17973ea1adaae123458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c3f9115_6a445075",
+        "filename": "python/generators/trace_processor_table/serialize.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-19T09:59:22Z",
+      "side": 1,
+      "message": "I think you should export indentation, maybe even to global variable",
+      "range": {
+        "startLine": 39,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 17
+      },
+      "revId": "9110606298ec8d4988a0c17973ea1adaae123458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa52a0be_88312171",
+        "filename": "python/generators/trace_processor_table/serialize.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-19T09:59:22Z",
+      "side": 1,
+      "message": "I know it might be a stretch and feel free to tell me I\u0027m wrong:\nI think all of those should have a comment giving an example of return.",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 32
+      },
+      "revId": "9110606298ec8d4988a0c17973ea1adaae123458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c2e3dae_21039d35",
+        "filename": "python/generators/trace_processor_table/serialize.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-19T09:59:22Z",
+      "side": 1,
+      "message": "I don\u0027t think this function adds clarity",
+      "range": {
+        "startLine": 90,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 19
+      },
+      "revId": "9110606298ec8d4988a0c17973ea1adaae123458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
