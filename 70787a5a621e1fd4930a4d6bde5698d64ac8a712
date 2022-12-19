@@ -39,6 +39,30 @@
       },
       "revId": "70787a5a621e1fd4930a4d6bde5698d64ac8a712",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d44d8685_7f9087cd",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-12-19T11:45:25Z",
+      "side": 1,
+      "message": "The same ftrace event can be in both the hardcoded categories in perfetto and the vendor categories.\n\nWith an std::set\u003cGroupAndName\u003e that includes EventErrorHandling as part of the lookup key, I could insert the same event twice.",
+      "parentUuid": "825770a7_fd3de16f",
+      "range": {
+        "startLine": 160,
+        "startChar": 11,
+        "endLine": 160,
+        "endChar": 23
+      },
+      "revId": "70787a5a621e1fd4930a4d6bde5698d64ac8a712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
