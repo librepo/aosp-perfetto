@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d82c42a5_4ccd6d3d",
+        "filename": "src/traced/probes/ftrace/vendor_tracepoints.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-12-19T11:45:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dde6858d_6dcc4ec4",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 1
+      },
+      "revId": "36699c0a76149cbb6faed5625b3dd7f52ac1d36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3856596_f9527fff",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-16T20:09:09Z",
       "side": 1,
       "message": "nit; i\u0027d move this inside the if, as you are not making use of this pos.\nImho it\u0027s more readable if I see:\n\n```if (name.find(\u0027/\u0027) !\u003d StringView::npos) {```",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 23
+      },
+      "revId": "36699c0a76149cbb6faed5625b3dd7f52ac1d36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c1685a_b9ff4d2a",
+        "filename": "src/traced/probes/ftrace/vendor_tracepoints.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-12-19T11:45:15Z",
+      "side": 1,
+      "message": "Good point, done",
+      "parentUuid": "e3856596_f9527fff",
       "range": {
         "startLine": 70,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f7a4825_d5a4c9c4",
+        "filename": "src/traced/probes/ftrace/vendor_tracepoints.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-12-19T11:45:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eb30e10_140bbd86",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 97,
+        "endChar": 68
+      },
+      "revId": "36699c0a76149cbb6faed5625b3dd7f52ac1d36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e76857ff_f10b8877",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-12-16T20:09:09Z",
       "side": 1,
       "message": "same thing here, can you add a comment showing how this file looks like? Makes code easier to reason about.",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 2
+      },
+      "revId": "36699c0a76149cbb6faed5625b3dd7f52ac1d36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71e259e3_301141a0",
+        "filename": "src/traced/probes/ftrace/vendor_tracepoints.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-12-19T11:45:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e76857ff_f10b8877",
       "range": {
         "startLine": 103,
         "startChar": 1,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "960be0ff_e2979e2b",
+        "filename": "src/traced/probes/ftrace/vendor_tracepoints.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-12-19T11:45:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b90c4754_3507046d",
+      "range": {
+        "startLine": 107,
+        "startChar": 19,
+        "endLine": 107,
+        "endChar": 26
+      },
+      "revId": "36699c0a76149cbb6faed5625b3dd7f52ac1d36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28257391_7b1e812e",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-12-16T20:09:09Z",
       "side": 1,
       "message": "see all these lines become one if you do:\n\n`for (base::StringSplitter lines(content, \u0027\\n\u0027); lines.Next();) {`",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 5
+      },
+      "revId": "36699c0a76149cbb6faed5625b3dd7f52ac1d36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a5d817_f38f51a6",
+        "filename": "src/traced/probes/ftrace/vendor_tracepoints.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-12-19T11:45:15Z",
+      "side": 1,
+      "message": "I\u0027m not a huge fan of the StringSplitter api because tt modifies the original string and it uses custom iterator semantics, but even I have to admit that in this case is the best tool for the job.\n\nDone, thanks!",
+      "parentUuid": "28257391_7b1e812e",
       "range": {
         "startLine": 106,
         "startChar": 1,
