@@ -36,14 +36,15 @@ class SpanJoinOperatorTableTest : public ::testing::Test {
   void PrepareValidStatement(const std::string& sql) {
     int size = static_cast<int>(sql.size());
     sqlite3_stmt* stmt;
-    ASSERT_EQ(sqlite3_prepare_v2(*db_, sql.c_str(), size, &stmt, nullptr),
-              SQLITE_OK);
+    const int rc = sqlite3_prepare_v2(*db_, sql.c_str(), size, &stmt, nullptr);
+    ASSERT_EQ(rc, SQLITE_OK) << "sqlite3_prepare_v2: " << sqlite3_errstr(rc);
     stmt_.reset(stmt);
   }
 
   void RunStatement(const std::string& sql) {
     PrepareValidStatement(sql);
-    ASSERT_EQ(sqlite3_step(stmt_.get()), SQLITE_DONE);
+    const int rc = sqlite3_step(stmt_.get());
+    ASSERT_EQ(rc, SQLITE_DONE) << "sqlite3_step: " << sqlite3_errstr(rc);
   }
 
   void AssertNextRow(const std::vector<int64_t> elements) {
