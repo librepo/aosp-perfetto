@@ -63,6 +63,30 @@
       },
       "revId": "70787a5a621e1fd4930a4d6bde5698d64ac8a712",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0894646a_1f0b030a",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2022-12-19T20:18:01Z",
+      "side": 1,
+      "message": "Discussed offline: I\u0027m instead only considering vendor categories that I can access at parsing time.",
+      "parentUuid": "d44d8685_7f9087cd",
+      "range": {
+        "startLine": 160,
+        "startChar": 11,
+        "endLine": 160,
+        "endChar": 23
+      },
+      "revId": "70787a5a621e1fd4930a4d6bde5698d64ac8a712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
