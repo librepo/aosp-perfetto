@@ -22,6 +22,30 @@
       },
       "revId": "fd15f7663a9ba1bc4a0579d87050eb864dba565c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83b5cb5d_b063acf2",
+        "filename": "include/perfetto/tracing/internal/data_source_internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2022-12-19T11:06:15Z",
+      "side": 1,
+      "message": "Can you elaborate why it is so? IIUC, clearing `valid_instances` will stop trace points from using this datasource. Why can\u0027t we do this early?",
+      "parentUuid": "3f8b968b_dc867e9c",
+      "range": {
+        "startLine": 169,
+        "startChar": 34,
+        "endLine": 169,
+        "endChar": 54
+      },
+      "revId": "fd15f7663a9ba1bc4a0579d87050eb864dba565c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
