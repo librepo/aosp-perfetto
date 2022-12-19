@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f8b968b_dc867e9c",
+        "filename": "include/perfetto/tracing/internal/data_source_internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-12-19T00:04:06Z",
+      "side": 1,
+      "message": "It probably doesn\u0027t make a difference in practice since this is for testing, but `valid_instances` should be updated after writing to `instances` instead of the other way around (and probably with `memory_order_seq_cst` for extra safety).",
+      "range": {
+        "startLine": 169,
+        "startChar": 34,
+        "endLine": 169,
+        "endChar": 54
+      },
+      "revId": "fd15f7663a9ba1bc4a0579d87050eb864dba565c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
