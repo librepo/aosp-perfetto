@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1cb6705a_869274d5",
+        "filename": "src/trace_processor/stdlib/common/slices.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-19T15:15:02Z",
+      "side": 1,
+      "message": "Technically you could do this:\n```\nSELECT CREATE_FUNCTION(\u0027THREAD_SLICES_TYPES()\u0027, \u0027STRING\u0027, \u0027\n    slice_id INT,\n    slice_name STRING,\n    ts LONG,\n    dur LONG,\n    slice_depth INT,\n    arg_set_id INT,\n    thread_track_id INT,\n    thread_track_name STRING,\n    utid INT,\n    thread_name STRING,\n    upid INT,\n    process_name STRING\n  \u0027);\n```\n\nNot sure we should do it: just a question to see what you thought 😊",
+      "parentUuid": "e7330442_1af18357",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 3
+      },
+      "revId": "17b6868107cdc9d36e04f746dfc5d9e85264da5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8102d8f_50d99588",
         "filename": "src/trace_processor/stdlib/common/slices.sql",
         "patchSetId": 5
