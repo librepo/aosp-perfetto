@@ -281,6 +281,30 @@
       },
       "revId": "36699c0a76149cbb6faed5625b3dd7f52ac1d36f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4312d46_2e55a178",
+        "filename": "src/traced/probes/ftrace/vendor_tracepoints.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2022-12-19T16:05:18Z",
+      "side": 1,
+      "message": "I know but that\u0027s based on the observation that:\n\n1) Most times we don\u0027t care about the original buffer because we just iterate line-by-line\n\n2) The neat thing is that avoids doing any extra allocations",
+      "parentUuid": "b0a5d817_f38f51a6",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 5
+      },
+      "revId": "36699c0a76149cbb6faed5625b3dd7f52ac1d36f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
