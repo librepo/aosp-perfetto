@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61a8ce79_98f464e4",
+        "filename": "python/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-20T18:47:37Z",
+      "side": 1,
+      "message": "This should *not* live inside the perfetto folder. The Perfetto folder only contains stuff we publically expose as end user artefacts. This should probably live inside `generators/stdlib_docs` or similar.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "014adcab548d1c9bd2a107347697cc9395fd2cfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b68616e_5a14dd32",
+        "filename": "python/perfetto/stdlib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-20T18:47:37Z",
+      "side": 1,
+      "message": "I would split this ideally into multiple files. There\u0027s too much code here to put everything in one file.",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "014adcab548d1c9bd2a107347697cc9395fd2cfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e49f51_1f1c4d44",
+        "filename": "python/perfetto/stdlib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-20T18:47:37Z",
+      "side": 1,
+      "message": "Please make this a class. Also add a docstring for this public function.",
+      "range": {
+        "startLine": 636,
+        "startChar": 47,
+        "endLine": 636,
+        "endChar": 76
+      },
+      "revId": "014adcab548d1c9bd2a107347697cc9395fd2cfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
