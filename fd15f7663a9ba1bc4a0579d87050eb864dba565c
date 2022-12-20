@@ -46,6 +46,30 @@
       },
       "revId": "fd15f7663a9ba1bc4a0579d87050eb864dba565c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4041bcee_fd51c4c5",
+        "filename": "include/perfetto/tracing/internal/data_source_internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-12-20T00:36:36Z",
+      "side": 1,
+      "message": "In this case, it would mainly be for consistency: `valid_instances` is \"protecting\" `instances`, so they should always be updated in-order so that readers see a consistent state. For example, in the data source setup flow we first update `instances` and only then `valid_instances`, so readers will never see `valid_instances` set but `instances` not.\n\nBut since what we\u0027re doing here isn\u0027t really safe to begin with (since we\u0027re not holding the internal state lock), it doesn\u0027t actually make a difference which way the fields are updated.",
+      "parentUuid": "83b5cb5d_b063acf2",
+      "range": {
+        "startLine": 169,
+        "startChar": 34,
+        "endLine": 169,
+        "endChar": 54
+      },
+      "revId": "fd15f7663a9ba1bc4a0579d87050eb864dba565c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
