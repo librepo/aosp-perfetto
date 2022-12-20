@@ -63,10 +63,12 @@ void ProtoContentAnalyzer::ProcessImpl(util::SizeProfileComputer* computer,
   for (auto sample = computer->GetNext(); sample.has_value();
        sample = computer->GetNext()) {
     auto* value = map.Find(computer->GetPath());
-    if (value)
-      *value += *sample;
-    else
-      map.Insert(computer->GetPath(), *sample);
+    if (value) {
+      value->size += *sample;
+      ++value->count;
+    } else {
+      map.Insert(computer->GetPath(), Sample{*sample, 1});
+    }
   }
 }
 
@@ -125,7 +127,8 @@ void ProtoContentAnalyzer::NotifyEndOfFile() {
       content_row.path =
           context_->storage->InternString(base::StringView(path_string));
       content_row.path_id = *previous_path_id;
-      content_row.total_size = static_cast<int64_t>(sample.value());
+      content_row.size = static_cast<int64_t>(sample.value().size);
+      content_row.count = static_cast<int64_t>(sample.value().count);
       auto content_id =
           context_->storage->mutable_experimental_proto_content_table()->Insert(
               content_row);
