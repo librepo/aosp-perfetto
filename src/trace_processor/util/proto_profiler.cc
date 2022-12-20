@@ -153,12 +153,12 @@ base::Optional<size_t> SizeProfileComputer::GetNext() {
       const ProtoDescriptor* descriptor = &pool_->descriptors()[*message_idx];
       field_path_.emplace_back(field.id(), field_descriptor, *message_idx,
                                descriptor);
-      if (!ignore_message_types_.count(*message_idx)) {
-        state_stack_.push_back(
-            State{descriptor, std::move(decoder), field.size(), 0U});
-        return GetNext();
-      }
-      return field_size;
+      // if (!ignore_message_types_.count(*message_idx)) {
+      state_stack_.push_back(
+          State{descriptor, std::move(decoder), field.size(), 0U});
+      return GetNext();
+      //}
+      // return field.size();
     } else {
       field_path_.emplace_back(field.id(), field_descriptor,
                                field_descriptor->type(), nullptr);

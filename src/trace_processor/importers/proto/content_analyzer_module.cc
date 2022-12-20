@@ -16,10 +16,13 @@
 
 #include "src/trace_processor/importers/proto/content_analyzer_module.h"
 
+#include "protos/perfetto/trace/trace_packet.pbzero.h"
 #include "src/trace_processor/importers/proto/content_analyzer.h"
 
 namespace perfetto {
 namespace trace_processor {
+
+using perfetto::protos::pbzero::TracePacket;
 
 ContentAnalyzerModule::ContentAnalyzerModule(TraceProcessorContext* context)
     : context_(context) {
@@ -31,7 +34,9 @@ ModuleResult ContentAnalyzerModule::TokenizePacket(
     TraceBlobView* packet,
     int64_t /*packet_timestamp*/,
     PacketSequenceState*,
-    uint32_t /*field_id*/) {
+    uint32_t field_id) {
+  if (field_id == TracePacket::kTrackEventFieldNumber)
+    return ModuleResult::Ignored();
   static_cast<ProtoContentAnalyzer*>(context_->content_analyzer.get())
       ->ProcessPacket(*packet);
   return ModuleResult::Ignored();
