@@ -53,6 +53,8 @@ source_set("full") {
     "virtio_gpu_tracker.h",
     "virtio_video_tracker.cc",
     "virtio_video_tracker.h",
+    "mali_gpu_event_tracker.h",
+    "mali_gpu_event_tracker.cc",
   ]
   deps = [
     ":ftrace_descriptors",
