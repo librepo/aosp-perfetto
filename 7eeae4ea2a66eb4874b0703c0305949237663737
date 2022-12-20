@@ -182,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b278d118_d85c6829",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-12-20T17:18:40Z",
+      "side": 1,
+      "message": "I have separated out the code for choreographer, to make things clearer overall.",
+      "parentUuid": "81fa2523_8944eb24",
+      "range": {
+        "startLine": 71,
+        "startChar": 18,
+        "endLine": 71,
+        "endChar": 34
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e302a6af_9b69a30d",
@@ -382,6 +406,30 @@
       "writtenOn": "2022-12-14T15:21:51Z",
       "side": 1,
       "message": "nit: GET_ROOT_JAVA_SLICES or SELECT_ROOT_JAVA_SLICES (as it\u0027s a function, which should generally be a verb).",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "955289a5_b069e72a",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-12-20T17:18:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0df18a60_c375c970",
       "range": {
         "startLine": 46,
         "startChar": 3,
@@ -603,6 +651,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ca1b42_cbb0ce79",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-12-20T17:18:40Z",
+      "side": 1,
+      "message": "The main issue with this is that child slices are not necessarily descendants in long task tracking due to the new track.",
+      "parentUuid": "74a4d830_1f6a4240",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 0
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69bc159c_3a3b7454",
@@ -626,6 +698,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "680b8655_517242ab",
+        "filename": "test/trace_processor/chrome/chrome_long_tasks_delaying_input_processing_test.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-12-20T17:18:40Z",
+      "side": 1,
+      "message": "I uploaded a new trace, that includes both the long-task scenario events, and the top-level/Java/etc. events used in the RandomScrollPool scenario. This test now checks that the long-task scenario produces the correct results.\n\nSince there is a lot of reuse of logic (and view/table names), I opted to create a second test on the exact same trace, but running the original metric on it. The output is expected to be exactly the same as running the long tasks version of the metric).\n\nThe only difference will be the slice id and duration ms, since these technically will be recorded at slightly different times (e.g. long tasks will track the pending_task queue time field, while toplevel will track a slightly delayed time from the TaskAnnotator).\n\nAdded a comment to both tests so it\u0027s clear that they test for the same thing, since it\u0027s not just in one test file.",
+      "parentUuid": "69bc159c_3a3b7454",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 41
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03b82f00_285397d6",
@@ -639,6 +735,30 @@
       "writtenOn": "2022-12-14T14:55:11Z",
       "side": 1,
       "message": "Might want to test more than a single slice, also slice_id is not a stable id and can change between versions so should not be used in diff tests, perhaps use ts or slice name to select a set slices to compare.",
+      "range": {
+        "startLine": 23,
+        "startChar": 17,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "7eeae4ea2a66eb4874b0703c0305949237663737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da8dfd1c_ad234c08",
+        "filename": "test/trace_processor/chrome/chrome_long_tasks_delaying_input_processing_test.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-12-20T17:18:40Z",
+      "side": 1,
+      "message": "Done. Test now reflects the data from a new trace, where InterestingTask slices for LongTask tracking are no longer parents of latencyInfo.",
+      "parentUuid": "03b82f00_285397d6",
       "range": {
         "startLine": 23,
         "startChar": 17,
