@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0200bbb_3b680c19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-21T15:35:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81a8fa8c_e06e0823",
+      "range": {
+        "startLine": 10,
+        "startChar": 52,
+        "endLine": 12,
+        "endChar": 62
+      },
+      "revId": "9110606298ec8d4988a0c17973ea1adaae123458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "431d7303_3ebb3729",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9698a5b_48716870",
+        "filename": "python/generators/trace_processor_table/serialize.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-21T15:35:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "431d7303_3ebb3729",
+      "range": {
+        "startLine": 28,
+        "startChar": 19,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "9110606298ec8d4988a0c17973ea1adaae123458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2181813b_ae4068ea",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-12-19T09:59:22Z",
       "side": 1,
       "message": "I think `i` is not verbose enough. At least `id` or `idx` please.",
+      "range": {
+        "startLine": 30,
+        "startChar": 35,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "9110606298ec8d4988a0c17973ea1adaae123458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4271ebe8_60f51a5b",
+        "filename": "python/generators/trace_processor_table/serialize.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-21T15:35:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2181813b_ae4068ea",
       "range": {
         "startLine": 30,
         "startChar": 35,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "405e8ccf_8e42f12c",
+        "filename": "python/generators/trace_processor_table/serialize.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-21T15:35:02Z",
+      "side": 1,
+      "message": "The problem is that it\u0027s not consistent. It really depends on the context the function is being called in.\n\nTheoretically, we could deal with the indentation on the outer level but that requires a non-trivial amount of machinery so I didn\u0027t go there.\n\nI think it\u0027s fine as is for now.",
+      "parentUuid": "0c3f9115_6a445075",
+      "range": {
+        "startLine": 39,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 17
+      },
+      "revId": "9110606298ec8d4988a0c17973ea1adaae123458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa52a0be_88312171",
         "filename": "python/generators/trace_processor_table/serialize.py",
         "patchSetId": 4
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2a5ba07_ab89d38c",
+        "filename": "python/generators/trace_processor_table/serialize.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-21T15:35:02Z",
+      "side": 1,
+      "message": "Eh yes you\u0027re right it would certainly make reading this code easier. OTOH, it also is very brittle: I did something very similar in macro tables and found the comments bit-rotted very quicky. I\u0027d prefer to keep as is for now.",
+      "parentUuid": "fa52a0be_88312171",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 32
+      },
+      "revId": "9110606298ec8d4988a0c17973ea1adaae123458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c2e3dae_21039d35",
         "filename": "python/generators/trace_processor_table/serialize.py",
         "patchSetId": 4
@@ -129,6 +249,30 @@
       "writtenOn": "2022-12-19T09:59:22Z",
       "side": 1,
       "message": "I don\u0027t think this function adds clarity",
+      "range": {
+        "startLine": 90,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 19
+      },
+      "revId": "9110606298ec8d4988a0c17973ea1adaae123458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd8de6c_7a48a919",
+        "filename": "python/generators/trace_processor_table/serialize.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-21T15:35:02Z",
+      "side": 1,
+      "message": "Not sure I understand. This has to continue being a function because otherwise we cannot pass it to foreach_col",
+      "parentUuid": "0c2e3dae_21039d35",
       "range": {
         "startLine": 90,
         "startChar": 6,
