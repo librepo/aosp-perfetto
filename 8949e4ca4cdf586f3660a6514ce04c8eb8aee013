@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ed22f2_7c582f4c",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-12-21T15:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76d06222_f99b0dc7",
+      "range": {
+        "startLine": 40,
+        "startChar": 9,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "8949e4ca4cdf586f3660a6514ce04c8eb8aee013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba08db45_345145e0",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-21T12:55:56Z",
       "side": 1,
       "message": "If we aren\u0027t filtering to mojo perhaps this should just be long_tasks_extracted_slices?\n\nAlso should this be called SELECT_MOJO_SLICES if it doesn\u0027t filter to MOJO slices?\n\nPerhaps PROCESS_LONG_TASK_SLICES?",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "8949e4ca4cdf586f3660a6514ce04c8eb8aee013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e06bac_17752486",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-12-21T15:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba08db45_345145e0",
       "range": {
         "startLine": 47,
         "startChar": 13,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a350d2c_39e2b53e",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-12-21T15:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48b4969e_dc596e5b",
+      "range": {
+        "startLine": 132,
+        "startChar": 73,
+        "endLine": 133,
+        "endChar": 15
+      },
+      "revId": "8949e4ca4cdf586f3660a6514ce04c8eb8aee013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4613d4c8_a0e8557f",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-12-21T12:55:56Z",
       "side": 1,
       "message": "Its weird here to run the whole long_tasks metric just to get SELECT_MOJO_SLICES perhaps move this into jank_utilities.sql?",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "8949e4ca4cdf586f3660a6514ce04c8eb8aee013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ab7cdd_1c2460c2",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks_delaying_input_processing.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-12-21T15:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4613d4c8_a0e8557f",
       "range": {
         "startLine": 21,
         "startChar": 10,
