@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d54982_b5683069",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-21T14:04:48Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "2cdfceadbb04e51e06b2dc9a1e1e9bd3c5cfda3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3f69d09_aa50ac85",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-12-17T17:49:21Z",
       "side": 1,
       "message": "I need some comments in this function. Also, what is this function doing?",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 14
+      },
+      "revId": "2cdfceadbb04e51e06b2dc9a1e1e9bd3c5cfda3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a5aafd_b1a2401c",
+        "filename": "tools/gen_tp_table_docs.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-21T14:04:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3f69d09_aa50ac85",
       "range": {
         "startLine": 36,
         "startChar": 4,
@@ -64,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6424df86_6e05449e",
+        "filename": "tools/gen_tp_table_docs.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-21T14:04:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "110a191e_0ce2f84d",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "2cdfceadbb04e51e06b2dc9a1e1e9bd3c5cfda3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f382f8a7_2a0180e8",
@@ -77,6 +142,30 @@
       "writtenOn": "2022-12-17T17:49:21Z",
       "side": 1,
       "message": "Doesn\u0027t need a list here",
+      "range": {
+        "startLine": 85,
+        "startChar": 11,
+        "endLine": 85,
+        "endChar": 77
+      },
+      "revId": "2cdfceadbb04e51e06b2dc9a1e1e9bd3c5cfda3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f5a8d9_562d9252",
+        "filename": "tools/gen_tp_table_docs.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-21T14:04:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f382f8a7_2a0180e8",
       "range": {
         "startLine": 85,
         "startChar": 11,
