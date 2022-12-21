@@ -1,0 +1,5 @@
+
+"full_name","duration_ms","slice_id"
+"SingleThreadProxy::BeginMainFrame(java_views=)",4.335000,20161
+"viz.mojom.InputTargetClient  (hash=1835611593)",7.510000,55959
+"blink.mojom.LocalFrameHost  (hash=3124232810)",7.680000,94484
