@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76d06222_f99b0dc7",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-21T12:55:56Z",
+      "side": 1,
+      "message": "Should this be a glob? It appears to always be used as an equality.",
+      "range": {
+        "startLine": 40,
+        "startChar": 9,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "8949e4ca4cdf586f3660a6514ce04c8eb8aee013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba08db45_345145e0",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-21T12:55:56Z",
+      "side": 1,
+      "message": "If we aren\u0027t filtering to mojo perhaps this should just be long_tasks_extracted_slices?\n\nAlso should this be called SELECT_MOJO_SLICES if it doesn\u0027t filter to MOJO slices?\n\nPerhaps PROCESS_LONG_TASK_SLICES?",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "8949e4ca4cdf586f3660a6514ce04c8eb8aee013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48b4969e_dc596e5b",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-21T12:55:56Z",
+      "side": 1,
+      "message": "Same track as what? LongTaskTracker?",
+      "range": {
+        "startLine": 132,
+        "startChar": 73,
+        "endLine": 133,
+        "endChar": 15
+      },
+      "revId": "8949e4ca4cdf586f3660a6514ce04c8eb8aee013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4613d4c8_a0e8557f",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks_delaying_input_processing.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-21T12:55:56Z",
+      "side": 1,
+      "message": "Its weird here to run the whole long_tasks metric just to get SELECT_MOJO_SLICES perhaps move this into jank_utilities.sql?",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "8949e4ca4cdf586f3660a6514ce04c8eb8aee013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44cb736b_9aa54c8a",
+        "filename": "test/trace_processor/chrome/long_task_tracking_trace_chrome_long_tasks_delaying_input_processing_compare_default_test.out",
+        "patchSetId": 17
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-21T12:55:56Z",
+      "side": 1,
+      "message": "This is a very small trace, good for this one off verification, but should we have a larger trace with many long tasks and then just select them all and compare them all to see more variety?",
+      "range": {
+        "startLine": 3,
+        "startChar": 3,
+        "endLine": 5,
+        "endChar": 62
+      },
+      "revId": "8949e4ca4cdf586f3660a6514ce04c8eb8aee013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9187528_939b3c12",
+        "filename": "test/trace_processor/chrome/long_task_tracking_trace_chrome_long_tasks_delaying_input_processing_test.out",
+        "patchSetId": 17
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-21T12:55:56Z",
+      "side": 1,
+      "message": "this \"reply\" isn\u0027t in the default?",
+      "range": {
+        "startLine": 4,
+        "startChar": 29,
+        "endLine": 4,
+        "endChar": 34
+      },
+      "revId": "8949e4ca4cdf586f3660a6514ce04c8eb8aee013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "423be235_7526f6a4",
+        "filename": "test/trace_processor/chrome/long_task_tracking_trace_chrome_long_tasks_delaying_input_processing_test.out",
+        "patchSetId": 17
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-21T12:55:56Z",
+      "side": 1,
+      "message": "This message isn\u0027t in the default?",
+      "range": {
+        "startLine": 5,
+        "startChar": 28,
+        "endLine": 5,
+        "endChar": 35
+      },
+      "revId": "8949e4ca4cdf586f3660a6514ce04c8eb8aee013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
