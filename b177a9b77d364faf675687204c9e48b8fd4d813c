@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "822444eb_bb19fed1",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2022-12-21T14:50:16Z",
+      "side": 1,
+      "message": "Do we have a diff test for this?\n\nBasically concerned like [last time](https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2361941/comment/06c4b5be_1f411a18/) if we don\u0027t have a test for this.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 77
+      },
+      "revId": "b177a9b77d364faf675687204c9e48b8fd4d813c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
