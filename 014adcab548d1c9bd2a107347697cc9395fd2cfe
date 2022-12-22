@@ -140,6 +140,30 @@
       },
       "revId": "014adcab548d1c9bd2a107347697cc9395fd2cfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0a3e5c7_3086f1f9",
+        "filename": "python/perfetto/stdlib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-22T14:28:36Z",
+      "side": 1,
+      "message": "Let\u0027s leave it for now. I wrote something long to explain but it doesn\u0027t really apply in this case because you\u0027re returning errors. Still please do add a docstring to explain what this function is doing as this is your \"public\" function acting as a entrypoint to the rest of all the above code.",
+      "parentUuid": "f014de1c_e5a188b9",
+      "range": {
+        "startLine": 636,
+        "startChar": 47,
+        "endLine": 636,
+        "endChar": 76
+      },
+      "revId": "014adcab548d1c9bd2a107347697cc9395fd2cfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef477952_e48fbe8f",
+        "filename": "python/generators/stdlib_docs/stdlib.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-22T14:28:36Z",
+      "side": 1,
+      "message": "This is still one giant file. I feel it would be best split into 2/3 files now you have your own folder.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "fdbd28430be15c9fb7ac6f9f5fd996ca7243e1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
