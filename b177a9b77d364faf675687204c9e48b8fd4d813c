@@ -22,6 +22,30 @@
       },
       "revId": "b177a9b77d364faf675687204c9e48b8fd4d813c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892bb8cf_79c75892",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2022-12-22T10:27:34Z",
+      "side": 1,
+      "message": "The question here is would we rather have it in Java or or toplevel, Choreographer is linked to Java more than toplevel?",
+      "parentUuid": "822444eb_bb19fed1",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 77
+      },
+      "revId": "b177a9b77d364faf675687204c9e48b8fd4d813c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
