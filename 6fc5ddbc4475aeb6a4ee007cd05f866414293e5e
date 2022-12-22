@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39edc119_8775ac9a",
+        "filename": "python/generators/trace_processor_table/public.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-22T09:19:07Z",
+      "side": 1,
+      "message": "I still don\u0027t know what group is, you didn\u0027t specify the grouping.",
+      "range": {
+        "startLine": 90,
+        "startChar": 11,
+        "endLine": 90,
+        "endChar": 53
+      },
+      "revId": "6fc5ddbc4475aeb6a4ee007cd05f866414293e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9111401f_c78e4aa5",
+        "filename": "python/generators/trace_processor_table/public.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-22T09:19:07Z",
+      "side": 1,
+      "message": "Can you make this sentence cleaner?",
+      "range": {
+        "startLine": 176,
+        "startChar": 5,
+        "endLine": 176,
+        "endChar": 48
+      },
+      "revId": "6fc5ddbc4475aeb6a4ee007cd05f866414293e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f5c6404_0a7cba12",
+        "filename": "src/trace_processor/tables/metadata_tables.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2022-12-22T09:19:07Z",
+      "side": 1,
+      "message": "Have we thought about the inconsistency between stdlib docs and table docs in terms of typing? Shouldn\u0027t we do sth about it?",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "6fc5ddbc4475aeb6a4ee007cd05f866414293e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
