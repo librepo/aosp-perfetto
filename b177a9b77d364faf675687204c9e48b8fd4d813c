@@ -46,6 +46,30 @@
       },
       "revId": "b177a9b77d364faf675687204c9e48b8fd4d813c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8594bddd_4864567b",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-12-22T12:18:15Z",
+      "side": 1,
+      "message": "Choreographer was only recorded with toplevel before, though, even if it was coming from Java.\n\nI\u0027ve got a test patch uploaded [here](https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2367848) currently as a WIP. \n\nPer offline discussion, I will submit this patch with the LGTM so as to be able to backfill quickly, and submit the test in a subsequent upload.",
+      "parentUuid": "892bb8cf_79c75892",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 77
+      },
+      "revId": "b177a9b77d364faf675687204c9e48b8fd4d813c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
