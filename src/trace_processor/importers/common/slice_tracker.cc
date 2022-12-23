@@ -217,14 +217,20 @@ base::Optional<SliceId> SliceTracker::CompleteSlice(
   prev_timestamp_ = timestamp;
 
   auto it = stacks_.Find(track_id);
-  if (!it)
+  if (!it) {
+    tables::LooseEndsTable::Row row(timestamp, track_id);
+    context_->storage->mutable_loose_ends_table()->Insert(row);
     return base::nullopt;
+  }
 
   TrackInfo& track_info = *it;
   SlicesStack& stack = track_info.slice_stack;
   MaybeCloseStack(timestamp, stack, track_id);
-  if (stack.empty())
+  if (stack.empty()) {
+    tables::LooseEndsTable::Row row(timestamp, track_id);
+    context_->storage->mutable_loose_ends_table()->Insert(row);
     return base::nullopt;
+  }
 
   auto* slices = context_->storage->mutable_slice_table();
   base::Optional<uint32_t> stack_idx = finder(stack);
