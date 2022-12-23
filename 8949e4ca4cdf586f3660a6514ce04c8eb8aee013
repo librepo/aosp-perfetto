@@ -212,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12e6e972_03eb31fb",
+        "filename": "test/trace_processor/chrome/long_task_tracking_trace_chrome_long_tasks_delaying_input_processing_compare_default_test.out",
+        "patchSetId": 17
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-12-23T15:10:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44cb736b_9aa54c8a",
+      "range": {
+        "startLine": 3,
+        "startChar": 3,
+        "endLine": 5,
+        "endChar": 62
+      },
+      "revId": "8949e4ca4cdf586f3660a6514ce04c8eb8aee013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9187528_939b3c12",
@@ -235,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd8419c_298d646d",
+        "filename": "test/trace_processor/chrome/long_task_tracking_trace_chrome_long_tasks_delaying_input_processing_test.out",
+        "patchSetId": 17
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-12-23T15:10:43Z",
+      "side": 1,
+      "message": "This was due to building with mojo enabled; without this, \"reply\" and \"message\" are included in the slice name.",
+      "parentUuid": "e9187528_939b3c12",
+      "range": {
+        "startLine": 4,
+        "startChar": 29,
+        "endLine": 4,
+        "endChar": 34
+      },
+      "revId": "8949e4ca4cdf586f3660a6514ce04c8eb8aee013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "423be235_7526f6a4",
@@ -248,6 +296,30 @@
       "writtenOn": "2022-12-21T12:55:56Z",
       "side": 1,
       "message": "This message isn\u0027t in the default?",
+      "range": {
+        "startLine": 5,
+        "startChar": 28,
+        "endLine": 5,
+        "endChar": 35
+      },
+      "revId": "8949e4ca4cdf586f3660a6514ce04c8eb8aee013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f30b483f_d74a6bfb",
+        "filename": "test/trace_processor/chrome/long_task_tracking_trace_chrome_long_tasks_delaying_input_processing_test.out",
+        "patchSetId": 17
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2022-12-23T15:10:43Z",
+      "side": 1,
+      "message": "for the same reason as \"reply\"",
+      "parentUuid": "423be235_7526f6a4",
       "range": {
         "startLine": 5,
         "startChar": 28,
