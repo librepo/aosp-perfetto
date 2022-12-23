@@ -161,6 +161,7 @@ class PerfettoCmd : public Consumer {
   // How long we expect to trace for or 0 if the trace is indefinite.
   uint32_t expected_duration_ms_ = 0;
   bool trace_data_timeout_armed_ = false;
+  bool ctrl_c_handler_installed_ = false;
 };
 
 }  // namespace perfetto
