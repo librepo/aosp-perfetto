@@ -22,6 +22,30 @@
       },
       "revId": "92becdb3a4e1a12d702e076043a0211a554755e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb7de341_e5e4515b",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1687091
+      },
+      "writtenOn": "2022-12-27T22:43:14Z",
+      "side": 1,
+      "message": "Changed to a new tracker file for mali. The tests pass.",
+      "parentUuid": "e181d656_67719420",
+      "range": {
+        "startLine": 1006,
+        "startChar": 7,
+        "endLine": 1018,
+        "endChar": 7
+      },
+      "revId": "92becdb3a4e1a12d702e076043a0211a554755e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
