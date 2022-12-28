@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97d77aab_73380775",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-28T01:02:46Z",
+      "side": 1,
+      "message": "This should be a field initializer like it is in every other parser/tracker.",
+      "range": {
+        "startLine": 22,
+        "startChar": 67,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "17364752db4adddfcbc7c7ff4c66c158cb66d631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b91acda4_b326de2e",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-28T01:02:46Z",
+      "side": 1,
+      "message": "ParseMaliGpuEvent",
+      "range": {
+        "startLine": 26,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "17364752db4adddfcbc7c7ff4c66c158cb66d631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16afde79_503d2cbe",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-28T01:02:46Z",
+      "side": 1,
+      "message": "I\u0027m reasonably certain you\u0027ve not run `git cl format` on this file given this is not our codestyle. Please do so.",
+      "range": {
+        "startLine": 29,
+        "startChar": 36,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "17364752db4adddfcbc7c7ff4c66c158cb66d631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85fd82a4_ca93aba0",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-28T01:02:46Z",
+      "side": 1,
+      "message": "Given you do this for every mali event, why not extract this to ParseMaliGpuEvents",
+      "range": {
+        "startLine": 97,
+        "startChar": 86,
+        "endLine": 99,
+        "endChar": 70
+      },
+      "revId": "17364752db4adddfcbc7c7ff4c66c158cb66d631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
