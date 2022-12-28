@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba8f9c3_68f3cdb1",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1687091
+      },
+      "writtenOn": "2022-12-28T01:23:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97d77aab_73380775",
+      "range": {
+        "startLine": 22,
+        "startChar": 67,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "17364752db4adddfcbc7c7ff4c66c158cb66d631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b91acda4_b326de2e",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-28T01:02:46Z",
       "side": 1,
       "message": "ParseMaliGpuEvent",
+      "range": {
+        "startLine": 26,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "17364752db4adddfcbc7c7ff4c66c158cb66d631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5eee04_472b78f2",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1687091
+      },
+      "writtenOn": "2022-12-28T01:23:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b91acda4_b326de2e",
       "range": {
         "startLine": 26,
         "startChar": 26,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa2df7c4_1d4d0f36",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1687091
+      },
+      "writtenOn": "2022-12-28T01:23:38Z",
+      "side": 1,
+      "message": "I have installed depot_tools and ran git cl format. Is this the format we\u0027re expecting?\n\nI\u0027ve been running git clang-format till yet.",
+      "parentUuid": "16afde79_503d2cbe",
+      "range": {
+        "startLine": 29,
+        "startChar": 36,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "17364752db4adddfcbc7c7ff4c66c158cb66d631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85fd82a4_ca93aba0",
         "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
         "patchSetId": 3
@@ -83,6 +155,30 @@
       "writtenOn": "2022-12-28T01:02:46Z",
       "side": 1,
       "message": "Given you do this for every mali event, why not extract this to ParseMaliGpuEvents",
+      "range": {
+        "startLine": 97,
+        "startChar": 86,
+        "endLine": 99,
+        "endChar": 70
+      },
+      "revId": "17364752db4adddfcbc7c7ff4c66c158cb66d631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02906cf0_ad037e1f",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1687091
+      },
+      "writtenOn": "2022-12-28T01:23:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85fd82a4_ca93aba0",
       "range": {
         "startLine": 97,
         "startChar": 86,
