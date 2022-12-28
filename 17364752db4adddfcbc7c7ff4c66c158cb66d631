@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc160fb4_e3dee763",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2022-12-28T11:42:24Z",
+      "side": 1,
+      "message": "This looks correct now.",
+      "parentUuid": "fa2df7c4_1d4d0f36",
+      "range": {
+        "startLine": 29,
+        "startChar": 36,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "17364752db4adddfcbc7c7ff4c66c158cb66d631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85fd82a4_ca93aba0",
