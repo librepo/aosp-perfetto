@@ -155,6 +155,11 @@ class PERFETTO_EXPORT_COMPONENT SharedMemoryArbiter {
   // and this method should always be called.
   virtual void SetDirectSMBPatchingSupportedByService() = 0;
 
+  // This is called for transports that don't support shmem (e.g. vsock). If
+  // enabled, the SharedMemoryArbiter will copy the chunk data into the protobuf
+  // message.
+  virtual void EnableSendChunkData() = 0;
+
   // Forces an immediate commit of the completed packets, without waiting for
   // the next task or for a batching period to end. Should only be called while
   // bound.

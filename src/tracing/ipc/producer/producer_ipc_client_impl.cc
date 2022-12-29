@@ -22,6 +22,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/task_runner.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/version.h"
 #include "perfetto/ext/ipc/client.h"
 #include "perfetto/ext/tracing/core/commit_data_request.h"
@@ -31,6 +32,7 @@
 #include "perfetto/tracing/core/data_source_config.h"
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "perfetto/tracing/core/trace_config.h"
+#include "src/tracing/test/test_shared_memory.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include "src/tracing/ipc/shared_memory_windows.h"
@@ -119,6 +121,11 @@ ProducerIPCClientImpl::ProducerIPCClientImpl(
     // layout. The protocol doesn't allow the service to change the size and
     // layout when the SMB is provided by the producer.
     shared_buffer_page_size_kb_ = shared_memory_page_size_hint_bytes_ / 1024;
+  }
+  if (conn_args.socket_name &&
+      base::StartsWith(conn_args.socket_name, "vsock://")) {
+    PERFETTO_CHECK(!shared_memory_);
+    is_shmem_supported_ = false;
   }
 
   ipc_channel_->BindService(producer_port_->GetWeakPtr());
@@ -322,18 +329,28 @@ void ProducerIPCClientImpl::OnServiceRequest(
       ipc_shared_memory =
           PosixSharedMemory::AttachToFd(std::move(shmem_fd),
                                         /*require_seals_if_supported=*/false);
+    } else {
+      // The socket (e.g. vsock) can't send a FD. Create unshared memory.
+      PERFETTO_CHECK(!is_shmem_supported_);
     }
 #endif
-    if (ipc_shared_memory) {
+    if (ipc_shared_memory || !is_shmem_supported_) {
       // This is the nominal case used in most configurations, where the service
       // provides the SMB.
       PERFETTO_CHECK(!is_shmem_provided_by_producer_ && !shared_memory_);
-      shared_memory_ = std::move(ipc_shared_memory);
       shared_buffer_page_size_kb_ =
           cmd.setup_tracing().shared_buffer_page_size_kb();
+      if (!is_shmem_supported_) {
+        ipc_shared_memory = PosixSharedMemory::Create(
+            128 * 1024);  // FIXME this is the default in tracing service impl.
+                          // Need to find a way to set it correctly.
+      }
+      shared_memory_ = std::move(ipc_shared_memory);
       shared_memory_arbiter_ = SharedMemoryArbiter::CreateInstance(
           shared_memory_.get(), shared_buffer_page_size_kb_ * 1024, this,
           task_runner_);
+      if (!is_shmem_supported_)
+        shared_memory_arbiter_->EnableSendChunkData();
       if (direct_smb_patching_supported_)
         shared_memory_arbiter_->SetDirectSMBPatchingSupportedByService();
     } else {
