@@ -24,6 +24,7 @@
 #include <string.h>
 
 #include <cinttypes>
+#include <limits>
 #include <regex>
 #include <unordered_set>
 
@@ -4085,8 +4086,17 @@ void TracingServiceImpl::ProducerEndpointImpl::CommitData(
     if (page_idx >= shmem_abi_.num_pages())
       continue;  // A buggy or malicious producer.
 
-    SharedMemoryABI::Chunk chunk =
-        shmem_abi_.TryAcquireChunkForReading(page_idx, entry.chunk());
+    SharedMemoryABI::Chunk chunk;
+    if (entry.has_data()) {
+      // Chunk data is passed over the wire.
+      std::string& data = const_cast<std::string&>(entry.data());
+      PERFETTO_CHECK(data.size() <= std::numeric_limits<uint16_t>::max());
+      chunk = shmem_abi_.GetChunkFromSerializedData(
+          reinterpret_cast<uint8_t*>(data.data()),
+          static_cast<uint16_t>(entry.data().size()),
+          static_cast<uint8_t>(entry.chunk()));
+    } else
+      chunk = shmem_abi_.TryAcquireChunkForReading(page_idx, entry.chunk());
     if (!chunk.is_valid()) {
       PERFETTO_DLOG("Asked to move chunk %d:%d, but it's not complete",
                     entry.page(), entry.chunk());
@@ -4106,13 +4116,26 @@ void TracingServiceImpl::ProducerEndpointImpl::CommitData(
     uint16_t num_fragments = packets.count;
     uint8_t chunk_flags = packets.flags;
 
+    // if (entry.has_data()) {
+    //   PERFETTO_LOG("Received chunk size=%lu over the wire",
+    //   entry.data().size());
+    //   // Producer sends chunk data over the wire (slow path).
+    //   service_->CopyProducerPageIntoLogBuffer(
+    //       id_, uid_, pid_, writer_id, chunk_id, buffer_id, num_fragments,
+    //       chunk_flags,
+    //       /*chunk_complete=*/true,
+    //       reinterpret_cast<const uint8_t*>(entry.data().data()),
+    //       entry.data().size());
+    // } else
     service_->CopyProducerPageIntoLogBuffer(
         id_, uid_, pid_, writer_id, chunk_id, buffer_id, num_fragments,
         chunk_flags,
         /*chunk_complete=*/true, chunk.payload_begin(), chunk.payload_size());
 
     // This one has release-store semantics.
-    shmem_abi_.ReleaseChunkAsFree(std::move(chunk));
+    if (!entry.has_data())  // Don't release the chunk if chunk data is passed
+                            // over the wire.
+      shmem_abi_.ReleaseChunkAsFree(std::move(chunk));
   }  // for(chunks_to_move)
 
   service_->ApplyChunkPatches(id_, req_untrusted.chunks_to_patch());
