@@ -27,6 +27,7 @@
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/export.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/base/weak_ptr.h"
@@ -62,7 +63,7 @@ class TaskRunner;
 // assuming that these enum values match the sysroot's SOCK_xxx defines rather
 // than using GetSockType() / GetSockFamily().
 enum class SockType { kStream = 100, kDgram, kSeqPacket };
-enum class SockFamily { kUnix = 200, kInet, kInet6 };
+enum class SockFamily { kUnix = 200, kInet, kInet6, kVsock };
 
 // Controls the getsockopt(SO_PEERCRED) behavior, which allows to obtain the
 // peer credentials.
@@ -258,6 +259,9 @@ class PERFETTO_EXPORT_COMPONENT UnixSocket {
     kConnected,   // After a successful Connect().
     kListening    // After Listen(), until Shutdown().
   };
+
+  static base::Optional<SockFamily> GetSocketFamily(
+      const std::string& socket_name);
 
   // Creates a socket and starts listening. If SockFamily::kUnix and
   // |socket_name| starts with a '@', an abstract UNIX dmoain socket will be

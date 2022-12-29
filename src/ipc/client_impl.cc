@@ -75,9 +75,11 @@ ClientImpl::~ClientImpl() {
 
 void ClientImpl::TryConnect() {
   PERFETTO_DCHECK(socket_name_);
-  sock_ = base::UnixSocket::Connect(socket_name_, this, task_runner_,
-                                    kClientSockFamily, base::SockType::kStream,
-                                    base::SockPeerCredMode::kIgnore);
+  auto sock_family = base::UnixSocket::GetSocketFamily(socket_name_);
+  sock_ = base::UnixSocket::Connect(
+      socket_name_, this, task_runner_,
+      sock_family ? *sock_family : kClientSockFamily, base::SockType::kStream,
+      base::SockPeerCredMode::kIgnore);
 }
 
 void ClientImpl::BindService(base::WeakPtr<ServiceProxy> service_proxy) {
