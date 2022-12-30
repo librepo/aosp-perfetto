@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e6e895_2bb0d8ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2022-12-30T04:50:41Z",
+      "side": 1,
+      "message": "Alright, I think this is ready for a look. I\u0027ve tested that this work with Chrome, and also with a combination of libchrome (i.e., //base) and another set of categories declared in cros_camera_service.\n\nPTAL. The linked design doc has some more details.",
+      "revId": "4e35b9f37c47cdd52b626711920268d81d807ced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
