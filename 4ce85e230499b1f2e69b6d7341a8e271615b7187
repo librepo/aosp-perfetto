@@ -16,6 +16,24 @@
       "message": "thx",
       "revId": "4ce85e230499b1f2e69b6d7341a8e271615b7187",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "346bebbd_b6941e3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1873737
+      },
+      "writtenOn": "2023-01-03T06:47:43Z",
+      "side": 1,
+      "message": "Hi Jingo, why -1 here?",
+      "parentUuid": "82f1ae18_c0b6fb70",
+      "revId": "4ce85e230499b1f2e69b6d7341a8e271615b7187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
