@@ -34,6 +34,29 @@
       "parentUuid": "82f1ae18_c0b6fb70",
       "revId": "4ce85e230499b1f2e69b6d7341a8e271615b7187",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "334d1f5c_922f5d35",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-03T14:54:39Z",
+      "side": 1,
+      "message": "Are you sure this is guaranteed to be the tgid? If it can sometimes be a thread, please use 0 instead to avoid breaking process associations.",
+      "range": {
+        "startLine": 1392,
+        "startChar": 0,
+        "endLine": 1393,
+        "endChar": 51
+      },
+      "revId": "4ce85e230499b1f2e69b6d7341a8e271615b7187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
