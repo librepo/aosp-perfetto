@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b4d996_400a5720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-03T17:19:26Z",
+      "side": 1,
+      "message": "Thanks! Some preliminay comments:\n\nCould you please include in the commit message results of this benchmark:\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/tracing/api_benchmark.cc;l\u003d130;drc\u003d388c7349b0a7ca6e284fcdb659fc2aedad5d2eb8\n\nin these configurations:\n\n* Before your code changes.\n* After your code changes, but with the default clock boottime\n* After your code changes, but with the new configuration options set.",
+      "revId": "413415cc7862591745633360bff6ead550a3b9a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cff6c5a1_914efada",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-03T17:19:26Z",
+      "side": 1,
+      "message": "`config` is the configuration of a single data source instance, on a tracing session.\n\nThis sets a global variable, which affects all the callers of the TrackEventInternal:: clock methods.\n\nI think the correct thing to do would be to store this preference in TrackEventTlsState\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/include/perfetto/tracing/internal/track_event_internal.h;l\u003d99;drc\u003dc15eea37ef9025f7a04efe8f7abc3b5a9c397bcf\n\nand use the preferred clock based on that.",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 24
+      },
+      "revId": "413415cc7862591745633360bff6ead550a3b9a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
