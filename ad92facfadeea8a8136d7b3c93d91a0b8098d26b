@@ -87,6 +87,24 @@
       "parentUuid": "496134df_131197b1",
       "revId": "ad92facfadeea8a8136d7b3c93d91a0b8098d26b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ffd8677_3fd5a4a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2023-01-03T15:42:55Z",
+      "side": 1,
+      "message": "Sorry for the delayed reply.\n\n\u003e Maybe there\u0027s more we can do here around combining those two metrics (like only call out these specifically as a slow start reason if runnable time is also high?)\n\nYes, I think so. Are you going for direct causality or correlation?\n\nCombining lots of CPU with the startup processes spending a lot of time in runnable for example is causal and you can be fairly sure that stopping the CPU starvation will speed up startup. This could be true even if startup does not spend too much time in runnable due to other reasons for which CPU is a proxy (e.g. I/O) - but it\u0027s not a given.\nWhat you want depends on how you plan to use the outputs and your appetite for false positives. I would likely start with the causal links because they\u0027re easier to prove will result in improvements. If there\u0027s something interesting about the AiAi startup workload, can we track it directly?\n\n\u003e I wonder if it would be useful or overwhelming to potentially generalize this and include the name of the overlapping process in the reason\n\nCombined with the other check I would hope it\u0027s not a problem. Without the check I don\u0027t think I can predict without looking at the data. FWIW, I think Lalit\u0027s already added a most_active_non_launch_processes field to the startup metrics a while ago so that should be available to view",
+      "parentUuid": "f2dc9ea5_4aa58825",
+      "revId": "ad92facfadeea8a8136d7b3c93d91a0b8098d26b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
