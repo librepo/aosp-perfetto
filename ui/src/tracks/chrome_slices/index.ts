@@ -55,6 +55,7 @@ export interface Data extends TrackData {
   colors?: Uint16Array;  // Index into strings.
   isInstant: Uint16Array;
   isIncomplete: Uint16Array;
+  isLooseEnd?: Uint16Array;
   cpuTimeRatio?: Float64Array;
 }
 
@@ -108,7 +109,18 @@ export class ChromeSliceTrackController extends TrackController<Config, Data> {
       GROUP BY depth, tsq`;
     const queryRes = await this.query(query);
 
-    const numRows = queryRes.numRows();
+    const queryLooseEnd = `
+      SELECT
+        (SELECT start_ts FROM trace_bounds) as start,
+        ts as end,
+        id as sliceId
+      FROM loose_end
+      WHERE track_id = ${this.config.trackId} AND
+        ts >= (${startNs}) AND
+        ts <= ${endNs}`;
+    const queryLooseEndRes = await this.query(queryLooseEnd);
+
+    const numRows = queryRes.numRows() + queryLooseEndRes.numRows();
     const slices: Data = {
       start,
       end,
@@ -122,6 +134,7 @@ export class ChromeSliceTrackController extends TrackController<Config, Data> {
       titles: new Uint16Array(numRows),
       isInstant: new Uint16Array(numRows),
       isIncomplete: new Uint16Array(numRows),
+      isLooseEnd: new Uint16Array(numRows),
       cpuTimeRatio: new Float64Array(numRows),
     };
 
@@ -146,7 +159,8 @@ export class ChromeSliceTrackController extends TrackController<Config, Data> {
       isIncomplete: NUM,
       threadDur: NUM_NULL,
     });
-    for (let row = 0; it.valid(); it.next(), row++) {
+    let row = 0;
+    for (; it.valid(); it.next(), row++) {
       const startNsQ = it.tsq;
       const startNs = it.ts;
       const durNs = it.dur;
@@ -185,6 +199,32 @@ export class ChromeSliceTrackController extends TrackController<Config, Data> {
       }
       slices.cpuTimeRatio![row] = cpuTimeRatio;
     }
+
+    const itLooseEnd = queryLooseEndRes.iter({
+      start: NUM,
+      end: NUM,
+      sliceId: NUM,
+    });
+    for (; itLooseEnd.valid(); itLooseEnd.next(), row++) {
+      const startNs = itLooseEnd.start;
+      const endNs = itLooseEnd.end;
+
+      slices.starts[row] = fromNs(startNs);
+      slices.ends[row] = fromNs(endNs);
+      slices.depths[row] = 0;
+      slices.sliceIds[row] = itLooseEnd.sliceId;
+      slices.titles[row] = internString('?');
+      slices.isInstant[row] = 0;
+      slices.isIncomplete[row] = 1;
+      slices.isLooseEnd![row] = 1;
+
+      for (let i = 0; i < row; i++) {
+        if (slices.ends[i] < slices.ends[row]) {
+          slices.depths[i]++;
+        }
+      }
+    }
+
     return slices;
   }
 }
@@ -235,17 +275,23 @@ export class ChromeSliceTrack extends Track<Config, Data> {
     let drawRectOnSelected = () => {};
 
     for (let i = 0; i < data.starts.length; i++) {
-      const tStart = data.starts[i];
+      let tStart = data.starts[i];
       let tEnd = data.ends[i];
       const depth = data.depths[i];
       const titleId = data.titles[i];
       const sliceId = data.sliceIds[i];
       const isInstant = data.isInstant[i];
       const isIncomplete = data.isIncomplete[i];
+      const isLooseEnd =
+          data.isLooseEnd !== undefined && !!(data.isLooseEnd![i]);
       const title = data.strings[titleId];
       const colorOverride = data.colors && data.strings[data.colors[i]];
       if (isIncomplete) {  // incomplete slice
-        tEnd = visibleWindowTime.end;
+        if (isLooseEnd) {
+          tStart = (tEnd + visibleWindowTime.start) / 2;
+        } else {
+          tEnd = (tStart + visibleWindowTime.end) / 2;
+        }
       }
 
       const rect = this.getSliceRect(tStart, tEnd, depth);
@@ -312,7 +358,8 @@ export class ChromeSliceTrack extends Track<Config, Data> {
       }
 
       if (isIncomplete && rect.width > SLICE_HEIGHT / 4) {
-        drawIncompleteSlice(ctx, rect.left, rect.top, rect.width, SLICE_HEIGHT);
+        drawIncompleteSlice(
+            ctx, rect.left, rect.top, rect.width, SLICE_HEIGHT, isLooseEnd);
       } else if (
           data.cpuTimeRatio !== undefined && data.cpuTimeRatio[i] < 1 - 1e-9) {
         // We draw two rectangles, representing the ratio between wall time and

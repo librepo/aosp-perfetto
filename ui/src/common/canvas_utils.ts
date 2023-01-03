@@ -72,19 +72,11 @@ export function drawIncompleteSlice(
     x: number,
     y: number,
     width: number,
-    height: number) {
-  ctx.beginPath();
-  const triangleSize = height / 4;
-  ctx.moveTo(x, y);
-  ctx.lineTo(x + width, y);
-  ctx.lineTo(x + width - 3, y + triangleSize * 0.5);
-  ctx.lineTo(x + width, y + triangleSize);
-  ctx.lineTo(x + width - 3, y + (triangleSize * 1.5));
-  ctx.lineTo(x + width, y + 2 * triangleSize);
-  ctx.lineTo(x + width - 3, y + (triangleSize * 2.5));
-  ctx.lineTo(x + width, y + 3 * triangleSize);
-  ctx.lineTo(x + width - 3, y + (triangleSize * 3.5));
-  ctx.lineTo(x + width, y + 4 * triangleSize);
-  ctx.lineTo(x, y + height);
-  ctx.fill();
+    height: number,
+    isLooseEnd: boolean = false) {
+  const grad = ctx.createLinearGradient(x, y, x + width, y);
+  grad.addColorStop(0, isLooseEnd ? 'white' : 'grey');
+  grad.addColorStop(1, isLooseEnd ? 'grey' : 'white');
+  ctx.fillStyle = grad;
+  ctx.fillRect(x, y, width, height);
 }

@@ -80,6 +80,7 @@ ThreadStateTable::~ThreadStateTable() = default;
 ExpectedFrameTimelineSliceTable::~ExpectedFrameTimelineSliceTable() = default;
 ActualFrameTimelineSliceTable::~ActualFrameTimelineSliceTable() = default;
 ExperimentalFlatSliceTable::~ExperimentalFlatSliceTable() = default;
+LooseEndTable::~LooseEndTable() = default;
 
 // track_tables.h
 TrackTable::~TrackTable() = default;

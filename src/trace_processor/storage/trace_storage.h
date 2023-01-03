@@ -457,6 +457,11 @@ class TraceStorage {
   const tables::SliceTable& slice_table() const { return slice_table_; }
   tables::SliceTable* mutable_slice_table() { return &slice_table_; }
 
+  const tables::LooseEndTable& loose_end_table() const {
+    return loose_end_table_;
+  }
+  tables::LooseEndTable* mutable_loose_end_table() { return &loose_end_table_; }
+
   const tables::FlowTable& flow_table() const { return flow_table_; }
   tables::FlowTable* mutable_flow_table() { return &flow_table_; }
 
@@ -868,6 +873,8 @@ class TraceStorage {
 
   // Slices coming from userspace events (e.g. Chromium TRACE_EVENT macros).
   tables::SliceTable slice_table_{&string_pool_, nullptr};
+
+  tables::LooseEndTable loose_end_table_{&string_pool_, nullptr};
 
   // Flow events from userspace events (e.g. Chromium TRACE_EVENT macros).
   tables::FlowTable flow_table_{&string_pool_, nullptr};
