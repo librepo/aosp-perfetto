@@ -46,6 +46,30 @@
       },
       "revId": "fdbd28430be15c9fb7ac6f9f5fd996ca7243e1d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878006c1_d7905f1f",
+        "filename": "python/generators/stdlib_docs/stdlib.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-03T14:56:24Z",
+      "side": 1,
+      "message": "You put the class in a common file and then reference that file from both places which need it. Let\u0027s discuss offline if this is still unclear.",
+      "parentUuid": "5f80656c_c8358528",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "fdbd28430be15c9fb7ac6f9f5fd996ca7243e1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
