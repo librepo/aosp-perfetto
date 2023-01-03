@@ -89,6 +89,9 @@ base::Status FtraceTokenizer::TokenizeFtraceBundle(
       break;
     case FtraceClock::FTRACE_CLOCK_LOCAL:
       return base::ErrStatus("Unable to parse ftrace packets with local clock");
+    case FtraceClock::FTRACE_CLOCK_MONO_RAW:
+      clock_id = BuiltinClock::BUILTIN_CLOCK_MONOTONIC_RAW;
+      break;
     default:
       return base::ErrStatus(
           "Unable to parse ftrace packets with unknown clock");

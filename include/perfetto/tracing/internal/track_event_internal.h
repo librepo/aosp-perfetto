@@ -270,15 +270,7 @@ class PERFETTO_EXPORT_COMPONENT TrackEventInternal {
 
   static TraceTimestamp GetTraceTime();
 
-  // Get the clock used by GetTimeNs().
-  static constexpr protos::pbzero::BuiltinClock GetClockId() {
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE) && \
-    !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
-    return protos::pbzero::BUILTIN_CLOCK_BOOTTIME;
-#else
-    return protos::pbzero::BUILTIN_CLOCK_MONOTONIC;
-#endif
-  }
+  static inline protos::pbzero::BuiltinClock GetClockId() { return clock_; }
 
   static int GetSessionCount();
 
@@ -308,6 +300,9 @@ class PERFETTO_EXPORT_COMPONENT TrackEventInternal {
       perfetto::DynamicString name);
 
   static std::atomic<int> session_count_;
+
+  static void SetTraceClock(const protos::gen::TrackEventConfig& config);
+  static protos::pbzero::BuiltinClock clock_;
 };
 
 template <typename TraceContext>
@@ -326,7 +321,7 @@ TrackEventTlsState::TrackEventTlsState(const TraceContext& trace_context) {
   }
   if (disable_incremental_timestamps) {
     if (timestamp_unit_multiplier == 1) {
-      default_clock = TrackEventInternal::GetClockId();
+      default_clock = static_cast<uint32_t>(TrackEventInternal::GetClockId());
     } else {
       default_clock = TrackEventIncrementalState::kClockIdAbsolute;
     }
