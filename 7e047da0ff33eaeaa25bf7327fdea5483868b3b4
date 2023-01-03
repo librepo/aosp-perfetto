@@ -33,6 +33,24 @@
       "message": "Can you please also update this:\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/protozero/test/example_proto/test_messages.proto;l\u003d121;drc\u003d4a577a2f699f4cc1ab06e2d6d8d25786eee66ad8\n\nand add a test like this:\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/util/protozero_to_text_unittests.cc;l\u003d584;drc\u003decf2366a29fa33d8fb43eac5661e3e7e66778489",
       "revId": "7e047da0ff33eaeaa25bf7327fdea5483868b3b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d434813_cf422742",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-03T18:22:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72f05bcd_f7ea49ee",
+      "revId": "7e047da0ff33eaeaa25bf7327fdea5483868b3b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
