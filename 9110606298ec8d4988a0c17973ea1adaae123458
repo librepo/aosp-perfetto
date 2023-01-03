@@ -189,6 +189,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd42bf6_b1b13520",
+        "filename": "python/generators/trace_processor_table/serialize.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-03T11:00:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "405e8ccf_8e42f12c",
+      "range": {
+        "startLine": 39,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 17
+      },
+      "revId": "9110606298ec8d4988a0c17973ea1adaae123458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa52a0be_88312171",
@@ -236,6 +260,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ec3e9d2_02086a94",
+        "filename": "python/generators/trace_processor_table/serialize.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-03T11:00:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2a5ba07_ab89d38c",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 32
+      },
+      "revId": "9110606298ec8d4988a0c17973ea1adaae123458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c2e3dae_21039d35",
@@ -273,6 +321,30 @@
       "side": 1,
       "message": "Not sure I understand. This has to continue being a function because otherwise we cannot pass it to foreach_col",
       "parentUuid": "0c2e3dae_21039d35",
+      "range": {
+        "startLine": 90,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 19
+      },
+      "revId": "9110606298ec8d4988a0c17973ea1adaae123458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6558591f_038e2316",
+        "filename": "python/generators/trace_processor_table/serialize.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-03T11:00:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4cd8de6c_7a48a919",
       "range": {
         "startLine": 90,
         "startChar": 6,
