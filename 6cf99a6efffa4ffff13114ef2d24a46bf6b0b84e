@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4ee3487_9d6e0405",
+        "filename": "test/trace_processor/chrome/top_level_java_choreographer_slices_top_level_java_chrome_tasks_test.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-01-03T15:04:59Z",
+      "side": 1,
+      "message": "Can you trim the output by using a TS filter?\nlike\n```\nwhere ts \u003d XXX\n```\n\nto verify that the intended output is there for couple of slices, because outputting this much is really hard to reason with",
+      "range": {
+        "startLine": 3,
+        "startChar": 1,
+        "endLine": 3,
+        "endChar": 14
+      },
+      "revId": "6cf99a6efffa4ffff13114ef2d24a46bf6b0b84e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "898efc1d_2bf39bd4",
+        "filename": "test/trace_processor/chrome/top_level_java_chrome_tasks_test.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-01-03T15:04:59Z",
+      "side": 1,
+      "message": "Does this work locally without ```suppress_query_output```?\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/metrics/sql/chrome/experimental_reliable_chrome_tasks_delaying_input_processing.sql;l\u003d20?q\u003dsuppress_query_output\u0026sq\u003d\n\n\nI thought adding ```AS suppress_query_output``` is necessary here.",
+      "revId": "6cf99a6efffa4ffff13114ef2d24a46bf6b0b84e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
