@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a03eb264_df98a4b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-04T15:37:25Z",
+      "side": 1,
+      "message": "Apologies for the delays, LGTM.",
+      "revId": "07544b323c40714e1f2bcd3be267f683de6e3a98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99692d61_63e56cf7",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-04T15:37:25Z",
+      "side": 1,
+      "message": "nit: could we move this next to ctrl_c_evt_?",
+      "range": {
+        "startLine": 164,
+        "startChar": 7,
+        "endLine": 164,
+        "endChar": 32
+      },
+      "revId": "07544b323c40714e1f2bcd3be267f683de6e3a98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
