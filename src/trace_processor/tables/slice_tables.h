@@ -171,6 +171,16 @@ PERFETTO_TP_TABLE(PERFETTO_TP_ACTUAL_FRAME_TIMELINE_SLICES_DEF);
 
 PERFETTO_TP_TABLE(PERFETTO_TP_EXPERIMENTAL_FLAT_SLICE_TABLE_DEF);
 
+#define PERFETTO_TP_LOOSE_END_TABLE_DEF(NAME, PARENT, C) \
+  NAME(LooseEndTable, "loose_end")                       \
+  PERFETTO_TP_ROOT_TABLE(PARENT, C)                      \
+  C(int64_t, ts, Column::Flag::kSorted)                  \
+  C(TrackTable::Id, track_id)                            \
+  C(uint32_t, depth)                                     \
+  C(base::Optional<LooseEndTable::Id>, parent_id)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_LOOSE_END_TABLE_DEF);
+
 }  // namespace tables
 }  // namespace trace_processor
 }  // namespace perfetto
