@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83a57b36_b50005c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-04T13:50:53Z",
+      "side": 1,
+      "message": "I think this code needs some tests at this point. Up to you how much you want to do testing of but at least stuff like the regex pattern matching and a couple of e2e intergration tests are worth having give how much code this has become.",
+      "revId": "9843ee9f66e41bd265c200a06d8e83846c0947a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf034f8_8ff10004",
+        "filename": "python/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-04T13:50:53Z",
+      "side": 1,
+      "message": "Isn\u0027t there some missing files here?",
+      "revId": "9843ee9f66e41bd265c200a06d8e83846c0947a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af4125c4_795f5a19",
+        "filename": "python/generators/stdlib_docs/parse.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-04T13:50:53Z",
+      "side": 1,
+      "message": "So I\u0027d prefer either:\n1. Don\u0027t use quotes at all for types\n2. If that\u0027s not possible please use single quotes.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 62
+      },
+      "revId": "9843ee9f66e41bd265c200a06d8e83846c0947a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af374c04_33f694d7",
+        "filename": "python/generators/stdlib_docs/parse.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-04T13:50:53Z",
+      "side": 1,
+      "message": "I think this should be Tuple[str, list[str]]",
+      "range": {
+        "startLine": 73,
+        "startChar": 46,
+        "endLine": 73,
+        "endChar": 51
+      },
+      "revId": "9843ee9f66e41bd265c200a06d8e83846c0947a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e10b09_b8360c19",
+        "filename": "python/generators/stdlib_docs/stdlib.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-04T13:50:53Z",
+      "side": 1,
+      "message": "from an entire comment",
+      "range": {
+        "startLine": 124,
+        "startChar": 31,
+        "endLine": 124,
+        "endChar": 49
+      },
+      "revId": "9843ee9f66e41bd265c200a06d8e83846c0947a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c30cdea_0bf8e594",
+        "filename": "python/generators/stdlib_docs/utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-04T13:50:53Z",
+      "side": 1,
+      "message": "Constants like this should be upper case",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 7
+      },
+      "revId": "9843ee9f66e41bd265c200a06d8e83846c0947a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ff54e6_8eeb3230",
+        "filename": "python/generators/stdlib_docs/utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-04T13:50:53Z",
+      "side": 1,
+      "message": "I would use the\n```\n{\n\u0027key\u0027: value\n}\n```\nsyntax of dicts as I find that easier to read.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "9843ee9f66e41bd265c200a06d8e83846c0947a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
