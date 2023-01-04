@@ -34,6 +34,11 @@ from google.protobuf import text_format
 from proto_utils import create_message_factory, serialize_textproto_trace, serialize_python_trace
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(ROOT_DIR))
+
+from python.generators.diff_tests.testing import TestParams
+from python.generators.diff_tests.parametrized_tests import all_params
+
 ENV = {
     'PERFETTO_BINARY_PATH': os.path.join(ROOT_DIR, 'test', 'data'),
 }
@@ -48,6 +53,7 @@ elif sys.platform.startswith('win32'):
   ENV['PATH'] = os.path.join(ROOT_DIR, 'buildtools', 'win', 'clang', 'bin')
 
 USE_COLOR_CODES = sys.stderr.isatty()
+
 
 def red(no_colors):
   return "\u001b[31m" if USE_COLOR_CODES and not no_colors else ""
@@ -346,53 +352,49 @@ def run_all_tests(trace_descriptor_path, extension_descriptor_paths, args,
   return test_failure, perf_data, rebased
 
 
-def read_all_tests_from_index(index_path, query_metric_pattern, trace_pattern):
-  index_dir = os.path.dirname(index_path)
-
-  with open(index_path, 'r') as index_file:
-    index_lines = index_file.readlines()
+def read_all_tests_from_index(include_index_dir, query_metric_pattern,
+                              trace_pattern):
 
   tests = []
-  for line in index_lines:
-    stripped = line.strip()
-    if stripped.startswith('#'):
-      continue
-    elif not stripped:
-      continue
+  params_tests = all_params()
+  for dir_name, param_tests in params_tests.items():
+    index_dir = os.path.join(include_index_dir, dir_name)
+    for params in param_tests.values():
+      trace_fname = params.trace
+      query_fname_or_metric = params.sql
+      expected_fname = params.out
+      if not query_metric_pattern.match(
+          os.path.basename(query_fname_or_metric)):
+        continue
 
-    [trace_fname, query_fname_or_metric, expected_fname] = stripped.split(' ')
-    if not query_metric_pattern.match(os.path.basename(query_fname_or_metric)):
-      continue
+      if not trace_pattern.match(os.path.basename(trace_fname)):
+        continue
 
-    if not trace_pattern.match(os.path.basename(trace_fname)):
-      continue
+      trace_path = os.path.abspath(os.path.join(index_dir, trace_fname))
+      expected_path = os.path.abspath(os.path.join(index_dir, expected_fname))
 
-    trace_path = os.path.abspath(os.path.join(index_dir, trace_fname))
-    expected_path = os.path.abspath(os.path.join(index_dir, expected_fname))
+      if query_fname_or_metric.endswith('.sql'):
+        test_type = 'queries'
+        query_path_or_metric = os.path.abspath(
+            os.path.join(index_dir, query_fname_or_metric))
+      else:
+        test_type = 'metrics'
+        query_path_or_metric = query_fname_or_metric
 
-    if query_fname_or_metric.endswith('.sql'):
-      test_type = 'queries'
-      query_path_or_metric = os.path.abspath(
-          os.path.join(index_dir, query_fname_or_metric))
-    else:
-      test_type = 'metrics'
-      query_path_or_metric = query_fname_or_metric
-
-    tests.append(
-        Test(test_type, trace_path, query_path_or_metric, expected_path))
+      tests.append(
+          Test(test_type, trace_path, query_path_or_metric, expected_path))
   return tests
 
 
 def read_all_tests(query_metric_pattern, trace_pattern):
   include_index_dir = os.path.join(ROOT_DIR, 'test', 'trace_processor')
   include_index = os.path.join(include_index_dir, 'include_index')
-  tests = []
-  with open(include_index, 'r') as include_file:
-    for index_relpath in include_file.readlines():
-      index_path = os.path.join(include_index_dir, index_relpath.strip())
-      tests.extend(
-          read_all_tests_from_index(index_path, query_metric_pattern,
-                                    trace_pattern))
+  # tests = []
+  # with open(include_index, 'r') as include_file:
+  #   for index_relpath in include_file.readlines():
+  #     index_path = os.path.join(include_index_dir, index_relpath.strip())
+  return read_all_tests_from_index(include_index_dir, query_metric_pattern,
+                                   trace_pattern)
   return tests
 
 
