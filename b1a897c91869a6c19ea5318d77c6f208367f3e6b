@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aadb0e6_9ffe3ed1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-01-04T17:24:45Z",
+      "side": 1,
+      "message": "Yes, mac-perfetto-rel and win-perfetto-rel trybots work. A few tests fail, but they should be exonerated, because they fail both with and without a patch.\n\nandroid-perfetto-rel timeouts while compiling \u0027all\u0027, I\u0027ll switch it to compiling just a subset of targets soon.",
+      "parentUuid": "04635aab_63a6d957",
+      "revId": "b1a897c91869a6c19ea5318d77c6f208367f3e6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ed96e5e_87ced073",
