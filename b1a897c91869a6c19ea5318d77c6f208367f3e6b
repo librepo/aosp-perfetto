@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04635aab_63a6d957",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-04T09:53:05Z",
+      "side": 1,
+      "message": "+khoklov +ddiproietto FYI\n\nWould it make sense to test this against the chromium SDK bots (together with https://chromium-review.googlesource.com/c/chromium/src/+/4130420)? Mika was working on {mac,win,android}-perfetto-rel trybots for win/mac/android -- IIRC the win/mac compiles should be green now (but not the tests 😊); not sure about android.",
+      "revId": "b1a897c91869a6c19ea5318d77c6f208367f3e6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed96e5e_87ced073",
+        "filename": "CHANGELOG",
+        "patchSetId": 14
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-04T09:53:05Z",
+      "side": 1,
+      "message": "Maybe mention the deprecation of PERFETTO_COMPONENT_EXPORT \u0026 PERFETTO_TRACK_EVENT_NAMESPACE.",
+      "revId": "b1a897c91869a6c19ea5318d77c6f208367f3e6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5038cd0_cbeb2c5e",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-04T09:53:05Z",
+      "side": 1,
+      "message": "Could we add a note somewhere why we need to duplicate the perfetto and perfetto::internal namespaces into this scope?\n\n(Naively, I\u0027m also wondering if we could get away without doing this 😊)",
+      "revId": "b1a897c91869a6c19ea5318d77c6f208367f3e6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e20e4eb5_e116dd57",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-04T09:53:05Z",
+      "side": 1,
+      "message": "What happens if you use this macro twice with different \"ns\"?\n\n(e.g. if base/trace_event.h defines this to be \"base\", and is included from some public base header, what happens if you include this header from some libchrome app, whose own translation units define this to be \"my_app\"?)",
+      "revId": "b1a897c91869a6c19ea5318d77c6f208367f3e6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5051c3a_6da75d07",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-04T09:53:05Z",
+      "side": 1,
+      "message": "I might be reading this wrong.. does this means we\u0027re including ns::perfetto into ::perfetto, and ns::perfetto itself also includes ::perfetto?\n\nIs that \"recursion\" a no-op, or required for this to work?",
+      "revId": "b1a897c91869a6c19ea5318d77c6f208367f3e6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5414a1b0_0fa0228e",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1586,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-04T09:53:05Z",
+      "side": 1,
+      "message": "Could you add an example to revert back to the default namespace after this event? (would you just wrap the `namespace perfetto \u003d ..;` into a block?)",
+      "revId": "b1a897c91869a6c19ea5318d77c6f208367f3e6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b019a37_df3697a2",
+        "filename": "src/tracing/test/tracing_module_categories.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-04T09:53:05Z",
+      "side": 1,
+      "message": "should we switch these to perfetto::Category()?",
+      "range": {
+        "startLine": 31,
+        "startChar": 40,
+        "endLine": 31,
+        "endChar": 57
+      },
+      "revId": "b1a897c91869a6c19ea5318d77c6f208367f3e6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
