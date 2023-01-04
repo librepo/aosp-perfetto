@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fcc1193_cbf383b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-04T13:43:57Z",
+      "side": 1,
+      "message": "Always happy to see code disappear! LGTM thanks!",
+      "revId": "8c3b6e9773041da19cef40dcef00198d19d97eeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
