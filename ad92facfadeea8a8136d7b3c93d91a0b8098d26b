@@ -105,6 +105,24 @@
       "parentUuid": "f2dc9ea5_4aa58825",
       "revId": "ad92facfadeea8a8136d7b3c93d91a0b8098d26b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a62f7240_9d929cb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2023-01-04T01:42:54Z",
+      "side": 1,
+      "message": "\u003e Combining lots of CPU with the startup processes spending a lot of time in runnable for example is causal \n\nI was previously thinking that we\u0027d need to get a lot more specific for a true causal relationship (and what you\u0027re describing is still correlation) but now I think you\u0027re right that doing this should be sufficient for what we want to know.\n\nAnd yeah I love the idea of leveraging that work from Lalit!\n\n\u003e If there\u0027s something interesting about the AiAi startup workload, can we track it directly?\n\nThe bug referred to a specific AiAi issue, but I think I\u0027d rather track the AiAi overlap somewhat generally (like what haiping initially proposed here) in order to make sure that if AiAi overlaps/interferes with app start for other reasons besides the particular one we discussed in the bug we still capture that in the metric/slow start reason.\n\nThanks for hashing through this with me! So I think there\u0027s a couple next steps here, do you have a preference between: \n- Rework this change to be aiai-specific but also incorporate time in runnable being above threshold and do the next thing separately, or:\n- Just create one change to be the fully generalized \"if time in runnable is above threshold, then create a slow start reason representing interference by the most_active_non_launch_processes (maybe if their overlap is also above a certain threshold)\n?",
+      "parentUuid": "9ffd8677_3fd5a4a5",
+      "revId": "ad92facfadeea8a8136d7b3c93d91a0b8098d26b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
