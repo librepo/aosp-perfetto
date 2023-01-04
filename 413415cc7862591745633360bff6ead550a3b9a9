@@ -87,6 +87,30 @@
       },
       "revId": "413415cc7862591745633360bff6ead550a3b9a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c42a36_86429248",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1983725
+      },
+      "writtenOn": "2023-01-04T17:58:11Z",
+      "side": 1,
+      "message": "Yeah that seems do-able to me, but if we do need to take two timestamps I\u0027m not sure what to do when one is passed directly to the macro.\n\nLike\nTRACE_EVENT_BEGIN(\"foo\", \"bar\", perfetto::TrackEvent::GetTraceTimeNs());\nMaybe ignore the setting in this case and use the value from GetTraceTimeNs for each data source?\n\nAnother question is what should GetTraceTimeNs return? If we want it to return a CLOCK_MONOTONIC_RAW timestamp when the setting is enabled then we may have to add a parameter to pass in the TrackEventTlsState. Adding a parameter would change the interface and since GetTraceTimeNs is part of the public API maybe we shouldn\u0027t do that?\n\nWhat do you think?",
+      "parentUuid": "b445b667_a2f5d7bf",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 24
+      },
+      "revId": "413415cc7862591745633360bff6ead550a3b9a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
