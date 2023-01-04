@@ -39,6 +39,30 @@
       },
       "revId": "413415cc7862591745633360bff6ead550a3b9a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06e83aac_d9fc7107",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1983725
+      },
+      "writtenOn": "2023-01-04T15:43:01Z",
+      "side": 1,
+      "message": "That makes sense to me.\n\nEach TrackEvent data source will have its own TrackEventTlsState right? I assume that means if we have two data sources, one with the default clock and one with the monotonic raw clock, that we would have to get two timestamps for each event? If I\u0027m understanding this correctly.",
+      "parentUuid": "cff6c5a1_914efada",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 24
+      },
+      "revId": "413415cc7862591745633360bff6ead550a3b9a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
