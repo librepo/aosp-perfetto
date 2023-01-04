@@ -34,6 +34,11 @@ from google.protobuf import text_format
 from proto_utils import create_message_factory, serialize_textproto_trace, serialize_python_trace
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(ROOT_DIR))
+
+from python.generators.diff_tests.testing import TestParams
+from python.generators.diff_tests.parametrized_tests import all_params
+
 ENV = {
     'PERFETTO_BINARY_PATH': os.path.join(ROOT_DIR, 'test', 'data'),
 }
@@ -48,6 +53,7 @@ elif sys.platform.startswith('win32'):
   ENV['PATH'] = os.path.join(ROOT_DIR, 'buildtools', 'win', 'clang', 'bin')
 
 USE_COLOR_CODES = sys.stderr.isatty()
+
 
 def red(no_colors):
   return "\u001b[31m" if USE_COLOR_CODES and not no_colors else ""
@@ -349,18 +355,13 @@ def run_all_tests(trace_descriptor_path, extension_descriptor_paths, args,
 def read_all_tests_from_index(index_path, query_metric_pattern, trace_pattern):
   index_dir = os.path.dirname(index_path)
 
-  with open(index_path, 'r') as index_file:
-    index_lines = index_file.readlines()
-
   tests = []
-  for line in index_lines:
-    stripped = line.strip()
-    if stripped.startswith('#'):
-      continue
-    elif not stripped:
-      continue
-
-    [trace_fname, query_fname_or_metric, expected_fname] = stripped.split(' ')
+  params_tests = all_params()
+  print(f"TESTS NO: {len(params_tests.keys())}")
+  for params in params_tests.values():
+    trace_fname = params.trace
+    query_fname_or_metric = params.sql
+    expected_fname = params.out
     if not query_metric_pattern.match(os.path.basename(query_fname_or_metric)):
       continue
 
