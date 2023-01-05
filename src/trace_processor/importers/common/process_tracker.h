@@ -35,14 +35,19 @@ namespace trace_processor {
 enum class ThreadNamePriority {
   kOther = 0,
   kFtrace = 1,
-  kProcessTree = 2,
-  kTrackDescriptorThreadType = 3,
-  kTrackDescriptor = 4,
+  // Ftrace doesn't always report a thread name (see saved_cmdlines) so some
+  // events name a process as "<...>".  A sched_switch event always names a
+  // process, give those event names priority so a useful thread name isn't
+  // overwritten by "<...>".
+  kFtraceSchedSwitch = 2,
+  kProcessTree = 3,
+  kTrackDescriptorThreadType = 4,
+  kTrackDescriptor = 5,
 
   // Priority when trace processor hardcodes a name for a process (e.g. calling
   // the idle thread "swapper" when parsing ftrace).
   // Keep this last.
-  kTraceProcessorConstant = 5,
+  kTraceProcessorConstant = 6,
 };
 
 class ProcessTracker {

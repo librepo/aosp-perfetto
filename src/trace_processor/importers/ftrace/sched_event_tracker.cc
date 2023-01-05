@@ -90,7 +90,7 @@ void SchedEventTracker::PushSchedSwitch(uint32_t cpu,
 
   StringId next_comm_id = context_->storage->InternString(next_comm);
   UniqueTid next_utid = context_->process_tracker->UpdateThreadName(
-      next_pid, next_comm_id, ThreadNamePriority::kFtrace);
+      next_pid, next_comm_id, ThreadNamePriority::kFtraceSchedSwitch);
 
   // First use this data to close the previous slice.
   bool prev_pid_match_prev_next_pid = false;
@@ -115,7 +115,7 @@ void SchedEventTracker::PushSchedSwitch(uint32_t cpu,
   // if the thread changed its name while scheduled.
   StringId prev_comm_id = context_->storage->InternString(prev_comm);
   UniqueTid prev_utid = context_->process_tracker->UpdateThreadName(
-      prev_pid, prev_comm_id, ThreadNamePriority::kFtrace);
+      prev_pid, prev_comm_id, ThreadNamePriority::kFtraceSchedSwitch);
 
   auto new_slice_idx = AddRawEventAndStartSlice(
       cpu, ts, prev_utid, prev_pid, prev_comm_id, prev_prio, prev_state,
