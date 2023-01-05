@@ -84,6 +84,14 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
 
   const uint32_t seq_id = decoder.trusted_packet_sequence_id();
   auto* state = GetIncrementalStateForPacketSequence(seq_id);
+  // TODO: this is not how this should work, this is a hack. Need to figure out
+  // something more reasonable.
+  for (ProtoImporterModule* global_module : context_->modules_for_all_fields) {
+    ModuleResult res = global_module->TokenizePacket(
+        decoder, &packet, /*timestamp=*/0, state, /*field_id=*/0);
+    if (!res.ignored())
+      return res.ToStatus();
+  }
 
   if (decoder.first_packet_on_sequence()) {
     HandleFirstPacketOnSequence(seq_id);
@@ -202,13 +210,6 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
   auto& modules = context_->modules_by_field;
   for (uint32_t field_id = 1; field_id < modules.size(); ++field_id) {
     if (!modules[field_id].empty() && decoder.Get(field_id).valid()) {
-      for (ProtoImporterModule* global_module :
-           context_->modules_for_all_fields) {
-        ModuleResult res = global_module->TokenizePacket(
-            decoder, &packet, timestamp, state, field_id);
-        if (!res.ignored())
-          return res.ToStatus();
-      }
       for (ProtoImporterModule* module : modules[field_id]) {
         ModuleResult res = module->TokenizePacket(decoder, &packet, timestamp,
                                                   state, field_id);
