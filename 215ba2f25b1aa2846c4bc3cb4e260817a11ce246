@@ -33,6 +33,23 @@
       "message": "PTAL thanks!",
       "revId": "215ba2f25b1aa2846c4bc3cb4e260817a11ce246",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a003bc7_325baa73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2023-01-05T13:41:15Z",
+      "side": 1,
+      "message": "The ci error seems to have nothing to do with my changes.",
+      "revId": "215ba2f25b1aa2846c4bc3cb4e260817a11ce246",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
