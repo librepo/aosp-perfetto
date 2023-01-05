@@ -64,6 +64,14 @@ perfetto_py_library(
     ],
 )
 
+# GN target: //python:diff_tests
+perfetto_py_library(
+    name = "diff_tests",
+    srcs = [
+        "generators/diff_tests/testing.py",
+    ],
+)
+
 # GN target: //python:trace_processor_py_example
 perfetto_py_binary(
     name = "trace_processor_py_example",
