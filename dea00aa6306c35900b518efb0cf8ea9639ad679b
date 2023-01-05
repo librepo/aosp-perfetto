@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5107830_322decce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-05T12:55:23Z",
+      "side": 1,
+      "message": "Overall LGTM but still needs some tests 😊",
+      "revId": "dea00aa6306c35900b518efb0cf8ea9639ad679b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a050366_59e88131",
+        "filename": "python/generators/stdlib_docs/stdlib.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-05T12:55:23Z",
+      "side": 1,
+      "message": "nit: these imports should be separated from the rest.",
+      "range": {
+        "startLine": 26,
+        "startChar": 43,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "dea00aa6306c35900b518efb0cf8ea9639ad679b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adf53e66_6352fac4",
+        "filename": "python/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-05T12:55:23Z",
+      "side": 1,
+      "message": "No please add them regardless",
+      "parentUuid": "50aef4ac_15ceecd4",
+      "revId": "9843ee9f66e41bd265c200a06d8e83846c0947a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af4125c4_795f5a19",
         "filename": "python/generators/stdlib_docs/parse.py",
         "patchSetId": 8
