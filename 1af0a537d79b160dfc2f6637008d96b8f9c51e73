@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "876f3e3b_abf1100a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-06T10:13:05Z",
+      "side": 1,
+      "message": "lgtm -- +Lalit for approval stamp.",
+      "revId": "1af0a537d79b160dfc2f6637008d96b8f9c51e73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
