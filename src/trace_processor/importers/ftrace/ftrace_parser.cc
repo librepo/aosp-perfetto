@@ -48,6 +48,7 @@
 #include "protos/perfetto/trace/ftrace/kmem.pbzero.h"
 #include "protos/perfetto/trace/ftrace/lowmemorykiller.pbzero.h"
 #include "protos/perfetto/trace/ftrace/mali.pbzero.h"
+#include "protos/perfetto/trace/ftrace/meson_atrace.pbzero.h"
 #include "protos/perfetto/trace/ftrace/mm_event.pbzero.h"
 #include "protos/perfetto/trace/ftrace/net.pbzero.h"
 #include "protos/perfetto/trace/ftrace/oom.pbzero.h"
@@ -686,6 +687,10 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         ParseMaliTracingMarkWrite(ts, pid, data);
         break;
       }
+      case FtraceEvent::kMesonAtraceTracingMarkWriteFieldNumber: {
+        ParseMesonAtraceTracingMarkWrite(ts, pid, data);
+        break;
+      }
       case FtraceEvent::kCpuhpPauseFieldNumber: {
         ParseCpuhpPause(ts, pid, data);
         break;
@@ -1061,6 +1066,34 @@ void FtraceParser::ParseMaliTracingMarkWrite(int64_t timestamp,
   SystraceParser::GetOrCreate(context_)->ParseTracingMarkWrite(
       timestamp, pid, static_cast<char>(evt.type()), false /*trace_begin*/,
       evt.name(), tgid, evt.value());
+}
+
+void FtraceParser::ParseMesonAtraceTracingMarkWrite(int64_t timestamp,
+                                                    uint32_t pid,
+                                                    ConstBytes blob) {
+  protos::pbzero::MesonAtraceTracingMarkWriteFtraceEvent::Decoder evt(blob.data,
+                                                                      blob.size);
+  uint32_t flag = static_cast<uint32_t>(evt.flags());
+  uint32_t tgid = 0;
+  constexpr int32_t kMesonTraceEventCounter = 1 << 0;
+  constexpr int32_t kMesonTraceEventBegin = 1 << 1;
+  constexpr int32_t kMesonTraceEventEnd = 1 << 2;
+  char phase = '0';
+
+  if ((flag & kMesonTraceEventCounter) != 0) {
+    phase = 'C';
+  } else if ((flag & kMesonTraceEventBegin) != 0) {
+    phase = 'B';
+  } else if ((flag & kMesonTraceEventEnd) != 0) {
+    phase = 'E';
+  } else {
+    context_->storage->IncrementStats(stats::systrace_parse_failure);
+    return;
+  }
+
+  SystraceParser::GetOrCreate(context_)->ParseTracingMarkWrite(
+      timestamp, pid, phase, false /*trace_begin*/,
+      evt.name(), tgid, static_cast<int64_t>(evt.value()));
 }
 
 /** Parses ion heap events present in Pixel kernels. */
