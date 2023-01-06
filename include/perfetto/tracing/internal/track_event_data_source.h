@@ -311,7 +311,6 @@ class TrackEventDataSource
                                Arguments&&... args) PERFETTO_NO_INLINE {
     TraceForCategoryImpl(instances, category, event_name, type,
                          TrackEventInternal::kDefaultTrack,
-                         TrackEventInternal::GetTraceTime(),
                          std::forward<Arguments>(args)...);
   }
 
@@ -332,9 +331,9 @@ class TrackEventDataSource
                                perfetto::protos::pbzero::TrackEvent::Type type,
                                TrackType&& track,
                                Arguments&&... args) PERFETTO_NO_INLINE {
-    TraceForCategoryImpl(
-        instances, category, event_name, type, std::forward<TrackType>(track),
-        TrackEventInternal::GetTraceTime(), std::forward<Arguments>(args)...);
+    TraceForCategoryImpl(instances, category, event_name, type,
+                         std::forward<TrackType>(track),
+                         std::forward<Arguments>(args)...);
   }
 
   // Trace point which takes a timestamp, but not track.
@@ -388,8 +387,7 @@ class TrackEventDataSource
                                CounterTrack track,
                                ValueType value) PERFETTO_ALWAYS_INLINE {
     PERFETTO_DCHECK(type == perfetto::protos::pbzero::TrackEvent::TYPE_COUNTER);
-    TraceForCategory(instances, category, /*name=*/nullptr, type, track,
-                     TrackEventInternal::GetTraceTime(), value);
+    TraceForCategory(instances, category, /*name=*/nullptr, type, track, value);
   }
 
   // Trace point with with a timestamp and a counter sample.
@@ -507,6 +505,63 @@ class TrackEventDataSource
     }
   };
 
+  struct TimestampCollection {
+    TraceTimestamp stamps[2];
+
+    static constexpr TraceTimestamp kInvalidDefaultTimestamp = {
+        internal::TrackEventInternal::GetClockId(),
+        TraceTimestamp::kInvalidValue};
+    static constexpr TraceTimestamp kInvalidMonotonicRawTimestamp = {
+        protos::pbzero::BUILTIN_CLOCK_MONOTONIC_RAW,
+        TraceTimestamp::kInvalidValue};
+  };
+
+  // This overload of TraceForCategoryImpl is required
+  // so that timestamp isn't included in args and the
+  // correct overload is chosen.
+  template <typename CategoryType,
+            typename EventNameType,
+            typename TrackType = Track,
+            typename TimestampType = uint64_t,
+            typename TimestampTypeCheck = typename std::enable_if<
+                IsValidTimestamp<TimestampType>()>::type,
+            typename TrackTypeCheck =
+                typename std::enable_if<IsValidTrack<TrackType>()>::type,
+            typename... Arguments>
+  static void TraceForCategoryImpl(
+      uint32_t instances,
+      const CategoryType& category,
+      const EventNameType& event_name,
+      perfetto::protos::pbzero::TrackEvent::Type type,
+      const TrackType& track,
+      TimestampType&& timestamp,
+      Arguments&&... args) PERFETTO_ALWAYS_INLINE {
+    TraceForCategoryImpl(instances, category, event_name, type, track,
+                         std::forward<TimestampType>(timestamp),
+                         std::forward<Arguments>(args)...);
+  }
+
+  template <typename CategoryType,
+            typename EventNameType,
+            typename TrackType = Track,
+            typename TrackTypeCheck =
+                typename std::enable_if<IsValidTrack<TrackType>()>::type,
+            typename... Arguments>
+  static void TraceForCategoryImpl(
+      uint32_t instances,
+      const CategoryType& category,
+      const EventNameType& event_name,
+      perfetto::protos::pbzero::TrackEvent::Type type,
+      const TrackType& track,
+      Arguments&&... args) PERFETTO_ALWAYS_INLINE {
+    TimestampCollection timestamps;
+    timestamps.stamps[0] = TimestampCollection::kInvalidDefaultTimestamp;
+    timestamps.stamps[1] = TimestampCollection::kInvalidMonotonicRawTimestamp;
+
+    TraceForCategoryImpl(instances, category, event_name, type, track,
+                         timestamps, std::forward<Arguments>(args)...);
+  }
+
   template <typename CategoryType,
             typename EventNameType,
             typename TrackType = Track,
@@ -524,6 +579,29 @@ class TrackEventDataSource
       const TrackType& track,
       const TimestampType& timestamp,
       Arguments&&... args) PERFETTO_ALWAYS_INLINE {
+    TimestampCollection timestamps;
+    timestamps.stamps[0] = ::perfetto::TraceTimestampTraits<
+        TimestampType>::ConvertTimestampToTraceTimeNs(timestamp);
+    timestamps.stamps[1] = timestamps[0];
+
+    TraceForCategoryImpl(instances, category, event_name, type, track,
+                         timestamps, std::forward<Arguments>(args)...);
+  }
+
+  template <typename CategoryType,
+            typename EventNameType,
+            typename TrackType = Track,
+            typename TrackTypeCheck =
+                typename std::enable_if<IsValidTrack<TrackType>()>::type,
+            typename... Arguments>
+  static void TraceForCategoryImpl(
+      uint32_t instances,
+      const CategoryType& category,
+      const EventNameType& event_name,
+      perfetto::protos::pbzero::TrackEvent::Type type,
+      const TrackType& track,
+      TimestampCollection& timestamps,
+      Arguments&&... args) PERFETTO_ALWAYS_INLINE {
     using CatTraits = CategoryTraits<CategoryType>;
     const Category* static_category =
         CatTraits::GetStaticCategory(Registry, category);
@@ -537,8 +615,14 @@ class TrackEventDataSource
           }
 
           const TrackEventTlsState& tls_state = *ctx.GetCustomTlsState();
-          TraceTimestamp trace_timestamp = ::perfetto::TraceTimestampTraits<
-              TimestampType>::ConvertTimestampToTraceTimeNs(timestamp);
+
+          TraceTimestamp& trace_timestamp =
+              timestamps.stamps[tls_state.clock_index];
+          if (PERFETTO_LIKELY(trace_timestamp.value ==
+                              TraceTimestamp::kInvalidValue)) {
+            trace_timestamp.value =
+                TrackEventInternal::GetTimeNs(trace_timestamp.clock_id);
+          }
 
           TraceWriterBase* trace_writer = ctx.tls_inst_->trace_writer.get();
           // Make sure incremental state is valid.

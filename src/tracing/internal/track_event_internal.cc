@@ -356,6 +356,16 @@ uint64_t TrackEventInternal::GetTimeNs() {
 }
 
 // static
+uint64_t TrackEventInternal::GetTimeNs(uint32_t clock_id) {
+  if (clock_id == protos::pbzero::BUILTIN_CLOCK_BOOTTIME)
+    return static_cast<uint64_t>(perfetto::base::GetBootTimeNs().count());
+  else if (clock_id == protos::pbzero::BUILTIN_CLOCK_MONOTONIC)
+    return static_cast<uint64_t>(perfetto::base::GetWallTimeNs().count());
+  PERFETTO_DCHECK(clock_id == protos::pbzero::BUILTIN_CLOCK_MONOTONIC_RAW);
+  return static_cast<uint64_t>(perfetto::base::GetWallTimeRawNs().count());
+}
+
+// static
 TraceTimestamp TrackEventInternal::GetTraceTime() {
   return {kClockIdIncremental, GetTimeNs()};
 }

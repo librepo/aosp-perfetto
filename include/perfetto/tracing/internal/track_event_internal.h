@@ -29,6 +29,7 @@
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
 
+#include <limits>
 #include <unordered_map>
 
 namespace perfetto {
@@ -47,6 +48,9 @@ struct TraceTimestamp {
   // Learn more: `clock_snapshot.proto`
   uint32_t clock_id;
   uint64_t value;
+
+  static constexpr uint64_t kInvalidValue =
+      std::numeric_limits<uint64_t>::max();
 };
 
 class EventContext;
@@ -97,6 +101,9 @@ class PERFETTO_EXPORT_COMPONENT BaseTrackEventInternedDataIndex {
 };
 
 struct TrackEventTlsState {
+  static constexpr uint32_t kClockIndexDefault = 0;
+  static constexpr uint32_t kClockIndexMonotonicRaw = 1;
+
   template <typename TraceContext>
   explicit TrackEventTlsState(const TraceContext& trace_context);
   bool enable_thread_time_sampling = false;
@@ -104,6 +111,7 @@ struct TrackEventTlsState {
   bool filter_dynamic_event_names = false;
   uint64_t timestamp_unit_multiplier = 1;
   uint32_t default_clock;
+  uint32_t clock_index = 0;
 };
 
 struct TrackEventIncrementalState {
@@ -267,6 +275,7 @@ class PERFETTO_EXPORT_COMPONENT TrackEventInternal {
 
   // Get the current time in nanoseconds in the trace clock timebase.
   static uint64_t GetTimeNs();
+  static uint64_t GetTimeNs(uint32_t clock_id);
 
   static TraceTimestamp GetTraceTime();
 
@@ -314,6 +323,7 @@ template <typename TraceContext>
 TrackEventTlsState::TrackEventTlsState(const TraceContext& trace_context) {
   auto locked_ds = trace_context.GetDataSourceLocked();
   bool disable_incremental_timestamps = false;
+  clock_index = kClockIndexDefault;
   if (locked_ds.valid()) {
     const auto& config = locked_ds->GetConfig();
     disable_incremental_timestamps = config.disable_incremental_timestamps();
@@ -322,6 +332,10 @@ TrackEventTlsState::TrackEventTlsState(const TraceContext& trace_context) {
     enable_thread_time_sampling = config.enable_thread_time_sampling();
     if (config.has_timestamp_unit_multiplier()) {
       timestamp_unit_multiplier = config.timestamp_unit_multiplier();
+    }
+    if (config.has_use_monotonic_raw_clock() &&
+        config.use_monotonic_raw_clock()) {
+      clock_index = kClockIndexMonotonicRaw;
     }
   }
   if (disable_incremental_timestamps) {
