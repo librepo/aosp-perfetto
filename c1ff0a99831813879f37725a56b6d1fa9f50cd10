@@ -39,6 +39,30 @@
       },
       "revId": "c1ff0a99831813879f37725a56b6d1fa9f50cd10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9cfbd31_882768d7",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2023-01-06T10:57:07Z",
+      "side": 1,
+      "message": "In this case, I\u0027m not sure how we can create a function for selecting a subcause, because a function will be called for each cause separately and this is not efficient.\nI moved creating a substage to a separate table. So now selecting a |sub_cause_of_jank| is more explicit and later we can add additional logic to selecting a |sub_cause_of_jank|.",
+      "parentUuid": "41cd6ffb_d03f6b48",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 47
+      },
+      "revId": "c1ff0a99831813879f37725a56b6d1fa9f50cd10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
