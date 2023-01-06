@@ -34,6 +34,24 @@
       "parentUuid": "6a7db905_18f5475b",
       "revId": "0f1a298661af4af22e87f1be84622e461a02fb88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f2e8113_4b820c84",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2023-01-06T13:37:38Z",
+      "side": 1,
+      "message": "I don\u0027t think that it is possible to write a common function.\n\nThe logic for top-level and sub-level breakdowns is a bit different.\n\nFor top-level breakdowns:\n - Get Prev, Cur, Next slices. \n - Since there are two deltas Cur-Prev and Cur-Next, we have to chose only one neighbour. For each breakdown chose a neighbour which has a maximum delta. That is, max(Cur[breakdown_name].dur- Prev[breakdown_name].dur, Cur[breakdown_name].dur- Next[breakdown_name].dur).\n - Now we have only one delta for each breakdown and we can choose the breakdown which has a maximum delta.\n \nFor sub-level breakdowns:\n- Get Neighbour and Cur slices.\n- We have only one neighbour, so we can immediately choose the sub-breakdown which has a maximum delta.\n\nThat is, the common part is to select a breakdown with a maximum delta. This part is very simple \"SELECT *, max(delta) ... GROUP BY id)\".",
+      "parentUuid": "52fa5658_4489cd87",
+      "revId": "0f1a298661af4af22e87f1be84622e461a02fb88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
