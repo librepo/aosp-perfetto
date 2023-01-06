@@ -16,6 +16,24 @@
       "message": "This feels like a redundant effort to get the same result, for example to get the cause, you have to join with previous and next, and get the maximum top level delta, and now to we are adding this logic again for a lower level slice, calculating previous and next to get the delta.\n\nThis can be achieved by calling CREATE_VIEW_FUNCTION https://perfetto.dev/docs/analysis/metrics#create_view_function-\nWhere it takes prev,cur,next slice id, and returns the name of the child cause.\n\nI\u0027m not against merging this, and iterating later to simplify in a follow up, but in the current state it\u0027s a little complex!",
       "revId": "0f1a298661af4af22e87f1be84622e461a02fb88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52fa5658_4489cd87",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-01-06T11:57:39Z",
+      "side": 1,
+      "message": "The end result I want to encapsulate in a function here is : \n\nGiven slices A,B and C, find the child with the maximum delta between previous and next.\n\n\nand this function can be used to find the cause, and later to find the sub-cause.",
+      "parentUuid": "6a7db905_18f5475b",
+      "revId": "0f1a298661af4af22e87f1be84622e461a02fb88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
