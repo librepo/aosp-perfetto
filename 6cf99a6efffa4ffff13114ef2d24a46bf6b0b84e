@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9498498d_97c0809f",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-01-06T09:48:10Z",
+      "side": 1,
+      "message": "Should this be a function?\n\nJavaNotToplevel(category)?",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 64
+      },
+      "revId": "6cf99a6efffa4ffff13114ef2d24a46bf6b0b84e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d6f4bff_98082d1b",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-01-06T09:48:10Z",
+      "side": 1,
+      "message": "Should this be a function?\n\nAnyToplevelSlice(category)",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 249,
+        "endChar": 61
+      },
+      "revId": "6cf99a6efffa4ffff13114ef2d24a46bf6b0b84e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4ee3487_9d6e0405",
         "filename": "test/trace_processor/chrome/top_level_java_choreographer_slices_top_level_java_chrome_tasks_test.out",
         "patchSetId": 1
@@ -50,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4dc5a59d_d01c36f0",
+        "filename": "test/trace_processor/chrome/top_level_java_choreographer_slices_top_level_java_chrome_tasks_test.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-01-06T09:48:10Z",
+      "side": 1,
+      "message": "I would also suggest a time range rather then a single time stamp, we want to collect a bit of variety, but not make it impossible to manually verify.",
+      "parentUuid": "3e8111f8_a9ee868e",
+      "range": {
+        "startLine": 3,
+        "startChar": 1,
+        "endLine": 3,
+        "endChar": 14
+      },
+      "revId": "6cf99a6efffa4ffff13114ef2d24a46bf6b0b84e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "898efc1d_2bf39bd4",
         "filename": "test/trace_processor/chrome/top_level_java_chrome_tasks_test.sql",
         "patchSetId": 1
@@ -61,6 +131,24 @@
       "writtenOn": "2023-01-03T15:04:59Z",
       "side": 1,
       "message": "Does this work locally without ```suppress_query_output```?\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/metrics/sql/chrome/experimental_reliable_chrome_tasks_delaying_input_processing.sql;l\u003d20?q\u003dsuppress_query_output\u0026sq\u003d\n\n\nI thought adding ```AS suppress_query_output``` is necessary here.",
+      "revId": "6cf99a6efffa4ffff13114ef2d24a46bf6b0b84e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a10ce92d_ab4ea220",
+        "filename": "test/trace_processor/chrome/top_level_java_chrome_tasks_test.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-01-06T09:48:10Z",
+      "side": 1,
+      "message": "It used to be, but is no longer required, since Lalit updated SQLite one time.",
+      "parentUuid": "898efc1d_2bf39bd4",
       "revId": "6cf99a6efffa4ffff13114ef2d24a46bf6b0b84e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
