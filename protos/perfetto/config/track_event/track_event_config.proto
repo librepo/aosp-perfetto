@@ -95,4 +95,9 @@ message TrackEventConfig {
   // When true, event_names wrapped in perfetto::DynamicString will be filtered
   // out.
   optional bool filter_dynamic_event_names = 9;
+
+  // Default: false
+  // If true, overrides the default timestamp clock and uses a raw hardware
+  // based monotonic clock for getting timestamps.
+  optional bool use_monotonic_raw_clock = 10;
 }
