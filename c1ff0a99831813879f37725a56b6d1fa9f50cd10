@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bcfb284_864bff1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-01-06T09:43:42Z",
+      "side": 1,
+      "message": "I\u0027m going to let Omar take a look at this but overall looks decent to me, lets just consider where we want to take this, which is long term being able to easily write a query to tag stages with our specific causes.",
+      "revId": "c1ff0a99831813879f37725a56b6d1fa9f50cd10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41cd6ffb_d03f6b48",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-01-06T09:43:42Z",
+      "side": 1,
+      "message": "Can we write this as some sort of function perhaps?\n\nI\u0027m wondering how we extend this. For SubmitCompositorFrameToPresention we have sub stages, but for example RendererCompositorQueuingDelay we have seen 3 different reasons\n\n1) jitter\n2) longer than a vsync interval weighting\n3) start of scrolls/The user changing directions causing small jitter.\n\nIf we want to tag RendererCompositorQueuingDelay with a sub cause we\u0027ll need an easy to extend method to do so.\n\nWould be worth thinking about this now, or at the very least in a follow up.",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 47
+      },
+      "revId": "c1ff0a99831813879f37725a56b6d1fa9f50cd10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
