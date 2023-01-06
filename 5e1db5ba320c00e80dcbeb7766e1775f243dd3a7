@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48193aa0_7df36c87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-01-06T01:45:39Z",
+      "side": 1,
+      "message": "By the way, is there anything I can do to help with aosp/2355223? I\u0027m planning to merge aosp-master into the mainline branch, but plan to hold off until these size reductions are submitted.",
+      "revId": "5e1db5ba320c00e80dcbeb7766e1775f243dd3a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
