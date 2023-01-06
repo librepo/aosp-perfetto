@@ -52,6 +52,24 @@
       "parentUuid": "52fa5658_4489cd87",
       "revId": "0f1a298661af4af22e87f1be84622e461a02fb88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c64eae_72185376",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-01-06T15:34:05Z",
+      "side": 1,
+      "message": "Selecting the max delta is not the part I want to simplify here.\n\nGetting the children, comparing the children, and selecting the child with the max delta is the part I want to simplify.\n\nYou can probably re-use the logic in the following lay.\n\nfor the cause ```GET_MAX_DELTA(GET_JANK_CAUSE(prev_latency_id,cur_latency_id), GET_JANK_CAUSE(cur_latency_id,next_latency_id))```\n\nand then\n```GET_JANK_CAUSE(cur_child_slice_id, neighbour_problematic_child_slice_id)```\n\nand move all the joining with children logic inside ```GET_JANK_CAUSE```\n\nalso we can consider using the descendent_slice function instead of joining with the entire slice table.\n\nhttps://perfetto.dev/docs/analysis/trace-processor#descendant-slice\n\n\nI know this can be a big refactor, so it\u0027s okay to do this later and merge this now 😊",
+      "parentUuid": "9f2e8113_4b820c84",
+      "revId": "0f1a298661af4af22e87f1be84622e461a02fb88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
