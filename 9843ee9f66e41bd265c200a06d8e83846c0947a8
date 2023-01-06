@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc15e668_5205f536",
+        "filename": "python/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-06T11:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adf53e66_6352fac4",
+      "revId": "9843ee9f66e41bd265c200a06d8e83846c0947a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af4125c4_795f5a19",
