@@ -49,6 +49,7 @@ ftrace_proto_names = [
   "lowmemorykiller.proto",
   "mali.proto",
   "mdss.proto",
+  "meson_atrace.proto",
   "mm_event.proto",
   "net.proto",
   "oom.proto",
