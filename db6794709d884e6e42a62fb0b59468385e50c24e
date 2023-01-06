@@ -16,6 +16,161 @@
       "message": "Leaving this to Anna to take a look because she has been looking a lot more into metrics recently.",
       "revId": "db6794709d884e6e42a62fb0b59468385e50c24e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27cc946a_414f0906",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-06T07:20:53Z",
+      "side": 1,
+      "message": "Please add a test. Look at diff tests and code in `perfetto/test/trace_processor`",
+      "revId": "db6794709d884e6e42a62fb0b59468385e50c24e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f2e6d7b_da91d895",
+        "filename": "src/trace_processor/metrics/sql/android/adservices.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-06T07:20:53Z",
+      "side": 1,
+      "message": "Add description (comment) to views that are important and prefix unimportant views with \"internal_\".",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "db6794709d884e6e42a62fb0b59468385e50c24e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f6577a_45e8e076",
+        "filename": "src/trace_processor/metrics/sql/android/adservices.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-06T07:20:53Z",
+      "side": 1,
+      "message": "Add DROPs to created views in case somebody would run this script multiple times.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "db6794709d884e6e42a62fb0b59468385e50c24e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c3a1f5_ef1305ec",
+        "filename": "src/trace_processor/metrics/sql/android/adservices.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-06T07:20:53Z",
+      "side": 1,
+      "message": "It might be a very stupid question, so feel free to tell me so. I don\u0027t understand this query and what are you trying to accomplish. You are getting all ts and \"joining?\" with all other ts? Why don\u0027t you just\n```\nSELECT\n  ts\n  ts + dur as end_time\nFROM slice\nWHERE name GLOB \u0027RunOnDeviceAdSelection\u0027\n```\n?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 6
+      },
+      "revId": "db6794709d884e6e42a62fb0b59468385e50c24e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a2a0b3d_d020f383",
+        "filename": "src/trace_processor/metrics/sql/android/adservices.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-06T07:20:53Z",
+      "side": 1,
+      "message": "Are you sure you didn\u0027t want to do GLOB? This is the standard way of doing this usually.",
+      "range": {
+        "startLine": 20,
+        "startChar": 36,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "db6794709d884e6e42a62fb0b59468385e50c24e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc1f5054_e406b902",
+        "filename": "src/trace_processor/metrics/sql/android/adservices.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-06T07:20:53Z",
+      "side": 1,
+      "message": "I don\u0027t think we have a table called slices.",
+      "range": {
+        "startLine": 20,
+        "startChar": 18,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "db6794709d884e6e42a62fb0b59468385e50c24e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de33f2de_a8f56937",
+        "filename": "src/trace_processor/metrics/sql/android/adservices.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-06T07:20:53Z",
+      "side": 1,
+      "message": "Honest question - where is this table from? I can\u0027t find it anywhere. Did you mean \u0027on_device_ad_selection\u0027 maybe?",
+      "range": {
+        "startLine": 24,
+        "startChar": 80,
+        "endLine": 24,
+        "endChar": 90
+      },
+      "revId": "db6794709d884e6e42a62fb0b59468385e50c24e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
