@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef80ce3f_b530f1ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-06T13:05:27Z",
+      "side": 1,
+      "message": "LGTM % a comment.",
+      "revId": "25c02a2b52a305898e784bd9699677ba7af75b0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c165af6_4dbda49d",
+        "filename": "python/run_tests.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-06T13:05:27Z",
+      "side": 1,
+      "message": "Uhhhh please don\u0027t disable existing tests 😊",
+      "range": {
+        "startLine": 47,
+        "startChar": 40,
+        "endLine": 50,
+        "endChar": 67
+      },
+      "revId": "25c02a2b52a305898e784bd9699677ba7af75b0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
