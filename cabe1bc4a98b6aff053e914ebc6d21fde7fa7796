@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a35bf747_42d5ebed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-06T02:19:45Z",
+      "side": 1,
+      "message": "Please rebase from your side and we\u0027ll merge this",
+      "revId": "cabe1bc4a98b6aff053e914ebc6d21fde7fa7796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
