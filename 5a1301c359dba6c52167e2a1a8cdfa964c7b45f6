@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "825d2f49_df006c4e",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-06T16:59:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f5bf3cc_3b21c99a",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 15
+      },
+      "revId": "5a1301c359dba6c52167e2a1a8cdfa964c7b45f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "818e7703_ddae32ad",
@@ -95,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e72fc1f_3f250ec7",
+        "filename": "test/trace_processor/include_index.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-06T16:59:21Z",
+      "side": 1,
+      "message": "I don\u0027t know how, as test is a build in python thingy",
+      "parentUuid": "b1099408_ca12b8f0",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "5a1301c359dba6c52167e2a1a8cdfa964c7b45f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72f5c123_118088b8",
         "filename": "test/trace_processor/tmp_create_index_py.py",
         "patchSetId": 5
@@ -106,6 +154,30 @@
       "writtenOn": "2023-01-05T13:02:14Z",
       "side": 1,
       "message": "You said this shouldn\u0027t be checked in right?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 36
+      },
+      "revId": "5a1301c359dba6c52167e2a1a8cdfa964c7b45f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc173a5_7191d064",
+        "filename": "test/trace_processor/tmp_create_index_py.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-06T16:59:21Z",
+      "side": 1,
+      "message": "Do you mean the script? If so, yes, I will remove the script and include all of the generated stuff in final version of the CL. For now I wanted to keep it all clean so review would be easier.",
+      "parentUuid": "72f5c123_118088b8",
       "range": {
         "startLine": 90,
         "startChar": 0,
@@ -158,6 +230,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff378fad_b61fa86c",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-06T16:59:21Z",
+      "side": 1,
+      "message": "It doesn\u0027t work as test is a python build in thing. Or at least I don\u0027t know how to do it.",
+      "parentUuid": "1615e895_1fd7148e",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "5a1301c359dba6c52167e2a1a8cdfa964c7b45f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd8e536f_7c10e7b4",
         "filename": "tools/diff_test_trace_processor.py",
         "patchSetId": 5
@@ -192,6 +288,30 @@
       "writtenOn": "2023-01-05T13:02:14Z",
       "side": 1,
       "message": "Why is this file changing?",
+      "range": {
+        "startLine": 85,
+        "startChar": 54,
+        "endLine": 89,
+        "endChar": 6
+      },
+      "revId": "5a1301c359dba6c52167e2a1a8cdfa964c7b45f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04922778_56108c23",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-06T16:59:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "24694e26_6178e324",
       "range": {
         "startLine": 85,
         "startChar": 54,
