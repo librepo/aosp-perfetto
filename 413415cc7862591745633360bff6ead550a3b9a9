@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1256b991_aeb981bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1983725
+      },
+      "writtenOn": "2023-01-06T21:46:51Z",
+      "side": 1,
+      "message": "Done\n\nSorry for the late reply, was fiddling with the implementation to reduce the new overhead. Unfortunately an additional ~20ns overhead was added in the case where the default clock is being used, as you should be able to see from the benchmark. That\u0027s as low as I was able to get it.\n\nIf that is unacceptable, I\u0027m wondering if it might be better to add this option to TracingInitArgs when initializing a trace instead? That way you could set a single clock for every data source to use and avoid the additional branch that was added in TraceForCategoryImpl (TrackEventDataSource.h line 621) that checks whether or not a timestamp has already been collected for the requested clock. I think it would be more ideal to be able to set the option in the TrackEventConfig, but I think an option in TracingInitArgs could work too.",
+      "parentUuid": "c9b4d996_400a5720",
+      "revId": "413415cc7862591745633360bff6ead550a3b9a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cff6c5a1_914efada",
         "filename": "src/tracing/internal/track_event_internal.cc",
         "patchSetId": 1
