@@ -134,6 +134,15 @@ void ProcessTracker::UpdateThreadNameByUtid(UniqueTid utid,
   if (thread_name_id.is_null())
     return;
 
+  // Ftrace doesn't always know the thread name (see ftrace documentation for
+  // saved_cmdlines) so some events name a process as "<...>". Don't update any
+  // thread's name with the "unknown" name.
+  const auto unknown_thread_name_id = context_->storage->InternString("<...>");
+  if (priority == ThreadNamePriority::kFtrace &&
+      thread_name_id == unknown_thread_name_id) {
+    return;
+  }
+
   auto* thread_table = context_->storage->mutable_thread_table();
   if (priority >= thread_name_priorities_[utid]) {
     thread_table->mutable_name()->Set(utid, thread_name_id);
