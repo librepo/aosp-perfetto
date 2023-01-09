@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dcea91b_6f6c9c69",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-09T15:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62415e54_a7855397",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "76ccd03eb82f3a956a3b4bf498c1a9599f33b04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc4d596b_c1cf8701",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-09T14:16:51Z",
       "side": 1,
       "message": "QUERY",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "76ccd03eb82f3a956a3b4bf498c1a9599f33b04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2425d5b2_689569a0",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-09T15:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc4d596b_c1cf8701",
       "range": {
         "startLine": 24,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "813e938a_10c4da21",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-09T15:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5fa9331_bd4e2dbd",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "76ccd03eb82f3a956a3b4bf498c1a9599f33b04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f2c8058_1171beb9",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-01-09T14:16:51Z",
       "side": 1,
       "message": "isinstance is more idiomatic than type",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "76ccd03eb82f3a956a3b4bf498c1a9599f33b04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2cace1b_1aa0cfb2",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-09T15:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f2c8058_1171beb9",
       "range": {
         "startLine": 40,
         "startChar": 11,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f771b196_7cca46a2",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-09T15:48:27Z",
+      "side": 1,
+      "message": "DiffTest?",
+      "parentUuid": "1f595335_402ffdb8",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "76ccd03eb82f3a956a3b4bf498c1a9599f33b04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e744dad_23c62f4a",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a7a1cd2_e7656ce6",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-09T15:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e744dad_23c62f4a",
+      "range": {
+        "startLine": 51,
+        "startChar": 59,
+        "endLine": 51,
+        "endChar": 68
+      },
+      "revId": "76ccd03eb82f3a956a3b4bf498c1a9599f33b04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50a0d678_f5fc3429",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-01-09T14:16:51Z",
       "side": 1,
       "message": "Please use list comprehension: it\u0027s more \"pythonic\" than this.",
+      "range": {
+        "startLine": 92,
+        "startChar": 14,
+        "endLine": 92,
+        "endChar": 45
+      },
+      "revId": "76ccd03eb82f3a956a3b4bf498c1a9599f33b04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5126d19_d45edd0b",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-09T15:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50a0d678_f5fc3429",
       "range": {
         "startLine": 92,
         "startChar": 14,

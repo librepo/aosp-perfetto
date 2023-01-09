@@ -260,6 +260,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb549d96_80a1a6e0",
+        "filename": "test/trace_processor/tmp_create_index_py.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-09T15:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dc173a5_7191d064",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 36
+      },
+      "revId": "5a1301c359dba6c52167e2a1a8cdfa964c7b45f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2320fd4b_c16e2224",
@@ -356,6 +380,30 @@
       "side": 1,
       "message": "Then please import these inside just the function where you need them (Python imports do not need to be at the start of the file but can instead be scoped to a function.",
       "parentUuid": "ff378fad_b61fa86c",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "5a1301c359dba6c52167e2a1a8cdfa964c7b45f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "793e3729_f580a271",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-09T15:48:27Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you are proposing would be easier than what we have here now.",
+      "parentUuid": "f59199f4_a35c58e9",
       "range": {
         "startLine": 42,
         "startChar": 0,
