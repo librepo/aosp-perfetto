@@ -1,0 +1,19 @@
+syntax = "proto2";
+
+package perfetto.protos;
+
+import "protos/perfetto/trace_processor/trace_processor.proto";
+
+message CloudTraceProcessorRpcRequest {
+  optional TraceProcessorRpc trace_processor_rpc = 1;
+}
+
+message CloudTraceProcessorRpcResponse {
+  message TraceComplete {}
+
+  optional string trace_path = 1;
+  oneof response {
+    TraceProcessorRpc trace_data = 2;
+    TraceComplete trace_complete = 3;
+  }
+}
