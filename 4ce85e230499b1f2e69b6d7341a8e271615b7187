@@ -81,6 +81,30 @@
       },
       "revId": "4ce85e230499b1f2e69b6d7341a8e271615b7187",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d6a4c4_4fdfce9e",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-09T10:01:40Z",
+      "side": 1,
+      "message": "Nick pinged me offline, as far as I can see it should always be `tgid` % kernel shenanigans I\u0027m ignorant of.",
+      "parentUuid": "a3586605_dc394421",
+      "range": {
+        "startLine": 1392,
+        "startChar": 0,
+        "endLine": 1393,
+        "endChar": 51
+      },
+      "revId": "4ce85e230499b1f2e69b6d7341a8e271615b7187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
