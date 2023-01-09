@@ -38,6 +38,7 @@ source_set("protozero") {
   public_deps = [ "../../include/perfetto/public:protozero" ]
   sources = [
     "heap_buffer.cc",
+    "pb_decoder.cc",
     "stream_writer.cc",
     "stream_writer.h",
   ]
