@@ -57,6 +57,30 @@
       },
       "revId": "4ce85e230499b1f2e69b6d7341a8e271615b7187",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3586605_dc394421",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1873737
+      },
+      "writtenOn": "2023-01-09T09:55:42Z",
+      "side": 1,
+      "message": "Hi Lalit, Thanks for your comment. Yes, it\u0027s `current-\u003etgid` is tgid here  lwis_trace.h - https://partner-android.git.corp.google.com/kernel/private/google-modules/lwis/+/refs/heads/android14-gs-pixel-5.15/lwis_trace.h",
+      "parentUuid": "334d1f5c_922f5d35",
+      "range": {
+        "startLine": 1392,
+        "startChar": 0,
+        "endLine": 1393,
+        "endChar": 51
+      },
+      "revId": "4ce85e230499b1f2e69b6d7341a8e271615b7187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
