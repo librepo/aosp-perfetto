@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "655a3509_03e3ae76",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-09T17:03:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0512b818_1ead6296",
+      "range": {
+        "startLine": 30,
+        "startChar": 15,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "5e43525eb8d4fea591a6b53a43a84da2deaab5a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efac3c16_b7263139",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fe99118_92bace09",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-09T17:03:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efac3c16_b7263139",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "5e43525eb8d4fea591a6b53a43a84da2deaab5a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0ea092a_bc8b63f8",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-01-09T16:29:21Z",
       "side": 1,
       "message": "Please move this to the read_all_tests function. Also instead of * you should just import the one function you need from that file.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "5e43525eb8d4fea591a6b53a43a84da2deaab5a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f025b24d_69ab711f",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-09T17:03:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0ea092a_bc8b63f8",
       "range": {
         "startLine": 42,
         "startChar": 0,
