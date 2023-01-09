@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0dea373_8fb8d189",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-01-09T15:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9498498d_97c0809f",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 64
+      },
+      "revId": "6cf99a6efffa4ffff13114ef2d24a46bf6b0b84e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d6f4bff_98082d1b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-06T09:48:10Z",
       "side": 1,
       "message": "Should this be a function?\n\nAnyToplevelSlice(category)",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 249,
+        "endChar": 61
+      },
+      "revId": "6cf99a6efffa4ffff13114ef2d24a46bf6b0b84e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ace25d4f_e3e153fc",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-01-09T15:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d6f4bff_98082d1b",
       "range": {
         "startLine": 249,
         "startChar": 4,
@@ -108,6 +156,30 @@
       "side": 1,
       "message": "I would also suggest a time range rather then a single time stamp, we want to collect a bit of variety, but not make it impossible to manually verify.",
       "parentUuid": "3e8111f8_a9ee868e",
+      "range": {
+        "startLine": 3,
+        "startChar": 1,
+        "endLine": 3,
+        "endChar": 14
+      },
+      "revId": "6cf99a6efffa4ffff13114ef2d24a46bf6b0b84e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6526ab15_0fe90b2f",
+        "filename": "test/trace_processor/chrome/top_level_java_choreographer_slices_top_level_java_chrome_tasks_test.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-01-09T15:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dc5a59d_d01c36f0",
       "range": {
         "startLine": 3,
         "startChar": 1,
