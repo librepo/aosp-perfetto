@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a72cd06_1bf8898f",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-09T12:14:32Z",
+      "side": 1,
+      "message": "I would move this to SystraceParser instead of here. This code does not need to be run for non-systrace trace formats.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 0
+      },
+      "revId": "222b7c6d48523dad058a00e53e5d8c45e61a05d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
