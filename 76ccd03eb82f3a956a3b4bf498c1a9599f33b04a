@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62415e54_a7855397",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-09T14:16:51Z",
+      "side": 1,
+      "message": "All the classes here need comments/docstrings because this is the public API for diff testing.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "76ccd03eb82f3a956a3b4bf498c1a9599f33b04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc4d596b_c1cf8701",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-09T14:16:51Z",
+      "side": 1,
+      "message": "QUERY",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "76ccd03eb82f3a956a3b4bf498c1a9599f33b04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5fa9331_bd4e2dbd",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-09T14:16:51Z",
+      "side": 1,
+      "message": "METRIC",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "76ccd03eb82f3a956a3b4bf498c1a9599f33b04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f2c8058_1171beb9",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-09T14:16:51Z",
+      "side": 1,
+      "message": "isinstance is more idiomatic than type",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "76ccd03eb82f3a956a3b4bf498c1a9599f33b04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f595335_402ffdb8",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-09T14:16:51Z",
+      "side": 1,
+      "message": "This needs to be named better. I\u0027ve not read the rest of your code yet to say what this should be but ParameterizedTest is a bit too generic.",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "76ccd03eb82f3a956a3b4bf498c1a9599f33b04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e744dad_23c62f4a",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-09T14:16:51Z",
+      "side": 1,
+      "message": "type annotation for this?",
+      "range": {
+        "startLine": 51,
+        "startChar": 59,
+        "endLine": 51,
+        "endChar": 68
+      },
+      "revId": "76ccd03eb82f3a956a3b4bf498c1a9599f33b04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a0d678_f5fc3429",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-09T14:16:51Z",
+      "side": 1,
+      "message": "Please use list comprehension: it\u0027s more \"pythonic\" than this.",
+      "range": {
+        "startLine": 92,
+        "startChar": 14,
+        "endLine": 92,
+        "endChar": 45
+      },
+      "revId": "76ccd03eb82f3a956a3b4bf498c1a9599f33b04a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

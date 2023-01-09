@@ -189,6 +189,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4278301_4699f549",
+        "filename": "test/trace_processor/include_index.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-09T14:16:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5e72fc1f_3f250ec7",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "5a1301c359dba6c52167e2a1a8cdfa964c7b45f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72f5c123_118088b8",
@@ -308,6 +332,30 @@
       "side": 1,
       "message": "It doesn\u0027t work as test is a python build in thing. Or at least I don\u0027t know how to do it.",
       "parentUuid": "1615e895_1fd7148e",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "5a1301c359dba6c52167e2a1a8cdfa964c7b45f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f59199f4_a35c58e9",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-09T14:16:51Z",
+      "side": 1,
+      "message": "Then please import these inside just the function where you need them (Python imports do not need to be at the start of the file but can instead be scoped to a function.",
+      "parentUuid": "ff378fad_b61fa86c",
       "range": {
         "startLine": 42,
         "startChar": 0,
