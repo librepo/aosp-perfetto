@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc5de179_7dc51c98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-09T21:09:09Z",
+      "side": 1,
+      "message": "Thanks a lot for the hard work on this.\nI like where this is going, have a bunch of comments but nothing major.\n\n+Daniele / Hector: can I ask one of you to have another pair of eyes on this? (I don\u0027t need both, just pick one between yourselves)",
+      "revId": "d62da265dcc3f43a69953b5a8f2bed00ccbe2c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d43840_9093ab82",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-09T21:09:09Z",
+      "side": 1,
+      "message": "I\u0027d prefer, for consistency, if the remembering the tracing_on state was owned by ftrace_config_muxer.h in FtraceState (e.g. call it saved_tracing_on) rather than in the FtraceProcfs class. that should stay static and only expose GetTracingOn() / SetTracingOn(bool) methods.",
+      "range": {
+        "startLine": 602,
+        "startChar": 13,
+        "endLine": 602,
+        "endChar": 26
+      },
+      "revId": "d62da265dcc3f43a69953b5a8f2bed00ccbe2c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e13c6ce8_9e359a7b",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-09T21:09:09Z",
+      "side": 1,
+      "message": "why this? seems an unnecessary double-check. The code paths before should deal with this. In the worst case what\u0027s the problem of writing 1 again? Is there any side effect?",
+      "range": {
+        "startLine": 412,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 16
+      },
+      "revId": "d62da265dcc3f43a69953b5a8f2bed00ccbe2c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "594ae419_cc7d7990",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-09T21:09:09Z",
+      "side": 1,
+      "message": "can we maintain the old string (enabled ftrace) unless there is a good reason to change it? It makes it harder to code search when sombody gets the message from an older version of android (because then you make the string disappear)\nDitto below",
+      "range": {
+        "startLine": 414,
+        "startChar": 28,
+        "endLine": 414,
+        "endChar": 53
+      },
+      "revId": "d62da265dcc3f43a69953b5a8f2bed00ccbe2c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a8b7fc_31a042a1",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-09T21:09:09Z",
+      "side": 1,
+      "message": "ditto about not changing log messages",
+      "range": {
+        "startLine": 420,
+        "startChar": 37,
+        "endLine": 420,
+        "endChar": 54
+      },
+      "revId": "d62da265dcc3f43a69953b5a8f2bed00ccbe2c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "865e664a_15d831be",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-09T21:09:09Z",
+      "side": 1,
+      "message": "i think we need should look only at the first character of events_enable.\nIn Android we have scripts that set ftrace histograms and triggers at boot.\nIn that case events_enable will be 0*, but we want to consider tracing as available.\n\nEffectively this code as-is will make tracing not work on modern android phones because this would return 0*",
+      "range": {
+        "startLine": 451,
+        "startChar": 36,
+        "endLine": 451,
+        "endChar": 56
+      },
+      "revId": "d62da265dcc3f43a69953b5a8f2bed00ccbe2c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6063626_82a2df95",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-09T21:09:09Z",
+      "side": 1,
+      "message": "I\u0027d avoid using 2 names for function that touch same tracefs file.\n\nCan we have just:\n\nbool GetTracingOn();\nvoid SetTracingOn(bool);",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 24
+      },
+      "revId": "d62da265dcc3f43a69953b5a8f2bed00ccbe2c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ab40fa_1c1a157f",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-09T21:09:09Z",
+      "side": 1,
+      "message": "see the other comment, this should be GetTracingOn() / SetTracingOn()\nThis class should stay stateless (% the path to the tracefs path)",
+      "range": {
+        "startLine": 141,
+        "startChar": 7,
+        "endLine": 141,
+        "endChar": 20
+      },
+      "revId": "d62da265dcc3f43a69953b5a8f2bed00ccbe2c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

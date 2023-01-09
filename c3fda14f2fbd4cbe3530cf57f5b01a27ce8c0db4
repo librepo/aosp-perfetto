@@ -34,6 +34,29 @@
       "parentUuid": "cfd1410b_f858c9e7",
       "revId": "c3fda14f2fbd4cbe3530cf57f5b01a27ce8c0db4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "099b5b12_96c59b37",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-09T21:09:09Z",
+      "side": 0,
+      "message": "we seem to have lost this error here, which was useful to debug ACL issues. Can we retain this?",
+      "range": {
+        "startLine": 753,
+        "startChar": 0,
+        "endLine": 753,
+        "endChar": 48
+      },
+      "revId": "c3fda14f2fbd4cbe3530cf57f5b01a27ce8c0db4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
