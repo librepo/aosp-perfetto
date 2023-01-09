@@ -70,6 +70,24 @@
       "parentUuid": "9f2e8113_4b820c84",
       "revId": "0f1a298661af4af22e87f1be84622e461a02fb88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ffaca1b_880415cf",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2023-01-09T07:06:54Z",
+      "side": 1,
+      "message": "Ok, thank you, I will think about it :)",
+      "parentUuid": "39c64eae_72185376",
+      "revId": "0f1a298661af4af22e87f1be84622e461a02fb88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

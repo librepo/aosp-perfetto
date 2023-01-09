@@ -63,6 +63,30 @@
       },
       "revId": "c1ff0a99831813879f37725a56b6d1fa9f50cd10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08431d1e_87aa735d",
+        "filename": "src/trace_processor/metrics/sql/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1959332
+      },
+      "writtenOn": "2023-01-09T07:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9cfbd31_882768d7",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 47
+      },
+      "revId": "c1ff0a99831813879f37725a56b6d1fa9f50cd10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
