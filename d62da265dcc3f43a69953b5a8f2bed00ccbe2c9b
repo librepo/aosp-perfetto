@@ -135,6 +135,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0dc0ff7c_4d20d7b7",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-09T21:17:14Z",
+      "side": 1,
+      "message": "just checked, this won\u0027t work on android, even if we look for the first char.\n\nOn android, after boot:\n\n```\nsu root cat /sys/kernel/tracing/events/enable                                  \u003c\nX\n```\n\nI think we should not look at events_enable at all and just force clear it before we start (unless we have the preserve option)",
+      "range": {
+        "startLine": 451,
+        "startChar": 36,
+        "endLine": 451,
+        "endChar": 57
+      },
+      "revId": "d62da265dcc3f43a69953b5a8f2bed00ccbe2c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6063626_82a2df95",
         "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
         "patchSetId": 8
