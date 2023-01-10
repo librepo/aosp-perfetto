@@ -51,8 +51,16 @@ SystraceLineParser::SystraceLineParser(TraceProcessorContext* ctx)
       waker_utid_id_(ctx->storage->InternString("waker_utid")) {}
 
 util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
+  // Ftrace doesn't always know the thread name (see ftrace documentation for
+  // saved_cmdlines) so some lines name a process "<...>". Don't use this bogus
+  // name for thread naming otherwise a real name from a previous line could be
+  // overwritten.
+  static constexpr std::string_view kUnknownThreadName = "<...>";
   auto utid = context_->process_tracker->UpdateThreadName(
-      line.pid, context_->storage->InternString(base::StringView(line.task)),
+      line.pid,
+      line.task == kUnknownThreadName
+          ? StringId::Null()
+          : context_->storage->InternString(base::StringView(line.task)),
       ThreadNamePriority::kFtrace);
 
   if (!line.tgid_str.empty() && line.tgid_str != "-----") {
