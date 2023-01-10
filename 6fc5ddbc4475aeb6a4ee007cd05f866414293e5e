@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f76b1ba9_c497a8ac",
+        "filename": "python/generators/trace_processor_table/public.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-10T13:59:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39edc119_8775ac9a",
+      "range": {
+        "startLine": 90,
+        "startChar": 11,
+        "endLine": 90,
+        "endChar": 53
+      },
+      "revId": "6fc5ddbc4475aeb6a4ee007cd05f866414293e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9111401f_c78e4aa5",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8934c11_f55d4a81",
+        "filename": "python/generators/trace_processor_table/public.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-10T13:59:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9111401f_c78e4aa5",
+      "range": {
+        "startLine": 176,
+        "startChar": 5,
+        "endLine": 176,
+        "endChar": 48
+      },
+      "revId": "6fc5ddbc4475aeb6a4ee007cd05f866414293e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f5c6404_0a7cba12",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-12-22T09:19:07Z",
       "side": 1,
       "message": "Have we thought about the inconsistency between stdlib docs and table docs in terms of typing? Shouldn\u0027t we do sth about it?",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "6fc5ddbc4475aeb6a4ee007cd05f866414293e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e9bc15_5fd4f754",
+        "filename": "src/trace_processor/tables/metadata_tables.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-10T13:59:00Z",
+      "side": 1,
+      "message": "I think we agreed that we should change the stdlib to match these types if I\u0027m not mistaken?",
+      "parentUuid": "9f5c6404_0a7cba12",
       "range": {
         "startLine": 34,
         "startChar": 17,
