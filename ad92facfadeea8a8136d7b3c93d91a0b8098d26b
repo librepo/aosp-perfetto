@@ -159,6 +159,24 @@
       "parentUuid": "e142ec0d_4c67441d",
       "revId": "ad92facfadeea8a8136d7b3c93d91a0b8098d26b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc7e0e1_5a2e4dfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-01-10T20:55:23Z",
+      "side": 1,
+      "message": "Ack,agree, second bullet point makes a lot sense to me.",
+      "parentUuid": "1846f0c9_c6eca44a",
+      "revId": "ad92facfadeea8a8136d7b3c93d91a0b8098d26b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
