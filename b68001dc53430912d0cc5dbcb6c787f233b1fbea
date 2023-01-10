@@ -22,6 +22,30 @@
       },
       "revId": "b68001dc53430912d0cc5dbcb6c787f233b1fbea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4ba2f1_fcb9da4a",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1984135
+      },
+      "writtenOn": "2023-01-10T19:58:40Z",
+      "side": 1,
+      "message": "I see, this is stage 1 of the transition, but c++17 features shouldn\u0027t be used until stage 2.\n\nI have followed the existing pattern of creating the id in the constructor.\n\nThank you for your patience iterating through this change.",
+      "parentUuid": "9a856746_4b204c07",
+      "range": {
+        "startLine": 58,
+        "startChar": 19,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "b68001dc53430912d0cc5dbcb6c787f233b1fbea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
