@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eef8b2a7_f66f96f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-10T10:18:06Z",
+      "side": 1,
+      "message": "Could you please take a look at trace processor standard library (stdlib) and think if any of the metrics here can be reused there? We would like to slowly steer from the metrics in the direction of standard library.\n\nAll of views/tables/functions/view_functions that don\u0027t use metrics and can be not templated can be put into stdlib - and if they are not aggregated strongly and are indented to be reused, they should be there. For things in active development you can put it into `experimental` module.",
+      "revId": "277ea4fb37315e95ab71a8c6622d5e3b7f27c7d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
