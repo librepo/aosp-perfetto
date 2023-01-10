@@ -22,6 +22,30 @@
       },
       "revId": "222b7c6d48523dad058a00e53e5d8c45e61a05d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f81b9d5d_0111d9b9",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1984135
+      },
+      "writtenOn": "2023-01-10T02:54:24Z",
+      "side": 1,
+      "message": "Thank you for you help on this.  Yes that makes sense to me too. In fact, this only happens as part of the \"line\" output, so I added the filtering for just that part of the parser",
+      "parentUuid": "0a72cd06_1bf8898f",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 0
+      },
+      "revId": "222b7c6d48523dad058a00e53e5d8c45e61a05d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

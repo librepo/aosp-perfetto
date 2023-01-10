@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a56d188_fae42122",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1984135
+      },
+      "writtenOn": "2023-01-10T02:54:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5033a676_fa0e2515",
+      "revId": "a7c2576f312056edc7b43f12df3a40384451c21b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86292386_3ddcefec",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "Sounds good, I have updated the approach so that instead \u003c...\u003e is ignored! \n\nIn the case that we never see the branch name and only ever see \"\u003c...\u003e\" we will just get thread name \"NULL\"",
       "parentUuid": "86292386_3ddcefec",
+      "range": {
+        "startLine": 37,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "a7c2576f312056edc7b43f12df3a40384451c21b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad4edb50_dd42a3c2",
+        "filename": "src/trace_processor/importers/common/process_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1984135
+      },
+      "writtenOn": "2023-01-10T02:54:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d85a7e8c_3811da7d",
       "range": {
         "startLine": 37,
         "startChar": 14,
