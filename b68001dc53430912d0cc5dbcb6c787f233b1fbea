@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a856746_4b204c07",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-10T13:00:29Z",
+      "side": 1,
+      "message": "Unfortunately we cannot use string_view because we\u0027re still a C++11 project for another month or so. Please change this to std::string or, even better, intern \"\u003c...\u003e\" in the constructor and check if the ids match instead.",
+      "range": {
+        "startLine": 58,
+        "startChar": 19,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "b68001dc53430912d0cc5dbcb6c787f233b1fbea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
