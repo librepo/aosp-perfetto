@@ -1,0 +1,144 @@
+/*
+ * Copyright (C) 2018 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package perfetto.protos;
+
+import "protos/perfetto/trace_processor/trace_processor.proto";
+
+// At lowest level, the wire-format of the RPC procol is a linear sequence of
+// CloudTraceProcessorRpc messages on each side of the byte pipe
+// Each message is prefixed by a tag (field = 1, type = length delimited) and a
+// varint encoding its size (this is so the whole stream can also be read /
+// written as if it was a repeated field of CloudTraceProcessorRpcStream).
+
+message CloudTraceProcessorRpcStream {
+  repeated CloudTraceProcessorRpc msg = 1;
+}
+
+message CloudTraceProcessorRpc {
+  enum CloudTraceProcessorMethod {
+    CTPM_UNSPECIFIED = 0;
+
+    // Methods sent between the client and the manager. Should not be sent
+    // to the manager or the session will be terminated with a fatal error.
+    CTPM_MANAGER_SESSION_CREATE = 1;
+    CTPM_MANAGER_TRACE_PROCESSOR_RPC = 2;
+
+    // Methods sent between the manager and the worker. Should not be sent
+    // to workers or the session will be terminated with a fatal error.
+    CTPM_WORKER_SESSION_CREATE = 101;
+    CTPM_WORKER_SET_TRACES = 102;
+    CTPM_WORKER_TRACE_PROCESSOR_RPC = 103;
+  }
+
+  // TODO(lalitm): describe this.
+  optional int64 seq = 1;
+
+  // This is returned when some unrecoverable error has been detected by the
+  // peer. No further responses will be sent and no further requests should
+  // be sent after receiving this.
+  optional string fatal_error = 2;
+
+  oneof type {
+    // Client -> TraceProcessor requests.
+    CloudTraceProcessorMethod request = 3;
+
+    // TraceProcessor -> Client responses.
+    CloudTraceProcessorMethod response = 4;
+
+    // This is sent back instead of filling |response| when the client sends a
+    // |request| which is not known by the CloudTraceProcessor service. This can
+    // happen when the client is newer than the service.
+    CloudTraceProcessorMethod invalid_request = 5;
+  }
+
+  // Request/Response arguments.
+  // Not all requests / responses require an argument.
+  oneof args {
+    // CloudTraceProcessorMethod request args for client -> manager RPCs.
+    // For CTPM_MANAGER_SESSION_CREATE.
+    ManagerSessionCreateArgs manager_session_create_args = 201;
+    // For CTPM_MANAGER_TRACE_PROCESSOR_RPC.
+    ManagerTraceProcessorRpcArgs manager_rpc_args = 202;
+
+    // CloudTraceProcessorMethod response args for client -> manager RPCs.
+    // For CTPM_MANAGER_SESSION_CREATE.
+    ManagerSessionCreateResponse manager_session_create_response = 301;
+    // For CTPM_MANAGER_TRACE_PROCESSOR_RPC.
+    ManagerTraceProcessorRpcResponse manager_rpc_response = 302;
+
+    // CloudTraceProcessorMethod request args for manager -> worker RPCs.
+    // For CTPM_WORKER_SESSION_CREATE.
+    WorkerSessionCreateArgs worker_session_create_args = 401;
+    // For CTPM_WORKER_SET_TRACES.
+    WorkerSetTracesArgs worker_set_traces_args = 402;
+    // For CTPM_WORKER_TRACE_PROCESSOR_RPC.
+    WorkerTraceProcessorRpcArgs worker_rpc_args = 403;
+
+    // CloudTraceProcessorMethod response args for manager -> worker RPCs.
+    // For CTPM_WORKER_SESSION_CREATE.
+    WorkerSessionCreateResponse worker_session_create_response = 501;
+    // For CTPM_WORKER_SESSION_SET_TRACES.
+    WorkerSetTracesResponse worker_set_traces_response = 502;
+    // For CTPM_WORKER_TRACE_PROCESSOR_RPC.
+    WorkerTraceProcessorRpcResponse worker_rpc_response = 503;
+  }
+}
+
+// Called when a new session should be created.
+message ManagerSessionCreateArgs {
+  repeated string traces = 1;
+}
+message ManagerSessionCreateResponse {
+  // The id of the session: must be specified in all future requests associated
+  // to this session.
+  optional string session_id = 1;
+}
+
+message ManagerTraceProcessorRpcArgs {
+  optional string session_id = 1;
+  optional TraceProcessorRpc request = 2;
+}
+message ManagerTraceProcessorRpcResponse {
+  optional string trace = 1;
+  optional TraceProcessorRpc response = 2;
+}
+
+// Called when a new session should be created.
+message WorkerSessionCreateArgs {
+  optional string session_id = 1;
+}
+message WorkerSessionCreateResponse {
+  optional string worker_id = 1;
+}
+
+message WorkerSetTracesArgs {
+  optional string session_id = 1;
+  repeated string traces = 2;
+}
+message WorkerSetTracesResponse {
+  optional string worker_id = 1;
+}
+
+message WorkerTraceProcessorRpcArgs {
+  optional string session_id = 1;
+  optional TraceProcessorRpc request = 2;
+}
+message WorkerTraceProcessorRpcResponse {
+  optional TraceProcessorRpc response = 1;
+}
