@@ -28,10 +28,17 @@
 #include "perfetto/public/protos/trace/test_event.pzc.h"
 #include "perfetto/public/protos/trace/trace.pzc.h"
 #include "perfetto/public/protos/trace/trace_packet.pzc.h"
+#include "perfetto/public/te_category_macros.h"
+#include "perfetto/public/te_macros.h"
+#include "perfetto/public/track_event.h"
 
 #include "src/shared_lib/test/utils.h"
 
 static struct PerfettoDs custom = PERFETTO_DS_INIT();
+
+#define BENCHMARK_CATEGORIES(C, G) C(benchmark_cat, "benchmark", "")
+
+PERFETTO_TE_CATEGORIES_DEFINE(BENCHMARK_CATEGORIES)
 
 namespace {
 
@@ -46,6 +53,8 @@ bool Initialize() {
   args.backends = PERFETTO_BACKEND_IN_PROCESS;
   PerfettoProducerInit(args);
   PerfettoDsRegister(&custom, kDataSourceName, PerfettoDsNoCallbacks());
+  PerfettoTeInit();
+  PERFETTO_TE_REGISTER_CATEGORIES(BENCHMARK_CATEGORIES);
   return true;
 }
 
@@ -130,7 +139,77 @@ void BM_Shlib_DataSource_DifferentPacketSize(benchmark::State& state) {
   state.counters["PacketSize"] = static_cast<double>(DecodePacketSizes(data));
 }
 
+void BM_Shlib_TeDisabled(benchmark::State& state) {
+  EnsureInitialized();
+  while (state.KeepRunning()) {
+    PERFETTO_TE(benchmark_cat, PERFETTO_TE_SLICE_BEGIN("DisabledEvent"));
+    benchmark::ClobberMemory();
+  }
+}
+
+void BM_Shlib_TeBasic(benchmark::State& state) {
+  EnsureInitialized();
+  TracingSession tracing_session =
+      TracingSession::Builder().set_data_source_name("track_event").Build();
+
+  while (state.KeepRunning()) {
+    PERFETTO_TE(benchmark_cat, PERFETTO_TE_SLICE_BEGIN("Event"));
+    benchmark::ClobberMemory();
+  }
+}
+
+void BM_Shlib_TeDebugAnnotations(benchmark::State& state) {
+  EnsureInitialized();
+  TracingSession tracing_session =
+      TracingSession::Builder().set_data_source_name("track_event").Build();
+
+  while (state.KeepRunning()) {
+    PERFETTO_TE(benchmark_cat, PERFETTO_TE_SLICE_BEGIN("Event"),
+                PERFETTO_TE_ARG_UINT64("value", 42));
+    benchmark::ClobberMemory();
+  }
+}
+
+void BM_Shlib_TeLlDisabled(benchmark::State& state) {
+  EnsureInitialized();
+  while (state.KeepRunning()) {
+    PERFETTO_TE(benchmark_cat, PERFETTO_TE_SLICE_BEGIN("DisabledEvent"),
+                PERFETTO_TE_FORCE_LL());
+    benchmark::ClobberMemory();
+  }
+}
+
+void BM_Shlib_TeLlBasic(benchmark::State& state) {
+  EnsureInitialized();
+  TracingSession tracing_session =
+      TracingSession::Builder().set_data_source_name("track_event").Build();
+
+  while (state.KeepRunning()) {
+    PERFETTO_TE(benchmark_cat, PERFETTO_TE_SLICE_BEGIN("Event"),
+                PERFETTO_TE_FORCE_LL());
+    benchmark::ClobberMemory();
+  }
+}
+
+void BM_Shlib_TeLlDebugAnnotations(benchmark::State& state) {
+  EnsureInitialized();
+  TracingSession tracing_session =
+      TracingSession::Builder().set_data_source_name("track_event").Build();
+
+  while (state.KeepRunning()) {
+    PERFETTO_TE(benchmark_cat, PERFETTO_TE_SLICE_BEGIN("Event"),
+                PERFETTO_TE_ARG_UINT64("value", 42), PERFETTO_TE_FORCE_LL());
+    benchmark::ClobberMemory();
+  }
+}
+
 }  // namespace
 
 BENCHMARK(BM_Shlib_DataSource_Disabled);
 BENCHMARK(BM_Shlib_DataSource_DifferentPacketSize)->Range(1, 1000);
+BENCHMARK(BM_Shlib_TeDisabled);
+BENCHMARK(BM_Shlib_TeBasic);
+BENCHMARK(BM_Shlib_TeDebugAnnotations);
+BENCHMARK(BM_Shlib_TeLlDisabled);
+BENCHMARK(BM_Shlib_TeLlBasic);
+BENCHMARK(BM_Shlib_TeLlDebugAnnotations);
