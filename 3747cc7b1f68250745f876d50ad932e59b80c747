@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc3ad94f_97d90295",
+        "filename": "ui/src/common/errors.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-11T16:58:30Z",
+      "side": 1,
+      "message": "Some extremely useful comment",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 1
+      },
+      "revId": "3747cc7b1f68250745f876d50ad932e59b80c747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
