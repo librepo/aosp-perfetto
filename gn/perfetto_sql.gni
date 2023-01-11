@@ -75,8 +75,7 @@ template("perfetto_amalgamated_sql_header") {
     }
   }
 
-  if (defined(invoker.generate_docs) && invoker.generate_docs &&
-      perfetto_build_standalone) {
+  if (defined(invoker.generate_docs) && invoker.generate_docs) {
     action("${invoker_target}_json_docs") {
       deps = [ ":${invoker_target}_generated_file" ]
       deps += invoker.deps
