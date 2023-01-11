@@ -289,8 +289,6 @@ def perfetto_cc_amalgamated_sql(name, deps, outs, root_dir, namespace,
         "$(location gen_amalgamated_sql_py)",
         "--namespace",
         namespace,
-        "--root-dir",
-        PERFETTO_CONFIG.root[2:] + "/" + root_dir,
         "--cpp-out=$@",
         "$(SRCS)",
     ]
