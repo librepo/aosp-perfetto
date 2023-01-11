@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bd9bf58_eb555efc",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-11T15:58:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea14a091_8d92a65a",
+      "range": {
+        "startLine": 24,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 39
+      },
+      "revId": "d94a40bf8b75c02743eebfd12c5dbc08b949c3f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbc7c41b_cd9f4ee8",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-11T15:12:39Z",
       "side": 1,
       "message": "Please also move this here.",
+      "range": {
+        "startLine": 35,
+        "startChar": 55,
+        "endLine": 36,
+        "endChar": 79
+      },
+      "revId": "d94a40bf8b75c02743eebfd12c5dbc08b949c3f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c6c871_1260cb54",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-11T15:58:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbc7c41b_cd9f4ee8",
       "range": {
         "startLine": 35,
         "startChar": 55,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cd115cb_5ae5fe79",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-11T15:58:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "152b7c0c_21983163",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "d94a40bf8b75c02743eebfd12c5dbc08b949c3f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e77fa84_4d6492a6",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05dfb27e_eed62202",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-11T15:58:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e77fa84_4d6492a6",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "d94a40bf8b75c02743eebfd12c5dbc08b949c3f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddd0523e_8de04ff1",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-01-11T15:12:39Z",
       "side": 1,
       "message": "Isn\u0027t this already defined above?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "d94a40bf8b75c02743eebfd12c5dbc08b949c3f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0776be09_e5e5b9b5",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-11T15:58:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddd0523e_8de04ff1",
       "range": {
         "startLine": 35,
         "startChar": 0,
