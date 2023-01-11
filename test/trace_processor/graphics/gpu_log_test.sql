@@ -13,7 +13,7 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 --
-SELECT scope, track.name AS track_name, ts, dur, gpu_slice.name AS slice_name,
+SELECT track.name AS track_name, ts, dur, gpu_slice.name AS slice_name,
   key, string_value AS value
 FROM gpu_track
 LEFT JOIN track USING (id)
