@@ -13,6 +13,7 @@
 # limitations under the License.
 
 import("../../../gn/perfetto.gni")
+import("../../../gn/perfetto_component.gni")
 
 source_set("utils") {
   testonly = true
@@ -36,5 +37,18 @@ if (enable_perfetto_benchmarks) {
       "../../../include/perfetto/public:protozero",
     ]
     sources = [ "benchmark.cc" ]
+  }
+}
+
+if (enable_perfetto_unittests) {
+  perfetto_component("api_unittest") {
+    testonly = true
+    deps = [
+      ":utils",
+      "..:libperfetto_c",
+      "../../../gn:default_deps",
+      "../../../gn:gtest_and_gmock",
+    ]
+    sources = [ "api_unittest.cc" ]
   }
 }
