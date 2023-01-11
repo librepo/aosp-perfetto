@@ -57,6 +57,30 @@
       },
       "revId": "277ea4fb37315e95ab71a8c6622d5e3b7f27c7d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc93ba18_ab8453cf",
+        "filename": "test/trace_processor/chrome/index",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-01-11T14:31:16Z",
+      "side": 1,
+      "message": "Locally, an example run took (ingest: 21528.56 ms query: 24670.44 ms), so it is in the middle of the pack (albeit skewed towards the longer running tests) now.\n\nThe following tests consistently take more time to ingest/query:\n* heap_graph_flamegraph_test.sql system-server-heap-graph-new.pftrace (ingest: 39229.84 ms query: 23006.62 ms)\n* chrome_processes_type_test.sql chrome_android_systrace.pftrace (ingest: 77125.82 ms query: 22.23 ms)\n* chrome_threads_test.sql chrome_android_systrace.pftrace (ingest: 78308.55 ms query: 73.70 ms)\n* chrome_processes_test.sql chrome_android_systrace.pftrace (ingest: 78583.37 ms query: 28.20 ms)\n\nHowever, the other test, chrome_long_tasks_delaying_input_processing_compare_default_test.sql, which I left commented out, still takes a significantly longer amount of time. I\u0027m currently working on figuring out why, and will be addressed in subsequent patches.\n\nAs such, I thought it would be okay to re-enable this one. Thoughts?",
+      "parentUuid": "19c93fda_4102a189",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 166
+      },
+      "revId": "277ea4fb37315e95ab71a8c6622d5e3b7f27c7d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
