@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e2b320_04ab3278",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-11T15:12:39Z",
+      "side": 1,
+      "message": "LG overall. Some comments.",
+      "revId": "d94a40bf8b75c02743eebfd12c5dbc08b949c3f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea14a091_8d92a65a",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-11T15:12:39Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be done here.",
+      "range": {
+        "startLine": 24,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 39
+      },
+      "revId": "d94a40bf8b75c02743eebfd12c5dbc08b949c3f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbc7c41b_cd9f4ee8",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-11T15:12:39Z",
+      "side": 1,
+      "message": "Please also move this here.",
+      "range": {
+        "startLine": 35,
+        "startChar": 55,
+        "endLine": 36,
+        "endChar": 79
+      },
+      "revId": "d94a40bf8b75c02743eebfd12c5dbc08b949c3f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152b7c0c_21983163",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-11T15:12:39Z",
+      "side": 1,
+      "message": "Uhhhhhhhh why?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "d94a40bf8b75c02743eebfd12c5dbc08b949c3f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e77fa84_4d6492a6",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-11T15:12:39Z",
+      "side": 1,
+      "message": "Comments needed: here and below 😊",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "d94a40bf8b75c02743eebfd12c5dbc08b949c3f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddd0523e_8de04ff1",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-11T15:12:39Z",
+      "side": 1,
+      "message": "Isn\u0027t this already defined above?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "d94a40bf8b75c02743eebfd12c5dbc08b949c3f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
