@@ -99,7 +99,16 @@ if (enable_perfetto_unittests) {
     }
     deps = perfetto_unittests_targets
   }
-  all_targets += [ ":perfetto_unittests" ]
+  test("perfetto_shlib_unittests") {
+    deps = [
+      "gn:default_deps_no_impl",
+      "src/shared_lib/test:api_unittest",
+    ]
+  }
+  all_targets += [
+    ":perfetto_unittests",
+    ":perfetto_shlib_unittests",
+  ]
 }
 
 if (enable_perfetto_integration_tests) {
