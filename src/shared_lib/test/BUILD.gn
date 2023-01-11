@@ -36,3 +36,16 @@ if (enable_perfetto_benchmarks) {
     sources = [ "benchmark.cc" ]
   }
 }
+
+if (enable_perfetto_unittests) {
+  source_set("api_unittest") {
+    testonly = true
+    deps = [
+      ":utils",
+      "..:libperfetto_c",
+      "../../../gn:default_deps",
+      "../../../gn:gtest_and_gmock",
+    ]
+    sources = [ "api_unittest.cc" ]
+  }
+}
