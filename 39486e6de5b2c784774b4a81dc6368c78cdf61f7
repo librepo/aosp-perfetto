@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75a95238_9ac74604",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-01-12T21:35:59Z",
+      "side": 1,
+      "message": "I solved the weird stack frame by feeding a single computer with \".perfetto.protos.TracePacket\", and avoided double accounting by ignoring field_id \u003d\u003d TracePacket::kTrackEventFieldNumber in ContentAnalyzerModule. The data looks a lot better.",
+      "parentUuid": "f61a96d2_2ad3e2cc",
+      "revId": "39486e6de5b2c784774b4a81dc6368c78cdf61f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddf9b184_d4be46d4",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "353b6647_31ccb7bb",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-01-12T21:35:59Z",
+      "side": 1,
+      "message": "We currently aggregate slices together, so having slice id means keeping them separate in the table, which would make the size of proto content table as big as the trace itself. Without a clear use case for this I\u0027m not sure it\u0027s worth the overhead?",
+      "parentUuid": "ddf9b184_d4be46d4",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 0
+      },
+      "revId": "39486e6de5b2c784774b4a81dc6368c78cdf61f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1217050_8a4257e7",
         "filename": "src/trace_processor/tables/trace_proto_tables.h",
         "patchSetId": 35
@@ -54,6 +96,30 @@
       "writtenOn": "2022-12-17T00:54:38Z",
       "side": 1,
       "message": "Hm, I actually think that the arguments should be on the experimental_proto_path table, not on experimental_proto_content.\n\nThe main reason is that the additional params seem to be the property of a node in the tree (in this case — TrackEvent), rather than a leaf — e.g. `TrackEvent.#track_uuid.uint64` or `TrackEvent.#unknown.pbzero_unknown_enum_value\t`. \n\nRight now it works, because it just associates the arguments with the top of the stack (TrackEvent), so if we were to insert the args in the stack, it would be something like:\n\nTrackEvent.$category:CATEGORY.$name:name.#track_uuid.uint64\n\nHowever, we would probably want to provide additional context to the other proto messages as well: eg. we have `TracePacket.#interned_data.InternedData.#callstacks.Callstack.#frame_ids.uint64`, but we would probably want to know which thread it\u0027s coming from:\n\n`TracePacket.#interned_data.InternedData.#callstacks.Callstack.$thread_name\u003dFOO.#frame_ids.uint64`\n\nand it\u0027s quite hard to support in the current paradigm.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 75
+      },
+      "revId": "39486e6de5b2c784774b4a81dc6368c78cdf61f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8120d005_07d35b8d",
+        "filename": "src/trace_processor/tables/trace_proto_tables.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-01-12T21:35:59Z",
+      "side": 1,
+      "message": "Re. Name/Category, I actually think they should be on TracePacket frame, because any overhead in the packet outside of TrackEvent should still be attributed to these events.\nI made the table format support per-frame annotation, although the ProtoContentAnalyzer only supports packet level annotations in this CL.",
+      "parentUuid": "d1217050_8a4257e7",
       "range": {
         "startLine": 41,
         "startChar": 0,

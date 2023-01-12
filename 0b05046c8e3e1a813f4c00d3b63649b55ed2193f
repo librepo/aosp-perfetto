@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2cb1fdf_f778f925",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-01-12T21:35:59Z",
+      "side": 1,
+      "message": "Still thinking about how to deal with field ids.",
+      "revId": "0b05046c8e3e1a813f4c00d3b63649b55ed2193f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
