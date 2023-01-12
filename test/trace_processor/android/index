@@ -7,3 +7,6 @@ android_system_property.textproto android_system_property_slice_test.sql android
 ../../data/bugreport-crosshatch-SPB5.zip android_bugreport_logs_test.sql android_bugreport_logs_test.out
 ../../data/bugreport-crosshatch-SPB5.zip android_bugreport_dumpstate_test.sql android_bugreport_dumpstate_test.out
 ../../data/bugreport-crosshatch-SPB5.zip android_bugreport_dumpsys_test.sql android_bugreport_dumpsys_test.out
+
+# Adservices module (Privacy Sandbox APIs)
+on_device_ad_selection.textproto on_device_ad_selection.sql on_device_ad_selection.out

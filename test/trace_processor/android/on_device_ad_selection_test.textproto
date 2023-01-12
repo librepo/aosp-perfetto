@@ -1,0 +1,12 @@
+packet {
+  ftrace_events {
+    cpu: 1
+    event {
+      timestamp: 2000
+      pid: 1
+      print {
+        buf: "C|1000|RunOnDeviceAdSelection|1\n"
+      }
+    }
+  }
+}
