@@ -470,3 +470,8 @@ mali/mali_KCPU_CQS_WAIT_END
 mali/mali_KCPU_FENCE_SIGNAL
 mali/mali_KCPU_FENCE_WAIT_START
 mali/mali_KCPU_FENCE_WAIT_END
+_synthetic_hyp_events_group/enter
+_synthetic_hyp_events_group/exit
+_synthetic_hyp_events_group/host_hcall
+_synthetic_hyp_events_group/host_mem_abort
+_synthetic_hyp_events_group/host_smc

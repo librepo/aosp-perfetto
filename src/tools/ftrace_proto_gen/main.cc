@@ -184,7 +184,9 @@ int main(int argc, char** argv) {
         }
 
         perfetto::FtraceEvent format;
-        if (!perfetto::ParseFtraceEvent(contents, &format)) {
+        bool allow_only_common_fields = group == "_synthetic_hyp_events_group";
+        if (!perfetto::ParseFtraceEvent(contents, &format,
+                                        allow_only_common_fields)) {
           fprintf(stderr, "Could not parse file %s.\n", input_path.c_str());
           return 1;
         }

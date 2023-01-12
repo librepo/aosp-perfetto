@@ -1,0 +1,6 @@
+name: exit
+ID: 1284
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+
+print fmt: " ",

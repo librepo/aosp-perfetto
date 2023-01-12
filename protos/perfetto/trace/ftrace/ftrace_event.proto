@@ -20,6 +20,7 @@
 
 syntax = "proto2";
 
+import "protos/perfetto/trace/ftrace/_synthetic_hyp_events_group.proto";
 import "protos/perfetto/trace/ftrace/android_fs.proto";
 import "protos/perfetto/trace/ftrace/binder.proto";
 import "protos/perfetto/trace/ftrace/block.proto";
@@ -585,5 +586,10 @@ message FtraceEvent {
     MaliMaliKCPUFENCESIGNALFtraceEvent mali_mali_KCPU_FENCE_SIGNAL = 473;
     MaliMaliKCPUFENCEWAITSTARTFtraceEvent mali_mali_KCPU_FENCE_WAIT_START = 474;
     MaliMaliKCPUFENCEWAITENDFtraceEvent mali_mali_KCPU_FENCE_WAIT_END = 475;
+    EnterFtraceEvent enter = 476;
+    ExitFtraceEvent exit = 477;
+    HostHcallFtraceEvent host_hcall = 478;
+    HostMemAbortFtraceEvent host_mem_abort = 479;
+    HostSmcFtraceEvent host_smc = 480;
   }
 }
