@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01ad59c6_fe257ad3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-12T14:39:37Z",
+      "side": 1,
+      "message": "nit: maybe something like: \"Ignore unactionable cache errors in service worker\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 58
+      },
+      "revId": "3747cc7b1f68250745f876d50ad932e59b80c747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8e12cf_97d4aed4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-12T14:39:37Z",
+      "side": 1,
+      "message": "Awesome thanks! Couple of small nits otherwise looks good",
+      "revId": "3747cc7b1f68250745f876d50ad932e59b80c747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc3ad94f_97d90295",
         "filename": "ui/src/common/errors.ts",
         "patchSetId": 1
@@ -19,6 +59,122 @@
         "startChar": 0,
         "endLine": 70,
         "endChar": 1
+      },
+      "revId": "3747cc7b1f68250745f876d50ad932e59b80c747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0693562_0402c196",
+        "filename": "ui/src/common/errors.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-12T14:39:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dc3ad94f_97d90295",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 1
+      },
+      "revId": "3747cc7b1f68250745f876d50ad932e59b80c747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93555c32_45c8a6c2",
+        "filename": "ui/src/frontend/service_worker_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-12T14:39:37Z",
+      "side": 1,
+      "message": "nit: Don\u0027t need to export this if it\u0027s not used externally.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "revId": "3747cc7b1f68250745f876d50ad932e59b80c747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e8e5d0_c1edd448",
+        "filename": "ui/src/frontend/service_worker_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-12T14:39:37Z",
+      "side": 1,
+      "message": "yes I think so",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 51
+      },
+      "revId": "3747cc7b1f68250745f876d50ad932e59b80c747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f491c10_f0da935c",
+        "filename": "ui/src/frontend/service_worker_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-12T14:39:37Z",
+      "side": 1,
+      "message": "fyi: this is fine for TODOs you plan to resolve before submitting the CL but for TODOs that you want to submit put either your full ldap or a relevant bug number:\n- https://source.corp.google.com/search?q\u003dTODO%5C(%5B0-9%5D%2B%5C)\n- https://source.corp.google.com/search?q\u003dTODO%5C(hjd%5C)\u0026sq\u003d\n\nOtherwise the tooling will complain.",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "3747cc7b1f68250745f876d50ad932e59b80c747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00bb9a1b_aeacd6e1",
+        "filename": "ui/src/frontend/service_worker_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-12T14:39:37Z",
+      "side": 1,
+      "message": "Do you mean having to pass `undefined` to `ignoreCacheUnactionableErrors` but the function is void? It\u0027s probably fine, we could have a variant of `ignoreCacheUnactionableErrors` which didn\u0027t take the default return value but it\u0027s not a big deal either way.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 60
       },
       "revId": "3747cc7b1f68250745f876d50ad932e59b80c747",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
