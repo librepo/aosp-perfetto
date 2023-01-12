@@ -130,7 +130,9 @@ bool ParseFtraceEventBody(std::string input,
                               disable_logging_for_testing);
 }
 
-bool ParseFtraceEvent(std::string input, FtraceEvent* output) {
+bool ParseFtraceEvent(std::string input,
+                      FtraceEvent* output,
+                      bool allow_only_common_fields) {
   char buffer[MAX_FIELD_LENGTH + 1];
 
   bool has_id = false;
@@ -166,11 +168,21 @@ bool ParseFtraceEvent(std::string input, FtraceEvent* output) {
     return false;
   }
 
-  if (!has_id || !has_name || fields.empty()) {
+  if (!has_id || !has_name) {
     if (output)
       PERFETTO_DLOG("Could not parse format file: %s.\n",
-                    !has_id ? "no ID found"
-                            : !has_name ? "no name found" : "no fields found");
+                    !has_id ? "no ID found" : "no name found");
+    return false;
+  }
+  if (!allow_only_common_fields && fields.empty()) {
+    if (output)
+      PERFETTO_DLOG("Could not parse format file: no fields found.\n");
+    return false;
+  } else if (allow_only_common_fields && fields.empty() &&
+             common_fields.empty()) {
+    if (output)
+      PERFETTO_DLOG(
+          "Could not parse format file: no fields nor common_fields found.\n");
     return false;
   }
 

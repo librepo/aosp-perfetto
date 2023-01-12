@@ -88,7 +88,9 @@ bool ParseFtraceEventBody(std::string input,
 //   field:ino_t ino;  offset:12;  size:4;  signed:0;
 //   field:ino_t dir;  offset:16;  size:4;  signed:0;
 //   field:__u16 mode;  offset:20;  size:2;  signed:0;
-bool ParseFtraceEvent(std::string input, FtraceEvent* output = nullptr);
+bool ParseFtraceEvent(std::string input,
+                      FtraceEvent* output = nullptr,
+                      bool allow_only_common_fields = false);
 
 }  // namespace perfetto
 
