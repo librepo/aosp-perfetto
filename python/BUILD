@@ -40,6 +40,9 @@ perfetto_py_library(
                ":trace_processor_py",
            ] + PERFETTO_CONFIG.deps.pandas_py +
            PERFETTO_CONFIG.deps.tp_vendor_py,
+    imports = [
+      ".",
+    ]
 )
 
 # GN target: //python:experimental_slice_breakdown_bin
@@ -64,6 +67,9 @@ perfetto_py_library(
         "generators/trace_processor_table/serialize.py",
         "generators/trace_processor_table/util.py",
     ],
+    imports = [
+      ".",
+    ]
 )
 
 # GN target: //python:trace_processor_py_example
@@ -89,6 +95,9 @@ perfetto_py_library(
     deps = [
         ":trace_processor_py",
     ],
+    imports = [
+      ".",
+    ]
 )
 
 # GN target: //python:trace_processor_py
@@ -115,6 +124,9 @@ perfetto_py_library(
            ] + PERFETTO_CONFIG.deps.pandas_py +
            PERFETTO_CONFIG.deps.protobuf_py +
            PERFETTO_CONFIG.deps.tp_vendor_py,
+    imports = [
+      ".",
+    ]
 )
 
 # GN target: //python:trace_uri_resolver
@@ -127,5 +139,8 @@ perfetto_py_library(
         "perfetto/trace_uri_resolver/resolver.py",
         "perfetto/trace_uri_resolver/util.py",
     ],
+    imports = [
+      ".",
+    ]
 )
 
