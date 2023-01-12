@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd0e0f9_6eb91357",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-12T17:01:59Z",
+      "side": 1,
+      "message": "I would suggest rebasing, as there has recently been changes to diff tests.",
+      "revId": "cd7bd40fc536beb76a6a02347b8fa6cf4b472f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
