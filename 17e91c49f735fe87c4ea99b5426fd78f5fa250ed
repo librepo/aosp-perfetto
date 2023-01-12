@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47bbf35_e76fa83f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-12T16:36:07Z",
+      "side": 1,
+      "message": "I was a bit worried because what happens if you `notify_one()` and the thread wakes up to early then fail to acquire the lock to you go back to sleep forever?\n\nHappily the standard seems to say that calling `notify_one()` under the lock is both necessarily and desirable in situations like this so I guess it must not be a problem:\n- https://en.cppreference.com/w/cpp/thread/condition_variable/notify_one\n- https://en.cppreference.com/w/cpp/thread/condition_variable\n\nlgtm! Thanks for fixing this 😊",
+      "revId": "17e91c49f735fe87c4ea99b5426fd78f5fa250ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
