@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d3fd2f_2073b706",
+        "filename": "src/trace_processor/importers/proto/content_analyzer_module.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-01-12T10:28:41Z",
+      "side": 1,
+      "message": "I wonder if TokenizePacket could ever be called for the same packet several times?\n\nA TracePacket message has some fields outside of `oneof` data, so it could have multiple fields set. In which case this method is called more than once, and assuming that the field_id is not TrackEvent, we\u0027ll call `static_cast\u003cProtoContentAnalyzer*\u003e(context_-\u003econtent_analyzer.get())-\u003eProcessPacket(*packet);` more than once, accounting for the same packet twice or more.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "3293512b1f964d6fe868e0a70e3edef3fa682eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
