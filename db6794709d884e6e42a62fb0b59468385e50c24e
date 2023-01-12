@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83334c83_3d2e5052",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1789915
+      },
+      "writtenOn": "2023-01-12T16:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27cc946a_414f0906",
+      "revId": "db6794709d884e6e42a62fb0b59468385e50c24e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f2e6d7b_da91d895",
@@ -81,6 +99,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21c8c828_fff3dbac",
+        "filename": "src/trace_processor/metrics/sql/android/adservices.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1789915
+      },
+      "writtenOn": "2023-01-12T16:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96f6577a_45e8e076",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "db6794709d884e6e42a62fb0b59468385e50c24e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6793d962_cd652920",
+        "filename": "src/trace_processor/metrics/sql/android/adservices.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1789915
+      },
+      "writtenOn": "2023-01-12T16:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f2e6d7b_da91d895",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "db6794709d884e6e42a62fb0b59468385e50c24e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6c3a1f5_ef1305ec",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-01-06T07:20:53Z",
       "side": 1,
       "message": "It might be a very stupid question, so feel free to tell me so. I don\u0027t understand this query and what are you trying to accomplish. You are getting all ts and \"joining?\" with all other ts? Why don\u0027t you just\n```\nSELECT\n  ts\n  ts + dur as end_time\nFROM slice\nWHERE name GLOB \u0027RunOnDeviceAdSelection\u0027\n```\n?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 6
+      },
+      "revId": "db6794709d884e6e42a62fb0b59468385e50c24e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77da26d7_6132b836",
+        "filename": "src/trace_processor/metrics/sql/android/adservices.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1789915
+      },
+      "writtenOn": "2023-01-12T16:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6c3a1f5_ef1305ec",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -150,6 +240,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53512c2d_91742091",
+        "filename": "src/trace_processor/metrics/sql/android/adservices.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1789915
+      },
+      "writtenOn": "2023-01-12T16:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a2a0b3d_d020f383",
+      "range": {
+        "startLine": 20,
+        "startChar": 36,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "db6794709d884e6e42a62fb0b59468385e50c24e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecabc7b4_88bfdbb5",
+        "filename": "src/trace_processor/metrics/sql/android/adservices.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1789915
+      },
+      "writtenOn": "2023-01-12T16:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc1f5054_e406b902",
+      "range": {
+        "startLine": 20,
+        "startChar": 18,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "db6794709d884e6e42a62fb0b59468385e50c24e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de33f2de_a8f56937",
@@ -163,6 +301,30 @@
       "writtenOn": "2023-01-06T07:20:53Z",
       "side": 1,
       "message": "Honest question - where is this table from? I can\u0027t find it anywhere. Did you mean \u0027on_device_ad_selection\u0027 maybe?",
+      "range": {
+        "startLine": 24,
+        "startChar": 80,
+        "endLine": 24,
+        "endChar": 90
+      },
+      "revId": "db6794709d884e6e42a62fb0b59468385e50c24e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5abca45_181888ab",
+        "filename": "src/trace_processor/metrics/sql/android/adservices.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1789915
+      },
+      "writtenOn": "2023-01-12T16:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de33f2de_a8f56937",
       "range": {
         "startLine": 24,
         "startChar": 80,
