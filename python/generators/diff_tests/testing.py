@@ -83,6 +83,20 @@ class DiffTest:
     else:
       self.expected_path = None
 
+  def validate_test(self, query_metric_pattern, trace_pattern):
+    if not (self.blueprint.is_out_file() and self.blueprint.is_query_file() and
+            self.blueprint.is_trace_file()):
+      raise AssertionError("Test parameters should be passed as files.")
+    if self.query_path and not query_metric_pattern.match(
+        os.path.basename(self.name)):
+      return False
+
+    if self.trace_path and not trace_pattern.match(
+        os.path.basename(self.trace_path)):
+      False
+
+    return True
+
 
 # Virtual class responsible for fetching diff tests.
 # All functions with name starting with `test_` have to return
