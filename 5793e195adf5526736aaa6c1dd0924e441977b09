@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d30ef7c3_d8a1471a",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2023-01-13T22:54:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "109bff15_20d0e0bf",
+      "range": {
+        "startLine": 605,
+        "startChar": 15,
+        "endLine": 605,
+        "endChar": 31
+      },
+      "revId": "5793e195adf5526736aaa6c1dd0924e441977b09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f1bb32f_38a3ea5e",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-13T16:48:05Z",
       "side": 1,
       "message": "This looks incorrect now.\n\nBefore it was checking whether some other entity overrode tracing_on to 0 while perfetto was still running (when setting up 2nd and onwards concurrent ftrace configs). Now it will fail 2nd+ concurrent config because tracing always stays \"available\".\n\nI\u0027d probably remove the \"else\" branch entirely. If someone messes with tracing_on while perfetto is running, so be it.",
+      "range": {
+        "startLine": 615,
+        "startChar": 36,
+        "endLine": 615,
+        "endChar": 56
+      },
+      "revId": "5793e195adf5526736aaa6c1dd0924e441977b09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c255d2_b2f73431",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2023-01-13T22:54:01Z",
+      "side": 1,
+      "message": "is_tracing_available checks if current_tracer is nop, not tracing_on as before. However, for active ftrace event tracing the current_tracer will stay nop, so the would cause error on 2nd+ concurrent config. I think it is good to remove it, as your suggestions.",
+      "parentUuid": "6f1bb32f_38a3ea5e",
       "range": {
         "startLine": 615,
         "startChar": 36,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c283ea_edd6f449",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2023-01-13T22:54:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a35163b_48093ed8",
+      "range": {
+        "startLine": 758,
+        "startChar": 6,
+        "endLine": 758,
+        "endChar": 19
+      },
+      "revId": "5793e195adf5526736aaa6c1dd0924e441977b09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "159e9e0e_1fd507b9",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-01-13T16:48:05Z",
       "side": 1,
       "message": "This should stay as `DisableTracing`, and the restoring to original state should be in the `if (ds_configs_.empty())` below.\n\nGenerally what happens is:\n* ds_configs is the configs that were \"set up\" - enabled in tracefs but waiting to be activated to actually start producing protobuf trace data.\n* active_configs are the ones that have been started and should actually produce protobuf trace data.\n\nSo this if-condition is just checking if we went back to having no active configs, but might still have ones waiting to be activated (and the tracefs has the events enabled for the set up configs). If original_tracing_on was \"1\" and we were to restore it here, we\u0027d just end up keeping the kernel busy tracing for nobody. Instead, we do want to pause tracing until more of the set-up-but-not-yet-activated perfetto configs are activated.",
+      "range": {
+        "startLine": 815,
+        "startChar": 0,
+        "endLine": 817,
+        "endChar": 61
+      },
+      "revId": "5793e195adf5526736aaa6c1dd0924e441977b09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5963b082_843bec68",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2023-01-13T22:54:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "159e9e0e_1fd507b9",
       "range": {
         "startLine": 815,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ecce41e_e78dc4b8",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2023-01-13T22:54:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a509543d_810430c9",
+      "range": {
+        "startLine": 444,
+        "startChar": 2,
+        "endLine": 444,
+        "endChar": 33
+      },
+      "revId": "5793e195adf5526736aaa6c1dd0924e441977b09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dc6d945_7cf8cf82",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-01-13T16:48:05Z",
       "side": 1,
       "message": "Pretty sure this should continue checking for tracing_on since it\u0027s indirectly waiting for traced_probes to modify tracefs.",
+      "range": {
+        "startLine": 176,
+        "startChar": 47,
+        "endLine": 176,
+        "endChar": 65
+      },
+      "revId": "5793e195adf5526736aaa6c1dd0924e441977b09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bead4a5_88f2c00c",
+        "filename": "test/ftrace_integrationtest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2023-01-13T22:54:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dc6d945_7cf8cf82",
       "range": {
         "startLine": 176,
         "startChar": 47,
