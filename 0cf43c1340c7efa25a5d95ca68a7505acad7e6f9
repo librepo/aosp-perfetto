@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd2e7f27_43945db1",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-13T11:45:02Z",
+      "side": 1,
+      "message": "Those functions are used in other places too. Or do you mean this library, just so we export it from tools?",
+      "parentUuid": "5e9af9ab_46f55ae8",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "0cf43c1340c7efa25a5d95ca68a7505acad7e6f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97f37961_50064657",
         "filename": "python/generators/diff_tests/runner.py",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-12T16:14:00Z",
       "side": 1,
       "message": "fetch is not the right word for this. Also I\u0027m not understanding why we don\u0027t just do this in the constructor.",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 23
+      },
+      "revId": "0cf43c1340c7efa25a5d95ca68a7505acad7e6f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae5a0b10_d120dcd1",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-13T11:45:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97f37961_50064657",
       "range": {
         "startLine": 101,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe04b33_a394418d",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-13T11:45:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cc8b238_3e5b3bc1",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 10
+      },
+      "revId": "0cf43c1340c7efa25a5d95ca68a7505acad7e6f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed94cdaa_83a3053c",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-01-12T16:14:00Z",
       "side": 1,
       "message": "DiffTestRunner? I see you have DiffTestsRunner so maybe this should be DiffTestExecutor to indicate it\u0027s just executing a single test not running the whole suite.",
+      "range": {
+        "startLine": 143,
+        "startChar": 6,
+        "endLine": 143,
+        "endChar": 16
+      },
+      "revId": "0cf43c1340c7efa25a5d95ca68a7505acad7e6f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d9de5f_4ef854e6",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-13T11:45:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed94cdaa_83a3053c",
       "range": {
         "startLine": 143,
         "startChar": 6,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "406df18b_2fcb6386",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-13T11:45:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1f711b3_402137e8",
+      "range": {
+        "startLine": 147,
+        "startChar": 22,
+        "endLine": 150,
+        "endChar": 62
+      },
+      "revId": "0cf43c1340c7efa25a5d95ca68a7505acad7e6f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55d60957_eca31763",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-01-12T16:14:00Z",
       "side": 1,
       "message": "Should this be a private function now?",
+      "range": {
+        "startLine": 203,
+        "startChar": 32,
+        "endLine": 204,
+        "endChar": 62
+      },
+      "revId": "0cf43c1340c7efa25a5d95ca68a7505acad7e6f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c5e068_541e9a70",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-13T11:45:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55d60957_eca31763",
       "range": {
         "startLine": 203,
         "startChar": 32,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44eb03a1_ee357e16",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-13T11:45:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f0fbf3a_c2f86f30",
+      "range": {
+        "startLine": 318,
+        "startChar": 6,
+        "endLine": 318,
+        "endChar": 21
+      },
+      "revId": "0cf43c1340c7efa25a5d95ca68a7505acad7e6f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64c09b0f_1ece8382",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-01-12T16:14:00Z",
       "side": 1,
       "message": "Why isn\u0027t this a method on TestRunner?",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 0
+      },
+      "revId": "0cf43c1340c7efa25a5d95ca68a7505acad7e6f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c0c5a51_430d57ba",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-13T11:45:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64c09b0f_1ece8382",
       "range": {
         "startLine": 370,
         "startChar": 0,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2277b448_b0bd50f4",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-13T11:45:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85b48123_981aa9cf",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 15
+      },
+      "revId": "0cf43c1340c7efa25a5d95ca68a7505acad7e6f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "235771c4_b16872f4",
@@ -238,6 +454,30 @@
       "writtenOn": "2023-01-12T16:14:00Z",
       "side": 1,
       "message": "Why this function? just inline it?",
+      "range": {
+        "startLine": 87,
+        "startChar": 36,
+        "endLine": 90,
+        "endChar": 62
+      },
+      "revId": "0cf43c1340c7efa25a5d95ca68a7505acad7e6f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b1f22a_9eb0bf7e",
+        "filename": "python/generators/diff_tests/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-13T11:45:02Z",
+      "side": 1,
+      "message": "It is used twice",
+      "parentUuid": "235771c4_b16872f4",
       "range": {
         "startLine": 87,
         "startChar": 36,
@@ -271,6 +511,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1edfd20_66eddc86",
+        "filename": "python/generators/diff_tests/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-13T11:45:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02c2a774_6103e903",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 99,
+        "endChar": 32
+      },
+      "revId": "0cf43c1340c7efa25a5d95ca68a7505acad7e6f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f086e0c0_301bb66e",
@@ -284,6 +548,30 @@
       "writtenOn": "2023-01-12T16:14:00Z",
       "side": 1,
       "message": "I\u0027m still not understanding the need for a split between these two functions. Really these are both doing the same job and the import vs read is just confusing.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 3
+      },
+      "revId": "0cf43c1340c7efa25a5d95ca68a7505acad7e6f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7e21ba7_a8b673f8",
+        "filename": "python/generators/diff_tests/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-13T11:45:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f086e0c0_301bb66e",
       "range": {
         "startLine": 101,
         "startChar": 0,
