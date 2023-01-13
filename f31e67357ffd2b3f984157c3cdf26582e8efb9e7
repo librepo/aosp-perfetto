@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f22bfc58_6cc5c190",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-13T13:55:19Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "f31e67357ffd2b3f984157c3cdf26582e8efb9e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ffcc2d_affb6213",
+        "filename": "python/generators/diff_tests/utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-13T13:55:19Z",
+      "side": 1,
+      "message": "Would it make more sense to have it as a \"ColorFormatter\" class maybe which formats stuff for you?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 0
+      },
+      "revId": "f31e67357ffd2b3f984157c3cdf26582e8efb9e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "996b71d1_6a6d6662",
+        "filename": "tools/serialize_test_trace.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-13T13:55:19Z",
+      "side": 1,
+      "message": "Doesn\u0027t this need sys.path adjustment?",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 70
+      },
+      "revId": "f31e67357ffd2b3f984157c3cdf26582e8efb9e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
