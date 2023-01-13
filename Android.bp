@@ -1691,6 +1691,11 @@ filegroup {
     name: "perfetto_include_perfetto_ext_base_base",
 }
 
+// GN: //include/perfetto/ext/base/futures:futures
+filegroup {
+    name: "perfetto_include_perfetto_ext_base_futures_futures",
+}
+
 // GN: //include/perfetto/ext/base/http:http
 filegroup {
     name: "perfetto_include_perfetto_ext_base_http_http",
@@ -8074,6 +8079,20 @@ filegroup {
     ],
 }
 
+// GN: //src/base/futures:futures
+filegroup {
+    name: "perfetto_src_base_futures_futures",
+}
+
+// GN: //src/base/futures:unittests
+filegroup {
+    name: "perfetto_src_base_futures_unittests",
+    srcs: [
+        "src/base/futures/future_unittest.cc",
+        "src/base/futures/task_runner_poller_unittest.cc",
+    ],
+}
+
 // GN: //src/base/http:http
 filegroup {
     name: "perfetto_src_base_http_http",
@@ -11258,6 +11277,7 @@ cc_test {
     srcs: [
         ":perfetto_include_perfetto_base_base",
         ":perfetto_include_perfetto_ext_base_base",
+        ":perfetto_include_perfetto_ext_base_futures_futures",
         ":perfetto_include_perfetto_ext_base_http_http",
         ":perfetto_include_perfetto_ext_base_version",
         ":perfetto_include_perfetto_ext_ipc_ipc",
@@ -11383,6 +11403,8 @@ cc_test {
         ":perfetto_src_android_stats_android_stats",
         ":perfetto_src_android_stats_perfetto_atoms",
         ":perfetto_src_base_base",
+        ":perfetto_src_base_futures_futures",
+        ":perfetto_src_base_futures_unittests",
         ":perfetto_src_base_http_http",
         ":perfetto_src_base_http_unittests",
         ":perfetto_src_base_test_support",
