@@ -113,6 +113,53 @@ template("protozero_library") {
   }
 }
 
+template("protozero_c_library") {
+  proto_library(target_name) {
+    perfetto_root_path = invoker.perfetto_root_path
+
+    generate_cc = false
+    generate_python = false
+    generator_plugin_label =
+        perfetto_root_path + "src/protozero/protoc_plugin:protozero_c_plugin"
+    generator_plugin_suffix = ".pzc"
+    if (build_with_chromium) {
+      component_build_force_source_set = true
+    }
+
+    if (defined(invoker.deps)) {
+      deps = invoker.deps
+    } else {
+      deps = []
+    }
+
+    # omit_protozero_dep is intended to be used when protozero_library
+    # is used in Chrome (for generation of code for proto extensions)
+    # to avoid ODR violations in case of component builds. The embedder
+    # (Chrome) is then responsible for adding the appropriate transitive
+    # dependency on Protozero.
+    #
+    # TODO(b/173041866): use fine-grained components instead when available
+    if (!(defined(invoker.omit_protozero_dep) && invoker.omit_protozero_dep)) {
+      deps += [ perfetto_root_path + "src/protozero" ]
+    }
+
+    forward_variables_from(invoker,
+                           [
+                             "defines",
+                             "generator_plugin_options",
+                             "include_dirs",
+                             "proto_in_dir",
+                             "proto_out_dir",
+                             "sources",
+                             "testonly",
+                             "visibility",
+                             "generate_descriptor",
+                             "propagate_imports_configs",
+                             "import_dirs",
+                           ])
+  }
+}
+
 # This template generates .gen.cc/h files from .proto files. The generated
 # sources are actual C++ classes that can be moved and copied around, very
 # similar to the libprotobuf generated ones API-wise, but use protozero under
@@ -213,6 +260,7 @@ template("perfetto_proto_library") {
       "zero",
       "lite",
       "cpp",
+      "c",
       "source_set",
     ]
   }
@@ -269,6 +317,15 @@ template("perfetto_proto_library") {
         proto_in_dir = proto_path
         proto_out_dir = proto_path
         generator_plugin_options = "wrapper_namespace=pbzero"
+        deps = deps_
+        propagate_imports_configs = propagate_imports_configs_
+        import_dirs = import_dirs_
+        forward_variables_from(invoker, vars_to_forward)
+      }
+    } else if (gen_type == "c") {
+      protozero_c_library(target_name_) {
+        proto_in_dir = proto_path
+        proto_out_dir = proto_path
         deps = deps_
         propagate_imports_configs = propagate_imports_configs_
         import_dirs = import_dirs_

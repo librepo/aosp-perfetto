@@ -83,6 +83,7 @@ group("source_set") {
 
 perfetto_proto_library("non_minimal_@TYPE@") {
   proto_generators = [
+    "c",
     "cpp",
     "lite",
     "zero",
