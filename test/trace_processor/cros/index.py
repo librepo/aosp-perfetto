@@ -14,6 +14,7 @@
 # limitations under the License.
 
 from python.generators.diff_tests.testing import Path
+from python.generators.diff_tests.testing import TestType
 from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import DiffTestModule
 
@@ -22,6 +23,7 @@ class DiffTestModule_Cros(DiffTestModule):
 
   def test_cros_ec_sensorhub_data(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('cros_ec_sensorhub_data.textproto'),
         query=Path('cros_ec_sensorhub_data_test.sql'),
         out=Path('cros_ec_sensorhub_data.out'))

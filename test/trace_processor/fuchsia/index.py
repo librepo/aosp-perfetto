@@ -14,6 +14,7 @@
 # limitations under the License.
 
 from python.generators.diff_tests.testing import Path
+from python.generators.diff_tests.testing import TestType
 from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import DiffTestModule
 
@@ -22,48 +23,56 @@ class DiffTestModule_Fuchsia(DiffTestModule):
 
   def test_fuchsia_smoke(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/fuchsia_trace.fxt'),
         query=Path('../common/smoke_test.sql'),
         out=Path('fuchsia_smoke.out'))
 
   def test_fuchsia_smoke_slices(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/fuchsia_trace.fxt'),
         query=Path('../common/smoke_slices_test.sql'),
         out=Path('fuchsia_smoke_slices.out'))
 
   def test_fuchsia_smoke_instants(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/fuchsia_trace.fxt'),
         query=Path('smoke_instants_test.sql'),
         out=Path('fuchsia_smoke_instants.out'))
 
   def test_fuchsia_smoke_counters(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/fuchsia_trace.fxt'),
         query=Path('smoke_counters_test.sql'),
         out=Path('fuchsia_smoke_counters.out'))
 
   def test_fuchsia_smoke_flow(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/fuchsia_trace.fxt'),
         query=Path('smoke_flow_test.sql'),
         out=Path('fuchsia_smoke_flow.out'))
 
   def test_fuchsia_smoke_type(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/fuchsia_trace.fxt'),
         query=Path('smoke_type_test.sql'),
         out=Path('fuchsia_smoke_type.out'))
 
   def test_fuchsia_workstation_smoke_slices(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/fuchsia_workstation.fxt'),
         query=Path('../common/smoke_slices_test.sql'),
         out=Path('fuchsia_workstation_smoke_slices.out'))
 
   def test_fuchsia_workstation_smoke_args(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/fuchsia_workstation.fxt'),
         query=Path('smoke_args_test.sql'),
         out=Path('fuchsia_workstation_smoke_args.out'))

@@ -14,6 +14,7 @@
 # limitations under the License.
 
 from python.generators.diff_tests.testing import Path
+from python.generators.diff_tests.testing import TestType
 from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import DiffTestModule
 
@@ -22,6 +23,7 @@ class DiffTestModule_Scheduler(DiffTestModule):
 
   def test_sched_cpu_util_cfs(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('sched_cpu_util_cfs.textproto'),
         query=Path('sched_cpu_util_cfs_test.sql'),
         out=Path('sched_cpu_util_cfs.out'))

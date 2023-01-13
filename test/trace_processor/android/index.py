@@ -14,6 +14,7 @@
 # limitations under the License.
 
 from python.generators.diff_tests.testing import Path
+from python.generators.diff_tests.testing import TestType
 from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import DiffTestModule
 
@@ -22,36 +23,42 @@ class DiffTestModule_Android(DiffTestModule):
 
   def test_game_intervention_list_test(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('game_intervention_list_test.textproto'),
         query=Path('game_intervention_list_test.sql'),
         out=Path('game_intervention_list_test.out'))
 
   def test_android_system_property_counter(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('android_system_property.textproto'),
         query=Path('android_system_property_counter_test.sql'),
         out=Path('android_system_property_counter.out'))
 
   def test_android_system_property_slice(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('android_system_property.textproto'),
         query=Path('android_system_property_slice_test.sql'),
         out=Path('android_system_property_slice.out'))
 
   def test_android_bugreport_logs_test(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/bugreport-crosshatch-SPB5.zip'),
         query=Path('android_bugreport_logs_test.sql'),
         out=Path('android_bugreport_logs_test.out'))
 
   def test_android_bugreport_dumpstate_test(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/bugreport-crosshatch-SPB5.zip'),
         query=Path('android_bugreport_dumpstate_test.sql'),
         out=Path('android_bugreport_dumpstate_test.out'))
 
   def test_android_bugreport_dumpsys_test(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/bugreport-crosshatch-SPB5.zip'),
         query=Path('android_bugreport_dumpsys_test.sql'),
         out=Path('android_bugreport_dumpsys_test.out'))

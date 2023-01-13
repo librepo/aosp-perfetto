@@ -14,6 +14,7 @@
 # limitations under the License.
 
 from python.generators.diff_tests.testing import Path
+from python.generators.diff_tests.testing import TestType
 from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import DiffTestModule
 
@@ -22,42 +23,49 @@ class DiffTestModule_Smoke(DiffTestModule):
 
   def test_sfgate_smoke(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/sfgate.json'),
         query=Path('../common/smoke_test.sql'),
         out=Path('sfgate_smoke.out'))
 
   def test_sfgate_smoke_slices(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/sfgate.json'),
         query=Path('../common/smoke_slices_test.sql'),
         out=Path('sfgate_smoke_slices.out'))
 
   def test_android_sched_and_ps_smoke(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/android_sched_and_ps.pb'),
         query=Path('../common/smoke_test.sql'),
         out=Path('android_sched_and_ps_smoke.out'))
 
   def test_compressed_smoke(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/compressed.pb'),
         query=Path('../common/smoke_test.sql'),
         out=Path('compressed_smoke.out'))
 
   def test_synth_1_smoke(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../common/synth_1.py'),
         query=Path('../common/smoke_test.sql'),
         out=Path('synth_1_smoke.out'))
 
   def test_thread_cpu_time_example_android_trace_30s(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/example_android_trace_30s.pb'),
         query=Path('thread_cpu_time_test.sql'),
         out=Path('thread_cpu_time_example_android_trace_30s.out'))
 
   def test_proxy_power(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/cpu_counters.pb'),
         query=Path('proxy_power_test.sql'),
         out=Path('proxy_power.out'))

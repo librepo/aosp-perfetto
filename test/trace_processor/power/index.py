@@ -14,6 +14,7 @@
 # limitations under the License.
 
 from python.generators.diff_tests.testing import Path
+from python.generators.diff_tests.testing import TestType
 from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import DiffTestModule
 
@@ -22,90 +23,105 @@ class DiffTestModule_Power(DiffTestModule):
 
   def test_power_rails_power_rails(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/power_rails.pb'),
         query=Path('power_rails_test.sql'),
         out=Path('power_rails_power_rails.out'))
 
   def test_power_rails_event_power_rails_custom_clock(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('power_rails_custom_clock.textproto'),
         query=Path('power_rails_event_test.sql'),
         out=Path('power_rails_event_power_rails_custom_clock.out'))
 
   def test_power_rails_timestamp_sort(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('power_rails.textproto'),
         query=Path('power_rails_timestamp_sort_test.sql'),
         out=Path('power_rails_timestamp_sort.out'))
 
   def test_power_rails_well_known_power_rails(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('power_rails_well_known.textproto'),
         query=Path('power_rails_test.sql'),
         out=Path('power_rails_well_known_power_rails.out'))
 
   def test_dvfs_metric(self):
     return DiffTestBlueprint(
+        type=TestType.METRIC,
         trace=Path('dvfs_metric.textproto'),
-        query=Path('android_dvfs'),
+        query='android_dvfs',
         out=Path('dvfs_metric.out'))
 
   def test_wakesource_wakesource(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('wakesource.textproto'),
         query=Path('wakesource_test.sql'),
         out=Path('wakesource_wakesource.out'))
 
   def test_suspend_resume(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('suspend_resume.textproto'),
         query=Path('suspend_resume_test.sql'),
         out=Path('suspend_resume.out'))
 
   def test_suspend_period(self):
     return DiffTestBlueprint(
+        type=TestType.METRIC,
         trace=Path('suspend_period.textproto'),
-        query=Path('android_batt'),
+        query='android_batt',
         out=Path('suspend_period.out'))
 
   def test_energy_breakdown_table_test(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('energy_breakdown.textproto'),
         query=Path('energy_breakdown_table_test.sql'),
         out=Path('energy_breakdown_table_test.out'))
 
   def test_energy_breakdown_event_test(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('energy_breakdown.textproto'),
         query=Path('energy_breakdown_event_test.sql'),
         out=Path('energy_breakdown_event_test.out'))
 
   def test_energy_breakdown_uid_table_test(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('energy_breakdown_uid.textproto'),
         query=Path('energy_breakdown_uid_table_test.sql'),
         out=Path('energy_breakdown_uid_table_test.out'))
 
   def test_energy_breakdown_uid_event_test(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('energy_breakdown_uid.textproto'),
         query=Path('energy_breakdown_uid_event_test.sql'),
         out=Path('energy_breakdown_uid_event_test.out'))
 
   def test_energy_per_uid_table_test(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('energy_breakdown_uid.textproto'),
         query=Path('energy_per_uid_table_test.sql'),
         out=Path('energy_per_uid_table_test.out'))
 
   def test_cpu_counters_p_state_test(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/cpu_counters.pb'),
         query=Path('p_state_test.sql'),
         out=Path('cpu_counters_p_state_test.out'))
 
   def test_cpu_powerups_test(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/cpu_powerups_1.pb'),
         query=Path('cpu_powerups_test.sql'),
         out=Path('cpu_powerups_test.out'))
