@@ -19,6 +19,7 @@ import signal
 from typing import List
 
 from tools.proto_utils import create_message_factory
+from python.generators.diff_tests import testing
 
 USE_COLOR_CODES = sys.stderr.isatty()
 
@@ -37,6 +38,15 @@ def yellow(no_colors):
 
 def end_color(no_colors):
   return "\u001b[0m" if USE_COLOR_CODES and not no_colors else ""
+
+
+def get_colors(no_colors):
+  return {
+      'red': red(no_colors),
+      'green': green(no_colors),
+      'yellow': yellow(no_colors),
+      'end': end_color(no_colors)
+  }
 
 
 def get_env(root_dir):
@@ -71,6 +81,28 @@ def create_metrics_message_factory(metrics_descriptor_paths):
                                 'perfetto.protos.TraceMetrics')
 
 
-def find_trace_descriptor(parent):
-  trace_protos_path = os.path.join(parent, 'gen', 'protos', 'perfetto', 'trace')
-  return os.path.join(trace_protos_path, 'trace.descriptor')
+def get_trace_descriptor_path(out_path: str, trace_descriptor: str):
+  if trace_descriptor:
+    return trace_descriptor
+
+  path = ['gen', 'protos', 'perfetto', 'trace', 'trace.descriptor']
+  trace_descriptor_path = os.path.join(out_path, *path)
+  if not os.path.exists(trace_descriptor_path):
+    trace_descriptor_path = os.path.join(out_path, 'gcc_like_host', *path)
+
+  return trace_descriptor_path
+
+
+def read_all_tests(query_metric_filter: str, trace_filter: str,
+                   root_dir: str) -> List[testing.DiffTest]:
+  # Import
+  INCLUDE_PATH = os.path.join(root_dir, 'test', 'trace_processor')
+  sys.path.append(INCLUDE_PATH)
+  from include_index import fetch_all_diff_tests
+  sys.path.pop()
+  diff_tests = fetch_all_diff_tests(INCLUDE_PATH)
+
+  return [
+      test for test in diff_tests
+      if test.validate(query_metric_filter, trace_filter)
+  ]
