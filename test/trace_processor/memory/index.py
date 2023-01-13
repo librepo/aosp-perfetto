@@ -14,6 +14,7 @@
 # limitations under the License.
 
 from python.generators.diff_tests.testing import Path
+from python.generators.diff_tests.testing import TestType
 from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import DiffTestModule
 
@@ -22,78 +23,91 @@ class DiffTestModule_Memory(DiffTestModule):
 
   def test_android_mem_counters(self):
     return DiffTestBlueprint(
+        type=TestType.METRIC,
         trace=Path('../../data/memory_counters.pb'),
-        query=Path('android_mem'),
+        query='android_mem',
         out=Path('android_mem_counters.out'))
 
   def test_trace_metadata(self):
     return DiffTestBlueprint(
+        type=TestType.METRIC,
         trace=Path('../../data/memory_counters.pb'),
-        query=Path('trace_metadata'),
+        query='trace_metadata',
         out=Path('trace_metadata.out'))
 
   def test_android_mem_by_priority(self):
     return DiffTestBlueprint(
+        type=TestType.METRIC,
         trace=Path('android_mem_by_priority.py'),
-        query=Path('android_mem'),
+        query='android_mem',
         out=Path('android_mem_by_priority.out'))
 
   def test_android_mem_lmk(self):
     return DiffTestBlueprint(
+        type=TestType.METRIC,
         trace=Path('android_systrace_lmk.py'),
-        query=Path('android_lmk'),
+        query='android_lmk',
         out=Path('android_mem_lmk.out'))
 
   def test_android_lmk_oom(self):
     return DiffTestBlueprint(
+        type=TestType.METRIC,
         trace=Path('../common/oom_kill.textproto'),
-        query=Path('android_lmk'),
+        query='android_lmk',
         out=Path('android_lmk_oom.out'))
 
   def test_android_mem_delta(self):
     return DiffTestBlueprint(
+        type=TestType.METRIC,
         trace=Path('android_mem_delta.py'),
-        query=Path('android_mem'),
+        query='android_mem',
         out=Path('android_mem_delta.out'))
 
   def test_android_ion(self):
     return DiffTestBlueprint(
+        type=TestType.METRIC,
         trace=Path('android_ion.py'),
-        query=Path('android_ion'),
+        query='android_ion',
         out=Path('android_ion.out'))
 
   def test_android_ion_stat(self):
     return DiffTestBlueprint(
+        type=TestType.METRIC,
         trace=Path('android_ion_stat.textproto'),
-        query=Path('android_ion'),
+        query='android_ion',
         out=Path('android_ion_stat.out'))
 
   def test_android_dma_heap_stat(self):
     return DiffTestBlueprint(
+        type=TestType.METRIC,
         trace=Path('android_dma_heap_stat.textproto'),
-        query=Path('android_dma_heap'),
+        query='android_dma_heap',
         out=Path('android_dma_heap_stat.out'))
 
   def test_android_dma_buffer_tracks(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('android_dma_heap_stat.textproto'),
         query=Path('dma_buffer_tracks_test.sql'),
         out=Path('android_dma_buffer_tracks.out'))
 
   def test_android_fastrpc_dma_stat(self):
     return DiffTestBlueprint(
+        type=TestType.METRIC,
         trace=Path('android_fastrpc_dma_stat.textproto'),
-        query=Path('android_fastrpc'),
+        query='android_fastrpc',
         out=Path('android_fastrpc_dma_stat.out'))
 
   def test_shrink_slab(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('shrink_slab.textproto'),
         query=Path('shrink_slab_test.sql'),
         out=Path('shrink_slab.out'))
 
   def test_cma(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('cma.textproto'),
         query=Path('cma_test.sql'),
         out=Path('cma.out'))

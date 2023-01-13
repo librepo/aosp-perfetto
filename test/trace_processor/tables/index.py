@@ -14,6 +14,7 @@
 # limitations under the License.
 
 from python.generators.diff_tests.testing import Path
+from python.generators.diff_tests.testing import TestType
 from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import DiffTestModule
 
@@ -22,90 +23,105 @@ class DiffTestModule_Tables(DiffTestModule):
 
   def test_android_sched_and_ps_smoke_window(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/android_sched_and_ps.pb'),
         query=Path('smoke_window_test.sql'),
         out=Path('android_sched_and_ps_smoke_window.out'))
 
   def test_synth_1_filter_sched(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../common/synth_1.py'),
         query=Path('filter_sched_test.sql'),
         out=Path('synth_1_filter_sched.out'))
 
   def test_android_sched_and_ps_b119496959(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/android_sched_and_ps.pb'),
         query=Path('b119496959_test.sql'),
         out=Path('android_sched_and_ps_b119496959.out'))
 
   def test_android_sched_and_ps_b119301023(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/android_sched_and_ps.pb'),
         query=Path('b119301023_test.sql'),
         out=Path('android_sched_and_ps_b119301023.out'))
 
   def test_synth_1_filter_counter(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../common/synth_1.py'),
         query=Path('filter_counter_test.sql'),
         out=Path('synth_1_filter_counter.out'))
 
   def test_memory_counters_b120278869_neg_ts_end(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/memory_counters.pb'),
         query=Path('b120278869_neg_ts_end_test.sql'),
         out=Path('memory_counters_b120278869_neg_ts_end.out'))
 
   def test_counters_where_cpu_counters_where_cpu(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('counters_where_cpu.py'),
         query=Path('counters_where_cpu_test.sql'),
         out=Path('counters_where_cpu_counters_where_cpu.out'))
 
   def test_counters_group_by_freq_counters_group_by_freq(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('counters_group_by_freq.py'),
         query=Path('counters_group_by_freq_test.sql'),
         out=Path('counters_group_by_freq_counters_group_by_freq.out'))
 
   def test_filter_row_vector_example_android_trace_30s(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/example_android_trace_30s.pb'),
         query=Path('filter_row_vector_test.sql'),
         out=Path('filter_row_vector_example_android_trace_30s.out'))
 
   def test_counter_dur_example_android_trace_30s(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/example_android_trace_30s.pb'),
         query=Path('counter_dur_test.sql'),
         out=Path('counter_dur_example_android_trace_30s.out'))
 
   def test_nulls(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../common/synth_1.py'),
         query=Path('nulls_test.sql'),
         out=Path('nulls.out'))
 
   def test_thread_main_thread(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('thread_main_thread.textproto'),
         query=Path('thread_main_thread_test.sql'),
         out=Path('thread_main_thread.out'))
 
   def test_trace_metadata(self):
     return DiffTestBlueprint(
+        type=TestType.METRIC,
         trace=Path('../../data/memory_counters.pb'),
-        query=Path('trace_metadata'),
+        query='trace_metadata',
         out=Path('trace_metadata.json.out'))
 
   def test_android_task_names(self):
     return DiffTestBlueprint(
+        type=TestType.METRIC,
         trace=Path('process_uids.textproto'),
-        query=Path('android_task_names'),
+        query='android_task_names',
         out=Path('android_task_names.out'))
 
   def test_ftrace_setup_errors(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../../data/ftrace_error_stats.pftrace'),
         query=Path('ftrace_setup_errors_test.sql'),
         out=Path('ftrace_setup_errors.out'))
