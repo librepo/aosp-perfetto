@@ -18,6 +18,7 @@ import os
 from dataclasses import dataclass
 from typing import Dict, List, Union
 from enum import Enum
+import re
 
 
 @dataclass
@@ -82,6 +83,25 @@ class DiffTest:
           os.path.join(index_dir, blueprint.out.filename))
     else:
       self.expected_path = None
+
+  # Verifies that the test should be in test suite. If False, test will not be
+  # executed.
+  def validate(self, query_metric_filter: str, trace_filter: str):
+    if not (self.blueprint.is_out_file() and self.blueprint.is_query_file() and
+            self.blueprint.is_trace_file()):
+      raise AssertionError("Test parameters should be passed as files.")
+
+    query_metric_pattern = re.compile(query_metric_filter)
+    trace_pattern = re.compile(trace_filter)
+    if self.query_path and not query_metric_pattern.match(
+        os.path.basename(self.name)):
+      return False
+
+    if self.trace_path and not trace_pattern.match(
+        os.path.basename(self.trace_path)):
+      False
+
+    return True
 
 
 # Virtual class responsible for fetching diff tests.
