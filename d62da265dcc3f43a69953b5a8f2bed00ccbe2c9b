@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6561439f_ba2af85a",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2023-01-13T01:18:34Z",
+      "side": 1,
+      "message": "It would be a problem in kmem_activity_trigger.cc since it directly controls ftrace though ftrace_procfs and no ftrace_config_muxer involved. Of course one alternative is saving the state directly in the class. Or it is not a big deal that we can simply turn on then off tracing_on in that file.",
+      "parentUuid": "e0d43840_9093ab82",
+      "range": {
+        "startLine": 602,
+        "startChar": 13,
+        "endLine": 602,
+        "endChar": 26
+      },
+      "revId": "d62da265dcc3f43a69953b5a8f2bed00ccbe2c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e13c6ce8_9e359a7b",
         "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
         "patchSetId": 8
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-09T21:09:09Z",
       "side": 1,
       "message": "why this? seems an unnecessary double-check. The code paths before should deal with this. In the worst case what\u0027s the problem of writing 1 again? Is there any side effect?",
+      "range": {
+        "startLine": 412,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 16
+      },
+      "revId": "d62da265dcc3f43a69953b5a8f2bed00ccbe2c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f5275ab_d00ff141",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2023-01-13T01:18:34Z",
+      "side": 1,
+      "message": "@chinglinyu@google.com has suggestions here: [1]. Steven mentions that the only side effect to write 1 again to tracing_on is waste time on extra system call, which should be insignificant. Since I am going to use GetTracingOn instead of Enable/Disable, in order to keep the logic straightforward, I think it is worthy to remove this double check.\n\n[1]: https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2328817/3..8/src/traced/probes/ftrace/ftrace_procfs.cc#b429",
+      "parentUuid": "e13c6ce8_9e359a7b",
       "range": {
         "startLine": 412,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c219d7da_dfb8579f",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2023-01-13T01:18:34Z",
+      "side": 1,
+      "message": "I feel \"enabled trace ring buffer\" is more precise since \"tracing_on\" does not stand for the knob for enabling/disabling ftrace. But for compatibility let me change it back to old string..",
+      "parentUuid": "594ae419_cc7d7990",
+      "range": {
+        "startLine": 414,
+        "startChar": 28,
+        "endLine": 414,
+        "endChar": 53
+      },
+      "revId": "d62da265dcc3f43a69953b5a8f2bed00ccbe2c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96a8b7fc_31a042a1",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-01-09T21:09:09Z",
       "side": 1,
       "message": "ditto about not changing log messages",
+      "range": {
+        "startLine": 420,
+        "startChar": 37,
+        "endLine": 420,
+        "endChar": 54
+      },
+      "revId": "d62da265dcc3f43a69953b5a8f2bed00ccbe2c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af1c8dc0_0a7fb651",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2023-01-13T01:18:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "96a8b7fc_31a042a1",
       "range": {
         "startLine": 420,
         "startChar": 37,
@@ -156,6 +252,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a1c120_dd87bb7a",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2023-01-13T01:18:34Z",
+      "side": 1,
+      "message": "Ack. Note from the discussion in Crosetto channel for future reference:\n1. Don\u0027t bother looking at events/enable for the sake of \"IsTracingAvailable()\", just look at the current_tracer\u003dnop\n2. When starting a non-multiplexed tracing session (i.e. every time we start tracing, unless there is a concurrent session) write 0 to enable to clear all events (essentially overriding any other potential user out there)\n3. Put back tracing_on to where it was in the end",
+      "parentUuid": "0dc0ff7c_4d20d7b7",
+      "range": {
+        "startLine": 451,
+        "startChar": 36,
+        "endLine": 451,
+        "endChar": 57
+      },
+      "revId": "d62da265dcc3f43a69953b5a8f2bed00ccbe2c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b98d4f_8936431c",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2023-01-13T01:18:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "865e664a_15d831be",
+      "range": {
+        "startLine": 451,
+        "startChar": 36,
+        "endLine": 451,
+        "endChar": 56
+      },
+      "revId": "d62da265dcc3f43a69953b5a8f2bed00ccbe2c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6063626_82a2df95",
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a187b4_17cc6159",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2023-01-13T01:18:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a6063626_82a2df95",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 24
+      },
+      "revId": "d62da265dcc3f43a69953b5a8f2bed00ccbe2c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30ab40fa_1c1a157f",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-01-09T21:09:09Z",
       "side": 1,
       "message": "see the other comment, this should be GetTracingOn() / SetTracingOn()\nThis class should stay stateless (% the path to the tracefs path)",
+      "range": {
+        "startLine": 141,
+        "startChar": 7,
+        "endLine": 141,
+        "endChar": 20
+      },
+      "revId": "d62da265dcc3f43a69953b5a8f2bed00ccbe2c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9226d687_2748099d",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2023-01-13T01:18:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "30ab40fa_1c1a157f",
       "range": {
         "startLine": 141,
         "startChar": 7,

@@ -57,6 +57,30 @@
       },
       "revId": "c3fda14f2fbd4cbe3530cf57f5b01a27ce8c0db4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c478319_9f782e9b",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2023-01-13T01:18:34Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "099b5b12_96c59b37",
+      "range": {
+        "startLine": 753,
+        "startChar": 0,
+        "endLine": 753,
+        "endChar": 48
+      },
+      "revId": "c3fda14f2fbd4cbe3530cf57f5b01a27ce8c0db4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
