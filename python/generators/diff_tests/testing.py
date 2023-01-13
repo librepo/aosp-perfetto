@@ -28,11 +28,18 @@ class Path:
   filename: str
 
 
+class TestType(Enum):
+  QUERY = 1
+  METRIC = 2
+
+
 # Blueprint for running the diff test. 'query' is being run over data from the
 # 'trace 'and result will be compared to the 'out. Each test (function in class
 # inheriting from DiffTestModule) returns a DiffTestBlueprint.
 @dataclass
 class DiffTestBlueprint:
+
+  type: TestType
   trace: Union[str, 'Path']
   query: Union[str, 'Path']
   out: Union[str, 'Path']
@@ -53,25 +60,19 @@ class DiffTestBlueprint:
 # script.
 class DiffTest:
 
-  class TestType(Enum):
-    QUERY = 1
-    METRIC = 2
-
   def __init__(self, name: str, blueprint: DiffTestBlueprint,
                index_dir: str) -> None:
     self.name = name
     self.blueprint = blueprint
 
+    if blueprint.type == TestType.METRIC and blueprint.is_query_file():
+      raise AssertionError(
+          "METRIC test require `query` to be passed as string.")
+
     if blueprint.is_query_file():
-      if blueprint.query.filename.endswith('.sql'):
-        self.type = DiffTest.TestType.QUERY
-        self.query_path = os.path.abspath(
-            os.path.join(index_dir, blueprint.query.filename))
-      else:
-        self.type = DiffTest.TestType.METRIC
-        self.query_path = blueprint.query.filename
+      self.query_path = os.path.abspath(
+          os.path.join(index_dir, blueprint.query.filename))
     else:
-      self.type = DiffTest.TestType.METRIC
       self.query_path = None
 
     if blueprint.is_trace_file():
@@ -89,9 +90,13 @@ class DiffTest:
   # Verifies that the test should be in test suite. If False, test will not be
   # executed.
   def validate(self, query_metric_filter: str, trace_filter: str):
-    if not (self.blueprint.is_out_file() and self.blueprint.is_query_file() and
-            self.blueprint.is_trace_file()):
+    # Assertions until string passing is supported
+    if not (self.blueprint.is_out_file() and self.blueprint.is_trace_file()):
       raise AssertionError("Test parameters should be passed as files.")
+    if (self.blueprint.type == TestType.QUERY and
+        not self.blueprint.is_query_file()):
+      raise AssertionError(
+          "Only METRIC tests can have `query` passed as string.")
 
     query_metric_pattern = re.compile(query_metric_filter)
     trace_pattern = re.compile(trace_filter)

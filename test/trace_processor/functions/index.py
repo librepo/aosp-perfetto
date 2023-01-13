@@ -14,6 +14,7 @@
 # limitations under the License.
 
 from python.generators.diff_tests.testing import Path
+from python.generators.diff_tests.testing import TestType
 from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import DiffTestModule
 
@@ -22,18 +23,21 @@ class DiffTestModule_Functions(DiffTestModule):
 
   def test_first_non_null_frame(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../common/empty.textproto'),
         query=Path('first_non_null_frame_test.sql'),
         out=Path('first_non_null_frame.out'))
 
   def test_first_non_null_partition(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../common/empty.textproto'),
         query=Path('first_non_null_partition_test.sql'),
         out=Path('first_non_null_partition.out'))
 
   def test_first_non_null(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('../common/empty.textproto'),
         query=Path('first_non_null_test.sql'),
         out=Path('first_non_null.out'))

@@ -14,6 +14,7 @@
 # limitations under the License.
 
 from python.generators.diff_tests.testing import Path
+from python.generators.diff_tests.testing import TestType
 from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import DiffTestModule
 
@@ -22,12 +23,14 @@ class DiffTestModule_Fs(DiffTestModule):
 
   def test_f2fs_iostat(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('f2fs_iostat.textproto'),
         query=Path('f2fs_iostat_test.sql'),
         out=Path('f2fs_iostat.out'))
 
   def test_f2fs_iostat_latency(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('f2fs_iostat_latency.textproto'),
         query=Path('f2fs_iostat_latency_test.sql'),
         out=Path('f2fs_iostat_latency.out'))

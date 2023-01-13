@@ -14,6 +14,7 @@
 # limitations under the License.
 
 from python.generators.diff_tests.testing import Path
+from python.generators.diff_tests.testing import TestType
 from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import DiffTestModule
 
@@ -22,12 +23,14 @@ class DiffTestModule_Camera(DiffTestModule):
 
   def test_camera_ion_mem_trace_android_camera(self):
     return DiffTestBlueprint(
+        type=TestType.METRIC,
         trace=Path('../../data/camera-ion-mem-trace'),
-        query=Path('android_camera'),
+        query='android_camera',
         out=Path('camera-ion-mem-trace_android_camera.out'))
 
   def test_camera_ion_mem_trace_android_camera_unagg(self):
     return DiffTestBlueprint(
+        type=TestType.METRIC,
         trace=Path('../../data/camera-ion-mem-trace'),
-        query=Path('android_camera_unagg'),
+        query='android_camera_unagg',
         out=Path('camera-ion-mem-trace_android_camera_unagg.out'))

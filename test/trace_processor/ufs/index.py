@@ -14,6 +14,7 @@
 # limitations under the License.
 
 from python.generators.diff_tests.testing import Path
+from python.generators.diff_tests.testing import TestType
 from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import DiffTestModule
 
@@ -22,12 +23,14 @@ class DiffTestModule_Ufs(DiffTestModule):
 
   def test_ufshcd_command(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('ufshcd_command.textproto'),
         query=Path('ufshcd_command_test.sql'),
         out=Path('ufshcd_command.out'))
 
   def test_ufshcd_command_tag(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('ufshcd_command_tag.textproto'),
         query=Path('ufshcd_command_tag_test.sql'),
         out=Path('ufshcd_command_tag.out'))

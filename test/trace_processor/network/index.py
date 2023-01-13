@@ -14,6 +14,7 @@
 # limitations under the License.
 
 from python.generators.diff_tests.testing import Path
+from python.generators.diff_tests.testing import TestType
 from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import DiffTestModule
 
@@ -22,42 +23,49 @@ class DiffTestModule_Network(DiffTestModule):
 
   def test_netif_receive_skb(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('netif_receive_skb.textproto'),
         query=Path('netif_receive_skb_test.sql'),
         out=Path('netif_receive_skb.out'))
 
   def test_net_dev_xmit(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('net_dev_xmit.textproto'),
         query=Path('net_dev_xmit_test.sql'),
         out=Path('net_dev_xmit.out'))
 
   def test_netperf_metric(self):
     return DiffTestBlueprint(
+        type=TestType.METRIC,
         trace=Path('netperf_metric.textproto'),
-        query=Path('android_netperf'),
+        query='android_netperf',
         out=Path('netperf_metric.out'))
 
   def test_inet_sock_set_state(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('inet_sock_set_state.textproto'),
         query=Path('inet_sock_set_state_test.sql'),
         out=Path('inet_sock_set_state.out'))
 
   def test_tcp_retransmit_skb(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('tcp_retransmit_skb.textproto'),
         query=Path('tcp_retransmit_skb_test.sql'),
         out=Path('tcp_retransmit_skb.out'))
 
   def test_napi_gro_receive(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('napi_gro_receive.textproto'),
         query=Path('napi_gro_receive_test.sql'),
         out=Path('napi_gro_receive.out'))
 
   def test_kfree_skb(self):
     return DiffTestBlueprint(
+        type=TestType.QUERY,
         trace=Path('kfree_skb.textproto'),
         query=Path('kfree_skb_test.sql'),
         out=Path('kfree_skb.out'))
