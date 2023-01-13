@@ -22,6 +22,30 @@
       },
       "revId": "3293512b1f964d6fe868e0a70e3edef3fa682eb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1478ab8_59fde3eb",
+        "filename": "src/trace_processor/importers/proto/content_analyzer_module.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-01-13T10:43:03Z",
+      "side": 1,
+      "message": "Discussed offline - we want to address this problem the following way:\n- `ContentAnalyzer` doesn\u0027t need to be a global module, `ProtoTraceReader::ParsePacket` should call `ProcessPacket` directly before looping over packet fields. `ContentAnalyzer` ignores field_id and looks at the entire packet anyway, so the field-based loop doesn\u0027t make much sense for it. This solve the problem of the same \n- `ProcessPacket` ignores packets that have a `track_event` field (this is important - otherwise `ContentAnalyzer` would count them twice). For packets with `track_event`, the entire packet is passed to `ProcessTrackEvent` in `TrackEventParser` with annotations.\n\nThis is a small change compared to the current state of this CL, so we can do it here.",
+      "parentUuid": "98d3fd2f_2073b706",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "3293512b1f964d6fe868e0a70e3edef3fa682eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
