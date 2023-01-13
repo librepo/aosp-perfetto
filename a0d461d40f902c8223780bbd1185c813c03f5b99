@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bab43e9_fdcfbb2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-13T22:33:59Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "a0d461d40f902c8223780bbd1185c813c03f5b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eab4a48_1f0edf54",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-13T22:33:59Z",
+      "side": 1,
+      "message": "Do you need this anymore? Is this not just `isinstance(query, Metric)`?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "a0d461d40f902c8223780bbd1185c813c03f5b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
