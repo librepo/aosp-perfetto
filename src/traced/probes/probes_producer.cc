@@ -139,7 +139,12 @@ ProbesProducer::CreateDSInstance<FtraceDataSource>(
     }
 
     if (!ftrace_config.preserve_ftrace_buffer()) {
-      ftrace_->DisableAllEvents();
+      // Don't start ftrace if trace is not available.
+      if (!ftrace_->IsTracingAvailable()) {
+        PERFETTO_ELOG("ftrace is not available");
+        ftrace_creation_failed_ = true;
+        return nullptr;
+      }
       ftrace_->ClearTrace();
     }
   }
