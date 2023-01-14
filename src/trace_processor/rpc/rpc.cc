@@ -18,6 +18,7 @@
 
 #include <string.h>
 
+#include <functional>
 #include <vector>
 
 #include "perfetto/base/logging.h"
@@ -59,7 +60,7 @@ class Response {
   Response(const Response&) = delete;
   Response& operator=(const Response&) = delete;
   RpcProto* operator->() { return msg_; }
-  void Send(Rpc::RpcResponseFunction);
+  void Send(std::function<Rpc::RpcResponseFunction>);
 
  private:
   RpcProto* msg_ = nullptr;
@@ -78,7 +79,7 @@ Response::Response(int64_t seq, int method) : buf_(kSliceSize, kSliceSize) {
   msg_->set_response(static_cast<RpcProto::TraceProcessorMethod>(method));
 }
 
-void Response::Send(Rpc::RpcResponseFunction send_fn) {
+void Response::Send(std::function<Rpc::RpcResponseFunction> send_fn) {
   buf_->Finalize();
   for (const auto& slice : buf_.GetSlices()) {
     auto range = slice.GetUsedRange();
@@ -282,6 +283,10 @@ void Rpc::ParseRpcRequest(const uint8_t* data, size_t len) {
       break;
     }
   }  // switch(req_type)
+}
+
+void Rpc::InterruptQuery() {
+  trace_processor_->InterruptQuery();
 }
 
 util::Status Rpc::Parse(const uint8_t* data, size_t len) {

@@ -1,0 +1,80 @@
+/*
+ * Copyright (C) 2018 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package perfetto.protos;
+
+import "protos/perfetto/trace_processor/trace_processor.proto";
+
+message CloudTraceProcessorSessionRpcStream {
+  repeated CloudTraceProcessorSessionRpc msg = 1;
+}
+
+message CloudTraceProcessorSessionRpc {
+  enum SessionMethod {
+    SM_UNSPECIFIED = 0;
+    SM_SET_TRACES = 1;
+    SM_TRACE_PROCESSOR_RPC = 2;
+  }
+
+  // TODO(lalitm): describe this.
+  optional int64 seq = 1;
+
+  // This is returned when some unrecoverable error has been detected by the
+  // peer. No further responses will be sent and no further requests should
+  // be sent after receiving this.
+  optional string fatal_error = 2;
+
+  oneof type {
+    // Client -> server requests.
+    SessionMethod request = 3;
+
+    // Server -> client responses.
+    SessionMethod response = 4;
+
+    // This is sent back instead of filling |response| when the client sends a
+    // |request| which is not known by the server. This can happen when the
+    // client is newer than the service.
+    SessionMethod invalid_request = 5;
+  }
+
+  // Request/Response arguments.
+  oneof args {
+    // For SM_SET_TRACES.
+    SetTracesArgs set_traces_args = 101;
+    // For SM_TRACE_PROCESSOR_RPC.
+    TraceProcessorRpcArgs rpc_args = 102;
+
+    // For SM_SET_TRACES.
+    SetTracesResponse set_traces_response = 201;
+    // For SM_TRACE_PROCESSOR_RPC.
+    TraceProcessorRpcResponse rpc_response = 202;
+  }
+}
+
+message SetTracesArgs {
+  repeated string traces = 2;
+}
+message SetTracesResponse {}
+
+message TraceProcessorRpcArgs {
+  optional TraceProcessorRpc request = 2;
+}
+message TraceProcessorRpcResponse {
+  optional string trace = 1;
+  optional TraceProcessorRpc response = 2;
+}

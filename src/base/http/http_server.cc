@@ -196,6 +196,7 @@ size_t HttpServer::ParseOneHttpRequest(HttpServerConnection* conn) {
         body_size = static_cast<size_t>(atoi(hdr_value.ToStdString().c_str()));
       } else if (hdr_name.CaseInsensitiveEq("origin")) {
         http_req.origin = hdr_value;
+        PERFETTO_ELOG("%s", http_req.origin.ToStdString().c_str());
         if (IsOriginAllowed(hdr_value))
           conn->origin_allowed_ = hdr_value.ToStdString();
       } else if (hdr_name.CaseInsensitiveEq("connection")) {
