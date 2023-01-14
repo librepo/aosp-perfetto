@@ -20,6 +20,8 @@
 #include "perfetto/base/task_runner.h"
 #include "perfetto/ext/base/futures/future.h"
 #include "perfetto/ext/base/futures/poll.h"
+#include "perfetto/ext/base/futures/stream.h"
+#include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/weak_ptr.h"
 
 namespace perfetto {
@@ -36,6 +38,19 @@ class TaskRunnerPoller {
       on_complete(std::move(value));
       return nullopt;
     });
+    return std::unique_ptr<TaskRunnerPoller>(
+        new TaskRunnerPoller(task_runner, std::move(res)));
+  }
+
+  template <typename T, typename Function /* = void(T) */>
+  static std::unique_ptr<TaskRunnerPoller> CreateAndStart(
+      TaskRunner* task_runner,
+      Stream<T> stream,
+      Function on_each,
+      std::function<void()> on_complete) {
+    std::function<void(T)> on_each_std_fn = std::move(on_each);
+    auto res = std::move(stream).Collect(
+        ForEachCollector(std::move(on_each_std_fn), std::move(on_complete)));
     return std::unique_ptr<TaskRunnerPoller>(
         new TaskRunnerPoller(task_runner, std::move(res)));
   }

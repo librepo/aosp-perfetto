@@ -19,6 +19,9 @@ source_set("futures") {
     "combinators.h",
     "future.h",
     "poll.h",
+    "poll_multiplexer.h",
+    "stream.h",
+    "task_runner_poller.h",
   ]
   deps = [
     "..:base",

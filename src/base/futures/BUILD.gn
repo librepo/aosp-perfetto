@@ -24,6 +24,8 @@ perfetto_unittest_source_set("unittests") {
   sources = [
     "future_unittest.cc",
     "mock_pollable.h",
+    "poll_multiplexer_unittest.cc",
+    "stream_unittest.cc",
     "task_runner_poller_unittest.cc",
   ]
   deps = [
