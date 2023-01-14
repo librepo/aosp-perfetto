@@ -39,6 +39,30 @@
       },
       "revId": "a0d461d40f902c8223780bbd1185c813c03f5b99",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9619ba15_c6359495",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-14T07:04:37Z",
+      "side": 1,
+      "message": "It is used in other places in the code and I think having an enum other than those checks is cleaner.",
+      "parentUuid": "2eab4a48_1f0edf54",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "a0d461d40f902c8223780bbd1185c813c03f5b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
