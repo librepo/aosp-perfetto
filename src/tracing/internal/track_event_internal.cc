@@ -465,7 +465,8 @@ TrackEventInternal::NewTracePacket(TraceWriterBase* trace_writer,
       // clock id assumed by default.
       auto time_diff_ns = timestamp.value - incr_state->last_timestamp_ns;
       packet->set_timestamp(time_diff_ns / ts_unit_multiplier);
-      incr_state->last_timestamp_ns = timestamp.value;
+      incr_state->last_timestamp_ns +=
+          (time_diff_ns / ts_unit_multiplier) * ts_unit_multiplier;
     } else {
       packet->set_timestamp(timestamp.value / ts_unit_multiplier);
       packet->set_timestamp_clock_id(ts_unit_multiplier == 1
