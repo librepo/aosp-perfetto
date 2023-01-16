@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f416e9fe_1becea57",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-16T14:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f4e0a5e_eae9c538",
+      "range": {
+        "startLine": 79,
+        "startChar": 30,
+        "endLine": 81,
+        "endChar": 42
+      },
+      "revId": "5d6670778b224be82a1705fbfa7b3ffe2ad0c46e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac23a6a5_68628e92",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-16T14:22:30Z",
       "side": 1,
       "message": "This is too implicit for my liking tbh. I would like to use the is_path or similar to make this a bit more understandable.",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "5d6670778b224be82a1705fbfa7b3ffe2ad0c46e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ac261d8_5112818e",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-16T14:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac23a6a5_68628e92",
       "range": {
         "startLine": 99,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74494aa9_241dc512",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-16T14:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3b54563_0f8e6c7d",
+      "range": {
+        "startLine": 153,
+        "startChar": 61,
+        "endLine": 156,
+        "endChar": 66
+      },
+      "revId": "5d6670778b224be82a1705fbfa7b3ffe2ad0c46e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2ccbd2a_c21e6d88",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-01-16T14:22:30Z",
       "side": 1,
       "message": "Should we also specify paths into QueryPath, JsonPath, CsvPath, TextProtoPath etc?",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "5d6670778b224be82a1705fbfa7b3ffe2ad0c46e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eacf29ee_6dd1b354",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-16T14:42:00Z",
+      "side": 1,
+      "message": "Idk, should we? This was always implicit and adding this wont (I feel) add any clarity",
+      "parentUuid": "f2ccbd2a_c21e6d88",
       "range": {
         "startLine": 26,
         "startChar": 10,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c88a519d_adb75f8b",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-16T14:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8533054a_65077ae3",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "5d6670778b224be82a1705fbfa7b3ffe2ad0c46e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b423659d_7f228d54",
@@ -146,6 +266,24 @@
       "writtenOn": "2023-01-16T14:22:30Z",
       "side": 1,
       "message": "Why newlines here?",
+      "revId": "5d6670778b224be82a1705fbfa7b3ffe2ad0c46e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "247e40c6_708195f3",
+        "filename": "test/trace_processor/chrome/index.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-16T14:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b423659d_7f228d54",
       "revId": "5d6670778b224be82a1705fbfa7b3ffe2ad0c46e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
