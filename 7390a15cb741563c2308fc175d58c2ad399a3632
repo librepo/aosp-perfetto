@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "af7d28e9_de520d9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-16T16:14:14Z",
+      "side": 1,
+      "message": "Let\u0027s file/refer to a bug. Might even be worth a callout in the changelog 😊",
+      "revId": "7390a15cb741563c2308fc175d58c2ad399a3632",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0a4998e1_56220470",
@@ -14,6 +31,46 @@
       "writtenOn": "2023-01-16T15:18:59Z",
       "side": 1,
       "message": "PTAL!",
+      "revId": "7390a15cb741563c2308fc175d58c2ad399a3632",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ccf634_b3a03c7b",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-16T16:14:14Z",
+      "side": 1,
+      "message": "Let\u0027s extract this into a temp, e.g. `auto delta_in_unit \u003d time_diff_ns / ts_unit_multiplier;` and use it here / below.",
+      "range": {
+        "startLine": 467,
+        "startChar": 28,
+        "endLine": 467,
+        "endChar": 61
+      },
+      "revId": "7390a15cb741563c2308fc175d58c2ad399a3632",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb17219f_fedf130c",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-16T16:14:14Z",
+      "side": 1,
+      "message": "to be extra safe \u0026 test the other direction, too, we could wrap this with grabbing a ts manually before the first TRACE_EVENT and after the last one. Then expecting accummulated_ts \u003c delta(after, before).\n\nWDYT?",
       "revId": "7390a15cb741563c2308fc175d58c2ad399a3632",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
