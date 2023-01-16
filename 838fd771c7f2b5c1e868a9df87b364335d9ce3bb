@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9daf60be_688ec983",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-16T18:36:21Z",
+      "side": 1,
+      "message": "adding Daniele as he\u0027s actively working on the sdk.",
+      "revId": "838fd771c7f2b5c1e868a9df87b364335d9ce3bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fa6749bb_a5f01644",
         "filename": "include/perfetto/tracing/track_event.h",
         "patchSetId": 21
