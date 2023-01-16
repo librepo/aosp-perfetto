@@ -14,6 +14,6 @@
 -- limitations under the License.
 
 SELECT path, total_size
-FROM experimental_proto_content
+FROM experimental_proto_content as content JOIN experimental_proto_path as frame ON content.path_id = frame.id
 ORDER BY total_size DESC, path
 LIMIT 10;
