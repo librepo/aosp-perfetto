@@ -95,6 +95,23 @@ FROM (
 )
 WHERE mcycles_rank <= 5;
 
+-- Given a launch id, returns the sum of mcycles of the launch processes.
+SELECT CREATE_FUNCTION(
+  'SUM_OF_MCYCLES_BY_LAUNCH(launch_id INT)',
+  'INT',
+  '
+    SELECT CAST(SUM(dur * freq_khz / 1000) / 1e9 AS INT)
+    FROM cpu_freq_sched_per_thread_per_launch c
+    JOIN thread USING (utid)
+    WHERE utid != 0
+      AND launch_id = $launch_id
+      AND upid  IN (
+        SELECT upid
+        FROM launch_processes
+      );
+  '
+);
+
 -- Given a launch id, returns the name of the processes consuming the most
 -- mcycles during the launch excluding the process being started.
 SELECT CREATE_FUNCTION(
@@ -109,5 +126,19 @@ SELECT CREATE_FUNCTION(
       WHERE startup_id = $startup_id
       ORDER BY mcycles DESC
     );
+  '
+);
+
+-- Given a launch id, returns the most active process name and the mcycles if it
+-- is over the percentage threshold of the launch  mcycles.
+SELECT CREATE_FUNCTION(
+  'MOST_ACTIVE_PROCESS_FOR_LAUNCH_OVER_THRESHOLD(launch_id INT, threshold DOUBLE)',
+  'STRING',
+  '
+  SELECT process.name
+  FROM top_mcyles_process_excluding_started_per_launch
+  JOIN process USING (upid)
+  WHERE mcycles > SUM_OF_MCYCLES_BY_LAUNCH($launch_id) * $threshold
+  ORDER BY mcycles DESC LIMIT 1;
   '
 );
