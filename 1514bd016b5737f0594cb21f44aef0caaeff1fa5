@@ -16,6 +16,115 @@
       "message": "+lalitm@ for owner approval",
       "revId": "1514bd016b5737f0594cb21f44aef0caaeff1fa5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c0770ae_6a7bc706",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-16T21:22:13Z",
+      "side": 1,
+      "message": "I didn\u0027t look into the details of the algorithm of the analyzer, focusing instead on the big picture of design. LGTM on that front % small comments",
+      "revId": "1514bd016b5737f0594cb21f44aef0caaeff1fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14b39dd_4f659e54",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-16T21:22:13Z",
+      "side": 1,
+      "message": "Isn\u0027t this just !decoder.has_track_event?",
+      "range": {
+        "startLine": 204,
+        "startChar": 7,
+        "endLine": 204,
+        "endChar": 71
+      },
+      "revId": "1514bd016b5737f0594cb21f44aef0caaeff1fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff9ef3a5_2e6040ad",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-16T21:22:13Z",
+      "side": 1,
+      "message": "Please make this a Get method on PacketAnalyzer to keep consistency with \"GetOrCreate\" we usually do.",
+      "range": {
+        "startLine": 206,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 66
+      },
+      "revId": "1514bd016b5737f0594cb21f44aef0caaeff1fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdc3958_43b6c163",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-16T21:22:13Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 270,
+        "startChar": 68,
+        "endLine": 272,
+        "endChar": 77
+      },
+      "revId": "1514bd016b5737f0594cb21f44aef0caaeff1fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "261add79_73863cab",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-16T21:22:13Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 138,
+        "startChar": 34,
+        "endLine": 139,
+        "endChar": 65
+      },
+      "revId": "1514bd016b5737f0594cb21f44aef0caaeff1fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
