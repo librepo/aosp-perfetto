@@ -16,6 +16,23 @@
       "message": "Small cleanup I\u0027ve made some time ago and looks like forgot to sent to review",
       "revId": "f7e94f9bcb850a4f4cc2df4f7062124e745a448f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7b1f7b8_26574490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-16T11:36:31Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "f7e94f9bcb850a4f4cc2df4f7062124e745a448f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
