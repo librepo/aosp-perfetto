@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52557293_9cdd6490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-01-16T08:55:39Z",
+      "side": 1,
+      "message": "Small cleanup I\u0027ve made some time ago and looks like forgot to sent to review",
+      "revId": "f7e94f9bcb850a4f4cc2df4f7062124e745a448f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
