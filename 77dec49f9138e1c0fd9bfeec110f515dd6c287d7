@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ac310f9_02bd92f0",
+        "filename": "src/traced/probes/ftrace/format_parser/format_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-16T16:20:24Z",
+      "side": 1,
+      "message": "IMO it should be fine to simplify and just always allow events without fields. It sounds like a case that won\u0027t happen outside of these pkvm events or the kernel changing the \"format\" file structure in unexpected ways.",
+      "range": {
+        "startLine": 135,
+        "startChar": 27,
+        "endLine": 135,
+        "endChar": 51
+      },
+      "revId": "77dec49f9138e1c0fd9bfeec110f515dd6c287d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
