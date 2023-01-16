@@ -178,6 +178,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24c2638d_65923375",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-16T21:43:13Z",
+      "side": 1,
+      "message": "Yup a static method is exactly what I was thinking.",
+      "parentUuid": "b11f7da2_9e8a400d",
+      "range": {
+        "startLine": 270,
+        "startChar": 68,
+        "endLine": 272,
+        "endChar": 77
+      },
+      "revId": "1514bd016b5737f0594cb21f44aef0caaeff1fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "261add79_73863cab",
         "filename": "src/trace_processor/trace_processor_storage_impl.cc",
         "patchSetId": 40
