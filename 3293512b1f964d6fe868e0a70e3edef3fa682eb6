@@ -46,6 +46,30 @@
       },
       "revId": "3293512b1f964d6fe868e0a70e3edef3fa682eb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceaf3f53_8582db2e",
+        "filename": "src/trace_processor/importers/proto/content_analyzer_module.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-01-16T16:46:27Z",
+      "side": 1,
+      "message": "Done.\nI added a few methods in TrackEventAnalyzer interface and renamed it PacketAnalyzer. I also deleted ContentAnalyzerModule, no longer being used.",
+      "parentUuid": "a1478ab8_59fde3eb",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "3293512b1f964d6fe868e0a70e3edef3fa682eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
