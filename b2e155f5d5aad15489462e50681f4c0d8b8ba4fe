@@ -33,6 +33,24 @@
       "message": "Seems like the bot failure is unrelated to the change. How can I trigger this again?",
       "revId": "b2e155f5d5aad15489462e50681f4c0d8b8ba4fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df0436f1_16a30a0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-16T17:33:08Z",
+      "side": 1,
+      "message": "Android bots are quite sad around this time of the year. Only failure is pre-existing and definitely unrelated, so I\u0027ve force-submitted.",
+      "parentUuid": "5ef2e7e3_fbb1f983",
+      "revId": "b2e155f5d5aad15489462e50681f4c0d8b8ba4fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
