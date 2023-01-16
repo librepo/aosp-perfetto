@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45df49b5_07f9568e",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-16T14:28:03Z",
+      "side": 1,
+      "message": "Suggestion below. I think we don\u0027t need to deal with IsOldAtrace, and we might as well do the ClearTrace here instead of the probes_producer (see other comment). Does this version make sense? (untested).\n```\nEventFilter filter;\nif (ds_configs_.empty()) {\n  PERFETTO_DCHECK(active_configs_.empty());\n\n  // If someone outside of perfetto is using a non-nop tracer, yield. We can\u0027t\n  // realistically figure out all notions of \"in use\" even if we look at\n  // set_event or events/enable, so this is all we check for.\n  if (!request.preserve_ftrace_buffer() \u0026\u0026 !ftrace_-\u003eIsTracingAvailable()) {\n    PERFETTO_ELOG(\n        \"ftrace in use by non-Perfetto. Check that \"\n        \"/sys/kernel/tracing/current_tracer is nop.\");\n    return 0;\n  }\n\n  // Clear tracefs state, remembering which value of \"tracing_on\" to restore to\n  // after we\u0027re done, though we won\u0027t restore the rest of the tracefs state.\n  current_state_.saved_tracing_on \u003d ftrace_-\u003eGetTracingOn();\n  if (!request.preserve_ftrace_buffer()) {\n    ftrace_-\u003eSetTracingOn(false);\n    // This will fail on release (\"user\") builds due to ACLs, but that\u0027s\n    // acceptable since the per-event enabling/disabling should still be\n    // balanced.\n    ftrace_-\u003eDisableAllEvents();\n    ftrace-\u003eClearTrace();\n  }\n\n  // Set up the rest of the tracefs state, without starting it.\n  // Notes:\n  // * resizing buffers can be quite slow (up to hundreds of ms).\n  // * resizing buffers doesn\u0027t clear their existing contents, which matters to\n  //   the preserve_ftrace_buffer option.\n  if (!request.preserve_ftrace_buffer()) {\n    SetupClock(request);\n  }\n  SetupBufferSize(request);\n}\n```",
+      "range": {
+        "startLine": 587,
+        "startChar": 0,
+        "endLine": 616,
+        "endChar": 3
+      },
+      "revId": "8fa4e5ed70ed94602959bbab4e4ce942b3023688",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f931e87_433acadd",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-16T14:28:03Z",
+      "side": 1,
+      "message": "nit: slightly outdated comment.",
+      "range": {
+        "startLine": 437,
+        "startChar": 64,
+        "endLine": 438,
+        "endChar": 9
+      },
+      "revId": "8fa4e5ed70ed94602959bbab4e4ce942b3023688",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29983b61_9ca05f0d",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-16T14:28:03Z",
+      "side": 1,
+      "message": "nit: comment now outdated.",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 69
+      },
+      "revId": "8fa4e5ed70ed94602959bbab4e4ce942b3023688",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8820d7e4_f9beb576",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-16T14:28:03Z",
+      "side": 1,
+      "message": "nit: leftover commented code",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 37
+      },
+      "revId": "8fa4e5ed70ed94602959bbab4e4ce942b3023688",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19bd5951_a834bed2",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-16T14:28:03Z",
+      "side": 1,
+      "message": "I wonder whether we should remove this if-condition altogether. And have all the clearing of events/buffers in `FtraceConfigMuxer::SetupConfig`. It\u0027s already called via the `if (!ftrace_-\u003eAddDataSource(data_source.get())) {` below in this function.",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 5
+      },
+      "revId": "8fa4e5ed70ed94602959bbab4e4ce942b3023688",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

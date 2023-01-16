@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b04de0a_6f57ed6f",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-16T14:28:03Z",
+      "side": 1,
+      "message": "As mentioned above, I think the `DisableTracing()` in this if-condition still makes sense - if we\u0027re stopping the last \"active\" data source but still have setup ones (!ds_configs_.empty()), we might as well set tracing_on to 0 until one of the dormant configs needs to be activated. Otherwise the kernel will continue writing to ring buffers, which we\u0027re not interested in reading as there are no more active configs.\n\nAnd the restore-to-original-tracing_on makes sense in the last patchset, so keep that as is.",
+      "parentUuid": "5963b082_843bec68",
+      "range": {
+        "startLine": 815,
+        "startChar": 0,
+        "endLine": 817,
+        "endChar": 61
+      },
+      "revId": "5793e195adf5526736aaa6c1dd0924e441977b09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a509543d_810430c9",
         "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
         "patchSetId": 9
