@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b67af47_5d824756",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2023-01-17T10:40:25Z",
+      "side": 1,
+      "message": "I do not 100% recall how trace processor parses this, but I\u0027d assume we need R+ as well? (lalitm@ you looked at this most recently)",
+      "range": {
+        "startLine": 364,
+        "startChar": 51,
+        "endLine": 364,
+        "endChar": 69
+      },
+      "revId": "5fa0d0d2d4c4d81f02ab92a58a89c51dd2062174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
