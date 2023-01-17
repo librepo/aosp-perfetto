@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "153af445_247f1a86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-01-17T13:42:08Z",
+      "side": 1,
+      "message": "PR+1 to trigger CI generation, not ready for the review yet\n\nOne issue is that drag\u0027n\u0027drop look is most likely quite broken at the moment, as I have not tested it, keeping this comment to track it",
+      "revId": "2e8ad0f8c475755529c44d8853dc4997d2788939",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
