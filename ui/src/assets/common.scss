@@ -199,28 +199,58 @@ button.close {
   width: 100%;
 }
 
+@mixin bottom-panel-font {
+  font-family: "Roboto Condensed", sans-serif;
+  font-weight: 300;
+  color: #3c4b5d;
+}
+
+@mixin table-font-size {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.pivot-table {
+  @include bottom-panel-font;
+  @include table-font-size;
+
+  width: 100%;
+  border-collapse: collapse;
+
+  thead,
+  i {
+    cursor: pointer;
+  }
+  thead {
+    font-weight: normal;
+  }
+  td.first {
+    border-left: 1px solid black;
+  }
+  tr.header {
+    border-bottom: 1px solid black;
+  }
+  thead td.reorderable-cell {
+    cursor: grab;
+  }
+  .disabled {
+    cursor: default;
+  }
+  .indent {
+    display: inline-block;
+    // 16px is the width of expand_more/expand_less icon to pad out cells
+    // without the button
+    width: 16px;
+  }
+  strong {
+    font-weight: normal;
+  }
+}
+
 .query-table {
   width: 100%;
   font-size: 14px;
   border: 0;
-  &.pivot-table {
-    thead,
-    i {
-      cursor: pointer;
-    }
-    thead td.reorderable-cell {
-      cursor: grab;
-    }
-    .disabled {
-      cursor: default;
-    }
-    .indent {
-      display: inline-block;
-      // 16px is the width of expand_more/expand_less icon to pad out cells
-      // without the button
-      width: 16px;
-    }
-  }
   thead td {
     position: sticky;
     top: 0;
@@ -233,12 +263,21 @@ button.close {
     border-right-width: 1px;
     border-left-width: 1px;
   }
+  thead td.aggregation {
+    background-color: hsl(150, 42%, 90%);
+  }
   tbody tr {
+    td.aggregation {
+      background-color: hsl(150, 42%, 100%);
+    }
     @include transition();
     background-color: hsl(214, 22%, 100%);
     font-family: var(--monospace-font);
     &:nth-child(even) {
       background-color: hsl(214, 22%, 95%);
+      td.aggregation {
+        background-color: hsl(150, 42%, 95%);
+      }
     }
     td:first-child {
       padding-left: 5px;
