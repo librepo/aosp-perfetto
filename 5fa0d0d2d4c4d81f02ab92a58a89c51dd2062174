@@ -22,6 +22,30 @@
       },
       "revId": "5fa0d0d2d4c4d81f02ab92a58a89c51dd2062174",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e29bab3_a20ad62f",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-17T21:23:14Z",
+      "side": 1,
+      "message": "Probably this should be R* yes. R+ seems more a problem since it indicates preemption.",
+      "parentUuid": "3b67af47_5d824756",
+      "range": {
+        "startLine": 364,
+        "startChar": 51,
+        "endLine": 364,
+        "endChar": 69
+      },
+      "revId": "5fa0d0d2d4c4d81f02ab92a58a89c51dd2062174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
