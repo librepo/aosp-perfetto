@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3dedd6_3450c4f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-01-17T15:28:47Z",
+      "side": 1,
+      "message": "Dropping the reviewers for now since it\u0027s currently on design doc review",
+      "revId": "a927c67c15bb9cc19e79a65eb205e28b6a2dcee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc98bf01_f704b315",
