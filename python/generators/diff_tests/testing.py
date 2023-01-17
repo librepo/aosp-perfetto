@@ -149,19 +149,25 @@ class DiffTest:
 # `fetch_diff_test` function should not be overwritten.
 class DiffTestModule:
 
-  def __init__(
-      self,
-      include_index_dir: str,
-      dir_name: str,
-  ) -> None:
+  def __init__(self,
+               include_index_dir: str,
+               dir_name: str,
+               category_name: str = None) -> None:
     self.dir_name = dir_name
     self.index_dir = os.path.join(include_index_dir, dir_name)
+    self.category_name = category_name
 
-  def fetch_diff_tests(self) -> List['DiffTest']:
+  def __test_name(self, method_name):
+    if self.category_name:
+      return f"{self.dir_name}:{self.category_name}:{method_name}"
+    else:
+      return f"{self.dir_name}:{method_name}"
+
+  def fetch(self) -> List['DiffTest']:
     attrs = (getattr(self, name) for name in dir(self))
     methods = [attr for attr in attrs if inspect.ismethod(attr)]
     return [
-        DiffTest(f"{self.dir_name}:{method.__name__}", method(), self.index_dir)
+        DiffTest(self.__test_name(method.__name__), method(), self.index_dir)
         for method in methods
         if method.__name__.startswith('test_')
     ]
