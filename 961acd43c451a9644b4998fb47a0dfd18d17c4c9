@@ -16,6 +16,52 @@
       "message": "I will add query indentation in the next CL.",
       "revId": "961acd43c451a9644b4998fb47a0dfd18d17c4c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99dd60c3_6d6ce490",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-17T19:23:10Z",
+      "side": 1,
+      "message": "How long do we expect to be in this state? Can we hold off on changing docs until we\u0027re in the final state?",
+      "range": {
+        "startLine": 788,
+        "startChar": 25,
+        "endLine": 801,
+        "endChar": 33
+      },
+      "revId": "961acd43c451a9644b4998fb47a0dfd18d17c4c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73415644_8adeaf27",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-17T19:23:10Z",
+      "side": 1,
+      "message": "I don\u0027t like the naming of \"category\" - it\u0027s too confusing with all the other designations of groupings of tests we have.\n\nIn my mind:\nfolder \u003d module\nfile \u003d class\nmethod \u003d test\nreturn from method \u003d blueprint\n\nCan we standardise on that terminology and make it consistent?",
+      "range": {
+        "startLine": 158,
+        "startChar": 15,
+        "endLine": 158,
+        "endChar": 40
+      },
+      "revId": "961acd43c451a9644b4998fb47a0dfd18d17c4c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
