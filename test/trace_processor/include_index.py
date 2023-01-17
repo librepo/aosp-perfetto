@@ -15,92 +15,123 @@
 from typing import List
 from python.generators.diff_tests import testing
 
+from android.tests import DiffTestModule_Android
+from atrace.tests import DiffTestModule_Atrace
+from camera.tests import DiffTestModule_Camera
+from chrome.tests import DiffTestModule_Chrome
+from chrome.tests_scroll_jank import DiffTestModule_ChromeScrollJank
+from chrome.tests_touch_gesture import DiffTestModule_ChromeTouchGesture
+from chrome.tests_memory_snapshots import DiffTestModule_ChromeMemorySnapshots
+from chrome.tests_rail_modes import DiffTestModule_ChromeRailModes
+from chrome.tests_processes import DiffTestModule_ChromeProcesses
+from cros.tests import DiffTestModule_Cros
+from dynamic.tests import DiffTestModule_Dynamic
+from fs.tests import DiffTestModule_Fs
+from fuchsia.tests import DiffTestModule_Fuchsia
+from functions.tests import DiffTestModule_Functions
+from graphics.tests import DiffTestModule_Graphics
+from graphics.tests_gpu_trace import DiffTestModule_GraphicsGpuTrace
+from graphics.tests_drm_related_ftrace_events import DiffTestModule_GraphicsDrmRelatedFtraceEvents
+from ufs.tests import DiffTestModule_Ufs
+from memory.tests import DiffTestModule_Memory
+from memory.tests_metrics import DiffTestModule_MemoryMetrics
+from network.tests import DiffTestModule_Network
+from parsing.tests import DiffTestModule_Parsing
+from parsing.tests_rss_stats import DiffTestModule_ParsingRssStats
+from parsing.tests_memory_counters import DiffTestModule_ParsingMemoryCounters
+from performance.tests import DiffTestModule_Performance
+from power.tests import DiffTestModule_Power
+from power.tests_power_rails import DiffTestModule_PowerPowerRails
+from power.tests_voltage_and_scaling import DiffTestModule_PowerVoltageAndScaling
+from power.tests_energy_breakdown import DiffTestModule_PowerEnergyBreakdown
+from process_tracking.tests import DiffTestModule_ProcessTracking
+from profiling.tests import DiffTestModule_Profiling
+from profiling.tests_heap_profiling import DiffTestModule_ProfilingHeapProfiling
+from profiling.tests_heap_graph import DiffTestModule_ProfilingHeapGraph
+from profiling.tests_metrics import DiffTestModule_ProfilingMetrics
+from profiling.tests_llvm_symbolizer import DiffTestModule_ProfilingLlvmSymbolizer
+from scheduler.tests import DiffTestModule_Scheduler
+from smoke.tests import DiffTestModule_Smoke
+from span_join.tests_outer_join import DiffTestModule_SpanJoinOuterJoin
+from span_join.tests_left_join import DiffTestModule_SpanJoinLeftJoin
+from span_join.tests_smoke import DiffTestModule_SpanJoinSmoke
+from span_join.tests_regression import DiffTestModule_SpanJoinRegression
+from startup.tests import DiffTestModule_Startup
+from startup.tests_metrics import DiffTestModule_StartupMetrics
+from tables.tests import DiffTestModule_Tables
+from tables.tests_counters import DiffTestModule_TablesCounters
+from tables.tests_sched import DiffTestModule_TablesSched
+from track_event.tests import DiffTestModule_TrackEvent
+from translation.tests import DiffTestModule_Translation
 
-from android.index import DiffTestModule_Android
-from atrace.index import DiffTestModule_Atrace
-from camera.index import DiffTestModule_Camera
-from chrome.index import DiffTestModule_Chrome
-from cros.index import DiffTestModule_Cros
-from dynamic.index import DiffTestModule_Dynamic
-from fs.index import DiffTestModule_Fs
-from fuchsia.index import DiffTestModule_Fuchsia
-from functions.index import DiffTestModule_Functions
-from graphics.index import DiffTestModule_Graphics
-from ufs.index import DiffTestModule_Ufs
-from memory.index import DiffTestModule_Memory
-from network.index import DiffTestModule_Network
-from parsing.index import DiffTestModule_Parsing
-from performance.index import DiffTestModule_Performance
-from power.index import DiffTestModule_Power
-from process_tracking.index import DiffTestModule_Process_tracking
-from profiling.index import DiffTestModule_Profiling
-from scheduler.index import DiffTestModule_Scheduler
-from smoke.index import DiffTestModule_Smoke
-from span_join.index import DiffTestModule_Span_join
-from startup.index import DiffTestModule_Startup
-from tables.index import DiffTestModule_Tables
-from track_event.index import DiffTestModule_Track_event
-from translation.index import DiffTestModule_Translation
 
-def fetch_all_diff_tests(include_index_path: str) -> List['testing.DiffTest']:
-  diff_tests = []
-  diff_tests.extend(
-      DiffTestModule_Android(include_index_path, 'android').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Atrace(include_index_path, 'atrace').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Camera(include_index_path, 'camera').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Chrome(include_index_path, 'chrome').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Cros(include_index_path, 'cros').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Dynamic(include_index_path, 'dynamic').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Fs(include_index_path, 'fs').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Fuchsia(include_index_path, 'fuchsia').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Functions(include_index_path,
-                               'functions').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Graphics(include_index_path,
-                              'graphics').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Ufs(include_index_path, 'ufs').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Memory(include_index_path, 'memory').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Network(include_index_path, 'network').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Parsing(include_index_path, 'parsing').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Performance(include_index_path,
-                                 'performance').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Power(include_index_path, 'power').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Process_tracking(include_index_path,
-                                      'process_tracking').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Profiling(include_index_path,
-                               'profiling').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Scheduler(include_index_path,
-                               'scheduler').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Smoke(include_index_path, 'smoke').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Span_join(include_index_path,
-                               'span_join').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Startup(include_index_path, 'startup').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Tables(include_index_path, 'tables').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Track_event(include_index_path,
-                                 'track_event').fetch_diff_tests())
-  diff_tests.extend(
-      DiffTestModule_Translation(include_index_path,
-                                 'translation').fetch_diff_tests())
-  return diff_tests
+def fetch_all_diff_tests(index_path: str) -> List['testing.DiffTest']:
+  return [
+      *DiffTestModule_Android(index_path, 'android').fetch(),
+      *DiffTestModule_Atrace(index_path, 'atrace').fetch(),
+      *DiffTestModule_Camera(index_path, 'camera').fetch(),
+      *DiffTestModule_Chrome(index_path, 'chrome').fetch(),
+      *DiffTestModule_ChromeScrollJank(index_path, 'chrome',
+                                       'scroll_jank').fetch(),
+      *DiffTestModule_ChromeTouchGesture(index_path, 'chrome',
+                                         'touch_gesture').fetch(),
+      *DiffTestModule_ChromeMemorySnapshots(index_path, 'chrome',
+                                            'memory_snapshots').fetch(),
+      *DiffTestModule_ChromeRailModes(index_path, 'chrome',
+                                      'rail_modes').fetch(),
+      *DiffTestModule_ChromeProcesses(index_path, 'chrome',
+                                      'processes').fetch(),
+      *DiffTestModule_Cros(index_path, 'cros').fetch(),
+      *DiffTestModule_Dynamic(index_path, 'dynamic').fetch(),
+      *DiffTestModule_Fs(index_path, 'fs').fetch(),
+      *DiffTestModule_Fuchsia(index_path, 'fuchsia').fetch(),
+      *DiffTestModule_Functions(index_path, 'functions').fetch(),
+      *DiffTestModule_Graphics(index_path, 'graphics').fetch(),
+      *DiffTestModule_GraphicsGpuTrace(index_path, 'graphics',
+                                       'gpu_trace').fetch(),
+      *DiffTestModule_GraphicsDrmRelatedFtraceEvents(
+          index_path, 'graphics', 'drm_related_ftrace_events').fetch(),
+      *DiffTestModule_Ufs(index_path, 'ufs').fetch(),
+      *DiffTestModule_Memory(index_path, 'memory').fetch(),
+      *DiffTestModule_MemoryMetrics(index_path, 'memory', 'metrics').fetch(),
+      *DiffTestModule_Network(index_path, 'network').fetch(),
+      *DiffTestModule_Parsing(index_path, 'parsing').fetch(),
+      *DiffTestModule_ParsingRssStats(index_path, 'parsing',
+                                      'rss_stats').fetch(),
+      *DiffTestModule_ParsingMemoryCounters(index_path, 'parsing',
+                                            'memory_counters').fetch(),
+      *DiffTestModule_Performance(index_path, 'performance').fetch(),
+      *DiffTestModule_Power(index_path, 'power').fetch(),
+      *DiffTestModule_PowerPowerRails(index_path, 'power',
+                                      'power_rails').fetch(),
+      *DiffTestModule_PowerVoltageAndScaling(index_path, 'power',
+                                             'voltage_and_scaling').fetch(),
+      *DiffTestModule_PowerEnergyBreakdown(index_path, 'power',
+                                           'energy_breakdown').fetch(),
+      *DiffTestModule_ProcessTracking(index_path, 'process_tracking').fetch(),
+      *DiffTestModule_Profiling(index_path, 'profiling').fetch(),
+      *DiffTestModule_ProfilingHeapProfiling(index_path, 'profiling',
+                                             'heap_profiling').fetch(),
+      *DiffTestModule_ProfilingHeapGraph(index_path, 'profiling',
+                                         'heap_graph').fetch(),
+      *DiffTestModule_ProfilingMetrics(index_path, 'profiling',
+                                       'metrics').fetch(),
+      *DiffTestModule_ProfilingLlvmSymbolizer(index_path, 'profiling',
+                                              'llvm_symbolizer').fetch(),
+      *DiffTestModule_Scheduler(index_path, 'scheduler').fetch(),
+      *DiffTestModule_Smoke(index_path, 'smoke').fetch(),
+      *DiffTestModule_SpanJoinOuterJoin(index_path, 'span_join',
+                                        'outer_join').fetch(),
+      *DiffTestModule_SpanJoinLeftJoin(index_path, 'span_join',
+                                       'left_join').fetch(),
+      *DiffTestModule_SpanJoinSmoke(index_path, 'span_join', 'smoke').fetch(),
+      *DiffTestModule_SpanJoinRegression(index_path, 'span_join',
+                                         'regression').fetch(),
+      *DiffTestModule_Startup(index_path, 'startup').fetch(),
+      *DiffTestModule_StartupMetrics(index_path, 'startup', 'metrics').fetch(),
+      *DiffTestModule_Tables(index_path, 'tables').fetch(),
+      *DiffTestModule_TablesCounters(index_path, 'tables', 'counters').fetch(),
+      *DiffTestModule_TablesSched(index_path, 'tables', 'sched').fetch(),
+      *DiffTestModule_TrackEvent(index_path, 'track_event').fetch(),
+      *DiffTestModule_Translation(index_path, 'translation').fetch(),
+  ]
