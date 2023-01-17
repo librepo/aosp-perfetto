@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "162b23f8_d8e552c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-01-17T09:22:15Z",
+      "side": 1,
+      "message": "I did a pass on the main waterfall with these patches and enable_perfetto_client_library\u003dtrue:\n\nhttps://chromium-review.googlesource.com/c/chromium/src/+/4130420?tab\u003dchecks\n\nThe linux platforms seemed to build file and there are some preexisting failures on the others, so seems alright.\n\nN.B., with the latest change to remove the use of recursive namespaces, you can no longer use `perfetto::TrackEvent` if the categories were defined for a custom namespace. I\u0027ve included the necessary changes for this in the Chromium patch.",
+      "parentUuid": "6aadb0e6_9ffe3ed1",
+      "revId": "b1a897c91869a6c19ea5318d77c6f208367f3e6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ed96e5e_87ced073",
