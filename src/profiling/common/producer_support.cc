@@ -98,6 +98,7 @@ bool CanProfileAndroid(const DataSourceConfig& ds_config,
                        const std::string& packages_list_path) {
   // These constants are replicated from libcutils android_filesystem_config.h,
   // to allow for building and testing the profilers outside the android tree.
+  constexpr auto kAidSystem = 1000;            // AID_SYSTEM
   constexpr auto kAidUserOffset = 100000;      // AID_USER_OFFSET
   constexpr auto kAidAppStart = 10000;         // AID_APP_START
   constexpr auto kAidAppEnd = 19999;           // AID_APP_END
@@ -110,10 +111,25 @@ bool CanProfileAndroid(const DataSourceConfig& ds_config,
     return true;
   }
 
+  bool trusted_initiator = ds_config.session_initiator() ==
+                           DataSourceConfig::SESSION_INITIATOR_TRUSTED_SYSTEM;
+
   uint64_t uid_without_profile = uid % kAidUserOffset;
   uint64_t uid_for_lookup = 0;
-  if (uid_without_profile >= kAidAppStart &&
-      uid_without_profile <= kAidAppEnd) {
+  if (uid_without_profile == kAidSystem) {
+    // Processes running as "system" are profileable by the platform itself.
+    // This includes system UIDs from other profiles, e.g. "u10_system".
+    // It's possible that this is an app (e.g. com.android.settings), but we
+    // will skip checking packages.list for the profileable manifest flags, as
+    // running under the system UID is considered sufficient.
+    // Minor consequence: shell cannot profile system apps, even if their
+    // manifest flags opt into profiling from shell. Resolving this would
+    // require figuring out how to definitively disambiguate native processes
+    // from apps if both can run as the same UID.
+    return trusted_initiator;
+
+  } else if (uid_without_profile >= kAidAppStart &&
+             uid_without_profile <= kAidAppEnd) {
     // normal app
     uid_for_lookup = uid_without_profile;
 
@@ -133,8 +149,6 @@ bool CanProfileAndroid(const DataSourceConfig& ds_config,
     // even be the package in which the service was defined).
     // TODO(rsavitski): find a way for the platform to tell native services
     // about isolated<->app relations.
-    bool trusted_initiator = ds_config.session_initiator() ==
-                             DataSourceConfig::SESSION_INITIATOR_TRUSTED_SYSTEM;
     return trusted_initiator &&
            AllPackagesProfileableByTrustedInitiator(packages_list_path);
 
