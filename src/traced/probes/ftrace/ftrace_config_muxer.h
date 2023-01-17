@@ -41,6 +41,7 @@ struct FtraceSetupErrors;
 // State held by the muxer per data source, used to parse ftrace according to
 // that data source's config.
 struct FtraceDataSourceConfig {
+  // Everything in this config would be scoped to one instance, no changes necessary:
   FtraceDataSourceConfig(EventFilter _event_filter,
                          EventFilter _syscall_filter,
                          CompactSchedConfig _compact_sched,
@@ -181,6 +182,9 @@ class FtraceConfigMuxer {
     bool funcgraph_on = false;        // current_tracer == "function_graph"
     size_t cpu_buffer_size_pages = 0;
     protos::pbzero::FtraceClock ftrace_clock{};
+    // Atrace on/off and apps are global (translate to sysprops that are
+    // checked by userspace tracing), would need to track the "current atrace
+    // state" in a single place.
     // Used only in Android for ATRACE_EVENT/os.Trace() userspace:
     bool atrace_on = false;
     std::vector<std::string> atrace_apps;
@@ -224,7 +228,11 @@ class FtraceConfigMuxer {
 
   FtraceConfigId last_id_ = 1;
   FtraceProcfs* ftrace_;
+  // probably share by all instances, teach the table that some instances might
+  // have unique events (and that not all events share the same common_fields):
   ProtoTranslationTable* table_;
+  // can be shared by all instances (move to controller?), or maybe keep one
+  // ConfigMuxer and introduce an extra nested class per instance:
   SyscallTable syscalls_;
 
   FtraceState current_state_;
@@ -235,6 +243,7 @@ class FtraceConfigMuxer {
   // sizes and events, but don't enable ftrace (i.e. tracing_on).
   std::map<FtraceConfigId, FtraceDataSourceConfig> ds_configs_;
 
+  // not instance specific:
   std::map<std::string, std::vector<GroupAndName>> vendor_events_;
 
   // Subset of |ds_configs_| that are currently active. At any time ftrace is

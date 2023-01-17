@@ -129,20 +129,37 @@ class FtraceController {
 
   void MaybeSnapshotFtraceClock();
 
+  // open question: is there always a "primary" instance (the root tracefs) and
+  // an additional map<> of additional instances, or is even the root tracefs
+  // just an entry in the map?
+
   base::TaskRunner* const task_runner_;
   Observer* const observer_;
+  // global:
   base::PagedMemory parsing_mem_;
+  // per instance (snapshotted ftrace stats):
   base::ScopedFile cpu_zero_stats_fd_;
+  // global:
   std::unique_ptr<LazyKernelSymbolizer> symbolizer_;
+  // per instance:
   std::unique_ptr<FtraceProcfs> ftrace_procfs_;
+  // depends on how we implement it, probably makes sense to have one and teach
+  // it about discovering additional event format strings from specific
+  // instances (I'm assuming there's no overlap between kernel and hyp event
+  // groups+names):
   std::unique_ptr<ProtoTranslationTable> table_;
+  // per instance, or at least would need to mux data sources per instance:
   std::unique_ptr<FtraceConfigMuxer> ftrace_config_muxer_;
+  // probably per instance:
   std::unique_ptr<FtraceClockSnapshot> ftrace_clock_snapshot_;
   int generation_ = 0;
   bool atrace_running_ = false;
   bool retain_ksyms_on_stop_ = false;
   bool preserve_ftrace_buffer_ = false;
+  // per instance:
   std::vector<PerCpuState> per_cpu_;  // empty if tracing isn't active
+  // global (all ftrace data sources), and the specifics are dealt with in the
+  // per-instance muxer as before:
   std::set<FtraceDataSource*> data_sources_;
   std::set<FtraceDataSource*> started_data_sources_;
   base::WeakPtrFactory<FtraceController> weak_factory_;  // Keep last.
