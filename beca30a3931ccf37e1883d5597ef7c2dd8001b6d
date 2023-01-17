@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bc4097e_e2363e83",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-17T13:52:43Z",
+      "side": 1,
+      "message": "Here and below: please throw some better error messages here - a failing assertion is not going to help users find typos",
+      "range": {
+        "startLine": 106,
+        "startChar": 60,
+        "endLine": 107,
+        "endChar": 46
+      },
+      "revId": "beca30a3931ccf37e1883d5597ef7c2dd8001b6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
