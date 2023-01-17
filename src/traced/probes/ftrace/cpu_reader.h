@@ -70,7 +70,8 @@ class CpuReader {
             const ProtoTranslationTable* table,
             LazyKernelSymbolizer* symbolizer,
             const FtraceClockSnapshot*,
-            base::ScopedFile trace_fd);
+            base::ScopedFile trace_fd,
+            const std::string& pipe_path = "");
   ~CpuReader();
 
   // Reads and parses all ftrace data for this cpu (in batches), until we catch
@@ -290,6 +291,7 @@ class CpuReader {
   LazyKernelSymbolizer* const symbolizer_;
   const FtraceClockSnapshot* const ftrace_clock_snapshot_;
   base::ScopedFile trace_fd_;
+  std::string pipe_path_;
   protos::pbzero::FtraceClock ftrace_clock_{};
 };
 
