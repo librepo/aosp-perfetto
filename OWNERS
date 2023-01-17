@@ -1,4 +1,4 @@
-# Global OWNERS that can approve Perfetto changes.
+ # Global OWNERS that can approve Perfetto changes.
 # Please look first at OWNERS in the various subdirectories before falling back
 # on this, as the former tend to be more brain-cache-hot.
 
