@@ -76,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c312544_012618be",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1983725
+      },
+      "writtenOn": "2023-01-18T15:57:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d513c95_bee5eb8d",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 28
+      },
+      "revId": "bbe33575a3a733ccdc1ecc46e9301f4609746f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e6d5543_1e278fd3",
@@ -89,6 +113,30 @@
       "writtenOn": "2023-01-18T10:55:04Z",
       "side": 1,
       "message": "I think we need a branch with\n\n```\n} else if (current_clock \u003d\u003d kClockMonoRaw) {\n  current_state_.ftrace_clock \u003d pb0::FTRACE_CLOCK_MONO_RAW;\n```",
+      "range": {
+        "startLine": 909,
+        "startChar": 0,
+        "endLine": 911,
+        "endChar": 0
+      },
+      "revId": "bbe33575a3a733ccdc1ecc46e9301f4609746f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bce11e0_4236908c",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1983725
+      },
+      "writtenOn": "2023-01-18T15:57:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e6d5543_1e278fd3",
       "range": {
         "startLine": 909,
         "startChar": 0,
