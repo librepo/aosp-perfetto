@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ea7e60a_135087e1",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1983725
+      },
+      "writtenOn": "2023-01-18T15:56:09Z",
+      "side": 1,
+      "message": "Was CLOCK_MONOTONIC_RAW introduced in android U? I thought it was available before that. I\u0027ve been using it successfully on Android 12.",
+      "parentUuid": "1b9e52ca_11b8bc66",
+      "revId": "bbe33575a3a733ccdc1ecc46e9301f4609746f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d513c95_bee5eb8d",
         "filename": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
         "patchSetId": 5
