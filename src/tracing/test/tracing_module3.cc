@@ -25,7 +25,22 @@
 PERFETTO_DEFINE_CATEGORIES(PERFETTO_CATEGORY(cat1));
 PERFETTO_TRACK_EVENT_STATIC_STORAGE();
 
+// deprecated_ns matches the PERFETTO_TRACK_EVENT_NAMESPACE, but it's a
+// different namespace.
+namespace outer {
+namespace deprecated_ns {
+namespace {
+
+void TestNestedNamespacing() {
+  TRACE_EVENT_BEGIN("cat1", "DeprecatedNamespaceEvent");
+}
+
+}  // namespace
+}  // namespace deprecated_ns
+}  // namespace outer
+
 void TestDeprecatedNamespacing() {
   deprecated_ns::TrackEvent::Register();
   TRACE_EVENT_BEGIN("cat1", "DeprecatedNamespaceEvent");
+  outer::deprecated_ns::TestNestedNamespacing();
 }
