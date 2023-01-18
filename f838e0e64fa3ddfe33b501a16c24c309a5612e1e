@@ -16,6 +16,23 @@
       "message": "Neat, good find! +Sami / Daniele FYI",
       "revId": "f838e0e64fa3ddfe33b501a16c24c309a5612e1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e00305f_5d7027d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-01-18T23:59:04Z",
+      "side": 1,
+      "message": "Really well spotted, thanks Mika!",
+      "revId": "f838e0e64fa3ddfe33b501a16c24c309a5612e1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
