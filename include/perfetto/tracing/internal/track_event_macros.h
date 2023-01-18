@@ -177,12 +177,18 @@
     }()                                                                       \
   }
 
-#define PERFETTO_INTERNAL_CATEGORY_ENABLED(category)                           \
-  (::PERFETTO_TRACK_EVENT_NAMESPACE::internal::IsDynamicCategory(category)     \
-       ? PERFETTO_TRACK_EVENT_NAMESPACE::TrackEvent::IsDynamicCategoryEnabled( \
-             ::perfetto::DynamicCategory(category))                            \
-       : PERFETTO_TRACK_EVENT_NAMESPACE::TrackEvent::IsCategoryEnabled(        \
-             PERFETTO_GET_CATEGORY_INDEX(category)))
+#define PERFETTO_INTERNAL_CATEGORY_ENABLED(category)                      \
+  [&] {                                                                   \
+    namespace tns = PERFETTO_TRACK_EVENT_NAMESPACE;                       \
+    constexpr auto PERFETTO_UID(index) =                                  \
+        PERFETTO_GET_CATEGORY_INDEX(category);                            \
+    constexpr auto PERFETTO_UID(dynamic) =                                \
+        tns::internal::IsDynamicCategory(category);                       \
+    return PERFETTO_UID(dynamic)                                          \
+               ? tns::TrackEvent::IsDynamicCategoryEnabled(               \
+                     ::perfetto::DynamicCategory(category))               \
+               : tns::TrackEvent::IsCategoryEnabled(PERFETTO_UID(index)); \
+  }()
 
 // Emits an empty trace packet into the trace to ensure that the service can
 // safely read the last event from the trace buffer. This can be used to
