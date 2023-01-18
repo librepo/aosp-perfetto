@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74a0542b_8b077b3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-18T10:55:04Z",
+      "side": 1,
+      "message": "Great, thanks a lot for this!",
+      "parentUuid": "34054002_1dafa3f1",
+      "revId": "413415cc7862591745633360bff6ead550a3b9a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cff6c5a1_914efada",
@@ -181,6 +199,30 @@
       "side": 1,
       "message": "\u003e Maybe ignore the setting in this case and use the value from GetTraceTimeNs for each data source?\n\nI think that\u0027s the best option.\n\n\u003e Another question is what should GetTraceTimeNs return? If we want it to return a CLOCK_MONOTONIC_RAW timestamp when the setting is enabled then we may have to add a parameter to pass in the TrackEventTlsState. Adding a parameter would change the interface and since GetTraceTimeNs is part of the public API maybe we shouldn\u0027t do that?\n\nI agree, I don\u0027t think we should change GetTraceTimeNs at all.",
       "parentUuid": "22c42a36_86429248",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 24
+      },
+      "revId": "413415cc7862591745633360bff6ead550a3b9a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ebf746a_c53ed514",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-18T10:55:04Z",
+      "side": 1,
+      "message": "Solved",
+      "parentUuid": "92b3a52b_a57ddd3e",
       "range": {
         "startLine": 220,
         "startChar": 2,

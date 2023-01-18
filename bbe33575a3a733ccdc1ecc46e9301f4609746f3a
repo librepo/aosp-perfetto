@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d116320_01a80fe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-18T10:55:04Z",
+      "side": 1,
+      "message": "Thanks!\n\nCan you please remove the \"work in progress\" marking from this CL in gerrit (there should be a \"start review\" button or something similar\n\nOther that than I think it looks good to me. Let\u0027s wait for CI",
+      "revId": "bbe33575a3a733ccdc1ecc46e9301f4609746f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9e52ca_11b8bc66",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-18T10:55:04Z",
+      "side": 1,
+      "message": "Can you please also mention that this was introduced in android U?",
+      "revId": "bbe33575a3a733ccdc1ecc46e9301f4609746f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d513c95_bee5eb8d",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-18T10:55:04Z",
+      "side": 1,
+      "message": "We need to handle this new value in trace processor here: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/importers/ftrace/ftrace_tokenizer.cc;l\u003d83;drc\u003d1e7a5bb91edee8eeb63e59784fc38fc73cdca7ec\n\nI think a simple\n\n```\ncase FtraceClock::FTRACE_CLOCK_MONO_RAW:\n      clock_id \u003d BuiltinClock::BUILTIN_CLOCK_MONOTONIC_RAW;\n```\n\nwill suffice",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 28
+      },
+      "revId": "bbe33575a3a733ccdc1ecc46e9301f4609746f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6d5543_1e278fd3",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-18T10:55:04Z",
+      "side": 1,
+      "message": "I think we need a branch with\n\n```\n} else if (current_clock \u003d\u003d kClockMonoRaw) {\n  current_state_.ftrace_clock \u003d pb0::FTRACE_CLOCK_MONO_RAW;\n```",
+      "range": {
+        "startLine": 909,
+        "startChar": 0,
+        "endLine": 911,
+        "endChar": 0
+      },
+      "revId": "bbe33575a3a733ccdc1ecc46e9301f4609746f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
