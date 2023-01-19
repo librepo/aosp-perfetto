@@ -34,6 +34,24 @@
       "parentUuid": "7c71622f_53954086",
       "revId": "e62d51957c7e6645c9d7ea88e9f42c029e10f432",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b66adfdc_69e4b9bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-19T18:52:55Z",
+      "side": 1,
+      "message": "yeah but here you need to make sure that the user of perfetto remembers to initialize the override. Also you are adding a virtual function dispatch around the poll, which i\u0027d like to avoid.\nI like way more the idea that when we build in G3, we always wrap that poll at the build system level, rather than at run-time level.\n\nIsn\u0027t really just a matter of adding a dep and an overlay in the /google folder in G3? Like Ryan did for demangle?\n\nIn my mind we need a PERFETTO_CONFIG.deps.base_platform target, with one 2 function to wrap the poll. We can use that target for future base things as well, rather than plumbing function pointers everywhere, which are less code searchable and runtime-error-prone.",
+      "parentUuid": "cd6dd887_5b066c73",
+      "revId": "e62d51957c7e6645c9d7ea88e9f42c029e10f432",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
