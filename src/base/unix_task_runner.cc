@@ -55,11 +55,17 @@ void UnixTaskRunner::Run() {
   quit_ = false;
   for (;;) {
     int poll_timeout_ms;
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+    PollFunction poll_function;
+#endif
     {
       std::lock_guard<std::mutex> lock(lock_);
       if (quit_)
         return;
       poll_timeout_ms = GetDelayMsToNextTaskLocked();
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+      poll_function = poll_function_;
+#endif
       UpdateWatchTasksLocked();
     }
 
@@ -77,7 +83,7 @@ void UnixTaskRunner::Run() {
     // returned.
     PostFileDescriptorWatches(ret);
 #else
-    int ret = PERFETTO_EINTR(poll(
+    int ret = PERFETTO_EINTR(poll_function(
         &poll_fds_[0], static_cast<nfds_t>(poll_fds_.size()), poll_timeout_ms));
     PERFETTO_CHECK(ret >= 0);
     PostFileDescriptorWatches(0 /*ignored*/);
@@ -297,6 +303,12 @@ void UnixTaskRunner::RemoveFileDescriptorWatch(PlatformHandle fd) {
 
 bool UnixTaskRunner::RunsTasksOnCurrentThread() const {
   return GetThreadId() == created_thread_id_;
+}
+
+void UnixTaskRunner::OverridePollFunction(PollFunction poll_function) {
+  std::lock_guard<std::mutex> lock(lock_);
+  PERFETTO_CHECK(poll_function);
+  poll_function_ = poll_function;
 }
 
 }  // namespace base
