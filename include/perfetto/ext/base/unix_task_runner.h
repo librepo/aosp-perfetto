@@ -81,6 +81,14 @@ class UnixTaskRunner : public TaskRunner {
   // normal use of this class.
   bool QuitCalled();
 
+  // Allows overridding the implementation of poll(2) on Unix platforms. This
+  // can be useful when a wrapper of poll is needed (e.g. in G3 to interact
+  // properly with userspace scheduling).
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  using PollFunction = int (*)(struct pollfd* fds, nfds_t nfds, int timeout);
+  void OverridePollFunction(PollFunction function);
+#endif
+
  private:
   void WakeUp();
   void UpdateWatchTasksLocked();
@@ -120,6 +128,10 @@ class UnixTaskRunner : public TaskRunner {
     size_t poll_fd_index;  // Index into |poll_fds_|.
 #endif
   };
+
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  PollFunction poll_function_ = &poll;
+#endif
 
   std::map<PlatformHandle, WatchTask> watch_tasks_;
   bool watch_tasks_changed_ = false;
