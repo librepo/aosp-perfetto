@@ -230,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36d57957_aa480808",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1930475
+      },
+      "writtenOn": "2023-01-19T23:48:47Z",
+      "side": 1,
+      "message": "Done. I also added comments hopefully I understand your suggestion well this time. BTW while you mention `DisableTracing()`, it means SetTracingOn(false), but not `DisableAllEvents()` + `ClearTrace()` right?",
+      "parentUuid": "9b04de0a_6f57ed6f",
+      "range": {
+        "startLine": 815,
+        "startChar": 0,
+        "endLine": 817,
+        "endChar": 61
+      },
+      "revId": "5793e195adf5526736aaa6c1dd0924e441977b09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a509543d_810430c9",
