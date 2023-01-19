@@ -16,6 +16,24 @@
       "message": "CI seems happy :) shall we land?",
       "revId": "95b5b758ffac469fba8cda6cbbbffaea060d4c47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48221444_51cb24f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-19T14:53:36Z",
+      "side": 1,
+      "message": "I think so. It is def a safe change if we don\u0027t depend on `perf` tags anywhere.",
+      "parentUuid": "d304e4f1_781896f9",
+      "revId": "95b5b758ffac469fba8cda6cbbbffaea060d4c47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
