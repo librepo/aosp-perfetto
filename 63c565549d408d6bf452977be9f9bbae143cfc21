@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "811b075b_74eb878b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 47
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-01-19T12:39:12Z",
+      "side": 1,
+      "message": "Looks like the latest CI failure is unrelated to this CL - but I think we should wait for the CI to get fixed.",
+      "revId": "63c565549d408d6bf452977be9f9bbae143cfc21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
