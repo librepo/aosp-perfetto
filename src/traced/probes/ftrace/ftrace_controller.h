@@ -77,9 +77,6 @@ class FtraceController {
                                                   bool preserve_ftrace_buffer);
   virtual ~FtraceController();
 
-  void DisableAllEvents();
-  void ClearTrace();
-
   bool AddDataSource(FtraceDataSource*) PERFETTO_WARN_UNUSED_RESULT;
   bool StartDataSource(FtraceDataSource*);
   void RemoveDataSource(FtraceDataSource*);
@@ -88,6 +85,8 @@ class FtraceController {
   // all |started_data_sources_|.
   void Flush(FlushRequestID);
 
+  // Will need an argument for which data source or instance it's called. Maybe
+  // just remember the instance in in ftrace_data_source.h.
   void DumpFtraceStats(FtraceStats*);
 
   base::WeakPtr<FtraceController> GetWeakPtr() {
@@ -100,8 +99,7 @@ class FtraceController {
                    std::unique_ptr<ProtoTranslationTable>,
                    std::unique_ptr<FtraceConfigMuxer>,
                    base::TaskRunner*,
-                   Observer*,
-                   bool);
+                   Observer*);
 
   // Protected and virtual for testing.
   virtual uint64_t NowMs() const;
@@ -124,27 +122,55 @@ class FtraceController {
 
   uint32_t GetDrainPeriodMs();
 
-  void StartIfNeeded();
-  void StopIfNeeded();
+  void StartIfNeeded(std::string instance_name);
+  void StopIfNeeded(std::string instance_name);
 
   void MaybeSnapshotFtraceClock();
 
+  struct FtraceInstanceState;
+  FtraceInstanceState* GetOrCreateInstanceState(const std::string& name);
+  void CreateCpuReaders(FtraceInstanceState* instance);
+
   base::TaskRunner* const task_runner_;
   Observer* const observer_;
+  // Fine to share since everything is on one thread:
   base::PagedMemory parsing_mem_;
-  base::ScopedFile cpu_zero_stats_fd_;
   std::unique_ptr<LazyKernelSymbolizer> symbolizer_;
-  std::unique_ptr<FtraceProcfs> ftrace_procfs_;
   std::unique_ptr<ProtoTranslationTable> table_;
-  std::unique_ptr<FtraceConfigMuxer> ftrace_config_muxer_;
-  std::unique_ptr<FtraceClockSnapshot> ftrace_clock_snapshot_;
-  int generation_ = 0;
-  bool atrace_running_ = false;
   bool retain_ksyms_on_stop_ = false;
-  bool preserve_ftrace_buffer_ = false;
-  std::vector<PerCpuState> per_cpu_;  // empty if tracing isn't active
+
+  // Used to keep track of whether the repeating ReadTick task is outdated.  If
+  // we use a single ReadTick for all instances (ignoring the drain_period_ms
+  // for the instance data sources), then fine to keep one generation.
+  // Otherwise we'll need to move this into FtraceInstanceState.
+  int generation_ = 0;
+
+  // moved from muxer since now there can be >1 muxers, while these ids should
+  // stay unique
+  FtraceConfigId next_cfg_id_ = 1;
+
+  // All data sources. Are they even necessary if the muxers keep track of the
+  // same (per instance)? Iterating over all muxers and summing their DS set
+  // sizes wouldn't be expensive
   std::set<FtraceDataSource*> data_sources_;
   std::set<FtraceDataSource*> started_data_sources_;
+
+  struct FtraceInstanceState {
+    FtraceInstanceState(std::unique_ptr<FtraceProcfs> tracefs,
+                        std::unique_ptr<FtraceConfigMuxer> muxer);
+
+    std::unique_ptr<FtraceProcfs> ftrace_procfs_;
+    std::unique_ptr<FtraceConfigMuxer> ftrace_config_muxer_;
+    // empty if inactive:
+    std::vector<PerCpuState> per_cpu_;
+  };
+  FtraceInstanceState primary_;  // always created with the controller
+  std::map<std::string, FtraceInstanceState> secondary_instances_;
+
+  // just for non-boot clock snapshotting, skip support for v0
+  base::ScopedFile cpu_zero_stats_fd_;
+  std::unique_ptr<FtraceClockSnapshot> ftrace_clock_snapshot_;
+
   base::WeakPtrFactory<FtraceController> weak_factory_;  // Keep last.
 };
 

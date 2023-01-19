@@ -98,6 +98,8 @@ bool ClearFile(const char* path) {
   return !!fd;
 }
 
+// Part of the non-boot clock snapshotting (MaybeSnapshotFtraceClock), don't
+// bother outside of root tracefs for v0.
 base::Optional<int64_t> ReadFtraceNowTs(const base::ScopedFile& cpu_stats_fd) {
   PERFETTO_CHECK(cpu_stats_fd);
 
@@ -136,6 +138,7 @@ bool HardResetFtraceState() {
   return false;
 }
 
+// Will always create and initialise the primary (root) tracefs state.
 // static
 std::unique_ptr<FtraceController> FtraceController::Create(
     base::TaskRunner* runner,
@@ -170,50 +173,50 @@ std::unique_ptr<FtraceController> FtraceController::Create(
   }
 #endif
 
+  // We'll want to share this across muxers, it's readonly so no point in
+  // having N copies.
   auto syscalls = SyscallTable::FromCurrentArch();
 
   std::unique_ptr<FtraceConfigMuxer> model =
       std::unique_ptr<FtraceConfigMuxer>(new FtraceConfigMuxer(
           ftrace_procfs.get(), table.get(), std::move(syscalls), vendor_evts));
-  return std::unique_ptr<FtraceController>(new FtraceController(
-      std::move(ftrace_procfs), std::move(table), std::move(model), runner,
-      observer, preserve_ftrace_buffer));
+  return std::unique_ptr<FtraceController>(
+      new FtraceController(std::move(ftrace_procfs), std::move(table),
+                           std::move(model), runner, observer));
 }
 
 FtraceController::FtraceController(std::unique_ptr<FtraceProcfs> ftrace_procfs,
                                    std::unique_ptr<ProtoTranslationTable> table,
-                                   std::unique_ptr<FtraceConfigMuxer> model,
+                                   std::unique_ptr<FtraceConfigMuxer> muxer,
                                    base::TaskRunner* task_runner,
-                                   Observer* observer,
-                                   bool preserve_ftrace_buffer)
+                                   Observer* observer)
     : task_runner_(task_runner),
       observer_(observer),
       symbolizer_(new LazyKernelSymbolizer()),
-      ftrace_procfs_(std::move(ftrace_procfs)),
       table_(std::move(table)),
-      ftrace_config_muxer_(std::move(model)),
+      primary_(std::move(ftrace_procfs), std::move(muxer)),
       ftrace_clock_snapshot_(new FtraceClockSnapshot()),
-      preserve_ftrace_buffer_(preserve_ftrace_buffer),
       weak_factory_(this) {}
 
 FtraceController::~FtraceController() {
-  for (const auto* data_source : data_sources_)
-    ftrace_config_muxer_->RemoveConfig(data_source->config_id());
+  // TODO: remove the configs from the right muxers, destroy instnce state, etc
+  //  for (const auto* data_source : data_sources_)
+  //    ftrace_config_muxer_->RemoveConfig(data_source->config_id());
   data_sources_.clear();
   started_data_sources_.clear();
-  StopIfNeeded();
+  StopIfNeeded("");
 }
 
 uint64_t FtraceController::NowMs() const {
   return static_cast<uint64_t>(base::GetWallTimeMs().count());
 }
 
-void FtraceController::StartIfNeeded() {
-  using FtraceClock = protos::pbzero::FtraceClock;
-  if (started_data_sources_.size() > 1)
-    return;
-  PERFETTO_DCHECK(!started_data_sources_.empty());
-  PERFETTO_DCHECK(per_cpu_.empty());
+// Keep everything in one readtick. Probably not worth honoring separate
+// periods per instance.
+void FtraceController::StartIfNeeded(std::string instance_name) {
+  // using FtraceClock = protos::pbzero::FtraceClock;
+
+  bool restart_tick = false;
 
   // Lazily allocate the memory used for reading & parsing ftrace.
   if (!parsing_mem_.IsValid()) {
@@ -221,23 +224,32 @@ void FtraceController::StartIfNeeded() {
         base::PagedMemory::Allocate(base::kPageSize * kParsingBufferSizePages);
   }
 
-  // If we're not using the boot clock, snapshot the ftrace clock.
-  FtraceClock clock = ftrace_config_muxer_->ftrace_clock();
-  if (clock != FtraceClock::FTRACE_CLOCK_UNSPECIFIED) {
-    cpu_zero_stats_fd_ = ftrace_procfs_->OpenCpuStats(0 /* cpu */);
-    MaybeSnapshotFtraceClock();
+  // First active data source, always create and start primary instance readers
+  // and tasks.
+  if (started_data_sources_.size() == 1) {
+    PERFETTO_CHECK(primary_.per_cpu_.empty());
+    CreateCpuReaders(&primary_);
+    restart_tick = true;
   }
 
-  size_t num_cpus = ftrace_procfs_->NumberOfCpus();
-  per_cpu_.clear();
-  per_cpu_.reserve(num_cpus);
-  size_t period_page_quota = ftrace_config_muxer_->GetPerCpuBufferSizePages();
-  for (size_t cpu = 0; cpu < num_cpus; cpu++) {
-    auto reader = std::unique_ptr<CpuReader>(new CpuReader(
-        cpu, table_.get(), symbolizer_.get(), ftrace_clock_snapshot_.get(),
-        ftrace_procfs_->OpenPipeForCpu(cpu)));
-    per_cpu_.emplace_back(std::move(reader), period_page_quota);
+  if (!instance_name.empty()) {
+    // ftrace_procfs and config muxer wil
+    FtraceInstanceState* instance = GetOrCreateInstanceState(instance_name);
+    // First DS for this instance.
+    if (instance->ftrace_config_muxer_->CountActiveDataSources() == 1) {
+      CreateCpuReaders(instance);
+    }
   }
+
+  //// If we're not using the boot clock, snapshot the ftrace clock.
+  // FtraceClock clock = primary_.ftrace_config_muxer_->ftrace_clock();
+  // if (clock != FtraceClock::FTRACE_CLOCK_UNSPECIFIED) {
+  //  cpu_zero_stats_fd_ = primary_.ftrace_procfs_->OpenCpuStats(0 /* cpu */);
+  //  MaybeSnapshotFtraceClock();
+  //}
+
+  if (!restart_tick)
+    return;
 
   // Start the repeating read tasks.
   auto generation = ++generation_;
@@ -249,6 +261,20 @@ void FtraceController::StartIfNeeded() {
           weak_this->ReadTick(generation);
       },
       drain_period_ms - (NowMs() % drain_period_ms));
+}
+
+void FtraceController::CreateCpuReaders(FtraceInstanceState* instance) {
+  size_t num_cpus = instance->ftrace_procfs_->NumberOfCpus();
+  instance->per_cpu_.clear();
+  instance->per_cpu_.reserve(num_cpus);
+  size_t period_page_quota =
+      instance->ftrace_config_muxer_->GetPerCpuBufferSizePages();
+  for (size_t cpu = 0; cpu < num_cpus; cpu++) {
+    auto reader = std::unique_ptr<CpuReader>(new CpuReader(
+        cpu, table_.get(), symbolizer_.get(), ftrace_clock_snapshot_.get(),
+        instance->ftrace_procfs_->OpenPipeForCpu(cpu)));
+    instance->per_cpu_.emplace_back(std::move(reader), period_page_quota);
+  }
 }
 
 // We handle the ftrace buffers in a repeating task (ReadTick). On a given tick,
@@ -275,39 +301,30 @@ void FtraceController::StartIfNeeded() {
 // consumer wants to handle a high bandwidth of ftrace events, they should set
 // the config values appropriately.
 void FtraceController::ReadTick(int generation) {
+  // TODO: implement, should be pretty much the same work for all instances.
   metatrace::ScopedEvent evt(metatrace::TAG_FTRACE,
                              metatrace::FTRACE_READ_TICK);
   if (started_data_sources_.empty() || generation != generation_) {
     return;
   }
 
-#if PERFETTO_DCHECK_IS_ON()
-  // The OnFtraceDataWrittenIntoDataSourceBuffers() below is supposed to clear
-  // all metadata, including the |kernel_addrs| map for symbolization.
-  for (FtraceDataSource* ds : started_data_sources_) {
-    FtraceMetadata* ftrace_metadata = ds->mutable_metadata();
-    PERFETTO_DCHECK(ftrace_metadata->kernel_addrs.empty());
-    PERFETTO_DCHECK(ftrace_metadata->last_kernel_addr_index_written == 0);
-  }
-#endif
-
   // Read all cpu buffers with remaining per-period quota.
   bool all_cpus_done = true;
   uint8_t* parsing_buf = reinterpret_cast<uint8_t*>(parsing_mem_.Get());
-  const auto ftrace_clock = ftrace_config_muxer_->ftrace_clock();
-  for (size_t i = 0; i < per_cpu_.size(); i++) {
-    size_t orig_quota = per_cpu_[i].period_page_quota;
+  const auto ftrace_clock = primary_.ftrace_config_muxer_->ftrace_clock();
+  for (size_t i = 0; i < primary_.per_cpu_.size(); i++) {
+    size_t orig_quota = primary_.per_cpu_[i].period_page_quota;
     if (orig_quota == 0)
       continue;
 
     size_t max_pages = std::min(orig_quota, kMaxPagesPerCpuPerReadTick);
-    CpuReader& cpu_reader = *per_cpu_[i].reader;
+    CpuReader& cpu_reader = *primary_.per_cpu_[i].reader;
     cpu_reader.set_ftrace_clock(ftrace_clock);
     size_t pages_read = cpu_reader.ReadCycle(
         parsing_buf, kParsingBufferSizePages, max_pages, started_data_sources_);
 
     size_t new_quota = (pages_read >= orig_quota) ? 0 : orig_quota - pages_read;
-    per_cpu_[i].period_page_quota = new_quota;
+    primary_.per_cpu_[i].period_page_quota = new_quota;
 
     // Reader got stopped by the cap on the number of pages (to not do too much
     // work on the shared thread at once), but can read more in this drain
@@ -332,8 +349,9 @@ void FtraceController::ReadTick(int generation) {
     });
   } else {
     // Done until next drain period.
-    size_t period_page_quota = ftrace_config_muxer_->GetPerCpuBufferSizePages();
-    for (auto& per_cpu : per_cpu_)
+    size_t period_page_quota =
+        primary_.ftrace_config_muxer_->GetPerCpuBufferSizePages();
+    for (auto& per_cpu : primary_.per_cpu_)
       per_cpu.period_page_quota = period_page_quota;
 
     // Snapshot the clock so the data in the next period will be clock synced as
@@ -361,15 +379,9 @@ uint32_t FtraceController::GetDrainPeriodMs() {
   return ClampDrainPeriodMs(min_drain_period_ms);
 }
 
-void FtraceController::ClearTrace() {
-  ftrace_procfs_->ClearTrace();
-}
-
-void FtraceController::DisableAllEvents() {
-  ftrace_procfs_->DisableAllEvents();
-}
-
 void FtraceController::Flush(FlushRequestID flush_id) {
+  // TODO: this is an on-demand (mostly for end-of-trace) read request, so
+  // treat it as a one-off ReadTick and pass over all instances.
   metatrace::ScopedEvent evt(metatrace::TAG_FTRACE,
                              metatrace::FTRACE_CPU_FLUSH);
 
@@ -377,12 +389,12 @@ void FtraceController::Flush(FlushRequestID flush_id) {
   // don't get stuck chasing the writer if there's a very high bandwidth of
   // events.
   size_t per_cpu_buf_size_pages =
-      ftrace_config_muxer_->GetPerCpuBufferSizePages();
+      primary_.ftrace_config_muxer_->GetPerCpuBufferSizePages();
   uint8_t* parsing_buf = reinterpret_cast<uint8_t*>(parsing_mem_.Get());
-  for (size_t i = 0; i < per_cpu_.size(); i++) {
-    per_cpu_[i].reader->ReadCycle(parsing_buf, kParsingBufferSizePages,
-                                  per_cpu_buf_size_pages,
-                                  started_data_sources_);
+  for (size_t i = 0; i < primary_.per_cpu_.size(); i++) {
+    primary_.per_cpu_[i].reader->ReadCycle(parsing_buf, kParsingBufferSizePages,
+                                           per_cpu_buf_size_pages,
+                                           started_data_sources_);
   }
   observer_->OnFtraceDataWrittenIntoDataSourceBuffers();
 
@@ -390,7 +402,11 @@ void FtraceController::Flush(FlushRequestID flush_id) {
     data_source->OnFtraceFlushComplete(flush_id);
 }
 
-void FtraceController::StopIfNeeded() {
+void FtraceController::StopIfNeeded(std::string) {
+  // TODO: implement instance-specific cleanups if there are no more *active*
+  // DSes for it, and destroy the whole instance state if this was the last DS
+  // for it (muxer tracks this in its |ds_configs_|).
+
   if (!started_data_sources_.empty())
     return;
 
@@ -398,12 +414,12 @@ void FtraceController::StopIfNeeded() {
   // ask for an explicit flush before stopping, unless it needs to perform a
   // non-graceful stop.
 
-  per_cpu_.clear();
+  primary_.per_cpu_.clear();
   cpu_zero_stats_fd_.reset();
 
   // Muxer cannot change the current_tracer until we close the trace pipe fds
   // (i.e. per_cpu_). Hence an explicit request here.
-  ftrace_config_muxer_->ResetCurrentTracer();
+  primary_.ftrace_config_muxer_->ResetCurrentTracer();
 
   if (!retain_ksyms_on_stop_) {
     symbolizer_->Destroy();
@@ -419,13 +435,17 @@ bool FtraceController::AddDataSource(FtraceDataSource* data_source) {
   if (!ValidConfig(data_source->config()))
     return false;
 
-  auto config_id = ftrace_config_muxer_->SetupConfig(
-      data_source->config(), data_source->mutable_setup_errors());
+  std::string instance_name = data_source->config().instance_name();
+  FtraceInstanceState* instance = GetOrCreateInstanceState(instance_name);
+
+  FtraceConfigId id = next_cfg_id_++;
+  auto config_id = instance->ftrace_config_muxer_->SetupConfig(
+      id, data_source->config(), data_source->mutable_setup_errors());
   if (!config_id)
     return false;
 
   const FtraceDataSourceConfig* ds_config =
-      ftrace_config_muxer_->GetDataSourceConfig(config_id);
+      instance->ftrace_config_muxer_->GetDataSourceConfig(config_id);
   auto it_and_inserted = data_sources_.insert(data_source);
   PERFETTO_DCHECK(it_and_inserted.second);
   data_source->Initialize(config_id, ds_config);
@@ -438,11 +458,13 @@ bool FtraceController::StartDataSource(FtraceDataSource* data_source) {
   FtraceConfigId config_id = data_source->config_id();
   PERFETTO_CHECK(config_id);
 
-  if (!ftrace_config_muxer_->ActivateConfig(config_id))
+  std::string instance_name = data_source->config().instance_name();
+  FtraceInstanceState* instance = GetOrCreateInstanceState(instance_name);
+  if (!instance->ftrace_config_muxer_->ActivateConfig(config_id))
     return false;
 
   started_data_sources_.insert(data_source);
-  StartIfNeeded();
+  StartIfNeeded(instance_name);
 
   // Parse kernel symbols if required by the config. This can be an expensive
   // operation (cpu-bound for 500ms+), so delay the StartDataSource
@@ -468,12 +490,19 @@ void FtraceController::RemoveDataSource(FtraceDataSource* data_source) {
   size_t removed = data_sources_.erase(data_source);
   if (!removed)
     return;  // Can happen if AddDataSource failed (e.g. too many sessions).
-  ftrace_config_muxer_->RemoveConfig(data_source->config_id());
-  StopIfNeeded();
+
+  std::string instance_name = data_source->config().instance_name();
+  FtraceInstanceState* instance = GetOrCreateInstanceState(instance_name);
+  if (!instance->ftrace_config_muxer_->RemoveConfig(data_source->config_id()))
+    return;
+
+  StopIfNeeded(instance_name);
 }
 
 void FtraceController::DumpFtraceStats(FtraceStats* stats) {
-  DumpAllCpuStats(ftrace_procfs_.get(), stats);
+  DumpAllCpuStats(primary_.ftrace_procfs_.get(), stats);  // needs to respect
+                                                          // instance, see
+                                                          // header comment
   if (symbolizer_ && symbolizer_->is_valid()) {
     auto* symbol_map = symbolizer_->GetOrCreateKernelSymbolMap();
     stats->kernel_symbols_parsed =
@@ -483,11 +512,12 @@ void FtraceController::DumpFtraceStats(FtraceStats* stats) {
   }
 }
 
+// all of ftrace clock snapshotting codepaths are niche
 void FtraceController::MaybeSnapshotFtraceClock() {
   if (!cpu_zero_stats_fd_)
     return;
 
-  auto ftrace_clock = ftrace_config_muxer_->ftrace_clock();
+  auto ftrace_clock = primary_.ftrace_config_muxer_->ftrace_clock();
   PERFETTO_DCHECK(ftrace_clock != protos::pbzero::FTRACE_CLOCK_UNSPECIFIED);
 
   // Snapshot the boot clock *before* reading CPU stats so that
@@ -499,6 +529,45 @@ void FtraceController::MaybeSnapshotFtraceClock() {
   ftrace_clock_snapshot_->ftrace_clock_ts =
       ReadFtraceNowTs(cpu_zero_stats_fd_).value_or(0);
 }
+
+FtraceController::FtraceInstanceState*
+FtraceController::GetOrCreateInstanceState(const std::string& name) {
+  if (name.empty())
+    return &primary_;
+
+  auto it = secondary_instances_.find(name);
+  if (it == secondary_instances_.end()) {
+    // will want to sanitize the config-supplied name for safety
+    std::string instance_path =
+        primary_.ftrace_procfs_->GetRootPath() + "instances/" + name;
+    std::unique_ptr<FtraceProcfs> tracefs = FtraceProcfs::Create(instance_path);
+    if (!tracefs)
+      return nullptr;  // handle better. Aside: we're not responsible for
+                       // creating the instance (but that'd be a valid future
+                       // addition).
+    // We'll want to share this across muxers, it's readonly so no point in
+    // having N copies.
+    auto syscalls = SyscallTable::FromCurrentArch();
+    // skip for v0, but makes sense for secondary muxers to also know this
+    // (which extra oem-defined events to enable for a given category)
+    std::map<std::string, std::vector<GroupAndName>> vendor_evts;
+    auto muxer = std::unique_ptr<FtraceConfigMuxer>(
+        new FtraceConfigMuxer(tracefs.get(), table_.get(), std::move(syscalls),
+                              vendor_evts, /*secondary=*/true));
+
+    bool inserted = false;
+    std::tie(it, inserted) = secondary_instances_.emplace(
+        std::piecewise_construct, std::forward_as_tuple(name),
+        std::forward_as_tuple(std::move(tracefs), std::move(muxer)));
+  }
+  return &it->second;
+}
+
+FtraceController::FtraceInstanceState::FtraceInstanceState(
+    std::unique_ptr<FtraceProcfs> tracefs,
+    std::unique_ptr<FtraceConfigMuxer> muxer)
+    : ftrace_procfs_(std::move(tracefs)),
+      ftrace_config_muxer_(std::move(muxer)) {}
 
 FtraceController::Observer::~Observer() = default;
 

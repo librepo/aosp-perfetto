@@ -108,7 +108,8 @@ class FtraceConfigMuxer {
       FtraceProcfs* ftrace,
       ProtoTranslationTable* table,
       SyscallTable syscalls,
-      std::map<std::string, std::vector<GroupAndName>> vendor_events);
+      std::map<std::string, std::vector<GroupAndName>> vendor_events,
+      bool secondary = false);
   virtual ~FtraceConfigMuxer();
 
   // Ask FtraceConfigMuxer to adjust ftrace procfs settings to
@@ -119,7 +120,8 @@ class FtraceConfigMuxer {
   // (if you enable an atrace category we try to give you the matching events).
   // If someone else is tracing we won't touch atrace (since it resets the
   // buffer).
-  FtraceConfigId SetupConfig(const FtraceConfig& request,
+  FtraceConfigId SetupConfig(FtraceConfigId id,
+                             const FtraceConfig& request,
                              FtraceSetupErrors* = nullptr);
 
   // Activate ftrace for the given config (if not already active).
@@ -169,6 +171,8 @@ class FtraceConfigMuxer {
   // producing a new file descriptor as their return value.
   static base::FlatSet<int64_t> GetSyscallsReturningFds(
       const SyscallTable& syscalls);
+
+  size_t CountActiveDataSources() { return active_configs_.size(); }
 
  private:
   static bool StartAtrace(const std::vector<std::string>& apps,
@@ -220,12 +224,12 @@ class FtraceConfigMuxer {
   // so the filter can be updated before ds_configs_.
   bool SetSyscallEventFilter(const EventFilter& extra_syscalls);
 
-  FtraceConfigId GetNextId();
-
-  FtraceConfigId last_id_ = 1;
   FtraceProcfs* ftrace_;
   ProtoTranslationTable* table_;
   SyscallTable syscalls_;
+
+  bool secondary_instance_ = false;  // simplification to avoid supporting all
+                                     // features in secondary instances for now
 
   FtraceState current_state_;
 

@@ -581,40 +581,33 @@ FtraceConfigMuxer::FtraceConfigMuxer(
     FtraceProcfs* ftrace,
     ProtoTranslationTable* table,
     SyscallTable syscalls,
-    std::map<std::string, std::vector<GroupAndName>> vendor_events)
+    std::map<std::string, std::vector<GroupAndName>> vendor_events,
+    bool secondary)
     : ftrace_(ftrace),
       table_(table),
       syscalls_(std::move(syscalls)),
+      secondary_instance_(secondary),
       current_state_(),
       ds_configs_(),
       vendor_events_(vendor_events) {}
 FtraceConfigMuxer::~FtraceConfigMuxer() = default;
 
-FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request,
+// probably return bool instead
+FtraceConfigId FtraceConfigMuxer::SetupConfig(FtraceConfigId id,
+                                              const FtraceConfig& request,
                                               FtraceSetupErrors* errors) {
   EventFilter filter;
-  bool is_ftrace_enabled = ftrace_->IsTracingEnabled();
   if (ds_configs_.empty()) {
     PERFETTO_DCHECK(active_configs_.empty());
-
-    // If someone outside of perfetto is using ftrace give up now.
-    if (!request.preserve_ftrace_buffer() && is_ftrace_enabled &&
-        !IsOldAtrace()) {
-      PERFETTO_ELOG("ftrace in use by non-Perfetto.");
-      return 0;
-    }
+    // see aosp/2328817
+    ftrace_->DisableAllEvents();
+    ftrace_->ClearTrace();
 
     // Setup ftrace, without starting it. Setting buffers can be quite slow
     // (up to hundreds of ms).
     if (!request.preserve_ftrace_buffer())
       SetupClock(request);
     SetupBufferSize(request);
-  } else {
-    // Did someone turn ftrace off behind our back? If so give up.
-    if (!active_configs_.empty() && !is_ftrace_enabled && !IsOldAtrace()) {
-      PERFETTO_ELOG("ftrace disabled by non-Perfetto.");
-      return 0;
-    }
   }
 
   std::set<GroupAndName> events = GetFtraceEvents(request, table_);
@@ -631,7 +624,9 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request,
     }
   }
 
-  if (RequiresAtrace(request)) {
+  // only primary instance configs should change global atrace state (at least
+  // for v0)
+  if (RequiresAtrace(request) && !secondary_instance_) {
     if (IsOldAtrace() && !ds_configs_.empty()) {
       PERFETTO_ELOG(
           "Concurrent atrace sessions are not supported before Android P, "
@@ -732,7 +727,6 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request,
 
   std::vector<std::string> apps(request.atrace_apps());
   std::vector<std::string> categories(request.atrace_categories());
-  FtraceConfigId id = ++last_id_;
   ds_configs_.emplace(
       std::piecewise_construct, std::forward_as_tuple(id),
       std::forward_as_tuple(std::move(filter), std::move(syscall_filter),
