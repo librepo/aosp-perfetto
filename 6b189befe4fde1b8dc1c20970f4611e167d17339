@@ -16,6 +16,46 @@
       "message": "This should be enough to filter interesting counters in atrace.\n\nLet me know what you think about the config format, I\u0027ll be happy to implement something different.",
       "revId": "6b189befe4fde1b8dc1c20970f4611e167d17339",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d0382d_62746b6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2023-01-20T15:34:38Z",
+      "side": 1,
+      "message": "Thanks for doing this so quickly! This looks like exactly what I want. I have one comment on naming in the config but am otherwise happy\n\n(NB: I cannot really judge the implementation very well, it looks good to me though.)",
+      "revId": "6b189befe4fde1b8dc1c20970f4611e167d17339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6be4572_6040b25b",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2023-01-20T15:34:38Z",
+      "side": 1,
+      "message": "I\u0027m trying to imagine a config file with 10 of these in a list. I think such a thing would end up a bit verbose and referencing \"pid\" all the time (even though the pid is really an implementation detail we precisely don\u0027t care about).\n\nI would suggest renaming to \"type\" and \"prefix\" respectively:\n\n```\nrules {\n  atrace_msg {\n    type: \"C\"\n    prefix: \"battery_stats\"\n  }\n  allow: true\n}\n```\n\nwould read more naturally to me.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "6b189befe4fde1b8dc1c20970f4611e167d17339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
