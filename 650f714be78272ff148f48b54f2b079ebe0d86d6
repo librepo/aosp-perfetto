@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee6bf04_831a0804",
+        "filename": "src/trace_processor/stdlib/common/counters.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-20T20:08:45Z",
+      "side": 1,
+      "message": "Null if no such value exists",
+      "range": {
+        "startLine": 21,
+        "startChar": 31,
+        "endLine": 21,
+        "endChar": 63
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dda31b3_a090a184",
+        "filename": "src/trace_processor/stdlib/common/counters.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-20T20:08:45Z",
+      "side": 1,
+      "message": "EARLIEST_TIMESTAMP_FOR_COUNTER_TRACK or similar.",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1818bb68_a209ef7d",
+        "filename": "src/trace_processor/stdlib/common/counters.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-20T20:08:45Z",
+      "side": 1,
+      "message": "COUNTER_WITH_DUR",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb28e113_4cf190b9",
+        "filename": "src/trace_processor/stdlib/common/counters.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-20T20:08:45Z",
+      "side": 1,
+      "message": "Just arg_set_id",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99eb851a_095978bb",
+        "filename": "src/trace_processor/stdlib/common/counters.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-20T20:08:45Z",
+      "side": 1,
+      "message": "COUNTER_FOR_RANGE or similar",
+      "range": {
+        "startLine": 82,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 25
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c3b23f_e7911ecc",
+        "filename": "src/trace_processor/stdlib/common/counters.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-20T20:08:45Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 22
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e8612b_f6b59c09",
+        "filename": "src/trace_processor/stdlib/common/counters.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-20T20:08:45Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 12
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca7282b2_6c9ae2a5",
+        "filename": "src/trace_processor/stdlib/common/functions.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-20T20:08:45Z",
+      "side": 1,
+      "message": "NUMBER_GENERATOR?",
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f69368_059aa059",
+        "filename": "src/trace_processor/stdlib/common/functions.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-20T20:08:45Z",
+      "side": 1,
+      "message": "This file\u0027s name is too generic.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4027ed05_f33e767e",
+        "filename": "src/trace_processor/stdlib/common/percentiles.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-20T20:08:45Z",
+      "side": 1,
+      "message": "COUNTER_PERCENTILES_FOR_TIME_RANGE",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05f8a9a9_c68e8fb6",
+        "filename": "src/trace_processor/stdlib/common/percentiles.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-20T20:08:45Z",
+      "side": 1,
+      "message": "MIN or MAX? What\u0027s the justification. Would be good to have this as an implementation note in the documentation.",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ac9639_3555d513",
+        "filename": "src/trace_processor/stdlib/common/percentiles.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-20T20:08:45Z",
+      "side": 1,
+      "message": "Why a nested query? Isn\u0027t this just NUM_RANGE(100)",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 55
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d41ad033_94770175",
+        "filename": "src/trace_processor/stdlib/common/percentiles.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-20T20:08:45Z",
+      "side": 1,
+      "message": "Here and below: I don\u0027t think the \u0027TRACK\u0027 adds anything.",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 30
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7380cf82_267005f8",
+        "filename": "src/trace_processor/stdlib/common/timestamps.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-20T20:08:45Z",
+      "side": 1,
+      "message": "limit 1 are not necessary",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 46
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
