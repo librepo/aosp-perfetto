@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9ce2b7e_31e51b8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-01-20T11:56:18Z",
+      "side": 1,
+      "message": "Overall LGTM, modulo comments I\u0027ve left below.\n\nIt would also be nice to see a profile for some trace with and without this change - as we don\u0027t have any automatic diff/end to end tests for this binary, unlike for Trace Processor.",
+      "revId": "16ed1f43e0c33718de8f8cd8543fbb71be248b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed5b2c5e_a6d9a2e8",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-01-20T11:56:18Z",
+      "side": 1,
+      "message": "const `std::string\u0026`?",
+      "range": {
+        "startLine": 54,
+        "startChar": 36,
+        "endLine": 54,
+        "endChar": 47
+      },
+      "revId": "16ed1f43e0c33718de8f8cd8543fbb71be248b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ed0a551_cfeddfee",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-01-20T11:56:18Z",
+      "side": 1,
+      "message": "I think we need a separator between the type and the name (a dot?).",
+      "range": {
+        "startLine": 81,
+        "startChar": 7,
+        "endLine": 81,
+        "endChar": 37
+      },
+      "revId": "16ed1f43e0c33718de8f8cd8543fbb71be248b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb698e4_16d95d83",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-01-20T11:56:18Z",
+      "side": 1,
+      "message": "Nit: here and below - `as` -\u003e `AS`.",
+      "range": {
+        "startLine": 100,
+        "startChar": 34,
+        "endLine": 100,
+        "endChar": 36
+      },
+      "revId": "16ed1f43e0c33718de8f8cd8543fbb71be248b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64977f95_11f97033",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-01-20T11:56:18Z",
+      "side": 1,
+      "message": "Can we use `EXTRACT_ARG(arg_set_id, \u0027event.category\u0027)` + the same for event name instead of joins?",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 39
+      },
+      "revId": "16ed1f43e0c33718de8f8cd8543fbb71be248b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82417b28_e0cf5b69",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-01-20T11:56:18Z",
+      "side": 1,
+      "message": "Nit: https://google.github.io/styleguide/cppguide.html#Preincrement_and_Predecrement \"Use the prefix form (++i) of the increment and decrement operators unless you need postfix semantics.\"",
+      "range": {
+        "startLine": 174,
+        "startChar": 44,
+        "endLine": 174,
+        "endChar": 47
+      },
+      "revId": "16ed1f43e0c33718de8f8cd8543fbb71be248b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c42161_bfd1de5b",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-01-20T11:56:18Z",
+      "side": 1,
+      "message": "I don\u0027t see this variable being used after ReadTrace - why do we need it?",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 21
+      },
+      "revId": "16ed1f43e0c33718de8f8cd8543fbb71be248b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6311ea7e_4e86b405",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-01-20T11:56:18Z",
+      "side": 1,
+      "message": "Is this supposed to stay, or is it some local testing artifact? If it\u0027s the former, I think we should use PERFETTO_DLOG or something of that sort.",
+      "range": {
+        "startLine": 226,
+        "startChar": 8,
+        "endLine": 226,
+        "endChar": 63
+      },
+      "revId": "16ed1f43e0c33718de8f8cd8543fbb71be248b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
