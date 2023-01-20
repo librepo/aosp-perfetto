@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "165a9391_d44d06f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-01-20T17:36:34Z",
+      "side": 1,
+      "message": "The error in Perfetto CI is not related to this change: it\u0027s an infrastructure error: \"[00:04:50] error: RPC failed; curl 56 GnuTLS recv error (-110): The TLS connection was non-properly terminated.\"\n\nChecked with Ryan that this should be safe to submit",
+      "revId": "52fee91b383d817f23b8be622b3713de3384d987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
