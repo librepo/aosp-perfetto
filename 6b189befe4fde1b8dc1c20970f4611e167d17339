@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8e8f4bb_21c2bc43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-20T15:21:54Z",
+      "side": 1,
+      "message": "This should be enough to filter interesting counters in atrace.\n\nLet me know what you think about the config format, I\u0027ll be happy to implement something different.",
+      "revId": "6b189befe4fde1b8dc1c20970f4611e167d17339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
