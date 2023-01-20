@@ -52,6 +52,24 @@
       "parentUuid": "5730751d_d58531a7",
       "revId": "8c9a275684df3fbfa5cdd573fdfcea2c3c41193e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fee7593_84d1d509",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-01-20T09:40:40Z",
+      "side": 1,
+      "message": "Separated pivots and aggregations by a vertical line, hopefully that should work",
+      "parentUuid": "b115cd59_faeae912",
+      "revId": "8c9a275684df3fbfa5cdd573fdfcea2c3c41193e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

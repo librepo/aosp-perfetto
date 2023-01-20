@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e3e46a_d85253d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-01-20T09:40:40Z",
+      "side": 1,
+      "message": "Hector, could you PTAL at the CSS changes - specifically, whether extracting the mixin makes sense? I haven\u0027t thought about some overarching naming scheme/structure for those, but decided that it might be useful to start experimenting with some of those approaches to modularity as I go about making other changes",
+      "revId": "5a3f2baa5ecb7d5ac1c679125a5b496e93122f92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
