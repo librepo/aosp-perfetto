@@ -25,28 +25,93 @@ namespace perfetto {
 namespace {
 using ::perfetto::protos::gen::FtraceConfig;
 
-bool Matches(const std::string& prefix, const char* start, size_t size) {
+bool PrefixMatches(const std::string& prefix, const char* start, size_t size) {
   if (prefix.size() > size) {
     return false;
   }
   return strncmp(prefix.c_str(), start, prefix.size()) == 0;
 }
 
+bool AtraceMessageMatches(const std::string& before_pid_part,
+                          const std::string& after_pid_prefix,
+                          const char* start,
+                          size_t size) {
+  const char* const end = start + size;
+
+  if (before_pid_part.size() > size) {
+    return false;
+  }
+  if (memcmp(before_pid_part.c_str(), start, before_pid_part.size()) != 0) {
+    return false;
+  }
+
+  const char* pos = start + before_pid_part.size();
+  if (pos == end) {
+    return false;
+  }
+
+  // Skips '|'
+  if (*pos != '|') {
+    return false;
+  }
+  pos++;
+  if (pos == end) {
+    return false;
+  }
+
+  // Skips the pid (all integers)
+  while (pos < end && isdigit(*pos)) {
+    pos++;
+  }
+  if (pos == end) {
+    return false;
+  }
+
+  // Skips the second '|' after the pid
+  if (*pos != '|') {
+    return false;
+  }
+  pos++;
+
+  return PrefixMatches(after_pid_prefix, pos, static_cast<size_t>(end - pos));
+}
+
 }  // namespace
+
+// static
+bool FtracePrintFilter::RuleMatches(const Rule& rule,
+                                    const char* start,
+                                    size_t size) {
+  switch (rule.type) {
+    case Rule::Type::kAtraceMessage:
+      return AtraceMessageMatches(rule.before_pid_part, rule.prefix, start,
+                                  size);
+    case Rule::Type::kPrefixMatch:
+      break;
+  }
+  return PrefixMatches(rule.prefix, start, size);
+}
 
 FtracePrintFilter::FtracePrintFilter(const FtraceConfig::PrintFilter& conf) {
   rules_.reserve(conf.rules().size());
   for (const FtraceConfig::PrintFilter::Rule& conf_rule : conf.rules()) {
     Rule rule;
     rule.allow = conf_rule.allow();
-    rule.prefix = conf_rule.prefix();
+    if (conf_rule.has_atrace_msg()) {
+      rule.type = Rule::Type::kAtraceMessage;
+      rule.before_pid_part = conf_rule.atrace_msg().before_pid_part();
+      rule.prefix = conf_rule.atrace_msg().after_pid_prefix();
+    } else {
+      rule.type = Rule::Type::kPrefixMatch;
+      rule.prefix = conf_rule.prefix();
+    }
     rules_.push_back(std::move(rule));
   }
 }
 
 bool FtracePrintFilter::IsAllowed(const char* start, size_t size) const {
   for (const Rule& rule : rules_) {
-    if (Matches(rule.prefix, start, size)) {
+    if (RuleMatches(rule, start, size)) {
       return rule.allow;
     }
   }
@@ -55,7 +120,7 @@ bool FtracePrintFilter::IsAllowed(const char* start, size_t size) const {
 
 // static
 base::Optional<FtracePrintFilterConfig> FtracePrintFilterConfig::Create(
-    const protos::gen::FtraceConfig_PrintFilter& config,
+    const protos::gen::FtraceConfig::PrintFilter& config,
     ProtoTranslationTable* table) {
   const Event* print_event = table->GetEvent(GroupAndName("ftrace", "print"));
   if (!print_event) {
