@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f23ad43_e3b4b2f6",
+        "filename": "src/trace_processor/stdlib/common/counters.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-21T07:55:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ee6bf04_831a0804",
+      "range": {
+        "startLine": 21,
+        "startChar": 31,
+        "endLine": 21,
+        "endChar": 63
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dda31b3_a090a184",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-20T20:08:45Z",
       "side": 1,
       "message": "EARLIEST_TIMESTAMP_FOR_COUNTER_TRACK or similar.",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42fb061e_c67de5f6",
+        "filename": "src/trace_processor/stdlib/common/counters.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-21T07:55:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dda31b3_a090a184",
       "range": {
         "startLine": 23,
         "startChar": 3,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0bce5b8_73f98f62",
+        "filename": "src/trace_processor/stdlib/common/counters.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-21T07:55:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1818bb68_a209ef7d",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb28e113_4cf190b9",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-01-20T20:08:45Z",
       "side": 1,
       "message": "Just arg_set_id",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc0adf5e_a0351f16",
+        "filename": "src/trace_processor/stdlib/common/counters.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-21T07:55:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb28e113_4cf190b9",
       "range": {
         "startLine": 49,
         "startChar": 4,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25c18909_904d8aed",
+        "filename": "src/trace_processor/stdlib/common/counters.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-21T07:55:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99eb851a_095978bb",
+      "range": {
+        "startLine": 82,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 25
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00c3b23f_e7911ecc",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-01-20T20:08:45Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 22
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1437ca72_26dfcf3c",
+        "filename": "src/trace_processor/stdlib/common/counters.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-21T07:55:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00c3b23f_e7911ecc",
       "range": {
         "startLine": 90,
         "startChar": 4,
@@ -164,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd8f7f6c_bd8a4f4b",
+        "filename": "src/trace_processor/stdlib/common/counters.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-21T07:55:09Z",
+      "side": 1,
+      "message": "For me this improves readability as all of the conditions are on the same list. I\u0027m just used to it.",
+      "parentUuid": "15e8612b_f6b59c09",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 12
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca7282b2_6c9ae2a5",
         "filename": "src/trace_processor/stdlib/common/functions.sql",
         "patchSetId": 4
@@ -175,6 +343,24 @@
       "writtenOn": "2023-01-20T20:08:45Z",
       "side": 1,
       "message": "NUMBER_GENERATOR?",
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b627210_36aea98a",
+        "filename": "src/trace_processor/stdlib/common/functions.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-21T07:55:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca7282b2_6c9ae2a5",
       "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -192,6 +378,30 @@
       "writtenOn": "2023-01-20T20:08:45Z",
       "side": 1,
       "message": "This file\u0027s name is too generic.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df8da590_6b0d63fb",
+        "filename": "src/trace_processor/stdlib/common/functions.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-21T07:55:09Z",
+      "side": 1,
+      "message": "This import name is `common.functions` which I like. This is a place for common functions, which don\u0027t fall into any category.",
+      "parentUuid": "d0f69368_059aa059",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -225,6 +435,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7980acd_eba6f44f",
+        "filename": "src/trace_processor/stdlib/common/percentiles.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-21T07:55:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4027ed05_f33e767e",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05f8a9a9_c68e8fb6",
@@ -238,6 +472,30 @@
       "writtenOn": "2023-01-20T20:08:45Z",
       "side": 1,
       "message": "MIN or MAX? What\u0027s the justification. Would be good to have this as an implementation note in the documentation.",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be5c17a_4d27bba5",
+        "filename": "src/trace_processor/stdlib/common/percentiles.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-21T07:55:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05f8a9a9_c68e8fb6",
       "range": {
         "startLine": 45,
         "startChar": 12,
@@ -271,6 +529,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc25d2e_ea4c06b4",
+        "filename": "src/trace_processor/stdlib/common/percentiles.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-21T07:55:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68ac9639_3555d513",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 55
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d41ad033_94770175",
@@ -294,6 +576,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d980caf_ef0758b0",
+        "filename": "src/trace_processor/stdlib/common/percentiles.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-21T07:55:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d41ad033_94770175",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 30
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7380cf82_267005f8",
@@ -307,6 +613,30 @@
       "writtenOn": "2023-01-20T20:08:45Z",
       "side": 1,
       "message": "limit 1 are not necessary",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 46
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12527307_37584ae8",
+        "filename": "src/trace_processor/stdlib/common/timestamps.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-21T07:55:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7380cf82_267005f8",
       "range": {
         "startLine": 24,
         "startChar": 11,
