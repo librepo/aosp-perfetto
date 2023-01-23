@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c95d19ac_0e097bf3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-23T19:03:42Z",
+      "side": 1,
+      "message": "Did you consider adding another BackendType explicitly (kSystemConsumer or similar)? It may be nice documenting somewhere why we didn\u0027t choose this approach 😊",
+      "revId": "34f9ba2bc36541159cc4e757cca425b144c3c355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44195e45_e1cf855b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-23T19:03:42Z",
+      "side": 1,
+      "message": "Neat! This also helps unblock Chrome, I think. It may be worth verifying that this indeed strips the consumer IPC from Chrome\u0027s Android builds. +Mikhail FYI.",
+      "revId": "34f9ba2bc36541159cc4e757cca425b144c3c355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c804388_70454937",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-23T19:03:42Z",
+      "side": 1,
+      "message": "producer-side?",
+      "range": {
+        "startLine": 163,
+        "startChar": 7,
+        "endLine": 163,
+        "endChar": 12
+      },
+      "revId": "34f9ba2bc36541159cc4e757cca425b144c3c355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fea0df8_4f3b906e",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-23T19:03:42Z",
+      "side": 1,
+      "message": "nit: \u0026\u0026 instead of nested if to reduce nesting levels",
+      "revId": "34f9ba2bc36541159cc4e757cca425b144c3c355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
