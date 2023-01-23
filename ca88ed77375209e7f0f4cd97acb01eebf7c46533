@@ -63,6 +63,30 @@
       },
       "revId": "ca88ed77375209e7f0f4cd97acb01eebf7c46533",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05cc6eff_efd459f5",
+        "filename": "python/perfetto/trace_processor/shell.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-23T19:45:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6b59c1c0_e6e13546",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 55
+      },
+      "revId": "ca88ed77375209e7f0f4cd97acb01eebf7c46533",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
