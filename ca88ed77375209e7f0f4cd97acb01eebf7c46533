@@ -39,6 +39,30 @@
       },
       "revId": "ca88ed77375209e7f0f4cd97acb01eebf7c46533",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b59c1c0_e6e13546",
+        "filename": "python/perfetto/trace_processor/shell.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-23T16:46:44Z",
+      "side": 1,
+      "message": "AFAIK Python complains about not using return value.",
+      "parentUuid": "4fa037d7_c828c65b",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 55
+      },
+      "revId": "ca88ed77375209e7f0f4cd97acb01eebf7c46533",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
