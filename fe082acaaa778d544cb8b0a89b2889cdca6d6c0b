@@ -123,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c95aafa_cd4b74d7",
+        "filename": "src/base/default_platform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-23T16:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "072322b6_1e565cdd",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "fe082acaaa778d544cb8b0a89b2889cdca6d6c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c42cdaca_b0cdec03",
@@ -136,6 +160,24 @@
       "writtenOn": "2023-01-23T13:59:20Z",
       "side": 1,
       "message": "add a comment saying: these are no-op in the OS repo but are overridden in GOogle internal builds.",
+      "revId": "fe082acaaa778d544cb8b0a89b2889cdca6d6c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ace1b2_2d2cdf23",
+        "filename": "src/base/default_platform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-23T16:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c42cdaca_b0cdec03",
       "revId": "fe082acaaa778d544cb8b0a89b2889cdca6d6c0b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
