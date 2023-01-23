@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3488a24a_25643c6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-23T19:07:43Z",
+      "side": 1,
+      "message": "Yes, I think I\u0027m going to have to do that...\nThanks!",
+      "parentUuid": "c95d19ac_0e097bf3",
+      "revId": "34f9ba2bc36541159cc4e757cca425b144c3c355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "44195e45_e1cf855b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -31,6 +49,23 @@
       "writtenOn": "2023-01-23T19:03:42Z",
       "side": 1,
       "message": "Neat! This also helps unblock Chrome, I think. It may be worth verifying that this indeed strips the consumer IPC from Chrome\u0027s Android builds. +Mikhail FYI.",
+      "revId": "34f9ba2bc36541159cc4e757cca425b144c3c355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ebd70b_1fca021b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-23T19:07:43Z",
+      "side": 1,
+      "message": "Actually there is a problem with this: NewTrace(kUnspecifiedBackend) need to pull the whole system backend, which is not likely what we want.\n\nI\u0027m going to go back to the original approach suggested by Ryan and pass an explicit flag into Tracing::Initialize",
       "revId": "34f9ba2bc36541159cc4e757cca425b144c3c355",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
