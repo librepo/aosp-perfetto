@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "447e6fef_bfaa6fd9",
+        "filename": "include/perfetto/ext/base/platform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-23T16:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bf49477_2deba121",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "fe082acaaa778d544cb8b0a89b2889cdca6d6c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cfa1c06_70e460e6",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-01-23T13:59:20Z",
       "side": 1,
       "message": "I\u0027d add a comment saying \"This is overridden in Google internal builds for dealing with fibers\" or something like that.\nOtherwise from the public repo this seems useless even by doing extensive codesearch.",
+      "revId": "fe082acaaa778d544cb8b0a89b2889cdca6d6c0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "356c7c8e_061f755c",
+        "filename": "include/perfetto/ext/base/platform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-23T16:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cfa1c06_70e460e6",
       "revId": "fe082acaaa778d544cb8b0a89b2889cdca6d6c0b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
