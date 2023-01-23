@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e6c15e_b8933af9",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-23T10:55:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ac20c1cb_e5894ad3",
+      "range": {
+        "startLine": 788,
+        "startChar": 25,
+        "endLine": 801,
+        "endChar": 33
+      },
+      "revId": "961acd43c451a9644b4998fb47a0dfd18d17c4c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73415644_8adeaf27",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "This is basically a test file. I don\u0027t know how to call it, but category means this is for example \u0027jank\u0027 which is under \u0027android\u0027 and I\u0027d like to keep this nomenclature. \n\nThere is an issue of - most folders have only `tests` file inside, don\u0027t have any `categories`. I see three options:\n1. we get rid of generic `tests` and only have specialized tests, even if most of them have 1 or 2 functions inside. There would be no need for `category_name` as we would just pass `{this_part}:{module_name}` of test name.\n2. We create a new folder for all of the category, i.e. we would have `chrome/` and `chrome_jank/` folders. I\u0027m actively against this option, as a lot of traces are shared between those \u0027categories\u0027 and this will hinder a readability. \n3. We create sub-directories of big modules, same as with stdlib. We would end up with the same issues as 2. and we also would have the problem of existence of `category`.\n\nI\u0027m opting for 1. Wdyt?",
       "parentUuid": "73415644_8adeaf27",
+      "range": {
+        "startLine": 158,
+        "startChar": 15,
+        "endLine": 158,
+        "endChar": 40
+      },
+      "revId": "961acd43c451a9644b4998fb47a0dfd18d17c4c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f473e56_28a55a12",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-23T10:55:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9175c0b5_fa0f479f",
       "range": {
         "startLine": 158,
         "startChar": 15,
