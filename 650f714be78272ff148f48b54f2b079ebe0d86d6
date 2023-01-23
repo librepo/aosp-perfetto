@@ -354,6 +354,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c70cf4bc_b5baa109",
+        "filename": "src/trace_processor/stdlib/common/counters.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-23T15:47:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fd8f7f6c_bd8a4f4b",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 12
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca7282b2_6c9ae2a5",
@@ -449,6 +473,30 @@
       "writtenOn": "2023-01-23T11:16:46Z",
       "side": 1,
       "message": "Ack",
+      "parentUuid": "df8da590_6b0d63fb",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e80c44b6_79fe2ed5",
+        "filename": "src/trace_processor/stdlib/common/functions.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-23T15:47:54Z",
+      "side": 1,
+      "message": "This has the potential to become a generic utility class which stuff gets dumped into. Can we at least havea  slightly more specific name?",
       "parentUuid": "df8da590_6b0d63fb",
       "range": {
         "startLine": 15,
