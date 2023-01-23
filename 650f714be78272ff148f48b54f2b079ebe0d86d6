@@ -330,6 +330,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b7399a_aae2563f",
+        "filename": "src/trace_processor/stdlib/common/counters.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-23T11:16:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fd8f7f6c_bd8a4f4b",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 12
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca7282b2_6c9ae2a5",
@@ -402,6 +426,30 @@
       "side": 1,
       "message": "This import name is `common.functions` which I like. This is a place for common functions, which don\u0027t fall into any category.",
       "parentUuid": "d0f69368_059aa059",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "106b6b08_28287a26",
+        "filename": "src/trace_processor/stdlib/common/functions.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-23T11:16:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "df8da590_6b0d63fb",
       "range": {
         "startLine": 15,
         "startChar": 0,
