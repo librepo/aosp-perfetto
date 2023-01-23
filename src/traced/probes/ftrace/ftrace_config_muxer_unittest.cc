@@ -243,7 +243,8 @@ TEST_F(FtraceConfigMuxerTest, GenericSyscallFiltering) {
   EXPECT_CALL(ftrace, WriteToFile("/root/events/raw_syscalls/sys_exit/filter",
                                   "id == 0 || id == 1"));
 
-  FtraceConfigId id = model.SetupConfig(config);
+  FtraceConfigId id = 1;
+  ASSERT_TRUE(model.SetupConfig(id, config));
   ASSERT_TRUE(model.ActivateConfig(id));
 
   const std::set<size_t>& filter = model.GetSyscallFilterForTesting();
@@ -260,7 +261,7 @@ TEST_F(FtraceConfigMuxerTest, UnknownSyscallFilter) {
   config.add_syscall_events("sys_not_a_call");
 
   // Unknown syscall is ignored.
-  ASSERT_TRUE(model.SetupConfig(config));
+  ASSERT_TRUE(model.SetupConfig(/* id= */ 37, config));
   ASSERT_THAT(model.GetSyscallFilterForTesting(), UnorderedElementsAre(0));
 }
 
@@ -281,15 +282,17 @@ TEST_F(FtraceConfigMuxerTest, SyscallFilterMuxing) {
   syscall_read_config.add_syscall_events("sys_read");
 
   // Expect no filter for non-syscall config.
-  model.SetupConfig(empty_config);
+  ASSERT_TRUE(model.SetupConfig(179239, empty_config));
   ASSERT_THAT(model.GetSyscallFilterForTesting(), UnorderedElementsAre());
 
   // Expect no filter for syscall config with no specified events.
-  FtraceConfigId syscall_id = model.SetupConfig(syscall_config);
+  FtraceConfigId syscall_id = 73;
+  ASSERT_TRUE(model.SetupConfig(syscall_id, syscall_config));
   ASSERT_THAT(model.GetSyscallFilterForTesting(), UnorderedElementsAre());
 
   // Still expect no filter to satisfy this and the above.
-  FtraceConfigId syscall_open_id = model.SetupConfig(syscall_open_config);
+  FtraceConfigId syscall_open_id = 101;
+  ASSERT_TRUE(model.SetupConfig(syscall_open_id, syscall_open_config));
   ASSERT_THAT(model.GetSyscallFilterForTesting(), UnorderedElementsAre());
 
   // After removing the generic syscall trace, only the one with filter is left.
@@ -297,7 +300,8 @@ TEST_F(FtraceConfigMuxerTest, SyscallFilterMuxing) {
   ASSERT_THAT(model.GetSyscallFilterForTesting(), UnorderedElementsAre(0));
 
   // With sys_read and sys_open traced separately, filter includes both.
-  FtraceConfigId syscall_read_id = model.SetupConfig(syscall_read_config);
+  FtraceConfigId syscall_read_id = 57;
+  ASSERT_TRUE(model.SetupConfig(syscall_read_id, syscall_read_config));
   ASSERT_THAT(model.GetSyscallFilterForTesting(), UnorderedElementsAre(0, 1));
 
   // After removing configs with filters, filter is reset to empty.
@@ -340,7 +344,8 @@ TEST_F(FtraceConfigMuxerTest, AddGenericEvent) {
   EXPECT_CALL(*mock_table,
               GetOrCreateEvent(GroupAndName("power", "cpu_frequency")));
 
-  FtraceConfigId id = model.SetupConfig(config);
+  FtraceConfigId id = 7;
+  ASSERT_TRUE(model.SetupConfig(id, config));
   ASSERT_TRUE(model.ActivateConfig(id));
 
   const FtraceDataSourceConfig* ds_config = model.GetDataSourceConfig(id);
@@ -379,7 +384,8 @@ TEST_F(FtraceConfigMuxerTest, AddSameNameEvents) {
       .WillByDefault(Return(&event2));
   EXPECT_CALL(*mock_table, GetOrCreateEvent(GroupAndName("group_two", "foo")));
 
-  FtraceConfigId id = model.SetupConfig(config);
+  FtraceConfigId id = 5;
+  ASSERT_TRUE(model.SetupConfig(id, config));
   ASSERT_TRUE(model.ActivateConfig(id));
 
   const FtraceDataSourceConfig* ds_config = model.GetDataSourceConfig(id);
@@ -441,8 +447,8 @@ TEST_F(FtraceConfigMuxerTest, AddAllEvents) {
   EXPECT_CALL(*mock_table,
               GetOrCreateEvent(GroupAndName("sched", "sched_new_event")));
 
-  FtraceConfigId id = model.SetupConfig(config);
-  ASSERT_TRUE(id);
+  FtraceConfigId id = 13;
+  ASSERT_TRUE(model.SetupConfig(id, config));
   ASSERT_TRUE(model.ActivateConfig(id));
 
   const FtraceDataSourceConfig* ds_config = model.GetDataSourceConfig(id);
@@ -492,7 +498,8 @@ TEST_F(FtraceConfigMuxerTest, TwoWildcardGroups) {
       .WillByDefault(Return(&event2));
   EXPECT_CALL(*mock_table, GetOrCreateEvent(GroupAndName("group_two", "foo")));
 
-  FtraceConfigId id = model.SetupConfig(config);
+  FtraceConfigId id = 17;
+  ASSERT_TRUE(model.SetupConfig(id, config));
   ASSERT_TRUE(model.ActivateConfig(id));
 
   const FtraceDataSourceConfig* ds_config = model.GetDataSourceConfig(id);
@@ -526,8 +533,8 @@ TEST_F(FtraceConfigMuxerTest, TurnFtraceOnOff) {
   EXPECT_CALL(ftrace,
               WriteToFile("/root/events/sched/sched_switch/enable", "1"));
 
-  FtraceConfigId id = model.SetupConfig(config);
-  ASSERT_TRUE(id);
+  FtraceConfigId id = 23;
+  ASSERT_TRUE(model.SetupConfig(id, config));
   ASSERT_TRUE(model.ActivateConfig(id));
 
   const FtraceDataSourceConfig* ds_config = model.GetDataSourceConfig(id);
@@ -563,8 +570,7 @@ TEST_F(FtraceConfigMuxerTest, FtraceIsAlreadyOn) {
   // If someone is using ftrace already don't stomp on what they are doing.
   EXPECT_CALL(ftrace, ReadOneCharFromFile("/root/tracing_on"))
       .WillOnce(Return('1'));
-  FtraceConfigId id = model.SetupConfig(config);
-  ASSERT_FALSE(id);
+  ASSERT_FALSE(model.SetupConfig(/* id= */ 29, config));
 }
 
 TEST_F(FtraceConfigMuxerTest, Atrace) {
@@ -583,8 +589,8 @@ TEST_F(FtraceConfigMuxerTest, Atrace) {
                                 _))
       .WillOnce(Return(true));
 
-  FtraceConfigId id = model.SetupConfig(config);
-  ASSERT_TRUE(id);
+  FtraceConfigId id = 97;
+  ASSERT_TRUE(model.SetupConfig(id, config));
 
   // "ftrace" group events are always enabled, and therefore the "print" event
   // will show up in the per data source event filter (as we want to record it),
@@ -629,8 +635,8 @@ TEST_F(FtraceConfigMuxerTest, AtraceTwoApps) {
           _))
       .WillOnce(Return(true));
 
-  FtraceConfigId id = model.SetupConfig(config);
-  ASSERT_TRUE(id);
+  FtraceConfigId id = 73;
+  ASSERT_TRUE(model.SetupConfig(id, config));
 
   const FtraceDataSourceConfig* ds_config = model.GetDataSourceConfig(id);
   ASSERT_TRUE(ds_config);
@@ -668,8 +674,8 @@ TEST_F(FtraceConfigMuxerTest, AtraceMultipleConfigs) {
                                                   "-a", "app_a"}),
                                 _))
       .WillOnce(Return(true));
-  FtraceConfigId id_a = model.SetupConfig(config_a);
-  ASSERT_TRUE(id_a);
+  FtraceConfigId id_a = 37;
+  ASSERT_TRUE(model.SetupConfig(id_a, config_a));
 
   EXPECT_CALL(
       atrace,
@@ -677,8 +683,8 @@ TEST_F(FtraceConfigMuxerTest, AtraceMultipleConfigs) {
                                   "cat_a", "cat_b", "-a", "app_a,app_b"}),
                 _))
       .WillOnce(Return(true));
-  FtraceConfigId id_b = model.SetupConfig(config_b);
-  ASSERT_TRUE(id_b);
+  FtraceConfigId id_b = 73;
+  ASSERT_TRUE(model.SetupConfig(id_b, config_b));
 
   EXPECT_CALL(atrace,
               RunAtrace(ElementsAreArray({"atrace", "--async_start",
@@ -686,8 +692,8 @@ TEST_F(FtraceConfigMuxerTest, AtraceMultipleConfigs) {
                                           "cat_c", "-a", "app_a,app_b,app_c"}),
                         _))
       .WillOnce(Return(true));
-  FtraceConfigId id_c = model.SetupConfig(config_c);
-  ASSERT_TRUE(id_c);
+  FtraceConfigId id_c = 101;
+  ASSERT_TRUE(model.SetupConfig(id_c, config_c));
 
   EXPECT_CALL(
       atrace,
@@ -740,8 +746,8 @@ TEST_F(FtraceConfigMuxerTest, AtraceFailedConfig) {
                                   "cat_1", "cat_2", "-a", "app_1,app_2"}),
                 _))
       .WillOnce(Return(true));
-  FtraceConfigId id_a = model.SetupConfig(config_a);
-  ASSERT_TRUE(id_a);
+  FtraceConfigId id_a = 41;
+  ASSERT_TRUE(model.SetupConfig(id_a, config_a));
 
   EXPECT_CALL(atrace, RunAtrace(ElementsAreArray({"atrace", "--async_start",
                                                   "--only_userspace", "cat_1",
@@ -749,8 +755,8 @@ TEST_F(FtraceConfigMuxerTest, AtraceFailedConfig) {
                                                   "app_1,app_2,app_fail"}),
                                 _))
       .WillOnce(Return(false));
-  FtraceConfigId id_b = model.SetupConfig(config_b);
-  ASSERT_TRUE(id_b);
+  FtraceConfigId id_b = 43;
+  ASSERT_TRUE(model.SetupConfig(id_b, config_b));
 
   EXPECT_CALL(atrace,
               RunAtrace(ElementsAreArray({"atrace", "--async_start",
@@ -758,8 +764,8 @@ TEST_F(FtraceConfigMuxerTest, AtraceFailedConfig) {
                                           "cat_3", "-a", "app_1,app_2,app_3"}),
                         _))
       .WillOnce(Return(true));
-  FtraceConfigId id_c = model.SetupConfig(config_c);
-  ASSERT_TRUE(id_c);
+  FtraceConfigId id_c = 42;
+  ASSERT_TRUE(model.SetupConfig(id_c, config_c));
 
   EXPECT_CALL(
       atrace,
@@ -800,11 +806,11 @@ TEST_F(FtraceConfigMuxerTest, AtraceDuplicateConfigs) {
                                                   "-a", "app_1"}),
                                 _))
       .WillOnce(Return(true));
-  FtraceConfigId id_a = model.SetupConfig(config_a);
-  ASSERT_TRUE(id_a);
+  FtraceConfigId id_a = 41;
+  ASSERT_TRUE(model.SetupConfig(id_a, config_a));
 
-  FtraceConfigId id_b = model.SetupConfig(config_b);
-  ASSERT_TRUE(id_b);
+  FtraceConfigId id_b = 43;
+  ASSERT_TRUE(model.SetupConfig(id_b, config_b));
 
   ASSERT_TRUE(model.RemoveConfig(id_a));
 
@@ -832,26 +838,26 @@ TEST_F(FtraceConfigMuxerTest, AtraceAndFtraceConfigs) {
 
   FtraceConfigMuxer model(&ftrace, table_.get(), GetSyscallTable(), {});
 
-  FtraceConfigId id_a = model.SetupConfig(config_a);
-  ASSERT_TRUE(id_a);
+  FtraceConfigId id_a = 37;
+  ASSERT_TRUE(model.SetupConfig(id_a, config_a));
 
   EXPECT_CALL(atrace, RunAtrace(ElementsAreArray({"atrace", "--async_start",
                                                   "--only_userspace", "b"}),
                                 _))
       .WillOnce(Return(true));
-  FtraceConfigId id_b = model.SetupConfig(config_b);
-  ASSERT_TRUE(id_b);
+  FtraceConfigId id_b = 73;
+  ASSERT_TRUE(model.SetupConfig(id_b, config_b));
 
-  FtraceConfigId id_c = model.SetupConfig(config_c);
-  ASSERT_TRUE(id_c);
+  FtraceConfigId id_c = 23;
+  ASSERT_TRUE(model.SetupConfig(id_c, config_c));
 
   EXPECT_CALL(atrace,
               RunAtrace(ElementsAreArray({"atrace", "--async_start",
                                           "--only_userspace", "b", "d"}),
                         _))
       .WillOnce(Return(true));
-  FtraceConfigId id_d = model.SetupConfig(config_d);
-  ASSERT_TRUE(id_d);
+  FtraceConfigId id_d = 17;
+  ASSERT_TRUE(model.SetupConfig(id_d, config_d));
 
   EXPECT_CALL(atrace, RunAtrace(ElementsAreArray({"atrace", "--async_start",
                                                   "--only_userspace", "b"}),
@@ -896,8 +902,8 @@ TEST_F(FtraceConfigMuxerTest, AtraceErrorsPropagated) {
       }));
 
   FtraceSetupErrors errors{};
-  FtraceConfigId id_a = model.SetupConfig(config, &errors);
-  ASSERT_TRUE(id_a);
+  FtraceConfigId id_a = 29;
+  ASSERT_TRUE(model.SetupConfig(id_a, config, &errors));
   EXPECT_EQ(errors.atrace_errors, "foo\nbar\n");
 }
 
@@ -1008,8 +1014,8 @@ TEST_F(FtraceConfigMuxerTest, FallbackOnSetEvent) {
       .WillOnce(Return(false));
   EXPECT_CALL(ftrace, AppendToFile("/root/set_event", "cgroup:cgroup_mkdir"))
       .WillOnce(Return(true));
-  FtraceConfigId id = model.SetupConfig(config);
-  ASSERT_TRUE(id);
+  FtraceConfigId id = 7;
+  ASSERT_TRUE(model.SetupConfig(id, config));
   ASSERT_TRUE(model.ActivateConfig(id));
 
   const FtraceDataSourceConfig* ds_config = model.GetDataSourceConfig(id);
@@ -1059,8 +1065,8 @@ TEST_F(FtraceConfigMuxerTest, CompactSchedConfig) {
   FtraceConfig config_disabled = CreateFtraceConfig({"sched/sched_switch"});
 
   {
-    FtraceConfigId id = model.SetupConfig(config_enabled);
-    ASSERT_TRUE(id);
+    FtraceConfigId id = 5;
+    ASSERT_TRUE(model.SetupConfig(id, config_enabled));
     const FtraceDataSourceConfig* ds_config = model.GetDataSourceConfig(id);
     ASSERT_TRUE(ds_config);
     EXPECT_THAT(ds_config->event_filter.GetEnabledEvents(),
@@ -1068,8 +1074,8 @@ TEST_F(FtraceConfigMuxerTest, CompactSchedConfig) {
     EXPECT_TRUE(ds_config->compact_sched.enabled);
   }
   {
-    FtraceConfigId id = model.SetupConfig(config_disabled);
-    ASSERT_TRUE(id);
+    FtraceConfigId id = 7;
+    ASSERT_TRUE(model.SetupConfig(id, config_disabled));
     const FtraceDataSourceConfig* ds_config = model.GetDataSourceConfig(id);
     ASSERT_TRUE(ds_config);
     EXPECT_THAT(ds_config->event_filter.GetEnabledEvents(),
@@ -1086,8 +1092,8 @@ TEST_F(FtraceConfigMuxerTest, CompactSchedConfigWithInvalidFormat) {
   FtraceConfig config = CreateFtraceConfig({"sched/sched_switch"});
   config.mutable_compact_sched()->set_enabled(true);
 
-  FtraceConfigId id = model.SetupConfig(config);
-  ASSERT_TRUE(id);
+  FtraceConfigId id = 101;
+  ASSERT_TRUE(model.SetupConfig(id, config));
 
   // The translation table says that the scheduling events' format didn't match
   // compile-time assumptions, so we won't enable compact events even if
@@ -1125,8 +1131,8 @@ print fmt: "unused")"));
   config_with_disable.set_disable_generic_events(true);
 
   {
-    FtraceConfigId id = model.SetupConfig(config_default);
-    ASSERT_TRUE(id);
+    FtraceConfigId id = 123;
+    ASSERT_TRUE(model.SetupConfig(id, config_default));
     const FtraceDataSourceConfig* ds_config = model.GetDataSourceConfig(id);
     ASSERT_TRUE(ds_config);
     // Both events enabled for the data source by default.
@@ -1135,8 +1141,8 @@ print fmt: "unused")"));
         UnorderedElementsAre(kFakeSchedSwitchEventId, kFtraceGenericEventId));
   }
   {
-    FtraceConfigId id = model.SetupConfig(config_with_disable);
-    ASSERT_TRUE(id);
+    FtraceConfigId id = 17239;
+    ASSERT_TRUE(model.SetupConfig(id, config_with_disable));
     const FtraceDataSourceConfig* ds_config = model.GetDataSourceConfig(id);
     ASSERT_TRUE(ds_config);
     // Only the statically known event is enabled.
@@ -1171,7 +1177,8 @@ TEST_F(FtraceConfigMuxerTest, Funcgraph) {
       .WillOnce(Return(true));
   EXPECT_CALL(ftrace, WriteToFile("/root/current_tracer", "function_graph"))
       .WillOnce(Return(true));
-  FtraceConfigId id = model.SetupConfig(config);
+  FtraceConfigId id = 321;
+  ASSERT_TRUE(model.SetupConfig(id, config));
   ASSERT_TRUE(testing::Mock::VerifyAndClearExpectations(&ftrace));
   // Toggle config on and off, tracer won't be reset yet:
   ASSERT_TRUE(model.ActivateConfig(id));
