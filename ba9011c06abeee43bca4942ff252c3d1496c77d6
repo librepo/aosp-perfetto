@@ -22,6 +22,30 @@
       },
       "revId": "ba9011c06abeee43bca4942ff252c3d1496c77d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c2b32a_fcaec7db",
+        "filename": "src/traced/probes/ftrace/ftrace_print_filter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-24T15:10:58Z",
+      "side": 1,
+      "message": "Thanks!\n\nI tried it and it looks a little bit shorter.\n\nThere doesn\u0027t seem to be a significant difference in microbenchmarks one way on another.\n\nI decided to keep the integer check for the pid. If we find a non integer character, we immediately know the rule doesn\u0027t match.\n\nPTAL, thanks!",
+      "parentUuid": "cac5edf9_9dc22e23",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "ba9011c06abeee43bca4942ff252c3d1496c77d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
