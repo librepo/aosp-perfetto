@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "32620bd0_077c1e0e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-24T17:30:25Z",
+      "side": 1,
+      "message": "scheduling",
+      "range": {
+        "startLine": 12,
+        "startChar": 26,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "39cd7ec1_2e98c699",
@@ -14,6 +37,167 @@
       "writtenOn": "2023-01-24T17:23:39Z",
       "side": 1,
       "message": "Thanks! Maybe Primiano has some comments on the naming or the directory used by this, but it doesn\u0027t end up in the sdk amalgamated build, so that\u0027s fine by me.",
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8315fa4_f672582c",
+        "filename": "include/perfetto/ext/base/threading/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-24T17:30:25Z",
+      "side": 1,
+      "message": "nit: 2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b54bcf4_2a482b03",
+        "filename": "include/perfetto/ext/base/threading/thread_pool.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-24T17:30:25Z",
+      "side": 1,
+      "message": "not used",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0a6b52_8a43ded7",
+        "filename": "include/perfetto/ext/base/threading/thread_pool.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-24T17:30:25Z",
+      "side": 1,
+      "message": "s/runners/threads/",
+      "range": {
+        "startLine": 68,
+        "startChar": 24,
+        "endLine": 68,
+        "endChar": 42
+      },
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6463de3_88f0993e",
+        "filename": "include/perfetto/ext/base/threading/thread_pool.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-24T17:30:25Z",
+      "side": 1,
+      "message": "why this is a deque? frankly given the granularity/sporadicity this could be just a std::list. it emits way less code.",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 12
+      },
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19655fd4_c741c4a8",
+        "filename": "include/perfetto/ext/base/threading/thread_pool.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-24T17:30:25Z",
+      "side": 1,
+      "message": "threads_ ?",
+      "range": {
+        "startLine": 72,
+        "startChar": 32,
+        "endLine": 72,
+        "endChar": 40
+      },
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f11ff69e_8a8fd507",
+        "filename": "include/perfetto/ext/base/threading/thread_pool.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-24T17:30:25Z",
+      "side": 1,
+      "message": "imho the impl gets a bit nicer if you do something like\n\nstruct Worker {\n  TTR task_runner_;\n  bool busy \u003d false;\n};\n\nunique_ptr\u003cWorker[]\u003e workers_;\nsize_t num_workers_;",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 2
+      },
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d47f0b45_f62398a7",
+        "filename": "src/base/threading/thread_pool.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-24T17:30:25Z",
+      "side": 1,
+      "message": "2023",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
       "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
