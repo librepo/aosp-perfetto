@@ -20,11 +20,15 @@
 
 #include "perfetto/public/abi/data_source_abi.h"
 #include "perfetto/public/abi/pb_decoder_abi.h"
+#include "perfetto/public/abi/track_event_abi.h"
 #include "perfetto/public/data_source.h"
 #include "perfetto/public/producer.h"
 #include "perfetto/public/protos/trace/test_event.pzc.h"
 #include "perfetto/public/protos/trace/trace.pzc.h"
 #include "perfetto/public/protos/trace/trace_packet.pzc.h"
+#include "perfetto/public/te_category_macros.h"
+#include "perfetto/public/te_macros.h"
+#include "perfetto/public/track_event.h"
 
 #include "test/gtest_and_gmock.h"
 
@@ -35,12 +39,14 @@
 
 namespace {
 
+using ::perfetto::shlib::test_utils::AllFieldsWithId;
 using ::perfetto::shlib::test_utils::FieldView;
 using ::perfetto::shlib::test_utils::IdFieldView;
 using ::perfetto::shlib::test_utils::MsgField;
 using ::perfetto::shlib::test_utils::PbField;
 using ::perfetto::shlib::test_utils::StringField;
 using ::perfetto::shlib::test_utils::TracingSession;
+using ::perfetto::shlib::test_utils::VarIntField;
 using ::testing::_;
 using ::testing::DoAll;
 using ::testing::ElementsAre;
@@ -48,6 +54,7 @@ using ::testing::InSequence;
 using ::testing::NiceMock;
 using ::testing::Return;
 using ::testing::SaveArg;
+using ::testing::UnorderedElementsAre;
 
 constexpr char kDataSourceName1[] = "dev.perfetto.example_data_source";
 struct PerfettoDs data_source_1 = PERFETTO_DS_INIT();
@@ -55,6 +62,10 @@ struct PerfettoDs data_source_1 = PERFETTO_DS_INIT();
 constexpr char kDataSourceName2[] = "dev.perfetto.example_data_source2";
 struct PerfettoDs data_source_2 = PERFETTO_DS_INIT();
 void* const kDataSource2UserArg = reinterpret_cast<void*>(0x555);
+
+#define TEST_CATEGORIES(C, G) \
+  C(cat1, "cat1", "") C(cat2, "cat2", "") C(cat3, "cat3", "")
+PERFETTO_TE_CATEGORIES_DEFINE(TEST_CATEGORIES)
 
 class MockDs2Callbacks : testing::Mock {
  public:
@@ -446,5 +457,137 @@ TEST_F(SharedLibDataSourceTest, IncrementalState) {
       TracingSession::Builder().set_data_source_name(kDataSourceName1).Build();
   PERFETTO_DS_TRACE(data_source_1, ctx) {}
 }
+
+class SharedLibTrackEventTest : public testing::Test {
+ protected:
+  void SetUp() override {
+    struct PerfettoProducerInitArgs args = {0};
+    args.backends = PERFETTO_BACKEND_IN_PROCESS;
+    PerfettoProducerInit(args);
+    PerfettoTeInit();
+    PERFETTO_TE_REGISTER_CATEGORIES(TEST_CATEGORIES);
+  }
+
+  void TearDown() override {
+    PERFETTO_TE_UNREGISTER_CATEGORIES(TEST_CATEGORIES);
+    perfetto::shlib::ResetForTesting();
+  }
+};
+
+TEST_F(SharedLibTrackEventTest, TrackEventFastpathOtherDsCatDisabled) {
+  TracingSession tracing_session =
+      TracingSession::Builder()
+          .set_data_source_name("other_nonexisting_datasource")
+          .Build();
+  EXPECT_FALSE(std::atomic_load(cat1.enabled));
+  EXPECT_FALSE(std::atomic_load(cat2.enabled));
+  EXPECT_FALSE(std::atomic_load(cat3.enabled));
+}
+
+TEST_F(SharedLibTrackEventTest, TrackEventFastpathEmptyConfigEnableAllCats) {
+  ASSERT_FALSE(std::atomic_load(cat1.enabled));
+  ASSERT_FALSE(std::atomic_load(cat2.enabled));
+  ASSERT_FALSE(std::atomic_load(cat3.enabled));
+
+  TracingSession tracing_session =
+      TracingSession::Builder().set_data_source_name("track_event").Build();
+
+  EXPECT_TRUE(std::atomic_load(cat1.enabled));
+  EXPECT_TRUE(std::atomic_load(cat2.enabled));
+  EXPECT_TRUE(std::atomic_load(cat3.enabled));
+}
+
+TEST_F(SharedLibTrackEventTest, TrackEventFastpathOneCatEnabled) {
+  ASSERT_FALSE(std::atomic_load(cat1.enabled));
+  ASSERT_FALSE(std::atomic_load(cat2.enabled));
+  ASSERT_FALSE(std::atomic_load(cat3.enabled));
+
+  TracingSession tracing_session = TracingSession::Builder()
+                                       .set_data_source_name("track_event")
+                                       .add_enabled_category("cat1")
+                                       .add_disabled_category("*")
+                                       .Build();
+
+  EXPECT_TRUE(std::atomic_load(cat1.enabled));
+  EXPECT_FALSE(std::atomic_load(cat2.enabled));
+  EXPECT_FALSE(std::atomic_load(cat3.enabled));
+}
+
+enum class TrackEventSerializationType {
+  kHighLevel,
+  kLowLevel,
+};
+
+class SharedLibTrackEventSerializationTest
+    : public SharedLibTrackEventTest,
+      public testing::WithParamInterface<TrackEventSerializationType> {};
+
+TEST_P(SharedLibTrackEventSerializationTest, TrackEventInstantSerialization) {
+  ASSERT_FALSE(std::atomic_load(cat1.enabled));
+
+  TracingSession tracing_session =
+      TracingSession::Builder().set_data_source_name("track_event").Build();
+
+  if (GetParam() == TrackEventSerializationType::kHighLevel) {
+    PERFETTO_TE(cat1, PERFETTO_TE_INSTANT("event"));
+  } else {
+    PERFETTO_TE(cat1, PERFETTO_TE_INSTANT("event"), PERFETTO_TE_FORCE_LL());
+  }
+  PERFETTO_TE(cat1, PERFETTO_TE_INSTANT(""));
+
+  tracing_session.StopBlocking();
+  std::vector<uint8_t> data = tracing_session.ReadBlocking();
+  bool found = false;
+  for (struct PerfettoPbDecoderField trace_field : FieldView(data)) {
+    ASSERT_THAT(trace_field, PbField(perfetto_protos_Trace_packet_field_number,
+                                     MsgField(_)));
+    IdFieldView track_event(
+        trace_field, perfetto_protos_TracePacket_track_event_field_number);
+    if (track_event.size() == 0) {
+      continue;
+    }
+    found = true;
+    ASSERT_THAT(track_event,
+                ElementsAre(AllFieldsWithId(
+                    perfetto_protos_TrackEvent_type_field_number,
+                    ElementsAre(VarIntField(
+                        perfetto_protos_TrackEvent_TYPE_INSTANT)))));
+    IdFieldView name_iid_fields(
+        track_event.front(), perfetto_protos_TrackEvent_name_iid_field_number);
+    ASSERT_THAT(name_iid_fields, ElementsAre(VarIntField(_)));
+    uint64_t name_iid = name_iid_fields.front().value.integer64;
+    EXPECT_THAT(trace_field,
+                AllFieldsWithId(
+                    perfetto_protos_TracePacket_interned_data_field_number,
+                    ElementsAre(AllFieldsWithId(
+                        perfetto_protos_InternedData_event_names_field_number,
+                        ElementsAre(MsgField(UnorderedElementsAre(
+                            PbField(perfetto_protos_EventName_iid_field_number,
+                                    VarIntField(name_iid)),
+                            PbField(perfetto_protos_EventName_name_field_number,
+                                    StringField("event")))))))));
+  }
+  EXPECT_TRUE(found);
+}
+
+struct SerializationTypeAsString {
+  std::string operator()(
+      const ::testing::TestParamInfo<TrackEventSerializationType>& info) const {
+    switch (info.param) {
+      case TrackEventSerializationType::kHighLevel:
+        return "HighLevel";
+      case TrackEventSerializationType::kLowLevel:
+        return "LowLevel";
+    }
+    return "";
+  }
+};
+
+INSTANTIATE_TEST_SUITE_P(
+    SharedLibTrackEventSerializationTest,
+    SharedLibTrackEventSerializationTest,
+    testing::Values(TrackEventSerializationType::kHighLevel,
+                    TrackEventSerializationType::kLowLevel),
+    SerializationTypeAsString());
 
 }  // namespace
