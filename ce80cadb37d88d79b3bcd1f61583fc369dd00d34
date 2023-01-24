@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f67019b4_b76b3848",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-24T19:33:42Z",
+      "side": 1,
+      "message": "Very sorry for not responding earlier, I lost track of the patch.\n\nLatest patchset LGTM. But please update the description as it still talks about \"events/enable\". Feel free to submit after addressing the remaining nits.",
+      "revId": "ce80cadb37d88d79b3bcd1f61583fc369dd00d34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41540a34_7cf20d3e",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-24T19:33:42Z",
+      "side": 1,
+      "message": "nit: format string looks a little bit off",
+      "range": {
+        "startLine": 596,
+        "startChar": 53,
+        "endLine": 596,
+        "endChar": 69
+      },
+      "revId": "ce80cadb37d88d79b3bcd1f61583fc369dd00d34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f58053_83a36535",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-24T19:33:42Z",
+      "side": 1,
+      "message": "nit: linebreak",
+      "range": {
+        "startLine": 617,
+        "startChar": 0,
+        "endLine": 619,
+        "endChar": 42
+      },
+      "revId": "ce80cadb37d88d79b3bcd1f61583fc369dd00d34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
