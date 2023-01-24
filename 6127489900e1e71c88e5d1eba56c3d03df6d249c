@@ -41,6 +41,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "941c6767_966bbed9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2023-01-24T14:41:44Z",
+      "side": 1,
+      "message": "I hope you\u0027ll cp these size reduction changes to tm-mainline-prod once they\u0027re merged.",
+      "revId": "6127489900e1e71c88e5d1eba56c3d03df6d249c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65a393e5_dde583d9",
