@@ -532,6 +532,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db2e9b2_f227a1ad",
+        "filename": "src/trace_processor/stdlib/common/functions.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-24T10:17:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "180a7509_ff30e3e8",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "650f714be78272ff148f48b54f2b079ebe0d86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4027ed05_f33e767e",
