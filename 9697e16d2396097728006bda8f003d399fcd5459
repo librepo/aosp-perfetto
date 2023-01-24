@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "482ce74c_622658f2",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-24T12:00:47Z",
+      "side": 1,
+      "message": "nit: don\u0027t need this import I believe. And it\u0027d be really odd for the muxer to depend on the controller as the earlier is a field of the latter.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "9697e16d2396097728006bda8f003d399fcd5459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
