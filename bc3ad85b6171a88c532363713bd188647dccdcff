@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39cd7ec1_2e98c699",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-24T17:23:39Z",
+      "side": 1,
+      "message": "Thanks! Maybe Primiano has some comments on the naming or the directory used by this, but it doesn\u0027t end up in the sdk amalgamated build, so that\u0027s fine by me.",
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8293fbed_1223f3cc",
+        "filename": "src/base/threading/thread_pool_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-24T17:23:39Z",
+      "side": 1,
+      "message": "Do we want to test sequential queuing (like the name suggests)? In that case I think we should do something like:\n\n```\nsecond.wait.Notify();\nfirst.wait.Notify();\nfirst.notify.Wait();\nASSERT_FALSE(second.done);\nASSERT_TRUE(first.done);\nsecond.notify.Wait();\nASSERT_TRUE(second.done);\n```\n\nOr maybe I just misunderstood what we\u0027re testing",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
