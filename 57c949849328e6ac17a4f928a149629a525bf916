@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a19f21b0_f1fd5735",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1984135
+      },
+      "writtenOn": "2023-01-24T20:08:42Z",
+      "side": 1,
+      "message": "This regex could be updated to allow any number of characters before a space... but it also seems useful to not allow accidentally parsing a very long corrupted line. Any preference to allow any number of characters?",
+      "revId": "57c949849328e6ac17a4f928a149629a525bf916",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
