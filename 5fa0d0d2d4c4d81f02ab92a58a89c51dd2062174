@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d00ea9f2_ccdfe51e",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-01-24T03:23:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "180c8266_950d23f2",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 37
+      },
+      "revId": "5fa0d0d2d4c4d81f02ab92a58a89c51dd2062174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b67af47_5d824756",
@@ -73,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "edf603e1_c1241ce0",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-01-24T03:23:24Z",
+      "side": 1,
+      "message": "But the runnable_dur_ns is only using \u0027R\u0027?\nhttps://source.corp.google.com/android/external/perfetto/src/trace_processor/metrics/sql/android/android_startup.sql?q\u003drunnable_dur_ns%20f:android_startup",
+      "parentUuid": "3e29bab3_a20ad62f",
+      "range": {
+        "startLine": 364,
+        "startChar": 51,
+        "endLine": 364,
+        "endChar": 69
+      },
+      "revId": "5fa0d0d2d4c4d81f02ab92a58a89c51dd2062174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e02efdbf_2546c0a3",
         "filename": "src/trace_processor/metrics/sql/android/startup/mcycles_per_launch.sql",
         "patchSetId": 6
@@ -84,6 +132,30 @@
       "writtenOn": "2023-01-17T23:21:29Z",
       "side": 1,
       "message": "typo: lauch -\u003e launch",
+      "range": {
+        "startLine": 132,
+        "startChar": 11,
+        "endLine": 132,
+        "endChar": 16
+      },
+      "revId": "5fa0d0d2d4c4d81f02ab92a58a89c51dd2062174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d0c952_b2399c02",
+        "filename": "src/trace_processor/metrics/sql/android/startup/mcycles_per_launch.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-01-24T03:23:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e02efdbf_2546c0a3",
       "range": {
         "startLine": 132,
         "startChar": 11,
@@ -107,6 +179,30 @@
       "writtenOn": "2023-01-17T23:21:29Z",
       "side": 1,
       "message": "Can you explain more about the comparison with launch mcycles check? \n\nLike, above the threshold is .5, so we\u0027re saying that, during the launch in question, the active process had at least 50% as many cpu cycles as the launching process (in addition to the launching process spending excessive time in runnable state) -- am I understanding this correctly? \n\nInitially I think we\u0027d just discussed \"the most active process if the time spent in runnable is above a threshold\", without including comparing the number of cycles. I\u0027m not averse to this additional criteria but I\u0027m having trouble wrapping my head around it - did we add the comparison of the number of cycles to make sure that the active process actually was running during this time?",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 59
+      },
+      "revId": "5fa0d0d2d4c4d81f02ab92a58a89c51dd2062174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48867cf3_6efcb9ce",
+        "filename": "src/trace_processor/metrics/sql/android/startup/mcycles_per_launch.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-01-24T03:23:24Z",
+      "side": 1,
+      "message": "So sorry for the confusion. Yeah, .5 means the active process had at least 50% as many cpu cycles as the launching process. I was thinking I should add the check to make sure the most active process is significant enough to cause cpu contention.  If the time spent in runnable threshold alone is enough, let\u0027s remove  then.",
+      "parentUuid": "0cead4e2_a413451a",
       "range": {
         "startLine": 130,
         "startChar": 2,
