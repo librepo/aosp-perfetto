@@ -349,6 +349,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d595c06_a92d9159",
+        "filename": "include/perfetto/ext/base/threading/thread_pool.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-24T18:28:32Z",
+      "side": 1,
+      "message": "then you should use a std::bitset and just assume you\u0027ll never have more than 1024 threads ;) (just saturate at 1024 if you do)\nreally to me it\u0027s not a big deal perf-wise (But I trust you), but vector and deque spew a shitton of binary size, for things we don\u0027t really need much here IMHO",
+      "parentUuid": "b79128d2_730cf603",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 2
+      },
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d47f0b45_f62398a7",
         "filename": "src/base/threading/thread_pool.cc",
         "patchSetId": 3
