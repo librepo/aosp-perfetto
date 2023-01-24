@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cac5edf9_9dc22e23",
+        "filename": "src/traced/probes/ftrace/ftrace_print_filter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-24T12:30:23Z",
+      "side": 1,
+      "message": "I think this is correct, but could we condense it by using base::StringView and its methods? Or do the extra bounds checks add up on the microbenchmark?\n\nVery loosely, would something like this work? Don\u0027t care about asserting that pids are numeric tbh.\n```\n  base::StringView s(start, size);\n\n  size_t pipe_pos \u003d s.find(\u0027|\u0027, 0);\n  if (pipe_pos \u003d\u003d base::StringView::npos)\n    return false;\n  \n  if (s.substr(start, pipe_pos) !\u003d before_pid_part)\n    return false;\n\n  size_t pipe2_pos \u003d s.find(\u0027|\u0027, pipe_pos + 1);\n  if (pipe2_pos \u003d\u003d base::StringView::npos)\n    return false;\n\n  return PrefixMatches(...);\n```",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "ba9011c06abeee43bca4942ff252c3d1496c77d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
