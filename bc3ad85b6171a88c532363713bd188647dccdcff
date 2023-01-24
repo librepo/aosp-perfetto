@@ -373,6 +373,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69fdb562_a6590aca",
+        "filename": "include/perfetto/ext/base/threading/thread_pool.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-24T18:33:19Z",
+      "side": 1,
+      "message": "std::bitset doesn\u0027t really help: you still need to scan through the bits as there\u0027s no \"first bit set\" operation on bit_set. And trace_processor\u0027s BitVector ultimately is using a vector under the hood also.\n\nAgreed that deque spews a lot of code: vector on the other hand really shouldn\u0027t be *that* much code if you use the \"normal\" methods. I really feel the current impl is fine.",
+      "parentUuid": "4d595c06_a92d9159",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 2
+      },
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d47f0b45_f62398a7",
         "filename": "src/base/threading/thread_pool.cc",
         "patchSetId": 3
