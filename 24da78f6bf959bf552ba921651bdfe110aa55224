@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4694794e_c6a1dd2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-24T20:07:28Z",
+      "side": 1,
+      "message": "LG with final comments",
+      "revId": "24da78f6bf959bf552ba921651bdfe110aa55224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "073d21b0_0541de37",
+        "filename": "include/perfetto/ext/base/threading/thread_pool.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-24T20:07:28Z",
+      "side": 1,
+      "message": "unnecessary now",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 47
+      },
+      "revId": "24da78f6bf959bf552ba921651bdfe110aa55224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae6c5daf_f5518013",
+        "filename": "src/base/threading/thread_pool.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-24T20:07:28Z",
+      "side": 1,
+      "message": "note that you don\u0027t need to do this within the mutex, it\u0027s actually causing double locking % pthreads (See https://en.cppreference.com/w/cpp/thread/condition_variable/notify_one)\n\nI think this should be\n\n```\n{\n  mutex\n  emplace\n  if (count \u003d\u003d 0)\n    return \n}\ncv.notify_one();\n ```",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 32
+      },
+      "revId": "24da78f6bf959bf552ba921651bdfe110aa55224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d408dd6_8a18a24d",
+        "filename": "src/base/threading/thread_pool.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-24T20:07:28Z",
+      "side": 1,
+      "message": "```\nstd::move(fn)();   // the move is really mostly sugar coating until c++20, not 100% needed. \nfn \u003d null;  // This you really need\n```\n\notherwise you will retain the bind state of the function until the next task (Which might not happen for a while)\n\nAlternatively, move the std::function within the loop (Before the mutex), and you won\u0027t need any of this.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 6
+      },
+      "revId": "24da78f6bf959bf552ba921651bdfe110aa55224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "186be485_5cb634fe",
+        "filename": "src/base/threading/thread_pool_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-24T20:07:28Z",
+      "side": 1,
+      "message": "I\u0027d honestly just have an extra test which does some more e2e coverage like:\nstart a pool of size 128, Post the same task 1024 times. Let the task just increment an atomic variable. CHeck that the atomic variable is 1024 at the end 😊",
+      "range": {
+        "startLine": 32,
+        "startChar": 41,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "revId": "24da78f6bf959bf552ba921651bdfe110aa55224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "261595d1_b1db10dd",
+        "filename": "src/base/threading/thread_pool_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-24T20:07:28Z",
+      "side": 1,
+      "message": "thread_Started is misleading, IMHO \"task_started\"",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 25
+      },
+      "revId": "24da78f6bf959bf552ba921651bdfe110aa55224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
