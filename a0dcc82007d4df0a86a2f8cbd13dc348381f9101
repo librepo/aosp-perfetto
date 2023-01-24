@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f67db3a_92c58cdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-24T15:06:58Z",
+      "side": 1,
+      "message": "LGTM % one thing",
+      "revId": "a0dcc82007d4df0a86a2f8cbd13dc348381f9101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55685d5d_3770d128",
+        "filename": "test/trace_processor/android/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-24T15:06:58Z",
+      "side": 1,
+      "message": "I would indent these to match query/out parameters.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "a0dcc82007d4df0a86a2f8cbd13dc348381f9101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
