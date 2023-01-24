@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5a286bdf_3b997abc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-24T17:47:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32620bd0_077c1e0e",
+      "range": {
+        "startLine": 12,
+        "startChar": 26,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "39cd7ec1_2e98c699",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e83246b_08e8846a",
+        "filename": "include/perfetto/ext/base/threading/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-24T17:47:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8315fa4_f672582c",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b54bcf4_2a482b03",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-01-24T17:30:25Z",
       "side": 1,
       "message": "not used",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd9e73d_3a79bad4",
+        "filename": "include/perfetto/ext/base/threading/thread_pool.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-24T17:47:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b54bcf4_2a482b03",
       "range": {
         "startLine": 23,
         "startChar": 10,
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ac5006_4322dc64",
+        "filename": "include/perfetto/ext/base/threading/thread_pool.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-24T17:47:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da0a6b52_8a43ded7",
+      "range": {
+        "startLine": 68,
+        "startChar": 24,
+        "endLine": 68,
+        "endChar": 42
+      },
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6463de3_88f0993e",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-01-24T17:30:25Z",
       "side": 1,
       "message": "why this is a deque? frankly given the granularity/sporadicity this could be just a std::list. it emits way less code.",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 12
+      },
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d928203_362b934c",
+        "filename": "include/perfetto/ext/base/threading/thread_pool.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-24T17:47:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6463de3_88f0993e",
       "range": {
         "startLine": 69,
         "startChar": 7,
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5269c402_b23e61cf",
+        "filename": "include/perfetto/ext/base/threading/thread_pool.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-24T17:47:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19655fd4_c741c4a8",
+      "range": {
+        "startLine": 72,
+        "startChar": 32,
+        "endLine": 72,
+        "endChar": 40
+      },
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f11ff69e_8a8fd507",
@@ -169,6 +313,30 @@
       "writtenOn": "2023-01-24T17:30:25Z",
       "side": 1,
       "message": "imho the impl gets a bit nicer if you do something like\n\nstruct Worker {\n  TTR task_runner_;\n  bool busy \u003d false;\n};\n\nunique_ptr\u003cWorker[]\u003e workers_;\nsize_t num_workers_;",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 2
+      },
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b79128d2_730cf603",
+        "filename": "include/perfetto/ext/base/threading/thread_pool.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-24T17:47:49Z",
+      "side": 1,
+      "message": "My first impl was *exactly* this but then in the heavily contended case, you are constantly scanning ~100 elements. Yes it\u0027s 100 and that\u0027s not a lot but given that the current impl is not *that* much worse than this, I think avoiding the scan is worth it.",
+      "parentUuid": "f11ff69e_8a8fd507",
       "range": {
         "startLine": 73,
         "startChar": 0,
@@ -215,6 +383,30 @@
       "writtenOn": "2023-01-24T17:23:39Z",
       "side": 1,
       "message": "Do we want to test sequential queuing (like the name suggests)? In that case I think we should do something like:\n\n```\nsecond.wait.Notify();\nfirst.wait.Notify();\nfirst.notify.Wait();\nASSERT_FALSE(second.done);\nASSERT_TRUE(first.done);\nsecond.notify.Wait();\nASSERT_TRUE(second.done);\n```\n\nOr maybe I just misunderstood what we\u0027re testing",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "bc3ad85b6171a88c532363713bd188647dccdcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c223378_7cad604b",
+        "filename": "src/base/threading/thread_pool_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-24T17:47:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8293fbed_1223f3cc",
       "range": {
         "startLine": 49,
         "startChar": 0,
