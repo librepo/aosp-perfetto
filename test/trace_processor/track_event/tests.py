@@ -23,7 +23,54 @@ class TrackEvent(TestSuite):
 
   def test_track_event_same_tids_threads(self):
     return DiffTestBlueprint(
-        trace=Path('track_event_same_tids.textproto'),
+        trace=TextProto(r"""
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 0
+  incremental_state_cleared: true
+  track_descriptor {
+    uuid: 1
+    thread {
+      pid: 5
+      tid: 1
+      thread_name: "t1"
+    }
+  }
+}
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 0
+  track_descriptor {
+    uuid: 2
+    thread {
+      pid: 10
+      tid: 1
+      thread_name: "t2"
+    }
+  }
+}
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 1000
+  track_event {
+    track_uuid: 1
+    categories: "cat"
+    name: "name1"
+    type: 3
+  }
+}
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 2000
+  track_event {
+    track_uuid: 2
+    categories: "cat"
+    name: "name2"
+    type: 3
+  }
+}
+
+        """),
         query="""
         SELECT tid, pid, process.name AS pname, thread.name AS tname
         FROM thread
@@ -41,7 +88,54 @@ class TrackEvent(TestSuite):
 
   def test_track_event_same_tids_slices(self):
     return DiffTestBlueprint(
-        trace=Path('track_event_same_tids.textproto'),
+        trace=TextProto(r"""
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 0
+  incremental_state_cleared: true
+  track_descriptor {
+    uuid: 1
+    thread {
+      pid: 5
+      tid: 1
+      thread_name: "t1"
+    }
+  }
+}
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 0
+  track_descriptor {
+    uuid: 2
+    thread {
+      pid: 10
+      tid: 1
+      thread_name: "t2"
+    }
+  }
+}
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 1000
+  track_event {
+    track_uuid: 1
+    categories: "cat"
+    name: "name1"
+    type: 3
+  }
+}
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 2000
+  track_event {
+    track_uuid: 2
+    categories: "cat"
+    name: "name2"
+    type: 3
+  }
+}
+
+        """),
         query="""
         SELECT
           track.name AS track,
@@ -193,7 +287,58 @@ class TrackEvent(TestSuite):
 
   def test_track_event_instant_slices(self):
     return DiffTestBlueprint(
-        trace=Path('track_event_instant.textproto'),
+        trace=TextProto(r"""
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 0
+  incremental_state_cleared: true
+  track_descriptor {
+    uuid: 1
+    thread {
+      pid: 5
+      tid: 1
+      thread_name: "t1"
+    }
+  }
+  trace_packet_defaults {
+    track_event_defaults {
+      track_uuid: 1
+    }
+  }
+}
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 1000
+  track_event {
+    categories: "cat"
+    name: "instant_on_t1"
+    type: 3
+  }
+}
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 2000
+  track_event {
+    categories: "cat"
+    name: "legacy_instant_on_t1"
+    legacy_event {
+      phase: 73               # 'I'
+    }
+  }
+}
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 3000
+  track_event {
+    categories: "cat"
+    name: "legacy_mark_on_t1"
+    legacy_event {
+      phase: 82               # 'R'
+    }
+  }
+}
+
+        """),
         query="""
         SELECT
           track.name AS track,
@@ -341,7 +486,45 @@ class TrackEvent(TestSuite):
 
   def test_track_event_monotonic_trace_clock_slices(self):
     return DiffTestBlueprint(
-        trace=Path('track_event_monotonic_trace_clock.textproto'),
+        trace=TextProto(r"""
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 0
+  clock_snapshot {
+    primary_trace_clock: 3  # BUILTIN_CLOCK_MONOTONIC
+    clocks {
+      clock_id: 3  # BUILTIN_CLOCK_MONOTONIC
+      timestamp: 1000
+    }
+    clocks {
+      clock_id: 6  # BUILTIN_CLOCK_BOOTTIME
+      timestamp: 11000
+    }
+  }
+}
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 1000
+  timestamp_clock_id: 3  # BUILTIN_CLOCK_MONOTONIC
+  track_event {
+    track_uuid: 1
+    categories: "cat"
+    name: "name1"
+    type: 3
+  }
+}
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 12000
+  timestamp_clock_id: 6  # BUILTIN_CLOCK_BOOTTIME
+  track_event {
+    track_uuid: 1
+    categories: "cat"
+    name: "name2"
+    type: 3
+  }
+}
+        """),
         query="""
         SELECT
           track.name AS track,

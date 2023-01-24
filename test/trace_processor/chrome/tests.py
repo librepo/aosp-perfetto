@@ -23,7 +23,36 @@ class Chrome(TestSuite):
 
   def test_chrome_histogram_hashes(self):
     return DiffTestBlueprint(
-        trace=Path('chrome_histogram_hashes.textproto'),
+        trace=TextProto(r"""
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 0
+  incremental_state_cleared: true
+  track_event {
+    categories: "cat1"
+    type: 3
+    name_iid: 1
+    chrome_histogram_sample {
+      name_hash: 10
+      sample: 100
+    }
+  }
+}
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 0
+  incremental_state_cleared: true
+  track_event {
+    categories: "cat2"
+    type: 3
+    name_iid: 2
+    chrome_histogram_sample {
+      name_hash: 20
+    }
+  }
+}
+
+        """),
         query=Metric('chrome_histogram_hashes'),
         out=TextProto(r"""
 [perfetto.protos.chrome_histogram_hashes]: {
@@ -34,7 +63,36 @@ class Chrome(TestSuite):
 
   def test_chrome_user_event_hashes(self):
     return DiffTestBlueprint(
-        trace=Path('chrome_user_event_hashes.textproto'),
+        trace=TextProto(r"""
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 0
+  incremental_state_cleared: true
+  track_event {
+    categories: "cat1"
+    type: 3
+    name_iid: 1
+    chrome_user_event {
+      action_hash: 10
+    }
+  }
+}
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 0
+  incremental_state_cleared: true
+  track_event {
+    categories: "cat2"
+    type: 3
+    name_iid: 2
+    chrome_user_event {
+      action_hash: 20
+    }
+  }
+}
+
+
+        """),
         query=Metric('chrome_user_event_hashes'),
         out=TextProto(r"""
 [perfetto.protos.chrome_user_event_hashes]: {
@@ -46,7 +104,37 @@ class Chrome(TestSuite):
 
   def test_chrome_performance_mark_hashes(self):
     return DiffTestBlueprint(
-        trace=Path('chrome_performance_mark_hashes.textproto'),
+        trace=TextProto(r"""
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 0
+  incremental_state_cleared: true
+  track_event {
+    categories: "cat1"
+    type: 3
+    name: "name1"
+    [perfetto.protos.ChromeTrackEvent.chrome_hashed_performance_mark] {
+      site_hash: 10
+      mark_hash: 100
+    }
+  }
+}
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 0
+  incremental_state_cleared: true
+  track_event {
+    categories: "cat2"
+    type: 3
+    name: "name2"
+    [perfetto.protos.ChromeTrackEvent.chrome_hashed_performance_mark] {
+      site_hash: 20
+      mark_hash: 200
+    }
+  }
+}
+
+        """),
         query=Metric('chrome_performance_mark_hashes'),
         out=TextProto(r"""
 [perfetto.protos.chrome_performance_mark_hashes]: {
@@ -86,7 +174,32 @@ class Chrome(TestSuite):
 
   def test_chrome_slice_names(self):
     return DiffTestBlueprint(
-        trace=Path('chrome_slice_names.textproto'),
+        trace=TextProto(r"""
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 1000
+  track_event {
+    categories: "cat"
+    name: "Looper.Dispatch: class1"
+    type: 3
+  }
+}
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 2000
+  track_event {
+    categories: "cat"
+    name: "name2"
+    type: 3
+  }
+}
+packet {
+  chrome_metadata {
+    chrome_version_code: 123
+  }
+}
+
+        """),
         query=Metric('chrome_slice_names'),
         out=TextProto(r"""
 [perfetto.protos.chrome_slice_names]: {
@@ -164,7 +277,51 @@ class Chrome(TestSuite):
 
   def test_chrome_log_message(self):
     return DiffTestBlueprint(
-        trace=Path('chrome_log_message.textproto'),
+        trace=TextProto(r"""
+packet {
+  timestamp: 0
+  incremental_state_cleared: true
+  trusted_packet_sequence_id: 1
+  track_descriptor {
+    uuid: 12345
+    thread {
+      pid: 123
+      tid: 345
+    }
+    parent_uuid: 0
+    chrome_thread {
+      thread_type: THREAD_POOL_FG_WORKER
+    }
+  }
+}
+
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 10
+  track_event {
+    track_uuid: 12345
+    categories: "cat1"
+    type: TYPE_INSTANT
+    name: "slice1"
+    log_message {
+        body_iid: 1
+        source_location_iid: 3
+    }
+  }
+  interned_data {
+    log_message_body {
+        iid: 1
+        body: "log message"
+    }
+    source_locations {
+        iid: 3
+        function_name: "func"
+        file_name: "foo.cc"
+        line_number: 123
+    }
+  }
+}
+        """),
         query="""
         SELECT utid, tag, msg FROM android_logs;
         """,
@@ -175,7 +332,51 @@ class Chrome(TestSuite):
 
   def test_chrome_log_message_args(self):
     return DiffTestBlueprint(
-        trace=Path('chrome_log_message.textproto'),
+        trace=TextProto(r"""
+packet {
+  timestamp: 0
+  incremental_state_cleared: true
+  trusted_packet_sequence_id: 1
+  track_descriptor {
+    uuid: 12345
+    thread {
+      pid: 123
+      tid: 345
+    }
+    parent_uuid: 0
+    chrome_thread {
+      thread_type: THREAD_POOL_FG_WORKER
+    }
+  }
+}
+
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 10
+  track_event {
+    track_uuid: 12345
+    categories: "cat1"
+    type: TYPE_INSTANT
+    name: "slice1"
+    log_message {
+        body_iid: 1
+        source_location_iid: 3
+    }
+  }
+  interned_data {
+    log_message_body {
+        iid: 1
+        body: "log message"
+    }
+    source_locations {
+        iid: 3
+        function_name: "func"
+        file_name: "foo.cc"
+        line_number: 123
+    }
+  }
+}
+        """),
         query=Path('chrome_log_message_args_test.sql'),
         out=Csv("""
         "log_message","function_name","file_name","line_number"

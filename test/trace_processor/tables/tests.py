@@ -68,7 +68,56 @@ class Tables(TestSuite):
 
   def test_thread_main_thread(self):
     return DiffTestBlueprint(
-        trace=Path('thread_main_thread.textproto'),
+        trace=TextProto(r"""
+packet {
+  timestamp: 1
+  process_tree {
+    processes {
+      pid: 5
+      ppid: 1
+      cmdline: "com.google.pid5"
+    }
+    threads {
+      tid: 5
+      tgid: 5
+    }
+    threads {
+      tid: 7
+      tgid: 5
+      name: "tid7"
+    }
+    processes {
+      pid: 11
+      ppid: 1
+      cmdline: "com.google.pid11"
+    }
+    threads {
+      tid: 11
+      tgid: 11
+      name: "tid11"
+    }
+    threads {
+      tid: 12
+      tgid: 11
+      name: "tid12"
+    }
+  }
+}
+packet {
+  timestamp: 2
+  ftrace_events {
+    cpu: 0
+    event {
+      timestamp: 2
+      pid: 99
+      lowmemory_kill {
+        pid: 99
+      }
+    }
+  }
+}
+
+        """),
         query="""
         SELECT
           tid,
@@ -94,7 +143,33 @@ class Tables(TestSuite):
 
   def test_android_task_names(self):
     return DiffTestBlueprint(
-        trace=Path('process_uids.textproto'),
+        trace=TextProto(r"""
+packet {
+  process_tree {
+    processes {
+      pid: 1
+      ppid: 0
+      cmdline: "init"
+      uid: 0
+    }
+    processes {
+      pid: 2
+      ppid: 1
+      cmdline: "com.google.android.gm:process"
+      uid: 10001
+    }
+  }
+}
+packet {
+  packages_list {
+    packages {
+      name: "com.google.android.gm"
+      uid: 10001
+    }
+  }
+}
+
+        """),
         query=Metric('android_task_names'),
         out=TextProto(r"""
 android_task_names {

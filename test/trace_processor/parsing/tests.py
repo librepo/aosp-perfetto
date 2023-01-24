@@ -183,7 +183,55 @@ class Parsing(TestSuite):
 
   def test_kernel_dpu_tmw_counter_process_counter_and_track(self):
     return DiffTestBlueprint(
-        trace=Path('kernel_dpu_tmw_counter.textproto'),
+        trace=TextProto(r"""
+packet {
+  ftrace_events {
+    cpu: 2
+    event {
+      timestamp: 795572805481
+      pid: 237
+      dpu_tracing_mark_write {
+        pid: 237
+        name: "dpu_vote_clock"
+        type: 67
+        value: 123
+      }
+    }
+    event {
+      timestamp: 795572870504
+      pid: 515
+      dpu_tracing_mark_write {
+        pid: 237
+        name: "dpu_vote_clock"
+        type: 67
+        value: 100
+      }
+    }
+    event {
+      timestamp: 795620516581
+      pid: 237
+      dpu_tracing_mark_write {
+        pid: 237
+        name: "dpu_vote_clock"
+        type: 67
+        value: 125
+      }
+    }
+    event {
+      timestamp: 795620943421
+      pid: 515
+      dpu_tracing_mark_write {
+        pid: 237
+        name: "dpu_vote_clock"
+        type: 67
+        value: 100
+      }
+    }
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 3
+}
+        """),
         query="""
         SELECT ts, pct.name, value, pid
         FROM counter c
@@ -210,7 +258,24 @@ class Parsing(TestSuite):
 
   def test_cgroup_attach_task_pre_s_print_systrace(self):
     return DiffTestBlueprint(
-        trace=Path('cgroup_attach_task_pre_s.textproto'),
+        trace=TextProto(r"""
+packet {
+    ftrace_events {
+      cpu: 3
+      event {
+        timestamp: 74289018336
+        pid: 1
+        cgroup_attach_task {
+          dst_root: 1
+          dst_id: 2
+          pid: 3
+          comm: "foo"
+          cname: "bar"
+        }
+      }
+    }
+  }
+        """),
         query="""
         SELECT to_ftrace(id)
         FROM raw;
@@ -219,7 +284,25 @@ class Parsing(TestSuite):
 
   def test_cgroup_attach_task_post_s_print_systrace(self):
     return DiffTestBlueprint(
-        trace=Path('cgroup_attach_task_post_s.textproto'),
+        trace=TextProto(r"""
+packet {
+    ftrace_events {
+      cpu: 3
+      event {
+        timestamp: 74289018336
+        pid: 1
+        cgroup_attach_task {
+          dst_root: 1
+          dst_id: 2
+          pid: 3
+          comm: "foo"
+          dst_level: 4
+          dst_path: "bar"
+        }
+      }
+    }
+  }
+        """),
         query="""
         SELECT to_ftrace(id)
         FROM raw;
@@ -268,7 +351,34 @@ class Parsing(TestSuite):
 
   def test_oom_kill(self):
     return DiffTestBlueprint(
-        trace=Path('../common/oom_kill.textproto'),
+        trace=TextProto(r"""
+packet {
+  process_tree {
+    processes {
+      pid: 1000
+      ppid: 1
+      cmdline: "com.google.android.gm"
+    }
+    threads {
+      tid: 1001
+      tgid: 1000
+    }
+  }
+}
+packet {
+  ftrace_events {
+    cpu: 4
+    event {
+      timestamp: 1234
+      pid: 4321
+      mark_victim {
+        pid: 1001
+      }
+    }
+  }
+}
+
+        """),
         query="""
         SELECT ts, instant.name, process.pid, process.name
         FROM instant
@@ -377,7 +487,28 @@ class Parsing(TestSuite):
 
   def test_initial_display_state(self):
     return DiffTestBlueprint(
-        trace=Path('initial_display_state.textproto'),
+        trace=TextProto(r"""
+packet: {
+  timestamp: 1
+  initial_display_state: {
+    display_state: 2
+    brightness: 0.5
+  }
+}
+packet {
+  ftrace_events {
+    cpu: 0
+    event {
+      timestamp: 1000
+      pid: 1234
+      print {
+        buf: "C|5678|ScreenState|0\n"
+      }
+    }
+  }
+}
+
+        """),
         query="""
         SELECT t.name,
                c.ts,
@@ -394,7 +525,33 @@ class Parsing(TestSuite):
 
   def test_config_metadata(self):
     return DiffTestBlueprint(
-        trace=Path('config_metadata.textproto'),
+        trace=TextProto(r"""
+packet {
+  clock_snapshot {
+    clocks {
+      clock_id: 6
+      timestamp: 101000002
+    }
+    clocks {
+      clock_id: 128
+      timestamp: 2
+    }
+  }
+  timestamp: 101000002
+}
+packet {
+  trace_config {
+    trace_uuid_msb: 1314564453825188563
+    trace_uuid_lsb: -6605018796207623390
+  }
+}
+packet {
+  system_info {
+    android_build_fingerprint: "the fingerprint"
+  }
+}
+
+        """),
         query="""
         SELECT name, str_value FROM metadata WHERE str_value IS NOT NULL ORDER BY name;
         """,
@@ -409,7 +566,25 @@ class Parsing(TestSuite):
 
   def test_triggers_packets_trigger_packet_trace(self):
     return DiffTestBlueprint(
-        trace=Path('trigger_packet_trace.textproto'),
+        trace=TextProto(r"""
+packet {
+  trigger {
+    trigger_name: "test1"
+    trusted_producer_uid: 3
+    producer_name: "producer1"
+  }
+  timestamp: 101000002
+}
+packet {
+  trigger {
+    trigger_name: "test2"
+    trusted_producer_uid: 4
+    producer_name: "producer2"
+  }
+  timestamp: 101000004
+}
+
+        """),
         query=Path('triggers_packets_test.sql'),
         out=Csv("""
         "ts","name","string_value","int_value"
@@ -419,7 +594,30 @@ class Parsing(TestSuite):
 
   def test_chrome_metadata(self):
     return DiffTestBlueprint(
-        trace=Path('chrome_metadata.textproto'),
+        trace=TextProto(r"""
+packet {
+  clock_snapshot {
+    clocks {
+      clock_id: 6
+      timestamp: 101000002
+    }
+  }
+  trusted_packet_sequence_id: 1
+  timestamp: 101000002
+}
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 101000002
+  chrome_metadata {
+    background_tracing_metadata {
+      triggered_rule {}
+    }
+    chrome_version_code: 101
+    enabled_categories: "cat1,cat2,cat3"
+  }
+}
+
+        """),
         query="""
         SELECT * FROM metadata;
         """,
@@ -487,7 +685,57 @@ android_package_list {
 
   def test_process_metadata_matching(self):
     return DiffTestBlueprint(
-        trace=Path('process_metadata_matching.textproto'),
+        trace=TextProto(r"""
+packet {
+  process_tree {
+    processes {
+      pid: 1
+      ppid: 0
+      cmdline: "init"
+      uid: 0
+    }
+    processes {
+      pid: 2
+      ppid: 1
+      cmdline: "system_server"
+      uid: 1000
+    }
+    processes {
+      pid: 3
+      ppid: 1
+      cmdline: "com.google.android.gms"
+      uid: 10100
+    }
+    processes {
+      pid: 4
+      ppid: 1
+      cmdline: "com.google.android.gms.persistent"
+      uid: 10100
+    }
+    processes {
+      pid: 5
+      ppid: 1
+      cmdline: "com.google.android.gms"
+      uid: 1010100
+    }
+  }
+}
+packet {
+  packages_list {
+    packages {
+      name: "com.google.android.gms"
+      uid: 10100
+      version_code: 1234
+    }
+    packages {
+      name: "com.google.android.gsf"
+      uid: 10100
+      version_code: 1
+    }
+  }
+}
+
+        """),
         query="""
         CREATE TABLE TEST_TMP AS
         SELECT RUN_METRIC('android/process_metadata.sql');
@@ -540,7 +788,34 @@ android_package_list {
 
   def test_display_time_unit_slices(self):
     return DiffTestBlueprint(
-        trace=Path('../../data/display_time_unit.json'),
+        trace=Json(r"""
+{"displayTimeUnit":"ns","traceEvents":[
+  {
+    "name": "process_name",
+    "pid": 1,
+    "ph": "M",
+    "args": {
+      "name": "api-service-65fc94b8c7-68w9w"
+    }
+  },
+  {
+    "name": "add_graph",
+    "pid": 1,
+    "tid": 1,
+    "ph": "B",
+    "ts": 1597071955492308000
+  },
+  {
+    "name": "add_graph",
+    "pid": 1,
+    "tid": 1,
+    "ph": "E",
+    "ts": 1597071955703771000
+  }
+]
+}
+
+        """),
         query="""
         SELECT ts, dur, name FROM slice ORDER BY ts DESC;
         """,
@@ -616,7 +891,19 @@ android_package_list {
 
   def test_decimal_timestamp_slices(self):
     return DiffTestBlueprint(
-        trace=Path('../../data/decimal_timestamp.json'),
+        trace=Json(r"""
+{
+  "traceEvents": [{
+    "pid": 1234,
+    "tid": 1234,
+    "ts": 5.1,
+    "dur": 500.1,
+    "name": "name.exec",
+    "ph": "XXX",
+    "cat": "aaa"
+  }]
+}
+        """),
         query="""
         SELECT ts, dur, name FROM slice ORDER BY ts DESC;
         """,
@@ -627,7 +914,15 @@ android_package_list {
 
   def test_counters_json_counters(self):
     return DiffTestBlueprint(
-        trace=Path('../../data/counters.json'),
+        trace=Json(r"""
+
+[
+    {"pid": "1000", "name": "ctr", "ph": "C", "ts":  0, "args": {"cats":  0}},
+    {"pid": "1000", "name": "ctr", "ph": "C", "ts": 10, "args": {"cats": 10}},
+    {"pid": "1000", "name": "ctr", "ph": "C", "ts": 20, "args": {"cats":  0}}
+]
+
+        """),
         query="""
         SELECT
           process_counter_track.name,

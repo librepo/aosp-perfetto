@@ -111,7 +111,9 @@ class Dynamic(TestSuite):
 
   def test_empty_abs_time_str(self):
     return DiffTestBlueprint(
-        trace=Path('../common/empty.textproto'),
+        trace=TextProto(r"""
+
+        """),
         query="""
         SELECT
           ABS_TIME_STR(15) AS t15,
@@ -139,7 +141,9 @@ class Dynamic(TestSuite):
 
   def test_empty_to_monotonic(self):
     return DiffTestBlueprint(
-        trace=Path('../common/empty.textproto'),
+        trace=TextProto(r"""
+
+        """),
         query="""
         SELECT
           TO_MONOTONIC(25) AS t15,

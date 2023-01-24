@@ -56,7 +56,34 @@ android_lmk {
 
   def test_android_lmk_oom(self):
     return DiffTestBlueprint(
-        trace=Path('../common/oom_kill.textproto'),
+        trace=TextProto(r"""
+packet {
+  process_tree {
+    processes {
+      pid: 1000
+      ppid: 1
+      cmdline: "com.google.android.gm"
+    }
+    threads {
+      tid: 1001
+      tgid: 1000
+    }
+  }
+}
+packet {
+  ftrace_events {
+    cpu: 4
+    event {
+      timestamp: 1234
+      pid: 4321
+      mark_victim {
+        pid: 1001
+      }
+    }
+  }
+}
+
+        """),
         query=Metric('android_lmk'),
         out=TextProto(r"""
 android_lmk {

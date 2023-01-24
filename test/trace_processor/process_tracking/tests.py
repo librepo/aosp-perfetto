@@ -168,7 +168,32 @@ class ProcessTracking(TestSuite):
 
   def test_slice_with_pid_sde_tracing_mark_write(self):
     return DiffTestBlueprint(
-        trace=Path('sde_tracing_mark_write.textproto'),
+        trace=TextProto(r"""
+packet {
+  ftrace_events {
+    cpu: 0
+    event {
+      timestamp: 100
+      pid: 403
+      sde_tracing_mark_write {
+        pid: 403
+        trace_name: "test_event"
+        trace_begin: 1
+      }
+    }
+    event {
+      timestamp: 101
+      pid: 403
+      sde_tracing_mark_write {
+        pid: 403
+        trace_name: "test_event"
+        trace_begin: 0
+      }
+    }
+  }
+}
+
+        """),
         query="""
         SELECT s.name, dur, tid, pid
         FROM slice s
