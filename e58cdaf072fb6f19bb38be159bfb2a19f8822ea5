@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3818678a_6c0fbc77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-24T17:58:36Z",
+      "side": 1,
+      "message": "Is it worth adding a note to the changelog? 😊",
+      "revId": "e58cdaf072fb6f19bb38be159bfb2a19f8822ea5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51e7d13f_775f7c55",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-24T17:58:36Z",
+      "side": 1,
+      "message": "nit: \"This setting only has an effect if kSystemBackend is specified in |backends|.\" or similar",
+      "revId": "e58cdaf072fb6f19bb38be159bfb2a19f8822ea5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d819e898_c2a7c214",
+        "filename": "src/tracing/internal/system_tracing_backend.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-24T17:58:36Z",
+      "side": 1,
+      "message": "btw, are we planning to remove this build flag after landing/migrating users to the new setting?",
+      "revId": "e58cdaf072fb6f19bb38be159bfb2a19f8822ea5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "297afcb7_866eb799",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-24T17:58:36Z",
+      "side": 1,
+      "message": "One thing I\u0027m wondering is whether it would make sense to add a way to disable the consumer for the custom backend, too.\n\ne.g. in Chrome, we only really support the consumer side of the custom backend in one process (the browser process), but not in any of the other processes (renderers, utility, gpu, ...).\n\nThat said, right now this probably doesn\u0027t block anything (Chrome runs the same binary in each process anyway, and I believe we would just get an error/crash/hang if we tried to call NewTrace() from the wrong process).",
+      "revId": "e58cdaf072fb6f19bb38be159bfb2a19f8822ea5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
