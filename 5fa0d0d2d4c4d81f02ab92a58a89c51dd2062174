@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da374dd6_53a2cf86",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-24T11:03:19Z",
+      "side": 1,
+      "message": "We should update that as well to be consistent.",
+      "parentUuid": "edf603e1_c1241ce0",
+      "range": {
+        "startLine": 364,
+        "startChar": 51,
+        "endLine": 364,
+        "endChar": 69
+      },
+      "revId": "5fa0d0d2d4c4d81f02ab92a58a89c51dd2062174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e02efdbf_2546c0a3",
         "filename": "src/trace_processor/metrics/sql/android/startup/mcycles_per_launch.sql",
         "patchSetId": 6
