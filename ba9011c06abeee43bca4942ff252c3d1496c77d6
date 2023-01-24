@@ -46,6 +46,30 @@
       },
       "revId": "ba9011c06abeee43bca4942ff252c3d1496c77d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b58c5d6_2fcfa270",
+        "filename": "src/traced/probes/ftrace/ftrace_print_filter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-24T16:31:07Z",
+      "side": 1,
+      "message": "Optional: I think all of the involved functions might look neater with base::StringView typed arguments, right now there are conversions from and to std::string and cstring. Plus I think PrefixMatches won\u0027t even need to exist, as it\u0027ll simplify to StringView::StartsWith.\n\nRest: *let\u0027s keep the code as is*, but personally I\u0027d still go for simpler code over trying to do specific isdigit checks. This version has other edge cases anyway (e.g. never ending stream of digits). But even then, the edge cases for either would also have to match the prefix, which is highly unlikely.",
+      "parentUuid": "d1c2b32a_fcaec7db",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "ba9011c06abeee43bca4942ff252c3d1496c77d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
