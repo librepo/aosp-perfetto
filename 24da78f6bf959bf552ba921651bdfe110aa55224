@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43be325d_eae69b67",
+        "filename": "include/perfetto/ext/base/threading/thread_pool.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-24T21:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "073d21b0_0541de37",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 47
+      },
+      "revId": "24da78f6bf959bf552ba921651bdfe110aa55224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae6c5daf_f5518013",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b61ff68_4ad8d883",
+        "filename": "src/base/threading/thread_pool.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-24T21:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae6c5daf_f5518013",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 32
+      },
+      "revId": "24da78f6bf959bf552ba921651bdfe110aa55224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d408dd6_8a18a24d",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-01-24T20:07:28Z",
       "side": 1,
       "message": "```\nstd::move(fn)();   // the move is really mostly sugar coating until c++20, not 100% needed. \nfn \u003d null;  // This you really need\n```\n\notherwise you will retain the bind state of the function until the next task (Which might not happen for a while)\n\nAlternatively, move the std::function within the loop (Before the mutex), and you won\u0027t need any of this.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 6
+      },
+      "revId": "24da78f6bf959bf552ba921651bdfe110aa55224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1855027_6937bcd1",
+        "filename": "src/base/threading/thread_pool.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-24T21:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d408dd6_8a18a24d",
       "range": {
         "startLine": 67,
         "startChar": 4,
@@ -123,6 +195,30 @@
       "writtenOn": "2023-01-24T20:07:28Z",
       "side": 1,
       "message": "thread_Started is misleading, IMHO \"task_started\"",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 25
+      },
+      "revId": "24da78f6bf959bf552ba921651bdfe110aa55224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be9b913_91d8ebca",
+        "filename": "src/base/threading/thread_pool_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-24T21:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "261595d1_b1db10dd",
       "range": {
         "startLine": 44,
         "startChar": 11,
