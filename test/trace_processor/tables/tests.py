@@ -20,6 +20,7 @@ from python.generators.diff_tests.testing import TestSuite
 
 
 class Tables(TestSuite):
+  # Con    # tai    # ns tes    # t    # s     # f    # or    # th    # e ha    # nd    # ling    # of t    # ab    # les     # by trace    # proc    # essor. T    # he foc    # us    # o    # f     # test    # s here i    # s to ch    # ec    # k    # tha    # t     # trac    # e    # pro    # cessor    # is     # correc    # tl    # y re    # tu    # rnin    # g and ha    # ndli    # ng    # const    # raint    # s on the r    # eall    # y import    # ant    # tab    # les in    # t    # ra    # ce p    # ro    # cess    # or.     # Note: It'    # s general    # ly *no    # t* advisable    # to add tests here. Check     # the guidance provided by http://perfetto/dev/docs/    # anal    # ysis    # /tr    # ac    # e-pr    # o    # ce    # ssor    # #diff-tests for choosing which folder to add a new test to. Window table
 
   def test_android_sched_and_ps_smoke_window(self):
     return DiffTestBlueprint(
@@ -31,6 +32,8 @@ class Tables(TestSuite):
         "ts","dur","quantum_ts"
         0,9223372036854775807,0
         """))
+
+  # Null printing
 
   def test_nulls(self):
     return DiffTestBlueprint(
@@ -66,9 +69,60 @@ class Tables(TestSuite):
         """,
         out=Path('nulls.out'))
 
+  # Thread table
+
   def test_thread_main_thread(self):
     return DiffTestBlueprint(
-        trace=Path('thread_main_thread.textproto'),
+        trace=TextProto(r"""
+        packet {
+          timestamp: 1
+          process_tree {
+            processes {
+              pid: 5
+              ppid: 1
+              cmdline: "com.google.pid5"
+            }
+            threads {
+              tid: 5
+              tgid: 5
+            }
+            threads {
+              tid: 7
+              tgid: 5
+              name: "tid7"
+            }
+            processes {
+              pid: 11
+              ppid: 1
+              cmdline: "com.google.pid11"
+            }
+            threads {
+              tid: 11
+              tgid: 11
+              name: "tid11"
+            }
+            threads {
+              tid: 12
+              tgid: 11
+              name: "tid12"
+            }
+          }
+        }
+        packet {
+          timestamp: 2
+          ftrace_events {
+            cpu: 0
+            event {
+              timestamp: 2
+              pid: 99
+              lowmemory_kill {
+                pid: 99
+              }
+            }
+          }
+        }
+        
+        """),
         query="""
         SELECT
           tid,
@@ -86,31 +140,63 @@ class Tables(TestSuite):
         99,"[NULL]"
         """))
 
+  # Json output
+
   def test_trace_metadata(self):
     return DiffTestBlueprint(
         trace=Path('../../data/memory_counters.pb'),
         query=Metric('trace_metadata'),
         out=Path('trace_metadata.json.out'))
 
+  # Processes as a metric
+
   def test_android_task_names(self):
     return DiffTestBlueprint(
-        trace=Path('process_uids.textproto'),
+        trace=TextProto(r"""
+        packet {
+          process_tree {
+            processes {
+              pid: 1
+              ppid: 0
+              cmdline: "init"
+              uid: 0
+            }
+            processes {
+              pid: 2
+              ppid: 1
+              cmdline: "com.google.android.gm:process"
+              uid: 10001
+            }
+          }
+        }
+        packet {
+          packages_list {
+            packages {
+              name: "com.google.android.gm"
+              uid: 10001
+            }
+          }
+        }
+        
+        """),
         query=Metric('android_task_names'),
         out=TextProto(r"""
-android_task_names {
-  process {
-    pid: 1
-    process_name: "init"
-    uid: 0
-  }
-  process {
-    pid: 2
-    process_name: "com.google.android.gm:process"
-    uid: 10001
-    uid_package_name: "com.google.android.gm"
-  }
-}
-"""))
+        android_task_names {
+          process {
+            pid: 1
+            process_name: "init"
+            uid: 0
+          }
+          process {
+            pid: 2
+            process_name: "com.google.android.gm:process"
+            uid: 10001
+            uid_package_name: "com.google.android.gm"
+          }
+        }
+        """))
+
+  # Ftrace stats imports in metadata and stats tables
 
   def test_ftrace_setup_errors(self):
     return DiffTestBlueprint(

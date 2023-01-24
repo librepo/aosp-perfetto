@@ -20,6 +20,7 @@ from python.generators.diff_tests.testing import TestSuite
 
 
 class Startup(TestSuite):
+  # Contains t    # est    # s rela    # t    # ed    # to th    # e    # sta    # rt    # up o    # f Androi    # d apps. Test that dex2oat/installd running in parallel are flagged.
 
   def test_android_startup_installd_dex2oat(self):
     return DiffTestBlueprint(
@@ -32,6 +33,8 @@ class Startup(TestSuite):
         trace=Path('android_startup_installd_dex2oat_slow.py'),
         query=Metric('android_startup'),
         out=Path('android_startup_installd_dex2oat_slow.out'))
+
+  # Test that unlocks running in parallel are flagged.
 
   def test_android_startup_unlock(self):
     return DiffTestBlueprint(

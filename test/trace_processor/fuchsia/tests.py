@@ -20,6 +20,7 @@ from python.generators.diff_tests.testing import TestSuite
 
 
 class Fuchsia(TestSuite):
+  # Contains t    # ests    # for parsing Fuchsia traces. Smoke test a bunch of different event types.
 
   def test_fuchsia_smoke(self):
     return DiffTestBlueprint(
@@ -162,6 +163,8 @@ class Fuchsia(TestSuite):
         8,"[NULL]","thread_track"
         9,"[NULL]","thread_track"
         """))
+
+  # Smoke test a high-CPU trace.
 
   def test_fuchsia_workstation_smoke_slices(self):
     return DiffTestBlueprint(

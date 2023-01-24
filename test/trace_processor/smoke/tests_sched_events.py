@@ -20,6 +20,7 @@ from python.generators.diff_tests.testing import TestSuite
 
 
 class SmokeSchedEvents(TestSuite):
+  # C    # on    # t    # ai    # ns s    # mo    # ke t    # ests whi    # ch te    # st t    # he m    # os    # t fu    # nda    # mental    # ly im    # po    # rtan    # t     # f    # ea    # ture    # s of    # trace pro    # ces    # sor  N    # ote: n    # ew tests here should only be added by the Perfetto team. Sched events
 
   def test_android_sched_and_ps_smoke(self):
     return DiffTestBlueprint(
@@ -50,6 +51,8 @@ class SmokeSchedEvents(TestSuite):
         81473010341386,1,158854,"S",116,23912
         81473010352792,2,32917,"S",120,26208
         """))
+
+  # Sched events from sythetic trace
 
   def test_synth_1_smoke(self):
     return DiffTestBlueprint(

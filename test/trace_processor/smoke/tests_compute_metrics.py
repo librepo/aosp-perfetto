@@ -20,6 +20,7 @@ from python.generators.diff_tests.testing import TestSuite
 
 
 class SmokeComputeMetrics(TestSuite):
+  # C    # on    # t    # ai    # ns s    # mo    # ke t    # ests whi    # ch te    # st t    # he m    # os    # t fu    # nda    # mental    # ly im    # po    # rtan    # t     # f    # ea    # ture    # s of    # trace pro    # ces    # sor  N    # ote:    # new t    # ests     # her    # e shou    # ld o    # nly be a    # dde    # d by t    # he Perfetto team. Compute CPU time metric testing several core tables.
 
   def test_thread_cpu_time_example_android_trace_30s(self):
     return DiffTestBlueprint(
@@ -44,6 +45,8 @@ class SmokeComputeMetrics(TestSuite):
         ORDER BY total_dur DESC, pid, tid;
         """,
         out=Path('thread_cpu_time_example_android_trace_30s.out'))
+
+  # Compute power proxy metric
 
   def test_proxy_power(self):
     return DiffTestBlueprint(

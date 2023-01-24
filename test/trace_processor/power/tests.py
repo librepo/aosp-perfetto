@@ -20,6 +20,7 @@ from python.generators.diff_tests.testing import TestSuite
 
 
 class Power(TestSuite):
+  # Power states
 
   def test_cpu_counters_p_state(self):
     return DiffTestBlueprint(
@@ -30,6 +31,8 @@ class Power(TestSuite):
         SELECT * FROM P_STATE_OVER_INTERVAL(2579596465618, 2579606465618);
         """,
         out=Path('cpu_counters_p_state_test.out'))
+
+  # CPU power ups
 
   def test_cpu_powerups(self):
     return DiffTestBlueprint(

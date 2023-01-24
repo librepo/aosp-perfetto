@@ -20,6 +20,7 @@ from python.generators.diff_tests.testing import TestSuite
 
 
 class Atrace(TestSuite):
+  # Matc    # h le    # gac    # y Cata    # pult     # b    # eh    # avio    # ur when we see multiple S events b2b with the same cookie name and upid.
 
   def test_android_b2b_async_begin_list_slices(self):
     return DiffTestBlueprint(
@@ -35,9 +36,39 @@ class Atrace(TestSuite):
         1030,20,"multistart"
         """))
 
+  # Android userspace async slices
+
   def test_process_track_slices_android_async_slice(self):
     return DiffTestBlueprint(
-        trace=Path('android_async_slice.textproto'),
+        trace=TextProto(r"""
+        packet {
+          ftrace_events {
+            cpu: 3
+            event {
+              timestamp: 74289018336
+              pid: 4064
+              print {
+                ip: 18446743562018522420
+                buf: "S|1204|launching: com.android.chrome|0\n"
+              }
+            }
+          }
+        }
+        packet {
+          ftrace_events {
+            cpu: 2
+            event {
+              timestamp: 74662603008
+              pid: 1257
+              print {
+                ip: 18446743562018522420
+                buf: "F|1204|launching: com.android.chrome|0\n"
+              }
+            }
+          }
+        }
+        
+        """),
         query="""
         SELECT
           ts,
@@ -71,6 +102,8 @@ class Atrace(TestSuite):
         55,15,1,"ev","track"
         60,5,2,"ev","track"
         """))
+
+  # Resol    # ving slice nesting issues when tracing both atrace and sys_write syscall.
 
   def test_sys_write_and_atrace(self):
     return DiffTestBlueprint(

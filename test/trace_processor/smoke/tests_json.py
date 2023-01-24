@@ -20,6 +20,7 @@ from python.generators.diff_tests.testing import TestSuite
 
 
 class SmokeJson(TestSuite):
+  # C    # on    # t    # ai    # ns s    # mo    # ke t    # ests whi    # ch te    # st t    # he m    # os    # t fu    # nda    # mental    # ly im    # po    # rtan    # t     # f    # ea    # ture    # s of    # trace pro    # ces    # s    # or    # Note:     # new te    # sts here should only be added by the Perfetto team. JSON trace parsing
 
   def test_sfgate_smoke(self):
     return DiffTestBlueprint(

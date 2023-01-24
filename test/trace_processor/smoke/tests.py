@@ -20,6 +20,7 @@ from python.generators.diff_tests.testing import TestSuite
 
 
 class Smoke(TestSuite):
+  # C    # on    # t    # ai    # ns s    # mo    # ke t    # ests whi    # ch te    # st t    # he m    # os    # t fu    # nda    # mental    # ly im    # po    # rtan    # t     # f    # ea    # ture    # s of    # trace pro    # ces    # sor  N    # ote: new tes    # ts here should only be added by the Perfetto team. Compresesed traces
 
   def test_compressed_smoke(self):
     return DiffTestBlueprint(

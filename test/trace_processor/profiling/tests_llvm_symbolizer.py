@@ -20,6 +20,7 @@ from python.generators.diff_tests.testing import TestSuite
 
 
 class ProfilingLlvmSymbolizer(TestSuite):
+  # this    # uses llvm    # -symbolizer to tes    # t the offline symbolization built into trace_processor_shell.
 
   def test_stack_profile_symbols(self):
     return DiffTestBlueprint(
