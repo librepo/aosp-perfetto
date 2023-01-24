@@ -46,11 +46,11 @@ TEST_F(ChannelUnittest, Smoke) {
 TEST_F(ChannelUnittest, ReadStream) {
   Channel<int> channel(1);
   Stream<int> read_stream = ReadChannelStream(&channel);
-  ASSERT_TRUE(read_stream.Poll(ctx_).IsPending());
+  ASSERT_TRUE(read_stream.PollNext(ctx_).IsPending());
   ASSERT_TRUE(channel.Write(100));
-  ASSERT_EQ(read_stream.Poll(ctx_).item(), 100);
+  ASSERT_EQ(read_stream.PollNext(ctx_).item(), 100);
   channel.Close();
-  ASSERT_TRUE(read_stream.Poll(ctx_).IsDone());
+  ASSERT_TRUE(read_stream.PollNext(ctx_).IsDone());
 }
 
 }  // namespace

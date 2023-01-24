@@ -106,7 +106,7 @@ base::Stream<T> ReadChannelStream(Channel<T>* channel) {
    public:
     explicit ReadImpl(Channel<T>* reader) : reader_(reader) {}
 
-    base::StreamPollResult<T> Poll(base::PollContext& ctx) override {
+    base::StreamPollResult<T> PollNext(base::PollContext& ctx) override {
       auto result = reader_->Read();
       if (!result.item.has_value()) {
         if (result.is_closed) {

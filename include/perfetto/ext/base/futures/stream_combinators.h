@@ -52,7 +52,7 @@ class ImmediateStreamImpl : public StreamPollable<T> {
   explicit ImmediateStreamImpl(std::vector<T> values)
       : values_(std::move(values)) {}
 
-  StreamPollResult<T> Poll(PollContext&) override {
+  StreamPollResult<T> PollNext(PollContext&) override {
     if (index_ >= values_.size()) {
       return DonePollResult();
     }
@@ -72,11 +72,11 @@ class MapStreamImpl : public StreamPollable<FutureReturn<Function, A>> {
   MapStreamImpl(Stream<A> stream, Function map_fn)
       : stream_(std::move(stream)), map_fn_(std::move(map_fn)) {}
 
-  StreamPollResult<B> Poll(PollContext& context) override {
+  StreamPollResult<B> PollNext(PollContext& context) override {
     if (future_) {
       return PollFuture(context);
     }
-    ASSIGN_OR_RETURN_IF_PENDING_STREAM(res, stream_.Poll(context));
+    ASSIGN_OR_RETURN_IF_PENDING_STREAM(res, stream_.PollNext(context));
     if (res.IsDone()) {
       return DonePollResult();
     }
@@ -106,7 +106,7 @@ class CollectImpl : public FuturePollable<typename Collector::CollectedT> {
 
   FuturePollResult<C> Poll(PollContext& context) override {
     for (;;) {
-      ASSIGN_OR_RETURN_IF_PENDING_STREAM(res, stream_.Poll(context));
+      ASSIGN_OR_RETURN_IF_PENDING_STREAM(res, stream_.PollNext(context));
       if (res.IsDone()) {
         return collector_.OnDone();
       }
@@ -174,7 +174,7 @@ class FlattenImpl : public StreamPollable<T> {
     }
   }
 
-  StreamPollResult<T> Poll(PollContext& upstream) override {
+  StreamPollResult<T> PollNext(PollContext& upstream) override {
     multiplexer_.UpdateReady(upstream);
     for (uint32_t i = 0; i < streams_.size(); ++i) {
       auto& stream = streams_[i];
@@ -185,7 +185,7 @@ class FlattenImpl : public StreamPollable<T> {
       if (!ctx) {
         continue;
       }
-      StreamPollResult<T> res = stream->Poll(*ctx);
+      StreamPollResult<T> res = stream->PollNext(*ctx);
       if (res.IsPending()) {
         PERFETTO_CHECK(!multiplexer_.IsInterestedSetEmpty(i));
         continue;

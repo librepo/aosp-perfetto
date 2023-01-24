@@ -18,6 +18,7 @@
 #define INCLUDE_PERFETTO_EXT_BASE_FUTURES_STREAM_H_
 
 #include <functional>
+
 #include "perfetto/ext/base/futures/future.h"
 #include "perfetto/ext/base/futures/stream_combinators.h"
 
@@ -66,7 +67,9 @@ class Stream {
                                                  std::move(collector));
   }
 
-  StreamPollResult<T> Poll(PollContext& ctx) { return pollable_->Poll(ctx); }
+  StreamPollResult<T> PollNext(PollContext& ctx) {
+    return pollable_->PollNext(ctx);
+  }
 
  private:
   std::unique_ptr<StreamPollable<T>> pollable_;
