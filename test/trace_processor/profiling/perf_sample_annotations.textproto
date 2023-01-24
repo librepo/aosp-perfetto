@@ -1,0 +1,3680 @@
+packet {
+  clock_snapshot {
+    primary_trace_clock: BUILTIN_CLOCK_BOOTTIME
+    clocks {
+      clock_id: 6
+      timestamp: 214958829235412
+    }
+    clocks {
+      clock_id: 2
+      timestamp: 1674515779953566904
+    }
+    clocks {
+      clock_id: 4
+      timestamp: 39342044491174
+    }
+    clocks {
+      clock_id: 1
+      timestamp: 1674515779958055917
+    }
+    clocks {
+      clock_id: 3
+      timestamp: 39342048980716
+    }
+    clocks {
+      clock_id: 5
+      timestamp: 39342048980920
+    }
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 1
+}
+packet {
+  first_packet_on_sequence: true
+  timestamp: 214958856249775
+  timestamp_clock_id: 6
+  sequence_flags: 1
+  trace_packet_defaults {
+    timestamp_clock_id: 5
+    perf_sample_defaults {
+      timebase {
+        frequency: 20
+        counter: SW_CPU_CLOCK
+      }
+    }
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+  previous_packet_dropped: true
+}
+packet {
+  interned_data {
+    build_ids {
+      iid: 0
+      str: ""
+    }
+    mapping_paths {
+      iid: 0
+      str: ""
+    }
+    function_names {
+      iid: 0
+      str: ""
+    }
+  }
+  sequence_flags: 2
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39342624654504
+  interned_data {
+    mapping_paths {
+      iid: 205
+      str: "apex"
+    }
+    mapping_paths {
+      iid: 206
+      str: "com.android.runtime"
+    }
+    mapping_paths {
+      iid: 207
+      str: "lib64"
+    }
+    mapping_paths {
+      iid: 208
+      str: "bionic"
+    }
+    mapping_paths {
+      iid: 209
+      str: "libc.so"
+    }
+    build_ids {
+      iid: 204
+      str: "\256\017\t\327\253\020\336\220\231\vU\3466*c\214"
+    }
+    mappings {
+      iid: 19
+      exact_offset: 270336
+      start_offset: 0
+      start: 502498914304
+      end: 502499512320
+      load_bias: 0
+      build_id: 204
+      path_string_ids: 205
+      path_string_ids: 206
+      path_string_ids: 207
+      path_string_ids: 208
+      path_string_ids: 209
+    }
+    function_names {
+      iid: 275
+      str: "_ZN5scudo9AllocatorINS_13AndroidConfigEXadL_Z21scudo_malloc_postinitEEE8allocateEmNS_5Chunk6OriginEmb"
+    }
+    frames {
+      iid: 228
+      function_name_id: 275
+      mapping_id: 19
+      rel_pc: 298744
+    }
+    function_names {
+      iid: 274
+      str: "scudo_malloc"
+    }
+    frames {
+      iid: 227
+      function_name_id: 274
+      mapping_id: 19
+      rel_pc: 300900
+    }
+    function_names {
+      iid: 273
+      str: "malloc"
+    }
+    frames {
+      iid: 226
+      function_name_id: 273
+      mapping_id: 19
+      rel_pc: 275252
+    }
+    mapping_paths {
+      iid: 212
+      str: "system"
+    }
+    mapping_paths {
+      iid: 267
+      str: "libhwui.so"
+    }
+    build_ids {
+      iid: 266
+      str: "\021\277\202\'\361\212mj\371\317?1\255\207P\230"
+    }
+    mappings {
+      iid: 26
+      exact_offset: 2097152
+      start_offset: 0
+      start: 502530048000
+      end: 502535581696
+      load_bias: 0
+      build_id: 266
+      path_string_ids: 212
+      path_string_ids: 207
+      path_string_ids: 267
+    }
+    function_names {
+      iid: 272
+      str: "_Z15sk_malloc_flagsmj"
+    }
+    frames {
+      iid: 225
+      function_name_id: 272
+      mapping_id: 26
+      rel_pc: 2332652
+    }
+    function_names {
+      iid: 271
+      str: "_Z17sk_allocate_throwm"
+    }
+    frames {
+      iid: 224
+      function_name_id: 271
+      mapping_id: 26
+      rel_pc: 4726896
+    }
+    function_names {
+      iid: 270
+      str: "_ZN6SkPath8addRRectERK7SkRRect15SkPathDirectionj"
+    }
+    frames {
+      iid: 223
+      function_name_id: 270
+      mapping_id: 26
+      rel_pc: 2234464
+    }
+    function_names {
+      iid: 269
+      str: "_ZN6SkPath12addRoundRectERK6SkRectPKf15SkPathDirection"
+    }
+    frames {
+      iid: 222
+      function_name_id: 269
+      mapping_id: 26
+      rel_pc: 2231000
+    }
+    function_names {
+      iid: 268
+      str: "_ZN7android10SkPathGlue13addRoundRect8EP7_JNIEnvP7_jclasslffffP12_jfloatArrayi"
+    }
+    frames {
+      iid: 221
+      function_name_id: 268
+      mapping_id: 26
+      rel_pc: 2230848
+    }
+    mapping_paths {
+      iid: 227
+      str: "framework"
+    }
+    mapping_paths {
+      iid: 228
+      str: "arm64"
+    }
+    mapping_paths {
+      iid: 229
+      str: "boot-framework.oat"
+    }
+    build_ids {
+      iid: 226
+      str: "\034ng\224\275\200p\v\276\264-\311\034\t\375)E\314\224["
+    }
+    mappings {
+      iid: 23
+      exact_offset: 1961984
+      start_offset: 0
+      start: 1900232704
+      end: 1907666944
+      load_bias: 0
+      build_id: 226
+      path_string_ids: 212
+      path_string_ids: 227
+      path_string_ids: 228
+      path_string_ids: 229
+    }
+    function_names {
+      iid: 234
+      str: "art_jni_trampoline"
+    }
+    frames {
+      iid: 220
+      function_name_id: 234
+      mapping_id: 23
+      rel_pc: 2006600
+    }
+    function_names {
+      iid: 265
+      str: "android.graphics.Path.addRoundRect"
+    }
+    frames {
+      iid: 219
+      function_name_id: 265
+      mapping_id: 23
+      rel_pc: 2885640
+    }
+    mapping_paths {
+      iid: 249
+      str: "system_ext"
+    }
+    mapping_paths {
+      iid: 250
+      str: "priv-app"
+    }
+    mapping_paths {
+      iid: 251
+      str: "SystemUIGoogle"
+    }
+    mapping_paths {
+      iid: 252
+      str: "oat"
+    }
+    mapping_paths {
+      iid: 253
+      str: "SystemUIGoogle.odex"
+    }
+    build_ids {
+      iid: 248
+      str: "W\tkJ\002\212\236\242\022F\026\274U\312\t\321BE\020\224"
+    }
+    mappings {
+      iid: 25
+      exact_offset: 6660096
+      start_offset: 0
+      start: 488773107712
+      end: 488802611200
+      load_bias: 0
+      build_id: 248
+      path_string_ids: 249
+      path_string_ids: 250
+      path_string_ids: 251
+      path_string_ids: 252
+      path_string_ids: 228
+      path_string_ids: 253
+    }
+    function_names {
+      iid: 264
+      str: "com.android.systemui.statusbar.notification.row.ExpandableOutlineView.getClipPath"
+    }
+    frames {
+      iid: 218
+      function_name_id: 264
+      mapping_id: 25
+      rel_pc: 31202352
+    }
+    function_names {
+      iid: 263
+      str: "com.google.android.material.chip.Chip$2.getOutline"
+    }
+    frames {
+      iid: 217
+      function_name_id: 263
+      mapping_id: 25
+      rel_pc: 15547500
+    }
+    function_names {
+      iid: 262
+      str: "android.view.View.rebuildOutline"
+    }
+    frames {
+      iid: 216
+      function_name_id: 262
+      mapping_id: 23
+      rel_pc: 7458900
+    }
+    function_names {
+      iid: 261
+      str: "android.view.View.invalidateOutline"
+    }
+    frames {
+      iid: 215
+      function_name_id: 261
+      mapping_id: 23
+      rel_pc: 7523068
+    }
+    function_names {
+      iid: 260
+      str: "com.android.systemui.statusbar.notification.row.ActivatableNotificationView.applyRoundnessAndInvalidate"
+    }
+    frames {
+      iid: 214
+      function_name_id: 260
+      mapping_id: 25
+      rel_pc: 33115604
+    }
+    function_names {
+      iid: 259
+      str: "com.android.systemui.statusbar.notification.row.ExpandableNotificationRow.applyRoundnessAndInvalidate"
+    }
+    frames {
+      iid: 213
+      function_name_id: 259
+      mapping_id: 25
+      rel_pc: 34251568
+    }
+    function_names {
+      iid: 258
+      str: "com.android.systemui.statusbar.notification.row.ExpandableNotificationRow.setActualHeight"
+    }
+    frames {
+      iid: 212
+      function_name_id: 258
+      mapping_id: 25
+      rel_pc: 34296740
+    }
+    function_names {
+      iid: 257
+      str: "com.android.systemui.statusbar.notification.stack.ExpandableViewState.applyToView"
+    }
+    frames {
+      iid: 211
+      function_name_id: 257
+      mapping_id: 25
+      rel_pc: 31242584
+    }
+    function_names {
+      iid: 256
+      str: "com.android.systemui.statusbar.notification.row.ExpandableNotificationRow$NotificationViewState.applyToView"
+    }
+    frames {
+      iid: 210
+      function_name_id: 256
+      mapping_id: 25
+      rel_pc: 33127232
+    }
+    function_names {
+      iid: 255
+      str: "com.android.systemui.statusbar.notification.stack.NotificationStackScrollLayout.applyCurrentState"
+    }
+    frames {
+      iid: 209
+      function_name_id: 255
+      mapping_id: 25
+      rel_pc: 23062172
+    }
+    function_names {
+      iid: 254
+      str: "com.android.systemui.statusbar.notification.stack.NotificationStackScrollLayout$1.onPreDraw"
+    }
+    frames {
+      iid: 208
+      function_name_id: 254
+      mapping_id: 25
+      rel_pc: 13321804
+    }
+    function_names {
+      iid: 247
+      str: "android.view.ViewTreeObserver.dispatchOnPreDraw"
+    }
+    frames {
+      iid: 207
+      function_name_id: 247
+      mapping_id: 23
+      rel_pc: 6812324
+    }
+    function_names {
+      iid: 246
+      str: "android.view.ViewRootImpl.performTraversals"
+    }
+    frames {
+      iid: 206
+      function_name_id: 246
+      mapping_id: 23
+      rel_pc: 7705328
+    }
+    function_names {
+      iid: 245
+      str: "android.view.ViewRootImpl.doTraversal"
+    }
+    frames {
+      iid: 205
+      function_name_id: 245
+      mapping_id: 23
+      rel_pc: 7729696
+    }
+    function_names {
+      iid: 244
+      str: "android.view.ViewRootImpl$TraversalRunnable.run"
+    }
+    frames {
+      iid: 204
+      function_name_id: 244
+      mapping_id: 23
+      rel_pc: 6800260
+    }
+    function_names {
+      iid: 243
+      str: "android.view.Choreographer.doCallbacks"
+    }
+    frames {
+      iid: 203
+      function_name_id: 243
+      mapping_id: 23
+      rel_pc: 6675308
+    }
+    function_names {
+      iid: 242
+      str: "android.view.Choreographer.doFrame"
+    }
+    frames {
+      iid: 202
+      function_name_id: 242
+      mapping_id: 23
+      rel_pc: 6677840
+    }
+    function_names {
+      iid: 241
+      str: "android.view.Choreographer$FrameDisplayEventReceiver.run"
+    }
+    frames {
+      iid: 201
+      function_name_id: 241
+      mapping_id: 23
+      rel_pc: 7286704
+    }
+    function_names {
+      iid: 240
+      str: "android.os.Handler.dispatchMessage"
+    }
+    frames {
+      iid: 200
+      function_name_id: 240
+      mapping_id: 23
+      rel_pc: 5511460
+    }
+    function_names {
+      iid: 239
+      str: "android.os.Looper.loopOnce"
+    }
+    frames {
+      iid: 199
+      function_name_id: 239
+      mapping_id: 23
+      rel_pc: 5524844
+    }
+    function_names {
+      iid: 238
+      str: "android.os.Looper.loop"
+    }
+    frames {
+      iid: 198
+      function_name_id: 238
+      mapping_id: 23
+      rel_pc: 5523616
+    }
+    function_names {
+      iid: 237
+      str: "android.app.ActivityThread.main"
+    }
+    frames {
+      iid: 197
+      function_name_id: 237
+      mapping_id: 23
+      rel_pc: 3216588
+    }
+    mapping_paths {
+      iid: 221
+      str: "com.android.art"
+    }
+    mapping_paths {
+      iid: 222
+      str: "libart.so"
+    }
+    build_ids {
+      iid: 220
+      str: "\250\324\376_0\206\334S:\2217+\320\366e\332"
+    }
+    mappings {
+      iid: 22
+      exact_offset: 2097152
+      start_offset: 0
+      start: 490926505984
+      end: 490932359168
+      load_bias: 0
+      build_id: 220
+      path_string_ids: 205
+      path_string_ids: 221
+      path_string_ids: 207
+      path_string_ids: 222
+    }
+    function_names {
+      iid: 225
+      str: "art_quick_invoke_static_stub"
+    }
+    frames {
+      iid: 191
+      function_name_id: 225
+      mapping_id: 22
+      rel_pc: 3333632
+    }
+    function_names {
+      iid: 236
+      str: "_ZN3art12InvokeMethodILNS_11PointerSizeE8EEEP8_jobjectRKNS_33ScopedObjectAccessAlreadyRunnableES3_S3_S3_m"
+    }
+    frames {
+      iid: 196
+      function_name_id: 236
+      mapping_id: 22
+      rel_pc: 3491308
+    }
+    function_names {
+      iid: 235
+      str: "_ZN3artL13Method_invokeEP7_JNIEnvP8_jobjectS3_P13_jobjectArray.__uniq.165753521025965369065708152063621506277"
+    }
+    frames {
+      iid: 195
+      function_name_id: 235
+      mapping_id: 22
+      rel_pc: 3488464
+    }
+    mapping_paths {
+      iid: 233
+      str: "boot.oat"
+    }
+    build_ids {
+      iid: 232
+      str: "\310\300\004D\263\334\232\370\377\212\235\275\270\365\331\314\024\254\305\255"
+    }
+    mappings {
+      iid: 24
+      exact_offset: 626688
+      start_offset: 0
+      start: 1877725184
+      end: 1880444928
+      load_bias: 0
+      build_id: 232
+      path_string_ids: 212
+      path_string_ids: 227
+      path_string_ids: 228
+      path_string_ids: 233
+    }
+    frames {
+      iid: 194
+      function_name_id: 234
+      mapping_id: 24
+      rel_pc: 652664
+    }
+    function_names {
+      iid: 231
+      str: "com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run"
+    }
+    frames {
+      iid: 193
+      function_name_id: 231
+      mapping_id: 23
+      rel_pc: 8481644
+    }
+    function_names {
+      iid: 230
+      str: "com.android.internal.os.ZygoteInit.main"
+    }
+    frames {
+      iid: 192
+      function_name_id: 230
+      mapping_id: 23
+      rel_pc: 8522876
+    }
+    function_names {
+      iid: 224
+      str: "_ZN3art17InvokeWithVarArgsIP10_jmethodIDEENS_6JValueERKNS_33ScopedObjectAccessAlreadyRunnableEP8_jobjectT_St9__va_list"
+    }
+    frames {
+      iid: 190
+      function_name_id: 224
+      mapping_id: 22
+      rel_pc: 4465320
+    }
+    function_names {
+      iid: 223
+      str: "_ZN3art3JNIILb1EE21CallStaticVoidMethodVEP7_JNIEnvP7_jclassP10_jmethodIDSt9__va_list"
+    }
+    frames {
+      iid: 189
+      function_name_id: 223
+      mapping_id: 22
+      rel_pc: 5003208
+    }
+    mapping_paths {
+      iid: 217
+      str: "libandroid_runtime.so"
+    }
+    build_ids {
+      iid: 216
+      str: "\267>\037T\316_\224\334\037\304\251\226T\037C\354"
+    }
+    mappings {
+      iid: 21
+      exact_offset: 876544
+      start_offset: 0
+      start: 502001745920
+      end: 502003183616
+      load_bias: 0
+      build_id: 216
+      path_string_ids: 212
+      path_string_ids: 207
+      path_string_ids: 217
+    }
+    function_names {
+      iid: 219
+      str: "_ZN7_JNIEnv20CallStaticVoidMethodEP7_jclassP10_jmethodIDz"
+    }
+    frames {
+      iid: 188
+      function_name_id: 219
+      mapping_id: 21
+      rel_pc: 883880
+    }
+    function_names {
+      iid: 218
+      str: "_ZN7android14AndroidRuntime5startEPKcRKNS_6VectorINS_7String8EEEb"
+    }
+    frames {
+      iid: 187
+      function_name_id: 218
+      mapping_id: 21
+      rel_pc: 933548
+    }
+    mapping_paths {
+      iid: 213
+      str: "bin"
+    }
+    mapping_paths {
+      iid: 214
+      str: "app_process64"
+    }
+    build_ids {
+      iid: 211
+      str: "\224\245E\a\003?\262[\027zR\f\360\246\261\016"
+    }
+    mappings {
+      iid: 20
+      exact_offset: 8192
+      start_offset: 0
+      start: 428869423104
+      end: 428869427200
+      load_bias: 0
+      build_id: 211
+      path_string_ids: 212
+      path_string_ids: 213
+      path_string_ids: 214
+    }
+    function_names {
+      iid: 215
+      str: "main"
+    }
+    frames {
+      iid: 186
+      function_name_id: 215
+      mapping_id: 20
+      rel_pc: 9548
+    }
+    function_names {
+      iid: 210
+      str: "__libc_init"
+    }
+    frames {
+      iid: 185
+      function_name_id: 210
+      mapping_id: 19
+      rel_pc: 333608
+    }
+    callstacks {
+      iid: 265
+      frame_ids: 185
+      frame_ids: 186
+      frame_ids: 187
+      frame_ids: 188
+      frame_ids: 189
+      frame_ids: 190
+      frame_ids: 191
+      frame_ids: 192
+      frame_ids: 193
+      frame_ids: 194
+      frame_ids: 195
+      frame_ids: 196
+      frame_ids: 191
+      frame_ids: 197
+      frame_ids: 198
+      frame_ids: 199
+      frame_ids: 200
+      frame_ids: 201
+      frame_ids: 202
+      frame_ids: 203
+      frame_ids: 204
+      frame_ids: 205
+      frame_ids: 206
+      frame_ids: 207
+      frame_ids: 208
+      frame_ids: 209
+      frame_ids: 210
+      frame_ids: 211
+      frame_ids: 212
+      frame_ids: 213
+      frame_ids: 214
+      frame_ids: 215
+      frame_ids: 216
+      frame_ids: 217
+      frame_ids: 218
+      frame_ids: 219
+      frame_ids: 220
+      frame_ids: 221
+      frame_ids: 222
+      frame_ids: 223
+      frame_ids: 224
+      frame_ids: 225
+      frame_ids: 226
+      frame_ids: 227
+      frame_ids: 228
+    }
+  }
+  perf_sample {
+    cpu: 4
+    pid: 2208
+    tid: 2208
+    cpu_mode: MODE_USER
+    timebase_count: 550016478
+    callstack_iid: 265
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39342724654382
+  interned_data {
+    function_names {
+      iid: 277
+      str: "android.view.View.getAlpha"
+    }
+    frames {
+      iid: 231
+      function_name_id: 277
+      mapping_id: 23
+      rel_pc: 7502644
+    }
+    function_names {
+      iid: 276
+      str: "com.android.systemui.statusbar.notification.stack.ViewState.applyToView"
+    }
+    frames {
+      iid: 230
+      function_name_id: 276
+      mapping_id: 25
+      rel_pc: 23176300
+    }
+    frames {
+      iid: 229
+      function_name_id: 257
+      mapping_id: 25
+      rel_pc: 31242468
+    }
+    callstacks {
+      iid: 268
+      frame_ids: 185
+      frame_ids: 186
+      frame_ids: 187
+      frame_ids: 188
+      frame_ids: 189
+      frame_ids: 190
+      frame_ids: 191
+      frame_ids: 192
+      frame_ids: 193
+      frame_ids: 194
+      frame_ids: 195
+      frame_ids: 196
+      frame_ids: 191
+      frame_ids: 197
+      frame_ids: 198
+      frame_ids: 199
+      frame_ids: 200
+      frame_ids: 201
+      frame_ids: 202
+      frame_ids: 203
+      frame_ids: 204
+      frame_ids: 205
+      frame_ids: 206
+      frame_ids: 207
+      frame_ids: 208
+      frame_ids: 209
+      frame_ids: 210
+      frame_ids: 229
+      frame_ids: 230
+      frame_ids: 231
+    }
+  }
+  perf_sample {
+    cpu: 4
+    pid: 2208
+    tid: 2208
+    cpu_mode: MODE_USER
+    timebase_count: 650016721
+    callstack_iid: 268
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39342725036829
+  interned_data {
+    function_names {
+      iid: 285
+      str: "__epoll_pwait"
+    }
+    frames {
+      iid: 237
+      function_name_id: 285
+      mapping_id: 19
+      rel_pc: 736584
+    }
+    mapping_paths {
+      iid: 281
+      str: "libutils.so"
+    }
+    build_ids {
+      iid: 280
+      str: "\326\210\0257=A\272%\267_\237$\241\036\370\233"
+    }
+    mappings {
+      iid: 27
+      exact_offset: 61440
+      start_offset: 0
+      start: 502301319168
+      end: 502301376512
+      load_bias: 0
+      build_id: 280
+      path_string_ids: 212
+      path_string_ids: 207
+      path_string_ids: 281
+    }
+    function_names {
+      iid: 284
+      str: "_ZN7android6Looper8pollOnceEiPiS1_PPv"
+    }
+    frames {
+      iid: 236
+      function_name_id: 284
+      mapping_id: 27
+      rel_pc: 63872
+    }
+    function_names {
+      iid: 283
+      str: "_ZN7android10uirenderer12renderthread12RenderThread10threadLoopEv"
+    }
+    frames {
+      iid: 235
+      function_name_id: 283
+      mapping_id: 26
+      rel_pc: 2497220
+    }
+    function_names {
+      iid: 282
+      str: "_ZN7android6Thread11_threadLoopEPv"
+    }
+    frames {
+      iid: 234
+      function_name_id: 282
+      mapping_id: 27
+      rel_pc: 78704
+    }
+    function_names {
+      iid: 279
+      str: "_ZL15__pthread_startPv"
+    }
+    frames {
+      iid: 233
+      function_name_id: 279
+      mapping_id: 19
+      rel_pc: 820348
+    }
+    function_names {
+      iid: 278
+      str: "__start_thread"
+    }
+    frames {
+      iid: 232
+      function_name_id: 278
+      mapping_id: 19
+      rel_pc: 372688
+    }
+    callstacks {
+      iid: 274
+      frame_ids: 232
+      frame_ids: 233
+      frame_ids: 234
+      frame_ids: 235
+      frame_ids: 236
+      frame_ids: 237
+    }
+  }
+  perf_sample {
+    cpu: 5
+    pid: 2208
+    tid: 2256
+    cpu_mode: MODE_KERNEL
+    timebase_count: 650013954
+    callstack_iid: 274
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39342825969893
+  interned_data {
+    function_names {
+      iid: 297
+      str: "_ZN15CircularRRectOp19onCreateProgramInfoEPK6GrCapsP12SkArenaAllocRK18GrSurfaceProxyViewbO13GrAppliedClipRK14GrDstProxyView18GrXferBarrierFlags8GrLoadOp"
+    }
+    frames {
+      iid: 250
+      function_name_id: 297
+      mapping_id: 26
+      rel_pc: 3453056
+    }
+    function_names {
+      iid: 296
+      str: "_ZN15CircularRRectOp14onPrepareDrawsEP16GrMeshDrawTarget"
+    }
+    frames {
+      iid: 249
+      function_name_id: 296
+      mapping_id: 26
+      rel_pc: 3537928
+    }
+    function_names {
+      iid: 295
+      str: "_ZN5skgpu2v17OpsTask9onPrepareEP14GrOpFlushState"
+    }
+    frames {
+      iid: 248
+      function_name_id: 295
+      mapping_id: 26
+      rel_pc: 2153284
+    }
+    function_names {
+      iid: 294
+      str: "_ZN16GrDrawingManager18executeRenderTasksEP14GrOpFlushState"
+    }
+    frames {
+      iid: 247
+      function_name_id: 294
+      mapping_id: 26
+      rel_pc: 6359512
+    }
+    function_names {
+      iid: 293
+      str: "_ZN16GrDrawingManager5flushE6SkSpanIP14GrSurfaceProxyEN9SkSurface20BackendSurfaceAccessERK11GrFlushInfoPKN5skgpu19MutableTextureStateE"
+    }
+    frames {
+      iid: 246
+      function_name_id: 293
+      mapping_id: 26
+      rel_pc: 6358232
+    }
+    function_names {
+      iid: 292
+      str: "_ZN16GrDrawingManager13flushSurfacesE6SkSpanIP14GrSurfaceProxyEN9SkSurface20BackendSurfaceAccessERK11GrFlushInfoPKN5skgpu19MutableTextureStateE"
+    }
+    frames {
+      iid: 245
+      function_name_id: 292
+      mapping_id: 26
+      rel_pc: 3154460
+    }
+    function_names {
+      iid: 291
+      str: "_ZN19GrDirectContextPriv13flushSurfacesE6SkSpanIP14GrSurfaceProxyEN9SkSurface20BackendSurfaceAccessERK11GrFlushInfoPKN5skgpu19MutableTextureStateE"
+    }
+    frames {
+      iid: 244
+      function_name_id: 291
+      mapping_id: 26
+      rel_pc: 6339160
+    }
+    function_names {
+      iid: 290
+      str: "_ZN13SkSurface_Gpu7onFlushEN9SkSurface20BackendSurfaceAccessERK11GrFlushInfoPKN5skgpu19MutableTextureStateE"
+    }
+    frames {
+      iid: 243
+      function_name_id: 290
+      mapping_id: 26
+      rel_pc: 7171644
+    }
+    function_names {
+      iid: 289
+      str: "_ZN7android10uirenderer12renderthread13VulkanManager11finishFrameEP9SkSurface"
+    }
+    frames {
+      iid: 242
+      function_name_id: 289
+      mapping_id: 26
+      rel_pc: 3279968
+    }
+    function_names {
+      iid: 288
+      str: "_ZN7android10uirenderer12skiapipeline18SkiaVulkanPipeline4drawERKNS0_12renderthread5FrameERK6SkRectS9_RKNS0_13LightGeometryEPNS0_16LayerUpdateQueueERKNS0_4RectEbRKNS0_9LightInfoERKNSt3__16vectorINS_2spINS0_10RenderNodeEEENSL_9allocatorISP_EEEEPNS0_19FrameInfoVisualizerERKNS3_26HardwareBufferRenderParamsE"
+    }
+    frames {
+      iid: 241
+      function_name_id: 288
+      mapping_id: 26
+      rel_pc: 4108420
+    }
+    function_names {
+      iid: 287
+      str: "_ZN7android10uirenderer12renderthread13CanvasContext4drawEv"
+    }
+    frames {
+      iid: 240
+      function_name_id: 287
+      mapping_id: 26
+      rel_pc: 2549716
+    }
+    function_names {
+      iid: 286
+      str: "_ZN7android10uirenderer12renderthread13DrawFrameTask3runEv"
+    }
+    frames {
+      iid: 239
+      function_name_id: 286
+      mapping_id: 26
+      rel_pc: 4126332
+    }
+    frames {
+      iid: 238
+      function_name_id: 283
+      mapping_id: 26
+      rel_pc: 2497728
+    }
+    callstacks {
+      iid: 287
+      frame_ids: 232
+      frame_ids: 233
+      frame_ids: 234
+      frame_ids: 238
+      frame_ids: 239
+      frame_ids: 240
+      frame_ids: 241
+      frame_ids: 242
+      frame_ids: 243
+      frame_ids: 244
+      frame_ids: 245
+      frame_ids: 246
+      frame_ids: 247
+      frame_ids: 248
+      frame_ids: 249
+      frame_ids: 250
+    }
+  }
+  perf_sample {
+    cpu: 7
+    pid: 2208
+    tid: 2256
+    cpu_mode: MODE_USER
+    timebase_count: 750016680
+    callstack_iid: 287
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39342974668461
+  interned_data {
+    function_names {
+      iid: 319
+      str: "__ioctl"
+    }
+    frames {
+      iid: 269
+      function_name_id: 319
+      mapping_id: 19
+      rel_pc: 732552
+    }
+    function_names {
+      iid: 318
+      str: "ioctl"
+    }
+    frames {
+      iid: 268
+      function_name_id: 318
+      mapping_id: 19
+      rel_pc: 410300
+    }
+    mapping_paths {
+      iid: 313
+      str: "libbinder.so"
+    }
+    build_ids {
+      iid: 312
+      str: "\f\361\375\315\247\2018Rw\345\270\231\256\247\204\021"
+    }
+    mappings {
+      iid: 29
+      exact_offset: 442368
+      start_offset: 0
+      start: 502070263808
+      end: 502070673408
+      load_bias: 0
+      build_id: 312
+      path_string_ids: 212
+      path_string_ids: 207
+      path_string_ids: 313
+    }
+    function_names {
+      iid: 317
+      str: "_ZN7android14IPCThreadState14talkWithDriverEb"
+    }
+    frames {
+      iid: 267
+      function_name_id: 317
+      mapping_id: 29
+      rel_pc: 472040
+    }
+    function_names {
+      iid: 316
+      str: "_ZN7android14IPCThreadState15waitForResponseEPNS_6ParcelEPi"
+    }
+    frames {
+      iid: 266
+      function_name_id: 316
+      mapping_id: 29
+      rel_pc: 604204
+    }
+    function_names {
+      iid: 315
+      str: "_ZN7android14IPCThreadState8transactEijRKNS_6ParcelEPS1_j"
+    }
+    frames {
+      iid: 265
+      function_name_id: 315
+      mapping_id: 29
+      rel_pc: 518260
+    }
+    function_names {
+      iid: 314
+      str: "_ZN7android8BpBinder8transactEjRKNS_6ParcelEPS1_j"
+    }
+    frames {
+      iid: 264
+      function_name_id: 314
+      mapping_id: 29
+      rel_pc: 517164
+    }
+    mapping_paths {
+      iid: 302
+      str: "libgui.so"
+    }
+    build_ids {
+      iid: 301
+      str: "\342\311I\351\r\314\320HY@\377\313\236Ku\315"
+    }
+    mappings {
+      iid: 28
+      exact_offset: 561152
+      start_offset: 0
+      start: 502067769344
+      end: 502068486144
+      load_bias: 0
+      build_id: 301
+      path_string_ids: 212
+      path_string_ids: 207
+      path_string_ids: 302
+    }
+    function_names {
+      iid: 311
+      str: "_ZN7android17BpSurfaceComposer19setTransactionStateERKNS_3gui17FrameTimelineInfoERNS_6VectorINS_13ComposerStateEEERKNS5_INS_12DisplayStateEEEjRKNS_2spINS_7IBinderEEERKNS_19InputWindowCommandsElbRKNS_14client_cache_tEbRKNSt3__16vectorINS1_17ListenerCallbacksENSO_9allocatorISQ_EEEEm"
+    }
+    frames {
+      iid: 263
+      function_name_id: 311
+      mapping_id: 28
+      rel_pc: 989952
+    }
+    function_names {
+      iid: 310
+      str: "_ZN7android21SurfaceComposerClient11Transaction5applyEbb"
+    }
+    frames {
+      iid: 262
+      function_name_id: 310
+      mapping_id: 28
+      rel_pc: 655580
+    }
+    function_names {
+      iid: 309
+      str: "_ZN7android16BLASTBufferQueue23acquireNextBufferLockedENSt3__18optionalIPNS_21SurfaceComposerClient11TransactionEEE"
+    }
+    frames {
+      iid: 261
+      function_name_id: 309
+      mapping_id: 28
+      rel_pc: 602524
+    }
+    function_names {
+      iid: 308
+      str: "_ZN7android16BLASTBufferQueue16onFrameAvailableERKNS_10BufferItemE"
+    }
+    frames {
+      iid: 260
+      function_name_id: 308
+      mapping_id: 28
+      rel_pc: 592200
+    }
+    function_names {
+      iid: 307
+      str: "_ZN7android12ConsumerBase16onFrameAvailableERKNS_10BufferItemE"
+    }
+    frames {
+      iid: 259
+      function_name_id: 307
+      mapping_id: 28
+      rel_pc: 899884
+    }
+    function_names {
+      iid: 306
+      str: "_ZN7android11BufferQueue21ProxyConsumerListener16onFrameAvailableERKNS_10BufferItemE"
+    }
+    frames {
+      iid: 258
+      function_name_id: 306
+      mapping_id: 28
+      rel_pc: 786588
+    }
+    function_names {
+      iid: 305
+      str: "_ZN7android19BufferQueueProducer11queueBufferEiRKNS_22IGraphicBufferProducer16QueueBufferInputEPNS1_17QueueBufferOutputE"
+    }
+    frames {
+      iid: 257
+      function_name_id: 305
+      mapping_id: 28
+      rel_pc: 668428
+    }
+    function_names {
+      iid: 304
+      str: "_ZN7android7Surface11queueBufferEP19ANativeWindowBufferi"
+    }
+    frames {
+      iid: 256
+      function_name_id: 304
+      mapping_id: 28
+      rel_pc: 1052596
+    }
+    function_names {
+      iid: 303
+      str: "_ZN7android7Surface16hook_queueBufferEP13ANativeWindowP19ANativeWindowBufferi"
+    }
+    frames {
+      iid: 255
+      function_name_id: 303
+      mapping_id: 28
+      rel_pc: 1037356
+    }
+    function_names {
+      iid: 300
+      str: "_ZN7android10uirenderer12renderthread13VulkanSurface20presentCurrentBufferERK6SkRecti"
+    }
+    frames {
+      iid: 254
+      function_name_id: 300
+      mapping_id: 26
+      rel_pc: 4142788
+    }
+    function_names {
+      iid: 299
+      str: "_ZN7android10uirenderer12renderthread13VulkanManager11swapBuffersEPNS1_13VulkanSurfaceERK6SkRect"
+    }
+    frames {
+      iid: 253
+      function_name_id: 299
+      mapping_id: 26
+      rel_pc: 4138232
+    }
+    function_names {
+      iid: 298
+      str: "_ZN7android10uirenderer12skiapipeline18SkiaVulkanPipeline11swapBuffersERKNS0_12renderthread5FrameEbRK6SkRectPNS0_9FrameInfoEPb"
+    }
+    frames {
+      iid: 252
+      function_name_id: 298
+      mapping_id: 26
+      rel_pc: 4108912
+    }
+    frames {
+      iid: 251
+      function_name_id: 287
+      mapping_id: 26
+      rel_pc: 2549892
+    }
+    callstacks {
+      iid: 306
+      frame_ids: 232
+      frame_ids: 233
+      frame_ids: 234
+      frame_ids: 238
+      frame_ids: 239
+      frame_ids: 251
+      frame_ids: 252
+      frame_ids: 253
+      frame_ids: 254
+      frame_ids: 255
+      frame_ids: 256
+      frame_ids: 257
+      frame_ids: 258
+      frame_ids: 259
+      frame_ids: 260
+      frame_ids: 261
+      frame_ids: 262
+      frame_ids: 263
+      frame_ids: 264
+      frame_ids: 265
+      frame_ids: 266
+      frame_ids: 267
+      frame_ids: 268
+      frame_ids: 269
+    }
+  }
+  perf_sample {
+    cpu: 4
+    pid: 2208
+    tid: 2256
+    cpu_mode: MODE_KERNEL
+    timebase_count: 900028439
+    callstack_iid: 306
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39343071192265
+  interned_data {
+    function_names {
+      iid: 326
+      str: "android.view.ViewGroup.dispatchGetDisplayList"
+    }
+    frames {
+      iid: 278
+      function_name_id: 326
+      mapping_id: 23
+      rel_pc: 8120940
+    }
+    function_names {
+      iid: 325
+      str: "android.view.View.updateDisplayListIfDirty"
+    }
+    frames {
+      iid: 276
+      function_name_id: 325
+      mapping_id: 23
+      rel_pc: 7615932
+    }
+    frames {
+      iid: 277
+      function_name_id: 326
+      mapping_id: 23
+      rel_pc: 8121068
+    }
+    function_names {
+      iid: 324
+      str: "android.view.ThreadedRenderer.updateViewTreeDisplayList"
+    }
+    frames {
+      iid: 275
+      function_name_id: 324
+      mapping_id: 23
+      rel_pc: 7409420
+    }
+    function_names {
+      iid: 323
+      str: "android.view.ThreadedRenderer.updateRootDisplayList"
+    }
+    frames {
+      iid: 274
+      function_name_id: 323
+      mapping_id: 23
+      rel_pc: 7407968
+    }
+    function_names {
+      iid: 322
+      str: "android.view.ThreadedRenderer.draw"
+    }
+    frames {
+      iid: 273
+      function_name_id: 322
+      mapping_id: 23
+      rel_pc: 7410216
+    }
+    function_names {
+      iid: 321
+      str: "android.view.ViewRootImpl.draw"
+    }
+    frames {
+      iid: 272
+      function_name_id: 321
+      mapping_id: 23
+      rel_pc: 7662864
+    }
+    function_names {
+      iid: 320
+      str: "android.view.ViewRootImpl.performDraw"
+    }
+    frames {
+      iid: 271
+      function_name_id: 320
+      mapping_id: 23
+      rel_pc: 7688848
+    }
+    frames {
+      iid: 270
+      function_name_id: 246
+      mapping_id: 23
+      rel_pc: 7706416
+    }
+    callstacks {
+      iid: 318
+      frame_ids: 185
+      frame_ids: 186
+      frame_ids: 187
+      frame_ids: 188
+      frame_ids: 189
+      frame_ids: 190
+      frame_ids: 191
+      frame_ids: 192
+      frame_ids: 193
+      frame_ids: 194
+      frame_ids: 195
+      frame_ids: 196
+      frame_ids: 191
+      frame_ids: 197
+      frame_ids: 198
+      frame_ids: 199
+      frame_ids: 200
+      frame_ids: 201
+      frame_ids: 202
+      frame_ids: 203
+      frame_ids: 204
+      frame_ids: 205
+      frame_ids: 270
+      frame_ids: 271
+      frame_ids: 272
+      frame_ids: 273
+      frame_ids: 274
+      frame_ids: 275
+      frame_ids: 276
+      frame_ids: 277
+      frame_ids: 276
+      frame_ids: 277
+      frame_ids: 276
+      frame_ids: 278
+    }
+  }
+  perf_sample {
+    cpu: 0
+    pid: 2208
+    tid: 2208
+    cpu_mode: MODE_USER
+    timebase_count: 1000031775
+    callstack_iid: 318
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39343074664352
+  interned_data {
+    frames {
+      iid: 279
+      function_name_id: 300
+      mapping_id: 26
+      rel_pc: 4142784
+    }
+    callstacks {
+      iid: 319
+      frame_ids: 232
+      frame_ids: 233
+      frame_ids: 234
+      frame_ids: 238
+      frame_ids: 239
+      frame_ids: 251
+      frame_ids: 252
+      frame_ids: 253
+      frame_ids: 279
+    }
+  }
+  perf_sample {
+    cpu: 4
+    pid: 2208
+    tid: 2256
+    cpu_mode: MODE_USER
+    timebase_count: 1000024451
+    callstack_iid: 319
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39343175042647
+  interned_data {
+    function_names {
+      iid: 364
+      str: "artAllocObjectFromCodeInitializedRegionTLAB"
+    }
+    frames {
+      iid: 322
+      function_name_id: 364
+      mapping_id: 22
+      rel_pc: 5149124
+    }
+    function_names {
+      iid: 363
+      str: "art_quick_alloc_object_initialized_region_tlab"
+    }
+    frames {
+      iid: 321
+      function_name_id: 363
+      mapping_id: 22
+      rel_pc: 3416600
+    }
+    function_names {
+      iid: 362
+      str: "java.util.LinkedHashMap.newNode"
+    }
+    frames {
+      iid: 320
+      function_name_id: 362
+      mapping_id: 24
+      rel_pc: 2891972
+    }
+    function_names {
+      iid: 361
+      str: "java.util.HashMap.putVal"
+    }
+    frames {
+      iid: 319
+      function_name_id: 361
+      mapping_id: 24
+      rel_pc: 2477052
+    }
+    function_names {
+      iid: 360
+      str: "java.util.HashMap.put"
+    }
+    frames {
+      iid: 318
+      function_name_id: 360
+      mapping_id: 24
+      rel_pc: 2473792
+    }
+    function_names {
+      iid: 359
+      str: "com.android.systemui.util.animation.TransitionViewState.copy"
+    }
+    frames {
+      iid: 317
+      function_name_id: 359
+      mapping_id: 25
+      rel_pc: 14036616
+    }
+    function_names {
+      iid: 358
+      str: "com.android.systemui.media.controls.ui.MediaViewController.squishViewState$frameworks__base__packages__SystemUI__android_common__SystemUI_core"
+    }
+    frames {
+      iid: 316
+      function_name_id: 358
+      mapping_id: 25
+      rel_pc: 11446448
+    }
+    function_names {
+      iid: 357
+      str: "com.android.systemui.media.controls.ui.MediaViewController.obtainViewState"
+    }
+    frames {
+      iid: 315
+      function_name_id: 357
+      mapping_id: 25
+      rel_pc: 11450576
+    }
+    function_names {
+      iid: 356
+      str: "com.android.systemui.media.controls.ui.MediaViewController.setCurrentState"
+    }
+    frames {
+      iid: 314
+      function_name_id: 356
+      mapping_id: 25
+      rel_pc: 11455824
+    }
+    function_names {
+      iid: 355
+      str: "com.android.systemui.media.controls.ui.MediaCarouselController.setCurrentState"
+    }
+    frames {
+      iid: 313
+      function_name_id: 355
+      mapping_id: 25
+      rel_pc: 21145232
+    }
+    function_names {
+      iid: 354
+      str: "com.android.systemui.media.controls.ui.MediaHierarchyManager.applyState$default"
+    }
+    frames {
+      iid: 312
+      function_name_id: 354
+      mapping_id: 25
+      rel_pc: 11408164
+    }
+    function_names {
+      iid: 353
+      str: "com.android.systemui.shade.NotificationPanelViewController.updateQsExpansion"
+    }
+    frames {
+      iid: 311
+      function_name_id: 353
+      mapping_id: 25
+      rel_pc: 22133396
+    }
+    function_names {
+      iid: 352
+      str: "com.android.systemui.shade.NotificationPanelViewController.setQsExpansionHeight"
+    }
+    frames {
+      iid: 310
+      function_name_id: 352
+      mapping_id: 25
+      rel_pc: 22109588
+    }
+    function_names {
+      iid: 351
+      str: "com.android.systemui.shade.NotificationPanelViewController$TouchHandler.onTouch"
+    }
+    frames {
+      iid: 309
+      function_name_id: 351
+      mapping_id: 25
+      rel_pc: 12673884
+    }
+    function_names {
+      iid: 350
+      str: "android.view.View.dispatchTouchEvent"
+    }
+    frames {
+      iid: 308
+      function_name_id: 350
+      mapping_id: 23
+      rel_pc: 7488292
+    }
+    function_names {
+      iid: 349
+      str: "android.view.ViewGroup.dispatchTransformedTouchEvent"
+    }
+    frames {
+      iid: 307
+      function_name_id: 349
+      mapping_id: 23
+      rel_pc: 8097752
+    }
+    function_names {
+      iid: 348
+      str: "android.view.ViewGroup.dispatchTouchEvent"
+    }
+    frames {
+      iid: 306
+      function_name_id: 348
+      mapping_id: 23
+      rel_pc: 8128340
+    }
+    frames {
+      iid: 305
+      function_name_id: 349
+      mapping_id: 23
+      rel_pc: 8097868
+    }
+    frames {
+      iid: 304
+      function_name_id: 348
+      mapping_id: 23
+      rel_pc: 8128548
+    }
+    function_names {
+      iid: 347
+      str: "com.android.systemui.shade.NotificationShadeWindowView.dispatchTouchEvent"
+    }
+    frames {
+      iid: 303
+      function_name_id: 347
+      mapping_id: 25
+      rel_pc: 12696004
+    }
+    function_names {
+      iid: 346
+      str: "android.view.ViewRootImpl$ViewPostImeInputStage.processPointerEvent"
+    }
+    frames {
+      iid: 302
+      function_name_id: 346
+      mapping_id: 23
+      rel_pc: 7639120
+    }
+    function_names {
+      iid: 345
+      str: "android.view.ViewRootImpl$ViewPostImeInputStage.onProcess"
+    }
+    frames {
+      iid: 301
+      function_name_id: 345
+      mapping_id: 23
+      rel_pc: 7640424
+    }
+    function_names {
+      iid: 339
+      str: "android.view.ViewRootImpl$InputStage.deliver"
+    }
+    frames {
+      iid: 300
+      function_name_id: 339
+      mapping_id: 23
+      rel_pc: 6794960
+    }
+    function_names {
+      iid: 342
+      str: "android.view.ViewRootImpl$InputStage.onDeliverToNext"
+    }
+    frames {
+      iid: 297
+      function_name_id: 342
+      mapping_id: 23
+      rel_pc: 6795432
+    }
+    function_names {
+      iid: 344
+      str: "android.view.ViewRootImpl$AsyncInputStage.forward"
+    }
+    frames {
+      iid: 299
+      function_name_id: 344
+      mapping_id: 23
+      rel_pc: 7628136
+    }
+    function_names {
+      iid: 340
+      str: "android.view.ViewRootImpl$InputStage.apply"
+    }
+    frames {
+      iid: 295
+      function_name_id: 340
+      mapping_id: 23
+      rel_pc: 6794572
+    }
+    function_names {
+      iid: 343
+      str: "android.view.ViewRootImpl$AsyncInputStage.apply"
+    }
+    frames {
+      iid: 298
+      function_name_id: 343
+      mapping_id: 23
+      rel_pc: 7627776
+    }
+    frames {
+      iid: 294
+      function_name_id: 339
+      mapping_id: 23
+      rel_pc: 6795088
+    }
+    function_names {
+      iid: 341
+      str: "android.view.ViewRootImpl$InputStage.forward"
+    }
+    frames {
+      iid: 296
+      function_name_id: 341
+      mapping_id: 23
+      rel_pc: 6795316
+    }
+    function_names {
+      iid: 338
+      str: "android.view.ViewRootImpl.deliverInputEvent"
+    }
+    frames {
+      iid: 293
+      function_name_id: 338
+      mapping_id: 23
+      rel_pc: 7657928
+    }
+    function_names {
+      iid: 337
+      str: "android.view.ViewRootImpl.doProcessInputEvents"
+    }
+    frames {
+      iid: 292
+      function_name_id: 337
+      mapping_id: 23
+      rel_pc: 7729312
+    }
+    function_names {
+      iid: 336
+      str: "android.view.ViewRootImpl.enqueueInputEvent"
+    }
+    frames {
+      iid: 291
+      function_name_id: 336
+      mapping_id: 23
+      rel_pc: 7730996
+    }
+    function_names {
+      iid: 335
+      str: "android.view.ViewRootImpl$WindowInputEventReceiver.onInputEvent"
+    }
+    frames {
+      iid: 290
+      function_name_id: 335
+      mapping_id: 23
+      rel_pc: 7651332
+    }
+    function_names {
+      iid: 334
+      str: "android.view.InputEventReceiver.dispatchInputEvent"
+    }
+    frames {
+      iid: 289
+      function_name_id: 334
+      mapping_id: 23
+      rel_pc: 6733904
+    }
+    function_names {
+      iid: 333
+      str: "art_quick_invoke_stub"
+    }
+    frames {
+      iid: 288
+      function_name_id: 333
+      mapping_id: 22
+      rel_pc: 3332972
+    }
+    function_names {
+      iid: 332
+      str: "_ZN3art35InvokeVirtualOrInterfaceWithVarArgsIPNS_9ArtMethodEEENS_6JValueERKNS_33ScopedObjectAccessAlreadyRunnableEP8_jobjectT_St9__va_list"
+    }
+    frames {
+      iid: 287
+      function_name_id: 332
+      mapping_id: 22
+      rel_pc: 3980604
+    }
+    function_names {
+      iid: 331
+      str: "_ZN3art3JNIILb0EE15CallVoidMethodVEP7_JNIEnvP8_jobjectP10_jmethodIDSt9__va_list"
+    }
+    frames {
+      iid: 286
+      function_name_id: 331
+      mapping_id: 22
+      rel_pc: 4897212
+    }
+    function_names {
+      iid: 330
+      str: "_ZN7_JNIEnv14CallVoidMethodEP8_jobjectP10_jmethodIDz"
+    }
+    frames {
+      iid: 285
+      function_name_id: 330
+      mapping_id: 21
+      rel_pc: 878376
+    }
+    function_names {
+      iid: 329
+      str: "_ZN7android24NativeInputEventReceiver13consumeEventsEP7_JNIEnvblPb"
+    }
+    frames {
+      iid: 284
+      function_name_id: 329
+      mapping_id: 21
+      rel_pc: 1338696
+    }
+    function_names {
+      iid: 328
+      str: "_ZN7androidL31nativeConsumeBatchedInputEventsEP7_JNIEnvP7_jclassll"
+    }
+    frames {
+      iid: 283
+      function_name_id: 328
+      mapping_id: 21
+      rel_pc: 1344512
+    }
+    frames {
+      iid: 282
+      function_name_id: 234
+      mapping_id: 23
+      rel_pc: 1982840
+    }
+    function_names {
+      iid: 327
+      str: "android.view.ViewRootImpl$ConsumeBatchedInputRunnable.run"
+    }
+    frames {
+      iid: 281
+      function_name_id: 327
+      mapping_id: 23
+      rel_pc: 6793840
+    }
+    frames {
+      iid: 280
+      function_name_id: 242
+      mapping_id: 23
+      rel_pc: 6677672
+    }
+    callstacks {
+      iid: 366
+      frame_ids: 185
+      frame_ids: 186
+      frame_ids: 187
+      frame_ids: 188
+      frame_ids: 189
+      frame_ids: 190
+      frame_ids: 191
+      frame_ids: 192
+      frame_ids: 193
+      frame_ids: 194
+      frame_ids: 195
+      frame_ids: 196
+      frame_ids: 191
+      frame_ids: 197
+      frame_ids: 198
+      frame_ids: 199
+      frame_ids: 200
+      frame_ids: 201
+      frame_ids: 280
+      frame_ids: 203
+      frame_ids: 281
+      frame_ids: 282
+      frame_ids: 283
+      frame_ids: 284
+      frame_ids: 285
+      frame_ids: 286
+      frame_ids: 287
+      frame_ids: 288
+      frame_ids: 289
+      frame_ids: 290
+      frame_ids: 291
+      frame_ids: 292
+      frame_ids: 293
+      frame_ids: 294
+      frame_ids: 295
+      frame_ids: 296
+      frame_ids: 297
+      frame_ids: 294
+      frame_ids: 298
+      frame_ids: 295
+      frame_ids: 299
+      frame_ids: 297
+      frame_ids: 300
+      frame_ids: 301
+      frame_ids: 302
+      frame_ids: 303
+      frame_ids: 304
+      frame_ids: 305
+      frame_ids: 306
+      frame_ids: 307
+      frame_ids: 308
+      frame_ids: 309
+      frame_ids: 310
+      frame_ids: 311
+      frame_ids: 312
+      frame_ids: 313
+      frame_ids: 314
+      frame_ids: 315
+      frame_ids: 316
+      frame_ids: 317
+      frame_ids: 318
+      frame_ids: 319
+      frame_ids: 320
+      frame_ids: 321
+      frame_ids: 322
+    }
+  }
+  perf_sample {
+    cpu: 5
+    pid: 2208
+    tid: 2208
+    cpu_mode: MODE_USER
+    timebase_count: 1100020381
+    callstack_iid: 366
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39343225042810
+  interned_data {
+    function_names {
+      iid: 379
+      str: "_ZN7androidL32android_view_RenderNode_setAlphaElf.__uniq.317308322416686821681536579661143593440"
+    }
+    frames {
+      iid: 339
+      function_name_id: 379
+      mapping_id: 26
+      rel_pc: 3816076
+    }
+    function_names {
+      iid: 378
+      str: "android.view.View.setAlpha"
+    }
+    frames {
+      iid: 338
+      function_name_id: 378
+      mapping_id: 23
+      rel_pc: 7580108
+    }
+    function_names {
+      iid: 377
+      str: "android.view.View$2.setValue"
+    }
+    frames {
+      iid: 337
+      function_name_id: 377
+      mapping_id: 23
+      rel_pc: 8089224
+    }
+    function_names {
+      iid: 376
+      str: "[DEDUPED] ?.setValue"
+    }
+    frames {
+      iid: 336
+      function_name_id: 376
+      mapping_id: 23
+      rel_pc: 8088792
+    }
+    mapping_paths {
+      iid: 374
+      str: "memfd:jit-cache (deleted)"
+    }
+    build_ids {
+      iid: 1
+      str: ""
+    }
+    mappings {
+      iid: 30
+      exact_offset: 33554432
+      start_offset: 33554432
+      start: 2614325248
+      end: 2647879680
+      load_bias: 0
+      build_id: 1
+      path_string_ids: 374
+    }
+    function_names {
+      iid: 375
+      str: "android.util.FloatProperty.set"
+    }
+    frames {
+      iid: 335
+      function_name_id: 375
+      mapping_id: 30
+      rel_pc: 33580208
+    }
+    function_names {
+      iid: 373
+      str: "com.android.systemui.qs.TouchAnimator.setPosition"
+    }
+    frames {
+      iid: 334
+      function_name_id: 373
+      mapping_id: 25
+      rel_pc: 12123308
+    }
+    function_names {
+      iid: 372
+      str: "com.android.systemui.qs.QSAnimator.setPosition"
+    }
+    frames {
+      iid: 333
+      function_name_id: 372
+      mapping_id: 25
+      rel_pc: 21615272
+    }
+    function_names {
+      iid: 371
+      str: "com.android.systemui.qs.QSFragment.setQsExpansion"
+    }
+    frames {
+      iid: 332
+      function_name_id: 371
+      mapping_id: 25
+      rel_pc: 30821580
+    }
+    frames {
+      iid: 331
+      function_name_id: 353
+      mapping_id: 25
+      rel_pc: 22133152
+    }
+    function_names {
+      iid: 370
+      str: "com.android.systemui.shade.NotificationPanelViewController$$ExternalSyntheticLambda8.onAnimationUpdate"
+    }
+    frames {
+      iid: 330
+      function_name_id: 370
+      mapping_id: 25
+      rel_pc: 12660116
+    }
+    function_names {
+      iid: 369
+      str: "android.animation.ValueAnimator.animateValue"
+    }
+    frames {
+      iid: 329
+      function_name_id: 369
+      mapping_id: 23
+      rel_pc: 3080204
+    }
+    function_names {
+      iid: 368
+      str: "android.animation.ValueAnimator.animateBasedOnTime"
+    }
+    frames {
+      iid: 328
+      function_name_id: 368
+      mapping_id: 23
+      rel_pc: 3079096
+    }
+    function_names {
+      iid: 367
+      str: "android.animation.ValueAnimator.doAnimationFrame"
+    }
+    frames {
+      iid: 327
+      function_name_id: 367
+      mapping_id: 23
+      rel_pc: 3082472
+    }
+    function_names {
+      iid: 366
+      str: "android.animation.AnimationHandler.doAnimationFrame"
+    }
+    frames {
+      iid: 326
+      function_name_id: 366
+      mapping_id: 23
+      rel_pc: 2129412
+    }
+    function_names {
+      iid: 365
+      str: "android.animation.AnimationHandler$1.doFrame"
+    }
+    frames {
+      iid: 325
+      function_name_id: 365
+      mapping_id: 23
+      rel_pc: 3023188
+    }
+    frames {
+      iid: 324
+      function_name_id: 243
+      mapping_id: 23
+      rel_pc: 6675220
+    }
+    frames {
+      iid: 323
+      function_name_id: 242
+      mapping_id: 23
+      rel_pc: 6677740
+    }
+    callstacks {
+      iid: 384
+      frame_ids: 185
+      frame_ids: 186
+      frame_ids: 187
+      frame_ids: 188
+      frame_ids: 189
+      frame_ids: 190
+      frame_ids: 191
+      frame_ids: 192
+      frame_ids: 193
+      frame_ids: 194
+      frame_ids: 195
+      frame_ids: 196
+      frame_ids: 191
+      frame_ids: 197
+      frame_ids: 198
+      frame_ids: 199
+      frame_ids: 200
+      frame_ids: 201
+      frame_ids: 323
+      frame_ids: 324
+      frame_ids: 325
+      frame_ids: 326
+      frame_ids: 327
+      frame_ids: 328
+      frame_ids: 329
+      frame_ids: 330
+      frame_ids: 310
+      frame_ids: 331
+      frame_ids: 332
+      frame_ids: 333
+      frame_ids: 334
+      frame_ids: 335
+      frame_ids: 336
+      frame_ids: 337
+      frame_ids: 338
+      frame_ids: 339
+    }
+  }
+  perf_sample {
+    cpu: 5
+    pid: 2208
+    tid: 2208
+    cpu_mode: MODE_USER
+    timebase_count: 1150020381
+    callstack_iid: 384
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39343274654220
+  interned_data {
+    function_names {
+      iid: 386
+      str: "_ZN3artL16System_arraycopyEP7_JNIEnvP7_jclassP8_jobjectiS5_ii.__uniq.110717464938643750821353004938495288567"
+    }
+    frames {
+      iid: 347
+      function_name_id: 386
+      mapping_id: 22
+      rel_pc: 5087816
+    }
+    frames {
+      iid: 346
+      function_name_id: 234
+      mapping_id: 24
+      rel_pc: 630244
+    }
+    function_names {
+      iid: 385
+      str: "com.android.internal.util.GrowingArrayUtils.insert"
+    }
+    frames {
+      iid: 345
+      function_name_id: 385
+      mapping_id: 23
+      rel_pc: 8597864
+    }
+    function_names {
+      iid: 384
+      str: "android.util.SparseArray.put"
+    }
+    frames {
+      iid: 344
+      function_name_id: 384
+      mapping_id: 23
+      rel_pc: 6634728
+    }
+    function_names {
+      iid: 382
+      str: "nterp_helper"
+    }
+    frames {
+      iid: 343
+      function_name_id: 382
+      mapping_id: 22
+      rel_pc: 5206320
+    }
+    mapping_paths {
+      iid: 380
+      str: "framework.jar"
+    }
+    mappings {
+      iid: 31
+      exact_offset: 28770304
+      start_offset: 0
+      start: 490835939328
+      end: 490845904896
+      load_bias: 0
+      build_id: 1
+      path_string_ids: 212
+      path_string_ids: 227
+      path_string_ids: 380
+    }
+    function_names {
+      iid: 383
+      str: "com.android.internal.jank.FrameTracker.lambda$onFrameMetricsAvailable$2$com-android-internal-jank-FrameTracker"
+    }
+    frames {
+      iid: 342
+      function_name_id: 383
+      mapping_id: 31
+      rel_pc: 3309532
+    }
+    frames {
+      iid: 341
+      function_name_id: 382
+      mapping_id: 22
+      rel_pc: 5206228
+    }
+    function_names {
+      iid: 381
+      str: "com.android.internal.jank.FrameTracker$$ExternalSyntheticLambda2.run"
+    }
+    frames {
+      iid: 340
+      function_name_id: 381
+      mapping_id: 31
+      rel_pc: 3304944
+    }
+    callstacks {
+      iid: 392
+      frame_ids: 185
+      frame_ids: 186
+      frame_ids: 187
+      frame_ids: 188
+      frame_ids: 189
+      frame_ids: 190
+      frame_ids: 191
+      frame_ids: 192
+      frame_ids: 193
+      frame_ids: 194
+      frame_ids: 195
+      frame_ids: 196
+      frame_ids: 191
+      frame_ids: 197
+      frame_ids: 198
+      frame_ids: 199
+      frame_ids: 200
+      frame_ids: 340
+      frame_ids: 341
+      frame_ids: 342
+      frame_ids: 343
+      frame_ids: 344
+      frame_ids: 345
+      frame_ids: 346
+      frame_ids: 347
+    }
+  }
+  perf_sample {
+    cpu: 4
+    pid: 2208
+    tid: 2208
+    cpu_mode: MODE_USER
+    timebase_count: 1200017045
+    callstack_iid: 392
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39343275636723
+  interned_data {
+    mapping_paths {
+      iid: 393
+      str: "vendor"
+    }
+    mapping_paths {
+      iid: 394
+      str: "egl"
+    }
+    mapping_paths {
+      iid: 395
+      str: "libGLES_mali.so"
+    }
+    build_ids {
+      iid: 392
+      str: "2\341\022\370\023\214\221\017"
+    }
+    mappings {
+      iid: 32
+      exact_offset: 8503296
+      start_offset: 0
+      start: 490125594624
+      end: 490159108096
+      load_bias: 0
+      build_id: 392
+      path_string_ids: 393
+      path_string_ids: 207
+      path_string_ids: 394
+      path_string_ids: 395
+    }
+    function_names {
+      iid: 396
+      str: "_ZN6vulkan14command_buffer5beginERK24VkCommandBufferBeginInfoPK30VkCommandBufferInheritanceInfo"
+    }
+    frames {
+      iid: 354
+      function_name_id: 396
+      mapping_id: 32
+      rel_pc: 8517048
+    }
+    function_names {
+      iid: 391
+      str: "_ZN24GrVkPrimaryCommandBuffer5beginEP7GrVkGpu"
+    }
+    frames {
+      iid: 353
+      function_name_id: 391
+      mapping_id: 26
+      rel_pc: 7033752
+    }
+    function_names {
+      iid: 390
+      str: "_ZN7GrVkGpu19submitCommandBufferENS_9SyncQueueE"
+    }
+    frames {
+      iid: 352
+      function_name_id: 390
+      mapping_id: 26
+      rel_pc: 7052176
+    }
+    function_names {
+      iid: 389
+      str: "_ZN5GrGpu11submitToGpuEb"
+    }
+    frames {
+      iid: 351
+      function_name_id: 389
+      mapping_id: 26
+      rel_pc: 3154168
+    }
+    function_names {
+      iid: 388
+      str: "_ZN7android10uirenderer12skiapipeline12SkiaPipeline16renderLayersImplERKNS0_16LayerUpdateQueueEb"
+    }
+    frames {
+      iid: 350
+      function_name_id: 388
+      mapping_id: 26
+      rel_pc: 3150968
+    }
+    function_names {
+      iid: 387
+      str: "_ZN7android10uirenderer12skiapipeline12SkiaPipeline11renderFrameERKNS0_16LayerUpdateQueueERK6SkRectRKNSt3__16vectorINS_2spINS0_10RenderNodeEEENS9_9allocatorISD_EEEEbRKNS0_4RectE5sk_spI9SkSurfaceERK8SkMatrix"
+    }
+    frames {
+      iid: 349
+      function_name_id: 387
+      mapping_id: 26
+      rel_pc: 3149336
+    }
+    frames {
+      iid: 348
+      function_name_id: 288
+      mapping_id: 26
+      rel_pc: 4108352
+    }
+    callstacks {
+      iid: 399
+      frame_ids: 232
+      frame_ids: 233
+      frame_ids: 234
+      frame_ids: 238
+      frame_ids: 239
+      frame_ids: 240
+      frame_ids: 348
+      frame_ids: 349
+      frame_ids: 350
+      frame_ids: 351
+      frame_ids: 352
+      frame_ids: 353
+      frame_ids: 354
+    }
+  }
+  perf_sample {
+    cpu: 6
+    pid: 2208
+    tid: 2256
+    cpu_mode: MODE_USER
+    timebase_count: 1200016434
+    callstack_iid: 399
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39343325638310
+  interned_data {
+    function_names {
+      iid: 419
+      str: "__rt_sigprocmask"
+    }
+    frames {
+      iid: 375
+      function_name_id: 419
+      mapping_id: 19
+      rel_pc: 735016
+    }
+    function_names {
+      iid: 418
+      str: "sigprocmask64"
+    }
+    frames {
+      iid: 374
+      function_name_id: 418
+      mapping_id: 19
+      rel_pc: 434092
+    }
+    mapping_paths {
+      iid: 415
+      str: "libsigchain.so"
+    }
+    build_ids {
+      iid: 414
+      str: "\323\002\362\362\335S\032?\017l\206\257\242\025l\255"
+    }
+    mappings {
+      iid: 34
+      exact_offset: 8192
+      start_offset: 0
+      start: 502540075008
+      end: 502540091392
+      load_bias: 0
+      build_id: 414
+      path_string_ids: 205
+      path_string_ids: 221
+      path_string_ids: 207
+      path_string_ids: 415
+    }
+    function_names {
+      iid: 417
+      str: "_ZN3art13__sigprocmaskI8sigset_tEEiiPKT_PS2_PFiiS4_S5_E"
+    }
+    frames {
+      iid: 371
+      function_name_id: 417
+      mapping_id: 34
+      rel_pc: 11016
+    }
+    frames {
+      iid: 373
+      function_name_id: 418
+      mapping_id: 34
+      rel_pc: 11240
+    }
+    function_names {
+      iid: 416
+      str: "sigprocmask"
+    }
+    frames {
+      iid: 372
+      function_name_id: 416
+      mapping_id: 19
+      rel_pc: 433748
+    }
+    frames {
+      iid: 370
+      function_name_id: 416
+      mapping_id: 34
+      rel_pc: 10728
+    }
+    function_names {
+      iid: 413
+      str: "sigsetjmp"
+    }
+    frames {
+      iid: 369
+      function_name_id: 413
+      mapping_id: 19
+      rel_pc: 349468
+    }
+    mapping_paths {
+      iid: 407
+      str: "libft2.so"
+    }
+    build_ids {
+      iid: 406
+      str: "\225\201\377\304x\253\213\035\304\205\375\310^\220\312`"
+    }
+    mappings {
+      iid: 33
+      exact_offset: 180224
+      start_offset: 0
+      start: 502546235392
+      end: 502546722816
+      load_bias: 0
+      build_id: 406
+      path_string_ids: 212
+      path_string_ids: 207
+      path_string_ids: 407
+    }
+    function_names {
+      iid: 412
+      str: "gray_convert_glyph_inner"
+    }
+    frames {
+      iid: 368
+      function_name_id: 412
+      mapping_id: 33
+      rel_pc: 559260
+    }
+    function_names {
+      iid: 411
+      str: "gray_convert_glyph"
+    }
+    frames {
+      iid: 367
+      function_name_id: 411
+      mapping_id: 33
+      rel_pc: 558204
+    }
+    function_names {
+      iid: 410
+      str: "gray_raster_render"
+    }
+    frames {
+      iid: 366
+      function_name_id: 410
+      mapping_id: 33
+      rel_pc: 556572
+    }
+    function_names {
+      iid: 409
+      str: "FT_Outline_Render"
+    }
+    frames {
+      iid: 365
+      function_name_id: 409
+      mapping_id: 33
+      rel_pc: 261396
+    }
+    function_names {
+      iid: 408
+      str: "FT_Outline_Get_Bitmap"
+    }
+    frames {
+      iid: 364
+      function_name_id: 408
+      mapping_id: 33
+      rel_pc: 261648
+    }
+    function_names {
+      iid: 405
+      str: "_ZN29SkScalerContext_FreeType_Base18generateGlyphImageEP11FT_FaceRec_RK7SkGlyphRK8SkMatrix"
+    }
+    frames {
+      iid: 363
+      function_name_id: 405
+      mapping_id: 26
+      rel_pc: 5678932
+    }
+    function_names {
+      iid: 404
+      str: "_ZN24SkScalerContext_FreeType13generateImageERK7SkGlyph"
+    }
+    frames {
+      iid: 362
+      function_name_id: 404
+      mapping_id: 26
+      rel_pc: 3445228
+    }
+    function_names {
+      iid: 403
+      str: "_ZN15SkScalerContext8getImageERK7SkGlyph"
+    }
+    frames {
+      iid: 361
+      function_name_id: 403
+      mapping_id: 26
+      rel_pc: 3529084
+    }
+    function_names {
+      iid: 402
+      str: "_ZN7SkGlyph8setImageEP12SkArenaAllocP15SkScalerContext"
+    }
+    frames {
+      iid: 360
+      function_name_id: 402
+      mapping_id: 26
+      rel_pc: 4789120
+    }
+    function_names {
+      iid: 401
+      str: "_ZN13SkScalerCache12prepareImageEP7SkGlyph"
+    }
+    frames {
+      iid: 359
+      function_name_id: 401
+      mapping_id: 26
+      rel_pc: 5100396
+    }
+    function_names {
+      iid: 400
+      str: "_ZN13SkScalerCache13prepareImagesE6SkSpanIK15SkPackedGlyphIDEPPK7SkGlyph"
+    }
+    frames {
+      iid: 358
+      function_name_id: 400
+      mapping_id: 26
+      rel_pc: 5101064
+    }
+    function_names {
+      iid: 399
+      str: "_ZN8SkStrike13prepareImagesE6SkSpanIK15SkPackedGlyphIDEPPK7SkGlyph"
+    }
+    frames {
+      iid: 357
+      function_name_id: 399
+      mapping_id: 26
+      rel_pc: 5167824
+    }
+    function_names {
+      iid: 398
+      str: "_ZN6sktext3gpu11GlyphVector15regenerateAtlasEiiN5skgpu10MaskFormatEiP16GrMeshDrawTarget"
+    }
+    frames {
+      iid: 356
+      function_name_id: 398
+      mapping_id: 26
+      rel_pc: 7011520
+    }
+    function_names {
+      iid: 397
+      str: "_ZN5skgpu6ganesh11AtlasTextOp14onPrepareDrawsEP16GrMeshDrawTarget"
+    }
+    frames {
+      iid: 355
+      function_name_id: 397
+      mapping_id: 26
+      rel_pc: 6799960
+    }
+    callstacks {
+      iid: 421
+      frame_ids: 232
+      frame_ids: 233
+      frame_ids: 234
+      frame_ids: 238
+      frame_ids: 239
+      frame_ids: 240
+      frame_ids: 241
+      frame_ids: 242
+      frame_ids: 243
+      frame_ids: 244
+      frame_ids: 245
+      frame_ids: 246
+      frame_ids: 247
+      frame_ids: 248
+      frame_ids: 355
+      frame_ids: 356
+      frame_ids: 357
+      frame_ids: 358
+      frame_ids: 359
+      frame_ids: 360
+      frame_ids: 361
+      frame_ids: 362
+      frame_ids: 363
+      frame_ids: 364
+      frame_ids: 365
+      frame_ids: 366
+      frame_ids: 367
+      frame_ids: 368
+      frame_ids: 369
+      frame_ids: 370
+      frame_ids: 371
+      frame_ids: 372
+      frame_ids: 373
+      frame_ids: 371
+      frame_ids: 374
+      frame_ids: 375
+    }
+  }
+  perf_sample {
+    cpu: 6
+    pid: 2208
+    tid: 2256
+    cpu_mode: MODE_KERNEL
+    timebase_count: 1250018346
+    callstack_iid: 421
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39343372056360
+  interned_data {
+    function_names {
+      iid: 423
+      str: "__ppoll"
+    }
+    frames {
+      iid: 379
+      function_name_id: 423
+      mapping_id: 19
+      rel_pc: 736840
+    }
+    function_names {
+      iid: 422
+      str: "poll"
+    }
+    frames {
+      iid: 378
+      function_name_id: 422
+      mapping_id: 19
+      rel_pc: 421292
+    }
+    function_names {
+      iid: 421
+      str: "basep_event_wait"
+    }
+    frames {
+      iid: 377
+      function_name_id: 421
+      mapping_id: 32
+      rel_pc: 24841940
+    }
+    function_names {
+      iid: 420
+      str: "basep_event_thread"
+    }
+    frames {
+      iid: 376
+      function_name_id: 420
+      mapping_id: 32
+      rel_pc: 24856028
+    }
+    callstacks {
+      iid: 425
+      frame_ids: 232
+      frame_ids: 233
+      frame_ids: 376
+      frame_ids: 377
+      frame_ids: 378
+      frame_ids: 379
+    }
+  }
+  perf_sample {
+    cpu: 2
+    pid: 2208
+    tid: 2610
+    cpu_mode: MODE_KERNEL
+    timebase_count: 1300018672
+    callstack_iid: 425
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39343425048466
+  interned_data {
+    function_names {
+      iid: 426
+      str: "android.view.View.isSelected"
+    }
+    frames {
+      iid: 382
+      function_name_id: 426
+      mapping_id: 23
+      rel_pc: 7528416
+    }
+    function_names {
+      iid: 425
+      str: "android.widget.TextView$Marquee.tick"
+    }
+    frames {
+      iid: 381
+      function_name_id: 425
+      mapping_id: 31
+      rel_pc: 2209914
+    }
+    function_names {
+      iid: 424
+      str: "android.widget.TextView$Marquee$1.doFrame"
+    }
+    frames {
+      iid: 380
+      function_name_id: 424
+      mapping_id: 31
+      rel_pc: 2208756
+    }
+    callstacks {
+      iid: 430
+      frame_ids: 185
+      frame_ids: 186
+      frame_ids: 187
+      frame_ids: 188
+      frame_ids: 189
+      frame_ids: 190
+      frame_ids: 191
+      frame_ids: 192
+      frame_ids: 193
+      frame_ids: 194
+      frame_ids: 195
+      frame_ids: 196
+      frame_ids: 191
+      frame_ids: 197
+      frame_ids: 198
+      frame_ids: 199
+      frame_ids: 200
+      frame_ids: 201
+      frame_ids: 323
+      frame_ids: 324
+      frame_ids: 380
+      frame_ids: 341
+      frame_ids: 381
+      frame_ids: 343
+      frame_ids: 382
+    }
+  }
+  perf_sample {
+    cpu: 5
+    pid: 2208
+    tid: 2208
+    cpu_mode: MODE_USER
+    timebase_count: 1350025466
+    callstack_iid: 430
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39343525048873
+  interned_data {
+  }
+  perf_sample {
+    cpu: 5
+    pid: 2208
+    tid: 2256
+    cpu_mode: MODE_KERNEL
+    timebase_count: 1450024530
+    callstack_iid: 274
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39343525642949
+  interned_data {
+    mapping_paths {
+      iid: 431
+      str: "[vdso]"
+    }
+    mappings {
+      iid: 36
+      exact_offset: 0
+      start_offset: 0
+      start: 502782238720
+      end: 502782242816
+      load_bias: 0
+      build_id: 1
+      path_string_ids: 431
+    }
+    function_names {
+      iid: 432
+      str: "__kernel_clock_gettime"
+    }
+    frames {
+      iid: 387
+      function_name_id: 432
+      mapping_id: 36
+      rel_pc: 832
+    }
+    function_names {
+      iid: 430
+      str: "clock_gettime"
+    }
+    frames {
+      iid: 386
+      function_name_id: 430
+      mapping_id: 19
+      rel_pc: 347160
+    }
+    mapping_paths {
+      iid: 428
+      str: "libopenjdk.so"
+    }
+    build_ids {
+      iid: 427
+      str: "(\000V\361\356\313t{\246\r\271\367\331\237\026\305"
+    }
+    mappings {
+      iid: 35
+      exact_offset: 106496
+      start_offset: 0
+      start: 490633543680
+      end: 490633674752
+      load_bias: 0
+      build_id: 427
+      path_string_ids: 205
+      path_string_ids: 221
+      path_string_ids: 207
+      path_string_ids: 428
+    }
+    function_names {
+      iid: 429
+      str: "System_nanoTime"
+    }
+    frames {
+      iid: 385
+      function_name_id: 429
+      mapping_id: 35
+      rel_pc: 190392
+    }
+    frames {
+      iid: 384
+      function_name_id: 243
+      mapping_id: 23
+      rel_pc: 6674356
+    }
+    frames {
+      iid: 383
+      function_name_id: 242
+      mapping_id: 23
+      rel_pc: 6677872
+    }
+    callstacks {
+      iid: 435
+      frame_ids: 185
+      frame_ids: 186
+      frame_ids: 187
+      frame_ids: 188
+      frame_ids: 189
+      frame_ids: 190
+      frame_ids: 191
+      frame_ids: 192
+      frame_ids: 193
+      frame_ids: 194
+      frame_ids: 195
+      frame_ids: 196
+      frame_ids: 191
+      frame_ids: 197
+      frame_ids: 198
+      frame_ids: 199
+      frame_ids: 200
+      frame_ids: 201
+      frame_ids: 383
+      frame_ids: 384
+      frame_ids: 385
+      frame_ids: 386
+      frame_ids: 387
+    }
+  }
+  perf_sample {
+    cpu: 6
+    pid: 2208
+    tid: 2208
+    cpu_mode: MODE_USER
+    timebase_count: 1450022374
+    callstack_iid: 435
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39343625053024
+  interned_data {
+    function_names {
+      iid: 433
+      str: "android.graphics.FrameInfo.setVsync"
+    }
+    frames {
+      iid: 389
+      function_name_id: 433
+      mapping_id: 23
+      rel_pc: 2827504
+    }
+    frames {
+      iid: 388
+      function_name_id: 242
+      mapping_id: 23
+      rel_pc: 6677468
+    }
+    callstacks {
+      iid: 437
+      frame_ids: 185
+      frame_ids: 186
+      frame_ids: 187
+      frame_ids: 188
+      frame_ids: 189
+      frame_ids: 190
+      frame_ids: 191
+      frame_ids: 192
+      frame_ids: 193
+      frame_ids: 194
+      frame_ids: 195
+      frame_ids: 196
+      frame_ids: 191
+      frame_ids: 197
+      frame_ids: 198
+      frame_ids: 199
+      frame_ids: 200
+      frame_ids: 201
+      frame_ids: 388
+      frame_ids: 389
+    }
+  }
+  perf_sample {
+    cpu: 5
+    pid: 2208
+    tid: 2208
+    cpu_mode: MODE_USER
+    timebase_count: 1550029412
+    callstack_iid: 437
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39343674666915
+  interned_data {
+    function_names {
+      iid: 441
+      str: "_ZN3gfx22command_buffer_builder13bind_pipelineEPKNS_17graphics_pipelineE"
+    }
+    frames {
+      iid: 398
+      function_name_id: 441
+      mapping_id: 32
+      rel_pc: 24145440
+    }
+    function_names {
+      iid: 440
+      str: "_ZN6vulkan14command_buffer13bind_pipelineEPNS_8pipelineE19VkPipelineBindPoint"
+    }
+    frames {
+      iid: 397
+      function_name_id: 440
+      mapping_id: 32
+      rel_pc: 8528504
+    }
+    function_names {
+      iid: 439
+      str: "_ZN17GrVkCommandBuffer12bindPipelineEPK7GrVkGpu5sk_spIK12GrVkPipelineE"
+    }
+    frames {
+      iid: 396
+      function_name_id: 439
+      mapping_id: 26
+      rel_pc: 7032112
+    }
+    function_names {
+      iid: 438
+      str: "_ZN17GrVkOpsRenderPass14onBindPipelineERK13GrProgramInfoRK6SkRect"
+    }
+    frames {
+      iid: 395
+      function_name_id: 438
+      mapping_id: 26
+      rel_pc: 7084376
+    }
+    function_names {
+      iid: 437
+      str: "_ZN15GrOpsRenderPass12bindPipelineERK13GrProgramInfoRK6SkRect"
+    }
+    frames {
+      iid: 394
+      function_name_id: 437
+      mapping_id: 26
+      rel_pc: 2406796
+    }
+    function_names {
+      iid: 436
+      str: "_ZN5skgpu2v118PathStencilCoverOp9onExecuteEP14GrOpFlushStateRK6SkRect"
+    }
+    frames {
+      iid: 393
+      function_name_id: 436
+      mapping_id: 26
+      rel_pc: 3780668
+    }
+    function_names {
+      iid: 435
+      str: "_ZN5skgpu2v17OpsTask9onExecuteEP14GrOpFlushState"
+    }
+    frames {
+      iid: 392
+      function_name_id: 435
+      mapping_id: 26
+      rel_pc: 2572424
+    }
+    function_names {
+      iid: 434
+      str: "_ZN5skgpu2v115AtlasRenderTask9onExecuteEP14GrOpFlushState"
+    }
+    frames {
+      iid: 391
+      function_name_id: 434
+      mapping_id: 26
+      rel_pc: 2571240
+    }
+    frames {
+      iid: 390
+      function_name_id: 294
+      mapping_id: 26
+      rel_pc: 6359624
+    }
+    callstacks {
+      iid: 446
+      frame_ids: 232
+      frame_ids: 233
+      frame_ids: 234
+      frame_ids: 238
+      frame_ids: 239
+      frame_ids: 240
+      frame_ids: 241
+      frame_ids: 242
+      frame_ids: 243
+      frame_ids: 244
+      frame_ids: 245
+      frame_ids: 246
+      frame_ids: 390
+      frame_ids: 391
+      frame_ids: 392
+      frame_ids: 393
+      frame_ids: 394
+      frame_ids: 395
+      frame_ids: 396
+      frame_ids: 397
+      frame_ids: 398
+    }
+  }
+  perf_sample {
+    cpu: 4
+    pid: 2208
+    tid: 2256
+    cpu_mode: MODE_USER
+    timebase_count: 1600026483
+    callstack_iid: 446
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39343725052047
+  interned_data {
+    function_names {
+      iid: 448
+      str: "android.os.Message.obtain"
+    }
+    frames {
+      iid: 408
+      function_name_id: 448
+      mapping_id: 23
+      rel_pc: 5880812
+    }
+    function_names {
+      iid: 447
+      str: "android.view.Choreographer$FrameDisplayEventReceiver.onVsync"
+    }
+    frames {
+      iid: 407
+      function_name_id: 447
+      mapping_id: 23
+      rel_pc: 7286288
+    }
+    function_names {
+      iid: 446
+      str: "android.view.DisplayEventReceiver.dispatchVsync"
+    }
+    frames {
+      iid: 406
+      function_name_id: 446
+      mapping_id: 23
+      rel_pc: 6705412
+    }
+    function_names {
+      iid: 445
+      str: "_ZN7android26NativeDisplayEventReceiver13dispatchVsyncElNS_17PhysicalDisplayIdEjNS_3gui14VsyncEventDataE"
+    }
+    frames {
+      iid: 405
+      function_name_id: 445
+      mapping_id: 21
+      rel_pc: 1325596
+    }
+    function_names {
+      iid: 444
+      str: "_ZN7android22DisplayEventDispatcher11handleEventEiiPv"
+    }
+    frames {
+      iid: 404
+      function_name_id: 444
+      mapping_id: 28
+      rel_pc: 912904
+    }
+    frames {
+      iid: 403
+      function_name_id: 284
+      mapping_id: 27
+      rel_pc: 64472
+    }
+    function_names {
+      iid: 443
+      str: "_ZN7androidL38android_os_MessageQueue_nativePollOnceEP7_JNIEnvP8_jobjectli"
+    }
+    frames {
+      iid: 402
+      function_name_id: 443
+      mapping_id: 21
+      rel_pc: 1556332
+    }
+    frames {
+      iid: 401
+      function_name_id: 234
+      mapping_id: 23
+      rel_pc: 1966228
+    }
+    function_names {
+      iid: 442
+      str: "android.os.MessageQueue.next"
+    }
+    frames {
+      iid: 400
+      function_name_id: 442
+      mapping_id: 23
+      rel_pc: 5534848
+    }
+    frames {
+      iid: 399
+      function_name_id: 239
+      mapping_id: 23
+      rel_pc: 5523880
+    }
+    callstacks {
+      iid: 460
+      frame_ids: 185
+      frame_ids: 186
+      frame_ids: 187
+      frame_ids: 188
+      frame_ids: 189
+      frame_ids: 190
+      frame_ids: 191
+      frame_ids: 192
+      frame_ids: 193
+      frame_ids: 194
+      frame_ids: 195
+      frame_ids: 196
+      frame_ids: 191
+      frame_ids: 197
+      frame_ids: 198
+      frame_ids: 399
+      frame_ids: 400
+      frame_ids: 401
+      frame_ids: 402
+      frame_ids: 403
+      frame_ids: 404
+      frame_ids: 405
+      frame_ids: 285
+      frame_ids: 286
+      frame_ids: 287
+      frame_ids: 288
+      frame_ids: 406
+      frame_ids: 407
+      frame_ids: 408
+    }
+  }
+  perf_sample {
+    cpu: 5
+    pid: 2208
+    tid: 2208
+    cpu_mode: MODE_USER
+    timebase_count: 1650027988
+    callstack_iid: 460
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39343871198084
+  interned_data {
+    function_names {
+      iid: 452
+      str: "syscall"
+    }
+    frames {
+      iid: 414
+      function_name_id: 452
+      mapping_id: 19
+      rel_pc: 350352
+    }
+    function_names {
+      iid: 451
+      str: "_Z15__futex_wait_exPVvbibPK8timespec"
+    }
+    frames {
+      iid: 413
+      function_name_id: 451
+      mapping_id: 19
+      rel_pc: 369888
+    }
+    function_names {
+      iid: 450
+      str: "pthread_cond_wait"
+    }
+    frames {
+      iid: 412
+      function_name_id: 450
+      mapping_id: 19
+      rel_pc: 816968
+    }
+    function_names {
+      iid: 449
+      str: "_ZN7androidL46android_view_ThreadedRenderer_syncAndDrawFrameEP7_JNIEnvP8_jobjectlP11_jlongArrayi.__uniq.98142604362848954914070330402921370559"
+    }
+    frames {
+      iid: 411
+      function_name_id: 449
+      mapping_id: 26
+      rel_pc: 3667792
+    }
+    frames {
+      iid: 410
+      function_name_id: 234
+      mapping_id: 23
+      rel_pc: 1966520
+    }
+    frames {
+      iid: 409
+      function_name_id: 322
+      mapping_id: 23
+      rel_pc: 7410800
+    }
+    callstacks {
+      iid: 466
+      frame_ids: 185
+      frame_ids: 186
+      frame_ids: 187
+      frame_ids: 188
+      frame_ids: 189
+      frame_ids: 190
+      frame_ids: 191
+      frame_ids: 192
+      frame_ids: 193
+      frame_ids: 194
+      frame_ids: 195
+      frame_ids: 196
+      frame_ids: 191
+      frame_ids: 197
+      frame_ids: 198
+      frame_ids: 199
+      frame_ids: 200
+      frame_ids: 201
+      frame_ids: 202
+      frame_ids: 203
+      frame_ids: 204
+      frame_ids: 205
+      frame_ids: 270
+      frame_ids: 271
+      frame_ids: 272
+      frame_ids: 409
+      frame_ids: 410
+      frame_ids: 411
+      frame_ids: 412
+      frame_ids: 413
+      frame_ids: 414
+    }
+  }
+  perf_sample {
+    cpu: 0
+    pid: 2208
+    tid: 2208
+    cpu_mode: MODE_KERNEL
+    timebase_count: 1800034946
+    callstack_iid: 466
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
+packet {
+  sequence_flags: 2
+  timestamp: 39343925641932
+  interned_data {
+    function_names {
+      iid: 457
+      str: "_ZN3art28ResolveFieldWithAccessChecksEPNS_6ThreadEPNS_11ClassLinkerEtPNS_9ArtMethodEbbm"
+    }
+    frames {
+      iid: 420
+      function_name_id: 457
+      mapping_id: 22
+      rel_pc: 2595444
+    }
+    function_names {
+      iid: 456
+      str: "NterpGetInstanceFieldOffset"
+    }
+    frames {
+      iid: 419
+      function_name_id: 456
+      mapping_id: 22
+      rel_pc: 2593968
+    }
+    function_names {
+      iid: 455
+      str: "nterp_get_instance_field_offset"
+    }
+    frames {
+      iid: 418
+      function_name_id: 455
+      mapping_id: 22
+      rel_pc: 5226608
+    }
+    function_names {
+      iid: 454
+      str: "nterp_op_iget_object_slow_path"
+    }
+    frames {
+      iid: 417
+      function_name_id: 454
+      mapping_id: 22
+      rel_pc: 5200004
+    }
+    mappings {
+      iid: 37
+      exact_offset: 18960384
+      start_offset: 0
+      start: 490845904896
+      end: 490855718912
+      load_bias: 0
+      build_id: 1
+      path_string_ids: 212
+      path_string_ids: 227
+      path_string_ids: 380
+    }
+    function_names {
+      iid: 453
+      str: "android.view.ViewRootImpl.notifyDrawStarted"
+    }
+    frames {
+      iid: 416
+      function_name_id: 453
+      mapping_id: 37
+      rel_pc: 4617426
+    }
+    frames {
+      iid: 415
+      function_name_id: 246
+      mapping_id: 23
+      rel_pc: 7705464
+    }
+    callstacks {
+      iid: 472
+      frame_ids: 185
+      frame_ids: 186
+      frame_ids: 187
+      frame_ids: 188
+      frame_ids: 189
+      frame_ids: 190
+      frame_ids: 191
+      frame_ids: 192
+      frame_ids: 193
+      frame_ids: 194
+      frame_ids: 195
+      frame_ids: 196
+      frame_ids: 191
+      frame_ids: 197
+      frame_ids: 198
+      frame_ids: 199
+      frame_ids: 200
+      frame_ids: 201
+      frame_ids: 202
+      frame_ids: 203
+      frame_ids: 204
+      frame_ids: 205
+      frame_ids: 415
+      frame_ids: 416
+      frame_ids: 417
+      frame_ids: 418
+      frame_ids: 419
+      frame_ids: 420
+    }
+  }
+  perf_sample {
+    cpu: 6
+    pid: 2208
+    tid: 2208
+    cpu_mode: MODE_USER
+    timebase_count: 1850020582
+    callstack_iid: 472
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 2
+  trusted_pid: 18615
+}
