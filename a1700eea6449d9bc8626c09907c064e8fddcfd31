@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c3c639_449e538b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-24T18:30:00Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "a1700eea6449d9bc8626c09907c064e8fddcfd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25957d13_5d17e99b",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 8
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-24T18:30:00Z",
+      "side": 1,
+      "message": "In the sprit of making the CSS better maybe we should consider introducing some general font mixins? So rather than defining a font for each part of the UI the whole UI will naturally end up using a handful font/weight/color combos.",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 1
+      },
+      "revId": "a1700eea6449d9bc8626c09907c064e8fddcfd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c0ffbc_ceba397a",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 8
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-24T18:30:00Z",
+      "side": 1,
+      "message": "nit: 400 if we are using the number above for the default case otherwise this seems odd.",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 24
+      },
+      "revId": "a1700eea6449d9bc8626c09907c064e8fddcfd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dfbf18d_2fcedc17",
+        "filename": "ui/src/frontend/reorderable_cells.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-24T18:30:00Z",
+      "side": 1,
+      "message": "Can we add the extra class here if possible.",
+      "revId": "a1700eea6449d9bc8626c09907c064e8fddcfd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
