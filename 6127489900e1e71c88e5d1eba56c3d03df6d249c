@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa8cf9f_d85ab324",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-01-24T13:36:36Z",
+      "side": 1,
+      "message": "FWIW, this change reduces my .so from 795kb to 516kb which is actually close to 280kb!",
+      "range": {
+        "startLine": 15,
+        "startChar": 35,
+        "endLine": 15,
+        "endChar": 63
+      },
+      "revId": "6127489900e1e71c88e5d1eba56c3d03df6d249c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7993fe97_01d473d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-01-24T13:36:36Z",
+      "side": 1,
+      "message": "Re-patched with the new boolean argument and everything still looks good. Thanks for this change!",
+      "revId": "6127489900e1e71c88e5d1eba56c3d03df6d249c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a393e5_dde583d9",
+        "filename": "include/perfetto/tracing/internal/system_tracing_backend.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-01-24T13:36:36Z",
+      "side": 1,
+      "message": "Producer only?",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 16
+      },
+      "revId": "6127489900e1e71c88e5d1eba56c3d03df6d249c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb34ed5_3f4c28c0",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-01-24T13:36:36Z",
+      "side": 1,
+      "message": "other.enable_system_consumer",
+      "range": {
+        "startLine": 150,
+        "startChar": 20,
+        "endLine": 150,
+        "endChar": 42
+      },
+      "revId": "6127489900e1e71c88e5d1eba56c3d03df6d249c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
