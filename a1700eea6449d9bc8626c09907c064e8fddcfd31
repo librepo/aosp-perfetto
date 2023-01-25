@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1986c7c7_8134023f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-01-25T11:47:43Z",
+      "side": 1,
+      "message": "Noticed one bug due to us not centering the column: https://screenshot.googleplex.com/ACYzLi7AkynZeuZ",
+      "revId": "a1700eea6449d9bc8626c09907c064e8fddcfd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25957d13_5d17e99b",
         "filename": "ui/src/assets/common.scss",
         "patchSetId": 8
