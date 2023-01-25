@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eccd0ba0_90fbee7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-01-25T11:37:07Z",
+      "side": 1,
+      "message": "So I\u0027ve done some local testing - Desktop, tons of tabs, not touching all of them except for one for a while, one category at a time, no toplevel (or any \"Additional categories\" for that matter).\n\nMy observations:\n- If the buffer is large, I never get Renders with a missing main\n- If the buffer is small, I can get missing main\u0027s - but it looks like data loss, not legitimate idleness (as I can still that weird unnamed thread with pid\u003dtid, and as I can\u0027t trigger the same issue with a big buffer)\n\nSo I think we can move forward with this change. I\u0027ll be watching the impact closely over the next few days - we can always roll it back if it brings unintended consequences.",
+      "parentUuid": "823c4ddd_a45f0910",
+      "revId": "e6763851d8d69bbc467a77524f11f06edd779c18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "36538211_fc236951",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_reliable_range.sql",
         "patchSetId": 3
