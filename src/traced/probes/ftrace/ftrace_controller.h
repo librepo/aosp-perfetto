@@ -127,6 +127,8 @@ class FtraceController {
     std::set<FtraceDataSource*> started_data_sources_;
   };
 
+  bool AddInstance(const std::string& instance_name);
+  FtraceInstanceState* GetInstance(const std::string& instance_name);
   FtraceController(const FtraceController&) = delete;
   FtraceController& operator=(const FtraceController&) = delete;
 
@@ -135,8 +137,10 @@ class FtraceController {
 
   uint32_t GetDrainPeriodMs();
 
-  void StartIfNeeded();
-  void StopIfNeeded();
+  void StartIfNeeded(FtraceInstanceState* instance);
+  void StopIfNeeded(FtraceInstanceState* instance);
+
+  void CreateCpuReaders(FtraceInstanceState* instance);
 
   void MaybeSnapshotFtraceClock();
 
@@ -146,6 +150,7 @@ class FtraceController {
   base::ScopedFile cpu_zero_stats_fd_;
   std::unique_ptr<LazyKernelSymbolizer> symbolizer_;
   FtraceInstanceState primary_;
+  std::map<std::string, FtraceInstanceState> secondary_instances_;
   std::unique_ptr<FtraceClockSnapshot> ftrace_clock_snapshot_;
   int generation_ = 0;
   bool retain_ksyms_on_stop_ = false;
