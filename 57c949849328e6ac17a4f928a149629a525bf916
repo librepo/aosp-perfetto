@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d643b20_b90bd9cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1984135
+      },
+      "writtenOn": "2023-01-25T19:15:44Z",
+      "side": 1,
+      "message": "Hello,\nThis is a small update to accept parsing of traces from more types of systems, thanks!",
+      "revId": "57c949849328e6ac17a4f928a149629a525bf916",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a19f21b0_f1fd5735",
