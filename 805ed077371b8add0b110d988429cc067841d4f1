@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "294fc44d_40c2a4ad",
+        "filename": "docs/faq.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-25T11:24:55Z",
+      "side": 1,
+      "message": "here and below: whitespace",
+      "range": {
+        "startLine": 27,
+        "startChar": 59,
+        "endLine": 27,
+        "endChar": 61
+      },
+      "revId": "805ed077371b8add0b110d988429cc067841d4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc68482_434e4425",
+        "filename": "docs/faq.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-25T11:24:55Z",
+      "side": 1,
+      "message": "* TrackEvent is the \"actual\" name for the part of the protobufs which people can emit: you should link to https://perfetto.dev/docs/instrumentation/track-events\n* These are file extensions not formats - all of these extensions are really the same format and are referred to as \"Perfetto\u0027s native protobuf format\".\n* Never recommend textproto as a solution: we only use it for tests intentionally. It\u0027s not backwards compatible and other people should never use it for anything",
+      "range": {
+        "startLine": 31,
+        "startChar": 24,
+        "endLine": 31,
+        "endChar": 68
+      },
+      "revId": "805ed077371b8add0b110d988429cc067841d4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12eafff8_0a6197ba",
+        "filename": "docs/faq.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-25T11:24:55Z",
+      "side": 1,
+      "message": "`Alternatively, use b/e events in JSON which do support overlapping events on a single track. Note that JSON traces are considered a legacy trace format and are supported on a best-effort basis.`",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 80
+      },
+      "revId": "805ed077371b8add0b110d988429cc067841d4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aa3dd96_7aae9825",
+        "filename": "docs/faq.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-25T11:24:55Z",
+      "side": 1,
+      "message": "JSON",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 4
+      },
+      "revId": "805ed077371b8add0b110d988429cc067841d4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
