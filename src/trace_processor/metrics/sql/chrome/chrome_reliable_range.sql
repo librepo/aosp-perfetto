@@ -19,7 +19,26 @@
 -- 3. The "reliable range" is an intersection of reliable thread ranges for all threads such that:
 --   a. The number of events on the thread is at or above 25p.
 --   b. The event rate for the thread is at or above 75p.
+-- Note: this metric considers only chrome processes and their threads, i.e. the ones with
+-- chrome_process in ProcessDescriptor. All other processes and threads are ignored.
 SELECT IMPORT('common.metadata');
+
+DROP VIEW IF EXISTS chrome_upids;
+
+CREATE VIEW chrome_upids
+AS
+SELECT upid
+FROM process
+WHERE EXTRACT_ARG(process.arg_set_id, 'chrome.process_type') IS NOT NULL;
+
+DROP VIEW IF EXISTS chrome_utids;
+
+CREATE VIEW chrome_utids
+AS
+SELECT utid
+FROM thread
+WHERE upid IN (SELECT upid FROM chrome_upids);
+
 
 DROP VIEW IF EXISTS chrome_event_stats_per_thread;
 
@@ -30,7 +49,8 @@ SELECT
 FROM thread_track
 JOIN slice
   ON thread_track.id = slice.track_id
-GROUP BY utid;
+GROUP BY utid
+WHERE utid IN (SELECT utid FROM chrome_utids);
 
 DROP VIEW IF EXISTS chrome_event_cnt_cutoff;
 
