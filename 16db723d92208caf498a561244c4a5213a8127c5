@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f4e878_43c528c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-25T18:34:49Z",
+      "side": 1,
+      "message": "lgtm, but with an alternative to consider ;)",
+      "revId": "16db723d92208caf498a561244c4a5213a8127c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4d9eed2_0f83f8a3",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_reliable_range.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-25T18:34:49Z",
+      "side": 1,
+      "message": "A possible alternative might be to look only for utids with a thread_track that came from a track descriptor: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/importers/proto/track_event_tracker.cc;drc\u003d977549a978a2a538a6ac80eeefd8c56e10ffcd16;l\u003d224\n\nThose thread tracks should have) slices that were emitted by the respective thread, i.e. the first_packet_on_sequence should work for these. (There\u0027s still a possible issue for tracks that can mix both slices from track event and from atrace -- but that\u0027s also possible for Chrome thread tracks in system traces.)\n\nIf you wanted to try this, I think a simple `WHERE EXTRACT_ARG(thread_track.arg_set_id, \u0027source\u0027) \u003d \u0027descriptor\u0027` in the chrome_event_stats_per_thread view\u0027s SELECT should do -- you\u0027d probably not need any chrome_upids/chrome_utids views then.",
+      "revId": "16db723d92208caf498a561244c4a5213a8127c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
