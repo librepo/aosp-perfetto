@@ -34,6 +34,40 @@
       "parentUuid": "21116506_6f441ac9",
       "revId": "e6763851d8d69bbc467a77524f11f06edd779c18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36538211_fc236951",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_reliable_range.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-25T09:28:10Z",
+      "side": 1,
+      "message": "Mentioned in the earlier comment -- This could be true today, but I\u0027m not sure we can generically rely on it, so we may need to revisit this sooner or later.\n\nI\u0027m happy to start with this, and see how we fare 😊",
+      "revId": "e6763851d8d69bbc467a77524f11f06edd779c18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52dace68_0bf8052a",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_reliable_range.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-25T09:28:10Z",
+      "side": 1,
+      "message": "Would it make sense to plumb the main thread loss reason separately here?",
+      "revId": "e6763851d8d69bbc467a77524f11f06edd779c18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
