@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c37cfb3_ed27534f",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-25T11:25:40Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 792,
+        "startChar": 18,
+        "endLine": 792,
+        "endChar": 19
+      },
+      "revId": "f7aa0e5edf00870430f5e381843a705ae9e1291d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
