@@ -74,6 +74,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "634415ff_62e05179",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-25T12:06:02Z",
+      "side": 1,
+      "message": "SGTM. Thanks for double checking 😊\n\nRe threads tracking: Yes, the only way to do this would be to track within each process using some kind of global state (e.g. one idea: make each thread increment a per-process atomic on the first event it emits after incr state reset, and then emit that number into the trace (\u0026 reset it) on the next incr. state reset -- that way, you\u0027d know how many threads should have been active in between the prior reset and the current one).",
+      "parentUuid": "eccd0ba0_90fbee7f",
+      "revId": "e6763851d8d69bbc467a77524f11f06edd779c18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "36538211_fc236951",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_reliable_range.sql",
         "patchSetId": 3
