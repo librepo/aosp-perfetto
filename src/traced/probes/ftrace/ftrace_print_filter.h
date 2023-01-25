@@ -21,6 +21,7 @@
 #include <vector>
 
 #include "perfetto/ext/base/optional.h"
+#include "perfetto/ext/base/string_view.h"
 #include "src/traced/probes/ftrace/proto_translation_table.h"
 
 namespace perfetto {
@@ -38,10 +39,9 @@ class FtracePrintFilter {
   // Builds a filter from a proto config.
   explicit FtracePrintFilter(const protos::gen::FtraceConfig::PrintFilter&);
 
-  // Returns true if a string is allowed by this filter, false otherwise.
-  // The string begins at `start` and terminates after `size` bytes, or at the
-  // first '\0' byte, whichever comes first.
-  bool IsAllowed(const char* start, size_t size) const;
+  // Returns true if the string `msg` is allowed by this filter, false
+  // otherwise.
+  bool IsAllowed(base::StringView msg) const;
 
  private:
   struct Rule {
@@ -55,7 +55,7 @@ class FtracePrintFilter {
     bool allow;
   };
 
-  static bool RuleMatches(const Rule&, const char* start, size_t size);
+  static bool RuleMatches(const Rule&, base::StringView msg);
 
   std::vector<Rule> rules_;
 };

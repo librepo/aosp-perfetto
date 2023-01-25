@@ -29,7 +29,7 @@ TEST(FtracePrintFilterTest, EmptyConfigDefaultAllows) {
   FtraceConfig::PrintFilter conf;
   FtracePrintFilter filter(conf);
 
-  EXPECT_TRUE(filter.IsAllowed("word", 4));
+  EXPECT_TRUE(filter.IsAllowed("word"));
 }
 
 TEST(FtracePrintFilterTest, OneRuleMatchesAllows) {
@@ -39,7 +39,7 @@ TEST(FtracePrintFilterTest, OneRuleMatchesAllows) {
   rule->set_allow(true);
   FtracePrintFilter filter(conf);
 
-  EXPECT_TRUE(filter.IsAllowed("word", 4));
+  EXPECT_TRUE(filter.IsAllowed("word"));
 }
 
 TEST(FtracePrintFilterTest, OneRuleMatchesDenies) {
@@ -49,7 +49,7 @@ TEST(FtracePrintFilterTest, OneRuleMatchesDenies) {
   rule->set_allow(false);
   FtracePrintFilter filter(conf);
 
-  EXPECT_FALSE(filter.IsAllowed("word", 4));
+  EXPECT_FALSE(filter.IsAllowed("word"));
 }
 
 TEST(FtracePrintFilterTest, OneRuleMatchesLongSize) {
@@ -59,7 +59,7 @@ TEST(FtracePrintFilterTest, OneRuleMatchesLongSize) {
   rule->set_allow(false);
   FtracePrintFilter filter(conf);
 
-  EXPECT_FALSE(filter.IsAllowed("word", 120));
+  EXPECT_FALSE(filter.IsAllowed("wordverylongsize"));
 }
 
 TEST(FtracePrintFilterTest, OneRuleMatchesShortSize) {
@@ -69,17 +69,27 @@ TEST(FtracePrintFilterTest, OneRuleMatchesShortSize) {
   rule->set_allow(false);
   FtracePrintFilter filter(conf);
 
-  EXPECT_FALSE(filter.IsAllowed("word", 1));
+  EXPECT_FALSE(filter.IsAllowed("w"));
 }
 
-TEST(FtracePrintFilterTest, OneRuleDoesntMatchLongSize) {
+TEST(FtracePrintFilterTest, OneRuleDoesntMatchSize) {
   FtraceConfig::PrintFilter conf;
   auto* rule = conf.add_rules();
   rule->set_prefix("verylongprefix");
   rule->set_allow(false);
   FtracePrintFilter filter(conf);
 
-  EXPECT_TRUE(filter.IsAllowed("short", 120));
+  EXPECT_TRUE(filter.IsAllowed("short"));
+}
+
+TEST(FtracePrintFilterTest, OneRuleDoesntMatchContent) {
+  FtraceConfig::PrintFilter conf;
+  auto* rule = conf.add_rules();
+  rule->set_prefix("verylongprefix");
+  rule->set_allow(false);
+  FtracePrintFilter filter(conf);
+
+  EXPECT_TRUE(filter.IsAllowed("verylongnonmatchingprefix"));
 }
 
 TEST(FtracePrintFilterTest, OneRuleWildcard) {
@@ -89,7 +99,7 @@ TEST(FtracePrintFilterTest, OneRuleWildcard) {
   rule->set_allow(false);
   FtracePrintFilter filter(conf);
 
-  EXPECT_FALSE(filter.IsAllowed("anything", 8));
+  EXPECT_FALSE(filter.IsAllowed("anything"));
 }
 
 TEST(FtracePrintFilterTest, TwoRulesMatchFirst) {
@@ -106,7 +116,7 @@ TEST(FtracePrintFilterTest, TwoRulesMatchFirst) {
   }
   FtracePrintFilter filter(conf);
 
-  EXPECT_FALSE(filter.IsAllowed("word", 120));
+  EXPECT_FALSE(filter.IsAllowed("word"));
 }
 
 TEST(FtracePrintFilterTest, TwoRulesMatchesSecond) {
@@ -123,7 +133,20 @@ TEST(FtracePrintFilterTest, TwoRulesMatchesSecond) {
   }
   FtracePrintFilter filter(conf);
 
-  EXPECT_FALSE(filter.IsAllowed("word", 120));
+  EXPECT_FALSE(filter.IsAllowed("word"));
+}
+
+// This behavior was different in android T
+TEST(FtracePrintFilterTest, ZeroInPrefixContinuesMatching) {
+  FtraceConfig::PrintFilter conf;
+  auto* rule = conf.add_rules();
+  rule->set_prefix(std::string("w\0a", 3));
+  rule->set_allow(false);
+  FtracePrintFilter filter(conf);
+
+  std::string msg("w\0b", 3);
+
+  EXPECT_TRUE(filter.IsAllowed(base::StringView(msg)));
 }
 
 TEST(FtracePrintFilterTest, AtraceRuleTypeDoesntMatch) {
@@ -135,7 +158,7 @@ TEST(FtracePrintFilterTest, AtraceRuleTypeDoesntMatch) {
   rule->set_allow(false);
   FtracePrintFilter filter(conf);
 
-  EXPECT_TRUE(filter.IsAllowed("B", 1));
+  EXPECT_TRUE(filter.IsAllowed("B"));
 }
 
 TEST(FtracePrintFilterTest, AtraceRuleNoFirstSlash) {
@@ -147,7 +170,7 @@ TEST(FtracePrintFilterTest, AtraceRuleNoFirstSlash) {
   rule->set_allow(false);
   FtracePrintFilter filter(conf);
 
-  EXPECT_TRUE(filter.IsAllowed("Cnopipemycounter", 16));
+  EXPECT_TRUE(filter.IsAllowed("Cnopipemycounter"));
 }
 
 TEST(FtracePrintFilterTest, AtraceRuleNoFirstSlashEnd) {
@@ -159,7 +182,7 @@ TEST(FtracePrintFilterTest, AtraceRuleNoFirstSlashEnd) {
   rule->set_allow(false);
   FtracePrintFilter filter(conf);
 
-  EXPECT_TRUE(filter.IsAllowed("C", 1));
+  EXPECT_TRUE(filter.IsAllowed("C"));
 }
 
 TEST(FtracePrintFilterTest, AtraceRuleNonIntPid) {
@@ -171,7 +194,7 @@ TEST(FtracePrintFilterTest, AtraceRuleNonIntPid) {
   rule->set_allow(false);
   FtracePrintFilter filter(conf);
 
-  EXPECT_TRUE(filter.IsAllowed("C|badpid|mycounter", 18));
+  EXPECT_TRUE(filter.IsAllowed("C|badpid|mycounter"));
 }
 
 TEST(FtracePrintFilterTest, AtraceRuleEndAfterPid) {
@@ -183,7 +206,7 @@ TEST(FtracePrintFilterTest, AtraceRuleEndAfterPid) {
   rule->set_allow(false);
   FtracePrintFilter filter(conf);
 
-  EXPECT_TRUE(filter.IsAllowed("C|111111", 8));
+  EXPECT_TRUE(filter.IsAllowed("C|111111"));
 }
 
 TEST(FtracePrintFilterTest, AtraceRuleNoSecondSlash) {
@@ -195,7 +218,7 @@ TEST(FtracePrintFilterTest, AtraceRuleNoSecondSlash) {
   rule->set_allow(false);
   FtracePrintFilter filter(conf);
 
-  EXPECT_TRUE(filter.IsAllowed("C|111111Xmycounter", 18));
+  EXPECT_TRUE(filter.IsAllowed("C|111111Xmycounter"));
 }
 
 TEST(FtracePrintFilterTest, AtraceRuleAfterPrefixDoesntMatch) {
@@ -207,7 +230,7 @@ TEST(FtracePrintFilterTest, AtraceRuleAfterPrefixDoesntMatch) {
   rule->set_allow(false);
   FtracePrintFilter filter(conf);
 
-  EXPECT_TRUE(filter.IsAllowed("C|111111|nomatch", 16));
+  EXPECT_TRUE(filter.IsAllowed("C|111111|nomatch"));
 }
 
 TEST(FtracePrintFilterTest, AtraceRuleMatches) {
@@ -219,7 +242,21 @@ TEST(FtracePrintFilterTest, AtraceRuleMatches) {
   rule->set_allow(false);
   FtracePrintFilter filter(conf);
 
-  EXPECT_FALSE(filter.IsAllowed("C|111111|mycounter...", 21));
+  EXPECT_FALSE(filter.IsAllowed("C|111111|mycounter..."));
+}
+
+TEST(FtracePrintFilterTest, AtraceRuleMatchesZeroInPrefixContinues) {
+  FtraceConfig::PrintFilter conf;
+  auto* rule = conf.add_rules();
+  auto* atrace = rule->mutable_atrace_msg();
+  atrace->set_type("C");
+  atrace->set_prefix(std::string("pref\0a", 6));
+  rule->set_allow(false);
+  FtracePrintFilter filter(conf);
+
+  std::string msg("C|111111|pref\0b", 15);
+
+  EXPECT_TRUE(filter.IsAllowed(base::StringView(msg)));
 }
 
 }  // namespace
