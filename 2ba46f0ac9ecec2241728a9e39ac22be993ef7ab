@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26d6d708_9f12e286",
+        "filename": "src/traced/probes/ftrace/ftrace_print_filter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-25T15:08:28Z",
+      "side": 1,
+      "message": "Ahh, I see. I forgot that we marked string-\u003eStringView conversions as explicit in perfetto (as opposed to absl/cpp17). I thought all of this was going to be implicit so the only things changing were the function args.\n\nLet\u0027s drop this patch since it\u0027s indeed unnecessarily verbose for no gain, sorry for the noise.",
+      "range": {
+        "startLine": 65,
+        "startChar": 34,
+        "endLine": 65,
+        "endChar": 72
+      },
+      "revId": "2ba46f0ac9ecec2241728a9e39ac22be993ef7ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
