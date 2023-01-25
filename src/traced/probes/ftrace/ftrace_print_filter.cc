@@ -25,18 +25,9 @@ namespace perfetto {
 namespace {
 using ::perfetto::protos::gen::FtraceConfig;
 
-bool PrefixMatches(const std::string& prefix, const char* start, size_t size) {
-  if (prefix.size() > size) {
-    return false;
-  }
-  return strncmp(prefix.c_str(), start, prefix.size()) == 0;
-}
-
-bool AtraceMessageMatches(const std::string& before_pid_part,
-                          const std::string& after_pid_prefix,
-                          const char* start,
-                          size_t size) {
-  base::StringView s(start, size);
+bool AtraceMessageMatches(base::StringView before_pid_part,
+                          base::StringView after_pid_prefix,
+                          base::StringView s) {
   if (!s.StartsWith(base::StringView(before_pid_part))) {
     return false;
   }
@@ -62,23 +53,21 @@ bool AtraceMessageMatches(const std::string& before_pid_part,
   skip_pid_count++;
   s = s.substr(skip_pid_count);
 
-  return PrefixMatches(after_pid_prefix, s.data(), s.size());
+  return s.StartsWith(after_pid_prefix);
 }
 
 }  // namespace
 
 // static
-bool FtracePrintFilter::RuleMatches(const Rule& rule,
-                                    const char* start,
-                                    size_t size) {
+bool FtracePrintFilter::RuleMatches(const Rule& rule, base::StringView msg) {
   switch (rule.type) {
     case Rule::Type::kAtraceMessage:
-      return AtraceMessageMatches(rule.before_pid_part, rule.prefix, start,
-                                  size);
+      return AtraceMessageMatches(base::StringView(rule.before_pid_part),
+                                  base::StringView(rule.prefix), msg);
     case Rule::Type::kPrefixMatch:
       break;
   }
-  return PrefixMatches(rule.prefix, start, size);
+  return msg.StartsWith(base::StringView(rule.prefix));
 }
 
 FtracePrintFilter::FtracePrintFilter(const FtraceConfig::PrintFilter& conf) {
@@ -98,9 +87,9 @@ FtracePrintFilter::FtracePrintFilter(const FtraceConfig::PrintFilter& conf) {
   }
 }
 
-bool FtracePrintFilter::IsAllowed(const char* start, size_t size) const {
+bool FtracePrintFilter::IsAllowed(base::StringView msg) const {
   for (const Rule& rule : rules_) {
-    if (RuleMatches(rule, start, size)) {
+    if (RuleMatches(rule, msg)) {
       return rule.allow;
     }
   }
@@ -151,8 +140,9 @@ bool FtracePrintFilterConfig::IsEventInteresting(const uint8_t* start,
   }
 
   const uint8_t* field_start = start + buf_field_offset_;
-  return filter_.IsAllowed(reinterpret_cast<const char*>(field_start),
-                           static_cast<size_t>(end - field_start));
+  return filter_.IsAllowed(
+      base::StringView(reinterpret_cast<const char*>(field_start),
+                       static_cast<size_t>(end - field_start)));
 }
 
 }  // namespace perfetto
