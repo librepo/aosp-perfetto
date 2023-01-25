@@ -144,7 +144,8 @@ ProbesProducer::CreateDSInstance<FtraceDataSource>(
     }
   }
 
-  PERFETTO_LOG("Ftrace setup (target_buf=%" PRIu32 ")", config.target_buffer());
+  PERFETTO_LOG("Ftrace setup (target_buf=%" PRIu32 " instance=%s)",
+               config.target_buffer(), ftrace_config.instance_name().c_str());
   const BufferID buffer_id = static_cast<BufferID>(config.target_buffer());
   std::unique_ptr<FtraceDataSource> data_source(new FtraceDataSource(
       ftrace_->GetWeakPtr(), session_id, std::move(ftrace_config),
