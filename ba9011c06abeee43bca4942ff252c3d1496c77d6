@@ -94,6 +94,30 @@
       },
       "revId": "ba9011c06abeee43bca4942ff252c3d1496c77d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e782a4fe_dbd097ec",
+        "filename": "src/traced/probes/ftrace/ftrace_print_filter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-25T12:04:42Z",
+      "side": 1,
+      "message": "I spoke too generally, there are no conversions to std::string specifically.\nI was mostly considering e.g. line 65, where we\u0027re unpacking a stringview back into a char*+size_t.\n\nI was thinking of, why are the function signatures not:\n```\nbool FtracePrintFilter::RuleMatches(const Rule\u0026 rule,\n                                    base::StringView payload) {\n```\n```\nbool AtraceMessageMatches(base::StringView before_pid_part,\n                          base::StringView after_pid_prefix,\n                          base::StringView payload) {\n```",
+      "parentUuid": "c80ec2b1_57381bc9",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "ba9011c06abeee43bca4942ff252c3d1496c77d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
