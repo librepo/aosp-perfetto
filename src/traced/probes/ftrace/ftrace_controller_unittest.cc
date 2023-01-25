@@ -19,7 +19,9 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+#include <memory>
 
+#include "ftrace_procfs.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "src/traced/probes/ftrace/compact_sched.h"
 #include "src/traced/probes/ftrace/cpu_reader.h"
@@ -99,38 +101,39 @@ std::unique_ptr<FtraceConfigMuxer> FakeModel(FtraceProcfs* ftrace,
 
 class MockFtraceProcfs : public FtraceProcfs {
  public:
-  explicit MockFtraceProcfs(size_t cpu_count = 1) : FtraceProcfs("/root/") {
+  explicit MockFtraceProcfs(const std::string& root, size_t cpu_count = 1)
+      : FtraceProcfs(root) {
     ON_CALL(*this, NumberOfCpus()).WillByDefault(Return(cpu_count));
     EXPECT_CALL(*this, NumberOfCpus()).Times(AnyNumber());
 
-    ON_CALL(*this, ReadFileIntoString("/root/trace_clock"))
+    ON_CALL(*this, ReadFileIntoString(root + "trace_clock"))
         .WillByDefault(Return("local global [boot]"));
-    EXPECT_CALL(*this, ReadFileIntoString("/root/trace_clock"))
+    EXPECT_CALL(*this, ReadFileIntoString(root + "trace_clock"))
         .Times(AnyNumber());
 
-    ON_CALL(*this, ReadFileIntoString("/root/per_cpu/cpu0/stats"))
+    ON_CALL(*this, ReadFileIntoString(root + "per_cpu/cpu0/stats"))
         .WillByDefault(Return(""));
-    EXPECT_CALL(*this, ReadFileIntoString("/root/per_cpu/cpu0/stats"))
+    EXPECT_CALL(*this, ReadFileIntoString(root + "per_cpu/cpu0/stats"))
         .Times(AnyNumber());
 
-    ON_CALL(*this, ReadFileIntoString("/root/events//not_an_event/format"))
+    ON_CALL(*this, ReadFileIntoString(root + "events//not_an_event/format"))
         .WillByDefault(Return(""));
-    EXPECT_CALL(*this, ReadFileIntoString("/root/events//not_an_event/format"))
+    EXPECT_CALL(*this, ReadFileIntoString(root + "events//not_an_event/format"))
         .Times(AnyNumber());
 
-    ON_CALL(*this, ReadFileIntoString("/root/events/group/bar/format"))
+    ON_CALL(*this, ReadFileIntoString(root + "events/group/bar/format"))
         .WillByDefault(Return(""));
-    EXPECT_CALL(*this, ReadFileIntoString("/root/events/group/bar/format"))
+    EXPECT_CALL(*this, ReadFileIntoString(root + "events/group/bar/format"))
         .Times(AnyNumber());
 
     ON_CALL(*this, WriteToFile(_, _)).WillByDefault(Return(true));
     ON_CALL(*this, ClearFile(_)).WillByDefault(Return(true));
 
-    ON_CALL(*this, WriteToFile("/root/tracing_on", _))
+    ON_CALL(*this, WriteToFile(root + "tracing_on", _))
         .WillByDefault(Invoke(this, &MockFtraceProcfs::WriteTracingOn));
-    ON_CALL(*this, ReadOneCharFromFile("/root/tracing_on"))
+    ON_CALL(*this, ReadOneCharFromFile(root + "tracing_on"))
         .WillByDefault(Invoke(this, &MockFtraceProcfs::ReadTracingOn));
-    EXPECT_CALL(*this, ReadOneCharFromFile("/root/tracing_on"))
+    EXPECT_CALL(*this, ReadOneCharFromFile(root + "tracing_on"))
         .Times(AnyNumber());
   }
 
@@ -155,11 +158,14 @@ class MockFtraceProcfs : public FtraceProcfs {
   MOCK_METHOD1(ClearFile, bool(const std::string& path));
   MOCK_METHOD1(IsFileWriteable, bool(const std::string& path));
   MOCK_CONST_METHOD1(ReadFileIntoString, std::string(const std::string& path));
+  MOCK_CONST_METHOD1(
+      ForInstance,
+      std::unique_ptr<FtraceProcfs>(const std::string& instance_name));
 
   bool is_tracing_on() { return tracing_on_; }
 
  private:
-  bool tracing_on_ = false;
+  bool tracing_on_;
 };
 
 }  // namespace
@@ -216,10 +222,10 @@ std::unique_ptr<TestFtraceController> CreateTestController(
   std::unique_ptr<MockFtraceProcfs> ftrace_procfs;
   if (procfs_is_nice_mock) {
     ftrace_procfs = std::unique_ptr<MockFtraceProcfs>(
-        new NiceMock<MockFtraceProcfs>(cpu_count));
+        new NiceMock<MockFtraceProcfs>("/root/", cpu_count));
   } else {
-    ftrace_procfs =
-        std::unique_ptr<MockFtraceProcfs>(new MockFtraceProcfs(cpu_count));
+    ftrace_procfs = std::unique_ptr<MockFtraceProcfs>(
+        new MockFtraceProcfs("/root/", cpu_count));
   }
 
   auto table = FakeTable(ftrace_procfs.get());
@@ -333,6 +339,14 @@ TEST(FtraceControllerTest, MultipleSinks) {
   EXPECT_CALL(*controller->procfs(),
               ClearFile(MatchesRegex("/root/per_cpu/cpu[0-9]/trace")));
   data_sourceB.reset();
+}
+
+TEST(FtraceControllerTest, SecondaryInstanceDoesNotExist) {
+  auto controller = CreateTestController(false /* nice procfs */);
+  FtraceConfig config = CreateFtraceConfig({"group/foo"});
+  config.set_instance_name("instance/does-not-exist");
+
+  EXPECT_EQ(controller->AddFakeDataSource(config), nullptr);
 }
 
 TEST(FtraceControllerTest, ControllerMayDieFirst) {
