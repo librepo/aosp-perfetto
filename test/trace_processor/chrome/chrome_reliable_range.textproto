@@ -2,7 +2,7 @@
 # 12, and 13. The third thread has first_packet_on_sequence, so it should be
 # ignored for the reliable range computation.
 
-# Track descriptors for each thread.
+# Track descriptors for each thread and process.
 packet {
   timestamp: 1
   incremental_state_cleared: true
@@ -17,6 +17,20 @@ packet {
   }
 }
 packet {
+  timestamp: 1
+  trusted_packet_sequence_id: 1
+  track_descriptor {
+    uuid: 1
+    process {
+      pid: 1
+    }
+    chrome_process {
+      process_type: PROCESS_UTILITY
+    }
+  }
+}
+
+packet {
   timestamp: 2
   incremental_state_cleared: true
   trusted_packet_sequence_id: 2
@@ -30,6 +44,20 @@ packet {
   }
 }
 packet {
+  timestamp: 2
+  trusted_packet_sequence_id: 2
+  track_descriptor {
+    uuid: 22
+    process {
+      pid: 2
+    }
+    chrome_process {
+      process_type: PROCESS_UTILITY
+    }
+  }
+}
+
+packet {
   timestamp: 3
   incremental_state_cleared: true
   first_packet_on_sequence: true
@@ -41,6 +69,19 @@ packet {
       tid: 3
     }
     parent_uuid: 0
+  }
+}
+packet {
+  timestamp: 3
+  trusted_packet_sequence_id: 3
+  track_descriptor {
+    uuid: 33
+    process {
+      pid: 3
+    }
+    chrome_process {
+      process_type: PROCESS_UTILITY
+    }
   }
 }
 
