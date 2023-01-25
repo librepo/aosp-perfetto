@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ff5007c_32919272",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 8
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-01-25T11:40:56Z",
+      "side": 1,
+      "message": "The way that I can see resolving that comment is to make the name more generic + maybe move it to a separate file with font mixins. Does that sound good? I don\u0027t have any good ideas what a more generic name should be though",
+      "parentUuid": "25957d13_5d17e99b",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 1
+      },
+      "revId": "a1700eea6449d9bc8626c09907c064e8fddcfd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40c0ffbc_ceba397a",
         "filename": "ui/src/assets/common.scss",
         "patchSetId": 8
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-24T18:30:00Z",
       "side": 1,
       "message": "nit: 400 if we are using the number above for the default case otherwise this seems odd.",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 24
+      },
+      "revId": "a1700eea6449d9bc8626c09907c064e8fddcfd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "462884d1_44e6c2c3",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 8
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-01-25T11:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40c0ffbc_ceba397a",
       "range": {
         "startLine": 257,
         "startChar": 0,
@@ -77,6 +125,24 @@
       "writtenOn": "2023-01-24T18:30:00Z",
       "side": 1,
       "message": "Can we add the extra class here if possible.",
+      "revId": "a1700eea6449d9bc8626c09907c064e8fddcfd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "188f5182_aba4ad6b",
+        "filename": "ui/src/frontend/reorderable_cells.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-01-25T11:40:56Z",
+      "side": 1,
+      "message": "It looks like I can, but it would involve changing the syntax of suffix from \u0027.class\u0027 to \u0027 class\u0027 which is how multiple classes seems to need to be concatenated when using \u0027class\u0027 attribute. Do you think it\u0027s worth it making that change?\n\nI\u0027ve also been thinking of writing some kind of utility a la https://www.npmjs.com/package/classnames in order to make the concatenation of multiple classes easier",
+      "parentUuid": "8dfbf18d_2fcedc17",
       "revId": "a1700eea6449d9bc8626c09907c064e8fddcfd31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
