@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "823c4ddd_a45f0910",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-01-25T10:47:19Z",
+      "side": 1,
+      "message": "Let me do some local testing for the scenario you\u0027ve described.\n\nPer traces I\u0027ve checked so far and per offline discussions with other people on our team - at least Browser and Render Main should be there in all scenarios we\u0027ve got (assuming that the process is there at all). On top of that (again, based on the traces I\u0027ve viewed + feedback other people), the issue \"The reliable range is long according to the metric, but I can see that Browser/Render main is missing - this doesn\u0027t make sense, and this lowers my trust in the metric\" is common, especially on mobile. Because of this, I\u0027m thinking that we might be better off making this change even it means some false negatives as long as those are very rare.\n\nFor threads tracking - yes, we discussed it a while ago. I believe the conclusion was that we didn\u0027t have a good way to track all threads that should be present (~\u003d active threads), unlike processes, that\u0027s why we didn\u0027t go there. The fundamental issue was: the tracing service generally can\u0027t tell the difference between an idle thread (i.e. nothing is going, so no events and no thread descriptor, but no data loss either) from a thread that fails to emit events/descriptor due to data loss. It\u0027s different for processes because a each process (\u003d producer) receives an \"incremental state cleared\" event from the tracing service, and is expected to run a callback (on some threads, we don\u0027t know in advance which one) that emits a process descriptor, even if it\u0027s fully idle otherwise.",
+      "parentUuid": "bc04fa11_87b26594",
+      "revId": "e6763851d8d69bbc467a77524f11f06edd779c18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "36538211_fc236951",
@@ -66,6 +84,24 @@
       "writtenOn": "2023-01-25T09:28:10Z",
       "side": 1,
       "message": "Would it make sense to plumb the main thread loss reason separately here?",
+      "revId": "e6763851d8d69bbc467a77524f11f06edd779c18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e350534_df71a423",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_reliable_range.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-01-25T10:47:19Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "52dace68_0bf8052a",
       "revId": "e6763851d8d69bbc467a77524f11f06edd779c18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
