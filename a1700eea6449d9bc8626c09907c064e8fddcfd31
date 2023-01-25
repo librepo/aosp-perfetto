@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68a90601_5586eb8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-01-25T12:07:43Z",
+      "side": 1,
+      "message": "Oh right, I spotted that one too at some point but then forgot to make not of it. Thanks for a reminder, will keep this comment thread unresolved until it\u0027s fixed.",
+      "parentUuid": "1986c7c7_8134023f",
+      "revId": "a1700eea6449d9bc8626c09907c064e8fddcfd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25957d13_5d17e99b",
         "filename": "ui/src/assets/common.scss",
         "patchSetId": 8
