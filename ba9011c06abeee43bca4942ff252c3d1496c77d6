@@ -70,6 +70,30 @@
       },
       "revId": "ba9011c06abeee43bca4942ff252c3d1496c77d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80ec2b1_57381bc9",
+        "filename": "src/traced/probes/ftrace/ftrace_print_filter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-25T11:48:29Z",
+      "side": 1,
+      "message": "\u003e to std::string\n\nI specifically tried to avoid that. Where do you see the conversion to std::string?",
+      "parentUuid": "4b58c5d6_2fcfa270",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "ba9011c06abeee43bca4942ff252c3d1496c77d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
