@@ -23,8 +23,19 @@ packet {
       pid: 1
       tid: 1
     }
+    parent_uuid: 0
+  }
+}
+packet {
+  timestamp: 1
+  trusted_packet_sequence_id: 11
+  track_descriptor {
+    uuid: 11
     process {
-        pid: 1
+      pid: 1
+    }
+    chrome_process {
+      process_type: PROCESS_UTILITY
     }
     parent_uuid: 0
   }
