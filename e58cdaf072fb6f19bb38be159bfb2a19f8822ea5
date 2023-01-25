@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "404980db_1b53cbba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-25T11:07:39Z",
+      "side": 1,
+      "message": "Good idea, done, thanks!",
+      "parentUuid": "3818678a_6c0fbc77",
+      "revId": "e58cdaf072fb6f19bb38be159bfb2a19f8822ea5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51e7d13f_775f7c55",
@@ -53,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a297c41_faa34fb5",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-25T11:07:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19f4120f_7a2ecfac",
+      "revId": "e58cdaf072fb6f19bb38be159bfb2a19f8822ea5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d819e898_c2a7c214",
@@ -72,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c558d0ef_2ef0b588",
+        "filename": "src/tracing/internal/system_tracing_backend.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-25T11:07:39Z",
+      "side": 1,
+      "message": "Interesting, I didn\u0027t realize this was introduced so recently for chromium. If it\u0027s not used, we could. Although, maybe not everybody that uses the SDK uses -ffunction-sections, so an explicit build flag may be useful for someone.",
+      "parentUuid": "d819e898_c2a7c214",
+      "revId": "e58cdaf072fb6f19bb38be159bfb2a19f8822ea5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd4bdd64_837e49c8",
         "filename": "src/tracing/internal/system_tracing_backend.cc",
         "patchSetId": 5
@@ -83,6 +137,30 @@
       "writtenOn": "2023-01-24T18:21:25Z",
       "side": 1,
       "message": "can you mention the enable_system_consumer init arg here? so it\u0027s clear what to change",
+      "range": {
+        "startLine": 117,
+        "startChar": 58,
+        "endLine": 117,
+        "endChar": 59
+      },
+      "revId": "e58cdaf072fb6f19bb38be159bfb2a19f8822ea5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "270dc6ab_11959afa",
+        "filename": "src/tracing/internal/system_tracing_backend.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-25T11:07:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd4bdd64_837e49c8",
       "range": {
         "startLine": 117,
         "startChar": 58,
