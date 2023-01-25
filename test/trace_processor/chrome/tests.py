@@ -51,7 +51,6 @@ class Chrome(TestSuite):
             }
           }
         }
-        
         """),
         query=Metric('chrome_histogram_hashes'),
         out=TextProto(r"""
@@ -91,8 +90,6 @@ class Chrome(TestSuite):
             }
           }
         }
-        
-        
         """),
         query=Metric('chrome_user_event_hashes'),
         out=TextProto(r"""
@@ -100,7 +97,6 @@ class Chrome(TestSuite):
           action_hash: 10
           action_hash: 20
         }
-        
         """))
 
   # Chrome performance mark
@@ -135,7 +131,6 @@ class Chrome(TestSuite):
             }
           }
         }
-        
         """),
         query=Metric('chrome_performance_mark_hashes'),
         out=TextProto(r"""
@@ -202,7 +197,6 @@ class Chrome(TestSuite):
             chrome_version_code: 123
           }
         }
-        
         """),
         query=Metric('chrome_slice_names'),
         out=TextProto(r"""
@@ -221,7 +215,7 @@ class Chrome(TestSuite):
         ),
         query="""
         SELECT RUN_METRIC('chrome/chrome_tasks.sql');
-        
+
         SELECT full_name, task_type, count() AS count
         FROM chrome_tasks
         GROUP BY full_name, task_type
@@ -240,7 +234,7 @@ class Chrome(TestSuite):
           'slice_table_name', 'slice',
           'function_prefix', ''
         );
-        
+
         SELECT
           full_name,
           task_type
@@ -262,7 +256,7 @@ class Chrome(TestSuite):
             'target_duration_ms', '0.000001',
             'thread_name', '"CrBrowserMain"',
             'task_name', '"sendTouchEvent"');
-        
+
         SELECT
           sample.description,
           sample.ts,
@@ -301,7 +295,7 @@ class Chrome(TestSuite):
             }
           }
         }
-        
+
         packet {
           trusted_packet_sequence_id: 1
           timestamp: 10
@@ -356,7 +350,7 @@ class Chrome(TestSuite):
             }
           }
         }
-        
+
         packet {
           trusted_packet_sequence_id: 1
           timestamp: 10
@@ -396,7 +390,7 @@ class Chrome(TestSuite):
         trace=Path('../../data/chrome_custom_navigation_trace.gz'),
         query="""
         SELECT RUN_METRIC('chrome/chrome_tasks.sql');
-        
+
         SELECT full_name, task_type, count() AS count
         FROM chrome_tasks
         WHERE full_name GLOB 'FrameHost::BeginNavigation*'
@@ -424,19 +418,19 @@ class Chrome(TestSuite):
 
   # TODO(mayzner): Uncomment when it works
   # def test_proto_content_path(self):
-  #   return DiffTestBlueprint(
-  #       trace=Path('../../data/chrome_scroll_without_vsync.pftrace'),
-  #       query=Path('proto_content_path_test.sql'),
-  #       out=Csv("""
-  #       "total_size","field_type","field_name","parent_id","event_category","event_name"
-  #       137426,"TracePacket","[NULL]","[NULL]","[NULL]","[NULL]"
-  #       59475,"TrackEvent","#track_event",415,"[NULL]","[NULL]"
-  #       37903,"TrackEvent","#track_event",17,"[NULL]","[NULL]"
-  #       35904,"int32","#trusted_uid",17,"[NULL]","[NULL]"
-  #       35705,"TracePacket","[NULL]","[NULL]","input,benchmark","LatencyInfo.Flow"
-  #       29403,"TracePacket","[NULL]","[NULL]","cc,input","[NULL]"
-  #       24703,"ChromeLatencyInfo","#chrome_latency_info",18,"[NULL]","[NULL]"
-  #       22620,"uint64","#time_us",26,"[NULL]","[NULL]"
-  #       18711,"TrackEvent","#track_event",1467,"[NULL]","[NULL]"
-  #       15606,"uint64","#timestamp",17,"[NULL]","[NULL]"
-  #       """))
+  #     return DiffTestBlueprint(
+  #         trace=Path('../../data/chrome_scroll_without_vsync.pftrace'),
+  #         query=Path('proto_content_path_test.sql'),
+  #         out=Csv("""
+  #     "total_size","field_type","field_name","parent_id","event_category","event_name"
+  #     137426,"TracePacket","[NULL]","[NULL]","[NULL]","[NULL]"
+  #     59475,"TrackEvent","#track_event",415,"[NULL]","[NULL]"
+  #     37903,"TrackEvent","#track_event",17,"[NULL]","[NULL]"
+  #     35904,"int32","#trusted_uid",17,"[NULL]","[NULL]"
+  #     35705,"TracePacket","[NULL]","[NULL]","input,benchmark","LatencyInfo.Flow"
+  #     29403,"TracePacket","[NULL]","[NULL]","cc,input","[NULL]"
+  #     24703,"ChromeLatencyInfo","#chrome_latency_info",18,"[NULL]","[NULL]"
+  #     22620,"uint64","#time_us",26,"[NULL]","[NULL]"
+  #     18711,"TrackEvent","#track_event",1467,"[NULL]","[NULL]"
+  #     15606,"uint64","#timestamp",17,"[NULL]","[NULL]"
+  #     """))
