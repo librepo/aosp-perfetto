@@ -1118,6 +1118,15 @@ ORDER BY pid;
 1011,"Missing main thread for upid=1",1,1
 """))
 
+  def test_chrome_reliable_range_non_chrome_process(self):
+    return DiffTestBlueprint(
+        trace=Path('chrome_reliable_range_non_chrome_process.textproto'),
+        query=Path('chrome_reliable_range_test.sql'),
+        out=Csv("""
+"start","reason","debug_limiting_upid","debug_limiting_utid"
+12,"First slice for utid=2","[NULL]",2
+"""))
+
   def test_chrome_slice_names(self):
     return DiffTestBlueprint(
         trace=Path('chrome_slice_names.textproto'),
