@@ -118,6 +118,30 @@
       },
       "revId": "ba9011c06abeee43bca4942ff252c3d1496c77d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8452b301_d8acfee6",
+        "filename": "src/traced/probes/ftrace/ftrace_print_filter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-25T14:18:53Z",
+      "side": 1,
+      "message": "I\u0027ve sent https://r.android.com/2402637 on top of this, but I\u0027m not sure I like it. et\u0027s continue the discussion there.\n\nThanks!",
+      "parentUuid": "e782a4fe_dbd097ec",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "ba9011c06abeee43bca4942ff252c3d1496c77d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
