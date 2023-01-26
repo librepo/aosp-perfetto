@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f48c323_9ee213c2",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-01-26T18:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdd9e9e7_e8253095",
+      "range": {
+        "startLine": 71,
+        "startChar": 18,
+        "endLine": 71,
+        "endChar": 48
+      },
+      "revId": "15ee6d6d0c9e0c73f1c4e7e0b87d7dc209fbe977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08facfc0_ab619c85",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-26T17:07:10Z",
       "side": 1,
       "message": "nit: full ldap so the tools and auto link it :)",
+      "range": {
+        "startLine": 305,
+        "startChar": 10,
+        "endLine": 305,
+        "endChar": 12
+      },
+      "revId": "15ee6d6d0c9e0c73f1c4e7e0b87d7dc209fbe977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a44907b8_d0ab26bb",
+        "filename": "ui/src/frontend/gridline_helper_unittest.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-01-26T18:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08facfc0_ab619c85",
       "range": {
         "startLine": 305,
         "startChar": 10,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "939be81c_a58db9d8",
+        "filename": "ui/src/frontend/gridline_helper_unittest.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-01-26T18:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c11c8648_c40dee48",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 39
+      },
+      "revId": "15ee6d6d0c9e0c73f1c4e7e0b87d7dc209fbe977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33c62adc_686e0b18",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-01-26T17:07:10Z",
       "side": 1,
       "message": "is this needed here? It seems like TypeScript ought to be able to tell from line 80.",
+      "range": {
+        "startLine": 87,
+        "startChar": 52,
+        "endLine": 87,
+        "endChar": 64
+      },
+      "revId": "15ee6d6d0c9e0c73f1c4e7e0b87d7dc209fbe977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e52b75_86f823c5",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-01-26T18:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33c62adc_686e0b18",
       "range": {
         "startLine": 87,
         "startChar": 52,

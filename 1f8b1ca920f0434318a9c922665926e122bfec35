@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c43965d_95ef0e0a",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-01-26T18:48:59Z",
+      "side": 1,
+      "message": "Nice! Agreed, but with a slight twist to avoid having to fiddle with the unit tests.",
+      "parentUuid": "67bd8f10_7693fcf0",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 9
+      },
+      "revId": "1f8b1ca920f0434318a9c922665926e122bfec35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d4a8524_3d65d686",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-26T17:07:10Z",
       "side": 1,
       "message": "\u003d\u003d\u003d here",
+      "range": {
+        "startLine": 163,
+        "startChar": 15,
+        "endLine": 163,
+        "endChar": 17
+      },
+      "revId": "1f8b1ca920f0434318a9c922665926e122bfec35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "914fa81c_7ce31401",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-01-26T18:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d4a8524_3d65d686",
       "range": {
         "startLine": 163,
         "startChar": 15,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "569cf59c_7becc6bc",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-01-26T18:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "362b7001_74781dc9",
+      "range": {
+        "startLine": 109,
+        "startChar": 17,
+        "endLine": 109,
+        "endChar": 19
+      },
+      "revId": "1f8b1ca920f0434318a9c922665926e122bfec35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01d2b454_64413a08",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-01-26T17:07:10Z",
       "side": 1,
       "message": "dito here",
+      "range": {
+        "startLine": 42,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "1f8b1ca920f0434318a9c922665926e122bfec35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c660c90_8878bd7a",
+        "filename": "ui/src/frontend/tickmark_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-01-26T18:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01d2b454_64413a08",
       "range": {
         "startLine": 42,
         "startChar": 16,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13fa0bdf_38452b12",
+        "filename": "ui/src/frontend/time_selection_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-01-26T18:48:59Z",
+      "side": 1,
+      "message": "Agreed, honestly just fighting the 80 char line wrap here.",
+      "parentUuid": "650d1f4c_7a8789bf",
+      "range": {
+        "startLine": 129,
+        "startChar": 10,
+        "endLine": 129,
+        "endChar": 15
+      },
+      "revId": "1f8b1ca920f0434318a9c922665926e122bfec35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05bb8cc1_19c89fe1",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-01-26T17:07:10Z",
       "side": 1,
       "message": "\u003d\u003d\u003d here",
+      "range": {
+        "startLine": 132,
+        "startChar": 17,
+        "endLine": 132,
+        "endChar": 20
+      },
+      "revId": "1f8b1ca920f0434318a9c922665926e122bfec35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "166a9020_12042dbd",
+        "filename": "ui/src/frontend/time_selection_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-01-26T18:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05bb8cc1_19c89fe1",
       "range": {
         "startLine": 132,
         "startChar": 17,
