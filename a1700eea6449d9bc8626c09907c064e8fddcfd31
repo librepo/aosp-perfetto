@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d8409ce_94c45d31",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 8
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-26T16:43:46Z",
+      "side": 1,
+      "message": "sg.\n\nWe already have `typefaces.scss` so maybe `fonts.scss`?",
+      "parentUuid": "5ff5007c_32919272",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 1
+      },
+      "revId": "a1700eea6449d9bc8626c09907c064e8fddcfd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40c0ffbc_ceba397a",
         "filename": "ui/src/assets/common.scss",
         "patchSetId": 8
@@ -178,6 +202,24 @@
       "side": 1,
       "message": "It looks like I can, but it would involve changing the syntax of suffix from \u0027.class\u0027 to \u0027 class\u0027 which is how multiple classes seems to need to be concatenated when using \u0027class\u0027 attribute. Do you think it\u0027s worth it making that change?\n\nI\u0027ve also been thinking of writing some kind of utility a la https://www.npmjs.com/package/classnames in order to make the concatenation of multiple classes easier",
       "parentUuid": "8dfbf18d_2fcedc17",
+      "revId": "a1700eea6449d9bc8626c09907c064e8fddcfd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "173d61ef_a7cb1327",
+        "filename": "ui/src/frontend/reorderable_cells.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-26T16:43:46Z",
+      "side": 1,
+      "message": "I mean `classnames` itself even seems fine, it has no dependancies I think.\n\nRe. `td.reorderable-cell${cell.extraClass ?? \u0027\u0027}` I thought there were some odd edge cases of changing the tag like that but I don\u0027t seem to be able to trigger them in the latest version of mithril so maybe it\u0027s fine now? Even so it seems like it might be better to have all the dynamic classes in one place but I leave it up to you.",
+      "parentUuid": "188f5182_aba4ad6b",
       "revId": "a1700eea6449d9bc8626c09907c064e8fddcfd31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
