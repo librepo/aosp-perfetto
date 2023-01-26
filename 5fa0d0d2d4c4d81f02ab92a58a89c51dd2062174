@@ -143,6 +143,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d57cc8b_53b18b5b",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-01-26T04:52:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da374dd6_53a2cf86",
+      "range": {
+        "startLine": 364,
+        "startChar": 51,
+        "endLine": 364,
+        "endChar": 69
+      },
+      "revId": "5fa0d0d2d4c4d81f02ab92a58a89c51dd2062174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e02efdbf_2546c0a3",
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "So sorry for the confusion. Yeah, .5 means the active process had at least 50% as many cpu cycles as the launching process. I was thinking I should add the check to make sure the most active process is significant enough to cause cpu contention.  If the time spent in runnable threshold alone is enough, let\u0027s remove  then.",
       "parentUuid": "0cead4e2_a413451a",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 59
+      },
+      "revId": "5fa0d0d2d4c4d81f02ab92a58a89c51dd2062174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "219a7010_9712af54",
+        "filename": "src/trace_processor/metrics/sql/android/startup/mcycles_per_launch.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-01-26T04:52:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48867cf3_6efcb9ce",
       "range": {
         "startLine": 130,
         "startChar": 2,
