@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e18fba52_e09a92d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-26T17:07:10Z",
+      "side": 1,
+      "message": "Great! Left a couple minor comments but otherwise looking good :)",
+      "revId": "1f8b1ca920f0434318a9c922665926e122bfec35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67bd8f10_7693fcf0",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-26T17:07:10Z",
+      "side": 1,
+      "message": "If `getStepSize` returned `[number, TickType[]]` rather than `[number, string]` you could probably get rid of the whole switch here and instead do:\n\n```\n        const xPos \u003d Math.floor(this.scale.timeToPx(time));\n        const type \u003d this._tickPattern[i % this._tickPattern.length];\n        yield {type, time, position: xPos};\n```\n\nwhich might be simpler\n\nYou could even still keep where the pattern is defined using a string if that is useful, something like:\n\n```\n  const stepSizeMultipliers: [number, TickType[]][] \u003d [\n    [1, toType(\u0027|....:....\u0027)],\n    [2,  toType(\u0027|.:.\u0027)],\n    // ...\n  ];\n  \n  function toType(pattern: string): TickType[] {\n    return pattern.map(x \u003d\u003e {\n       // the switch\n    });\n  }\n```",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 9
+      },
+      "revId": "1f8b1ca920f0434318a9c922665926e122bfec35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d4a8524_3d65d686",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-26T17:07:10Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d here",
+      "range": {
+        "startLine": 163,
+        "startChar": 15,
+        "endLine": 163,
+        "endChar": 17
+      },
+      "revId": "1f8b1ca920f0434318a9c922665926e122bfec35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "362b7001_74781dc9",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-26T17:07:10Z",
+      "side": 1,
+      "message": "nit: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 109,
+        "startChar": 17,
+        "endLine": 109,
+        "endChar": 19
+      },
+      "revId": "1f8b1ca920f0434318a9c922665926e122bfec35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01d2b454_64413a08",
+        "filename": "ui/src/frontend/tickmark_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-26T17:07:10Z",
+      "side": 1,
+      "message": "dito here",
+      "range": {
+        "startLine": 42,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "1f8b1ca920f0434318a9c922665926e122bfec35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "650d1f4c_7a8789bf",
+        "filename": "ui/src/frontend/time_selection_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-26T17:07:10Z",
+      "side": 1,
+      "message": "nit: maybe just `scale`?  as a name `relTs` really reads as \u0027relative timestamp\u0027 at least for me.",
+      "range": {
+        "startLine": 129,
+        "startChar": 10,
+        "endLine": 129,
+        "endChar": 15
+      },
+      "revId": "1f8b1ca920f0434318a9c922665926e122bfec35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05bb8cc1_19c89fe1",
+        "filename": "ui/src/frontend/time_selection_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-26T17:07:10Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d here",
+      "range": {
+        "startLine": 132,
+        "startChar": 17,
+        "endLine": 132,
+        "endChar": 20
+      },
+      "revId": "1f8b1ca920f0434318a9c922665926e122bfec35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

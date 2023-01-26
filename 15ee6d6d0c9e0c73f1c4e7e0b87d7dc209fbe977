@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd9e9e7_e8253095",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-26T17:07:10Z",
+      "side": 1,
+      "message": "nit: could also be `Math.max(0, neglog10)` I think however this is also fine.",
+      "range": {
+        "startLine": 71,
+        "startChar": 18,
+        "endLine": 71,
+        "endChar": 48
+      },
+      "revId": "15ee6d6d0c9e0c73f1c4e7e0b87d7dc209fbe977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08facfc0_ab619c85",
+        "filename": "ui/src/frontend/gridline_helper_unittest.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-26T17:07:10Z",
+      "side": 1,
+      "message": "nit: full ldap so the tools and auto link it :)",
+      "range": {
+        "startLine": 305,
+        "startChar": 10,
+        "endLine": 305,
+        "endChar": 12
+      },
+      "revId": "15ee6d6d0c9e0c73f1c4e7e0b87d7dc209fbe977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c11c8648_c40dee48",
+        "filename": "ui/src/frontend/gridline_helper_unittest.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-26T17:07:10Z",
+      "side": 1,
+      "message": "nit: left over?",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 39
+      },
+      "revId": "15ee6d6d0c9e0c73f1c4e7e0b87d7dc209fbe977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33c62adc_686e0b18",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-01-26T17:07:10Z",
+      "side": 1,
+      "message": "is this needed here? It seems like TypeScript ought to be able to tell from line 80.",
+      "range": {
+        "startLine": 87,
+        "startChar": 52,
+        "endLine": 87,
+        "endChar": 64
+      },
+      "revId": "15ee6d6d0c9e0c73f1c4e7e0b87d7dc209fbe977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
