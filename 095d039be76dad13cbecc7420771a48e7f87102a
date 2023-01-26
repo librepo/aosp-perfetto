@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3c80447_2b626d1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T12:41:13Z",
+      "side": 1,
+      "message": "LG with some minor comments.\nAlso +rsavitski can you do a pass on the packed repeated field code as I am not too familiar with that and it\u0027s yours iirc.",
+      "revId": "095d039be76dad13cbecc7420771a48e7f87102a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "658973e0_94b23bc8",
+        "filename": "include/perfetto/protozero/gen_field_helpers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T12:41:13Z",
+      "side": 1,
+      "message": "nit: 2023",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "095d039be76dad13cbecc7420771a48e7f87102a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90fd802d_ef082c97",
+        "filename": "include/perfetto/protozero/gen_field_helpers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T12:41:13Z",
+      "side": 1,
+      "message": "out of curiosity, how does this work? I mean, how the compiler know that shouldn\u0027t re-instantiate the version in here and instead use the one in the .cc file?\nI thought you had to only have a declaration in the .h, together with all the known specializations, to make it happen?",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 9
+      },
+      "revId": "095d039be76dad13cbecc7420771a48e7f87102a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cfcd9fb_ced4114b",
+        "filename": "include/perfetto/protozero/gen_field_helpers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T12:41:13Z",
+      "side": 1,
+      "message": "mind adding an extra \\n after the ; to keep these a bit more readable?",
+      "range": {
+        "startLine": 56,
+        "startChar": 31,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "095d039be76dad13cbecc7420771a48e7f87102a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35bb4105_06e40c97",
+        "filename": "src/protozero/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T12:41:13Z",
+      "side": 1,
+      "message": "nit: alpha sort the list (should go after field.cc)",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 27
+      },
+      "revId": "095d039be76dad13cbecc7420771a48e7f87102a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdd06ddc_519f8590",
+        "filename": "src/protozero/gen_field_helpers.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T12:41:13Z",
+      "side": 1,
+      "message": "nit: 2023",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "095d039be76dad13cbecc7420771a48e7f87102a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af6faecc_f5bf495f",
+        "filename": "src/protozero/protoc_plugin/cppgen_plugin.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T12:41:13Z",
+      "side": 1,
+      "message": "minor thing: the previous code was doing a replacement, this is passing the string and I don\u0027t think anything clears it. so technically the semantic is not the same if you call this twice, as this will append each time. Somewhere we should clear the output string I guess?",
+      "range": {
+        "startLine": 761,
+        "startChar": 47,
+        "endLine": 761,
+        "endChar": 64
+      },
+      "revId": "095d039be76dad13cbecc7420771a48e7f87102a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6726770e_62126cf0",
+        "filename": "src/protozero/protoc_plugin/cppgen_plugin.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T12:41:13Z",
+      "side": 1,
+      "message": "out of curiosity, how was this working before? I mean how come we didn\u0027t have the string branch in here before?",
+      "range": {
+        "startLine": 772,
+        "startChar": 36,
+        "endLine": 772,
+        "endChar": 47
+      },
+      "revId": "095d039be76dad13cbecc7420771a48e7f87102a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
