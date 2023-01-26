@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0133d64_f67c5c18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 37
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T17:59:06Z",
+      "side": 1,
+      "message": "TBH what I\u0027d write in this commit message, after our discussion, is something like:\n\nProblem: today the DataSourceStaticState is tied at compile-time to the type of the derived classes of DataSource. 1 subclass \u003d 1 static_state.\nThis doesn\u0027t work for the C API, where we need to dynamically create the static state at runtime.\n\nSolution:\nThere are two ways we can go about this:\n1) Create a type-erased class between DataSource and DataSourceStaticState, which owns the DS type properties at runtime (and specifically the StaticState), and move the relevant methods (Register, Trace) to that\n\n2) Un-tie the static-state, buffer policy and TLS from the DS\u003cT\u003e via further static-function traits, and create a specialization of DS\u003cT\u003e which uses such traits to create dynamic specializations.\n\nWe use 1 here.",
+      "revId": "63c3780657e489b3ce2e234a9493ce042703ee59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d880592f_327c201c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T17:59:06Z",
+      "side": 1,
+      "message": "Thanks! Did a first pass, some comments, nothing major",
+      "revId": "63c3780657e489b3ce2e234a9493ce042703ee59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf200d0e_04021b1c",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T17:59:06Z",
+      "side": 1,
+      "message": "can we move this class (Which will have the actual business logic) into its own header? This file starts getting cahotic (I already regret Context being a nested class but, oh well, too late now)",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 20
+      },
+      "revId": "63c3780657e489b3ce2e234a9493ce042703ee59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19681208_b2f0f882",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T17:59:06Z",
+      "side": 1,
+      "message": "To me this comment should be more expanded and say something like:\n\nthis is a type-erased version of DataSource\u003cT\u003e.\nUnlike DS\u003cT\u003e, which couples the specific subclass to a specific DataSourceStaticState (via the static member variable static_state_), this type-erased class allows to create different types of data source types at runtime, rather than compile-type.\nThis is used by the C-API to dynamically register data source types.",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 51
+      },
+      "revId": "63c3780657e489b3ce2e234a9493ce042703ee59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bd278af_7c505912",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T17:59:06Z",
+      "side": 1,
+      "message": "Naming proposals:\n\n1) DataSourceType (and rename the template argument called the same to DataSourceSublass or DerivedDataSource or DerivedClass or Subclass)\n\n2) Fold this into DataSourceStaticState and use that class, so we have one less class and we don\u0027t need a new name.",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 141,
+        "endChar": 25
+      },
+      "revId": "63c3780657e489b3ce2e234a9493ce042703ee59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a4ea6f2_12b1797e",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T17:59:06Z",
+      "side": 1,
+      "message": "note for later discussion: if TraceEpilogue does just this, maybe we can expose the is_in_trace_point and avoid one ABI call on the way back?\nBUt if you use this in future CLs to do other things fine",
+      "range": {
+        "startLine": 239,
+        "startChar": 7,
+        "endLine": 239,
+        "endChar": 20
+      },
+      "revId": "63c3780657e489b3ce2e234a9493ce042703ee59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e972b2_9c9faad6",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T17:59:06Z",
+      "side": 1,
+      "message": "`it{};` to default-initialize. Also you can avoid the i \u003d 0 below and make this more reliable and future-proof.",
+      "range": {
+        "startLine": 268,
+        "startChar": 24,
+        "endLine": 268,
+        "endChar": 25
+      },
+      "revId": "63c3780657e489b3ce2e234a9493ce042703ee59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "740aa257_0551d701",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T17:59:06Z",
+      "side": 1,
+      "message": "nit: valid_instances() given it\u0027s a trivial accessor. Also do you need a pointer here or could it be a reference? depends on how it\u0027s used.",
+      "range": {
+        "startLine": 307,
+        "startChar": 25,
+        "endLine": 307,
+        "endChar": 39
+      },
+      "revId": "63c3780657e489b3ce2e234a9493ce042703ee59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5626f90e_d3a3de3b",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T17:59:06Z",
+      "side": 1,
+      "message": "static_state()",
+      "range": {
+        "startLine": 309,
+        "startChar": 25,
+        "endLine": 309,
+        "endChar": 49
+      },
+      "revId": "63c3780657e489b3ce2e234a9493ce042703ee59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04975450_63d9e82a",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T17:59:06Z",
+      "side": 1,
+      "message": "out of curiosity why this got outlined now? it\u0027s because it\u0027s a slow-path and not worth the binary size, right? (fine, just checking)",
+      "range": {
+        "startLine": 365,
+        "startChar": 8,
+        "endLine": 365,
+        "endChar": 23
+      },
+      "revId": "63c3780657e489b3ce2e234a9493ce042703ee59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ccd6719_51ddd966",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T17:59:06Z",
+      "side": 1,
+      "message": "what\u0027s this? Can you add a comment? I assume some user-defined stuff that gets passed back for the C api? Maybe call it c_api_ctx_? or user_ctx_?",
+      "range": {
+        "startLine": 395,
+        "startChar": 8,
+        "endLine": 395,
+        "endChar": 12
+      },
+      "revId": "63c3780657e489b3ce2e234a9493ce042703ee59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6593c601_f5cbcbe6",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-26T17:59:06Z",
+      "side": 1,
+      "message": "type_definition_ or type_ ?\nstatic_data_ sounds too much like static_state_, but that\u0027s one level away now.",
+      "range": {
+        "startLine": 744,
+        "startChar": 39,
+        "endLine": 744,
+        "endChar": 51
+      },
+      "revId": "63c3780657e489b3ce2e234a9493ce042703ee59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
