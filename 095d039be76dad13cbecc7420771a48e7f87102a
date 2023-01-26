@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52612375_2fa57be7",
+        "filename": "include/perfetto/protozero/gen_field_helpers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-26T19:32:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "658973e0_94b23bc8",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "095d039be76dad13cbecc7420771a48e7f87102a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90fd802d_ef082c97",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-26T12:41:13Z",
       "side": 1,
       "message": "out of curiosity, how does this work? I mean, how the compiler know that shouldn\u0027t re-instantiate the version in here and instead use the one in the .cc file?\nI thought you had to only have a declaration in the .h, together with all the known specializations, to make it happen?",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 9
+      },
+      "revId": "095d039be76dad13cbecc7420771a48e7f87102a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "983307e8_6801154b",
+        "filename": "include/perfetto/protozero/gen_field_helpers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-26T19:32:36Z",
+      "side": 1,
+      "message": "Because the compiler also sees all the `extern` template specializations below.",
+      "parentUuid": "90fd802d_ef082c97",
       "range": {
         "startLine": 41,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb6a62f_7517540a",
+        "filename": "include/perfetto/protozero/gen_field_helpers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-26T19:32:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cfcd9fb_ced4114b",
+      "range": {
+        "startLine": 56,
+        "startChar": 31,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "095d039be76dad13cbecc7420771a48e7f87102a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35bb4105_06e40c97",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-01-26T12:41:13Z",
       "side": 1,
       "message": "nit: alpha sort the list (should go after field.cc)",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 27
+      },
+      "revId": "095d039be76dad13cbecc7420771a48e7f87102a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ebcb807_f68a29b4",
+        "filename": "src/protozero/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-26T19:32:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35bb4105_06e40c97",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36216d92_67165359",
+        "filename": "src/protozero/gen_field_helpers.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-26T19:32:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdd06ddc_519f8590",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "095d039be76dad13cbecc7420771a48e7f87102a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af6faecc_f5bf495f",
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6378e07_47ef6fdf",
+        "filename": "src/protozero/protoc_plugin/cppgen_plugin.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-26T19:32:36Z",
+      "side": 1,
+      "message": "This still does a replacement. We pass a pointer to the string member. Ultimately we call Field::get(std::string* val), which does `*val \u003d as_std_string()`;",
+      "parentUuid": "af6faecc_f5bf495f",
+      "range": {
+        "startLine": 761,
+        "startChar": 47,
+        "endLine": 761,
+        "endChar": 64
+      },
+      "revId": "095d039be76dad13cbecc7420771a48e7f87102a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6726770e_62126cf0",
@@ -169,6 +313,30 @@
       "writtenOn": "2023-01-26T12:41:13Z",
       "side": 1,
       "message": "out of curiosity, how was this working before? I mean how come we didn\u0027t have the string branch in here before?",
+      "range": {
+        "startLine": 772,
+        "startChar": 36,
+        "endLine": 772,
+        "endChar": 47
+      },
+      "revId": "095d039be76dad13cbecc7420771a48e7f87102a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51861a01_9f71edb2",
+        "filename": "src/protozero/protoc_plugin/cppgen_plugin.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-26T19:32:36Z",
+      "side": 1,
+      "message": "Without this branch, it would fall back on the else below, which is completely fine except that for std::string it emits a lot of code.",
+      "parentUuid": "6726770e_62126cf0",
       "range": {
         "startLine": 772,
         "startChar": 36,
