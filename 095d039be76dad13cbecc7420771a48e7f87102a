@@ -255,6 +255,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6eb570ca_07aa7252",
+        "filename": "src/protozero/protoc_plugin/cppgen_plugin.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-26T22:09:42Z",
+      "side": 1,
+      "message": "Afaict the helpers are only used by the .gen.cc files, so should we move this to cc_printer to leak one fewer header (not that it matters much)?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 75
+      },
+      "revId": "095d039be76dad13cbecc7420771a48e7f87102a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af6faecc_f5bf495f",
         "filename": "src/protozero/protoc_plugin/cppgen_plugin.cc",
         "patchSetId": 7
