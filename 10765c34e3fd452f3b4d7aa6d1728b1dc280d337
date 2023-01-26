@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8bb68f_dbfbe21e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-26T12:25:08Z",
+      "side": 1,
+      "message": "Added Daniele. But I still have a question on the difftest comment thread. Thanks in advance.",
+      "parentUuid": "e04e87ec_92aef5c0",
+      "revId": "10765c34e3fd452f3b4d7aa6d1728b1dc280d337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ceba472_16c44f8e",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-01-26T10:47:10Z",
       "side": 1,
       "message": "Consider if there is a query that would also test the feature properly while generating smaller output - we would like to improve maintainability and clarity of our tests. I feel like this output is definitely not humanely readable.",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 194
+      },
+      "revId": "10765c34e3fd452f3b4d7aa6d1728b1dc280d337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3f10cff_a1f958b9",
+        "filename": "test/trace_processor/profiling/tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-26T12:25:08Z",
+      "side": 1,
+      "message": "This is a single callstack that\u0027s output by the table operator, and tests multiple cases in the implementation.\n\nI agree it\u0027s difficult to read at a glance, but is there a way of formatting this better, given that I want to keep all of these columns? The \"Csv\" class seems to be doing exact comparisons without allowing for whitespace, so I can\u0027t reformat the expected output as an ascii table.",
+      "parentUuid": "5ceba472_16c44f8e",
       "range": {
         "startLine": 184,
         "startChar": 0,
