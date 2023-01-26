@@ -16,6 +16,29 @@
       "message": "I don\u0027t have enough insight to be able to fully review it - I lack any inside knowledge on this and I\u0027ve never touched it. Consider adding a second reviewer.",
       "revId": "10765c34e3fd452f3b4d7aa6d1728b1dc280d337",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ceba472_16c44f8e",
+        "filename": "test/trace_processor/profiling/tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-26T10:47:10Z",
+      "side": 1,
+      "message": "Consider if there is a query that would also test the feature properly while generating smaller output - we would like to improve maintainability and clarity of our tests. I feel like this output is definitely not humanely readable.",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 194
+      },
+      "revId": "10765c34e3fd452f3b4d7aa6d1728b1dc280d337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
