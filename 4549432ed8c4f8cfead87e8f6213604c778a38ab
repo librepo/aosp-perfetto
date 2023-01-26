@@ -22,6 +22,30 @@
       },
       "revId": "4549432ed8c4f8cfead87e8f6213604c778a38ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e73e626_d6cc7e73",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-01-26T17:20:23Z",
+      "side": 1,
+      "message": "Yes we emit all Java events, but for long-task tracking I assumed we\u0027d want blocking tasks only if they are longer than 4ms. Choreographer toplevel slices won\u0027t be associated with a LongTaskTracker slice so this is to handle those Java slices in particular",
+      "parentUuid": "fcbc1132_96066449",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 26
+      },
+      "revId": "4549432ed8c4f8cfead87e8f6213604c778a38ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
