@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cde03a0_aeede332",
+        "filename": "protos/perfetto/trace/chrome/chrome_metadata.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-26T18:16:24Z",
+      "side": 1,
+      "message": "actually we could use fixed32 here instead",
+      "range": {
+        "startLine": 90,
+        "startChar": 11,
+        "endLine": 90,
+        "endChar": 17
+      },
+      "revId": "3be5773c3b714a6782a7c229c9a697b26af127be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
