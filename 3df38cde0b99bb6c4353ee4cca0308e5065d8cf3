@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a2bf663_b18a52e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-26T19:33:40Z",
+      "side": 1,
+      "message": "Thanks all, holding off on submission until we land a matching internal change (see bug\u0027s pending cls).",
+      "revId": "3df38cde0b99bb6c4353ee4cca0308e5065d8cf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

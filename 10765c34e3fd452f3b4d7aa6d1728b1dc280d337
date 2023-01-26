@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a172cc6c_4eabd802",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-26T19:33:40Z",
+      "side": 1,
+      "message": "I would appear that I overcomplicated things. Your pattern works (-O2/-O3 on linux-release), thanks for bringing it up. I was trying to use explicit constexpr StringViews, and the compiler bounced me because \"non-literal\" types are not allowed to be constexpr in cpp11.\n\nThe resulting codegen is slightly questionable, since StartsWith end up unrolled to literally per-byte `cmpb + jne` instructions (https://paste.googleplex.com/4745025631027200?raw). Unnecessarily verbose for such non-critical code.\n\nI\u0027m going with the readable code for this patch, and will consider starting a thread on whether base::StringView::StartsWith should instead use memcmp.",
+      "parentUuid": "3ba811e4_2ea8420a",
+      "revId": "10765c34e3fd452f3b4d7aa6d1728b1dc280d337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ceba472_16c44f8e",
@@ -114,6 +132,30 @@
       "side": 1,
       "message": "I thought more about limiting the number of rows or adding aggregation. I don\u0027t understand/know this specific problem, so it might be not applicable here.",
       "parentUuid": "c3f10cff_a1f958b9",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 194
+      },
+      "revId": "10765c34e3fd452f3b4d7aa6d1728b1dc280d337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b878aa_c2ca6401",
+        "filename": "test/trace_processor/profiling/tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-26T19:33:40Z",
+      "side": 1,
+      "message": "Maybe I could truncate the longer function names (last column), but not convinced that it actually changes much.\n\nI\u0027ll keep this as is for now, all parts of the output make sense for the operator in question.",
+      "parentUuid": "6f0b3813_86c9638c",
       "range": {
         "startLine": 184,
         "startChar": 0,
