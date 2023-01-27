@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "554bd05c_93a864a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T20:22:49Z",
+      "side": 1,
+      "message": "Got only half way (up to, not including include/perfetto/public/data_source.h) but some initial comments. Looks good overall. Very happy to see all this coming up together :)",
+      "revId": "146ca03e432636e8345f136ee5d42249be78ffdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae00264d_edcea67f",
+        "filename": "examples/shared_lib/example_shlib_data_source.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T20:22:49Z",
+      "side": 1,
+      "message": "if you are doing this for cross-platform compat, I am not sure this will work on windows. C11 seems a very recent thing in MSVC (https://devblogs.microsoft.com/cppblog/c11-and-c17-standard-support-arriving-in-msvc/)",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 54
+      },
+      "revId": "146ca03e432636e8345f136ee5d42249be78ffdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "740ec2ec_bf29c633",
+        "filename": "include/perfetto/public/abi/BUILD.gn",
+        "patchSetId": 39
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T20:22:49Z",
+      "side": 1,
+      "message": "can it just go in base? a header-only doesn\u0027t seem to hurt. do we really need a different target?",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 11
+      },
+      "revId": "146ca03e432636e8345f136ee5d42249be78ffdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e8570c2_5b921258",
+        "filename": "include/perfetto/public/abi/atomic.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T20:22:49Z",
+      "side": 1,
+      "message": "can we use macros or inline functions rather than leaking the types?\nI really fear that some project might have some hand-rolled functions and exporting in the global namespace will cause collisions. these names are too common.",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "146ca03e432636e8345f136ee5d42249be78ffdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "979085a1_0163b1ca",
+        "filename": "include/perfetto/public/abi/data_source_abi.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T20:22:49Z",
+      "side": 1,
+      "message": "nit: prefix with g_ (g_perfetto_atomic_...), IIRC style guide, to make clear it\u0027s a global.",
+      "range": {
+        "startLine": 41,
+        "startChar": 49,
+        "endLine": 41,
+        "endChar": 50
+      },
+      "revId": "146ca03e432636e8345f136ee5d42249be78ffdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97c8d7e2_501748ff",
+        "filename": "include/perfetto/public/abi/data_source_abi.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T20:22:49Z",
+      "side": 1,
+      "message": "Here and elsewhere: I\u0027d remove the \"Impl\" from the API names as it adds no useful meaning. The argument makes it obvious it takes an \"Impl\".",
+      "range": {
+        "startLine": 216,
+        "startChar": 10,
+        "endLine": 216,
+        "endChar": 14
+      },
+      "revId": "146ca03e432636e8345f136ee5d42249be78ffdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "275264f3_296a43ae",
+        "filename": "include/perfetto/public/abi/data_source_abi.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T20:22:49Z",
+      "side": 1,
+      "message": "I\u0027d probably call this either PerfettoDsTraceIterateBegin or just PerfettoDsTraceIterate.\nStart is more likely to bet confused with \"start tracing\" somehow.",
+      "range": {
+        "startLine": 216,
+        "startChar": 26,
+        "endLine": 216,
+        "endChar": 31
+      },
+      "revId": "146ca03e432636e8345f136ee5d42249be78ffdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "544c77ef_c6cb381d",
+        "filename": "include/perfetto/public/abi/data_source_abi.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T20:22:49Z",
+      "side": 1,
+      "message": "is returning a struct by value okay for C APIs (rather than passing an output pointer argument)? Don\u0027t ask me why but I vaguely remember.... something (sorry I know it\u0027s not useful). If in doubt we should ask enh@ \u0026 Co.",
+      "range": {
+        "startLine": 237,
+        "startChar": 20,
+        "endLine": 237,
+        "endChar": 47
+      },
+      "revId": "146ca03e432636e8345f136ee5d42249be78ffdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3eb9221_456ccdf9",
+        "filename": "include/perfetto/public/abi/data_source_abi.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T20:22:49Z",
+      "side": 1,
+      "message": "Maybe PacketBegin / PacketEnd so it\u0027s obvious they neeed to be matched?",
+      "range": {
+        "startLine": 245,
+        "startChar": 45,
+        "endLine": 245,
+        "endChar": 57
+      },
+      "revId": "146ca03e432636e8345f136ee5d42249be78ffdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ad54a2_f17f1dbb",
+        "filename": "include/perfetto/public/abi/data_source_abi.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T20:22:49Z",
+      "side": 1,
+      "message": "\"on a dedicated internal thread\"",
+      "range": {
+        "startLine": 255,
+        "startChar": 30,
+        "endLine": 255,
+        "endChar": 36
+      },
+      "revId": "146ca03e432636e8345f136ee5d42249be78ffdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18424f93_3e898d98",
+        "filename": "include/perfetto/public/compiler.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T20:22:49Z",
+      "side": 1,
+      "message": "micro-bikeshedding: PERFETTO_NULL makes it more compact and conveys the same info (Feel free to ignore if you disagree without comments, not worth even a comment round)",
+      "range": {
+        "startLine": 43,
+        "startChar": 21,
+        "endLine": 43,
+        "endChar": 24
+      },
+      "revId": "146ca03e432636e8345f136ee5d42249be78ffdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
