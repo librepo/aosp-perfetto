@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6426a0d5_486f9afa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T18:24:27Z",
+      "side": 1,
+      "message": "Awesome. LGTM with few final nits",
+      "revId": "e3a857da6f98b584f3ead4a6a33e55c4ef731129",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5585ed4_17c36fe9",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T18:24:27Z",
+      "side": 1,
+      "message": "minor thing, elsewhere we tend to call iterators `it` to disambiguate with for-loop integer variables. BUt don\u0027t bother if this is the only thing left on this CL, not worth another PS by itself.",
+      "range": {
+        "startLine": 358,
+        "startChar": 53,
+        "endLine": 358,
+        "endChar": 55
+      },
+      "revId": "e3a857da6f98b584f3ead4a6a33e55c4ef731129",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29042f88_88b44b00",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T18:24:27Z",
+      "side": 1,
+      "message": "out of curiosity why changing this given we know this is always a DataSourceType?\nJust asking because this sort of thing always make me feel \"how will MSVC react to having VA_ARGS in the template expansion?\". It\u0027s the sort of \"don\u0027t ask for troubles unless there is some gain\".\nAlso i feel the explicit version is more readable than this.\nSame below on line 536",
+      "range": {
+        "startLine": 517,
+        "startChar": 8,
+        "endLine": 517,
+        "endChar": 58
+      },
+      "revId": "e3a857da6f98b584f3ead4a6a33e55c4ef731129",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9caeab36_8a1ad603",
+        "filename": "include/perfetto/tracing/internal/data_source_type.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T18:24:27Z",
+      "side": 1,
+      "message": "(and in the nested DataSourceStaticState).",
+      "range": {
+        "startLine": 14,
+        "startChar": 53,
+        "endLine": 14,
+        "endChar": 54
+      },
+      "revId": "e3a857da6f98b584f3ead4a6a33e55c4ef731129",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3524075_69d91d5c",
+        "filename": "include/perfetto/tracing/internal/data_source_type.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T18:24:27Z",
+      "side": 1,
+      "message": "needs",
+      "revId": "e3a857da6f98b584f3ead4a6a33e55c4ef731129",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c89df239_81d0e227",
+        "filename": "include/perfetto/tracing/internal/data_source_type.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T18:24:27Z",
+      "side": 1,
+      "message": "I\u0027d add the extra context here, for future ourselves:\n\nThe main reason why this intermediate class exist is to decouple the DataSourceStaticState from the specific DataSource\u003cT\u003e. The C API cannot\ndynamically create template instances and it needs a way to decouple those at runtime.",
+      "range": {
+        "startLine": 17,
+        "startChar": 71,
+        "endLine": 17,
+        "endChar": 72
+      },
+      "revId": "e3a857da6f98b584f3ead4a6a33e55c4ef731129",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3d2e00c_ed617c40",
+        "filename": "src/tracing/data_source.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T18:24:27Z",
+      "side": 1,
+      "message": "at this point this can be a PERFETTO_DCHECK.\n\nassert() is a legacy of back in the days when we didn\u0027t expose logging.h in public headers (then we gave up at some point). Pretty much every time you see an assert() in code you touch you can replace it with a DCHECK.\nThere are very few exceptions like in code that needs to be header-free for whatever layering reason (But I can\u0027t think of many places).",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 8
+      },
+      "revId": "e3a857da6f98b584f3ead4a6a33e55c4ef731129",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
