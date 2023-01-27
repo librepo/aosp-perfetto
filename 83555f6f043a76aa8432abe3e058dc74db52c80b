@@ -22,6 +22,30 @@
       },
       "revId": "83555f6f043a76aa8432abe3e058dc74db52c80b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ffa4438_9150fb3c",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-27T15:28:06Z",
+      "side": 0,
+      "message": "Thank you so much for noticing this. I forgot to copy this everywhere by mistake. Without this, all the Trace calls after the first clear_period_ms would have destroyed and recreated the incremental state.\n\nIf fixed this by introducing `DataSourceType::CreateIncrementalState()`",
+      "parentUuid": "0738404c_d2fc1d6d",
+      "range": {
+        "startLine": 532,
+        "startChar": 0,
+        "endLine": 534,
+        "endChar": 39
+      },
+      "revId": "83555f6f043a76aa8432abe3e058dc74db52c80b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
