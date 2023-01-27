@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df1df62_3b228a87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2023-01-27T21:48:12Z",
+      "side": 1,
+      "message": "Thank you!\n\nWould you mind adding that we\u0027ve updated the runnable check from R to R* in the changeset description? That\u0027s a subtle change in terms of the CL but is potentially meaningful!",
+      "revId": "5dff2074b22bf9863aa6e189cba10a36058d2630",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
