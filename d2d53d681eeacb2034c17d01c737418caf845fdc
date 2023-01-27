@@ -16,6 +16,29 @@
       "message": "Mika, PTAL 😊",
       "revId": "d2d53d681eeacb2034c17d01c737418caf845fdc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b14f12_1b500858",
+        "filename": "docs/contributing/testing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-01-27T13:49:49Z",
+      "side": 1,
+      "message": "Wait, can\u0027t we just update the commit reference in DEPS: https://source.chromium.org/chromium/chromium/src/+/main:DEPS;l\u003d1653;drc\u003d24b8831bfa686575f9974a8fdf73d88a9c1000b8?",
+      "range": {
+        "startLine": 194,
+        "startChar": 16,
+        "endLine": 195,
+        "endChar": 51
+      },
+      "revId": "d2d53d681eeacb2034c17d01c737418caf845fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
