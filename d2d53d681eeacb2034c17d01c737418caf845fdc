@@ -39,6 +39,30 @@
       },
       "revId": "d2d53d681eeacb2034c17d01c737418caf845fdc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd294ed6_75d79565",
+        "filename": "docs/contributing/testing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-27T13:53:05Z",
+      "side": 1,
+      "message": "Do we have a commit hash before submitting the Perfetto patch?",
+      "parentUuid": "d4b14f12_1b500858",
+      "range": {
+        "startLine": 194,
+        "startChar": 16,
+        "endLine": 195,
+        "endChar": 51
+      },
+      "revId": "d2d53d681eeacb2034c17d01c737418caf845fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
