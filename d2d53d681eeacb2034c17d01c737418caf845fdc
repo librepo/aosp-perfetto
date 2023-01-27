@@ -209,6 +209,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b49a21f_198539cf",
+        "filename": "docs/contributing/testing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-27T14:16:16Z",
+      "side": 1,
+      "message": "Fixed now, I think 😊",
+      "parentUuid": "ecb26c10_77dad66c",
+      "range": {
+        "startLine": 194,
+        "startChar": 16,
+        "endLine": 195,
+        "endChar": 51
+      },
+      "revId": "d2d53d681eeacb2034c17d01c737418caf845fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dd12871_45e814bd",
@@ -240,6 +264,24 @@
       "side": 1,
       "message": "We can, but note that it will soon become obsolete (after we land the SDK change).",
       "parentUuid": "2dd12871_45e814bd",
+      "revId": "d2d53d681eeacb2034c17d01c737418caf845fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bfd3887_88c13ef0",
+        "filename": "docs/contributing/testing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-27T14:16:16Z",
+      "side": 1,
+      "message": "I\u0027ve added a note and referenced the sdk migration bug.",
+      "parentUuid": "fe3b19c2_316eecb4",
       "revId": "d2d53d681eeacb2034c17d01c737418caf845fdc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
