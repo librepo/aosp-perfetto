@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bce76099_168bf0c4",
+        "filename": "docs/contributing/testing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-27T13:58:56Z",
+      "side": 1,
+      "message": "Ah I see. But that\u0027s then against a more or less random baseline right? (probably based on the upload time of the patch set?)\n\nIf some time passes between upload \u0026 testing against chrome, you might end up going back to an earlier perfetto repo accidentally.\n\nHappy to note this as an alternative though.",
+      "parentUuid": "c83e86ef_d75d18ed",
+      "range": {
+        "startLine": 194,
+        "startChar": 16,
+        "endLine": 195,
+        "endChar": 51
+      },
+      "revId": "d2d53d681eeacb2034c17d01c737418caf845fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2dd12871_45e814bd",
         "filename": "docs/contributing/testing.md",
         "patchSetId": 3
