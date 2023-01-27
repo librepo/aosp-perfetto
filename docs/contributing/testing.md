@@ -177,7 +177,7 @@ Finally, the following command should be run:
 adb shell /data/local/tmp/CtsPerfettoTestCases64
 ```
 
-Chromium waterfall
+{#chromium} Chromium waterfall
 ------------------
 Perfetto is constantly rolled into chromium's //third_party/perfetto via
 [this autoroller](https://autoroll.skia.org/r/perfetto-chromium-autoroll).
@@ -185,4 +185,39 @@ Perfetto is constantly rolled into chromium's //third_party/perfetto via
 The [Chromium CI](https://build.chromium.org) runs the `perfetto_unittests`
 target, as defined in the [buildbot config][chromium_buildbot].
 
+You can also test a pending Perfetto CL against Chromium's CI / TryBots
+before submitting it. This can be useful when making trickier API changes or to
+test on platforms that the Perfetto CI doesn't cover (e.g. Windows, MacOS),
+allowing you to verify the patch before you submit it (and it then eventually
+auto-rolls into Chromium).
+
+To do this, first make sure you have uploaded your Perfetto patch to the
+Android Gerrit. Next, create a new Chromium CL that adds the following entries
+to the `hooks` array in Chromium's //src/DEPS file:
+
+```
+  {
+    'name': 'fetch_custom_patch',
+    'pattern': '.',
+    'action': [ 'git', '-C', 'src/third_party/perfetto/',
+                'fetch', 'https://android.googlesource.com/platform/external/perfetto',
+                'refs/changes/XX/YYYYYYY/ZZ',
+    ],
+  },
+  {
+    'name': 'apply_custom_patch',
+    'pattern': '.',
+    'action': ['git', '-C', 'src/third_party/perfetto/',
+               '-c', 'user.name=Custom Patch', '-c', 'user.email=custompatch@example.com',
+               'cherry-pick', 'FETCH_HEAD',
+    ],
+  },
+```
+
+Finally, modify the `refs/changes/XX/YYYYYYY/ZZ` to the appropriate values
+for your gerrit change. You can see these values when pressing the "Download"
+button in gerrit. You can also patch in multiple Perfetto changes at once by
+adding additional `hooks` entries. [Here][chromium_cl]'s an example CL.
+
 [chromium_buildbot]: https://cs.chromium.org/search/?q=perfetto_.*tests+f:%5Esrc/testing.*json$&sq=package:chromium&type=cs
+[chromium_cl]: https://chromium-review.googlesource.com/c/chromium/src/+/2030528
