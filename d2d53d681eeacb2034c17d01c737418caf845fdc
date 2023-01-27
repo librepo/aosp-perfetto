@@ -63,6 +63,47 @@
       },
       "revId": "d2d53d681eeacb2034c17d01c737418caf845fdc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c83e86ef_d75d18ed",
+        "filename": "docs/contributing/testing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-27T13:56:04Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s what I do too.\n\nI believe you can get the commit hash like this:\n\nhttps://screenshot.googleplex.com/65hYjKH6Cz3Mm3p",
+      "parentUuid": "fd294ed6_75d79565",
+      "range": {
+        "startLine": 194,
+        "startChar": 16,
+        "endLine": 195,
+        "endChar": 51
+      },
+      "revId": "d2d53d681eeacb2034c17d01c737418caf845fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dd12871_45e814bd",
+        "filename": "docs/contributing/testing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-27T13:56:04Z",
+      "side": 1,
+      "message": "(Not sure) Should we also mention `Cq-Include-Trybots: luci.chromium.try:linux-perfetto-rel`?",
+      "revId": "d2d53d681eeacb2034c17d01c737418caf845fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
