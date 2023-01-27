@@ -200,6 +200,24 @@
       "message": "(Not sure) Should we also mention `Cq-Include-Trybots: luci.chromium.try:linux-perfetto-rel`?",
       "revId": "d2d53d681eeacb2034c17d01c737418caf845fdc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe3b19c2_316eecb4",
+        "filename": "docs/contributing/testing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-01-27T14:12:57Z",
+      "side": 1,
+      "message": "We can, but note that it will soon become obsolete (after we land the SDK change).",
+      "parentUuid": "2dd12871_45e814bd",
+      "revId": "d2d53d681eeacb2034c17d01c737418caf845fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
