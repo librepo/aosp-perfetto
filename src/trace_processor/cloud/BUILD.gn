@@ -1,0 +1,68 @@
+# Copyright (C) 2019 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("../../../gn/perfetto.gni")
+
+assert(
+    enable_perfetto_trace_processor && enable_perfetto_trace_processor_sqlite)
+
+static_library("cloud_trace_processor") {
+  sources = [
+    "manager_session_impl.cc",
+    "manager_session_impl.h",
+    "session_rpc_client.cc",
+    "session_rpc_client.h",
+    "session_rpc_server.cc",
+    "session_rpc_server.h",
+    "task_runner_rpc_handler.cc",
+    "task_runner_rpc_handler.h",
+    "trace_processor_rpc_handler.cc",
+    "trace_processor_rpc_handler.h",
+    "virtual_destructors.cc",
+    "websocket_server_handler.cc",
+    "websocket_server_handler.h",
+    "worker_session_impl.cc",
+    "worker_session_impl.h",
+  ]
+  deps = [
+    "..:lib",
+    "../../../gn:default_deps",
+    "../../../include/perfetto/ext/trace_processor/cloud",
+    "../../../protos/perfetto/trace_processor:zero",
+    "../../base",
+    "../../base/threading",
+    "../../base/futures",
+    "../../base/http",
+    "../../protozero",
+    "../../protozero:proto_ring_buffer",
+    "../rpc",
+    "../util",
+  ]
+}
+
+executable("cloud_trace_processor_shell") {
+  deps = [
+    ":cloud_trace_processor",
+    "../../../gn:default_deps",
+    "../../../include/perfetto/ext/base/futures",
+    "../../../include/perfetto/ext/trace_processor/cloud",
+    "../../../protos/perfetto/trace_processor:zero",
+    "../../base",
+    "../../base/threading",
+    "../../base/http",
+    "../../protozero",
+    "../../protozero:proto_ring_buffer",
+  ]
+  sources = [ "main.cc" ]
+}

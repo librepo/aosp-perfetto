@@ -14,14 +14,15 @@
  * limitations under the License.
  */
 
-#ifndef INCLUDE_PERFETTO_EXT_BASE_FUTURES_COMBINATORS_H_
-#define INCLUDE_PERFETTO_EXT_BASE_FUTURES_COMBINATORS_H_
+#ifndef INCLUDE_PERFETTO_EXT_BASE_THREADING_CHANNEL_READ_H_
+#define INCLUDE_PERFETTO_EXT_BASE_THREADING_CHANNEL_READ_H_
 
 #include <utility>
 #include <vector>
 
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/futures/poll.h"
+#include "perfetto/ext/base/threading/channel.h"
 
 namespace perfetto {
 namespace base {
@@ -32,7 +33,7 @@ base::Stream<T> ReadChannelStream(Channel<T>* channel) {
    public:
     explicit ReadImpl(Channel<T>* reader) : reader_(reader) {}
 
-    base::StreamPollResult<T> Poll(base::PollContext& ctx) override {
+    base::StreamPollResult<T> PollNext(base::PollContext& ctx) override {
       auto result = reader_->Read();
       if (!result.item.has_value()) {
         if (result.is_closed) {
@@ -53,4 +54,4 @@ base::Stream<T> ReadChannelStream(Channel<T>* channel) {
 }  // namespace base
 }  // namespace perfetto
 
-#endif  // INCLUDE_PERFETTO_EXT_BASE_FUTURES_COMBINATORS_H_
+#endif  // INCLUDE_PERFETTO_EXT_BASE_THREADING_CHANNEL_READ_H_

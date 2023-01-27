@@ -1,0 +1,114 @@
+/*
+ * Copyright (C) 2018 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package perfetto.protos;
+
+import "protos/perfetto/trace_processor/trace_processor.proto";
+
+service CloudTraceProcessorManager {
+  rpc Session(stream CloudTraceProcessorSessionRpc)
+      returns (stream CloudTraceProcessorSessionRpc);
+}
+
+service CloudTraceProcessorWorker {
+  rpc Session(stream CloudTraceProcessorSessionRpc)
+      returns (stream CloudTraceProcessorSessionRpc);
+}
+
+message CloudTraceProcessorSessionRpc {
+  enum SessionMethod {
+    SM_UNSPECIFIED = 0;
+    // TODO(lalitm): implement cancellation.
+    // SM_CANCEL = 1;
+    SM_SET_TRACES = 2;
+    SM_TRACE_PROCESSOR_RPC = 3;
+  }
+
+  // Reserved for stream_request/stream_end_request fields if we ever end up
+  // needing them.
+  reserved 2, 3;
+
+  oneof type {
+    // Client -> server requests.
+    SessionMethod request = 1;
+
+    // Reserved above if we ever end up needing this: we don't have any
+    // streaming requests today.
+    // SessionMethod stream_request = 2;
+    // SessionMethod stream_end_request = 3;
+
+    // Server -> client responses.
+    SessionMethod response = 4;
+
+    // Server -> client streaming responses; used in cases where a request
+    // produces multiple responses.
+    //
+    // 0 to N messages with |stream_response| should be sent by the server
+    // followed by a 1 message with |stream_response_end|. The message with
+    // |stream_response_end| SHOULD NOT set any argument fields: it should be
+    // used purely to indicate that the stream has completed.
+    SessionMethod stream_response = 5;
+    bool stream_end_response = 6;
+
+    // This is returned when some unrecoverable error has been detected by the
+    // peer. No further responses will be sent and no further requests should
+    // be sent after receiving this.
+    string fatal_error_response = 7;
+
+    // This is sent back instead of filling |response| when the client sends a
+    // |request| which is not known by the server. This can happen when the
+    // client is newer than the service.
+    SessionMethod invalid_request_response = 8;
+  }
+
+  // Request/Response arguments.
+  oneof args {
+    // TODO(lalitm): implement cancellation.
+    // For SM_CANCEL.
+    // CancelArgs cancel_args = 101;
+    // For SM_SET_TRACES.
+    SetTracesArgs set_traces_args = 102;
+    // For SM_TRACE_PROCESSOR_RPC.
+    TraceProcessorRpcArgs rpc_args = 103;
+
+    // TODO(lalitm): implement cancellation.
+    // For SM_CANCEL.
+    // CancelArgs cancel_response = 201;
+    // For SM_SET_TRACES.
+    SetTracesResponse set_traces_response = 202;
+    // For SM_TRACE_PROCESSOR_RPC.
+    TraceProcessorRpcResponse rpc_response = 203;
+  }
+}
+
+// TODO(lalitm): implement cancellation.
+// message CancelArgs {}
+// message CancelResponse {}
+
+message SetTracesArgs {
+  repeated string traces = 1;
+}
+message SetTracesResponse {}
+
+message TraceProcessorRpcArgs {
+  optional TraceProcessorRpc request = 1;
+}
+message TraceProcessorRpcResponse {
+  optional string trace = 1;
+  optional TraceProcessorRpc response = 2;
+}
