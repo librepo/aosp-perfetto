@@ -216,8 +216,8 @@ void FakeProducer::EmitEventBatchOnTaskRunner(std::function<void()> callback) {
       int64_t expected_time_taken = iterations * 1000;
       base::TimeMillis time_taken = base::GetWallTimeMs() - start;
       while (time_taken.count() < expected_time_taken) {
-        std::this_thread::sleep_for(
-            base::TimeMillis(expected_time_taken - time_taken.count()));
+        std::this_thread::sleep_for(std::chrono::milliseconds(
+            expected_time_taken - time_taken.count()));
         time_taken = base::GetWallTimeMs() - start;
       }
     }

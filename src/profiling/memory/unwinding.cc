@@ -395,11 +395,11 @@ void UnwindingWorker::HandleBuffer(UnwindingWorker* self,
     rec->alloc_metadata = *msg.alloc_header;
     rec->pid = peer_pid;
     rec->data_source_instance_id = data_source_instance_id;
-    auto start_time_us = base::GetWallTimeNs() / 1000;
+    auto start_time_us = base::GetWallTimeNs().count() / 1000;
     if (!client_data->stream_allocations)
       DoUnwind(&msg, unwinding_metadata, rec.get());
     rec->unwinding_time_us = static_cast<uint64_t>(
-        ((base::GetWallTimeNs() / 1000) - start_time_us).count());
+        base::GetWallTimeNs().count() / 1000 - start_time_us);
     delegate->PostAllocRecord(self, std::move(rec));
   } else if (msg.record_type == RecordType::Free) {
     FreeRecord rec;

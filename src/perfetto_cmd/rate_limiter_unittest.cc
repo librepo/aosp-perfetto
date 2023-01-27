@@ -227,7 +227,8 @@ TEST(RateLimiterTest, DropBox_NormalUpload) {
 
   args.allow_user_build_tracing = true;
   args.is_uploading = true;
-  args.current_time = base::TimeSeconds(input.last_trace_timestamp() + 60 * 10);
+  args.current_time = base::TimeSeconds(
+      static_cast<int64_t>(input.last_trace_timestamp() + 60 * 10));
 
   EXPECT_CALL(limiter, LoadState(_));
   ASSERT_EQ(limiter.ShouldTrace(args), RateLimiter::kOkToTrace);
@@ -256,7 +257,8 @@ TEST(RateLimiterTest, DropBox_NormalUploadWithSessionName) {
   args.allow_user_build_tracing = true;
   args.is_uploading = true;
   args.unique_session_name = "foo";
-  args.current_time = base::TimeSeconds(input.last_trace_timestamp() + 60 * 10);
+  args.current_time = base::TimeSeconds(
+      static_cast<int64_t>(input.last_trace_timestamp() + 60 * 10));
 
   EXPECT_CALL(limiter, LoadState(_));
   ASSERT_EQ(limiter.ShouldTrace(args), RateLimiter::kOkToTrace);

@@ -324,7 +324,7 @@ TEST(SubprocessTest, PollBehavesProperly) {
   while (p.Poll() != Subprocess::kTerminated) {
     auto elapsed_ms = GetWallTimeMs() - start_ms;
     ASSERT_LT(elapsed_ms, TimeMillis(10000));
-    std::this_thread::sleep_for(TimeMillis(5));
+    std::this_thread::sleep_for(std::chrono::milliseconds(5));
   }
 
   // At this point Poll() must detect the termination.
@@ -394,7 +394,7 @@ TEST(SubprocessTest, KillOnDtor) {
   bool alive = true;
   for (int attempt = 0; attempt < 1000 && alive; attempt++) {
     alive = is_process_alive(pid);
-    std::this_thread::sleep_for(TimeMillis(5));
+    std::this_thread::sleep_for(std::chrono::milliseconds(5));
   }
   EXPECT_FALSE(alive);
 }
