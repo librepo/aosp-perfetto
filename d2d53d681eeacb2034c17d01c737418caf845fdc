@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c07302fd_ec9b75ae",
+        "filename": "docs/contributing/testing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-01-27T14:01:58Z",
+      "side": 1,
+      "message": "\u003e If some time passes between upload \u0026 testing against chrome, you might end up going back to an earlier perfetto repo accidentally.\n\nYes, it should just take the repo state at that commit - obviously the master can get more changes in the meantime.",
+      "parentUuid": "f8755cbc_1db37ef1",
+      "range": {
+        "startLine": 194,
+        "startChar": 16,
+        "endLine": 195,
+        "endChar": 51
+      },
+      "revId": "d2d53d681eeacb2034c17d01c737418caf845fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2dd12871_45e814bd",
         "filename": "docs/contributing/testing.md",
         "patchSetId": 3
