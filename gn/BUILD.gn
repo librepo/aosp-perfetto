@@ -64,6 +64,11 @@ action("gen_buildflags") {
   } else {
     perfetto_local_symbolizer = "0"
   }
+
+  # Including the standard <chrono> header causes a significant build size
+  # increase in Chromium.
+  perfetto_use_std_chrono = !build_with_chromium
+
   response_file_contents = [
     "--flags",  # Keep this marker first.
     "PERFETTO_ANDROID_BUILD=$perfetto_build_with_android",
@@ -91,6 +96,7 @@ action("gen_buildflags") {
     "PERFETTO_X64_CPU_OPT=$enable_perfetto_x64_cpu_opt",
     "PERFETTO_LLVM_DEMANGLE=$enable_perfetto_llvm_demangle",
     "PERFETTO_SYSTEM_CONSUMER=$enable_perfetto_system_consumer",
+    "PERFETTO_USE_STD_CHRONO=$perfetto_use_std_chrono",
   ]
 
   rel_out_path = rebase_path(gen_header_path, "$root_build_dir")

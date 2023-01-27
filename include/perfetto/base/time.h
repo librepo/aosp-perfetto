@@ -19,11 +19,16 @@
 
 #include <time.h>
 
-#include <chrono>
 #include <string>
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
+
+#if PERFETTO_BUILDFLAG(PERFETTO_USE_STD_CHRONO)
+#include <chrono>
+#else
+#include "perfetto/base/simple_time.h"
+#endif
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
 #include <mach/mach_init.h>
@@ -39,9 +44,15 @@
 namespace perfetto {
 namespace base {
 
+#if PERFETTO_BUILDFLAG(PERFETTO_USE_STD_CHRONO)
 using TimeSeconds = std::chrono::seconds;
 using TimeMillis = std::chrono::milliseconds;
 using TimeNanos = std::chrono::nanoseconds;
+#else
+using TimeSeconds = SimpleTime;
+using TimeMillis = SimpleTime;
+using TimeNanos = SimpleTime;
+#endif
 
 inline TimeNanos FromPosixTimespec(const struct timespec& ts) {
   return TimeNanos(ts.tv_sec * 1000000000LL + ts.tv_nsec);
@@ -179,6 +190,7 @@ inline TimeNanos GetThreadCPUTimeNs() {
 }
 #endif
 
+#if PERFETTO_BUILDFLAG(PERFETTO_USE_STD_CHRONO)
 inline TimeSeconds GetBootTimeS() {
   return std::chrono::duration_cast<TimeSeconds>(GetBootTimeNs());
 }
@@ -190,6 +202,19 @@ inline TimeMillis GetWallTimeMs() {
 inline TimeSeconds GetWallTimeS() {
   return std::chrono::duration_cast<TimeSeconds>(GetWallTimeNs());
 }
+#else
+inline TimeSeconds GetBootTimeS() {
+  return TimeSeconds(GetBootTimeNs().count() / 1000000000LL);
+}
+
+inline TimeMillis GetWallTimeMs() {
+  return TimeMillis(GetWallTimeNs().count() / 1000000LL);
+}
+
+inline TimeSeconds GetWallTimeS() {
+  return TimeSeconds(GetWallTimeNs().count() / 1000000000LL);
+}
+#endif
 
 inline struct timespec ToPosixTimespec(TimeMillis time) {
   struct timespec ts {};
