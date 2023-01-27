@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7868dac3_cf724028",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-27T16:00:37Z",
+      "side": 1,
+      "message": "Overall seems reasonable, the best source of confidence is trying this on actual hardware (multiple instances in one trace config, multiple concurrent trace configs, etc).\n\nMy main comment is that we should be cleaning up instances once we\u0027re done with them, and it\u0027d be helpful to write down the exact semantics of lifetimes of primary and secondary instance lifetimes relative to number/kinds of data sources.",
+      "revId": "94a27d12ea2e3ebcc3cc6c252bc52836fcc3b7ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430b8bf3_a5123e29",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-27T16:00:37Z",
+      "side": 1,
+      "message": "So to align my mental model: which options are we going to be supporting for v1 of instances? My thinking was:\n* ftrace_events\n* atrace_categories (since it\u0027s mostly groups of ftrace_events)\n* buffer_size_kb?\n* drain_period_ms (except it\u0027ll still affect the global tick, not a separate one per instance (for now?))\nEverything else unsupported for now.",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "94a27d12ea2e3ebcc3cc6c252bc52836fcc3b7ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e237d4e9_c87fccf5",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-27T16:00:37Z",
+      "side": 1,
+      "message": "nit: I\u0027d call this `GetAtraceVendorEvents`, makes it easier to skip over if you\u0027re reading this from the perspective of non-android ftrace.",
+      "range": {
+        "startLine": 185,
+        "startChar": 6,
+        "endLine": 185,
+        "endChar": 21
+      },
+      "revId": "94a27d12ea2e3ebcc3cc6c252bc52836fcc3b7ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22bcf2e1_157a778e",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-27T16:00:37Z",
+      "side": 1,
+      "message": "have to continue supporting it in the primary instance, but don\u0027t need it for secondaries imo.",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 47
+      },
+      "revId": "94a27d12ea2e3ebcc3cc6c252bc52836fcc3b7ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "554963cc_2cba63eb",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-27T16:00:37Z",
+      "side": 1,
+      "message": "yes, as long as there\u0027s at least one ftrace data source (even if not yet started), we should keep parsing memory around.",
+      "range": {
+        "startLine": 479,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 18
+      },
+      "revId": "94a27d12ea2e3ebcc3cc6c252bc52836fcc3b7ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f79dc9_aee03a0c",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-27T16:00:37Z",
+      "side": 1,
+      "message": "To double-check: does probes_producer prevent StartDataSource callbacks for any DSes that failed to AddDataSource? Seems like this function is written under the expectation that the DS is well-formed and exists, but RemoveDataSource below doesn\u0027t, a bit odd.\n\n(Also might inform us whether CHECKs are too strong)",
+      "range": {
+        "startLine": 523,
+        "startChar": 1,
+        "endLine": 523,
+        "endChar": 27
+      },
+      "revId": "94a27d12ea2e3ebcc3cc6c252bc52836fcc3b7ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e64940d9_d7df76c8",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-27T16:00:37Z",
+      "side": 1,
+      "message": "Discussion point: does this mean we can get into a state where the primary instance is stopped, but there are still secondary instances doing work? It kinda makes sense, but I wonder if it\u0027d be more robust to initially always ensure the primary instance is well-formed (even if its readticks get 0 bytes from each pipe) as long as /any/ ftrace data source exists? Just to cover any unexpected edge cases in lifetimes.",
+      "range": {
+        "startLine": 561,
+        "startChar": 2,
+        "endLine": 561,
+        "endChar": 14
+      },
+      "revId": "94a27d12ea2e3ebcc3cc6c252bc52836fcc3b7ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "155e6013_e32308ec",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-27T16:00:37Z",
+      "side": 1,
+      "message": "nit: could this be written in a way to share as a callee of FtraceController::Create?",
+      "range": {
+        "startLine": 610,
+        "startChar": 18,
+        "endLine": 610,
+        "endChar": 41
+      },
+      "revId": "94a27d12ea2e3ebcc3cc6c252bc52836fcc3b7ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a94ad58a_583bde80",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-27T16:00:37Z",
+      "side": 1,
+      "message": "Please use perfetto\u0027s base::Optional. We\u0027re still a cpp11 project outside of Android (cpp17 this quarter, fingers crossed).",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "94a27d12ea2e3ebcc3cc6c252bc52836fcc3b7ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d329b6d_26ff9729",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-27T16:00:37Z",
+      "side": 1,
+      "message": "This is fine for v1. But we\u0027ll need to measure just how heavy this is on file ops and memory footprint. ProtoTranslationTable was only ever created once, so it might be unexpectedly heavy to try to create in the middle of doing other tracing.\n\nLonger term it might be better to have one table and feed it extra events after the fact, but that\u0027s for later.",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 50
+      },
+      "revId": "94a27d12ea2e3ebcc3cc6c252bc52836fcc3b7ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c96cf605_06f12066",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-27T16:00:37Z",
+      "side": 1,
+      "message": "We should be destroying per-instance state once there are no data sources referencing it. Otherwise we\u0027ll keep aggregating inmemory state since the FtraceController is never destroyed.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 69
+      },
+      "revId": "94a27d12ea2e3ebcc3cc6c252bc52836fcc3b7ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "310ba92a_0b03ca16",
+        "filename": "src/traced/probes/ftrace/ftrace_controller_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-27T16:00:37Z",
+      "side": 1,
+      "message": "nit: already included (we use full paths for easier embedding into other projects\u0027 third_party and such)",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "94a27d12ea2e3ebcc3cc6c252bc52836fcc3b7ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5309eb8_20fd567f",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-27T16:00:37Z",
+      "side": 1,
+      "message": "nit: maybe add a condition here that prints \"instance\u003ddefault\" if there is no instance, currently it\u0027ll look as if it\u0027s bugged in logcat (\"instance\u003d\").",
+      "range": {
+        "startLine": 147,
+        "startChar": 53,
+        "endLine": 147,
+        "endChar": 64
+      },
+      "revId": "94a27d12ea2e3ebcc3cc6c252bc52836fcc3b7ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
