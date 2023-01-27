@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be476cee_c4474edc",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 27
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T19:33:04Z",
+      "side": 1,
+      "message": "Can you explain a bit the rationale behind this? by diffing the GN args this seems to be identical to default_deps % the PERFETTO_IMPLEMENTATION.\nI think I know why you are doing this, but then let\u0027s speak offline. Maybe the lib needs its own _IMPLEMENTATION macro and _EXPORT rather than reusing the existing ones (That are there mainly for chromium component builds)",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 27
+      },
+      "revId": "c5892df814ee429feeef9812193fc3801ee8c6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d82c9b9_cd6e3728",
+        "filename": "include/perfetto/public/abi/backend_type.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T19:33:04Z",
+      "side": 1,
+      "message": "shouldn\u0027t all these headers be wrapped with cplusplus guards and `extern \"C\" {` ?\nI think it affects mangled symbol names in some cases even for trivial cases (mangling ::foo is different than mangling \"C\" foo for some structs iirc)\n\nMaybe we should add (in another CL) also a presubmit that checks that everything under the api/abi dirs has C guards to prevent we accidentally miss this.",
+      "revId": "c5892df814ee429feeef9812193fc3801ee8c6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eba5a6e_13c05428",
+        "filename": "include/perfetto/public/abi/producer.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T19:33:04Z",
+      "side": 1,
+      "message": "In my mind for common APIs like this we should do something like:\n\nHaving a muxed API of the form\n```\nPerfettoProducerInit(PerfettoProducerInitArgs);\nwith\nstruct PerfettoProducerInitArgs {\n   BackendType backends;\n   other future stuff\n}\n```\nThis is because this is highly likely to change in future with optional/tunable behavirous and we don\u0027t want to break API every time we do.\n\nAt the same time, that cannot be the ABI, because using structs on ABI is a pain (possible bug ugly and discouraged).\n\nSo the PerfettoProducerInit API should be just a function (even header-only inline) which then makes the right ABI calls to un-muxed versions.\n\n\nIf we do this, I wonder if we should prefix (e.g. with leading/trailing underscore, or with ABI in the name) these function, as a way to tell users \"You are supposed to use the non-underscore version, which exists in the headers, not this one directly)\n\nEssentially what I am saying is:\n- The ABI functions are the one that we committ to maintain longer-term, but are also the ones that in most cases I\u0027d **discourage** most users to use directly, as it\u0027s hard to handle API compat for them.\n- Most users should use the nicer API variants that come in the other headers (still public, not ABI)",
+      "range": {
+        "startLine": 30,
+        "startChar": 25,
+        "endLine": 30,
+        "endChar": 45
+      },
+      "revId": "c5892df814ee429feeef9812193fc3801ee8c6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bbf924f_3bd6547f",
+        "filename": "src/shared_lib/BUILD.gn",
+        "patchSetId": 27
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T19:33:04Z",
+      "side": 1,
+      "message": "btw why are these all perfetto_component(s)? IIRC that is only needed to keep them separate targets in bazel. But here the only thing that matters is the libperfetto_c, the rest could be just a source_set.\nI feel at some point somebody started over-copy-pasting perfetto_component in our GN files and that became somehow the new default :)",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "c5892df814ee429feeef9812193fc3801ee8c6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810b1ebf_2b5f4aca",
+        "filename": "src/shared_lib/producer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T19:33:04Z",
+      "side": 1,
+      "message": "don\u0027t we need the extern \"C\" + ifdef cplusplus also on the .cc side?",
+      "revId": "c5892df814ee429feeef9812193fc3801ee8c6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b07dca_f427c708",
+        "filename": "src/shared_lib/producer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-27T19:33:04Z",
+      "side": 1,
+      "message": "should we start annotating all the IMPL side function with a PERFETTO_ABI (defining it as nothing) just for doc purposes?\nI just realized that when looking at a .cc file it\u0027s not obvious to remember that this is an ABI function.\nEither this or just a comment.",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 5
+      },
+      "revId": "c5892df814ee429feeef9812193fc3801ee8c6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
