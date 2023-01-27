@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e0aae36_e2349d96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-27T17:07:09Z",
+      "side": 1,
+      "message": "Looks like you hit a flake on the Perfetto CI. You can upload a new patch set to trigger the CI again (the simplest way to do this is to modify the CL description in gerrit, which creates a new patch set).",
+      "revId": "cb08bb51ca493b3d8c18ef1690130df28a73c3b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
