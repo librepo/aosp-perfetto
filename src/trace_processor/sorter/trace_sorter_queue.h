@@ -23,7 +23,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/small_vector.h"
 #include "perfetto/ext/base/utils.h"
-#include "src/trace_processor/sorter/trace_sorter_internal.h"
+#include "src/trace_processor/sorter/trace_sorter_compression.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -37,6 +37,14 @@ static constexpr uint32_t kDefaultSize = 1 * 1024 * 1024;  // 1MB
 // Used for storing the data for all different packet data types.
 class VariadicQueue {
  public:
+  // Returned by |Append| and should be passed to |Evict| to extract the
+  // stored state from the queue.
+  struct ObjectReference {
+    uint32_t offset;
+    bool blob_compressed;
+    bool seq_compressed;
+  };
+
   VariadicQueue() : VariadicQueue(kDefaultSize) {}
   ~VariadicQueue() {
     // These checks verify that we evicted all elements from this queue. This is
@@ -55,25 +63,32 @@ class VariadicQueue {
 
   // Moves packet data type to the end of the queue storage.
   template <typename T>
-  uint32_t Append(T value) {
+  ObjectReference Append(T object) {
     PERFETTO_DCHECK(!mem_blocks_.empty());
 
-    uint64_t size = Block::AppendSize<T>(value);
+    Sizer sizer;
+    Run(sizer, object);
+    uint32_t size = sizer.size();
+
     if (PERFETTO_UNLIKELY(!mem_blocks_.back().HasSpace(size))) {
       mem_blocks_.emplace_back(Block(block_size_));
     }
     auto& back_block = mem_blocks_.back();
     PERFETTO_DCHECK(back_block.HasSpace(size));
-    return GlobalMemOffsetFromLastBlockOffset(
-        back_block.Append(std::move(value)));
+    ObjectReference ref = back_block.Append(std::move(object));
+
+    uint32_t global_offset = FetchGlobalOffset(ref.offset);
+    return ObjectReference{global_offset, ref.blob_compressed,
+                           ref.seq_compressed};
   }
 
   // Moves object out of queue storage.
   template <typename T>
-  T Evict(uint32_t global_offset) {
-    uint32_t block = (global_offset / block_size_) - deleted_blocks_;
-    uint32_t block_offset = global_offset % block_size_;
-    return mem_blocks_[block].Evict<T>(block_offset);
+  T Evict(ObjectReference ref) {
+    uint32_t block = (ref.offset / block_size_) - deleted_blocks_;
+    uint32_t block_offset = ref.offset % block_size_;
+    return mem_blocks_[block].Evict<T>(block_offset, ref.blob_compressed,
+                                       ref.seq_compressed);
   }
 
   // Clears the empty front of queue storage.
@@ -87,7 +102,7 @@ class VariadicQueue {
   // Returns the offset value in which new element can be stored.
   uint32_t NextOffset() const {
     PERFETTO_DCHECK(!mem_blocks_.empty());
-    return GlobalMemOffsetFromLastBlockOffset(mem_blocks_.back().offset());
+    return FetchGlobalOffset(mem_blocks_.back().offset());
   }
 
   static VariadicQueue VariadicQueueForTesting(uint32_t size) {
@@ -107,76 +122,86 @@ class VariadicQueue {
     bool HasSpace(uint64_t size) const { return size <= size_ - offset_; }
 
     template <typename T>
-    uint32_t Append(T value) {
+    ObjectReference Append(T object) {
       static_assert(alignof(T) <= 8,
                     "Class must have at most 8 byte alignment");
       PERFETTO_DCHECK(offset_ % 8 == 0);
-      PERFETTO_DCHECK(HasSpace(AppendSize(value)));
+
+      TraceBlobViewStorageInserter inserter(&tbv_storage_);
+      Run(inserter, object);
+
+      base::Optional<uint8_t> blob_index = inserter.blob_index();
+      base::Optional<uint8_t> seq_index = inserter.seq_index();
 
       char* storage_begin_ptr = reinterpret_cast<char*>(storage_.get());
-      char* ptr = storage_begin_ptr + offset_;
 
-#if PERFETTO_DCHECK_IS_ON()
-      ptr = AppendUnchecked(ptr, TypedMemoryAccessor<T>::AppendSize(value));
-#endif
-      ptr = TypedMemoryAccessor<T>::Append(ptr, std::move(value));
-      num_elements_++;
+      MemoryWriter writer(storage_begin_ptr + offset_, blob_index.has_value(),
+                          seq_index.has_value());
+      if (blob_index || seq_index) {
+        const TraceBlobView& tbv = inserter.trace_blob_view();
+        uint32_t offset = tbv ? tbv.offset() : 0;
+        uint32_t length = tbv ? tbv.length() : 0;
+
+        writer.writeCompressionDescriptor(CompressionDescriptor(
+            blob_index.value_or(0), seq_index.value_or(0), offset, length));
+      }
+      Run(writer, object);
 
       auto cur_offset = offset_;
-      offset_ = static_cast<uint32_t>(base::AlignUp<8>(static_cast<uint32_t>(
-          ptr - reinterpret_cast<char*>(storage_.get()))));
-      return cur_offset;
+      offset_ = static_cast<uint32_t>(base::AlignUp<8>(
+          static_cast<uint32_t>(writer.ptr() - storage_begin_ptr)));
+      num_elements_++;
+      return ObjectReference{cur_offset, blob_index.has_value(),
+                             seq_index.has_value()};
     }
 
     template <typename T>
-    T Evict(uint32_t offset) {
+    T Evict(uint32_t offset, bool blob_compressed, bool seq_compressed) {
       PERFETTO_DCHECK(offset < size_);
       PERFETTO_DCHECK(offset % 8 == 0);
 
-      char* ptr = reinterpret_cast<char*>(storage_.get()) + offset;
-      uint64_t size = 0;
-#if PERFETTO_DCHECK_IS_ON()
-      size = EvictUnchecked<uint64_t>(&ptr);
-#endif
-      T value = TypedMemoryAccessor<T>::Evict(ptr);
-      PERFETTO_DCHECK(size == TypedMemoryAccessor<T>::AppendSize(value));
+      MemoryEvicter evicter(reinterpret_cast<char*>(storage_.get()) + offset);
+      if (blob_compressed || seq_compressed) {
+        auto descriptor = evicter.fetchCompressionDescriptor();
+        if (blob_compressed) {
+          evicter.set_trace_blob_view(
+              TraceBlobView(tbv_storage_.blobs()[descriptor.blob_index()],
+                            descriptor.offset(), descriptor.length()));
+        }
+        if (seq_compressed) {
+          evicter.set_seq_state(
+              tbv_storage_.seq_states()[descriptor.seq_index()]);
+        }
+      }
+      T object;
+      Run(evicter, object);
       num_elements_evicted_++;
-      return value;
-    }
-
-    template <typename T>
-    static uint64_t AppendSize(const T& value) {
-#if PERFETTO_DCHECK_IS_ON()
-      // On debug runs for each append of T we also append the sizeof(T) to the
-      // queue for sanity check, which we later evict and compare with object
-      // size. This value needs to be added to general size of an object.
-      return sizeof(uint64_t) + TypedMemoryAccessor<T>::AppendSize(value);
-#else
-      return TypedMemoryAccessor<T>::AppendSize(value);
-#endif
+      return object;
     }
 
     uint32_t offset() const { return offset_; }
     bool empty() const { return num_elements_ == num_elements_evicted_; }
 
    private:
-    uint32_t size_;
+    uint32_t size_ = 0;
     uint32_t offset_ = 0;
 
     uint32_t num_elements_ = 0;
     uint32_t num_elements_evicted_ = 0;
 
     base::AlignedUniquePtr<uint64_t> storage_;
+    BlockStorageofTracePacketData tbv_storage_;
   };
 
   explicit VariadicQueue(uint32_t block_size) : block_size_(block_size) {
     mem_blocks_.emplace_back(Block(block_size_));
   }
 
-  uint32_t GlobalMemOffsetFromLastBlockOffset(uint32_t block_offset) const {
-    return (deleted_blocks_ + static_cast<uint32_t>(mem_blocks_.size()) - 1) *
-               block_size_ +
-           block_offset;
+  uint32_t FetchGlobalOffset(uint32_t offset_in_block) const {
+    uint32_t blocks_count =
+        deleted_blocks_ + static_cast<uint32_t>(mem_blocks_.size()) - 1;
+    uint32_t block_start_offset = blocks_count * block_size_;
+    return block_start_offset + offset_in_block;
   }
 
   std::deque<Block> mem_blocks_;

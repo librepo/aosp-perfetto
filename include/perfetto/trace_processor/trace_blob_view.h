@@ -48,20 +48,29 @@ namespace trace_processor {
 class TraceBlobView {
  public:
   // Takes ownership of the passed |blob|.
-  static constexpr size_t kWholeBlob = std::numeric_limits<size_t>::max();
+  static constexpr uint32_t kWholeBlob = std::numeric_limits<uint32_t>::max();
   explicit TraceBlobView(TraceBlob blob,
-                         size_t offset = 0,
-                         size_t length = kWholeBlob) {
+                         uint32_t offset = 0,
+                         uint32_t length = kWholeBlob)
+      : TraceBlobView(RefPtr<TraceBlob>(new TraceBlob(std::move(blob))),
+                      offset,
+                      length) {}
+
+  explicit TraceBlobView(RefPtr<TraceBlob> blob_ptr,
+                         uint32_t offset,
+                         uint32_t length) {
+    PERFETTO_CHECK(blob_ptr);
+    PERFETTO_CHECK(blob_ptr->data());
     PERFETTO_DCHECK(offset <= std::numeric_limits<uint32_t>::max());
-    data_ = blob.data() + offset;
+    data_ = blob_ptr->data() + offset;
     if (length == kWholeBlob) {
-      length_ = static_cast<uint32_t>(blob.size() - offset);
+      length_ = static_cast<uint32_t>(blob_ptr->size() - offset);
     } else {
       PERFETTO_DCHECK(length <= std::numeric_limits<uint32_t>::max());
-      PERFETTO_DCHECK(offset + length_ <= blob.size());
-      length_ = static_cast<uint32_t>(length);
+      PERFETTO_DCHECK(offset + length_ <= blob_ptr->size());
+      length_ = length;
     }
-    blob_.reset(new TraceBlob(std::move(blob)));
+    blob_ = blob_ptr;
   }
 
   // Trivial empty ctor.
@@ -79,10 +88,6 @@ class TraceBlobView {
     return *this;
   }
 
-  // Disable copy operators. Use x.Copy() to get a copy.
-  TraceBlobView(const TraceBlobView&) = delete;
-  TraceBlobView& operator=(const TraceBlobView&) = delete;
-
   // [data, data+length] must be <= the current TraceBlobView.
   TraceBlobView slice(const uint8_t* data, size_t length) const {
     PERFETTO_DCHECK(data >= data_);
@@ -98,6 +103,8 @@ class TraceBlobView {
 
   TraceBlobView copy() const { return slice(data_, length_); }
 
+  explicit operator bool() const { return data_ != nullptr; }
+
   bool operator==(const TraceBlobView& rhs) const {
     return (data_ == rhs.data_) && (length_ == rhs.length_) &&
            (blob_ == rhs.blob_);
@@ -106,12 +113,19 @@ class TraceBlobView {
 
   const uint8_t* data() const { return data_; }
   // TODO(primiano): normalize length() vs size() usage.
-  size_t length() const { return length_; }
-  size_t size() const { return length_; }
+  uint32_t length() const { return length_; }
+  uint32_t size() const { return length_; }
+  size_t offset() const { return static_cast<uint32_t>(data_ - blob_->data()); }
+
+  const RefPtr<TraceBlob>& blob() const { return blob_; }
 
  private:
   TraceBlobView(RefPtr<TraceBlob> blob, const uint8_t* data, uint32_t length)
       : blob_(std::move(blob)), data_(data), length_(length) {}
+
+  // Disable copy operators. Use x.Copy() to get a copy.
+  TraceBlobView(const TraceBlobView&) = delete;
+  TraceBlobView& operator=(const TraceBlobView&) = delete;
 
   RefPtr<TraceBlob> blob_;
   const uint8_t* data_ = nullptr;

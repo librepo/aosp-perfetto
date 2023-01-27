@@ -297,13 +297,14 @@ TEST_F(TraceSorterTest, MultiQueueSorting) {
         EXPECT_TRUE(cpu_found);
       }));
 
-  for (int i = 0; i < 1000; i++) {
+  for (uint32_t i = 0; i < 1000; i++) {
     int64_t ts = abs(static_cast<int64_t>(rnd_engine()));
-    int num_cpus = rnd_engine() % 3;
-    for (int j = 0; j < num_cpus; j++) {
+    uint32_t num_cpus = static_cast<uint32_t>(rnd_engine() % 3);
+    TraceBlobView tbv(TraceBlob::Allocate(num_cpus), 0, num_cpus);
+    for (uint32_t j = 0; j < num_cpus; j++) {
       uint32_t cpu = static_cast<uint32_t>(rnd_engine() % 32);
       expectations[ts].push_back(cpu);
-      context_.sorter->PushFtraceEvent(cpu, ts, TraceBlobView(),
+      context_.sorter->PushFtraceEvent(cpu, ts, tbv.slice_off(j, 1),
                                        state.current_generation());
     }
   }
