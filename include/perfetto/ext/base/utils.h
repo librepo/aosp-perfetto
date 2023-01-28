@@ -29,6 +29,7 @@
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/compiler.h"
+#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/sys_types.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
@@ -84,11 +85,22 @@ constexpr T AssumeLittleEndian(T value) {
   return value;
 }
 
+// Returns whether |value| is a power of two.
+constexpr bool IsPowerOfTwo(size_t value) {
+  return (value & (value - 1)) == 0;
+}
+
+// Round up |size| to a multiple of |alignment| (must be a power of two).
+constexpr size_t AlignUp(size_t alignment, size_t size) {
+  PERFETTO_DCHECK(IsPowerOfTwo(alignment));
+  return (size + alignment - 1) & ~(alignment - 1);
+}
+
 // Round up |size| to a multiple of |alignment| (must be a power of two).
 template <size_t alignment>
 constexpr size_t AlignUp(size_t size) {
-  static_assert((alignment & (alignment - 1)) == 0, "alignment must be a pow2");
-  return (size + alignment - 1) & ~(alignment - 1);
+  static_assert(IsPowerOfTwo(alignment), "alignment must be a pow2");
+  return AlignUp(alignment, size);
 }
 
 inline bool IsAgain(int err) {
