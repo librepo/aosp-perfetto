@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8824bec5_9c08b8db",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 27
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-30T17:12:58Z",
+      "side": 1,
+      "message": "The lib has its own EXPORT macro (PERFETTO_SDK_EXPORT), while chromium uses PERFETTO_EXPORT_COMPONENT.\n\nPERFETTO_IMPLEMENTATION is used underneath by both the SDK macros and the chromium macros. I haven\u0027t found a big reason to have two separate macros for this, but if we wanted we can change it in the future.",
+      "parentUuid": "be476cee_c4474edc",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 27
+      },
+      "revId": "c5892df814ee429feeef9812193fc3801ee8c6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d82c9b9_cd6e3728",
         "filename": "include/perfetto/public/abi/backend_type.h",
         "patchSetId": 27
@@ -37,6 +61,24 @@
       "writtenOn": "2023-01-27T19:33:04Z",
       "side": 1,
       "message": "shouldn\u0027t all these headers be wrapped with cplusplus guards and `extern \"C\" {` ?\nI think it affects mangled symbol names in some cases even for trivial cases (mangling ::foo is different than mangling \"C\" foo for some structs iirc)\n\nMaybe we should add (in another CL) also a presubmit that checks that everything under the api/abi dirs has C guards to prevent we accidentally miss this.",
+      "revId": "c5892df814ee429feeef9812193fc3801ee8c6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "823a9b22_ebe5fe68",
+        "filename": "include/perfetto/public/abi/backend_type.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-30T17:12:58Z",
+      "side": 1,
+      "message": "Not really.\n\nUnfortunately `extern \"C\"` does less than you think: it just tells a C++ compiler to mangle free functions without the C++ mangling scheme, and that\u0027s it.\n\nIt doesn\u0027t have any effect on structs and constants.\n\nIt doesn\u0027t even check that the code inside the extern \"C\" block is valid C: you could put a static_cast or even a full class definition and a C++ compiler would happily accept it.\n\nThe only way to enforce that is by actually compiling the code as C. At linking time, the linker will complain about undefined symbols if you forget extern \"C\"",
+      "parentUuid": "4d82c9b9_cd6e3728",
       "revId": "c5892df814ee429feeef9812193fc3801ee8c6b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -54,6 +96,30 @@
       "writtenOn": "2023-01-27T19:33:04Z",
       "side": 1,
       "message": "In my mind for common APIs like this we should do something like:\n\nHaving a muxed API of the form\n```\nPerfettoProducerInit(PerfettoProducerInitArgs);\nwith\nstruct PerfettoProducerInitArgs {\n   BackendType backends;\n   other future stuff\n}\n```\nThis is because this is highly likely to change in future with optional/tunable behavirous and we don\u0027t want to break API every time we do.\n\nAt the same time, that cannot be the ABI, because using structs on ABI is a pain (possible bug ugly and discouraged).\n\nSo the PerfettoProducerInit API should be just a function (even header-only inline) which then makes the right ABI calls to un-muxed versions.\n\n\nIf we do this, I wonder if we should prefix (e.g. with leading/trailing underscore, or with ABI in the name) these function, as a way to tell users \"You are supposed to use the non-underscore version, which exists in the headers, not this one directly)\n\nEssentially what I am saying is:\n- The ABI functions are the one that we committ to maintain longer-term, but are also the ones that in most cases I\u0027d **discourage** most users to use directly, as it\u0027s hard to handle API compat for them.\n- Most users should use the nicer API variants that come in the other headers (still public, not ABI)",
+      "range": {
+        "startLine": 30,
+        "startChar": 25,
+        "endLine": 30,
+        "endChar": 45
+      },
+      "revId": "c5892df814ee429feeef9812193fc3801ee8c6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6773817e_086e22fe",
+        "filename": "include/perfetto/public/abi/producer.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-30T17:12:58Z",
+      "side": 1,
+      "message": "That makes sense thank you!\n\nBy the way, I don\u0027t believe this is the last iteration I\u0027m going to make to these ABIs: I\u0027d eventually like to support separate initialization of separate backends: that\u0027d be very useful in a shared library.\n\n\u003e The ABI functions are the one that we committ to maintain longer-term, but are also the ones that in most cases I\u0027d discourage most users to use directly, as it\u0027s hard to handle API compat for them.\n\nYes, we want the people to use the API, because it\u0027s easier to use, but they don\u0027t really risk breakage if they use the ABI directly: we have to maintain compatibility for that anyway.",
+      "parentUuid": "4eba5a6e_13c05428",
       "range": {
         "startLine": 30,
         "startChar": 25,
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "249658af_4f649c2d",
+        "filename": "src/shared_lib/BUILD.gn",
+        "patchSetId": 27
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-30T17:12:58Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t realize I wasn\u0027t supposed to use perfetto_component, I switched to source_set.\n\nThanks for the explanation.",
+      "parentUuid": "8bbf924f_3bd6547f",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "c5892df814ee429feeef9812193fc3801ee8c6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "810b1ebf_2b5f4aca",
@@ -104,6 +194,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1fb5f30_b75bee10",
+        "filename": "src/shared_lib/producer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-30T17:12:58Z",
+      "side": 1,
+      "message": "Not really, just having it in the header is enough.",
+      "parentUuid": "810b1ebf_2b5f4aca",
+      "revId": "c5892df814ee429feeef9812193fc3801ee8c6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57b07dca_f427c708",
@@ -117,6 +225,30 @@
       "writtenOn": "2023-01-27T19:33:04Z",
       "side": 1,
       "message": "should we start annotating all the IMPL side function with a PERFETTO_ABI (defining it as nothing) just for doc purposes?\nI just realized that when looking at a .cc file it\u0027s not obvious to remember that this is an ABI function.\nEither this or just a comment.",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 5
+      },
+      "revId": "c5892df814ee429feeef9812193fc3801ee8c6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e750883b_412f2c79",
+        "filename": "src/shared_lib/producer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-30T17:12:58Z",
+      "side": 1,
+      "message": "I don\u0027t see a terribly strong reason to do so.\n\nThere\u0027s not much difference between these and regular C++ free functions.\n\nA macro that\u0027s the defined as nothing doesn\u0027t seem very useful: if we need to add some attributes on the .cc side later we can always do it without breaking compatibility.\n\nA comment might be ok, but, again, I don\u0027t think it buys us much. Plus it\u0027s not easy to enforce that every exported function has this comment.",
+      "parentUuid": "57b07dca_f427c708",
       "range": {
         "startLine": 25,
         "startChar": 4,
