@@ -114,13 +114,16 @@ extern "C" void __asan_poison_memory_region(void const volatile*, size_t);
 extern "C" void __asan_unpoison_memory_region(void const volatile*, size_t);
 #define PERFETTO_ASAN_POISON(a, s) __asan_poison_memory_region((a), (s))
 #define PERFETTO_ASAN_UNPOISON(a, s) __asan_unpoison_memory_region((a), (s))
+#define PERFETTO_IS_ASAN_ENABLED() 1
 #else
 #define PERFETTO_ASAN_POISON(addr, size)
 #define PERFETTO_ASAN_UNPOISON(addr, size)
+#define PERFETTO_IS_ASAN_ENABLED() 0
 #endif  // __has_feature(address_sanitizer)
 #else
 #define PERFETTO_ASAN_POISON(addr, size)
 #define PERFETTO_ASAN_UNPOISON(addr, size)
+#define PERFETTO_IS_ASAN_ENABLED() 0
 #endif  // __clang__
 
 #if defined(__GNUC__) || defined(__clang__)
