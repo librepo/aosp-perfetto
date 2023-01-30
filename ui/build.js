@@ -222,7 +222,13 @@ async function main() {
   console.log('Entering', cfg.outDir);
   process.chdir(cfg.outDir);
 
-  updateSymlinks();  // Links //ui/out -> //out/xxx/ui/
+  // Set up symlinks only on regular builds; such that specifying different
+  // output directory (for e.g. running integration and unit tests) will not
+  // mess those up.
+  if (args.out === null) {
+    updateSymlinks();  // Links //ui/out -> //out/xxx/ui/
+  }
+
 
   // Enqueue empty task. This is needed only for --no-build --serve. The HTTP
   // server is started when the task queue reaches quiescence, but it takes at

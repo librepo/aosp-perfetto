@@ -15,4 +15,4 @@
 
 UI_DIR="$(cd -P ${BASH_SOURCE[0]%/*}; pwd)"
 
-$UI_DIR/node $UI_DIR/build.js --run-integrationtests "$@"
+$UI_DIR/node $UI_DIR/build.js --run-integrationtests --out out/ui-test "$@"
