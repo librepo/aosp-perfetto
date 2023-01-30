@@ -20,6 +20,7 @@
 #include <stddef.h>
 
 #include <array>
+#include <cstdint>
 #include <string>
 
 namespace perfetto {
