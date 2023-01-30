@@ -54,7 +54,9 @@ struct DataSourceStaticState;
 // perfetto headers outside of public, this one cannot.
 class PERFETTO_EXPORT_COMPONENT TracingMuxer {
  public:
-  static TracingMuxer* Get() { return instance_; }
+  static TracingMuxer* Get() {
+    return instance_.load(std::memory_order_relaxed);
+  }
 
   virtual ~TracingMuxer();
 
@@ -106,7 +108,7 @@ class PERFETTO_EXPORT_COMPONENT TracingMuxer {
  protected:
   explicit TracingMuxer(Platform* platform) : platform_(platform) {}
 
-  static TracingMuxer* instance_;
+  static std::atomic<TracingMuxer*> instance_;
   Platform* const platform_ = nullptr;
 
   // Incremented every time a data source is destroyed. See tracing_tls.h.

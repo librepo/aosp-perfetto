@@ -170,8 +170,8 @@ TestTempFile CreateTempFile() {
 bool TracingMuxerImplInternalsForTest::DoesSystemBackendHaveSMB() {
   using RegisteredBackend = TracingMuxerImpl::RegisteredBackend;
   // Ideally we should be doing dynamic_cast and a DCHECK(muxer != nullptr);
-  auto* muxer =
-      reinterpret_cast<TracingMuxerImpl*>(TracingMuxerImpl::instance_);
+  auto* muxer = reinterpret_cast<TracingMuxerImpl*>(
+      TracingMuxerImpl::instance_.load(std::memory_order_relaxed));
   const auto& backends = muxer->backends_;
   const auto& backend = std::find_if(backends.begin(), backends.end(),
                                      [](const RegisteredBackend& r_backend) {
