@@ -16,6 +16,29 @@
       "message": "PTAL thanks!",
       "revId": "f06f3f83ba5b086fc57503b626841d13de687af2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b0375d9_49b1a3fe",
+        "filename": "src/trace_processor/sorter/trace_sorter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-01-30T14:09:11Z",
+      "side": 1,
+      "message": "why not \u0027last_ts_in_queue_ or sth in this area?",
+      "range": {
+        "startLine": 364,
+        "startChar": 10,
+        "endLine": 364,
+        "endChar": 24
+      },
+      "revId": "f06f3f83ba5b086fc57503b626841d13de687af2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
