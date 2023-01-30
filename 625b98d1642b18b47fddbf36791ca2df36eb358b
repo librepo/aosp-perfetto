@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b72724_da260ca3",
+        "filename": "src/trace_processor/sorter/trace_sorter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-30T13:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea8c1ed9_0d8f2d7d",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 5
+      },
+      "revId": "625b98d1642b18b47fddbf36791ca2df36eb358b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f179e168_0943cadb",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-30T10:28:41Z",
       "side": 1,
       "message": "We can ditch the brackets",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 7
+      },
+      "revId": "625b98d1642b18b47fddbf36791ca2df36eb358b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "857776cb_bf201e40",
+        "filename": "src/trace_processor/sorter/trace_sorter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-30T13:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f179e168_0943cadb",
       "range": {
         "startLine": 144,
         "startChar": 0,
