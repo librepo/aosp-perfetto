@@ -39,6 +39,30 @@
       },
       "revId": "f06f3f83ba5b086fc57503b626841d13de687af2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57805a71_ac138e26",
+        "filename": "src/trace_processor/sorter/trace_sorter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-01-30T14:28:21Z",
+      "side": 1,
+      "message": "Because that\u0027s not what this is: even if the queues are empty, this value still makes sense. This is really the max ts *ever* passed to the sorter.",
+      "parentUuid": "8b0375d9_49b1a3fe",
+      "range": {
+        "startLine": 364,
+        "startChar": 10,
+        "endLine": 364,
+        "endChar": 24
+      },
+      "revId": "f06f3f83ba5b086fc57503b626841d13de687af2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
