@@ -46,6 +46,30 @@
       },
       "revId": "4549432ed8c4f8cfead87e8f6213604c778a38ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a950ace7_97b991fc",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-01-30T12:46:59Z",
+      "side": 1,
+      "message": "Ah I see makes sense.",
+      "parentUuid": "6e73e626_d6cc7e73",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 26
+      },
+      "revId": "4549432ed8c4f8cfead87e8f6213604c778a38ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
