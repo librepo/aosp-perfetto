@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d9b8f6_6496685e",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-30T19:55:57Z",
+      "side": 1,
+      "message": "optional comment from an onlooker: could we flip the order, given that the internal web ui seems to reverse the sample type list, and defaults to the last entry? Current protoprofile output defaults to total_size, which is imo more useful than the proto count.\n\n(seems like the CLI pprof tool also defaults to the last entry if you do e.g. `pprof -text profile.pprof`)",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 56
+      },
+      "revId": "1e4b17a86007b08045656e67b9d18c05f66fa84c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
