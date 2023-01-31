@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb1f56a_6a65358a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-31T19:57:51Z",
+      "side": 1,
+      "message": "I realized that if the system service disconnects from the SDK, the SDK can get confused.\n\nThis is an attempt to solve the problem, I\u0027m not sure if I missed something obvious.\n\nAlso, I\u0027m not sure how it interacts with the chromium custom backends.\n\nPTAL, thanks!",
+      "revId": "c07074cf6d603751602afc0ea43e385ef2a59bcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
