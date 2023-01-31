@@ -245,6 +245,24 @@ class WaitableTestEvent {
   bool notified_ = false;
 };
 
+template <typename Func>
+class Cleanup {
+ public:
+  explicit Cleanup(Func f) : f_(std::move(f)) {}
+  ~Cleanup() { f_(); }
+  Cleanup(Cleanup&&) noexcept = default;
+  Cleanup& operator=(Cleanup&&) noexcept = default;
+  Cleanup(const Cleanup&) = delete;
+  Cleanup& operator=(const Cleanup&) = delete;
+
+ private:
+  Func f_;
+};
+template <typename Func>
+Cleanup<Func> MakeCleanup(Func f) {
+  return Cleanup<Func>(std::move(f));
+}
+
 class CustomDataSource : public perfetto::DataSource<CustomDataSource> {};
 
 class MockDataSource;
@@ -5598,6 +5616,90 @@ TEST_P(PerfettoApiTest, StartTracingWhileExecutingTracepoint) {
     }
   }
   EXPECT_THAT(test_strings, AllOf(Not(IsEmpty()), Each("My String")));
+}
+
+TEST_P(PerfettoApiTest, SystemDisconnect) {
+  if (GetParam() != perfetto::kSystemBackend) {
+    GTEST_SKIP();
+  }
+  perfetto::TraceConfig cfg;
+  auto* buffer = cfg.add_buffers();
+  buffer->set_size_kb(64);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("my_data_source");
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  std::atomic<bool> quit1 = false;
+  WaitableTestEvent tracing1;
+  std::atomic<bool> quit2 = false;
+  WaitableTestEvent tracing2;
+  std::thread t([&] {
+    while (!quit1) {
+      MockDataSource::Trace(
+          [&](MockDataSource::TraceContext) { tracing1.Notify(); });
+    }
+    while (!quit2) {
+      MockDataSource::Trace([&](MockDataSource::TraceContext ctx) {
+        {
+          auto packet = ctx.NewTracePacket();
+          packet->set_for_testing()->set_str("New session");
+        }
+        { auto packet = ctx.NewTracePacket(); }
+        tracing2.Notify();
+      });
+    }
+  });
+  auto cleanup = MakeCleanup([&] {
+    if (t.joinable()) {
+      quit1 = true;
+      quit2 = true;
+      t.join();
+    }
+  });
+  tracing1.Wait();
+
+  // Restarts the system service. This will cause the producer and consumer to
+  // disconnect.
+  system_service_.Restart();
+
+  tracing_session->on_stop.Wait();
+
+  std::unique_ptr<perfetto::TracingSession> new_session =
+      perfetto::Tracing::NewTrace(/*BackendType=*/GetParam());
+  bool reconnected = false;
+  for (size_t i = 0; i < 100; i++) {
+    // Blocking read.
+    auto result = new_session->QueryServiceStateBlocking();
+    perfetto::protos::gen::TracingServiceState state;
+    EXPECT_TRUE(result.success);
+    EXPECT_TRUE(state.ParseFromArray(result.service_state_data.data(),
+                                     result.service_state_data.size()));
+    // The producer has connected to the new restarted system service.
+    if (state.producers().size() == 1) {
+      reconnected = true;
+      break;
+    }
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+  }
+  ASSERT_TRUE(reconnected);
+
+  auto* tracing_session2 = NewTrace(cfg);
+  tracing_session2->get()->StartBlocking();
+
+  quit1 = true;
+  tracing2.Wait();
+  quit2 = true;
+  t.join();
+
+  auto trace = StopSessionAndReturnParsedTrace(tracing_session2);
+  // The captured trace is empty, because the muxer has not been able to restart
+  // the data source instance. TODO(ddiproietto): this is a bug, fix it.
+  EXPECT_THAT(trace,
+              Property(&perfetto::protos::gen::Trace::packet,
+                       Each(Property(
+                           &perfetto::protos::gen::TracePacket::has_for_testing,
+                           false))));
 }
 
 class PerfettoStartupTracingApiTest : public PerfettoApiTest {
