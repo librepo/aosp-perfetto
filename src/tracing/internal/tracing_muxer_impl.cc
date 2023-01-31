@@ -835,7 +835,7 @@ void TracingMuxerImpl::StartupTracingSessionImpl::AbortBlocking() {
 // ----- End of TracingMuxerImpl::StartupTracingSessionImpl
 
 // static
-TracingMuxer* TracingMuxer::instance_ = TracingMuxerFake::Get();
+std::atomic<TracingMuxer*> TracingMuxer::instance_{TracingMuxerFake::Get()};
 
 // This is called by perfetto::Tracing::Initialize().
 // Can be called on any thread. Typically, but not necessarily, that will be
@@ -844,7 +844,8 @@ TracingMuxerImpl::TracingMuxerImpl(const TracingInitArgs& args)
     : TracingMuxer(args.platform ? args.platform
                                  : Platform::GetDefaultPlatform()) {
   PERFETTO_DETACH_FROM_THREAD(thread_checker_);
-  instance_ = this;
+  is_fake_ = false;
+  instance_.store(this, std::memory_order_relaxed);
 
   // Create the thread where muxer, producers and service will live.
   Platform::CreateTaskRunnerArgs tr_args{/*name_for_debugging=*/"TracingMuxer"};
@@ -2328,7 +2329,7 @@ void TracingMuxerImpl::AbortStartupTracingSession(
 }
 
 void TracingMuxerImpl::InitializeInstance(const TracingInitArgs& args) {
-  if (instance_ != TracingMuxerFake::Get())
+  if (instance_.load(std::memory_order_relaxed) != TracingMuxerFake::Get())
     PERFETTO_FATAL("Tracing already initialized");
   // If we previously had a TracingMuxerImpl instance which was reset,
   // reinitialize and reuse it instead of trying to create a new one. See
@@ -2336,7 +2337,7 @@ void TracingMuxerImpl::InitializeInstance(const TracingInitArgs& args) {
   if (g_prev_instance) {
     auto* muxer = g_prev_instance;
     g_prev_instance = nullptr;
-    instance_ = muxer;
+    instance_.store(muxer, std::memory_order_relaxed);
     muxer->task_runner_->PostTask([muxer, args] { muxer->Initialize(args); });
   } else {
     new TracingMuxerImpl(args);
@@ -2361,7 +2362,8 @@ void TracingMuxerImpl::ResetForTesting() {
   // caller to guarantee this, we'll instead reset enough of the muxer's state
   // so that it can be reinitialized later and ensure all necessary objects from
   // the old state remain alive until all references have gone away.
-  auto* muxer = reinterpret_cast<TracingMuxerImpl*>(instance_);
+  auto* muxer = reinterpret_cast<TracingMuxerImpl*>(
+      instance_.load(std::memory_order_relaxed));
 
   base::WaitableEvent reset_done;
   auto do_reset = [muxer, &reset_done] {
@@ -2402,7 +2404,7 @@ void TracingMuxerImpl::ResetForTesting() {
     muxer->muxer_id_for_testing_++;
 
     g_prev_instance = muxer;
-    instance_ = TracingMuxerFake::Get();
+    instance_.store(TracingMuxerFake::Get(), std::memory_order_relaxed);
     reset_done.Notify();
   };
 
@@ -2418,7 +2420,8 @@ void TracingMuxerImpl::ResetForTesting() {
 
 // static
 void TracingMuxerImpl::Shutdown() {
-  auto* muxer = reinterpret_cast<TracingMuxerImpl*>(instance_);
+  auto* muxer = reinterpret_cast<TracingMuxerImpl*>(
+      instance_.load(std::memory_order_relaxed));
 
   // Shutting down on the muxer thread would lead to a deadlock.
   PERFETTO_CHECK(!muxer->task_runner_->RunsTasksOnCurrentThread());
@@ -2445,7 +2448,7 @@ void TracingMuxerImpl::Shutdown() {
     muxer->task_runner_.release();
     auto* platform = muxer->platform_;
     delete muxer;
-    instance_ = TracingMuxerFake::Get();
+    instance_.store(TracingMuxerFake::Get(), std::memory_order_relaxed);
     platform->Shutdown();
     shutdown_done.Notify();
   });
