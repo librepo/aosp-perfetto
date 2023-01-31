@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "375f5e36_f73e9ab4",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 27
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-01-31T14:36:44Z",
+      "side": 1,
+      "message": "The reason why we can reuse the same macro in perfetto is that we have another build flag: PERFETTO_BUILDFLAG(PERFETTO_COMPONENT_BUILD). If that\u0027s not set, PERFETTO_EXPORT_COMPONENT is effectively a noop, regardless of PERFETTO_IMPLEMENTATION.\n\nAre you saying we should revisit the existing PERFETTO_BUILDFLAG(PERFETTO_COMPONENT_BUILD)?",
+      "parentUuid": "e67e11b6_8be5cbfb",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 27
+      },
+      "revId": "c5892df814ee429feeef9812193fc3801ee8c6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d82c9b9_cd6e3728",
         "filename": "include/perfetto/public/abi/backend_type.h",
         "patchSetId": 27
