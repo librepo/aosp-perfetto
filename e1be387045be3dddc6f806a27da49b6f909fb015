@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2802ce2_0788952b",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-31T16:55:19Z",
+      "side": 1,
+      "message": "The way I understand it, without memory fences here, there\u0027s no guarantee that the reads of active instances and muxer instance aren\u0027t reordered[1]. If they do get reordered, then it\u0027s plausible that the muxer instance access races with the init, and the active instances are loaded after the data source / session are started (albeit very unlikely, because the thread would have to be descheduled for quite some time at exactly that moment).\n\nThe TSAN check really only shows that this could be a potential issue, because the write and read can theoretically race with each other.\n\nThe effect of adding an acquire on the active instances is that the access of the muxer afterwards has to happen *after* the acquire, and can\u0027t happen before. And if it happens after, I think you\u0027re right: It\u0027s impossible that the muxer isn\u0027t initialized yet at this point, because there are various locks and tasks in the initialization between those points. Ultimately, this is also guaranteed because the update of the active instances pointer is done using a release fence (i.e. all other prior writes have to be committed at this point, too / can\u0027t be reordered after).\n\n[1] Looking at https://en.cppreference.com/w/cpp/atomic/memory_order, unless we add an acquire fence, memory accesses can be reordered, e.g. by the compiler or by processor pipelining etc.",
+      "parentUuid": "a4209d05_b661b828",
+      "range": {
+        "startLine": 374,
+        "startChar": 53,
+        "endLine": 374,
+        "endChar": 75
+      },
+      "revId": "e1be387045be3dddc6f806a27da49b6f909fb015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7dc1f722_effe552f",
         "filename": "include/perfetto/tracing/internal/tracing_muxer.h",
         "patchSetId": 4
