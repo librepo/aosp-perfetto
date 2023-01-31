@@ -22,6 +22,30 @@
       },
       "revId": "1e4b17a86007b08045656e67b9d18c05f66fa84c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0420768_52fde66b",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-01-31T12:14:36Z",
+      "side": 1,
+      "message": "Yes, I agree - I usually want to see `total_size` when I open these profiles. If it\u0027s just a matter of reversing the order here, we should do it.",
+      "parentUuid": "b2d9b8f6_6496685e",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 56
+      },
+      "revId": "1e4b17a86007b08045656e67b9d18c05f66fa84c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
