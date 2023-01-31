@@ -369,6 +369,8 @@ class DataSource : public DataSourceBase {
 
     // See tracing_muxer.h for the structure of the TLS.
     auto* tracing_impl = internal::TracingMuxer::Get();
+    if (PERFETTO_UNLIKELY(tracing_impl == nullptr || tracing_impl->IsFake()))
+      return;
     if (PERFETTO_UNLIKELY(!tls_state_))
       tls_state_ = GetOrCreateDataSourceTLS(&static_state_);
 
