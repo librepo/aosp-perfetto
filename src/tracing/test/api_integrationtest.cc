@@ -203,6 +203,7 @@ using perfetto::internal::TrackEventInternal;
 using ::testing::_;
 using ::testing::ContainerEq;
 using ::testing::Contains;
+using ::testing::Each;
 using ::testing::ElementsAre;
 using ::testing::HasSubstr;
 using ::testing::Invoke;
@@ -5548,6 +5549,70 @@ TEST_P(PerfettoApiTest, ActivateTriggers) {
                    &perfetto::protos::gen::TracePacket::trigger,
                    Property(&perfetto::protos::gen::Trigger::trigger_name,
                             "trigger1")))));
+}
+
+TEST_P(PerfettoApiTest, SystemDisconnect) {
+  if (GetParam() != perfetto::kSystemBackend) {
+    GTEST_SKIP();
+  }
+  perfetto::TraceConfig cfg;
+  auto* buffer = cfg.add_buffers();
+  buffer->set_size_kb(64);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("my_data_source");
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  std::atomic<bool> quit1 = false;
+  WaitableTestEvent tracing1;
+  std::atomic<bool> quit2 = false;
+  WaitableTestEvent tracing2;
+  std::thread t([&] {
+    while (!quit1) {
+      MockDataSource::Trace(
+          [&](MockDataSource::TraceContext) { tracing1.Notify(); });
+    }
+    while (!quit2) {
+      MockDataSource::Trace([&](MockDataSource::TraceContext ctx) {
+        {
+          auto packet = ctx.NewTracePacket();
+          packet->set_for_testing()->set_str("New session");
+        }
+        { auto packet = ctx.NewTracePacket(); }
+        tracing2.Notify();
+      });
+    }
+  });
+  tracing1.Wait();
+
+  // Restarts the system service.
+  system_service_.Destroy();
+  system_service_ = perfetto::test::SystemService::Start();
+  ASSERT_TRUE(system_service_.valid());
+
+  tracing_session->on_stop.Wait();
+
+  // The data source instance should be stopped.
+  auto* data_source = &data_sources_["my_data_source"];
+  data_source->on_stop.Wait();
+
+  quit1 = true;
+
+  auto* tracing_session2 = NewTrace(cfg);
+  tracing_session2->get()->StartBlocking();
+
+  tracing2.Wait();
+  quit2 = true;
+  t.join();
+
+  auto trace = StopSessionAndReturnParsedTrace(tracing_session2);
+  std::vector<std::string> test_strings;
+  for (auto& trace_packet : trace.packet()) {
+    if (trace_packet.has_for_testing()) {
+      test_strings.push_back(trace_packet.for_testing().str());
+    }
+  }
+  EXPECT_THAT(test_strings, Each("New session"));
 }
 
 class PerfettoStartupTracingApiTest : public PerfettoApiTest {
