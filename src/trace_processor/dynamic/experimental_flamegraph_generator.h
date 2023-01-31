@@ -36,8 +36,7 @@ class ExperimentalFlamegraphGenerator
     ProfileType profile_type;
     int64_t ts;
     std::vector<TimeConstraints> time_constraints;
-    base::Optional<UniquePid> upid;
-    base::Optional<std::string> upid_group;
+    UniquePid upid;
     std::string focus_str;
   };
 
