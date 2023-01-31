@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be59f70_87c92354",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-31T14:43:09Z",
+      "side": 1,
+      "message": "Let\u0027s say:\n\"Secondary ftrace instances do not support atrace_categories and atrace_apps options as they affect global state.\"",
+      "range": {
+        "startLine": 656,
+        "startChar": 20,
+        "endLine": 656,
+        "endChar": 76
+      },
+      "revId": "f063b989c3b5d27927dbf906646651792083945f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f41419b_21242e22",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-31T14:43:09Z",
+      "side": 1,
+      "message": "nit: outdated comment.",
+      "range": {
+        "startLine": 116,
+        "startChar": 33,
+        "endLine": 117,
+        "endChar": 31
+      },
+      "revId": "f063b989c3b5d27927dbf906646651792083945f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3693ca1e_2eddf3a4",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-31T14:43:09Z",
+      "side": 1,
+      "message": "\"\"\"\nIf true, this muxer is for a secondary ftrace instance (tracefs/instances/\u003cname\u003e). At the moment, we only support basic ftrace event recording in such instances. So only |ftrace_events| and |ftrace_buffer_size| options are guaranteed to work.\n\"\"\"",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 31
+      },
+      "revId": "f063b989c3b5d27927dbf906646651792083945f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56cee3c5_193ff445",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-01-31T14:43:09Z",
+      "side": 1,
+      "message": "optional: can we please reorder the fields so that active_configs_ is next to ds_configs_?",
+      "range": {
+        "startLine": 247,
+        "startChar": 27,
+        "endLine": 247,
+        "endChar": 42
+      },
+      "revId": "f063b989c3b5d27927dbf906646651792083945f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
