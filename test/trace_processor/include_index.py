@@ -15,9 +15,9 @@
 from typing import List
 from python.generators.diff_tests import testing
 
-
 from android.tests import Android
 from android.tests_bugreport import AndroidBugreport
+from android.tests_adservices import AndroidAdservices
 from android.tests_games import AndroidGames
 from atrace.tests import Atrace
 from atrace.tests_error_handling import AtraceErrorHandling
@@ -74,11 +74,13 @@ from tables.tests_sched import TablesSched
 from track_event.tests import TrackEvent
 from translation.tests import Translation
 
+
 def fetch_all_diff_tests(index_path: str) -> List['testing.TestCase']:
   return [
       *Android(index_path, 'android', 'Android').fetch(),
       *AndroidBugreport(index_path, 'android', 'AndroidBugreport').fetch(),
       *AndroidGames(index_path, 'android', 'AndroidGames').fetch(),
+      *AndroidAdservices(index_path, 'android', 'AndroidAdservices').fetch(),
       *Atrace(index_path, 'atrace', 'Atrace').fetch(),
       *AtraceErrorHandling(index_path, 'atrace', 'AtraceErrorHandling').fetch(),
       *Camera(index_path, 'camera', 'Camera').fetch(),
