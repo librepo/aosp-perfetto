@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42cb6c13_75428e35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-31T15:13:28Z",
+      "side": 1,
+      "message": "Sorry for sending you away with more problems/thoughts again :P\n\nAtomics are hard, and I\u0027m still trying to understand what we can actually guarantee vs. not.",
+      "revId": "e1be387045be3dddc6f806a27da49b6f909fb015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4d6b99_9092e3d3",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-31T15:13:28Z",
+      "side": 1,
+      "message": "nit: because there are no memory fences between the read of |instances| in CallIfEnabled() and the access of the muxer\u0027s instance_ pointer here.",
+      "range": {
+        "startLine": 371,
+        "startChar": 7,
+        "endLine": 372,
+        "endChar": 35
+      },
+      "revId": "e1be387045be3dddc6f806a27da49b6f909fb015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82ad1c1f_58bcc53a",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-31T15:13:28Z",
+      "side": 1,
+      "message": "Let\u0027s make the nullptr check a DCHECK or remove it. IIUC it should never be nullptr, as it\u0027s initialized with the fake.",
+      "range": {
+        "startLine": 374,
+        "startChar": 26,
+        "endLine": 374,
+        "endChar": 49
+      },
+      "revId": "e1be387045be3dddc6f806a27da49b6f909fb015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0765d2ba_664d8611",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-31T15:13:28Z",
+      "side": 1,
+      "message": "Hm, I\u0027m wondering now if we are even able to safely call methods on the muxer.\n\nBasically: Are we safe to \"see\" the muxer\u0027s object at this point? Even if the atomic has propagated (and now points to the real muxer), I\u0027m not sure if there\u0027s a guarantee on the memory it points to :-/\n\nI\u0027m getting increasingly confused here now 😊\n\nThe only way I see to work around this is to acquire a fence whenever we need to access any non-thread-local state that is initialized after any instrumented thread starts (like the muxer).\n\nWe could try to \"cache\" in the TLS that the global state is \"safe\", i.e. the current thread has already seen its initialization -- Maybe the tls_state_ creation itself could serve as an indicator for this (once the tls_state_ is created, the muxer has been read and is known to be there).\n\nMy proposal would be:\n - Move the declaration of tracing_impl after the tls_state_ check in this method, then we probably wouldn\u0027t need the check against the fake muxer anymore anyway.\n - Acquire a fence on instances before calling into GetOrCreateDataSourceTLS(), so that we\u0027re sure that the muxer and data source are truly initialized.\n \nThat is:\n\n```\n\n  template \u003ctypename Traits \u003d DefaultTracePointTraits, typename Lambda\u003e\n  static void TraceWithInstances(\n      uint32_t instances,\n      Lambda tracing_fn,\n      typename Traits::TracePointData trace_point_data \u003d {}) {\n    PERFETTO_DCHECK(instances);\n    constexpr auto kMaxDataSourceInstances \u003d internal::kMaxDataSourceInstances;\n\n    // See tracing_muxer.h for the structure of the TLS.\n    if (PERFETTO_UNLIKELY(!tls_state_)) {\n      // If the TLS hasn\u0027t been obtained yet, it\u0027s possible that this thread\n      // hasn\u0027t observed the initialization of global state like the muxer yet.\n      // To ensure that the thread \"sees\" the effects of such initialization,\n      // we have to reload |instances| with an acquire fence, ensuring that any\n      // initialization performed before instances was updated is visible\n      // in this thread.\n      instances \u003d Traits::GetActiveInstances(trace_point_data)\n                      -\u003eload(std::memory_order_acquire);\n      if (!instances)\n        return;\n      tls_state_ \u003d GetOrCreateDataSourceTLS(\u0026static_state_);\n    }\n\n    // |tls_state_| is valid, which means that the current thread must have\n    // observed the initialization of the muxer, and obtaining it without a fence\n    // is safe.\n    auto* tracing_impl \u003d internal::TracingMuxer::Get();\n    ...\n```\n\nIf this works, we may not even need to make the TracingMuxer instance an atomic or check for fake muxers etc. I\u0027m not sure if this will work for tests where we \"reset\" the muxer and state though.\n\nWDYT Mikhail?\n\n+Sami for comments, too.\n\n(Also wondering if we should revisit whether we can create the muxer before other instrumented threads are started and avoid this chaos -- which brings us back to using a separate perfetto thread, haha 😄)",
+      "range": {
+        "startLine": 374,
+        "startChar": 53,
+        "endLine": 374,
+        "endChar": 75
+      },
+      "revId": "e1be387045be3dddc6f806a27da49b6f909fb015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc1f722_effe552f",
+        "filename": "include/perfetto/tracing/internal/tracing_muxer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-31T15:13:28Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment why the relaxed load is safe here.",
+      "revId": "e1be387045be3dddc6f806a27da49b6f909fb015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc1e839_dd7c1a5d",
+        "filename": "include/perfetto/tracing/internal/tracing_muxer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-01-31T15:13:28Z",
+      "side": 1,
+      "message": "can we make this a const bool and initialize it in the TracingMuxer() constructor above?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 2
+      },
+      "revId": "e1be387045be3dddc6f806a27da49b6f909fb015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
