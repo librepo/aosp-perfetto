@@ -20,7 +20,6 @@
 #include "perfetto/base/compiler.h"
 #include "perfetto/tracing/event_context.h"
 #include "perfetto/tracing/traced_proto.h"
-#include "perfetto/tracing/track_event_args.h"
 
 namespace perfetto {
 namespace internal {
@@ -55,28 +54,11 @@ static constexpr bool IsValidTraceLambda() {
   return IsValidTraceLambdaImpl<T>(nullptr);
 }
 
-template <typename T>
-static constexpr bool IsValidTraceLambdaTakingReferenceImpl(
-    typename std::enable_if<static_cast<bool>(
-        sizeof(std::declval<T>()(std::declval<EventContext&>()), 0))>::type* =
-        nullptr) {
-  return true;
-}
-
-template <typename T>
-static constexpr bool IsValidTraceLambdaTakingReferenceImpl(...) {
-  return false;
-}
-
-template <typename T>
-static constexpr bool IsValidTraceLambdaTakingReference() {
-  return IsValidTraceLambdaTakingReferenceImpl<T>(nullptr);
-}
-
 }  // namespace
 
-// Write an old-style lambda taking an EventContext (without a reference)
-// as it will consume EventContext via std::move, it can only be the last
+// Write a lambda.
+// TODO(altimin): At the moment lambda takes EventContext, which is
+// non-copyable, so only one lambda is supported and it has to be the last
 // argument.
 template <typename ArgumentFunction,
           typename ArgFunctionCheck = typename std::enable_if<
@@ -93,28 +75,6 @@ PERFETTO_ALWAYS_INLINE void WriteTrackEventArgs(EventContext event_ctx,
                                                 const char* arg_name,
                                                 ArgValue&& arg_value,
                                                 Args&&... args);
-
-template <typename FieldMetadataType, typename ArgValue, typename... Args>
-PERFETTO_ALWAYS_INLINE void WriteTrackEventArgs(
-    EventContext event_ctx,
-    protozero::proto_utils::internal::FieldMetadataHelper<FieldMetadataType>
-        field_name,
-    ArgValue&& arg_value,
-    Args&&... args);
-
-template <typename ArgumentFunction,
-          typename... Args,
-          typename ArgFunctionCheck = typename std::enable_if<
-              IsValidTraceLambdaTakingReference<ArgumentFunction>()>::type>
-PERFETTO_ALWAYS_INLINE void WriteTrackEventArgs(EventContext event_ctx,
-                                                ArgumentFunction arg_function,
-                                                Args&&... args) {
-  // |arg_function| will capture EventContext by reference, so std::move isn't
-  // needed.
-  arg_function(event_ctx);
-
-  WriteTrackEventArgs(std::move(event_ctx), std::forward<Args>(args)...);
-}
 
 // Write one typed message and recursively write the rest of the arguments.
 template <typename FieldMetadataType, typename ArgValue, typename... Args>
@@ -145,7 +105,8 @@ PERFETTO_ALWAYS_INLINE void WriteTrackEventArgs(EventContext event_ctx,
                                                 const char* arg_name,
                                                 ArgValue&& arg_value,
                                                 Args&&... args) {
-  event_ctx.AddDebugAnnotation(arg_name, std::forward<ArgValue>(arg_value));
+  TrackEventInternal::AddDebugAnnotation(&event_ctx, arg_name,
+                                         std::forward<ArgValue>(arg_value));
   WriteTrackEventArgs(std::move(event_ctx), std::forward<Args>(args)...);
 }
 
