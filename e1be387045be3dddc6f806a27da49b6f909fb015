@@ -89,6 +89,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4209d05_b661b828",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-01-31T15:58:27Z",
+      "side": 1,
+      "message": "Well, I totally agree that this is confusing and hard to reason about. Frankly speaking, I\u0027m still not convinced that what we\u0027re solving here is a real problem.\n\nIf we look at the initialization code [1]:\n1) We first call Tracing::Initialize() which creates the muxer.\n2) Then we register multiple data sources.\n3) Then we start the task runner, which should result in posting all the deferred tasks (and acquiring some locks on the way?).\n4) Only after that we setup a tracing session that sets up data sources. At this point |valid_instances| is set.\n\nI find it hard to believe that a thread can observe the result of (4) but not the result of (1).\n\nRe your proposal: thanks, I\u0027ll check if it works for tests and post an update.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:services/tracing/public/cpp/perfetto/perfetto_traced_process.cc;l\u003d330?q\u003dperfetto::Tracing::Initialize%20f:traced_process",
+      "parentUuid": "0765d2ba_664d8611",
+      "range": {
+        "startLine": 374,
+        "startChar": 53,
+        "endLine": 374,
+        "endChar": 75
+      },
+      "revId": "e1be387045be3dddc6f806a27da49b6f909fb015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0064d2_69ab6cab",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-01-31T15:58:27Z",
+      "side": 1,
+      "message": "According to the code https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/tracing/internal/tracing_muxer_fake.h;l\u003d50?q\u003dTracingMuxerFake it can be nullptr in some builds (although apparently not in Chromium).",
+      "parentUuid": "82ad1c1f_58bcc53a",
+      "range": {
+        "startLine": 374,
+        "startChar": 26,
+        "endLine": 374,
+        "endChar": 49
+      },
+      "revId": "e1be387045be3dddc6f806a27da49b6f909fb015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7dc1f722_effe552f",
         "filename": "include/perfetto/tracing/internal/tracing_muxer.h",
         "patchSetId": 4
