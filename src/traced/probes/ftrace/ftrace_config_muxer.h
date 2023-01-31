@@ -108,7 +108,8 @@ class FtraceConfigMuxer {
       FtraceProcfs* ftrace,
       ProtoTranslationTable* table,
       SyscallTable syscalls,
-      std::map<std::string, std::vector<GroupAndName>> vendor_events);
+      std::map<std::string, std::vector<GroupAndName>> vendor_events,
+      bool secondary_instance = false);
   virtual ~FtraceConfigMuxer();
 
   // Ask FtraceConfigMuxer to adjust ftrace procfs settings to
@@ -235,6 +236,11 @@ class FtraceConfigMuxer {
   std::map<FtraceConfigId, FtraceDataSourceConfig> ds_configs_;
 
   std::map<std::string, std::vector<GroupAndName>> vendor_events_;
+
+  // Whether this muxer belongs to a "secondary" ftrace instance.
+  // This is a simplification to avoid supporting all features for secondary
+  // instances from the get go.
+  bool secondary_instance_;
 
   // Subset of |ds_configs_| that are currently active. At any time ftrace is
   // enabled iff |active_configs_| is not empty.
