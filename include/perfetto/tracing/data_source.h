@@ -367,8 +367,14 @@ class DataSource : public DataSourceBase {
     PERFETTO_DCHECK(instances);
     constexpr auto kMaxDataSourceInstances = internal::kMaxDataSourceInstances;
 
-    // See tracing_muxer.h for the structure of the TLS.
+    // There's a very small chance we see an outdated muxer pointer here,
+    // because there are no memory fences on a fast path between muxer
+    // initialization and this code. We just bail out in this case.
     auto* tracing_impl = internal::TracingMuxer::Get();
+    if (PERFETTO_UNLIKELY(tracing_impl == nullptr || tracing_impl->IsFake()))
+      return;
+
+    // See tracing_muxer.h for the structure of the TLS.
     if (PERFETTO_UNLIKELY(!tls_state_))
       tls_state_ = GetOrCreateDataSourceTLS(&static_state_);
 
