@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e67e11b6_8be5cbfb",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 27
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-31T13:31:11Z",
+      "side": 1,
+      "message": "HMM in my mind (from what I saw from chrome) the _EXPORT and _IMPLEMENTATION macros need to go hand-in-hand as they need to be balanced. \ne.g. this is what chromium does for its own .so components:\n\nhttps://source.chromium.org/search?q\u003df:%5C.gn%20defines.*_IMPLEMENTATION\u0026ss\u003dchromium\n\n\nTo me separating the EXPORT but using the same IMPLEMENTATION is a recipe for headaches down the line.",
+      "parentUuid": "8824bec5_9c08b8db",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 27
+      },
+      "revId": "c5892df814ee429feeef9812193fc3801ee8c6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d82c9b9_cd6e3728",
         "filename": "include/perfetto/public/abi/backend_type.h",
         "patchSetId": 27
@@ -249,6 +273,30 @@
       "side": 1,
       "message": "I don\u0027t see a terribly strong reason to do so.\n\nThere\u0027s not much difference between these and regular C++ free functions.\n\nA macro that\u0027s the defined as nothing doesn\u0027t seem very useful: if we need to add some attributes on the .cc side later we can always do it without breaking compatibility.\n\nA comment might be ok, but, again, I don\u0027t think it buys us much. Plus it\u0027s not easy to enforce that every exported function has this comment.",
       "parentUuid": "57b07dca_f427c708",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 5
+      },
+      "revId": "c5892df814ee429feeef9812193fc3801ee8c6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29db5e5a_43ae47a2",
+        "filename": "src/shared_lib/producer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-01-31T13:31:11Z",
+      "side": 1,
+      "message": "yeah an empty macro is useless, but i\u0027d put some efforts to comment them.\nLater we need to figure out a  way to avoid breaking abi accidentally with refactorings.",
+      "parentUuid": "e750883b_412f2c79",
       "range": {
         "startLine": 25,
         "startChar": 4,
