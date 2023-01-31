@@ -363,8 +363,8 @@ void FtraceController::ClearTrace() {
   ftrace_procfs_->ClearTrace();
 }
 
-bool FtraceController::IsTracingAvailable() {
-  return ftrace_procfs_->IsTracingAvailable();
+void FtraceController::DisableAllEvents() {
+  ftrace_procfs_->DisableAllEvents();
 }
 
 void FtraceController::Flush(FlushRequestID flush_id) {
