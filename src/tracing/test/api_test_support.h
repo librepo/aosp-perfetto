@@ -52,6 +52,9 @@ class SystemService {
 
   void Clean();
 
+  // Destroys this SystemService. Producer and consumers will be disconnected.
+  void Destroy();
+
  private:
   SystemService(const SystemService&) = delete;
   SystemService& operator=(const SystemService&) = delete;
