@@ -13,6 +13,21 @@ package perfetto.protos;
 
 option go_package = "github.com/google/perfetto/perfetto_proto";
 
+// Begin of protos/perfetto/metrics/android/adservices_metric.proto
+
+message AndroidAdservicesMetric {
+  // Period of time during the trace of a FLEDGE ads auction.
+  message FLEDGEAdSelection {
+    optional int64 start_time = 1;
+    optional int64 end_time = 2;
+    optional double latency = 3;
+  }
+
+  repeated FLEDGEAdSelection on_device_ad_selection = 1;
+}
+
+// End of protos/perfetto/metrics/android/adservices_metric.proto
+
 // Begin of protos/perfetto/metrics/android/process_metadata.proto
 
 message AndroidProcessMetadata {
@@ -1744,7 +1759,7 @@ message TraceAnalysisStats {
 
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 49
+// Next id: 50
 message TraceMetrics {
   reserved 4, 10, 13, 14, 16, 19;
 
@@ -1875,6 +1890,9 @@ message TraceMetrics {
 
   // Metrics for app deadline missed.
   optional AndroidFrameTimelineMetric android_frame_timeline_metric = 47;
+
+  // Metrics for android adservices module.
+  optional AndroidAdservicesMetric android_adservices_metric = 49;
 
   // Demo extensions.
   extensions 450 to 499;
