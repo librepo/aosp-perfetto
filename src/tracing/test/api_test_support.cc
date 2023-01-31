@@ -94,12 +94,22 @@ void SystemService::Clean() {
   }
   valid_ = false;
 }
+
+void SystemService::Destroy() {
+  PERFETTO_CHECK(valid_);
+  delete g_system_service;
+  g_system_service = nullptr;
+  valid_ = false;
+}
 #else   // !PERFETTO_BUILDFLAG(PERFETTO_IPC)
 // static
 SystemService SystemService::Start() {
   return SystemService();
 }
 void SystemService::Clean() {
+  valid_ = false;
+}
+void SystemService::Destroy() {
   valid_ = false;
 }
 #endif  // !PERFETTO_BUILDFLAG(PERFETTO_IPC)
