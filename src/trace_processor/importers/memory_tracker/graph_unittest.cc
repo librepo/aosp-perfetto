@@ -17,7 +17,7 @@
 #include "perfetto/ext/trace_processor/importers/memory_tracker/graph.h"
 
 #include "perfetto/base/build_config.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace trace_processor {

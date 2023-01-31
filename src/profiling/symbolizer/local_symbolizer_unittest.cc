@@ -15,7 +15,7 @@
  */
 
 #include "perfetto/base/build_config.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 // This translation unit is built only on Linux and MacOS. See //gn/BUILD.gn.
 #if PERFETTO_BUILDFLAG(PERFETTO_LOCAL_SYMBOLIZER)

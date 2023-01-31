@@ -23,7 +23,7 @@
 #include "perfetto/ext/base/metatrace.h"
 #include "perfetto/ext/base/thread_annotations.h"
 #include "src/base/test/test_task_runner.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace {

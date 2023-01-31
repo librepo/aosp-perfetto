@@ -18,7 +18,7 @@
 
 #include "perfetto/ext/base/file_utils.h"
 #include "src/base/test/test_task_runner.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)

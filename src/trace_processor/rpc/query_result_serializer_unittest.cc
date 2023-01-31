@@ -26,7 +26,7 @@
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/trace_processor.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 #include "protos/perfetto/trace_processor/trace_processor.pbzero.h"
 

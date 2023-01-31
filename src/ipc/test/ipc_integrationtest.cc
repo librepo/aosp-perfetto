@@ -18,7 +18,7 @@
 #include "perfetto/ext/ipc/host.h"
 #include "src/base/test/test_task_runner.h"
 #include "src/ipc/test/test_socket.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 #include "src/ipc/test/greeter_service.gen.h"
 #include "src/ipc/test/greeter_service.ipc.h"

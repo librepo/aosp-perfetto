@@ -105,7 +105,7 @@ std::vector<uint64_t> LoadTraceStrings(benchmark::State& state) {
   // This requires that the user has downloaded the file
   // go/perfetto-benchmark-trace-strings into /tmp/trace_strings. The file is
   // too big (2.3 GB after uncompression) and it's not worth adding it to the
-  // //test/data. Also it contains data from a team member's phone and cannot
+  // //testing/data. Also it contains data from a team member's phone and cannot
   // be public.
   base::ScopedFstream f(fopen("/tmp/trace_strings", "re"));
   if (!f) {
@@ -175,8 +175,8 @@ void BM_HashMap_TraceTids(benchmark::State& state) {
     base::ScopedFstream f(fopen("/tmp/tids", "re"));
     if (!f) {
       // This test requires a large (800MB) test file. It's not checked into the
-      // repository's //test/data because it would slow down all developers for
-      // a marginal benefit.
+      // repository's //testing/data because it would slow down all developers
+      // for a marginal benefit.
       state.SkipWithError(
           "Please run `curl -Lo /tmp/tids "
           "https://storage.googleapis.com/perfetto/test_datalong_trace_tids.txt"

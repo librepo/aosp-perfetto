@@ -18,7 +18,7 @@
 
 #include <vector>
 
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 #include "src/base/test/tmp_dir_tree.h"
 #include "src/traced/probes/ftrace/atrace_hal_wrapper.h"

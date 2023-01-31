@@ -17,7 +17,7 @@
 #include "perfetto/protozero/message_handle.h"
 
 #include "perfetto/protozero/root_message.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace protozero {
 

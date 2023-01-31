@@ -18,7 +18,7 @@
 #include <vector>
 
 #include "perfetto/ext/base/no_destructor.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace base {

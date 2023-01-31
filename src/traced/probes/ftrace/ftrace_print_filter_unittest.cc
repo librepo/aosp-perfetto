@@ -18,7 +18,7 @@
 
 #include "protos/perfetto/config/ftrace/ftrace_config.gen.h"
 
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace {

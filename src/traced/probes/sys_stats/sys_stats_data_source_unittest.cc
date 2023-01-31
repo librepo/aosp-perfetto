@@ -23,7 +23,7 @@
 #include "src/traced/probes/common/cpu_freq_info_for_testing.h"
 #include "src/traced/probes/sys_stats/sys_stats_data_source.h"
 #include "src/tracing/core/trace_writer_for_testing.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 #include "protos/perfetto/common/sys_stats_counters.gen.h"
 #include "protos/perfetto/config/data_source_config.gen.h"

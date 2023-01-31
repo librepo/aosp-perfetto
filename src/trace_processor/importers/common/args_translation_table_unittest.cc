@@ -17,7 +17,7 @@
 #include "src/trace_processor/importers/common/args_translation_table.h"
 #include "perfetto/ext/base/optional.h"
 #include "src/trace_processor/importers/common/deobfuscation_mapping_table.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace trace_processor {

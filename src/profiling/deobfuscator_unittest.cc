@@ -16,7 +16,7 @@
 
 #include "src/profiling/deobfuscator.h"
 
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace profiling {

@@ -26,7 +26,7 @@
 #include <sstream>
 
 #if PERFETTO_BUILDFLAG(PERFETTO_IPC)
-#include "test/test_helper.h"
+#include "testing/test_helper.h"
 #endif
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)

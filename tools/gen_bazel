@@ -76,7 +76,7 @@ default_targets = [
     '//src/protozero:protozero',
     '//src/protozero/protoc_plugin:protozero_plugin',
     '//src/protozero/protoc_plugin:cppgen_plugin',
-    '//test:client_api_example',
+    '//testing:client_api_example',
     '//src/tools/proto_filter:proto_filter',
     '//src/tools/proto_merger:proto_merger',
 ] + public_targets
@@ -88,9 +88,15 @@ proto_groups = {
         '//protos/perfetto/trace:non_minimal_source_set',
         '//protos/perfetto/trace:minimal_source_set'
     ],
-    'metrics': ['//protos/perfetto/metrics:source_set',],
-    'chromium': ['//protos/third_party/chromium:source_set',],
-    'chrome_metrics': ['//protos/perfetto/metrics/chrome:source_set',],
+    'metrics': [
+        '//protos/perfetto/metrics:source_set',
+    ],
+    'chromium': [
+        '//protos/third_party/chromium:source_set',
+    ],
+    'chrome_metrics': [
+        '//protos/perfetto/metrics/chrome:source_set',
+    ],
 }
 
 # Path for the protobuf sources in the standalone build.
@@ -188,8 +194,8 @@ class PythonBuildGenerator:
 
   def gen_python_library(self, target: GnParser.Target):
     """Creates a Bazel target for a Python library GN target."""
-    label = BazelLabel(
-        get_bazel_python_label_name(target.name), 'perfetto_py_library')
+    label = BazelLabel(get_bazel_python_label_name(target.name),
+                       'perfetto_py_library')
     label.comment = target.name
     label.srcs += (self.python_label_to_path(x) for x in target.sources)
     label.data += (self.python_data_to_path(x) for x in target.data)
@@ -200,8 +206,8 @@ class PythonBuildGenerator:
 
   def gen_python_binary(self, target: GnParser.Target):
     """Creates a Bazel target for a Python binary GN target."""
-    label = BazelLabel(
-        get_bazel_python_label_name(target.name), 'perfetto_py_binary')
+    label = BazelLabel(get_bazel_python_label_name(target.name),
+                       'perfetto_py_binary')
     label.comment = target.name
     label.srcs += (self.python_label_to_path(x) for x in target.sources)
     label.data += (self.python_data_to_path(x) for x in target.data)
@@ -320,7 +326,7 @@ class BazelLabel(object):
         'name', 'srcs', 'hdrs', 'visibility', 'data', 'deps', 'outs', 'cmd',
         'tools', 'exec_tools', 'exports', 'main', 'python_version'
     ]
-    hasher = lambda x: sum((99,) + tuple(ord(c) for c in x))
+    hasher = lambda x: sum((99, ) + tuple(ord(c) for c in x))
     key_sorter = lambda kv: ORD.index(kv[0]) if kv[0] in ORD else hasher(kv[0])
     for k, v in sorted(iteritems(self.__dict__), key=key_sorter):
       if k in ('type', 'comment',
@@ -522,15 +528,14 @@ def gen_proto_group_target(gn: GnParser, name: str, target_names: List[str]):
 
 
 def gen_cc_proto_descriptor(target: GnParser.Target):
-  label = BazelLabel(
-      get_bazel_label_name(target.name), 'perfetto_cc_proto_descriptor')
+  label = BazelLabel(get_bazel_label_name(target.name),
+                     'perfetto_cc_proto_descriptor')
   label.comment = target.name
   label.deps += [
       ':' + get_bazel_label_name(x.name) for x in target.proto_deps()
   ]
   label.deps += [
-      gn_utils.label_to_path(src)
-      for src in target.inputs
+      gn_utils.label_to_path(src) for src in target.inputs
       if "tmp.gn_utils" not in src
   ]
 
@@ -539,8 +544,8 @@ def gen_cc_proto_descriptor(target: GnParser.Target):
 
 
 def gen_cc_amalgamated_sql(target: GnParser.Target):
-  label = BazelLabel(
-      get_bazel_label_name(target.name), 'perfetto_cc_amalgamated_sql')
+  label = BazelLabel(get_bazel_label_name(target.name),
+                     'perfetto_cc_amalgamated_sql')
 
   def find_arg(name):
     for i, arg in enumerate(target.args):
@@ -796,14 +801,12 @@ exports_files(["NOTICE"])
 def main():
   parser = argparse.ArgumentParser(
       description='Generate BUILD from a GN description.')
-  parser.add_argument(
-      '--check-only',
-      help='Don\'t keep the generated files',
-      action='store_true')
-  parser.add_argument(
-      '--desc',
-      help='GN description ' +
-      '(e.g., gn desc out --format=json --all-toolchains "//*"')
+  parser.add_argument('--check-only',
+                      help='Don\'t keep the generated files',
+                      action='store_true')
+  parser.add_argument('--desc',
+                      help='GN description ' +
+                      '(e.g., gn desc out --format=json --all-toolchains "//*"')
   parser.add_argument(
       '--repo-root',
       help='Standalone Perfetto repository to generate a GN description',

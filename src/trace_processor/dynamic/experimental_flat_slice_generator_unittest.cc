@@ -15,7 +15,7 @@
  */
 #include "src/trace_processor/dynamic/experimental_flat_slice_generator.h"
 
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace trace_processor {

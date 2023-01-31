@@ -16,7 +16,7 @@
 
 #include "perfetto/ext/base/string_utils.h"
 
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 #include "perfetto/ext/base/optional.h"
 

@@ -31,7 +31,7 @@ _buildtools_visibility = [
 
 # Used to suppress warnings coming from googletest macros expansions.
 # These suppressions apply both to gtest/gmock haders and to perfetto's
-# test translation units. See test/gtest_and_gmock.h for the subset of
+# test translation units. See testing/gtest_and_gmock.h for the subset of
 # suppressions that apply only to the gmock/gtest headers.
 config("test_warning_suppressions") {
   visibility = _buildtools_visibility

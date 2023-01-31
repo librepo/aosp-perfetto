@@ -27,7 +27,7 @@ import {
 
 declare let global: {__BROWSER__: puppeteer.Browser;};
 const browser = assertExists(global.__BROWSER__);
-const expectedScreenshotPath = path.join('test', 'data', 'ui-screenshots');
+const expectedScreenshotPath = path.join('testing', 'data', 'ui-screenshots');
 const tmpDir = path.resolve('./ui-test-artifacts');
 const reportPath = path.join(tmpDir, 'report.txt');
 
@@ -50,7 +50,7 @@ beforeAll(async () => {
 
 // After each test (regardless of nesting) capture a screenshot named after the
 // test('') name and compare the screenshot with the expected one in
-// /test/data/ui-screenshots.
+// /testing/data/ui-screenshots.
 afterEach(async () => {
   let testName = expect.getState().currentTestName;
   testName = testName.replace(/[^a-z0-9-]/gmi, '_').toLowerCase();
@@ -167,13 +167,13 @@ describe('routing', () => {
 
     test('open_first_trace_from_url', async () => {
       await page.goto(
-          'http://localhost:10000/?testing=1/#!/?url=http://localhost:10000/test/data/chrome_memory_snapshot.pftrace');
+          'http://localhost:10000/?testing=1/#!/?url=http://localhost:10000/testing/data/chrome_memory_snapshot.pftrace');
       await waitForPerfettoIdle(page);
     });
 
     test('open_second_trace_from_url', async () => {
       await page.goto(
-          'http://localhost:10000/?testing=1#!/?url=http://localhost:10000/test/data/chrome_scroll_without_vsync.pftrace');
+          'http://localhost:10000/?testing=1#!/?url=http://localhost:10000/testing/data/chrome_scroll_without_vsync.pftrace');
       await waitForPerfettoIdle(page);
     });
 
@@ -246,7 +246,7 @@ describe('routing', () => {
 
     test('open_trace_from_url', async () => {
       await page.goto(
-          'http://localhost:10000/?testing=1/#!/?url=http://localhost:10000/test/data/chrome_memory_snapshot.pftrace');
+          'http://localhost:10000/?testing=1/#!/?url=http://localhost:10000/testing/data/chrome_memory_snapshot.pftrace');
       await waitForPerfettoIdle(page);
     });
 

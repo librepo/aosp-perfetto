@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 #include "perfetto/tracing.h"
 

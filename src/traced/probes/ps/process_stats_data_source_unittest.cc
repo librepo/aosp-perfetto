@@ -26,7 +26,7 @@
 #include "src/base/test/test_task_runner.h"
 #include "src/traced/probes/common/cpu_freq_info_for_testing.h"
 #include "src/tracing/core/trace_writer_for_testing.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 #include "protos/perfetto/config/process_stats/process_stats_config.gen.h"
 #include "protos/perfetto/trace/ps/process_stats.gen.h"

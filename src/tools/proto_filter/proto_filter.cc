@@ -54,11 +54,11 @@ Example usage:
 # List the used/filtered fields from a trace file
 
   proto_filter -r perfetto.protos.Trace -s protos/perfetto/trace/trace.proto \
-               -i test/data/example_android_trace_30s.pb -f /tmp/bytecode
+               -i testing/data/example_android_trace_30s.pb -f /tmp/bytecode
 
 # Filter a trace using a filter bytecode
 
-  proto_filter -i test/data/example_android_trace_30s.pb -f /tmp/bytecode \
+  proto_filter -i testing/data/example_android_trace_30s.pb -f /tmp/bytecode \
                -o /tmp/filtered_trace
 )";
 

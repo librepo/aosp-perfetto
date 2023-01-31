@@ -20,7 +20,7 @@
 #include <random>
 
 #include "src/trace_processor/containers/bit_vector_iterators.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace trace_processor {

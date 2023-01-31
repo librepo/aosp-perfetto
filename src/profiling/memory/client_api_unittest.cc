@@ -23,7 +23,7 @@
 #include "src/profiling/memory/client_api_factory.h"
 #include "src/profiling/memory/shared_ring_buffer.h"
 #include "src/profiling/memory/wire_protocol.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 #include <memory>
 

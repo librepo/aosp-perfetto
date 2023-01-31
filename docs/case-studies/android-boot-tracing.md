@@ -6,7 +6,7 @@ recording traces on boot. This can be useful to profile the boot process.
 ## Steps
 
 * Create a file with the desired [trace configuration](/docs/concepts/config.md)
-  in Text format (not binary). Example (more in [/test/configs/](/test/configs/)):
+  in Text format (not binary). Example (more in [/testing/configs/](/testing/configs/)):
   ```
   # One buffer allocated within the central tracing binary for the entire trace,
   # shared by the two data sources below.

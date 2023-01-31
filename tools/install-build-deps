@@ -50,7 +50,7 @@ Dependency = namedtuple(
 CLEANUP_OLD_DIRS = [
     'buildtools/nodejs',  # Moved to buildtools/{mac,linux64}/nodejs
     'buildtools/emsdk',  # Moved to buildtools/{mac,linux64}/emsdk
-    'buildtools/test_data',  # Moved to test/data by r.android.com/1539381 .
+    'buildtools/test_data',  # Moved to testing/data by r.android.com/1539381 .
     'buildtools/d8',  # Removed by r.android.com/1424334 .
 ]
 
@@ -372,9 +372,8 @@ BUILD_DEPS_LINUX_CROSS_SYSROOTS = [
         'linux', 'all'),
 ]
 
-ALL_DEPS = (
-    BUILD_DEPS_HOST + BUILD_DEPS_ANDROID + BUILD_DEPS_LINUX_CROSS_SYSROOTS +
-    TEST_DEPS_ANDROID + UI_DEPS)
+ALL_DEPS = (BUILD_DEPS_HOST + BUILD_DEPS_ANDROID +
+            BUILD_DEPS_LINUX_CROSS_SYSROOTS + TEST_DEPS_ANDROID + UI_DEPS)
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UI_DIR = os.path.join(ROOT_DIR, 'ui')
@@ -444,8 +443,8 @@ def RmtreeIfExists(path):
     return
   buildtools_path = os.path.abspath(os.path.join(ROOT_DIR, 'buildtools'))
   test_path = os.path.abspath(os.path.join(ROOT_DIR, 'test', 'data'))
-  if (not os.path.abspath(path).startswith(buildtools_path) and
-      not os.path.abspath(path).startswith(test_path)):
+  if (not os.path.abspath(path).startswith(buildtools_path)
+      and not os.path.abspath(path).startswith(test_path)):
     # Safety check to prevent that some merge confilct ends up doing some
     # rm -rf / or similar.
     logging.fatal('Cannot remove %s: outside of buildtools and test/data', path)
@@ -521,10 +520,9 @@ def CheckHashes():
 
 def Main():
   parser = argparse.ArgumentParser()
-  parser.add_argument(
-      '--android',
-      action='store_true',
-      help='NDK and emulator images target_os="android"')
+  parser.add_argument('--android',
+                      action='store_true',
+                      help='NDK and emulator images target_os="android"')
   parser.add_argument(
       '--linux-arm',
       action='store_true',
@@ -536,8 +534,9 @@ def Main():
   parser.add_argument('--check-only')
   parser.add_argument('--filter', action='append')
   parser.add_argument('--verify', help='Check all URLs', action='store_true')
-  parser.add_argument(
-      '--no-toolchain', help='Do not download toolchain', action='store_true')
+  parser.add_argument('--no-toolchain',
+                      help='Do not download toolchain',
+                      action='store_true')
   args = parser.parse_args()
   if args.verify:
     CheckHashes()
@@ -580,8 +579,8 @@ def Main():
     zip_target_dir = local_path[:-4] if is_zip else None
     zip_dir_stamp = os.path.join(zip_target_dir, '.stamp') if is_zip else None
 
-    if ((not is_zip and HashLocalFile(local_path) == dep.checksum) or
-        (is_zip and ReadFile(zip_dir_stamp) == dep.checksum)):
+    if ((not is_zip and HashLocalFile(local_path) == dep.checksum)
+        or (is_zip and ReadFile(zip_dir_stamp) == dep.checksum)):
       continue
     deps_updated = True
     if args.check_only:

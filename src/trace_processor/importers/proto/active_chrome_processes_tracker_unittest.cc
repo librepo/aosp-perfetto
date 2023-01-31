@@ -17,7 +17,7 @@
 #include "src/trace_processor/importers/proto/active_chrome_processes_tracker.h"
 
 #include "perfetto/base/logging.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace trace_processor {

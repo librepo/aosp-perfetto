@@ -19,7 +19,7 @@
 #include <sstream>
 #include <utility>
 
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace protozero {
 

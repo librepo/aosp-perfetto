@@ -16,7 +16,7 @@
 
 #include "src/trace_processor/prelude/operators/span_join_operator.h"
 
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace trace_processor {

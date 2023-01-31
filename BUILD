@@ -187,7 +187,7 @@ perfetto_cc_binary(
     ] + PERFETTO_CONFIG.deps.protobuf_full,
 )
 
-# GN target: //test:client_api_example
+# GN target: //testing:client_api_example
 perfetto_cc_binary(
     name = "client_api_example",
     srcs = [
@@ -197,7 +197,7 @@ perfetto_cc_binary(
         ":include_perfetto_public_base",
         ":include_perfetto_tracing_core_forward_decls",
         ":include_perfetto_tracing_tracing",
-        "test/client_api_example.cc",
+        "testing/client_api_example.cc",
     ],
     deps = [
         ":libperfetto_client_experimental",

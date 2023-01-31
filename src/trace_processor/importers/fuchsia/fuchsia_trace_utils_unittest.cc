@@ -16,7 +16,7 @@
 
 #include "src/trace_processor/importers/fuchsia/fuchsia_trace_utils.h"
 
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace trace_processor {

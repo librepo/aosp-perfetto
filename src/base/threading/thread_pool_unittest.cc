@@ -20,7 +20,7 @@
 #include <mutex>
 
 #include "perfetto/ext/base/waitable_event.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace base {

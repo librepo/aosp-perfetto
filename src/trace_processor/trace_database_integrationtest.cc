@@ -27,7 +27,7 @@
 #include "protos/perfetto/trace_processor/trace_processor.pbzero.h"
 
 #include "src/base/test/utils.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -99,7 +99,8 @@ class TraceProcessorIntegrationTest : public ::testing::Test {
                          size_t max_chunk_size = kMaxChunkSize) {
     EXPECT_LE(min_chunk_size, max_chunk_size);
     base::ScopedFstream f(fopen(
-        base::GetTestDataPath(std::string("test/data/") + name).c_str(), "rb"));
+        base::GetTestDataPath(std::string("testing/data/") + name).c_str(),
+        "rb"));
     std::minstd_rand0 rnd_engine(0);
     std::uniform_int_distribution<size_t> dist(min_chunk_size, max_chunk_size);
     while (!feof(*f)) {

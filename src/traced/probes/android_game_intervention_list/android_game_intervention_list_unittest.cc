@@ -30,7 +30,7 @@
 #include "protos/perfetto/trace/android/android_game_intervention_list.pbzero.h"
 
 #include "src/tracing/core/trace_writer_for_testing.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace {

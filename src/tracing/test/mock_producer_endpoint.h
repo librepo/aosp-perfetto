@@ -19,7 +19,7 @@
 
 #include "perfetto/ext/tracing/core/tracing_service.h"
 #include "protos/perfetto/common/data_source_descriptor.gen.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 

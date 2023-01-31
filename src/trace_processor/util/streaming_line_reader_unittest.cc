@@ -24,7 +24,7 @@
 
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/sys_types.h"  // For ssize_t on Windows.
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace trace_processor {

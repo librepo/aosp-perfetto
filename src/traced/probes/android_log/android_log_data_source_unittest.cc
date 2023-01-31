@@ -19,7 +19,7 @@
 #include "perfetto/tracing/core/data_source_config.h"
 #include "src/base/test/test_task_runner.h"
 #include "src/tracing/core/trace_writer_for_testing.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 #include "protos/perfetto/common/android_log_constants.gen.h"
 #include "protos/perfetto/config/android/android_log_config.gen.h"

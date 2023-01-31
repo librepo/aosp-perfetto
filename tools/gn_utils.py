@@ -39,7 +39,7 @@ LINKER_UNIT_TYPES = ('executable', 'shared_library', 'static_library')
 
 # TODO(primiano): investigate these, they require further componentization.
 ODR_VIOLATION_IGNORE_TARGETS = {
-    '//test/cts:perfetto_cts_deps',
+    '//testing/cts:perfetto_cts_deps',
     '//:perfetto_integrationtests',
 }
 
@@ -382,12 +382,13 @@ class GnParser(object):
           (type(self).__name__, type(other).__name__))
 
     def __repr__(self):
-      return json.dumps({
-          k: (list(sorted(v)) if isinstance(v, set) else v)
-          for (k, v) in iteritems(self.__dict__)
-      },
-                        indent=4,
-                        sort_keys=True)
+      return json.dumps(
+          {
+              k: (list(sorted(v)) if isinstance(v, set) else v)
+              for (k, v) in iteritems(self.__dict__)
+          },
+          indent=4,
+          sort_keys=True)
 
     def update(self, other):
       for key in ('cflags', 'data', 'defines', 'deps', 'include_dirs',

@@ -20,7 +20,8 @@ import "protos/perfetto/config/trace_config.proto";
 
 package perfetto.protos;
 
-// This is the schema for the config files in /test/stress_test/configs/*.cfg.
+// This is the schema for the config files in
+// /testing/stress_test/configs/*.cfg.
 message StressTestConfig {
   optional TraceConfig trace_config = 1;
 

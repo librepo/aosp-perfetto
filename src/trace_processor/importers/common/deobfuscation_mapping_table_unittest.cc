@@ -17,7 +17,7 @@
 #include "src/trace_processor/importers/common/deobfuscation_mapping_table.h"
 #include <string>
 #include "perfetto/ext/base/flat_hash_map.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace trace_processor {

@@ -16,7 +16,7 @@
 #include "src/trace_processor/sorter/trace_sorter_queue.h"
 
 #include "src/trace_processor/types/variadic.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace trace_processor {

@@ -149,7 +149,7 @@ class TestCase:
 # Virtual class responsible for fetching diff tests.
 # All functions with name starting with `test_` have to return
 # DiffTestBlueprint and function name is a test name. All DiffTestModules have
-# to be included in `test/trace_processor/include_index.py`.
+# to be included in `testing/trace_processor/include_index.py`.
 # `fetch_diff_test` function should not be overwritten.
 class TestSuite:
 

@@ -19,7 +19,7 @@
 #include <memory>
 
 #include "src/base/test/gtest_test_suite.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace trace_processor {

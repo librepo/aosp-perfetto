@@ -16,7 +16,7 @@
 
 #include "src/traced/probes/ftrace/printk_formats_parser.h"
 
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 using ::testing::Contains;
 using ::testing::Eq;

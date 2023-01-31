@@ -396,10 +396,10 @@ function updateSymlinks() {
   // /ui/src/gen -> /out/ui/ui/tsc/gen)
   mklink(cfg.outGenDir, pjoin(ROOT_DIR, 'ui/src/gen'));
 
-  // /out/ui/test/data -> /test/data (For UI tests).
+  // /out/ui/test/data -> /testing/data (For UI tests).
   mklink(
-      pjoin(ROOT_DIR, 'test/data'),
-      pjoin(ensureDir(pjoin(cfg.outDir, 'test')), 'data'));
+      pjoin(ROOT_DIR, 'testing/data'),
+      pjoin(ensureDir(pjoin(cfg.outDir, 'testing')), 'data'));
 
   // Creates a out/dist_version -> out/dist/v1.2.3 symlink, so rollup config
   // can point to that without having to know the current version number.
@@ -519,7 +519,7 @@ function startServer() {
         // We want to be able to use the data in '/test/' for e2e tests.
         // However, we don't want do create a symlink into the 'dist/' dir,
         // because 'dist/' gets shipped on the production server.
-        if (uri.startsWith('/test/')) {
+        if (uri.startsWith('/testing/')) {
           absPath = pjoin(ROOT_DIR, uri);
         }
 

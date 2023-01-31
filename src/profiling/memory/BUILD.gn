@@ -354,7 +354,7 @@ source_set("end_to_end_tests") {
     "../../../protos/perfetto/config/profiling:cpp",
     "../../../protos/perfetto/trace/interned_data:cpp",
     "../../../protos/perfetto/trace/profiling:cpp",
-    "../../../test:test_helper",
+    "../../../testing:test_helper",
     "../../base",
     "../../base:test_support",
     "../../trace_processor:lib",

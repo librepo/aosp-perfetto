@@ -1086,7 +1086,7 @@ filegroup {
     ],
 }
 
-// GN: //test/cts:perfetto_cts_deps
+// GN: //testing/cts:perfetto_cts_deps
 cc_library_static {
     name: "perfetto_cts_deps",
     srcs: [
@@ -1218,13 +1218,13 @@ cc_library_static {
         ":perfetto_src_tracing_ipc_default_socket",
         ":perfetto_src_tracing_ipc_producer_producer",
         ":perfetto_src_tracing_ipc_service_service",
-        ":perfetto_test_integrationtests",
-        ":perfetto_test_test_helper",
-        "test/cts/device_feature_test_cts.cc",
-        "test/cts/end_to_end_integrationtest_cts.cc",
-        "test/cts/heapprofd_java_test_cts.cc",
-        "test/cts/heapprofd_test_cts.cc",
-        "test/cts/traced_perf_test_cts.cc",
+        ":perfetto_testing_integrationtests",
+        ":perfetto_testing_test_helper",
+        "testing/cts/device_feature_test_cts.cc",
+        "testing/cts/end_to_end_integrationtest_cts.cc",
+        "testing/cts/heapprofd_java_test_cts.cc",
+        "testing/cts/heapprofd_test_cts.cc",
+        "testing/cts/traced_perf_test_cts.cc",
     ],
     static_libs: [
         "libgmock",
@@ -1377,7 +1377,7 @@ cc_library_static {
     ],
 }
 
-// GN: //test/cts:perfetto_cts_jni_deps
+// GN: //testing/cts:perfetto_cts_jni_deps
 cc_library_static {
     name: "perfetto_cts_jni_deps",
     srcs: [
@@ -1508,7 +1508,7 @@ cc_library_static {
         ":perfetto_src_tracing_ipc_default_socket",
         ":perfetto_src_tracing_ipc_producer_producer",
         ":perfetto_src_tracing_ipc_service_service",
-        ":perfetto_test_test_helper",
+        ":perfetto_testing_test_helper",
     ],
     generated_headers: [
         "perfetto_protos_perfetto_common_cpp_gen_headers",
@@ -1684,11 +1684,11 @@ cc_defaults {
     },
 }
 
-// GN: //test:perfetto_gtest_logcat_printer
+// GN: //testing:perfetto_gtest_logcat_printer
 cc_library_static {
     name: "perfetto_gtest_logcat_printer",
     srcs: [
-        "test/gtest_logcat_printer.cc",
+        "testing/gtest_logcat_printer.cc",
     ],
     static_libs: [
         "libgmock",
@@ -2072,8 +2072,8 @@ cc_test {
         ":perfetto_src_tracing_test_client_api_integrationtests",
         ":perfetto_src_tracing_test_test_support",
         ":perfetto_src_tracing_test_tracing_integration_test",
-        ":perfetto_test_integrationtests",
-        ":perfetto_test_test_helper",
+        ":perfetto_testing_integrationtests",
+        ":perfetto_testing_test_helper",
     ],
     shared_libs: [
         "heapprofd_client_api",
@@ -10955,32 +10955,32 @@ filegroup {
     ],
 }
 
-// GN: //test:integrationtests
+// GN: //testing:integrationtests
 filegroup {
-    name: "perfetto_test_integrationtests",
+    name: "perfetto_testing_integrationtests",
     srcs: [
-        "test/android_integrationtest.cc",
-        "test/cmdline_integrationtest.cc",
-        "test/ftrace_integrationtest.cc",
-        "test/traced_integrationtest.cc",
+        "testing/android_integrationtest.cc",
+        "testing/cmdline_integrationtest.cc",
+        "testing/ftrace_integrationtest.cc",
+        "testing/traced_integrationtest.cc",
     ],
 }
 
-// GN: //test/sanitizers:unittests
+// GN: //testing/sanitizers:unittests
 filegroup {
-    name: "perfetto_test_sanitizers_unittests",
+    name: "perfetto_testing_sanitizers_unittests",
     srcs: [
-        "test/sanitizers/sanitizers_unittest.cc",
+        "testing/sanitizers/sanitizers_unittest.cc",
     ],
 }
 
-// GN: //test:test_helper
+// GN: //testing:test_helper
 filegroup {
-    name: "perfetto_test_test_helper",
+    name: "perfetto_testing_test_helper",
     srcs: [
-        "test/android_test_utils.cc",
-        "test/fake_producer.cc",
-        "test/test_helper.cc",
+        "testing/android_test_utils.cc",
+        "testing/fake_producer.cc",
+        "testing/test_helper.cc",
     ],
 }
 
@@ -11623,7 +11623,7 @@ cc_test {
         ":perfetto_src_tracing_platform_impl",
         ":perfetto_src_tracing_test_test_support",
         ":perfetto_src_tracing_unittests",
-        ":perfetto_test_sanitizers_unittests",
+        ":perfetto_testing_sanitizers_unittests",
     ],
     shared_libs: [
         "libbase",
@@ -11792,7 +11792,7 @@ cc_test {
     ],
 }
 
-// GN: //test/vts:perfetto_vts_deps
+// GN: //testing/vts:perfetto_vts_deps
 cc_library_static {
     name: "perfetto_vts_deps",
     srcs: [
@@ -11923,7 +11923,7 @@ cc_library_static {
         ":perfetto_src_tracing_ipc_default_socket",
         ":perfetto_src_tracing_ipc_producer_producer",
         ":perfetto_src_tracing_ipc_service_service",
-        ":perfetto_test_test_helper",
+        ":perfetto_testing_test_helper",
     ],
     static_libs: [
         "libgmock",

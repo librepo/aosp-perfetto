@@ -20,7 +20,7 @@
 
 #include "perfetto/ext/base/scoped_file.h"
 #include "src/base/test/utils.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace profiling {

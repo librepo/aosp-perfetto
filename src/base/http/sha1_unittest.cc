@@ -19,7 +19,7 @@
 #include <string>
 
 #include "perfetto/ext/base/string_view.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace base {

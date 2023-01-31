@@ -17,7 +17,7 @@
 #include "perfetto/tracing/internal/interceptor_trace_writer.h"
 
 #include "perfetto/tracing/interceptor.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace internal {

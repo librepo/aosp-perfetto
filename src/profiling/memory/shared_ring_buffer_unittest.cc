@@ -23,7 +23,7 @@
 #include <unordered_map>
 
 #include "perfetto/ext/base/optional.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace profiling {

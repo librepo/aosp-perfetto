@@ -21,7 +21,7 @@
 #include "perfetto/base/build_config.h"
 #include "perfetto/ext/base/utils.h"
 #include "src/base/test/vm_test_utils.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 #if !PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE) && \
     !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) &&   \

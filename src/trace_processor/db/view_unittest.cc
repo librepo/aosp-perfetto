@@ -18,7 +18,7 @@
 #include "src/trace_processor/tables/macros.h"
 #include "src/trace_processor/views/macros.h"
 
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace trace_processor {

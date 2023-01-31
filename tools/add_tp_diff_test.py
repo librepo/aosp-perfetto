@@ -85,7 +85,7 @@ def main():
     print('Proto traces should be added to the test_data GCS bucket '
           'using tools/test_data upload')
     stdout_write('Provide the name of the trace (including any '
-                 'extension) relative to test/data: ')
+                 'extension) relative to testing/data: ')
 
     pb_file = sys.stdin.readline().rstrip()
     pb_path = os.path.abspath(os.path.join(ROOT_DIR, 'test', 'data', pb_file))
@@ -135,8 +135,9 @@ def main():
 
   sql_file_or_metric = sys.stdin.readline().rstrip()
   if sql_file_or_metric.endswith('.sql'):
-    if not  sql_file_or_metric.endswith('_test.sql'):
-      print('Error: SQL file {} must end in _test.sql'.format(sql_file_or_metric))
+    if not sql_file_or_metric.endswith('_test.sql'):
+      print(
+          'Error: SQL file {} must end in _test.sql'.format(sql_file_or_metric))
       return 1
     sql_path = os.path.abspath(
         os.path.join(chosen_folder_path, sql_file_or_metric))

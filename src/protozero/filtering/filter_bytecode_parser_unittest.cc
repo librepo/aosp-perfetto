@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 #include "perfetto/ext/base/hash.h"
 #include "perfetto/protozero/packed_repeated_fields.h"

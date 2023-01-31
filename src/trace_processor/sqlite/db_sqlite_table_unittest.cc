@@ -17,7 +17,7 @@
 
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
 
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace trace_processor {

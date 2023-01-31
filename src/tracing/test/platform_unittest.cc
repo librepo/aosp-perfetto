@@ -21,7 +21,7 @@
 #include "perfetto/base/task_runner.h"
 #include "perfetto/ext/base/waitable_event.h"
 #include "perfetto/tracing/internal/tracing_tls.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace {

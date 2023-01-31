@@ -23,7 +23,7 @@
 #include "protos/perfetto/trace/test_event.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_event.gen.h"
 #include "protos/perfetto/trace/track_event/track_event.pb.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 

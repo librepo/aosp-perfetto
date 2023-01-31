@@ -19,7 +19,7 @@
 #include <sqlite3.h>
 
 #include "perfetto/base/logging.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 using testing::ElementsAreArray;
 using testing::Field;

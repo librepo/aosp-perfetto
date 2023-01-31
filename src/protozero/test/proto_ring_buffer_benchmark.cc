@@ -23,7 +23,7 @@
 
 static void BM_ProtoRingBufferReadLargeChunks(benchmark::State& state) {
   std::string trace_data;
-  static const char kTestTrace[] = "test/data/example_android_trace_30s.pb";
+  static const char kTestTrace[] = "testing/data/example_android_trace_30s.pb";
   perfetto::base::ReadFile(perfetto::base::GetTestDataPath(kTestTrace),
                            &trace_data);
   PERFETTO_CHECK(!trace_data.empty());
@@ -47,7 +47,7 @@ BENCHMARK(BM_ProtoRingBufferReadLargeChunks);
 
 static void BM_ProtoRingBufferRead(benchmark::State& state) {
   std::string trace_data;
-  static const char kTestTrace[] = "test/data/example_android_trace_30s.pb";
+  static const char kTestTrace[] = "testing/data/example_android_trace_30s.pb";
   perfetto::base::ReadFile(perfetto::base::GetTestDataPath(kTestTrace),
                            &trace_data);
   PERFETTO_CHECK(!trace_data.empty());

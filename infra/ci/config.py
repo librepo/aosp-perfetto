@@ -69,52 +69,52 @@ JOB_CONFIGS = {
         'PERFETTO_TEST_GN_ARGS': 'is_debug=true is_hermetic_clang=false '
                                  'non_hermetic_clang_stdlib="libc++" '
                                  'perfetto_cpp11_until_q1_2023=true',
-        'PERFETTO_TEST_SCRIPT': 'test/ci/linux_tests.sh',
+        'PERFETTO_TEST_SCRIPT': 'testing/ci/linux_tests.sh',
     },
     'linux-clang-x86_64-tsan': {
         'PERFETTO_TEST_GN_ARGS': 'is_debug=false is_tsan=true',
-        'PERFETTO_TEST_SCRIPT': 'test/ci/linux_tests.sh',
+        'PERFETTO_TEST_SCRIPT': 'testing/ci/linux_tests.sh',
     },
     'linux-clang-x86_64-msan': {
         'PERFETTO_TEST_GN_ARGS': 'is_debug=false is_msan=true',
-        'PERFETTO_TEST_SCRIPT': 'test/ci/linux_tests.sh',
+        'PERFETTO_TEST_SCRIPT': 'testing/ci/linux_tests.sh',
     },
     'linux-clang-x86_64-asan_lsan': {
         'PERFETTO_TEST_GN_ARGS': 'is_debug=false is_asan=true is_lsan=true',
-        'PERFETTO_TEST_SCRIPT': 'test/ci/linux_tests.sh',
+        'PERFETTO_TEST_SCRIPT': 'testing/ci/linux_tests.sh',
     },
     'linux-clang-x86-asan_lsan': {
         'PERFETTO_TEST_GN_ARGS': 'is_debug=false is_asan=true is_lsan=true '
                                  'target_cpu="x86"',
-        'PERFETTO_TEST_SCRIPT': 'test/ci/linux_tests.sh',
+        'PERFETTO_TEST_SCRIPT': 'testing/ci/linux_tests.sh',
     },
     'linux-gcc7-x86_64-release': {
         'PERFETTO_TEST_GN_ARGS': 'is_debug=false is_clang=false '
                                  'cc="gcc-7" cxx="g++-7"',
-        'PERFETTO_TEST_SCRIPT': 'test/ci/linux_tests.sh',
+        'PERFETTO_TEST_SCRIPT': 'testing/ci/linux_tests.sh',
     },
     'android-clang-arm-release': {
         'PERFETTO_TEST_GN_ARGS':
             'is_debug=false target_os="android" target_cpu="arm"',
         'PERFETTO_TEST_SCRIPT':
-            'test/ci/android_tests.sh',
+            'testing/ci/android_tests.sh',
     },
     'android-clang-arm-asan': {
         'PERFETTO_TEST_GN_ARGS': 'is_debug=false target_os="android" '
                                  'target_cpu="arm" is_asan=true',
-        'PERFETTO_TEST_SCRIPT': 'test/ci/android_tests.sh',
+        'PERFETTO_TEST_SCRIPT': 'testing/ci/android_tests.sh',
     },
     'linux-clang-x86_64-libfuzzer': {
         'PERFETTO_TEST_GN_ARGS': 'is_debug=false is_fuzzer=true is_asan=true',
-        'PERFETTO_TEST_SCRIPT': 'test/ci/fuzzer_tests.sh',
+        'PERFETTO_TEST_SCRIPT': 'testing/ci/fuzzer_tests.sh',
     },
     'linux-clang-x86_64-bazel': {
         'PERFETTO_TEST_GN_ARGS': '',
-        'PERFETTO_TEST_SCRIPT': 'test/ci/bazel_tests.sh',
+        'PERFETTO_TEST_SCRIPT': 'testing/ci/bazel_tests.sh',
     },
     'ui-clang-x86_64-release': {
         'PERFETTO_TEST_GN_ARGS': 'is_debug=false',
-        'PERFETTO_TEST_SCRIPT': 'test/ci/ui_tests.sh',
+        'PERFETTO_TEST_SCRIPT': 'testing/ci/ui_tests.sh',
     },
 }
 

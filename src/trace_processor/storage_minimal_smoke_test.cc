@@ -24,7 +24,7 @@
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/trace_processor_storage.h"
 #include "src/base/test/utils.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -50,7 +50,8 @@ class StorageMinimalSmokeTest : public ::testing::Test {
 
 TEST_F(StorageMinimalSmokeTest, GraphicEventsIgnored) {
   const size_t MAX_SIZE = 1 << 20;
-  auto f = fopen(base::GetTestDataPath("test/data/gpu_trace.pb").c_str(), "rb");
+  auto f =
+      fopen(base::GetTestDataPath("testing/data/gpu_trace.pb").c_str(), "rb");
   std::unique_ptr<uint8_t[]> buf(new uint8_t[MAX_SIZE]);
   auto rsize = fread(reinterpret_cast<char*>(buf.get()), 1, MAX_SIZE, f);
   util::Status status = storage_->Parse(std::move(buf), rsize);
@@ -74,7 +75,7 @@ TEST_F(StorageMinimalSmokeTest, GraphicEventsIgnored) {
 TEST_F(StorageMinimalSmokeTest, SystraceReturnsError) {
   const size_t MAX_SIZE = 1 << 20;
   auto f =
-      fopen(base::GetTestDataPath("test/data/systrace.html").c_str(), "rb");
+      fopen(base::GetTestDataPath("testing/data/systrace.html").c_str(), "rb");
   std::unique_ptr<uint8_t[]> buf(new uint8_t[MAX_SIZE]);
   auto rsize = fread(reinterpret_cast<char*>(buf.get()), 1, MAX_SIZE, f);
   util::Status status = storage_->Parse(std::move(buf), rsize);
@@ -84,7 +85,7 @@ TEST_F(StorageMinimalSmokeTest, SystraceReturnsError) {
 
 TEST_F(StorageMinimalSmokeTest, TrackEventsImported) {
   const size_t MAX_SIZE = 1 << 20;
-  auto f = fopen("test/data/track_event_typed_args.pb", "rb");
+  auto f = fopen("testing/data/track_event_typed_args.pb", "rb");
   std::unique_ptr<uint8_t[]> buf(new uint8_t[MAX_SIZE]);
   auto rsize = fread(reinterpret_cast<char*>(buf.get()), 1, MAX_SIZE, f);
   util::Status status = storage_->Parse(std::move(buf), rsize);

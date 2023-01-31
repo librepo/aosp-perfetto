@@ -2,7 +2,7 @@
 """
 Script to synchronize (local>remote and viceversa) test data files from/to GCS.
 
-//test/data files are not checked in the codebase because they are large binary
+//testing/data files are not checked in the codebase because they are large binary
 file and change frequently. Instead we check-in only xxx.sha256 files, which
 contain the SHA-256 of the actual binary file, and sync them from a GCS bucket.
 
@@ -85,9 +85,8 @@ def map_concurrently(fn, files):
     assert (isinstance(fs, FileStat))
     done += 1
     if not args.quiet:
-      print(
-          '[%d/%d] %-60s' % (done, len(files), relpath(fs.path)[-60:]),
-          end='\r')
+      print('[%d/%d] %-60s' % (done, len(files), relpath(fs.path)[-60:]),
+            end='\r')
   if not args.quiet:
     print('')
 
@@ -229,7 +228,7 @@ def cmd_status(dir):
 
 def main():
   parser = argparse.ArgumentParser()
-  parser.add_argument('--dir', default=os.path.join(ROOT_DIR, 'test/data'))
+  parser.add_argument('--dir', default=os.path.join(ROOT_DIR, 'testing/data'))
   parser.add_argument('--overwrite', action='store_true')
   parser.add_argument('--bucket', default=BUCKET)
   parser.add_argument('--jobs', '-j', default=10, type=int)
@@ -240,10 +239,9 @@ def main():
   parser.add_argument('cmd', choices=['status', 'download', 'upload'])
   global args
   args = parser.parse_args()
-  logging.basicConfig(
-      format='%(asctime)s %(levelname).1s %(message)s',
-      level=logging.DEBUG if args.verbose else logging.INFO,
-      datefmt=r'%H:%M:%S')
+  logging.basicConfig(format='%(asctime)s %(levelname).1s %(message)s',
+                      level=logging.DEBUG if args.verbose else logging.INFO,
+                      datefmt=r'%H:%M:%S')
   if args.cmd == 'status':
     return cmd_status(args.dir)
   if args.cmd == 'download':

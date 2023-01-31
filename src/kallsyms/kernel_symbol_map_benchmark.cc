@@ -101,7 +101,8 @@ static void BM_KallSymsFind(benchmark::State& state) {
   // which slows down significantly the CI.
   const bool skip = IsBenchmarkFunctionalOnly();
   if (!skip) {
-    kallsyms.Parse(perfetto::base::GetTestDataPath("test/data/kallsyms.txt"));
+    kallsyms.Parse(
+        perfetto::base::GetTestDataPath("testing/data/kallsyms.txt"));
   }
 
   for (auto _ : state) {
@@ -127,7 +128,7 @@ static void BM_KallSymsLoad(benchmark::State& state) {
   const bool skip = IsBenchmarkFunctionalOnly();
 
   const std::string kallsyms_path =
-      perfetto::base::GetTestDataPath("test/data/kallsyms.txt");
+      perfetto::base::GetTestDataPath("testing/data/kallsyms.txt");
   if (!skip) {
     std::string tmp;
     // Read the whole file once, so that it's cached.

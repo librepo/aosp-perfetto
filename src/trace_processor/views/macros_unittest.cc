@@ -16,7 +16,7 @@
 
 #include "src/trace_processor/views/macros.h"
 
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 #include "src/trace_processor/tables/macros.h"
 

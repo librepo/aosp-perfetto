@@ -40,8 +40,8 @@
 #include "protos/perfetto/trace/trace.pbzero.h"
 #include "src/base/test/test_task_runner.h"
 #include "src/profiling/memory/heapprofd_producer.h"
-#include "test/gtest_and_gmock.h"
-#include "test/test_helper.h"
+#include "testing/gtest_and_gmock.h"
+#include "testing/test_helper.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 #include <sys/system_properties.h>

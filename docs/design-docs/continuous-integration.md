@@ -114,7 +114,7 @@ debugging.
 Each sandbox does the following:
 
 - Checkout the code at the revision specified in the job config.
-- Run one of the [test/ci/](/test/ci/) scripts which will build and run tests.
+- Run one of the [testing/ci/](/testing/ci/) scripts which will build and run tests.
 - Return either a success (0) or fail (!= 0) exit code.
 
 A sandbox container is almost completely stateless with the only exception of
@@ -247,10 +247,10 @@ docker run worker-N ...
     ┇  # specified in /infra/ci/config.py .
     ┗━ $PERFETTO_TEST_SCRIPT
        ┣━ # Which is one of these:
-       ┣━ /test/ci/android_tests.sh
-       ┣━ /test/ci/fuzzer_tests.sh
-       ┣━ /test/ci/linux_tests.sh
-       ┗━ /test/ci/ui_tests.sh
+       ┣━ /testing/ci/android_tests.sh
+       ┣━ /testing/ci/fuzzer_tests.sh
+       ┣━ /testing/ci/linux_tests.sh
+       ┗━ /testing/ci/ui_tests.sh
           ┣━ ninja ...
           ┗━ out/dist/{unit,integration,...}test
 ```
@@ -282,7 +282,7 @@ docker run worker-N ...
 - Deals with caching of buildtools/.
 - Runs the test script specified in the job config from the checkout.
 
-### [{android,fuzzer,linux,ui}_tests.sh](/test/ci/linux_tests.sh)
+### [{android,fuzzer,linux,ui}_tests.sh](/testing/ci/linux_tests.sh)
 
 - Are NOT pinned in the container and are ran from the checked out revision.
 - Finally build and run the test.

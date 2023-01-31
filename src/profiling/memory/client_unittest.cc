@@ -23,7 +23,7 @@
 #include "perfetto/base/thread_utils.h"
 #include "perfetto/ext/base/unix_socket.h"
 #include "src/profiling/memory/wire_protocol.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace profiling {

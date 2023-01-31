@@ -40,7 +40,7 @@ perfetto --txt -c config.pbtx -o trace_file.perfetto-trace
 ```
 
 TIP: Some more complete examples of trace configs can be found in the repo in
-[`/test/configs/`](/test/configs/).
+[`/testing/configs/`](/testing/configs/).
 
 NOTE: If you are tracing on Android using adb and experiencing problems, see
       [the Android section](#android) below.
@@ -265,7 +265,7 @@ If set, stops the tracing session after N bytes have been written. Used to
 cap the size of the trace.
 
 For a complete example of a working trace config in long-tracing mode see
-[`/test/configs/long_trace.cfg`](/test/configs/long_trace.cfg).
+[`/testing/configs/long_trace.cfg`](/testing/configs/long_trace.cfg).
 
 Summary: to capture a long trace just set `write_into_file:true`, set a long
          `duration_ms` and use an in-memory buffer size of 32MB or more.

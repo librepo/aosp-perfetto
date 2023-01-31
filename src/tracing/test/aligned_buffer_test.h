@@ -23,7 +23,7 @@
 
 #include "perfetto/ext/base/utils.h"
 #include "src/tracing/test/test_shared_memory.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 

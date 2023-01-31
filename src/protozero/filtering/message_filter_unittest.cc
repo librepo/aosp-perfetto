@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 #include <random>
 
@@ -279,7 +279,7 @@ TEST(MessageFilterTest, MalformedInput) {
 // complex case of filtering a real trace with a filter that allows all possible
 // fields, hence re-entering deeply in most nested fields.
 TEST(MessageFilterTest, RealTracePassthrough) {
-  // This is test/data/android_log_ring_buffer_mode.pb. It's re-encoded as a
+  // This is testing/data/android_log_ring_buffer_mode.pb. It's re-encoded as a
   // constant because unittests cannot depend on test/data/, only integration
   // tests can.
   static const uint8_t kTraceData[]{

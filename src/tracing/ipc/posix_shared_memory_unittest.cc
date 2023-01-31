@@ -35,7 +35,7 @@
 #include "src/base/test/test_task_runner.h"
 #include "src/base/test/vm_test_utils.h"
 #include "src/tracing/ipc/memfd.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace {

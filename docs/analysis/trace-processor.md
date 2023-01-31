@@ -784,7 +784,7 @@ name. It runs `trace_processor_shell` to parse the trace and then executes
 the query/metric. The result is then compared to a 'golden' file and any
 difference is highlighted.
 
-All diff tests are organized under [test/trace_processor](/test/trace_processor)
+All diff tests are organized under [testing/trace_processor](/testing/trace_processor)
 in `tests{_category name}.py` files as methods of a class in each file
 and are run by the script
 [`tools/diff_test_trace_processor.py`](/tools/diff_test_trace_processor.py).

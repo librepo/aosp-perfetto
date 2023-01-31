@@ -18,7 +18,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/hash.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 #include <fstream>
 
@@ -46,8 +46,8 @@ static uint64_t FileHash(const string& filename) {
 
 TEST(TraceToText, DISABLED_Basic) {
   auto tmp_file = "/tmp/trace_" + std::to_string(rand()) + ".txt";
-  auto input_file_names = {"test/data/example_android_trace_30s.pb.gz",
-                           "test/data/example_android_trace_30s.pb"};
+  auto input_file_names = {"testing/data/example_android_trace_30s.pb.gz",
+                           "testing/data/example_android_trace_30s.pb"};
   PERFETTO_LOG("tmp_file = %s.", tmp_file.c_str());
   for (auto filename : input_file_names) {
     {

@@ -110,8 +110,8 @@ if (enable_perfetto_integration_tests) {
   all_targets += [
     ":perfetto_integrationtests",
     "examples/sdk:sdk_example",
-    "test:client_api_example",
-    "test/stress_test",
+    "testing:client_api_example",
+    "testing/stress_test",
   ]
 }
 
@@ -148,7 +148,7 @@ if (enable_perfetto_fuzzers) {
 # compile-time checks for the CI.
 if (perfetto_build_standalone) {
   all_targets += [
-    "test/configs",
+    "testing/configs",
 
     # Used to evaluate the Python folder for Bazel script generation.
     "python:trace_processor_py",
@@ -175,8 +175,8 @@ if (perfetto_build_standalone) {
 # The CTS code is built (but not ran) also in standalone builds. This is to
 # catch refactoring breakages earlier without having to wait for treehugger.
 if (is_android && (perfetto_build_standalone || perfetto_build_with_android)) {
-  all_targets += [ "test/cts:perfetto_cts_deps" ]
-  all_targets += [ "test/vts:perfetto_vts_deps" ]
+  all_targets += [ "testing/cts:perfetto_cts_deps" ]
+  all_targets += [ "testing/vts:perfetto_vts_deps" ]
 }
 
 group("all") {

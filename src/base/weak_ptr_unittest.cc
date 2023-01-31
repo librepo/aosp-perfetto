@@ -16,7 +16,7 @@
 
 #include "perfetto/ext/base/weak_ptr.h"
 
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace base {

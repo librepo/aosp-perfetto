@@ -140,7 +140,7 @@ if (enable_perfetto_integration_tests) {
 
     # The system tracing backend requires IPC support.
     if (enable_perfetto_ipc) {
-      deps += [ "../../../test:test_helper" ]
+      deps += [ "../../../testing:test_helper" ]
     }
     sources = [
       "api_test_support.cc",

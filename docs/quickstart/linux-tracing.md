@@ -44,7 +44,7 @@ If you are interested in overall system tracing and are not interested in
 testing the SDK, you can use `tracebox` in autostart mode as follows:
 
 ```bash
-out/linux/tracebox -o trace_file.perfetto-trace --txt -c test/configs/scheduling.cfg
+out/linux/tracebox -o trace_file.perfetto-trace --txt -c testing/configs/scheduling.cfg
 ```
 
 #### Testing the SDK integration in out-of-process tracing mode (system mode)
@@ -63,7 +63,7 @@ from the Linux kernel via the [ftrace] interface.
 
 1. Run the convenience script with an example tracing config (10s duration):
 ```bash
-tools/tmux -c test/configs/scheduling.cfg -C out/linux -n
+tools/tmux -c testing/configs/scheduling.cfg -C out/linux -n
 ```
 This will open a tmux window with three panes, one per the binary involved in
 tracing: `traced`, `traced_probes` and the `perfetto` client cmdline.

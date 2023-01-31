@@ -20,7 +20,7 @@
 #include "perfetto/trace_processor/read_trace.h"
 
 #include "src/base/test/utils.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 #include "protos/perfetto/trace/trace.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
@@ -47,7 +47,7 @@ std::vector<uint8_t> ReadAllData(const base::ScopedFstream& f) {
 }
 
 TEST(ReadTraceIntegrationTest, CompressedTrace) {
-  base::ScopedFstream f = OpenTestTrace("test/data/compressed.pb");
+  base::ScopedFstream f = OpenTestTrace("testing/data/compressed.pb");
   std::vector<uint8_t> raw_trace = ReadAllData(f);
 
   std::vector<uint8_t> decompressed;
@@ -69,7 +69,7 @@ TEST(ReadTraceIntegrationTest, CompressedTrace) {
 }
 
 TEST(ReadTraceIntegrationTest, NonProtobufShouldNotDecompress) {
-  base::ScopedFstream f = OpenTestTrace("test/data/unsorted_trace.json");
+  base::ScopedFstream f = OpenTestTrace("testing/data/unsorted_trace.json");
   std::vector<uint8_t> raw_trace = ReadAllData(f);
 
   std::vector<uint8_t> decompressed;
@@ -80,7 +80,7 @@ TEST(ReadTraceIntegrationTest, NonProtobufShouldNotDecompress) {
 
 TEST(ReadTraceIntegrationTest, OuterGzipDecompressTrace) {
   base::ScopedFstream f =
-      OpenTestTrace("test/data/example_android_trace_30s.pb.gz");
+      OpenTestTrace("testing/data/example_android_trace_30s.pb.gz");
   std::vector<uint8_t> raw_compressed_trace = ReadAllData(f);
 
   std::vector<uint8_t> decompressed;
@@ -89,7 +89,7 @@ TEST(ReadTraceIntegrationTest, OuterGzipDecompressTrace) {
   ASSERT_TRUE(status.ok());
 
   base::ScopedFstream u =
-      OpenTestTrace("test/data/example_android_trace_30s.pb");
+      OpenTestTrace("testing/data/example_android_trace_30s.pb");
   std::vector<uint8_t> raw_trace = ReadAllData(u);
 
   ASSERT_EQ(decompressed.size(), raw_trace.size());
@@ -97,7 +97,7 @@ TEST(ReadTraceIntegrationTest, OuterGzipDecompressTrace) {
 }
 
 TEST(ReadTraceIntegrationTest, DoubleGzipDecompressTrace) {
-  base::ScopedFstream f = OpenTestTrace("test/data/compressed.pb.gz");
+  base::ScopedFstream f = OpenTestTrace("testing/data/compressed.pb.gz");
   std::vector<uint8_t> raw_compressed_trace = ReadAllData(f);
 
   std::vector<uint8_t> decompressed;

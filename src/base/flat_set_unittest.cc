@@ -19,7 +19,7 @@
 #include <random>
 #include <set>
 
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 using testing::ElementsAre;
 using testing::ElementsAreArray;

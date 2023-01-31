@@ -19,7 +19,7 @@
 #include <array>
 #include <random>
 
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace trace_processor {

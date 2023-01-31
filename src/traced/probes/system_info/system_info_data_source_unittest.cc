@@ -17,7 +17,7 @@
 #include "src/traced/probes/system_info/system_info_data_source.h"
 #include "src/traced/probes/common/cpu_freq_info_for_testing.h"
 #include "src/tracing/core/trace_writer_for_testing.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 #include "protos/perfetto/trace/system_info/cpu_info.gen.h"
 

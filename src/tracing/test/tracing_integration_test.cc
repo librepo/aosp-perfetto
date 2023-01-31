@@ -32,7 +32,7 @@
 #include "src/base/test/test_task_runner.h"
 #include "src/ipc/test/test_socket.h"
 #include "src/tracing/core/tracing_service_impl.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 #include "protos/perfetto/config/trace_config.gen.h"
 #include "protos/perfetto/trace/clock_snapshot.gen.h"

@@ -18,7 +18,7 @@
 
 #include "perfetto/base/logging.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
-#include "test/gtest_and_gmock.h"
+#include "testing/gtest_and_gmock.h"
 
 #include "protos/perfetto/common/perf_events.gen.h"
 #include "protos/perfetto/trace/profiling/profile_packet.gen.h"
