@@ -48,6 +48,7 @@ namespace ipc {
 //  Deferred<HelloReply> reply;
 //  reply.Bind([] (AsyncResult<HelloReply> reply) {
 //    std::cout << reply.success() ? reply->message : "failure";
+//    return DeferredBase::CallbackResult::Handled();
 //  });
 //  host_proxy_instance.SayHello(req, std::move(reply));
 //
@@ -67,8 +68,33 @@ class Deferred;
 
 class DeferredBase {
  public:
-  explicit DeferredBase(
-      std::function<void(AsyncResult<ProtoMessage>)> callback = nullptr);
+  // Returned by the callback invoked by this deferred. This class exists to
+  // allow callers which bind to Defferred to propogate backpressure to the IPC
+  // layer if they are unable to handle the callbacks fast enough.
+  //
+  // TODO(lalitm): actually add the backpressure logic: right now this class
+  // only allows clients to say they handled the callback (i.e. do not have any
+  // backpressure to propogate).
+  struct CallbackResult {
+   public:
+    // Indicates that the callback execution was successfully handled so the
+    // caller does not need to try and resolve the same Deferred again.
+    static CallbackResult Handled() { return CallbackResult(State::kHandled); }
+
+    // Returns a boolean indicating whether the callback was successfully
+    // handled.
+    bool is_handled() const { return state_ == State::kHandled; }
+
+   private:
+    enum class State {
+      kHandled,
+    };
+    explicit CallbackResult(State state) : state_(state) {}
+    State state_;
+  };
+  using CallbackFn = CallbackResult(AsyncResult<ProtoMessage>);
+
+  explicit DeferredBase(std::function<CallbackFn> callback = nullptr);
 
   template <typename T>
   explicit DeferredBase(Deferred<T> other)
@@ -77,7 +103,7 @@ class DeferredBase {
   ~DeferredBase();
   DeferredBase(DeferredBase&&) noexcept;
   DeferredBase& operator=(DeferredBase&&);
-  void Bind(std::function<void(AsyncResult<ProtoMessage>)> callback);
+  void Bind(std::function<CallbackFn> callback);
   bool IsBound() const;
   void Resolve(AsyncResult<ProtoMessage>);
   void Reject();
@@ -87,13 +113,14 @@ class DeferredBase {
   friend class Deferred;
   void Move(DeferredBase&);
 
-  std::function<void(AsyncResult<ProtoMessage>)> callback_;
+  std::function<CallbackFn> callback_;
 };
 
 template <typename T>  // T : ProtoMessage subclass
 class Deferred : public DeferredBase {
  public:
-  explicit Deferred(std::function<void(AsyncResult<T>)> callback = nullptr) {
+  explicit Deferred(
+      std::function<CallbackResult(AsyncResult<T>)> callback = nullptr) {
     Bind(std::move(callback));
   }
 
@@ -105,7 +132,7 @@ class Deferred : public DeferredBase {
     other.callback_ = nullptr;
   }
 
-  void Bind(std::function<void(AsyncResult<T>)> callback) {
+  void Bind(std::function<CallbackResult(AsyncResult<T>)> callback) {
     if (!callback)
       return;
 
@@ -119,7 +146,7 @@ class Deferred : public DeferredBase {
       AsyncResult<T> async_result(
           std::unique_ptr<T>(static_cast<T*>(async_result_base.release_msg())),
           async_result_base.has_more(), async_result_base.fd());
-      callback(std::move(async_result));
+      return callback(std::move(async_result));
     };
     DeferredBase::Bind(callback_adapter);
   }

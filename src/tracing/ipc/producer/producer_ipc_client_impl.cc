@@ -157,6 +157,7 @@ void ProducerIPCClientImpl::OnConnect() {
             resp.success(),
             resp.success() ? resp->using_shmem_provided_by_producer() : false,
             resp.success() ? resp->direct_smb_patching_supported() : false);
+        return ipc::DeferredBase::CallbackResult::Handled();
       });
   protos::gen::InitializeConnectionRequest req;
   req.set_producer_name(name_);
@@ -197,9 +198,12 @@ void ProducerIPCClientImpl::OnConnect() {
   ipc::Deferred<protos::gen::GetAsyncCommandResponse> on_cmd;
   on_cmd.Bind(
       [this](ipc::AsyncResult<protos::gen::GetAsyncCommandResponse> resp) {
-        if (!resp)
-          return;  // The IPC channel was closed and |resp| was auto-rejected.
+        if (!resp) {
+          // The IPC channel was closed and |resp| was auto-rejected.
+          return ipc::DeferredBase::CallbackResult::Handled();
+        }
         OnServiceRequest(*resp);
+        return ipc::DeferredBase::CallbackResult::Handled();
       });
   producer_port_->GetAsyncCommand(protos::gen::GetAsyncCommandRequest(),
                                   std::move(on_cmd));
@@ -388,6 +392,7 @@ void ProducerIPCClientImpl::RegisterDataSource(
       [](ipc::AsyncResult<protos::gen::RegisterDataSourceResponse> response) {
         if (!response)
           PERFETTO_DLOG("RegisterDataSource() failed: connection reset");
+        return ipc::DeferredBase::CallbackResult::Handled();
       });
   producer_port_->RegisterDataSource(req, std::move(async_response));
 }
@@ -406,6 +411,7 @@ void ProducerIPCClientImpl::UpdateDataSource(
       [](ipc::AsyncResult<protos::gen::UpdateDataSourceResponse> response) {
         if (!response)
           PERFETTO_DLOG("UpdateDataSource() failed: connection reset");
+        return ipc::DeferredBase::CallbackResult::Handled();
       });
   producer_port_->UpdateDataSource(req, std::move(async_response));
 }
@@ -466,9 +472,10 @@ void ProducerIPCClientImpl::CommitData(const CommitDataRequest& req,
         [callback](ipc::AsyncResult<protos::gen::CommitDataResponse> response) {
           if (!response) {
             PERFETTO_DLOG("CommitData() failed: connection reset");
-            return;
+            return ipc::DeferredBase::CallbackResult::Handled();
           }
           callback();
+          return ipc::DeferredBase::CallbackResult::Handled();
         });
   }
   producer_port_->CommitData(req, std::move(async_response));
@@ -529,6 +536,7 @@ void ProducerIPCClientImpl::Sync(std::function<void()> callback) {
     // case the service has still seen the request, the IPC roundtrip is
     // still a (weaker) linearization fence.
     callback();
+    return ipc::DeferredBase::CallbackResult::Handled();
   });
   producer_port_->Sync(protos::gen::SyncRequest(), std::move(resp));
 }

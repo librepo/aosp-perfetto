@@ -22,8 +22,7 @@
 namespace perfetto {
 namespace ipc {
 
-DeferredBase::DeferredBase(
-    std::function<void(AsyncResult<ProtoMessage>)> callback)
+DeferredBase::DeferredBase(std::function<CallbackFn> callback)
     : callback_(std::move(callback)) {}
 
 DeferredBase::~DeferredBase() {
@@ -50,8 +49,7 @@ void DeferredBase::Move(DeferredBase& other) {
   other.callback_ = nullptr;
 }
 
-void DeferredBase::Bind(
-    std::function<void(AsyncResult<ProtoMessage>)> callback) {
+void DeferredBase::Bind(std::function<CallbackFn> callback) {
   callback_ = std::move(callback);
 }
 
@@ -65,7 +63,8 @@ void DeferredBase::Resolve(AsyncResult<ProtoMessage> async_result) {
     return;
   }
   bool has_more = async_result.has_more();
-  callback_(std::move(async_result));
+  CallbackResult result = callback_(std::move(async_result));
+  PERFETTO_CHECK(result.is_handled());
   if (!has_more)
     callback_ = nullptr;
 }

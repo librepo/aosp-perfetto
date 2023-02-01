@@ -93,6 +93,7 @@ void ConsumerIPCClientImpl::EnableTracing(const TraceConfig& trace_config,
           ipc::AsyncResult<protos::gen::EnableTracingResponse> response) {
         if (weak_this)
           weak_this->OnEnableTracingResponse(std::move(response));
+        return ipc::DeferredBase::CallbackResult::Handled();
       });
 
   // |fd| will be closed when this function returns, but it's fine because the
@@ -112,6 +113,7 @@ void ConsumerIPCClientImpl::ChangeTraceConfig(const TraceConfig& trace_config) {
       [](ipc::AsyncResult<protos::gen::ChangeTraceConfigResponse> response) {
         if (!response)
           PERFETTO_DLOG("ChangeTraceConfig() failed");
+        return ipc::DeferredBase::CallbackResult::Handled();
       });
   protos::gen::ChangeTraceConfigRequest req;
   *req.mutable_trace_config() = trace_config;
@@ -129,6 +131,7 @@ void ConsumerIPCClientImpl::StartTracing() {
       [](ipc::AsyncResult<protos::gen::StartTracingResponse> response) {
         if (!response)
           PERFETTO_DLOG("StartTracing() failed");
+        return ipc::DeferredBase::CallbackResult::Handled();
       });
   protos::gen::StartTracingRequest req;
   consumer_port_.StartTracing(req, std::move(async_response));
@@ -145,6 +148,7 @@ void ConsumerIPCClientImpl::DisableTracing() {
       [](ipc::AsyncResult<protos::gen::DisableTracingResponse> response) {
         if (!response)
           PERFETTO_DLOG("DisableTracing() failed");
+        return ipc::DeferredBase::CallbackResult::Handled();
       });
   consumer_port_.DisableTracing(protos::gen::DisableTracingRequest(),
                                 std::move(async_response));
@@ -165,6 +169,7 @@ void ConsumerIPCClientImpl::ReadBuffers() {
   async_response.Bind(
       [this](ipc::AsyncResult<protos::gen::ReadBuffersResponse> response) {
         OnReadBuffersResponse(std::move(response));
+        return ipc::DeferredBase::CallbackResult::Handled();
       });
   consumer_port_.ReadBuffers(protos::gen::ReadBuffersRequest(),
                              std::move(async_response));
@@ -217,6 +222,7 @@ void ConsumerIPCClientImpl::FreeBuffers() {
       [](ipc::AsyncResult<protos::gen::FreeBuffersResponse> response) {
         if (!response)
           PERFETTO_DLOG("FreeBuffers() failed");
+        return ipc::DeferredBase::CallbackResult::Handled();
       });
   consumer_port_.FreeBuffers(req, std::move(async_response));
 }
@@ -233,6 +239,7 @@ void ConsumerIPCClientImpl::Flush(uint32_t timeout_ms, FlushCallback callback) {
   async_response.Bind(
       [callback](ipc::AsyncResult<protos::gen::FlushResponse> response) {
         callback(!!response);
+        return ipc::DeferredBase::CallbackResult::Handled();
       });
   consumer_port_.Flush(req, std::move(async_response));
 }
@@ -252,6 +259,7 @@ void ConsumerIPCClientImpl::Detach(const std::string& key) {
       [weak_this](ipc::AsyncResult<protos::gen::DetachResponse> response) {
         if (weak_this)
           weak_this->consumer_->OnDetach(!!response);
+        return ipc::DeferredBase::CallbackResult::Handled();
       });
   consumer_port_.Detach(req, std::move(async_response));
 }
@@ -271,10 +279,10 @@ void ConsumerIPCClientImpl::Attach(const std::string& key) {
     async_response.Bind(
         [weak_this](ipc::AsyncResult<protos::gen::AttachResponse> response) {
           if (!weak_this)
-            return;
+            return ipc::DeferredBase::CallbackResult::Handled();
           if (!response) {
             weak_this->consumer_->OnAttach(/*success=*/false, TraceConfig());
-            return;
+            return ipc::DeferredBase::CallbackResult::Handled();
           }
           const TraceConfig& trace_config = response->trace_config();
 
@@ -288,11 +296,13 @@ void ConsumerIPCClientImpl::Attach(const std::string& key) {
                   ipc::AsyncResult<protos::gen::EnableTracingResponse> resp) {
                 if (weak_this)
                   weak_this->OnEnableTracingResponse(std::move(resp));
+                return ipc::DeferredBase::CallbackResult::Handled();
               });
           weak_this->consumer_port_.EnableTracing(enable_req,
                                                   std::move(enable_resp));
 
           weak_this->consumer_->OnAttach(/*success=*/true, trace_config);
+          return ipc::DeferredBase::CallbackResult::Handled();
         });
     consumer_port_.Attach(req, std::move(async_response));
   }
@@ -315,9 +325,10 @@ void ConsumerIPCClientImpl::GetTraceStats() {
       [this](ipc::AsyncResult<protos::gen::GetTraceStatsResponse> response) {
         if (!response) {
           consumer_->OnTraceStats(/*success=*/false, TraceStats());
-          return;
+          return ipc::DeferredBase::CallbackResult::Handled();
         }
         consumer_->OnTraceStats(/*success=*/true, response->trace_stats());
+        return ipc::DeferredBase::CallbackResult::Handled();
       });
   consumer_port_.GetTraceStats(req, std::move(async_response));
 }
@@ -345,9 +356,10 @@ void ConsumerIPCClientImpl::ObserveEvents(uint32_t enabled_event_types) {
         // Skip empty response, which the service sends to close the stream.
         if (!response.has_more()) {
           PERFETTO_DCHECK(!response.success());
-          return;
+          return ipc::DeferredBase::CallbackResult::Handled();
         }
         consumer_->OnObservableEvents(response->events());
+        return ipc::DeferredBase::CallbackResult::Handled();
       });
   consumer_port_.ObserveEvents(req, std::move(async_response));
 }
@@ -370,6 +382,7 @@ void ConsumerIPCClientImpl::QueryServiceState(
        it](ipc::AsyncResult<protos::gen::QueryServiceStateResponse> response) {
         if (weak_this)
           weak_this->OnQueryServiceStateResponse(std::move(response), it);
+        return ipc::DeferredBase::CallbackResult::Handled();
       });
   consumer_port_.QueryServiceState(req, std::move(async_response));
 }
@@ -429,6 +442,7 @@ void ConsumerIPCClientImpl::QueryCapabilities(
         } else {
           callback(response->capabilities());
         }
+        return ipc::DeferredBase::CallbackResult::Handled();
       });
   consumer_port_.QueryCapabilities(req, std::move(async_response));
 }
@@ -455,6 +469,7 @@ void ConsumerIPCClientImpl::SaveTraceForBugreport(
         } else {
           callback(response->success(), response->msg());
         }
+        return ipc::DeferredBase::CallbackResult::Handled();
       });
   consumer_port_.SaveTraceForBugreport(req, std::move(async_response));
 }
@@ -474,7 +489,7 @@ void ConsumerIPCClientImpl::CloneSession(TracingSessionID tsid) {
       [weak_this](
           ipc::AsyncResult<protos::gen::CloneSessionResponse> response) {
         if (!weak_this)
-          return;
+          return ipc::DeferredBase::CallbackResult::Handled();
         if (!response) {
           // If the IPC fails, we are talking to an older version of the service
           // that didn't support CloneSession at all.
@@ -484,6 +499,7 @@ void ConsumerIPCClientImpl::CloneSession(TracingSessionID tsid) {
           weak_this->consumer_->OnSessionCloned(response->success(),
                                                 response->error());
         }
+        return ipc::DeferredBase::CallbackResult::Handled();
       });
   consumer_port_.CloneSession(req, std::move(async_response));
 }
