@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c564da_6e9a7874",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-01T13:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86d88d02_6b28356f",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 56
+      },
+      "revId": "e6a56c95e4add81d7209aadde458d93b262054a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "531ced97_b13cba37",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "330c42d9_c412be51",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-01T13:28:53Z",
+      "side": 1,
+      "message": "Ack. Will rename in one of the follow up changes",
+      "parentUuid": "531ced97_b13cba37",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 54
+      },
+      "revId": "e6a56c95e4add81d7209aadde458d93b262054a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04f8cacd_8993e0ef",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-01-31T13:10:36Z",
       "side": 1,
       "message": "nit: this field can be removed now.",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 38
+      },
+      "revId": "e6a56c95e4add81d7209aadde458d93b262054a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca8a1dd_fd954f3d",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-01T13:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04f8cacd_8993e0ef",
       "range": {
         "startLine": 153,
         "startChar": 2,
