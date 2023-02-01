@@ -16,6 +16,24 @@
       "message": "Hi Hector, PTAL. The current version is rather short; the main reason is that I don\u0027t have that much to write in the first place. If you have any suggestions on what should be elaborated in the guide, please let me know.",
       "revId": "de2dac1c1cc71bbe410f36821d2e1bfbc84e05ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce333532_9cc75cc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-01T17:20:28Z",
+      "side": 1,
+      "message": "Hey :)\n\nSo:\n- it seems like from your [doc](https://docs.google.com/document/d/18048IGoOhZun_OYpdnkpqpisZiXz-VcgP_xC29Xvr90/edit?pli\u003d1\u0026resourcekey\u003d0-5RS-DuOu-9mUfepstcHbYQ) you dislike the way the CSS currently is (- which, hard agree, I also don\u0027t like it).\n- if you want it to be different you have to:\n  - articulate what you don\u0027t like\n  - say how it should be instead\n  - (ideally) explain why you think that\n  \nWith style guides specifically there is a final additional step:\n  - each of the things you don\u0027t like has to be turned into a mechanical rule that anybody could follow\n\nI know this is just a starting point but it\u0027s no good to have a style-guide which boils down to \u0027Write good C++.\u0027 or whatever - you have to provide concrete guidance to people.\n\nLike we need to give people rules like:\n- Do not add more code to `external/perfetto/ui/src/assets/common.scss`\nor (perhaps better):\n- Only mixins may live in `external/perfetto/ui/src/assets/common.scss`\n\nOther random possible examples:\n- Specify sizes only in px\n- Specify sizes only in rem\n- Don\u0027t define new font/size/color families - you must use one of the existing families that live in bar.scss.\n- Every mithril component FooWidget should have a matching class named `.foo-widget`\n- *If* a mithril component FooWidget has any css class that class should be named `.foo-widget`\n- Components shouldn\u0027t define their own `margin`, instead the parent should define the `margin` for it\u0027s children - that way it is possible to make `margin` visually consistent within a component\n- etc\n\nI\u0027m not saying that those are necessarily *good* rules - but they are concrete rules someone could follow.\n\nMy advice is to:\n- investigate https://engdoc.corp.google.com/eng/doc/devguide/htmlcss/styleguide.md?cl\u003dhead#CSS_Style_Rules and see if there is anything you want to steal\n- start with the extremely trivial things. e.g. \"classes should be named `.kabab-case` not `.snake_case`\" - not because these things are that important in the long run (naming conventions are one of the least important things) but it gets you in the mindset of writing precise and easy to follow rules for basic things. Then when you get to the more philosophical questions like \u0027`div`s verses semantic element names\u0027 or \u0027when to split a mixin\u0027 it\u0027s easier to write something.\n- Begin with what you don\u0027t like. Even coming up with a rule like: \"Four levels of nesting in a SCSS rule is bad.\" is great because then you can write that down and people can read it and be like \"okay, I won\u0027t do that\".\n- see also the meta rules at the top of: https://google.github.io/styleguide/cppguide.html#Goals",
+      "parentUuid": "c1b08273_97a6b18e",
+      "revId": "de2dac1c1cc71bbe410f36821d2e1bfbc84e05ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
