@@ -24,6 +24,7 @@
 #include "perfetto/ext/base/temp_file.h"
 #include "perfetto/ext/base/unix_socket.h"
 #include "perfetto/ext/base/utils.h"
+#include "perfetto/ext/ipc/deferred.h"
 #include "perfetto/ext/ipc/service_descriptor.h"
 #include "perfetto/ext/ipc/service_proxy.h"
 #include "src/base/test/test_task_runner.h"
@@ -273,6 +274,7 @@ TEST_F(ClientImplTest, BindAndInvokeMethod) {
       [on_invoke_reply](AsyncResult<ProtoMessage> reply) {
         EXPECT_TRUE(reply.success());
         on_invoke_reply();
+        return DeferredBase::CallbackResult::Handled();
       });
   proxy->BeginInvoke("FakeMethod1", req, std::move(deferred_reply));
   task_runner_->RunUntilCheckpoint("on_invoke_reply");
@@ -283,6 +285,7 @@ TEST_F(ClientImplTest, BindAndInvokeMethod) {
       [on_invalid_invoke](AsyncResult<ProtoMessage> reply) {
         EXPECT_FALSE(reply.success());
         on_invalid_invoke();
+        return DeferredBase::CallbackResult::Handled();
       });
   RequestProto empty_req;
   proxy->BeginInvoke("InvalidMethod", empty_req, std::move(deferred_reply2));
@@ -355,6 +358,7 @@ TEST_F(ClientImplTest, BindAndInvokeStreamingMethod) {
         replies_seen++;
         if (!reply.has_more())
           on_last_reply();
+        return DeferredBase::CallbackResult::Handled();
       });
   proxy->BeginInvoke("FakeMethod1", req, std::move(deferred_reply));
   task_runner_->RunUntilCheckpoint("on_last_reply");
@@ -396,6 +400,7 @@ TEST_F(ClientImplTest, ReceiveFileDescriptor) {
       [on_reply](AsyncResult<ProtoMessage> reply) {
         EXPECT_TRUE(reply.success());
         on_reply();
+        return DeferredBase::CallbackResult::Handled();
       });
   proxy->BeginInvoke("FakeMethod1", req, std::move(deferred_reply));
   task_runner_->RunUntilCheckpoint("on_reply");
@@ -440,6 +445,7 @@ TEST_F(ClientImplTest, SendFileDescriptor) {
       [on_reply](AsyncResult<ProtoMessage> reply) {
         EXPECT_TRUE(reply.success());
         on_reply();
+        return DeferredBase::CallbackResult::Handled();
       });
   proxy->BeginInvoke("FakeMethod1", req, std::move(deferred_reply),
                      tx_file.fd());
@@ -536,8 +542,9 @@ TEST_F(ClientImplTest, DropCallbacksIfServiceProxyIsDestroyed) {
   auto on_reject = task_runner_->CreateCheckpoint("on_reject");
   Deferred<ProtoMessage> deferred_reply(
       [on_reject](AsyncResult<ProtoMessage> res) {
-        ASSERT_FALSE(res.success());
+        EXPECT_FALSE(res.success());
         on_reject();
+        return DeferredBase::CallbackResult::Handled();
       });
   proxy->BeginInvoke("FakeMethod1", req, std::move(deferred_reply));
   proxy.reset();
@@ -559,8 +566,9 @@ TEST_F(ClientImplTest, ClientDestroyedBeforeProxy) {
 
   auto on_reject = task_runner_->CreateCheckpoint("on_reject");
   DeferredBase deferred_reply([on_reject](AsyncResult<ProtoMessage> res) {
-    ASSERT_FALSE(res.success());
+    EXPECT_FALSE(res.success());
     on_reject();
+    return DeferredBase::CallbackResult::Handled();
   });
   RequestProto req;
   proxy->BeginInvoke("FakeMethod1", req, std::move(deferred_reply));

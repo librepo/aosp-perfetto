@@ -30,6 +30,7 @@
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/ipc/basic_types.h"
 #include "perfetto/ext/ipc/client_info.h"
+#include "perfetto/ext/ipc/deferred.h"
 #include "perfetto/ext/ipc/host_transport.h"
 #include "perfetto/ext/ipc/service.h"
 #include "perfetto/ext/ipc/service_descriptor.h"
@@ -51,7 +52,7 @@ std::unique_ptr<Host> Host::CreateInstance(const char* socket_name,
   if (!transport->sock() || !transport->sock()->is_listening())
     return nullptr;
   host->set_transport(std::move(transport));
-  return host;
+  return std::unique_ptr<Host>(std::move(host));
 }
 
 // static
@@ -63,7 +64,7 @@ std::unique_ptr<Host> Host::CreateInstance(base::ScopedSocketHandle socket_fd,
   if (!transport->sock() || !transport->sock()->is_listening())
     return nullptr;
   host->set_transport(std::move(transport));
-  return host;
+  return std::unique_ptr<Host>(std::move(host));
 }
 
 // static
@@ -80,7 +81,7 @@ std::unique_ptr<Host> Host::CreateInstance_Fuchsia(
                                                            std::move(cb));
       });
   host->set_transport(std::move(transport));
-  return host;
+  return std::unique_ptr<Host>(std::move(host));
 }
 
 HostImpl::HostImpl() : weak_ptr_factory_(this) {}
@@ -183,10 +184,12 @@ void HostImpl::OnInvokeMethod(const ClientInfo& client,
   if (!req.drop_reply()) {
     deferred_reply.Bind([host_weak_ptr, client_id,
                          request_id](AsyncResult<ProtoMessage> reply) {
-      if (!host_weak_ptr)
-        return;  // The reply came too late, the HostImpl has gone.
-      host_weak_ptr->ReplyToMethodInvocation(client_id, request_id,
-                                             std::move(reply));
+      if (!host_weak_ptr) {
+        // The reply came too late, the HostImpl has gone.
+        return DeferredBase::CallbackResult::Handled();
+      }
+      return host_weak_ptr->ReplyToMethodInvocation(client_id, request_id,
+                                                    std::move(reply));
     });
   }
 
@@ -197,9 +200,10 @@ void HostImpl::OnInvokeMethod(const ClientInfo& client,
   service->client_info_ = ClientInfo();
 }
 
-void HostImpl::ReplyToMethodInvocation(ClientID client_id,
-                                       RequestID request_id,
-                                       AsyncResult<ProtoMessage> reply) {
+DeferredBase::CallbackResult HostImpl::ReplyToMethodInvocation(
+    ClientID client_id,
+    RequestID request_id,
+    AsyncResult<ProtoMessage> reply) {
   Frame reply_frame;
   reply_frame.set_request_id(request_id);
 
@@ -214,6 +218,7 @@ void HostImpl::ReplyToMethodInvocation(ClientID client_id,
     reply_frame_data->set_success(true);
   }
   host_transport_->SendFrame(client_id, reply_frame, reply.fd());
+  return DeferredBase::CallbackResult::Handled();
 }
 
 const HostImpl::ExposedService* HostImpl::GetServiceByName(
