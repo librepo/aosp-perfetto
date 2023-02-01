@@ -15,6 +15,7 @@
  */
 
 #include "perfetto/ext/ipc/client.h"
+#include "perfetto/ext/ipc/deferred.h"
 #include "perfetto/ext/ipc/host.h"
 #include "src/base/test/test_task_runner.h"
 #include "src/ipc/test/test_socket.h"
@@ -29,6 +30,7 @@ namespace {
 using ::perfetto::ipc::AsyncResult;
 using ::perfetto::ipc::Client;
 using ::perfetto::ipc::Deferred;
+using ::perfetto::ipc::DeferredBase;
 using ::perfetto::ipc::Host;
 using ::perfetto::ipc::Service;
 using ::perfetto::ipc::ServiceProxy;
@@ -111,10 +113,11 @@ TEST_F(IPCIntegrationTest, SayHelloWaveGoodbye) {
     auto on_reply = task_runner_.CreateCheckpoint("on_hello_reply");
     Deferred<GreeterReplyMsg> deferred_reply(
         [on_reply](AsyncResult<GreeterReplyMsg> reply) {
-          ASSERT_TRUE(reply.success());
-          ASSERT_FALSE(reply.has_more());
-          ASSERT_EQ("Hello Mr Bojangles", reply->message());
+          EXPECT_TRUE(reply.success());
+          EXPECT_FALSE(reply.has_more());
+          EXPECT_EQ("Hello Mr Bojangles", reply->message());
           on_reply();
+          return DeferredBase::CallbackResult::Handled();
         });
 
     EXPECT_CALL(*svc, OnSayHello(_, _))
@@ -134,10 +137,11 @@ TEST_F(IPCIntegrationTest, SayHelloWaveGoodbye) {
     auto on_reply = task_runner_.CreateCheckpoint("on_goodbye_reply");
     Deferred<GreeterReplyMsg> deferred_reply(
         [on_reply](AsyncResult<GreeterReplyMsg> reply) {
-          ASSERT_TRUE(reply.success());
-          ASSERT_FALSE(reply.has_more());
-          ASSERT_EQ("Goodbye Mrs Bojangles", reply->message());
+          EXPECT_TRUE(reply.success());
+          EXPECT_FALSE(reply.has_more());
+          EXPECT_EQ("Goodbye Mrs Bojangles", reply->message());
           on_reply();
+          return DeferredBase::CallbackResult::Handled();
         });
 
     EXPECT_CALL(*svc, OnWaveGoodbye(_, _))

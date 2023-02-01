@@ -87,7 +87,8 @@ class HostImpl : public Host, public HostTransport::EventListener {
   void OnInvokeMethod(const ClientInfo&,
                       base::ScopedFile* received_fd,
                       const Frame&);
-  void ReplyToMethodInvocation(ClientID, RequestID, AsyncResult<ProtoMessage>);
+  DeferredBase::CallbackResult
+      ReplyToMethodInvocation(ClientID, RequestID, AsyncResult<ProtoMessage>);
   const ExposedService* GetServiceByName(const std::string&);
 
   std::unique_ptr<HostTransport> host_transport_;
