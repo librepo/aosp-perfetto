@@ -1931,6 +1931,22 @@ void TracingMuxerImpl::OnProducerDisconnected(ProducerImpl* producer) {
       PERFETTO_ELOG("Producer disconnected too many times; not reconnecting");
       continue;
     }
+
+    for (const auto& rds : data_sources_) {
+      DataSourceStaticState* static_state = rds.static_state;
+      for (uint32_t i = 0; i < kMaxDataSourceInstances; i++) {
+        auto* internal_state = static_state->TryGet(i);
+        if (internal_state && internal_state->backend_id == backend.id &&
+            internal_state->backend_connection_id ==
+                backend.producer->connection_id_.load(
+                    std::memory_order_relaxed)) {
+          StopDataSource_AsyncBeginImpl(
+              FindDataSourceRes(static_state, internal_state, i,
+                                rds.requires_callbacks_under_lock));
+        }
+      }
+    }
+
     backend.producer->Initialize(
         backend.backend->ConnectProducer(backend.producer_conn_args));
     // Don't use producer-provided SMBs for the next connection unless startup
