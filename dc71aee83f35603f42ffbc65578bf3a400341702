@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b00e1e84_5e32cfdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-02-01T12:08:51Z",
+      "side": 1,
+      "message": "Perhaps we should simply run pyformat (for the default Python formatter for this repository) instead of manually changing lines?",
+      "revId": "dc71aee83f35603f42ffbc65578bf3a400341702",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
