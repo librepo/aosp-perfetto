@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ab6e23_37a3431f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-01T13:30:18Z",
+      "side": 1,
+      "message": "SG, let\u0027s try this approach. I won\u0027t guarantee that I haven\u0027t overlooked some subtleties in my suggestion though 😊",
+      "revId": "28a16bddafe4e2c463f842980c9c08f6baacef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

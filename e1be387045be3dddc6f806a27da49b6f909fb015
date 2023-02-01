@@ -207,6 +207,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "775ea0c1_9fcb0579",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-01T13:30:18Z",
+      "side": 1,
+      "message": "Yeah, I think it would depend on whether some instrumented threads outlive the test cases and access some other state of the muxer in such a racy way (i.e. without fences). Unless TSAN complains or tests are flaky, I wouldn\u0027t worry about it though.",
+      "parentUuid": "b714005c_562b0a4f",
+      "range": {
+        "startLine": 374,
+        "startChar": 53,
+        "endLine": 374,
+        "endChar": 75
+      },
+      "revId": "e1be387045be3dddc6f806a27da49b6f909fb015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dc1f722_effe552f",
