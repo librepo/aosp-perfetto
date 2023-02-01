@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43a7ffdb_f4945b8e",
+        "filename": "protos/perfetto/metrics/android/binder_metric.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-02-01T23:08:17Z",
+      "side": 1,
+      "message": "Removed from the metric",
+      "parentUuid": "87cdf3c8_6cb3360e",
+      "range": {
+        "startLine": 41,
+        "startChar": 38,
+        "endLine": 43,
+        "endChar": 36
+      },
+      "revId": "519dacc85840745034ae3def62813ddf2700439b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "978bd435_08afa0a1",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-01T22:10:28Z",
       "side": 1,
       "message": "Since one hop, join with slice on parent_id \u003d id.",
+      "range": {
+        "startLine": 75,
+        "startChar": 18,
+        "endLine": 78,
+        "endChar": 34
+      },
+      "revId": "519dacc85840745034ae3def62813ddf2700439b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdc5cfd4_7a910db7",
+        "filename": "src/trace_processor/stdlib/android/binder.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-02-01T23:08:17Z",
+      "side": 1,
+      "message": "Nice, forgot we had parent_id on slice",
+      "parentUuid": "978bd435_08afa0a1",
       "range": {
         "startLine": 75,
         "startChar": 18,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3865745_130196c4",
+        "filename": "src/trace_processor/stdlib/android/binder.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-02-01T23:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b6ddf98_b8796ae9",
+      "range": {
+        "startLine": 98,
+        "startChar": 78,
+        "endLine": 99,
+        "endChar": 52
+      },
+      "revId": "519dacc85840745034ae3def62813ddf2700439b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bbc71a1_1070fb4e",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-01T22:10:28Z",
       "side": 1,
       "message": "Can you please extract these into helper functions in common? this feels like a very useful operator we can use in a lot of places.",
+      "range": {
+        "startLine": 157,
+        "startChar": 8,
+        "endLine": 164,
+        "endChar": 48
+      },
+      "revId": "519dacc85840745034ae3def62813ddf2700439b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e935872_b52a8359",
+        "filename": "src/trace_processor/stdlib/android/binder.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-02-01T23:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bbc71a1_1070fb4e",
       "range": {
         "startLine": 157,
         "startChar": 8,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "675cf77b_9dc3b50c",
+        "filename": "src/trace_processor/stdlib/android/binder.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-02-01T23:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1631711c_f7f66065",
+      "range": {
+        "startLine": 205,
+        "startChar": 6,
+        "endLine": 218,
+        "endChar": 50
+      },
+      "revId": "519dacc85840745034ae3def62813ddf2700439b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3098e59f_4117c362",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-02-01T22:10:28Z",
       "side": 1,
       "message": "Can we get away with UNION ALL ot do you need truly distinct data between the two?",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 5
+      },
+      "revId": "519dacc85840745034ae3def62813ddf2700439b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22164357_c2d66eab",
+        "filename": "src/trace_processor/stdlib/android/binder.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-02-01T23:08:17Z",
+      "side": 1,
+      "message": "Done. Both sets must be unique already anyways since one is from binder_txns and the other from binder_replies",
+      "parentUuid": "3098e59f_4117c362",
       "range": {
         "startLine": 249,
         "startChar": 0,
@@ -164,6 +308,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "54c2810d_0e1b4c23",
+        "filename": "src/trace_processor/stdlib/android/binder.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-02-01T23:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5d1f49e_e5fcce74",
+      "range": {
+        "startLine": 279,
+        "startChar": 57,
+        "endLine": 280,
+        "endChar": 5
+      },
+      "revId": "519dacc85840745034ae3def62813ddf2700439b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "80236549_969765ee",
         "filename": "test/data/android_binder_metric_trace.atr.sha256",
         "patchSetId": 7
@@ -175,6 +343,30 @@
       "writtenOn": "2023-02-01T22:10:28Z",
       "side": 1,
       "message": "I hope this trace was collected on an AOSP device!",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 64
+      },
+      "revId": "519dacc85840745034ae3def62813ddf2700439b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "011ea263_0305c535",
+        "filename": "test/data/android_binder_metric_trace.atr.sha256",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-02-01T23:08:17Z",
+      "side": 1,
+      "message": "Yup",
+      "parentUuid": "80236549_969765ee",
       "range": {
         "startLine": 1,
         "startChar": 0,
