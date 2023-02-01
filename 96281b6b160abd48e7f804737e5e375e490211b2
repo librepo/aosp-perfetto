@@ -37,6 +37,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "baab862d_95a73e1a",
+        "filename": "python/tools/cpu_profile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-01T14:14:11Z",
+      "side": 1,
+      "message": "Didn\u0027t seem to work for me out of the box:\n```\n/ssd/perfetto [(HEAD detached at FETCH_HEAD)]\u003e tools/cpu_profile -n system_server\nConfigured profiling for these processes:\n\nsystem_server\n\nTraceback (most recent call last):\n  File \"/ssd/perfetto/tools/cpu_profile\", line 733, in \u003cmodule\u003e\n    sys.exit(main(sys.argv))\n  File \"/ssd/perfetto/tools/cpu_profile\", line 724, in main\n    record_trace(trace_config, profile_target)\n  File \"/ssd/perfetto/tools/cpu_profile\", line 562, in record_trace\n    tf.file.write(config)\nTypeError: a bytes-like object is required, not \u0027str\u0027\n```",
+      "range": {
+        "startLine": 299,
+        "startChar": 10,
+        "endLine": 299,
+        "endChar": 15
+      },
+      "revId": "96281b6b160abd48e7f804737e5e375e490211b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db254d27_78e9371b",
+        "filename": "python/tools/cpu_profile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-01T14:14:11Z",
+      "side": 1,
+      "message": "No general complaints, might want to make tools/heap_profile behave the same.\n\nAlso, can you please give an example of a quoting issue? Maybe we can use here-docs to do most of the same without having to create extra intermediate files.",
+      "range": {
+        "startLine": 307,
+        "startChar": 2,
+        "endLine": 307,
+        "endChar": 18
+      },
+      "revId": "96281b6b160abd48e7f804737e5e375e490211b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a951509_8827ed6f",
         "filename": "tools/cpu_profile",
         "patchSetId": 2
