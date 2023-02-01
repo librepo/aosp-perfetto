@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "033567a0_ecc6fbb0",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-02-01T12:09:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8a4d6b99_9092e3d3",
+      "range": {
+        "startLine": 371,
+        "startChar": 7,
+        "endLine": 372,
+        "endChar": 35
+      },
+      "revId": "e1be387045be3dddc6f806a27da49b6f909fb015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82ad1c1f_58bcc53a",
@@ -159,6 +183,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b714005c_562b0a4f",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-02-01T12:09:13Z",
+      "side": 1,
+      "message": "Now it makes more sense, thank you for the explanation!\n\nAs for tests, theoretically, tls_state_ is not destroyed between tests, so we never go into that \u0027if\u0027 with a memory fence. But in practice I don\u0027t see any warnings from tsan.\n\nI implemented your proposal, PTAL!",
+      "parentUuid": "a2802ce2_0788952b",
+      "range": {
+        "startLine": 374,
+        "startChar": 53,
+        "endLine": 374,
+        "endChar": 75
+      },
+      "revId": "e1be387045be3dddc6f806a27da49b6f909fb015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dc1f722_effe552f",
@@ -176,6 +224,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "630d9bb9_6c72a866",
+        "filename": "include/perfetto/tracing/internal/tracing_muxer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-02-01T12:09:13Z",
+      "side": 1,
+      "message": "Removed this code.",
+      "parentUuid": "7dc1f722_effe552f",
+      "revId": "e1be387045be3dddc6f806a27da49b6f909fb015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cc1e839_dd7c1a5d",
@@ -189,6 +255,30 @@
       "writtenOn": "2023-01-31T15:13:28Z",
       "side": 1,
       "message": "can we make this a const bool and initialize it in the TracingMuxer() constructor above?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 2
+      },
+      "revId": "e1be387045be3dddc6f806a27da49b6f909fb015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b4db1f_03331d52",
+        "filename": "include/perfetto/tracing/internal/tracing_muxer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-02-01T12:09:13Z",
+      "side": 1,
+      "message": "Removed this code.",
+      "parentUuid": "4cc1e839_dd7c1a5d",
       "range": {
         "startLine": 114,
         "startChar": 0,
