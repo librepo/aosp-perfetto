@@ -56,6 +56,30 @@
       },
       "revId": "96281b6b160abd48e7f804737e5e375e490211b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b7f61db_4121f6fd",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 2
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1961723
+      },
+      "writtenOn": "2023-02-01T12:35:40Z",
+      "side": 1,
+      "message": "Wouldn\u0027t such a comment be confusing to readers who don\u0027t have\nthe CL\u0027s context?\n\nThe rest of the code does not construct a command line for the shell, so\nthe reader would wonder where the quoting being referenced is.",
+      "parentUuid": "9a951509_8827ed6f",
+      "range": {
+        "startLine": 560,
+        "startChar": 2,
+        "endLine": 560,
+        "endChar": 37
+      },
+      "revId": "96281b6b160abd48e7f804737e5e375e490211b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
