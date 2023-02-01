@@ -33,6 +33,29 @@
       "message": "Ryan would be better placed to review cpu_profile stuff.",
       "revId": "96281b6b160abd48e7f804737e5e375e490211b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a951509_8827ed6f",
+        "filename": "tools/cpu_profile",
+        "patchSetId": 2
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-02-01T11:28:46Z",
+      "side": 1,
+      "message": "Nit. I suggest adding the rationale from the CL description to this comment.\n\n\"This avoids shell quoting issues if the profiling configuration specified contains single or double quotes.\"",
+      "range": {
+        "startLine": 560,
+        "startChar": 2,
+        "endLine": 560,
+        "endChar": 37
+      },
+      "revId": "96281b6b160abd48e7f804737e5e375e490211b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
