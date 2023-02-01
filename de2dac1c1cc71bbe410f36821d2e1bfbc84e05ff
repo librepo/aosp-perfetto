@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1b08273_97a6b18e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-01T10:11:58Z",
+      "side": 1,
+      "message": "Hi Hector, PTAL. The current version is rather short; the main reason is that I don\u0027t have that much to write in the first place. If you have any suggestions on what should be elaborated in the guide, please let me know.",
+      "revId": "de2dac1c1cc71bbe410f36821d2e1bfbc84e05ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
