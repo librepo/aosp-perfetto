@@ -37,12 +37,13 @@ TEST(DeferredTest, BindAndResolve) {
   Deferred<TestMessage> deferred;
   std::shared_ptr<int> num_callbacks(new int{0});
   deferred.Bind([num_callbacks](AsyncResult<TestMessage> msg) {
-    ASSERT_TRUE(msg.success());
-    ASSERT_TRUE(msg);
-    ASSERT_EQ(42, msg->num());
-    ASSERT_EQ(13, msg.fd());
-    ASSERT_EQ("foo", msg->str());
+    EXPECT_TRUE(msg.success());
+    EXPECT_TRUE(msg);
+    EXPECT_EQ(42, msg->num());
+    EXPECT_EQ(13, msg.fd());
+    EXPECT_EQ("foo", msg->str());
     (*num_callbacks)++;
+    return DeferredBase::CallbackResult::Handled();
   });
 
   AsyncResult<TestMessage> res = AsyncResult<TestMessage>::Create();
@@ -64,11 +65,12 @@ TEST(DeferredTest, BindAndFail) {
   Deferred<TestMessage> deferred;
   std::shared_ptr<int> num_callbacks(new int{0});
   deferred.Bind([num_callbacks](AsyncResult<TestMessage> msg) {
-    ASSERT_EQ(-1, msg.fd());
-    ASSERT_FALSE(msg.success());
-    ASSERT_FALSE(msg);
-    ASSERT_EQ(nullptr, msg.operator->());
+    EXPECT_EQ(-1, msg.fd());
+    EXPECT_FALSE(msg.success());
+    EXPECT_FALSE(msg);
+    EXPECT_EQ(nullptr, msg.operator->());
     (*num_callbacks)++;
+    return DeferredBase::CallbackResult::Handled();
   });
 
   AsyncResult<TestMessage> res = AsyncResult<TestMessage>::Create();
@@ -85,8 +87,9 @@ TEST(DeferredTest, AutoRejectIfOutOfScope) {
   {
     Deferred<TestMessage> deferred;
     deferred.Bind([num_callbacks](AsyncResult<TestMessage> msg) {
-      ASSERT_FALSE(msg.success());
+      EXPECT_FALSE(msg.success());
       (*num_callbacks)++;
+      return DeferredBase::CallbackResult::Handled();
     });
   }
   ASSERT_EQ(1, *num_callbacks);
@@ -98,8 +101,10 @@ TEST(DeferredTest, BindTwiceDoesNotHoldBindState) {
   // Use shared_ptr's use_count() to infer the bind state of the callback.
   std::shared_ptr<int> num_callbacks(new int{0});
   Deferred<TestMessage> deferred;
-  deferred.Bind(
-      [num_callbacks](AsyncResult<TestMessage>) { (*num_callbacks)++; });
+  deferred.Bind([num_callbacks](AsyncResult<TestMessage>) {
+    (*num_callbacks)++;
+    return DeferredBase::CallbackResult::Handled();
+  });
 
   // At this point both the shared_ptr above and the callback in |deferred| are
   // refcounting the bind state.
@@ -107,15 +112,18 @@ TEST(DeferredTest, BindTwiceDoesNotHoldBindState) {
 
   // Re-binding the callback should release the bind state, without invoking the
   // old callback.
-  deferred.Bind([](AsyncResult<TestMessage>) {});
+  deferred.Bind([](AsyncResult<TestMessage>) {
+    return DeferredBase::CallbackResult::Handled();
+  });
   ASSERT_EQ(1, num_callbacks.use_count());
   ASSERT_EQ(0, *num_callbacks);
 
   // Test that the new callback is invoked when re-bindings.
   deferred.Bind([num_callbacks](AsyncResult<TestMessage> msg) {
-    ASSERT_TRUE(msg.success());
-    ASSERT_EQ(4242, msg->num());
+    EXPECT_TRUE(msg.success());
+    EXPECT_EQ(4242, msg->num());
     (*num_callbacks)++;
+    return DeferredBase::CallbackResult::Handled();
   });
   AsyncResult<TestMessage> res = AsyncResult<TestMessage>::Create();
   res->set_num(4242);
@@ -127,14 +135,15 @@ TEST(DeferredTest, BindTwiceDoesNotHoldBindState) {
 TEST(DeferredTest, MoveOperators) {
   Deferred<TestMessage> deferred;
   std::shared_ptr<int> num_callbacks(new int{0});
-  std::function<void(AsyncResult<TestMessage>)> callback =
-      [num_callbacks](AsyncResult<TestMessage> msg) {
-        ASSERT_TRUE(msg.success());
-        ASSERT_GE(msg->num(), 42);
-        ASSERT_LE(msg->num(), 43);
-        ASSERT_EQ(msg->num() * 10, msg.fd());
-        ASSERT_EQ(std::to_string(msg->num()), msg->str());
+  std::function<DeferredBase::CallbackResult(AsyncResult<TestMessage>)>
+      callback = [num_callbacks](AsyncResult<TestMessage> msg) {
+        EXPECT_TRUE(msg.success());
+        EXPECT_GE(msg->num(), 42);
+        EXPECT_LE(msg->num(), 43);
+        EXPECT_EQ(msg->num() * 10, msg.fd());
+        EXPECT_EQ(std::to_string(msg->num()), msg->str());
         (*num_callbacks)++;
+        return DeferredBase::CallbackResult::Handled();
       };
   deferred.Bind(callback);
 
@@ -169,8 +178,9 @@ TEST(DeferredTest, MoveOperators) {
   // Finally re-bind |deferred|, move it to a new scoped Deferred and verify
   // that the moved-into object still auto-nacks the callback.
   deferred.Bind([num_callbacks](AsyncResult<TestMessage> msg) {
-    ASSERT_FALSE(msg.success());
+    EXPECT_FALSE(msg.success());
     (*num_callbacks)++;
+    return DeferredBase::CallbackResult::Handled();
   });
   { Deferred<TestMessage> scoped_deferred(std::move(deferred)); }
   ASSERT_EQ(3, *num_callbacks);
@@ -183,14 +193,15 @@ TEST(DeferredTest, MoveOperators) {
 TEST(DeferredTest, StreamingReply) {
   Deferred<TestMessage> deferred;
   std::shared_ptr<int> num_callbacks(new int{0});
-  std::function<void(AsyncResult<TestMessage>)> callback =
-      [num_callbacks](AsyncResult<TestMessage> msg) {
-        ASSERT_TRUE(msg.success());
-        ASSERT_EQ(*num_callbacks == 0 ? 13 : -1, msg.fd());
-        ASSERT_EQ(*num_callbacks, msg->num());
-        ASSERT_EQ(std::to_string(*num_callbacks), msg->str());
-        ASSERT_EQ(msg->num() < 3, msg.has_more());
+  std::function<DeferredBase::CallbackResult(AsyncResult<TestMessage>)>
+      callback = [num_callbacks](AsyncResult<TestMessage> msg) {
+        EXPECT_TRUE(msg.success());
+        EXPECT_EQ(*num_callbacks == 0 ? 13 : -1, msg.fd());
+        EXPECT_EQ(*num_callbacks, msg->num());
+        EXPECT_EQ(std::to_string(*num_callbacks), msg->str());
+        EXPECT_EQ(msg->num() < 3, msg.has_more());
         (*num_callbacks)++;
+        return DeferredBase::CallbackResult::Handled();
       };
   deferred.Bind(callback);
 
@@ -226,9 +237,10 @@ TEST(DeferredTest, StreamingReplyIsRejectedOutOfScope) {
   {
     Deferred<TestMessage> deferred;
     deferred.Bind([num_callbacks](AsyncResult<TestMessage> msg) {
-      ASSERT_EQ((*num_callbacks) < 3, msg.success());
-      ASSERT_EQ(msg.success(), msg.has_more());
+      EXPECT_EQ((*num_callbacks) < 3, msg.success());
+      EXPECT_EQ(msg.success(), msg.has_more());
       (*num_callbacks)++;
+      return DeferredBase::CallbackResult::Handled();
     });
 
     for (int i = 0; i < 3; i++) {
@@ -253,11 +265,12 @@ TEST(DeferredTest, MoveAsBase) {
   Deferred<TestMessage> deferred;
   std::shared_ptr<int> num_callbacks(new int{0});
   deferred.Bind([num_callbacks](AsyncResult<TestMessage> msg) {
-    ASSERT_TRUE(msg.success());
-    ASSERT_EQ(13, msg.fd());
-    ASSERT_EQ(42, msg->num());
-    ASSERT_EQ("foo", msg->str());
+    EXPECT_TRUE(msg.success());
+    EXPECT_EQ(13, msg.fd());
+    EXPECT_EQ(42, msg->num());
+    EXPECT_EQ("foo", msg->str());
     (*num_callbacks)++;
+    return DeferredBase::CallbackResult::Handled();
   });
 
   DeferredBase deferred_base(std::move(deferred));
