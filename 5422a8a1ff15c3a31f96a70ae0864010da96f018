@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb02b09_5cdd4c4a",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-01T14:17:13Z",
+      "side": 1,
+      "message": "nit: already included.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 30
+      },
+      "revId": "5422a8a1ff15c3a31f96a70ae0864010da96f018",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
