@@ -129,6 +129,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb4b4d4b_28d1d151",
+        "filename": "python/tools/cpu_profile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-01T16:02:34Z",
+      "side": 1,
+      "message": "Let\u0027s go with temp files since they have fewer escaping gotchas.\n\nThere are potential edge cases with on-device path permissions, but I think it\u0027ll be fine on anything Android R and above (which the script already checks for).",
+      "parentUuid": "cac1f2ff_8bfed021",
+      "range": {
+        "startLine": 307,
+        "startChar": 2,
+        "endLine": 307,
+        "endChar": 18
+      },
+      "revId": "96281b6b160abd48e7f804737e5e375e490211b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a951509_8827ed6f",
