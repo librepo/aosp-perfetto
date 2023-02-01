@@ -20,10 +20,10 @@ assert(enable_perfetto_trace_processor)
 
 source_set("sorter") {
   sources = [
+    "tokenized_object_store.cc",
+    "tokenized_object_store.h",
     "trace_sorter.cc",
     "trace_sorter.h",
-    "trace_sorter_internal.h",
-    "trace_sorter_queue.h",
   ]
   deps = [
     "../../../gn:default_deps",
@@ -35,13 +35,14 @@ source_set("sorter") {
     "../importers/systrace:systrace_line",
     "../storage",
     "../types",
+    "../util:bump_allocator",
   ]
 }
 
 perfetto_unittest_source_set("unittests") {
   testonly = true
   sources = [
-    "trace_sorter_queue_unittest.cc",
+    "tokenized_object_store_unittest.cc",
     "trace_sorter_unittest.cc",
   ]
   deps = [

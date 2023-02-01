@@ -65,7 +65,7 @@ def run_tp_until_ingestion(args, env):
 
 def heap_profile_run(args, dump_at_max: bool):
   profile_args = [
-      os.path.join(ROOT_DIR, 'tools', 'heap_profile'), '-i', '1', '-n',
+      os.path.join(ROOT_DIR, 'tools', 'heap_profile'), '--block-client', '-n',
       'trace_processor_shell', '--print-config'
   ]
   if dump_at_max:

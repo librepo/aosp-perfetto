@@ -208,7 +208,7 @@ void FtraceTokenizer::TokenizeFtraceCompactSchedSwitch(
     PERFETTO_DCHECK(*comm_it < string_table.size());
     event.next_comm = string_table[*comm_it];
 
-    event.prev_state = *pstate_it;
+    event.prev_state = static_cast<uint16_t>(*pstate_it);
     event.next_pid = *npid_it;
     event.next_prio = *nprio_it;
 
