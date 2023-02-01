@@ -30,28 +30,13 @@
 #include "src/trace_processor/importers/common/trace_parser.h"
 #include "src/trace_processor/importers/fuchsia/fuchsia_record.h"
 #include "src/trace_processor/importers/systrace/systrace_line.h"
-#include "src/trace_processor/sorter/trace_sorter_queue.h"
+#include "src/trace_processor/sorter/sorter_common.h"
+#include "src/trace_processor/sorter/tokenized_object_store.h"
 #include "src/trace_processor/types/trace_processor_context.h"
+#include "src/trace_processor/util/bump_allocator.h"
 
 namespace perfetto {
 namespace trace_processor {
-
-enum class EventType : uint8_t {
-  kFtraceEvent,
-  kTracePacket,
-  kInlineSchedSwitch,
-  kInlineSchedWaking,
-  kJsonValue,
-  kFuchsiaRecord,
-  kTrackEvent,
-  kSystraceLine,
-  kInvalid,
-  kSize = kInvalid,
-};
-
-namespace trace_sorter_internal {
-class VariadicQueue;
-}  // namespace trace_sorter_internal
 
 // This class takes care of sorting events parsed from the trace stream in
 // arbitrary order and pushing them to the next pipeline stages (parsing) in
@@ -100,9 +85,6 @@ class VariadicQueue;
 // within the first partition where sorting should start, and sort all events
 // from there to the end.
 class TraceSorter {
- private:
-  using VariadicQueue = trace_sorter_internal::VariadicQueue;
-
  public:
   enum class SortingMode {
     kDefault,
@@ -116,46 +98,49 @@ class TraceSorter {
 
   inline void PushTracePacket(int64_t timestamp,
                               RefPtr<PacketSequenceStateGeneration> state,
-                              TraceBlobView event) {
-    uint32_t offset = variadic_queue_.Append(
-        TracePacketData{std::move(event), std::move(state)});
-    AppendNonFtraceEvent(timestamp, offset, EventType::kTracePacket);
+                              TraceBlobView tbv) {
+    TimestampedEvent& event = AppendNonFtraceEvent(timestamp);
+    object_store_.Append(event, TimestampedEvent::Type::kTracePacket,
+                         TracePacketData{std::move(tbv), std::move(state)});
   }
 
   inline void PushJsonValue(int64_t timestamp, std::string json_value) {
-    uint32_t offset = variadic_queue_.Append(std::move(json_value));
-    AppendNonFtraceEvent(timestamp, offset, EventType::kJsonValue);
+    TimestampedEvent& event = AppendNonFtraceEvent(timestamp);
+    object_store_.Append(event, TimestampedEvent::Type::kJsonValue,
+                         std::move(json_value));
   }
 
   inline void PushFuchsiaRecord(int64_t timestamp,
                                 FuchsiaRecord fuchsia_record) {
-    uint32_t offset = variadic_queue_.Append(std::move(fuchsia_record));
-    AppendNonFtraceEvent(timestamp, offset, EventType::kFuchsiaRecord);
+    TimestampedEvent& event = AppendNonFtraceEvent(timestamp);
+    object_store_.Append(event, TimestampedEvent::Type::kFuchsiaRecord,
+                         std::move(fuchsia_record));
   }
 
   inline void PushSystraceLine(SystraceLine systrace_line) {
-    auto ts = systrace_line.ts;
-    auto offset = variadic_queue_.Append(std::move(systrace_line));
-    AppendNonFtraceEvent(ts, offset, EventType::kSystraceLine);
+    TimestampedEvent& event = AppendNonFtraceEvent(systrace_line.ts);
+    object_store_.Append(event, TimestampedEvent::Type::kSystraceLine,
+                         std::move(systrace_line));
   }
 
   inline void PushTrackEventPacket(int64_t timestamp,
                                    TrackEventData track_event) {
-    uint32_t offset = variadic_queue_.Append(std::move(track_event));
-    AppendNonFtraceEvent(timestamp, offset, EventType::kTrackEvent);
+    TimestampedEvent& event = AppendNonFtraceEvent(timestamp);
+    object_store_.Append(event, TimestampedEvent::Type::kTrackEvent,
+                         std::move(track_event));
   }
 
   inline void PushFtraceEvent(uint32_t cpu,
                               int64_t timestamp,
-                              TraceBlobView event,
+                              TraceBlobView tbv,
                               RefPtr<PacketSequenceStateGeneration> state) {
     auto* queue = GetQueue(cpu + 1);
-    uint32_t offset = variadic_queue_.Append(
-        TracePacketData{std::move(event), std::move(state)});
-    queue->Append(TimestampedDescriptor{
-        timestamp, Descriptor(offset, EventType::kFtraceEvent)});
+    TimestampedEvent& event = queue->Append(timestamp);
     UpdateAppendMaxTs(queue);
+    object_store_.Append(event, TimestampedEvent::Type::kFtraceEvent,
+                         TracePacketData{std::move(tbv), std::move(state)});
   }
+
   inline void PushInlineFtraceEvent(uint32_t cpu,
                                     int64_t timestamp,
                                     InlineSchedSwitch inline_sched_switch) {
@@ -167,28 +152,28 @@ class TraceSorter {
     // merge-sort fashion
     // // instead.
     auto* queue = GetQueue(cpu + 1);
-    uint32_t offset = variadic_queue_.Append(inline_sched_switch);
-    queue->Append(TimestampedDescriptor{
-        timestamp, Descriptor(offset, EventType::kInlineSchedSwitch)});
+    TimestampedEvent& event = queue->Append(timestamp);
     UpdateAppendMaxTs(queue);
+    object_store_.Append(event, TimestampedEvent::Type::kInlineSchedSwitch,
+                         std::move(inline_sched_switch));
   }
+
   inline void PushInlineFtraceEvent(uint32_t cpu,
                                     int64_t timestamp,
                                     InlineSchedWaking inline_sched_waking) {
     auto* queue = GetQueue(cpu + 1);
-
-    uint32_t offset = variadic_queue_.Append(inline_sched_waking);
-    queue->Append(TimestampedDescriptor{
-        timestamp, Descriptor(offset, EventType::kInlineSchedWaking)});
+    TimestampedEvent& event = queue->Append(timestamp);
     UpdateAppendMaxTs(queue);
+    object_store_.Append(event, TimestampedEvent::Type::kInlineSchedWaking,
+                         std::move(inline_sched_waking));
   }
 
   void ExtractEventsForced() {
-    uint32_t cur_mem_block_offset = variadic_queue_.NextOffset();
-    SortAndExtractEventsUntilPacket(cur_mem_block_offset);
+    uint32_t end_id = object_store_.PastEndSerializedId();
+    SortAndExtractEventsUntilAllocId(end_id);
     queues_.clear();
 
-    offset_for_extraction_ = cur_mem_block_offset;
+    alloc_id_for_extraction_ = end_id;
     flushes_since_extraction_ = 0;
   }
 
@@ -200,76 +185,20 @@ class TraceSorter {
       return;
     }
 
-    SortAndExtractEventsUntilPacket(offset_for_extraction_);
-    offset_for_extraction_ = variadic_queue_.NextOffset();
+    SortAndExtractEventsUntilAllocId(alloc_id_for_extraction_);
+    alloc_id_for_extraction_ = object_store_.PastEndSerializedId();
     flushes_since_extraction_ = 0;
   }
 
   int64_t max_timestamp() const { return append_max_ts_; }
 
  private:
-  // Stores offset and type of metadata.
-  struct Descriptor {
-   public:
-    static constexpr uint8_t kTypeBits = 4;
-    static constexpr uint64_t kTypeMask = (1 << kTypeBits) - 1;
-    static constexpr uint64_t kOffsetShift = kTypeBits;
-    static constexpr uint64_t kMaxType = kTypeMask;
-
-    static_assert(static_cast<uint8_t>(EventType::kSize) <= kTypeMask,
-                  "Too many bits for type");
-
-    Descriptor(uint32_t offset, EventType type)
-        : packed_value_((static_cast<uint64_t>(offset) << kOffsetShift) |
-                        static_cast<uint64_t>(type)) {}
-
-    uint32_t offset() const {
-      return static_cast<uint32_t>(packed_value_ >> kOffsetShift);
-    }
-
-    EventType type() const {
-      return static_cast<EventType>(packed_value_ & kTypeMask);
-    }
-
-   private:
-    uint64_t packed_value_ = 0;
-  };
-
-  struct TimestampedDescriptor {
-    int64_t ts;
-    Descriptor descriptor;
-
-    // For std::lower_bound().
-    static inline bool Compare(const TimestampedDescriptor& x, int64_t ts) {
-      return x.ts < ts;
-    }
-
-    // For std::sort().
-    inline bool operator<(const TimestampedDescriptor& desc) const {
-      return ts < desc.ts ||
-             (ts == desc.ts && descriptor.offset() < desc.descriptor.offset());
-    }
-
-    // For std::sort(). Without this the compiler will fall back on invoking
-    // move operators on temporary objects.
-    friend void swap(TimestampedDescriptor& a, TimestampedDescriptor& b) {
-      // TimestampedDescriptor is 16 bytes + trivially swappable so it can be
-      // done without doing any moving.
-      using AS =
-          typename std::aligned_storage<sizeof(TimestampedDescriptor),
-                                        alignof(TimestampedDescriptor)>::type;
-      using std::swap;
-      swap(reinterpret_cast<AS&>(a), reinterpret_cast<AS&>(b));
-    }
-  };
-
-  static_assert(sizeof(TimestampedDescriptor) == 16,
-                "TimestampeDescriptor cannot grow beyond 16 bytes");
-
   struct Queue {
-    inline void Append(TimestampedDescriptor ts_desc) {
-      auto ts = ts_desc.ts;
-      events_.emplace_back(std::move(ts_desc));
+    inline TimestampedEvent& Append(int64_t ts) {
+      events_.emplace_back();
+      TimestampedEvent& event = events_.back();
+      event.ts = ts;
+
       min_ts_ = std::min(min_ts_, ts);
 
       // Events are often seen in order.
@@ -291,19 +220,20 @@ class TraceSorter {
       }
 
       PERFETTO_DCHECK(min_ts_ <= max_ts_);
+      return event;
     }
 
     bool needs_sorting() const { return sort_start_idx_ != 0; }
     void Sort();
 
-    base::CircularQueue<TimestampedDescriptor> events_;
+    base::CircularQueue<TimestampedEvent> events_;
     int64_t min_ts_ = std::numeric_limits<int64_t>::max();
     int64_t max_ts_ = 0;
     size_t sort_start_idx_ = 0;
     int64_t sort_min_ts_ = std::numeric_limits<int64_t>::max();
   };
 
-  void SortAndExtractEventsUntilPacket(uint64_t limit_packet_idx);
+  void SortAndExtractEventsUntilAllocId(uint32_t alloc_id);
 
   inline Queue* GetQueue(size_t index) {
     if (PERFETTO_UNLIKELY(index >= queues_.size()))
@@ -311,49 +241,40 @@ class TraceSorter {
     return &queues_[index];
   }
 
-  inline void AppendNonFtraceEvent(int64_t ts,
-                                   uint32_t offset,
-                                   EventType type) {
+  inline TimestampedEvent& AppendNonFtraceEvent(int64_t ts) {
     Queue* queue = GetQueue(0);
-    queue->Append(TimestampedDescriptor{ts, Descriptor{offset, type}});
+    TimestampedEvent& event = queue->Append(ts);
     UpdateAppendMaxTs(queue);
+    return event;
   }
 
   inline void UpdateAppendMaxTs(Queue* queue) {
     append_max_ts_ = std::max(append_max_ts_, queue->max_ts_);
   }
 
-  void ParseTracePacket(const TimestampedDescriptor& ts_desc);
-  void ParseFtracePacket(uint32_t cpu, const TimestampedDescriptor& ts_desc);
+  void ParseTracePacket(const TimestampedEvent&);
+  void ParseFtracePacket(uint32_t cpu, const TimestampedEvent&);
 
-  template <typename T>
-  T EvictTypedVariadic(const TimestampedDescriptor& ts_desc) {
-    return variadic_queue_.Evict<T>(ts_desc.descriptor.offset());
-  }
+  void MaybeExtractEvent(size_t queue_idx, const TimestampedEvent&);
 
-  void EvictVariadic(const TimestampedDescriptor& ts_desc);
-
-  void MaybePushAndEvictEvent(size_t queue_idx,
-                              const TimestampedDescriptor& ts_desc)
-      PERFETTO_ALWAYS_INLINE;
-
-  TraceProcessorContext* context_;
+  TraceProcessorContext* context_ = nullptr;
   std::unique_ptr<TraceParser> parser_;
 
   // Whether we should ignore incremental extraction and just wait for
   // forced extractionn at the end of the trace.
   SortingMode sorting_mode_ = SortingMode::kDefault;
 
-  // The packet offset until which events should be extracted. Set based
-  // on the packet offset in |OnReadBuffer|.
-  uint32_t offset_for_extraction_ = 0;
+  // Storage for tokenized objects while the corresponding events are being
+  // sorted.
+  TokenizedObjectStore object_store_;
+
+  // The AllocId until which events should be extracted. Set based
+  // on the AllocId in |OnReadBuffer|.
+  uint32_t alloc_id_for_extraction_ = 0;
 
   // The number of flushes which have happened since the last incremental
   // extraction.
   uint32_t flushes_since_extraction_ = 0;
-
-  // Stores the metadata for each event type in a memory efficient manner.
-  VariadicQueue variadic_queue_;
 
   // queues_[0] is the general (non-ftrace) queue.
   // queues_[1] is the ftrace queue for CPU(0).
