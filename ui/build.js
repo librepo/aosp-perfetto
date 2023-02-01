@@ -254,10 +254,13 @@ async function main() {
   // We should enter the loop only in watch mode, where tsc and rollup are
   // asynchronous because they run in watch mode.
   const tStart = Date.now();
-  while (!isDistComplete()) {
-    const secs = Math.ceil((Date.now() - tStart) / 1000);
-    process.stdout.write(`\t\tWaiting for first build to complete... ${secs} s\r`);
-    await new Promise((r) => setTimeout(r, 500));
+  if (clean) {
+    while (!isDistComplete()) {
+      const secs = Math.ceil((Date.now() - tStart) / 1000);
+      process.stdout.write(
+          `\t\tWaiting for first build to complete... ${secs} s\r`);
+      await new Promise((r) => setTimeout(r, 500));
+    }
   }
   if (cfg.watch) console.log('\nFirst build completed!');
 
