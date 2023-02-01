@@ -77,6 +77,7 @@
     * [Releasing the SDK](contributing/sdk-releasing.md)
     * [Chrome branches](contributing/chrome-branches.md)
     * [UI development](contributing/ui-development.md)
+    * [Sass styleguide](contributing/sass-styleguide.md)
     * [Press](contributing/perfetto-in-the-press.md)
 
 * [Design documents](#)
