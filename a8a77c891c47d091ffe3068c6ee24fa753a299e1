@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3081618_d9c858d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-01T16:39:16Z",
+      "side": 1,
+      "message": "Thanks! had a question",
+      "revId": "a8a77c891c47d091ffe3068c6ee24fa753a299e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28b23201_429d3254",
+        "filename": "ui/build.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-01T16:39:16Z",
+      "side": 1,
+      "message": "nit: `tStart` could be in the `if` I think",
+      "revId": "a8a77c891c47d091ffe3068c6ee24fa753a299e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df721e3b_37843e37",
+        "filename": "ui/build.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-01T16:39:16Z",
+      "side": 1,
+      "message": "I think `clean` is precisely `!args.no_build` so if we do this it is probably clearer to add this block to the `if` above.\n\nMore generally I think I must be missing something.\n\nAssuming you pass `--no-build` it seems like there are two cases, either:\n\n1. Someone has done a build in the past, in this case `isDistComplete() \u003d\u003d\u003d true` so we don\u0027t get stuck in the loop.\n2. Nobody has done a build, in this case `isDistComplete() \u003d\u003d\u003d false`.\n\nIn case 2 I guess you can either a) exit with a relevant error message or b) do the build after all (although `--no-build` would be the wrong name then).\n\nEither way it seems like you don\u0027t want to skip this entirely.",
+      "range": {
+        "startLine": 257,
+        "startChar": 11,
+        "endLine": 257,
+        "endChar": 12
+      },
+      "revId": "a8a77c891c47d091ffe3068c6ee24fa753a299e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
