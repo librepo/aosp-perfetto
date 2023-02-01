@@ -33,6 +33,41 @@
       "message": "Perfetto\u0027s CI is at ci.perfetto.dev (Presubmit-Ready kicks it off), but it doesn\u0027t run iOS.\n\nI think it\u0027s fine, but Eric should have more context here.",
       "revId": "f9c47a34a93ef13c120e1f21c085081ffe840165",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee75b462_fe2ca129",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-01T09:36:18Z",
+      "side": 1,
+      "message": "You can try this: https://perfetto.dev/docs/contributing/testing#chromium\n\nto run this against Chrome CIs, which should include iOS bots. I\u0027d encourage trying this before landing the change, to avoid us having to revert it if it does break things. I assume you tested locally, too?",
+      "parentUuid": "104f8cb3_74533a1e",
+      "revId": "f9c47a34a93ef13c120e1f21c085081ffe840165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bc10d41_ef283e83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-01T09:36:18Z",
+      "side": 1,
+      "message": "lgtm % comment 😊",
+      "revId": "f9c47a34a93ef13c120e1f21c085081ffe840165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
