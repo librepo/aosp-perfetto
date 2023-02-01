@@ -64,6 +64,8 @@ source_set("host") {
   sources = [
     "host_impl.cc",
     "host_impl.h",
+    "host_transport_unix_impl.cc",
+    "host_transport_unix_impl.h",
   ]
   visibility = _ipc_visibility
 }

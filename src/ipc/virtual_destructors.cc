@@ -16,6 +16,7 @@
 
 #include "perfetto/ext/ipc/client.h"
 #include "perfetto/ext/ipc/host.h"
+#include "perfetto/ext/ipc/host_transport.h"
 #include "perfetto/ext/ipc/service.h"
 #include "perfetto/ext/ipc/service_proxy.h"
 
@@ -29,6 +30,8 @@ namespace ipc {
 
 Client::~Client() = default;
 Host::~Host() = default;
+HostTransport::~HostTransport() = default;
+HostTransport::EventListener::~EventListener() = default;
 Service::~Service() = default;
 ServiceProxy::EventListener::~EventListener() = default;
 

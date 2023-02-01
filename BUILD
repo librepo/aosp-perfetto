@@ -454,6 +454,7 @@ perfetto_filegroup(
         "include/perfetto/ext/ipc/codegen_helpers.h",
         "include/perfetto/ext/ipc/deferred.h",
         "include/perfetto/ext/ipc/host.h",
+        "include/perfetto/ext/ipc/host_transport.h",
         "include/perfetto/ext/ipc/service.h",
         "include/perfetto/ext/ipc/service_descriptor.h",
         "include/perfetto/ext/ipc/service_proxy.h",
@@ -860,6 +861,8 @@ perfetto_filegroup(
     srcs = [
         "src/ipc/host_impl.cc",
         "src/ipc/host_impl.h",
+        "src/ipc/host_transport_unix_impl.cc",
+        "src/ipc/host_transport_unix_impl.h",
     ],
 )
 
