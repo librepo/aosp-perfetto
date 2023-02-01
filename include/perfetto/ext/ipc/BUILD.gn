@@ -25,6 +25,7 @@ source_set("ipc") {
     "codegen_helpers.h",
     "deferred.h",
     "host.h",
+    "host_transport.h",
     "service.h",
     "service_descriptor.h",
     "service_proxy.h",
