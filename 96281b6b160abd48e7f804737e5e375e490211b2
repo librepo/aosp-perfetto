@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ae34f0_86802827",
+        "filename": "python/tools/cpu_profile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1961723
+      },
+      "writtenOn": "2023-02-01T15:43:16Z",
+      "side": 1,
+      "message": "Apologies, I had a local change that I missed uploading.  Should be fixed now.",
+      "parentUuid": "baab862d_95a73e1a",
+      "range": {
+        "startLine": 299,
+        "startChar": 10,
+        "endLine": 299,
+        "endChar": 15
+      },
+      "revId": "96281b6b160abd48e7f804737e5e375e490211b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db254d27_78e9371b",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-02-01T14:14:11Z",
       "side": 1,
       "message": "No general complaints, might want to make tools/heap_profile behave the same.\n\nAlso, can you please give an example of a quoting issue? Maybe we can use here-docs to do most of the same without having to create extra intermediate files.",
+      "range": {
+        "startLine": 307,
+        "startChar": 2,
+        "endLine": 307,
+        "endChar": 18
+      },
+      "revId": "96281b6b160abd48e7f804737e5e375e490211b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cac1f2ff_8bfed021",
+        "filename": "python/tools/cpu_profile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1961723
+      },
+      "writtenOn": "2023-02-01T15:43:16Z",
+      "side": 1,
+      "message": "Any config with string-valued fields - here\u0027s a fragment from one of our config files.\n\n```\ndata_sources: {\n    config {\n        name: \"org.chromium.trace_event\"\n        chrome_config {\n            trace_config: \"{\\\"record_mode\\\":\\\"record-until-full\\\",\\\"included_categories\\\":[\\\"toplevel\\\",\\\"toplevel.flow\\\",\\\"sequence_manager\\\",\\\"disabled-by-default-toplevel.flow\\\",\\\"disabled-by-default-ipc.flow\\\",\\\"mojom\\\",\\\"v8\\\"],\\\"excluded_categories\\\":[\\\"*\\\"],\\\"memory_dump_config\\\":{}}\"\n            privacy_filtering_enabled: false\n            client_priority: USER_INITIATED\n        }\n    }\n}\n```\n\nHere-docs could work, but could also fail if the input text happened\nto have the Here-doc token in exactly the right place.\n\nI used a file to side-step the issue (we are already using temporary\nfiles anyway), but let me know if you have a strong preference for using\na Here-doc.\n\nI can take up heap_profile in a follow on CL.",
+      "parentUuid": "db254d27_78e9371b",
       "range": {
         "startLine": 307,
         "startChar": 2,
