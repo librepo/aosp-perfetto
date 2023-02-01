@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c923cbc2_67067d92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-01T09:14:21Z",
+      "side": 1,
+      "message": "Some nits, but otherwise LGTM :)",
+      "revId": "96eabfb51f6ec3e6a0ed67c1ac72a352a206592e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d114ce8_74b056fd",
+        "filename": "src/trace_processor/metrics/sql/android/adservices.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-01T09:14:21Z",
+      "side": 1,
+      "message": "This view also has to be dropped before. Basically, everything that is not a content of trace_processor/stdlib might be run twice and the script should not break then.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "96eabfb51f6ec3e6a0ed67c1ac72a352a206592e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57168fab_4befe58d",
+        "filename": "test/trace_processor/diff_tests/android/tests_adservices.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-01T09:14:21Z",
+      "side": 1,
+      "message": "About adding a new file: this is a good idea in general, but this is discouraged if you think there will not be any more tests in the future. If testing AndroidAdsercvices is a one off, it would be better to add it to android/tests.py.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "96eabfb51f6ec3e6a0ed67c1ac72a352a206592e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85d4587_dcf2964c",
+        "filename": "test/trace_processor/diff_tests/android/tests_adservices.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-01T09:14:21Z",
+      "side": 1,
+      "message": "Remove whitespace",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "96eabfb51f6ec3e6a0ed67c1ac72a352a206592e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e42a4f8_be2d41f6",
+        "filename": "test/trace_processor/diff_tests/include_index.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-01T09:14:21Z",
+      "side": 1,
+      "message": "Could you keep alphabetical order?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 77
+      },
+      "revId": "96eabfb51f6ec3e6a0ed67c1ac72a352a206592e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
