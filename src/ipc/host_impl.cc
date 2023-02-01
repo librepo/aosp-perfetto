@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2017 The Android Open Source Project
+ * Copyright (C) 2023 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,15 +18,22 @@
 
 #include <algorithm>
 #include <cinttypes>
+#include <functional>
+#include <memory>
 #include <utility>
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/task_runner.h"
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/crash_keys.h"
+#include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/utils.h"
+#include "perfetto/ext/ipc/basic_types.h"
+#include "perfetto/ext/ipc/client_info.h"
+#include "perfetto/ext/ipc/host_transport.h"
 #include "perfetto/ext/ipc/service.h"
 #include "perfetto/ext/ipc/service_descriptor.h"
+#include "src/ipc/host_transport_unix_impl.h"
 
 #include "protos/perfetto/ipc/wire_protocol.gen.h"
 
@@ -35,84 +42,48 @@
 namespace perfetto {
 namespace ipc {
 
-namespace {
-
-constexpr base::SockFamily kHostSockFamily =
-    kUseTCPSocket ? base::SockFamily::kInet : base::SockFamily::kUnix;
-
-base::CrashKey g_crash_key_uid("ipc_uid");
-
-uid_t GetPosixPeerUid(base::UnixSocket* sock) {
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) || \
-    PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
-  base::ignore_result(sock);
-  // Unsupported. Must be != kInvalidUid or the PacketValidator will fail.
-  return 0;
-#else
-  return sock->peer_uid_posix();
-#endif
-}
-
-pid_t GetLinuxPeerPid(base::UnixSocket* sock) {
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
-    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
-  return sock->peer_pid_linux();
-#else
-  base::ignore_result(sock);
-  return base::kInvalidPid;  // Unsupported.
-#endif
-}
-
-}  // namespace
-
 // static
 std::unique_ptr<Host> Host::CreateInstance(const char* socket_name,
                                            base::TaskRunner* task_runner) {
-  std::unique_ptr<HostImpl> host(new HostImpl(socket_name, task_runner));
-  if (!host->sock() || !host->sock()->is_listening())
+  std::unique_ptr<HostImpl> host(new HostImpl());
+  std::unique_ptr<HostTransportUnixImpl> transport(
+      new HostTransportUnixImpl(socket_name, task_runner, host.get()));
+  if (!transport->sock() || !transport->sock()->is_listening())
     return nullptr;
-  return std::unique_ptr<Host>(std::move(host));
+  host->set_transport(std::move(transport));
+  return host;
 }
 
 // static
 std::unique_ptr<Host> Host::CreateInstance(base::ScopedSocketHandle socket_fd,
                                            base::TaskRunner* task_runner) {
-  std::unique_ptr<HostImpl> host(
-      new HostImpl(std::move(socket_fd), task_runner));
-  if (!host->sock() || !host->sock()->is_listening())
+  std::unique_ptr<HostImpl> host(new HostImpl());
+  std::unique_ptr<HostTransportUnixImpl> transport(
+      new HostTransportUnixImpl(std::move(socket_fd), task_runner, host.get()));
+  if (!transport->sock() || !transport->sock()->is_listening())
     return nullptr;
-  return std::unique_ptr<Host>(std::move(host));
+  host->set_transport(std::move(transport));
+  return host;
 }
 
 // static
 std::unique_ptr<Host> Host::CreateInstance_Fuchsia(
     base::TaskRunner* task_runner) {
-  return std::unique_ptr<HostImpl>(new HostImpl(task_runner));
+  std::unique_ptr<HostImpl> host(new HostImpl());
+  std::unique_ptr<HostTransportUnixImpl> transport(
+      new HostTransportUnixImpl(task_runner, host.get()));
+  HostTransportUnixImpl* transport_ptr = transport.get();
+  host->set_adopt_socket_fuchsia_fn(
+      [transport_ptr](base::ScopedSocketHandle fd,
+                      std::function<bool(int)> cb) {
+        return transport_ptr->AdoptConnectedSocket_Fuchsia(std::move(fd),
+                                                           std::move(cb));
+      });
+  host->set_transport(std::move(transport));
+  return host;
 }
 
-HostImpl::HostImpl(base::ScopedSocketHandle socket_fd,
-                   base::TaskRunner* task_runner)
-    : task_runner_(task_runner), weak_ptr_factory_(this) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  sock_ = base::UnixSocket::Listen(std::move(socket_fd), this, task_runner_,
-                                   kHostSockFamily, base::SockType::kStream);
-}
-
-HostImpl::HostImpl(const char* socket_name, base::TaskRunner* task_runner)
-    : task_runner_(task_runner), weak_ptr_factory_(this) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  sock_ = base::UnixSocket::Listen(socket_name, this, task_runner_,
-                                   kHostSockFamily, base::SockType::kStream);
-  if (!sock_) {
-    PERFETTO_PLOG("Failed to create %s", socket_name);
-  }
-}
-
-HostImpl::HostImpl(base::TaskRunner* task_runner)
-    : task_runner_(task_runner), weak_ptr_factory_(this) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-}
-
+HostImpl::HostImpl() : weak_ptr_factory_(this) {}
 HostImpl::~HostImpl() = default;
 
 bool HostImpl::ExposeService(std::unique_ptr<Service> service) {
@@ -131,83 +102,34 @@ bool HostImpl::ExposeService(std::unique_ptr<Service> service) {
 void HostImpl::AdoptConnectedSocket_Fuchsia(
     base::ScopedSocketHandle connected_socket,
     std::function<bool(int)> send_fd_cb) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  PERFETTO_DCHECK(connected_socket);
-  // Should not be used in conjunction with listen sockets.
-  PERFETTO_DCHECK(!sock_);
-
-  auto unix_socket = base::UnixSocket::AdoptConnected(
-      std::move(connected_socket), this, task_runner_, kHostSockFamily,
-      base::SockType::kStream);
-
-  auto* unix_socket_ptr = unix_socket.get();
-  OnNewIncomingConnection(nullptr, std::move(unix_socket));
-  ClientConnection* client_connection = clients_by_socket_[unix_socket_ptr];
-  client_connection->send_fd_cb_fuchsia = std::move(send_fd_cb);
-  PERFETTO_DCHECK(client_connection->send_fd_cb_fuchsia);
+  adopt_socket_fuchsia_fn_(std::move(connected_socket), std::move(send_fd_cb));
 }
 
-void HostImpl::OnNewIncomingConnection(
-    base::UnixSocket*,
-    std::unique_ptr<base::UnixSocket> new_conn) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  std::unique_ptr<ClientConnection> client(new ClientConnection());
-  ClientID client_id = ++last_client_id_;
-  clients_by_socket_[new_conn.get()] = client.get();
-  client->id = client_id;
-  client->sock = std::move(new_conn);
-  // Watchdog is 30 seconds, so set the socket timeout to 10 seconds.
-  client->sock->SetTxTimeout(10000);
-  clients_[client_id] = std::move(client);
-}
-
-void HostImpl::OnDataAvailable(base::UnixSocket* sock) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  auto it = clients_by_socket_.find(sock);
-  if (it == clients_by_socket_.end())
-    return;
-  ClientConnection* client = it->second;
-  BufferedFrameDeserializer& frame_deserializer = client->frame_deserializer;
-
-  auto peer_uid = GetPosixPeerUid(client->sock.get());
-  auto scoped_key = g_crash_key_uid.SetScoped(static_cast<int64_t>(peer_uid));
-
-  size_t rsize;
-  do {
-    auto buf = frame_deserializer.BeginReceive();
-    base::ScopedFile fd;
-    rsize = client->sock->Receive(buf.data, buf.size, &fd);
-    if (fd) {
-      PERFETTO_DCHECK(!client->received_fd);
-      client->received_fd = std::move(fd);
-    }
-    if (!frame_deserializer.EndReceive(rsize))
-      return OnDisconnect(client->sock.get());
-  } while (rsize > 0);
-
-  for (;;) {
-    std::unique_ptr<Frame> frame = frame_deserializer.PopNextFrame();
-    if (!frame)
-      break;
-    OnReceivedFrame(client, *frame);
-  }
-}
-
-void HostImpl::OnReceivedFrame(ClientConnection* client,
+void HostImpl::OnReceivedFrame(const ClientInfo& client,
+                               base::ScopedFile* received_fd,
                                const Frame& req_frame) {
   if (req_frame.has_msg_bind_service())
-    return OnBindService(client, req_frame);
+    return OnBindService(client.client_id(), req_frame);
   if (req_frame.has_msg_invoke_method())
-    return OnInvokeMethod(client, req_frame);
+    return OnInvokeMethod(std::move(client), received_fd, req_frame);
 
-  PERFETTO_DLOG("Received invalid RPC frame from client %" PRIu64, client->id);
+  PERFETTO_DLOG("Received invalid RPC frame from client %" PRIu64, client);
   Frame reply_frame;
   reply_frame.set_request_id(req_frame.request_id());
   reply_frame.mutable_msg_request_error()->set_error("unknown request");
-  SendFrame(client, reply_frame);
+  host_transport_->SendFrame(client.client_id(), reply_frame);
 }
 
-void HostImpl::OnBindService(ClientConnection* client, const Frame& req_frame) {
+void HostImpl::OnDisconnect(const ClientInfo& client) {
+  for (const auto& service_it : services_) {
+    Service& service = *service_it.second.instance;
+    service.client_info_ = client;
+    service.OnClientDisconnected();
+    service.client_info_ = ClientInfo();
+  }
+}
+
+void HostImpl::OnBindService(ClientID client_id, const Frame& req_frame) {
   // Binding a service doesn't do anything major. It just returns back the
   // service id and its method map.
   const Frame::BindService& req = req_frame.msg_bind_service();
@@ -225,37 +147,39 @@ void HostImpl::OnBindService(ClientConnection* client, const Frame& req_frame) {
       method_info->set_id(method_id++);
     }
   }
-  SendFrame(client, reply_frame);
+  host_transport_->SendFrame(client_id, reply_frame);
 }
 
-void HostImpl::OnInvokeMethod(ClientConnection* client,
+void HostImpl::OnInvokeMethod(const ClientInfo& client,
+                              base::ScopedFile* received_fd,
                               const Frame& req_frame) {
   const Frame::InvokeMethod& req = req_frame.msg_invoke_method();
   Frame reply_frame;
+  ClientID client_id = client.client_id();
   RequestID request_id = req_frame.request_id();
   reply_frame.set_request_id(request_id);
   reply_frame.mutable_msg_invoke_method_reply()->set_success(false);
   auto svc_it = services_.find(req.service_id());
-  if (svc_it == services_.end())
-    return SendFrame(client, reply_frame);  // |success| == false by default.
+  if (svc_it == services_.end()) {
+    return host_transport_->SendFrame(
+        client_id, reply_frame);  // |success| == false by default.
+  }
 
   Service* service = svc_it->second.instance.get();
   const ServiceDescriptor& svc = service->GetDescriptor();
   const auto& methods = svc.methods;
   const uint32_t method_id = req.method_id();
   if (method_id == 0 || method_id > methods.size())
-    return SendFrame(client, reply_frame);
+    return host_transport_->SendFrame(client_id, reply_frame);
 
   const ServiceDescriptor::Method& method = methods[method_id - 1];
   std::unique_ptr<ProtoMessage> decoded_req_args(
       method.request_proto_decoder(req.args_proto()));
   if (!decoded_req_args)
-    return SendFrame(client, reply_frame);
+    return host_transport_->SendFrame(client_id, reply_frame);
 
   Deferred<ProtoMessage> deferred_reply;
   base::WeakPtr<HostImpl> host_weak_ptr = weak_ptr_factory_.GetWeakPtr();
-  ClientID client_id = client->id;
-
   if (!req.drop_reply()) {
     deferred_reply.Bind([host_weak_ptr, client_id,
                          request_id](AsyncResult<ProtoMessage> reply) {
@@ -266,11 +190,8 @@ void HostImpl::OnInvokeMethod(ClientConnection* client,
     });
   }
 
-  auto peer_uid = GetPosixPeerUid(client->sock.get());
-  auto scoped_key = g_crash_key_uid.SetScoped(static_cast<int64_t>(peer_uid));
-  service->client_info_ =
-      ClientInfo(client->id, peer_uid, GetLinuxPeerPid(client->sock.get()));
-  service->received_fd_ = &client->received_fd;
+  service->client_info_ = client;
+  service->received_fd_ = received_fd;
   method.invoker(service, *decoded_req_args, std::move(deferred_reply));
   service->received_fd_ = nullptr;
   service->client_info_ = ClientInfo();
@@ -279,11 +200,6 @@ void HostImpl::OnInvokeMethod(ClientConnection* client,
 void HostImpl::ReplyToMethodInvocation(ClientID client_id,
                                        RequestID request_id,
                                        AsyncResult<ProtoMessage> reply) {
-  auto client_iter = clients_.find(client_id);
-  if (client_iter == clients_.end())
-    return;  // client has disconnected by the time we got the async reply.
-
-  ClientConnection* client = client_iter->second.get();
   Frame reply_frame;
   reply_frame.set_request_id(request_id);
 
@@ -297,58 +213,7 @@ void HostImpl::ReplyToMethodInvocation(ClientID client_id,
     reply_frame_data->set_reply_proto(reply_proto);
     reply_frame_data->set_success(true);
   }
-  SendFrame(client, reply_frame, reply.fd());
-}
-
-// static
-void HostImpl::SendFrame(ClientConnection* client, const Frame& frame, int fd) {
-  auto peer_uid = GetPosixPeerUid(client->sock.get());
-  auto scoped_key = g_crash_key_uid.SetScoped(static_cast<int64_t>(peer_uid));
-
-  std::string buf = BufferedFrameDeserializer::Serialize(frame);
-
-  // On Fuchsia, |send_fd_cb_fuchsia_| is used to send the FD to the client
-  // and therefore must be set.
-  PERFETTO_DCHECK(!PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA) ||
-                  client->send_fd_cb_fuchsia);
-  if (client->send_fd_cb_fuchsia && fd != base::ScopedFile::kInvalid) {
-    if (!client->send_fd_cb_fuchsia(fd)) {
-      client->sock->Shutdown(true);
-      return;
-    }
-    fd = base::ScopedFile::kInvalid;
-  }
-
-  // When a new Client connects in OnNewClientConnection we set a timeout on
-  // Send (see call to SetTxTimeout).
-  //
-  // The old behaviour was to do a blocking I/O call, which caused crashes from
-  // misbehaving producers (see b/169051440).
-  bool res = client->sock->Send(buf.data(), buf.size(), fd);
-  // If we timeout |res| will be false, but the UnixSocket will have called
-  // UnixSocket::ShutDown() and thus |is_connected()| is false.
-  PERFETTO_CHECK(res || !client->sock->is_connected());
-}
-
-void HostImpl::OnDisconnect(base::UnixSocket* sock) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  auto it = clients_by_socket_.find(sock);
-  if (it == clients_by_socket_.end())
-    return;
-  ClientID client_id = it->second->id;
-
-  ClientInfo client_info(client_id, GetPosixPeerUid(sock),
-                         GetLinuxPeerPid(sock));
-  clients_by_socket_.erase(it);
-  PERFETTO_DCHECK(clients_.count(client_id));
-  clients_.erase(client_id);
-
-  for (const auto& service_it : services_) {
-    Service& service = *service_it.second.instance;
-    service.client_info_ = client_info;
-    service.OnClientDisconnected();
-    service.client_info_ = ClientInfo();
-  }
+  host_transport_->SendFrame(client_id, reply_frame, reply.fd());
 }
 
 const HostImpl::ExposedService* HostImpl::GetServiceByName(
@@ -372,8 +237,6 @@ HostImpl::ExposedService::ExposedService(ExposedService&&) noexcept = default;
 HostImpl::ExposedService& HostImpl::ExposedService::operator=(
     HostImpl::ExposedService&&) = default;
 HostImpl::ExposedService::~ExposedService() = default;
-
-HostImpl::ClientConnection::~ClientConnection() = default;
 
 }  // namespace ipc
 }  // namespace perfetto

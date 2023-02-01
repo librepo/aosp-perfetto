@@ -17,7 +17,9 @@
 #ifndef SRC_IPC_HOST_IMPL_H_
 #define SRC_IPC_HOST_IMPL_H_
 
+#include <functional>
 #include <map>
+#include <memory>
 #include <set>
 #include <string>
 #include <vector>
@@ -26,18 +28,22 @@
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/thread_checker.h"
 #include "perfetto/ext/base/unix_socket.h"
+#include "perfetto/ext/ipc/basic_types.h"
+#include "perfetto/ext/ipc/client_info.h"
 #include "perfetto/ext/ipc/deferred.h"
 #include "perfetto/ext/ipc/host.h"
+#include "perfetto/ext/ipc/host_transport.h"
 #include "src/ipc/buffered_frame_deserializer.h"
 
 namespace perfetto {
 namespace ipc {
 
-class HostImpl : public Host, public base::UnixSocket::EventListener {
+class HostImpl : public Host, public HostTransport::EventListener {
  public:
-  HostImpl(const char* socket_name, base::TaskRunner*);
-  HostImpl(base::ScopedSocketHandle, base::TaskRunner*);
-  HostImpl(base::TaskRunner* task_runner);
+  using AdoptSocketFuchsiaFunction = void(base::ScopedSocketHandle,
+                                          std::function<bool(int)>);
+
+  explicit HostImpl();
   ~HostImpl() override;
 
   // Host implementation.
@@ -46,24 +52,22 @@ class HostImpl : public Host, public base::UnixSocket::EventListener {
       base::ScopedSocketHandle,
       std::function<bool(int)> send_fd_cb) override;
 
-  // base::UnixSocket::EventListener implementation.
-  void OnNewIncomingConnection(base::UnixSocket*,
-                               std::unique_ptr<base::UnixSocket>) override;
-  void OnDisconnect(base::UnixSocket*) override;
-  void OnDataAvailable(base::UnixSocket*) override;
+  // HostTransport::EventListener implementation.
+  void OnReceivedFrame(const ClientInfo&,
+                       base::ScopedFile* received_fd,
+                       const Frame&) override;
+  void OnDisconnect(const ClientInfo& client) override;
 
-  const base::UnixSocket* sock() const { return sock_.get(); }
+  void set_transport(std::unique_ptr<HostTransport> host_transport) {
+    host_transport_ = std::move(host_transport);
+  }
+  void set_adopt_socket_fuchsia_fn(
+      std::function<AdoptSocketFuchsiaFunction> fn) {
+    adopt_socket_fuchsia_fn_ = fn;
+  }
 
  private:
   // Owns the per-client receive buffer (BufferedFrameDeserializer).
-  struct ClientConnection {
-    ~ClientConnection();
-    ClientID id;
-    std::unique_ptr<base::UnixSocket> sock;
-    BufferedFrameDeserializer frame_deserializer;
-    base::ScopedFile received_fd;
-    std::function<bool(int)> send_fd_cb_fuchsia;
-  };
   struct ExposedService {
     ExposedService(ServiceID, const std::string&, std::unique_ptr<Service>);
     ~ExposedService();
@@ -79,22 +83,17 @@ class HostImpl : public Host, public base::UnixSocket::EventListener {
   HostImpl& operator=(const HostImpl&) = delete;
 
   bool Initialize(const char* socket_name);
-  void OnReceivedFrame(ClientConnection*, const Frame&);
-  void OnBindService(ClientConnection*, const Frame&);
-  void OnInvokeMethod(ClientConnection*, const Frame&);
+  void OnBindService(ClientID, const Frame&);
+  void OnInvokeMethod(const ClientInfo&,
+                      base::ScopedFile* received_fd,
+                      const Frame&);
   void ReplyToMethodInvocation(ClientID, RequestID, AsyncResult<ProtoMessage>);
   const ExposedService* GetServiceByName(const std::string&);
 
-  static void SendFrame(ClientConnection*, const Frame&, int fd = -1);
-
-  base::TaskRunner* const task_runner_;
+  std::unique_ptr<HostTransport> host_transport_;
+  std::function<AdoptSocketFuchsiaFunction> adopt_socket_fuchsia_fn_;
   std::map<ServiceID, ExposedService> services_;
-  std::unique_ptr<base::UnixSocket> sock_;  // The listening socket.
-  std::map<ClientID, std::unique_ptr<ClientConnection>> clients_;
-  std::map<base::UnixSocket*, ClientConnection*> clients_by_socket_;
   ServiceID last_service_id_ = 0;
-  ClientID last_client_id_ = 0;
-  PERFETTO_THREAD_CHECKER(thread_checker_)
   base::WeakPtrFactory<HostImpl> weak_ptr_factory_;  // Keep last.
 };
 

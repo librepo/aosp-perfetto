@@ -34,9 +34,8 @@ namespace ipc {
 class Service;
 
 // The host-side of the IPC layer. This class acts as a registry and request
-// dispatcher. It listen on the UnixSocket |socket_name| for incoming requests
-// (coming Client instances) and dispatches their requests to the various
-// Services exposed.
+// dispatcher. This class does not directly handle talking to the underlying
+// transport: that is delegated to HostTransport.
 class Host {
  public:
   // Creates an instance and starts listening on the given |socket_name|.

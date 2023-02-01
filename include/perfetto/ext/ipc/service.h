@@ -54,6 +54,7 @@ class Service {
 
  private:
   friend class HostImpl;
+  friend class HostHttpImpl;
   ClientInfo client_info_;
   // This is a pointer because the received fd needs to remain owned by the
   // ClientConnection, as we will provide it to all method invocations
