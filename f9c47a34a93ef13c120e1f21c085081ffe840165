@@ -68,6 +68,24 @@
       "message": "lgtm % comment 😊",
       "revId": "f9c47a34a93ef13c120e1f21c085081ffe840165",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ec0ee70_91d14c82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1988800
+      },
+      "writtenOn": "2023-02-01T16:30:17Z",
+      "side": 1,
+      "message": "The builds passed fine here: https://chromium-review.googlesource.com/c/chromium/src/+/4212131 (albeit the full config ios one ran into some flaky tests but that is irrelevant here).",
+      "parentUuid": "ee75b462_fe2ca129",
+      "revId": "f9c47a34a93ef13c120e1f21c085081ffe840165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
