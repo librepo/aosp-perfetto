@@ -5663,6 +5663,10 @@ TEST_P(PerfettoApiTest, SystemDisconnect) {
   // disconnect.
   system_service_.Restart();
 
+  // The data source instance should be stopped.
+  auto* data_source = &data_sources_["my_data_source"];
+  data_source->on_stop.Wait();
+
   tracing_session->on_stop.Wait();
 
   std::unique_ptr<perfetto::TracingSession> new_session =
@@ -5693,13 +5697,13 @@ TEST_P(PerfettoApiTest, SystemDisconnect) {
   t.join();
 
   auto trace = StopSessionAndReturnParsedTrace(tracing_session2);
-  // The captured trace is empty, because the muxer has not been able to restart
-  // the data source instance. TODO(ddiproietto): this is a bug, fix it.
-  EXPECT_THAT(trace,
-              Property(&perfetto::protos::gen::Trace::packet,
-                       Each(Property(
-                           &perfetto::protos::gen::TracePacket::has_for_testing,
-                           false))));
+  std::vector<std::string> test_strings;
+  for (auto& trace_packet : trace.packet()) {
+    if (trace_packet.has_for_testing()) {
+      test_strings.push_back(trace_packet.for_testing().str());
+    }
+  }
+  EXPECT_THAT(test_strings, AllOf(Not(IsEmpty()), Each("New session")));
 }
 
 class PerfettoStartupTracingApiTest : public PerfettoApiTest {
