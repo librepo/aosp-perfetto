@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7171c0a_a0322cd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-02T10:30:41Z",
+      "side": 1,
+      "message": "LGTM % one point.",
+      "revId": "ba2c3e5a5c10e818d7877e636be8d5cc2255f246",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ab94b6_f4c284e9",
+        "filename": "src/trace_processor/stdlib/common/timestamps.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-02T10:30:41Z",
+      "side": 1,
+      "message": "Can we call this SPANS_OVERLAPPING_DUR. Also please add a small test for this.",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 69,
+        "endChar": 18
+      },
+      "revId": "ba2c3e5a5c10e818d7877e636be8d5cc2255f246",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
