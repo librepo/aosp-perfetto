@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb28293a_1df3b2a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-02T20:22:23Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "336a158a5188511ddb8775077cec146842fdd49c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e4e97b_233884cc",
+        "filename": "src/trace_processor/tables/filtering_benchmark.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-02T20:22:23Z",
+      "side": 1,
+      "message": "This can be written simpler and IMO clearer like this:\n```\nstd::string temp;\nbool in_string \u003d false;\nfor (uint32_t i \u003d 0; i \u003c line.size; ++i) {\n  if (in_string || line[i] !\u003d \u0027,\u0027) {\n    if (line[i] \u003d\u003d \u0027\"\u0027) {\n      in_string \u003d !in_string;\n    }\n    builder.append(line[i]);\n    continue;\n  }\n  output.emplace_back(std::move(builder));\n  builder.clear();\n}\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 34,
+        "endLine": 58,
+        "endChar": 3
+      },
+      "revId": "336a158a5188511ddb8775077cec146842fdd49c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
