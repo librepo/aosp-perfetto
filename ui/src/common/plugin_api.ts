@@ -24,16 +24,25 @@ export {
   STR_NULL,
 } from '../common/query_result';
 
+export type Primitive = string|boolean|number|null;
+export type TrackTags = {
+  [k in string]?: Primitive;
+};
+
 export interface TrackInfo {
   // The id of this 'type' of track. This id is used to select the
   // correct |TrackCreator| to construct the track.
   trackKind: string;
 
-  // A human readable name for this specific track. It will normally be
-  // displayed on the left-hand-side of the track.
-  name: string;
+  // Track tags are a collection of key/value pairs used for sorting
+  // and grouping tracks.
+  // Common tags:
+  // name - A human readable name for this specific track. It will
+  //        normally be displayed on the left-hand-side of the track.
+  trackTags: TrackTags;
 
   // An opaque config for the track.
+  // TODO(hjd): Change to unknown.
   config: {};
 }
 

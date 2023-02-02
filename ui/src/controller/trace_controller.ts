@@ -511,7 +511,6 @@ export class TraceController extends Controller<States> {
     }
 
     frontendGlobals.dispatch(Actions.removeDebugTrack({}));
-    frontendGlobals.dispatch(Actions.sortThreadTracks({}));
     frontendGlobals.dispatch(Actions.maybeExpandOnlyTrackGroup({}));
 
     await this.selectFirstHeapProfile();

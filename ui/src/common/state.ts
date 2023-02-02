@@ -98,70 +98,14 @@ export const MAX_TIME = 180;
 // 26: Add tags for filtering Android log entries.
 // 27. Add a text entry for filtering Android log entries.
 // 28. Add a boolean indicating if non matching log entries are hidden.
-export const STATE_VERSION = 28;
+// 25: Update track sorting/ordering.
+export const STATE_VERSION = 29;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
 export type EngineMode = 'WASM'|'HTTP_RPC';
 
 export type NewEngineMode = 'USE_HTTP_RPC_IF_AVAILABLE'|'FORCE_BUILTIN_WASM';
-
-// Tracks within track groups (usually corresponding to processes) are sorted.
-// As we want to group all tracks related to a given thread together, we use
-// two keys:
-// - Primary key corresponds to a priority of a track block (all tracks related
-//   to a given thread or a single track if it's not thread-associated).
-// - Secondary key corresponds to a priority of a given thread-associated track
-//   within its thread track block.
-// Each track will have a sort key, which either a primary sort key
-// (for non-thread tracks) or a tid and secondary sort key (mapping of tid to
-// primary sort key is done independently).
-export enum PrimaryTrackSortKey {
-  DEBUG_SLICE_TRACK,
-  NULL_TRACK,
-  PROCESS_SCHEDULING_TRACK,
-  PROCESS_SUMMARY_TRACK,
-  EXPECTED_FRAMES_SLICE_TRACK,
-  ACTUAL_FRAMES_SLICE_TRACK,
-  PERF_SAMPLES_PROFILE_TRACK,
-  HEAP_PROFILE_TRACK,
-  MAIN_THREAD,
-  RENDER_THREAD,
-  GPU_COMPLETION_THREAD,
-  CHROME_IO_THREAD,
-  CHROME_COMPOSITOR_THREAD,
-  ORDINARY_THREAD,
-  COUNTER_TRACK,
-  ASYNC_SLICE_TRACK,
-  ORDINARY_TRACK,
-}
-
-// Key that is used to sort tracks within a block of tracks associated with a
-// given thread.
-export enum InThreadTrackSortKey {
-  THREAD_COUNTER_TRACK,
-  THREAD_SCHEDULING_STATE_TRACK,
-  CPU_STACK_SAMPLES_TRACK,
-  VISUALISED_ARGS_TRACK,
-  ORDINARY,
-  DEFAULT_TRACK,
-}
-
-// Sort key used for sorting tracks associated with a thread.
-export type ThreadTrackSortKey = {
-  utid: number,
-  priority: InThreadTrackSortKey,
-}
-
-// Sort key for all tracks: both thread-associated and non-thread associated.
-export type TrackSortKey = PrimaryTrackSortKey|ThreadTrackSortKey;
-
-// Mapping which defines order for threads within a given process.
-export type UtidToTrackSortKey = {
-  [utid: number]: {
-    tid?: number, sortKey: PrimaryTrackSortKey,
-  }
-}
 
 export enum ProfileType {
   HEAP_PROFILE = 'heap_profile',
@@ -228,7 +172,6 @@ export interface TrackState {
   kind: string;
   name: string;
   labels?: string[];
-  trackSortKey: TrackSortKey;
   trackGroup?: string;
   config: {
     trackId?: number;
@@ -507,7 +450,6 @@ export interface State {
   trackGroups: ObjectById<TrackGroupState>;
   tracks: ObjectById<TrackState>;
   uiTrackIdByTraceTrackId: {[key: number]: string;};
-  utidToThreadSortKey: UtidToTrackSortKey;
   areas: ObjectById<AreaById>;
   aggregatePreferences: ObjectById<AggregationState>;
   visibleTracks: string[];

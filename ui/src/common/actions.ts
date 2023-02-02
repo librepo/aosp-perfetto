@@ -45,18 +45,14 @@ import {
   NewEngineMode,
   OmniboxState,
   PivotTableReduxResult,
-  PrimaryTrackSortKey,
   ProfileType,
   RecordingTarget,
   SCROLLING_TRACK_GROUP,
   SortDirection,
   State,
   Status,
-  ThreadTrackSortKey,
   TraceTime,
-  TrackSortKey,
   TrackState,
-  UtidToTrackSortKey,
   VisibleState,
 } from './state';
 import {toNs} from './time';
@@ -71,7 +67,6 @@ export interface AddTrackArgs {
   kind: string;
   name: string;
   labels?: string[];
-  trackSortKey: TrackSortKey;
   trackGroup?: string;
   config: {};
 }
@@ -230,14 +225,9 @@ export const StateActions = {
     });
   },
 
-  setUtidToTrackSortKey(
-      state: StateDraft, args: {threadOrderingMetadata: UtidToTrackSortKey}) {
-    state.utidToThreadSortKey = args.threadOrderingMetadata;
-  },
-
   addTrack(state: StateDraft, args: {
     id?: string; engineId: string; kind: string; name: string;
-    trackGroup?: string; config: {}; trackSortKey: TrackSortKey;
+    trackGroup?: string; config: {};
   }): void {
     const id = args.id !== undefined ? args.id : generateNextId(state);
     state.tracks[id] = {
@@ -245,7 +235,6 @@ export const StateActions = {
       engineId: args.engineId,
       kind: args.kind,
       name: args.name,
-      trackSortKey: args.trackSortKey,
       trackGroup: args.trackGroup,
       config: args.config,
     };
@@ -262,7 +251,7 @@ export const StateActions = {
       // Define ID in action so a track group can be referred to without running
       // the reducer.
       args: {
-        engineId: string; name: string; id: string; summaryTrackId: string;
+        engineId: string; name: string; id: string;
         collapsed: boolean;
       }): void {
     state.trackGroups[args.id] = {
@@ -270,7 +259,7 @@ export const StateActions = {
       name: args.name,
       id: args.id,
       collapsed: args.collapsed,
-      tracks: [args.summaryTrackId],
+      tracks: [],
     };
   },
 
@@ -284,7 +273,6 @@ export const StateActions = {
           engineId: args.engineId,
           kind: DEBUG_SLICE_TRACK_KIND,
           name: args.name,
-          trackSortKey: PrimaryTrackSortKey.DEBUG_SLICE_TRACK,
           trackGroup: SCROLLING_TRACK_GROUP,
           config: {
             maxDepth: 1,
@@ -318,48 +306,6 @@ export const StateActions = {
     const trackGroups = Object.values(state.trackGroups);
     if (trackGroups.length === 1) {
       trackGroups[0].collapsed = false;
-    }
-  },
-
-  sortThreadTracks(state: StateDraft, _: {}) {
-    const getFullKey = (a: string) => {
-      const track = state.tracks[a];
-      const threadTrackSortKey = track.trackSortKey as ThreadTrackSortKey;
-      if (threadTrackSortKey.utid === undefined) {
-        const sortKey = track.trackSortKey as PrimaryTrackSortKey;
-        return [
-          sortKey,
-          0,
-          0,
-          0,
-        ];
-      }
-      const threadSortKey = state.utidToThreadSortKey[threadTrackSortKey.utid];
-      return [
-        threadSortKey ? threadSortKey.sortKey :
-                        PrimaryTrackSortKey.ORDINARY_THREAD,
-        threadSortKey && threadSortKey.tid !== undefined ? threadSortKey.tid :
-                                                           Number.MAX_VALUE,
-        threadTrackSortKey.utid,
-        threadTrackSortKey.priority,
-      ];
-    };
-
-    // Use a numeric collator so threads are sorted as T1, T2, ..., T10, T11,
-    // rather than T1, T10, T11, ..., T2, T20, T21 .
-    const coll = new Intl.Collator([], {sensitivity: 'base', numeric: true});
-    for (const group of Object.values(state.trackGroups)) {
-      group.tracks.sort((a: string, b: string) => {
-        const aRank = getFullKey(a);
-        const bRank = getFullKey(b);
-        for (let i = 0; i < aRank.length; i++) {
-          if (aRank[i] !== bRank[i]) return aRank[i] - bRank[i];
-        }
-
-        const aName = state.tracks[a].name.toLocaleLowerCase();
-        const bName = state.tracks[b].name.toLocaleLowerCase();
-        return coll.compare(aName, bName);
-      });
     }
   },
 
