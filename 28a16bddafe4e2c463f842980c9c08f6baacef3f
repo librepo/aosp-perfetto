@@ -104,6 +104,30 @@
       },
       "revId": "28a16bddafe4e2c463f842980c9c08f6baacef3f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab95e68_042325b6",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-02-02T10:16:16Z",
+      "side": 1,
+      "message": "Yes, makes sense.",
+      "parentUuid": "1d1dc4b4_71cb8c23",
+      "range": {
+        "startLine": 378,
+        "startChar": 6,
+        "endLine": 378,
+        "endChar": 15
+      },
+      "revId": "28a16bddafe4e2c463f842980c9c08f6baacef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
