@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd1a306_836c89c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1961723
+      },
+      "writtenOn": "2023-02-02T14:16:45Z",
+      "side": 1,
+      "message": "This changelist addresses a review comment in https://android-review.googlesource.com/c/platform/external/perfetto/+/2411710.",
+      "revId": "c974a6e7cd4ad9e7c906605e1be29b0ddb33da90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
