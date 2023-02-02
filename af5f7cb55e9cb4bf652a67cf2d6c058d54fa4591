@@ -34,6 +34,24 @@
       "parentUuid": "7268ae82_81a5f70a",
       "revId": "af5f7cb55e9cb4bf652a67cf2d6c058d54fa4591",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c35066c_9580056c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-02T15:21:45Z",
+      "side": 1,
+      "message": "Thanks, I think I figured it out already - symlinks strike again. I\u0027ve moved the symlinks creation into the !args.no_build check",
+      "parentUuid": "c8e748d1_bf728686",
+      "revId": "af5f7cb55e9cb4bf652a67cf2d6c058d54fa4591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
