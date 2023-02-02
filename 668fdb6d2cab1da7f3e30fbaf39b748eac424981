@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db40fcfd_ae88f225",
+        "filename": "include/perfetto/public/abi/heap_buffer.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-02T18:22:27Z",
+      "side": 1,
+      "message": "CopyInto maybe? THe fact that you are copying \"content\" seems obvious given this is a buffer.",
+      "range": {
+        "startLine": 39,
+        "startChar": 47,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "revId": "668fdb6d2cab1da7f3e30fbaf39b748eac424981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2354ebe4_b2e6364c",
+        "filename": "include/perfetto/public/abi/heap_buffer.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-02T18:22:27Z",
+      "side": 1,
+      "message": "shouldn\u0027t this return the bytes copied or at least a bool? How does one know if dst_size was big enough or data got truncated?\nAlternatively this could return a malloc-ed buffer of the right size that the caller needs to free().",
+      "range": {
+        "startLine": 39,
+        "startChar": 20,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "668fdb6d2cab1da7f3e30fbaf39b748eac424981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3778f5c4_fd1c167b",
+        "filename": "include/perfetto/public/abi/heap_buffer.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-02T18:22:27Z",
+      "side": 1,
+      "message": "naming-wise I think in some cases you call these \"Delete\" (e.g. PerfettoTracingSessionImplDelete) and in others Destroy. I\u0027m fine with either (I like more Destroy as it implies code/destructors, not just free()) but be consistent",
+      "range": {
+        "startLine": 46,
+        "startChar": 43,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "668fdb6d2cab1da7f3e30fbaf39b748eac424981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "026738b2_2b4ef2e2",
+        "filename": "src/shared_lib/heap_buffer.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-02T18:22:27Z",
+      "side": 1,
+      "message": "ditto about casts (they should be static_cast if possible)",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "668fdb6d2cab1da7f3e30fbaf39b748eac424981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
