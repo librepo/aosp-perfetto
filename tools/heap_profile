@@ -653,8 +653,18 @@ def main(argv):
                                     'whoami']).decode('utf-8').strip()
     profile_device_path = '/data/misc/perfetto-traces/profile-' + user
 
-  perfetto_cmd = ('CFG=\'{cfg}\'; echo ${{CFG}} | '
-                  'perfetto --txt -c - -o ' + profile_device_path + ' -d')
+  # Copy Perfetto configuration over to the device.
+  tf = tempfile.NamedTemporaryFile()
+  tf.file.write(cfg.encode('utf-8'))
+  tf.file.flush()
+
+  profile_config_path = '/data/misc/perfetto-configs/config-' + UUID
+  subprocess.check_call(
+      ['adb', 'push', tf.name, profile_config_path])
+  tf.close()
+
+  perfetto_cmd = ('perfetto --txt -c ' + profile_config_path + ' -o ' +
+                  profile_device_path + ' -d')
 
   if args.disable_selinux:
     enforcing = subprocess.check_output(['adb', 'shell',
@@ -732,6 +742,8 @@ def main(argv):
   profile_host_path = os.path.join(profile_target, 'raw-trace')
   subprocess.check_call(['adb', 'pull', profile_device_path, profile_host_path],
                         stdout=NULL)
+
+  subprocess.check_call(['adb', 'shell', 'rm', profile_config_path])
   if uuid_trace:
     subprocess.check_call(['adb', 'shell', 'rm', profile_device_path],
                           stdout=NULL)
