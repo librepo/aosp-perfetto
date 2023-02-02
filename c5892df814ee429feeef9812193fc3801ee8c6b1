@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff561c0a_88f340a3",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 27
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-02T12:02:58Z",
+      "side": 1,
+      "message": "Discussed offline, we probably need something more sophisticated:\n\n* Yes, a separate IMPLEMENTATION define flag for the SDK, in case one day we want to build the SDK that imports chromium components.\n* new GN variable that completely disables import and exports for the SDK (similar to the chromium component one)\n* A new compiler flag that uses the above gn flag (but can be overridden). THe macro are going to use that\n* GN special configs for the things that exports symbols, not the things that imports symbols.\n\nI\u0027m going to try that, thanks!",
+      "parentUuid": "375f5e36_f73e9ab4",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 27
+      },
+      "revId": "c5892df814ee429feeef9812193fc3801ee8c6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d82c9b9_cd6e3728",
         "filename": "include/perfetto/public/abi/backend_type.h",
         "patchSetId": 27
