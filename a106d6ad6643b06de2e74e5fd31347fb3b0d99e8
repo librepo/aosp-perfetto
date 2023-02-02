@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea897827_c59a9e85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-02T18:17:29Z",
+      "side": 1,
+      "message": "LG with minor comments",
+      "revId": "a106d6ad6643b06de2e74e5fd31347fb3b0d99e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b1607c_ca3d801f",
+        "filename": "include/perfetto/public/abi/tracing_session_abi.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-02T18:17:29Z",
+      "side": 1,
+      "message": "as in the other CLs, I\u0027d drop Impl from the API names (fine in the struct) as it adds little context",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 26
+      },
+      "revId": "a106d6ad6643b06de2e74e5fd31347fb3b0d99e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8204a14a_da61c748",
+        "filename": "include/perfetto/public/abi/tracing_session_abi.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-02T18:17:29Z",
+      "side": 1,
+      "message": "do we need setup and create to be different? Could it be the same?",
+      "range": {
+        "startLine": 37,
+        "startChar": 25,
+        "endLine": 37,
+        "endChar": 56
+      },
+      "revId": "a106d6ad6643b06de2e74e5fd31347fb3b0d99e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c3caad_ddbecce4",
+        "filename": "include/perfetto/public/abi/tracing_session_abi.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-02T18:17:29Z",
+      "side": 1,
+      "message": "Idle thought: maybe we should call the non-blocking ones \"Async\" or \"NonBlocking\"?\nI bet most people will, without reading, just assume that Start is the blocking one.",
+      "range": {
+        "startLine": 45,
+        "startChar": 25,
+        "endLine": 45,
+        "endChar": 64
+      },
+      "revId": "a106d6ad6643b06de2e74e5fd31347fb3b0d99e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea47df18_85959f16",
+        "filename": "src/shared_lib/BUILD.gn",
+        "patchSetId": 31
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-02T18:17:29Z",
+      "side": 1,
+      "message": "same question as other CLs, on why these are highly fragmented targets",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 10
+      },
+      "revId": "a106d6ad6643b06de2e74e5fd31347fb3b0d99e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "536d5228_75f17403",
+        "filename": "src/shared_lib/tracing_session.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-02T18:17:29Z",
+      "side": 1,
+      "message": "can all these be static_casts? if you are downcasting should be still fine.",
+      "range": {
+        "startLine": 79,
+        "startChar": 13,
+        "endLine": 79,
+        "endChar": 29
+      },
+      "revId": "a106d6ad6643b06de2e74e5fd31347fb3b0d99e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
