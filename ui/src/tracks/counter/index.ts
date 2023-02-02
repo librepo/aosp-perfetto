@@ -557,7 +557,9 @@ async function globalTrackProvider(engine: EngineProxy): Promise<TrackInfo[]> {
     const trackId = it.id;
     tracks.push({
       trackKind: COUNTER_TRACK_KIND,
-      name,
+      trackTags: {
+        name,
+      },
       config: {
         name,
         trackId,
