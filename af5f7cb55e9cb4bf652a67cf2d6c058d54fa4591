@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7268ae82_81a5f70a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-02T10:50:41Z",
+      "side": 1,
+      "message": "Actually, this change does not work either. For some reason running unittests with `--no-build` leads to devserver getting stuck with old version of frontend_bundle.js",
+      "revId": "af5f7cb55e9cb4bf652a67cf2d6c058d54fa4591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
