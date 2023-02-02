@@ -82,7 +82,7 @@ export class NotesPanel extends Panel {
             e.stopPropagation();
           },
         },
-        isTraceLoaded() ?
+        isTraceLoaded() ? [
             m('button',
               {
                 onclick: (e: Event) => {
@@ -93,7 +93,18 @@ export class NotesPanel extends Panel {
               },
               m('i.material-icons',
                 {title: allCollapsed ? 'Expand all' : 'Collapse all'},
-                allCollapsed ? 'unfold_more' : 'unfold_less')) :
+                allCollapsed ? 'unfold_more' : 'unfold_less')),
+            m('button',
+              {
+                onclick: (e: Event) => {
+                  e.preventDefault();
+                  globals.dispatch(
+                      Actions.clearAllPinnedTracks({}));
+                },
+              },
+              m('i.material-icons',
+                {title: 'Clear all pinned tracks'},
+                'clear_all'))] :
             '');
   }
 
