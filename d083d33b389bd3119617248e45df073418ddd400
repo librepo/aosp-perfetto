@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c8ce4b1_b27403b4",
+        "filename": "include/perfetto/ext/base/circular_queue.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-03T12:53:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c457142c_891e8118",
+      "range": {
+        "startLine": 238,
+        "startChar": 8,
+        "endLine": 238,
+        "endChar": 23
+      },
+      "revId": "d083d33b389bd3119617248e45df073418ddd400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "760088e7_0e1e4fb5",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-03T10:55:55Z",
       "side": 1,
       "message": "I don\u0027t agree with using powers of 2 in code this way: this suggests to the reader that value here is related to bytes somehow, and from what I understand, it isn\u0027t. Also, I think you should explain the number in the comment - try to write the explanation in a way, that would allow anybody apart from yourself feel safe to change it. If I was to change it, I would be confused with the importance of this number.",
+      "range": {
+        "startLine": 242,
+        "startChar": 49,
+        "endLine": 242,
+        "endChar": 53
+      },
+      "revId": "d083d33b389bd3119617248e45df073418ddd400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f814f08a_4aef0254",
+        "filename": "include/perfetto/ext/base/circular_queue.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-03T12:53:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "760088e7_0e1e4fb5",
       "range": {
         "startLine": 242,
         "startChar": 49,
