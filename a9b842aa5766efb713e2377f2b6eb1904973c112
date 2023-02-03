@@ -16,6 +16,29 @@
       "message": "PTAL, context: go/perfetto-prof-system. Will send CTS test changes separately.",
       "revId": "a9b842aa5766efb713e2377f2b6eb1904973c112",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca527f84_ee868340",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-03T13:20:40Z",
+      "side": 1,
+      "message": "Ack I think it\u0027s fine. Realistically we care about that use case only on userdebug (but that is handled on line 110)",
+      "range": {
+        "startLine": 125,
+        "startChar": 7,
+        "endLine": 125,
+        "endChar": 58
+      },
+      "revId": "a9b842aa5766efb713e2377f2b6eb1904973c112",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
