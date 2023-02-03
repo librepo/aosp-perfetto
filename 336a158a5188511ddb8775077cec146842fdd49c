@@ -39,6 +39,30 @@
       },
       "revId": "336a158a5188511ddb8775077cec146842fdd49c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f9506a_43b135fc",
+        "filename": "src/trace_processor/tables/filtering_benchmark.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-03T11:15:58Z",
+      "side": 1,
+      "message": "It is not a working solution, as if the last element is not delimiter, it won\u0027t be added.",
+      "parentUuid": "96e4e97b_233884cc",
+      "range": {
+        "startLine": 33,
+        "startChar": 34,
+        "endLine": 58,
+        "endChar": 3
+      },
+      "revId": "336a158a5188511ddb8775077cec146842fdd49c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
