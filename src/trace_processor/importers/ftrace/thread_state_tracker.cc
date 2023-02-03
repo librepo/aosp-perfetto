@@ -51,22 +51,25 @@ void ThreadStateTracker::PushSchedSwitchEvent(int64_t event_ts,
 void ThreadStateTracker::PushWakingEvent(int64_t event_ts,
                                          UniqueTid utid,
                                          UniqueTid waker_utid) {
-  // Only open new runnable state if thread already had a sched switch event.
-  if (!HasPreviousRowNumbersForUtid(utid)) {
-    return;
-  }
-  auto last_row_ref = RowNumToRef(prev_row_numbers_for_thread_[utid]->last_row);
+  // If thread already had a previous sched switch event, close event before
+  // opening runnable state
+  if (HasPreviousRowNumbersForUtid(utid)) {
+    auto last_row_ref =
+        RowNumToRef(prev_row_numbers_for_thread_[utid]->last_row);
 
-  // Occasionally, it is possible to get a waking event for a thread
-  // which is already in a runnable state. When this happens (or if the thread
-  // is running), we just ignore the waking event. See b/186509316 for details
-  // and an example on when this happens. Only blocked events can be waken up.
-  if (!IsBlocked(last_row_ref.state())) {
-    return;
+    // Occasionally, it is possible to get a waking event for a thread
+    // which is already in a runnable state. When this happens (or if the thread
+    // is running), we just ignore the waking event. See b/186509316 for details
+    // and an example on when this happens. Only blocked events can be waken up.
+    if (!IsBlocked(last_row_ref.state())) {
+      return;
+    }
+
+    // Close the sleeping state
+    ClosePendingState(event_ts, utid, false);
   }
 
-  // Close the sleeping state and open runnable state.
-  ClosePendingState(event_ts, utid, false);
+  // Open the runnable state.
   AddOpenState(event_ts, utid, runnable_string_id_, base::nullopt, waker_utid);
 }
 
