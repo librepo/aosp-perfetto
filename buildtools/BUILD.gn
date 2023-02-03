@@ -1486,11 +1486,4 @@ if (enable_perfetto_cloud_trace_processor) {
     ]
     cflags = [ "-DGRPC_ARES=0" ]
   }
-
-  source_set("grpc") {
-    deps = [
-      "grpc:grpc++",
-      "//gn:default_deps",
-    ]
-  }
 }

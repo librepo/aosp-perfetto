@@ -8,17 +8,29 @@ import yaml
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-IGNORE_LIST = set([
+LIB_IGNORE_LIST = set([
     'grpcpp_channelz',
     'grpc++_reflection',
     'benchmark_helpers',
     'boringssl_test_util',
 ])
 
+TARGET_ALLOW_LIST = set([
+    'grpc_cpp_plugin',
+])
+
 SOURCE_SET_TARGET = """
 source_set("{name}") {{
   sources = {srcs}
   public_deps = {deps}
+  public_configs = ["..:{config_name}"]
+  configs -= [ "//gn/standalone:extra_warnings" ]
+}}"""
+
+BINARY_TARGET = """
+executable("{name}") {{
+  sources = {srcs}
+  deps = {deps}
   public_configs = ["..:{config_name}"]
   configs -= [ "//gn/standalone:extra_warnings" ]
 }}"""
@@ -56,23 +68,47 @@ def gen_grpc_dep_yaml(gen_path: str) -> Dict[str, Any]:
   return yaml.safe_load(subprocess.check_output(['python3', gen_path]))
 
 
-def yaml_to_gn_targets(desc: Dict[str, Any], build_type: str, config_name: str,
-                       out: List[str]):
+def deps_for_build_type(build_type: str) -> List[str]:
+  if build_type == 'protoc':
+    return ["..:protoc_lib"]
+  return []
+
+
+def yaml_to_gn_targets(desc: Dict[str, Any], build_type: List[str],
+                       config_name: str, out: List[str]):
   '''Given a gRPC YAML description of the build graph, generates GN targets.'''
   for lib in desc['libs']:
-    if lib['build'] != build_type:
+    if lib['build'] not in build_type:
       continue
-    if lib['name'] in IGNORE_LIST:
+    if lib['name'] in LIB_IGNORE_LIST:
       continue
     srcs = json.dumps([f'src/{file}' for file in lib['src'] + lib['headers']])
-    deps = json.dumps(
-        [f':{bazel_label_to_gn_target(dep)}' for dep in lib.get('deps', [])])
+    deps = [f':{bazel_label_to_gn_target(dep)}' for dep in lib.get('deps', [])
+           ] + deps_for_build_type(lib['build'])
     source_set_target = SOURCE_SET_TARGET.format(
         name=bazel_label_to_gn_target(lib['name']),
         config_name=config_name,
         srcs=srcs,
-        deps=deps)
+        deps=json.dumps(deps))
     out.append(source_set_target)
+
+  if 'targets' not in desc.keys():
+    return
+
+  for bin in desc['targets']:
+    if bin['build'] not in build_type:
+      continue
+    if bin['name'] not in TARGET_ALLOW_LIST:
+      continue
+    srcs = json.dumps([f'src/{file}' for file in bin['src'] + bin['headers']])
+    deps = [f':{bazel_label_to_gn_target(dep)}' for dep in bin.get('deps', [])
+           ] + deps_for_build_type(bin['build'])
+    binary_target = BINARY_TARGET.format(
+        name=bazel_label_to_gn_target(bin['name']),
+        config_name=config_name,
+        srcs=srcs,
+        deps=json.dumps(deps))
+    out.append(binary_target)
 
 
 def main():
@@ -80,20 +116,20 @@ def main():
 
   # Generate absl rules
   absl_yaml = gen_grpc_dep_yaml(ABSL_GEN_BUILD_YAML)
-  yaml_to_gn_targets(absl_yaml, 'private', 'grpc_absl_config', out)
+  yaml_to_gn_targets(absl_yaml, ['private'], 'grpc_absl_config', out)
 
   # Generate upb rules
   upb_yaml = gen_grpc_dep_yaml(UPB_GEN_BUILD_YAML)
-  yaml_to_gn_targets(upb_yaml, 'all', 'grpc_upb_config', out)
+  yaml_to_gn_targets(upb_yaml, ['all'], 'grpc_upb_config', out)
 
   # Generate boringssl rules
   boringssl_yaml = gen_grpc_dep_yaml(BSSL_GEN_BUILD_YAML)
-  yaml_to_gn_targets(boringssl_yaml, 'private', 'grpc_boringssl_config', out)
+  yaml_to_gn_targets(boringssl_yaml, ['private'], 'grpc_boringssl_config', out)
 
   # Generate grpc rules
   with open(GRPC_BUILD_YAML, 'r', encoding='utf-8') as f:
     grpc_yaml = yaml.safe_load(f.read())
-  yaml_to_gn_targets(grpc_yaml, 'all', 'grpc_internal_config', out)
+  yaml_to_gn_targets(grpc_yaml, ['all', 'protoc'], 'grpc_internal_config', out)
 
   print(GRPC_GN_HEADER)
   print('\n'.join(out))
