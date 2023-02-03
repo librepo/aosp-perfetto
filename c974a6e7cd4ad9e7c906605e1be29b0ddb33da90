@@ -34,6 +34,24 @@
       "parentUuid": "fbd1a306_836c89c4",
       "revId": "c974a6e7cd4ad9e7c906605e1be29b0ddb33da90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a8cc42_7ebf89b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1961723
+      },
+      "writtenOn": "2023-02-03T11:12:26Z",
+      "side": 1,
+      "message": "No worries, I\u0027ll drop the change.",
+      "parentUuid": "4184a70e_4b365257",
+      "revId": "c974a6e7cd4ad9e7c906605e1be29b0ddb33da90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
