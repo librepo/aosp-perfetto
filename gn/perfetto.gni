@@ -307,6 +307,9 @@ declare_args() {
   # typically handles only itanium mangling.
   enable_perfetto_llvm_demangle =
       enable_perfetto_trace_processor && perfetto_build_standalone
+
+  # Enables cloud trace processor.
+  enable_perfetto_cloud_trace_processor = false
 }
 
 declare_args() {
