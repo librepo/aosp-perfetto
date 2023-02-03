@@ -17,6 +17,7 @@ import("proto_files.gni")
 
 perfetto_proto_library("@TYPE@") {
   proto_generators = [
+    "cpp",
     "lite",
     "zero",
     "source_set",
@@ -37,13 +38,8 @@ perfetto_proto_library("metrics_impl_@TYPE@") {
 }
 
 if (enable_perfetto_cloud_trace_processor) {
-  perfetto_proto_library("cloud_trace_processor_@TYPE@") {
-    proto_generators = [ "lite" ]
-    deps = [ ":@TYPE@" ]
-    sources = [ "cloud_trace_processor.proto" ]
-  }
   perfetto_grpc_library("cloud_trace_processor_grpc") {
-    deps = [ ":cloud_trace_processor_lite" ]
+    deps = [ ":lite" ]
     sources = [ "cloud_trace_processor.proto" ]
   }
 }

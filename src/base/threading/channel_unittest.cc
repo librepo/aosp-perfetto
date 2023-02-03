@@ -21,6 +21,7 @@
 #include "perfetto/base/platform_handle.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/optional.h"
+#include "perfetto/ext/base/threading/channel_read.h"
 #include "perfetto/ext/base/utils.h"
 #include "test/gtest_and_gmock.h"
 
@@ -142,6 +143,16 @@ TEST(ChannelUnittest, ReadAfterClose) {
 
   ASSERT_EQ(channel.Read(), IntResult(100, true));
   ASSERT_EQ(channel.Read(), IntResult(base::nullopt, true));
+}
+
+TEST_F(ChannelUnittest, ReadStream) {
+  Channel<int> channel(1);
+  Stream<int> read_stream = ReadChannelStream(&channel);
+  ASSERT_TRUE(read_stream.PollNext(ctx_).IsPending());
+  ASSERT_TRUE(channel.Write(100));
+  ASSERT_EQ(read_stream.PollNext(ctx_).item(), 100);
+  channel.Close();
+  ASSERT_TRUE(read_stream.PollNext(ctx_).IsDone());
 }
 
 }  // namespace

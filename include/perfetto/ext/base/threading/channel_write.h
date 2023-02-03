@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef INCLUDE_PERFETTO_EXT_BASE_FUTURES_COMBINATORS_H_
-#define INCLUDE_PERFETTO_EXT_BASE_FUTURES_COMBINATORS_H_
+#ifndef INCLUDE_PERFETTO_EXT_BASE_THREADING_CHANNEL_WRITE_H_
+#define INCLUDE_PERFETTO_EXT_BASE_THREADING_CHANNEL_WRITE_H_
 
 #include <utility>
 #include <vector>
@@ -52,4 +52,4 @@ base::Future<base::FVoid> WriteChannelFuture(Channel<T>* channel, T item) {
 }  // namespace base
 }  // namespace perfetto
 
-#endif  // INCLUDE_PERFETTO_EXT_BASE_FUTURES_COMBINATORS_H_
+#endif  // INCLUDE_PERFETTO_EXT_BASE_THREADING_CHANNEL_WRITE_H_

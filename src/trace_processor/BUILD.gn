@@ -152,6 +152,7 @@ if (enable_perfetto_trace_processor_sqlite) {
       ":storage_minimal",
       "../../gn:default_deps",
       "../../protos/perfetto/common:zero",
+      "../../protos/perfetto/common:zero",
       "../../protos/perfetto/trace:zero",
       "../../protos/perfetto/trace/perfetto:zero",
       "../base",
