@@ -16,6 +16,52 @@
       "message": "PTAL thanks!",
       "revId": "d083d33b389bd3119617248e45df073418ddd400",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c457142c_891e8118",
+        "filename": "include/perfetto/ext/base/circular_queue.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-03T10:55:55Z",
+      "side": 1,
+      "message": "I don\u0027t like the name - it is not clear to me what it means. I know we use it for tables, but it is slightly better there (still not perfect) than here. What are we shrinking? To fit where?",
+      "range": {
+        "startLine": 238,
+        "startChar": 8,
+        "endLine": 238,
+        "endChar": 23
+      },
+      "revId": "d083d33b389bd3119617248e45df073418ddd400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "760088e7_0e1e4fb5",
+        "filename": "include/perfetto/ext/base/circular_queue.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-03T10:55:55Z",
+      "side": 1,
+      "message": "I don\u0027t agree with using powers of 2 in code this way: this suggests to the reader that value here is related to bytes somehow, and from what I understand, it isn\u0027t. Also, I think you should explain the number in the comment - try to write the explanation in a way, that would allow anybody apart from yourself feel safe to change it. If I was to change it, I would be confused with the importance of this number.",
+      "range": {
+        "startLine": 242,
+        "startChar": 49,
+        "endLine": 242,
+        "endChar": 53
+      },
+      "revId": "d083d33b389bd3119617248e45df073418ddd400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
