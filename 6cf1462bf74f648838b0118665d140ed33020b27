@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f4e6c1_316bf5d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-06T10:10:20Z",
+      "side": 1,
+      "message": "Thanks! lgtm % one question",
+      "revId": "6cf1462bf74f648838b0118665d140ed33020b27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75344a8d_c4e57b59",
+        "filename": "ui/build.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-06T10:10:20Z",
+      "side": 1,
+      "message": "Should we exit here? It seems like nothing further could possibly work",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 259,
+        "endChar": 3
+      },
+      "revId": "6cf1462bf74f648838b0118665d140ed33020b27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
