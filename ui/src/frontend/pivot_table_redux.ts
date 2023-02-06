@@ -491,7 +491,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
     return {
       content: [
         readableColumnName(pivot),
-        m(PopupMenuButton, {icon: 'more_horiz', items}),
+        m(PopupMenuButton, {icon: 'more_horiz', props: {}, items}),
       ],
     };
   }

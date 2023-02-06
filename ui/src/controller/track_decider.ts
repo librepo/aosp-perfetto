@@ -51,6 +51,7 @@ import {CPU_SLICE_TRACK_KIND} from '../tracks/cpu_slices';
 import {
   EXPECTED_FRAMES_SLICE_TRACK_KIND,
 } from '../tracks/expected_frames';
+import {FTRACE_RAW_TRACK_KIND} from '../tracks/ftrace';
 import {HEAP_PROFILE_TRACK_KIND} from '../tracks/heap_profile';
 import {NULL_TRACK_KIND} from '../tracks/null_track';
 import {
@@ -685,6 +686,22 @@ class TrackDecider {
         kind: ANDROID_LOGS_TRACK_KIND,
         name: 'Android logs',
         trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
+        trackGroup: SCROLLING_TRACK_GROUP,
+        config: {},
+      });
+    }
+  }
+
+  async addFtraceTrack(engine: EngineProxy): Promise<void> {
+    const result = await engine.query(`select count(1) as cnt from raw`);
+    const count = result.firstRow({cnt: NUM}).cnt;
+
+    if (count > 0) {
+      this.tracksToAdd.push({
+        engineId: this.engineId,
+        kind: FTRACE_RAW_TRACK_KIND,
+        trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
+        name: `FTrace Raw`,
         trackGroup: SCROLLING_TRACK_GROUP,
         config: {},
       });
@@ -1724,6 +1741,8 @@ class TrackDecider {
     await this.addThreadCpuSampleTracks(
         this.engine.getProxy('TrackDecider::addThreadCpuSampleTracks'));
     await this.addLogsTrack(this.engine.getProxy('TrackDecider::addLogsTrack'));
+    await this.addFtraceTrack(
+        this.engine.getProxy('TrackDecider::addFtraceTrack'));
 
     // TODO(hjd): Move into plugin API.
     {
