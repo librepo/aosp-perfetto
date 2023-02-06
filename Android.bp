@@ -10443,6 +10443,7 @@ genrule {
         "src/trace_processor/stdlib/experimental/android_broadcast.sql",
         "src/trace_processor/stdlib/experimental/proto_path.sql",
         "src/trace_processor/stdlib/pkvm/hypervisor.sql",
+        "src/trace_processor/stdlib/sched/sched_span.sql",
     ],
     cmd: "$(location tools/gen_amalgamated_sql.py) --namespace=stdlib --cpp-out=$(out) $(in)",
     out: [
