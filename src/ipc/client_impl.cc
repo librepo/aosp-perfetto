@@ -102,6 +102,7 @@ void ClientImpl::BindService(base::WeakPtr<ServiceProxy> service_proxy) {
   qr.request_id = request_id;
   qr.service_proxy = service_proxy;
   queued_requests_.emplace(request_id, std::move(qr));
+  waiting_for_reply_bindings_.emplace_back(service_proxy);
 }
 
 void ClientImpl::UnbindService(ServiceID service_id) {
@@ -191,8 +192,16 @@ void ClientImpl::OnDisconnect(base::UnixSocket*) {
         service_proxy->OnDisconnect();
     });
   }
+  for (const base::WeakPtr<ServiceProxy>& sp : waiting_for_reply_bindings_) {
+    base::WeakPtr<ServiceProxy> service_proxy = sp;
+    task_runner_->PostTask([service_proxy] {
+      if (service_proxy)
+        service_proxy->OnDisconnect();
+    });
+  }
   service_bindings_.clear();
   queued_bindings_.clear();
+  waiting_for_reply_bindings_.clear();
 }
 
 void ClientImpl::OnDataAvailable(base::UnixSocket*) {
@@ -285,6 +294,10 @@ void ClientImpl::OnBindServiceReply(QueuedRequest req,
                                    reply.service_id(), std::move(methods));
   service_bindings_[reply.service_id()] = service_proxy;
   service_proxy->OnConnect(true /* success */);
+  waiting_for_reply_bindings_.remove_if(
+      [&service_proxy](const base::WeakPtr<ServiceProxy>& elem) {
+        return service_proxy.get() == elem.get();
+      });
 }
 
 void ClientImpl::OnInvokeMethodReply(QueuedRequest req,

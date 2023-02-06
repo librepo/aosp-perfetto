@@ -105,6 +105,8 @@ class ClientImpl : public Client, public base::UnixSocket::EventListener {
 
   // Queue of calls to BindService() that happened before the socket connected.
   std::list<base::WeakPtr<ServiceProxy>> queued_bindings_;
+  // XXX
+  std::list<base::WeakPtr<ServiceProxy>> waiting_for_reply_bindings_;
 
   base::WeakPtrFactory<Client> weak_ptr_factory_;  // Keep last.
 };
