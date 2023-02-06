@@ -120,3 +120,199 @@ class TablesSched(TestSuite):
         19,"ftrace_event",1735490039439,"sched_waking",1,298,18,1
         20,"ftrace_event",1735490042084,"sched_waking",1,298,19,1
         """))
+
+  def test_thread_executing_span_graph(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_wakeup_trace.atr'),
+        query="""
+        SELECT IMPORT('experimental.thread_executing_span');
+        SELECT
+          ts,
+          dur,
+          tid,
+          pid,
+          thread_name,
+          process_name,
+          waker_thread_name,
+          waker_process_name,
+          blocked_dur,
+          blocked_state,
+          blocked_function
+        FROM experimental_thread_executing_span_graph
+          WHERE blocked_function IS NOT NULL
+        ORDER BY ts, tid
+        LIMIT 10
+        """,
+        out=Csv("""
+        "ts","dur","tid","pid","thread_name","process_name","waker_thread_name","waker_process_name","blocked_dur","blocked_state","blocked_function"
+        1736413946850,576475,527,527,"adbd","/apex/com.android.adbd/bin/adbd","shell svc 3476","/apex/com.android.adbd/bin/adbd",507,"D","__down_read_common"
+        1737047193524,1070032,3482,3482,"cmd","cmd","binder:3482_2","cmd",3892,"D","rwsem_down_write_slowpath"
+        1737107227334,13924,15,15,"rcub/0","rcub/0","ActivityManager","system_server",10790,"D","rcu_boost_kthread"
+        1737107244629,14884,17,17,"rcu_exp_gp_kthr","rcu_exp_gp_kthr","system_server","system_server",41867,"D","rcu_exp_sel_wait_wake"
+        1737107251086,7335,15,15,"rcub/0","rcub/0","system_server","system_server",9828,"D","rcu_boost_kthread"
+        1737107254718,"[NULL]",1821,1800,"binder:1800_1","com.android.music","rcu_exp_gp_kthr","rcu_exp_gp_kthr",75180,"D","synchronize_rcu_expedited"
+        1737114706120,6053987,1801,1789,"binder:1789_1","com.android.provision","Jit thread pool","com.android.providers.media.module",5495734,"D","rwsem_down_write_slowpath"
+        1737116846911,"[NULL]",2125,2110,"Profile Saver","com.android.externalstorage","binder:1789_1","com.android.provision",2664091,"D","rwsem_down_write_slowpath"
+        1737120785844,15257,15,15,"rcub/0","rcub/0","ActivityManager","system_server",9143,"D","rcu_boost_kthread"
+        1737120805447,16572,17,17,"rcu_exp_gp_kthr","rcu_exp_gp_kthr","android.bg","system_server",47725,"D","rcu_exp_sel_wait_wake"
+        """))
+
+  def test_thread_executing_span_graph_contains_forked_states(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_wakeup_trace.atr'),
+        query="""
+        SELECT IMPORT('experimental.thread_executing_span');
+        SELECT
+          ts,
+          dur,
+          tid,
+          pid,
+          thread_name,
+          process_name,
+          waker_thread_name,
+          waker_process_name,
+          blocked_dur,
+          blocked_state,
+          blocked_function
+        FROM experimental_thread_executing_span_graph
+          WHERE id = 348
+        """,
+        out=Csv("""
+        "ts","dur","tid","pid","thread_name","process_name","waker_thread_name","waker_process_name","blocked_dur","blocked_state","blocked_function"
+        1735842081507,293868,3475,527,"shell svc 3474","/apex/com.android.adbd/bin/adbd","adbd","/apex/com.android.adbd/bin/adbd","[NULL]","[NULL]","[NULL]"
+        """))
+
+  def test_thread_executing_span_descendants_null(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_wakeup_trace.atr'),
+        query="""
+        SELECT IMPORT('experimental.thread_executing_span');
+        SELECT
+          ts,
+          dur,
+          tid,
+          pid,
+          thread_name,
+          process_name,
+          waker_thread_name,
+          waker_process_name,
+          blocked_dur,
+          blocked_state,
+          blocked_function,
+          depth,
+          is_root
+        FROM EXPERIMENTAL_THREAD_EXECUTING_SPAN_DESCENDANTS(NULL)
+        ORDER BY depth DESC, ts, tid
+        LIMIT 10
+        """,
+        out=Csv("""
+        "ts","dur","tid","pid","thread_name","process_name","waker_thread_name","waker_process_name","blocked_dur","blocked_state","blocked_function","depth","is_root"
+        1737289447931,"[NULL]",447,447,"android.hardwar","/vendor/bin/hw/android.hardware.memtrack-service.example","android.bg","system_server",11816,"S","[NULL]",147,0
+        1737289429071,22394,670,642,"android.bg","system_server","android.hardwar","/vendor/bin/hw/android.hardware.memtrack-service.example",8582,"S","[NULL]",146,0
+        1737289416526,19589,447,447,"android.hardwar","/vendor/bin/hw/android.hardware.memtrack-service.example","android.bg","system_server",12072,"S","[NULL]",145,0
+        1737289397259,23230,670,642,"android.bg","system_server","android.hardwar","/vendor/bin/hw/android.hardware.memtrack-service.example",8709,"S","[NULL]",144,0
+        1737289384895,19559,447,447,"android.hardwar","/vendor/bin/hw/android.hardware.memtrack-service.example","android.bg","system_server",12367,"S","[NULL]",143,0
+        1737289363854,24696,670,642,"android.bg","system_server","android.hardwar","/vendor/bin/hw/android.hardware.memtrack-service.example",15517,"S","[NULL]",142,0
+        1737289343262,29266,447,447,"android.hardwar","/vendor/bin/hw/android.hardware.memtrack-service.example","android.bg","system_server",8978146,"S","[NULL]",141,0
+        1737280327177,11193,404,398,"binder:398_2","/apex/com.android.os.statsd/bin/statsd","statsd.writer","/apex/com.android.os.statsd/bin/statsd",4756885,"S","[NULL]",140,0
+        1737280356187,8992150,670,642,"android.bg","system_server","android.hardwar","/vendor/bin/hw/android.hardware.memtrack-service.example",15407,"S","[NULL]",140,0
+        1737280299351,34047,633,398,"statsd.writer","/apex/com.android.os.statsd/bin/statsd","android.bg","system_server",4732235,"S","[NULL]",139,0
+        """))
+
+  def test_thread_executing_span_ancestors_null(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_wakeup_trace.atr'),
+        query="""
+        SELECT IMPORT('experimental.thread_executing_span');
+        SELECT
+          ts,
+          dur,
+          tid,
+          pid,
+          thread_name,
+          process_name,
+          waker_thread_name,
+          waker_process_name,
+          blocked_dur,
+          blocked_state,
+          blocked_function,
+          height,
+          is_leaf
+        FROM EXPERIMENTAL_THREAD_EXECUTING_SPAN_ANCESTORS(NULL)
+        ORDER BY height DESC, ts, tid
+        LIMIT 10
+        """,
+        out=Csv("""
+        "ts","dur","tid","pid","thread_name","process_name","waker_thread_name","waker_process_name","blocked_dur","blocked_state","blocked_function","height","is_leaf"
+        1737491479064,104011,3508,3487,"CodecLooper","com.android.providers.media.module","HwBinder:563_5","media.swcodec",156903,"S","[NULL]",79,0
+        1737491479064,104011,3508,3487,"CodecLooper","com.android.providers.media.module","HwBinder:563_5","media.swcodec",156903,"S","[NULL]",79,0
+        1737491571706,57147,1290,563,"HwBinder:563_5","media.swcodec","CodecLooper","com.android.providers.media.module",70723,"S","[NULL]",78,0
+        1737491571706,57147,1290,563,"HwBinder:563_5","media.swcodec","CodecLooper","com.android.providers.media.module",70723,"S","[NULL]",78,0
+        1737491617751,74389,3508,3487,"CodecLooper","com.android.providers.media.module","HwBinder:563_5","media.swcodec",34676,"S","[NULL]",77,0
+        1737491617751,74389,3508,3487,"CodecLooper","com.android.providers.media.module","HwBinder:563_5","media.swcodec",34676,"S","[NULL]",77,0
+        1740045485197,2703108,3549,3549,"externalstorage","com.android.externalstorage","binder:3549_2","com.android.externalstorage",12018388,"S","[NULL]",77,0
+        1740101804864,128115892,3548,3487,"AsyncTask #1","com.android.providers.media.module","binder:553_3","/system/bin/mediaserver",17486,"S","[NULL]",77,0
+        1737491682185,36565,1290,563,"HwBinder:563_5","media.swcodec","CodecLooper","com.android.providers.media.module",53332,"S","[NULL]",76,0
+        1737491682185,36565,1290,563,"HwBinder:563_5","media.swcodec","CodecLooper","com.android.providers.media.module",53332,"S","[NULL]",76,0
+        """))
+
+  def test_thread_executing_span_descendants_id(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_wakeup_trace.atr'),
+        query="""
+        SELECT IMPORT('experimental.thread_executing_span');
+        SELECT
+          thread_name,
+          waker_thread_name,
+          depth,
+          is_root
+        FROM EXPERIMENTAL_THREAD_EXECUTING_SPAN_DESCENDANTS(10834) ORDER BY depth
+        """,
+        out=Csv("""
+        "thread_name","waker_thread_name","depth","is_root"
+        "android.hardwar","android.bg",0,0
+        "android.bg","android.hardwar",1,0
+        "android.hardwar","android.bg",2,0
+        """))
+
+  def test_thread_executing_span_ancestors_id(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_wakeup_trace.atr'),
+        query="""
+        SELECT IMPORT('experimental.thread_executing_span');
+        SELECT
+          thread_name,
+          waker_thread_name,
+          height,
+          is_leaf
+        FROM EXPERIMENTAL_THREAD_EXECUTING_SPAN_ANCESTORS(10840) ORDER BY height
+        """,
+        out=Csv("""
+        "thread_name","waker_thread_name","height","is_leaf"
+        "android.hardwar","android.bg",0,1
+        "android.bg","android.hardwar",1,0
+        """))
+
+  def test_thread_executing_span_from_non_sleep_thread_state(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_wakeup_trace.atr'),
+        query="""
+        SELECT IMPORT('experimental.thread_executing_span');
+        SELECT EXPERIMENTAL_THREAD_EXECUTING_SPAN_ID_FROM_THREAD_STATE_ID(11933) AS thread_executing_span_id
+        """,
+        out=Csv("""
+        "thread_executing_span_id"
+        11888
+        """))
+
+  def test_thread_executing_span_from_sleep_thread_state(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_wakeup_trace.atr'),
+        query="""
+        SELECT IMPORT('experimental.thread_executing_span');
+        SELECT EXPERIMENTAL_THREAD_EXECUTING_SPAN_ID_FROM_THREAD_STATE_ID(11845) AS thread_executing_span_id
+        """,
+        out=Csv("""
+        "thread_executing_span_id"
+        "[NULL]"
+        """))
