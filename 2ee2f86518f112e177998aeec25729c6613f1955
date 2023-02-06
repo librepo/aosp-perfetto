@@ -50,6 +50,24 @@
       "message": "Hi Hector 😊, can this change be merged?",
       "revId": "2ee2f86518f112e177998aeec25729c6613f1955",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09928fac_c9650561",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-06T10:05:08Z",
+      "side": 1,
+      "message": "Hi! Yes lets merge it 😊 I have taken the liberty of updating the screenshot golden images and running the formatter \u0026 linter. You can see the diff here: https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2418480/2..3\n\nAssuming the tests pass now I will +2 and we can land this :)",
+      "parentUuid": "822f77a2_861ef505",
+      "revId": "2ee2f86518f112e177998aeec25729c6613f1955",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

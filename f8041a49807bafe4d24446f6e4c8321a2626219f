@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80651538_96b96f9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-06T10:05:08Z",
+      "side": 1,
+      "message": "lgtm thanks! Just waiting to see if the tests pass before giving the +2.",
+      "revId": "f8041a49807bafe4d24446f6e4c8321a2626219f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
