@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e40a10_46893c6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1961723
+      },
+      "writtenOn": "2023-02-06T18:06:08Z",
+      "side": 1,
+      "message": "```\n% diff -u /tmp/config-{before,after}\n@@ -21,9 +23,15 @@\n     name: \"linux.perf\"\n     target_buffer: 1\n     perf_event_config {\n-      all_cpus: true\n-      sampling_frequency: 100\n-      target_cmdline: \"com.android.chrome*\"\n+      timebase {\n+        frequency: 100\n+        timestamp_clock: PERF_CLOCK_MONOTONIC\n+      }\n+      callstack_sampling {\n+        scope {\n+          target_cmdline: \"com.android.chrome\"\n+        }\n+      }\n     }\n   }\n }\n```",
+      "revId": "ac5c468deafc7ca50af32e7e9c109e64a1072818",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
