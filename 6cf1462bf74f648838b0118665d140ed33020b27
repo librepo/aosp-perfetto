@@ -39,6 +39,30 @@
       },
       "revId": "6cf1462bf74f648838b0118665d140ed33020b27",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "951d890f_420f98da",
+        "filename": "ui/build.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-06T10:15:08Z",
+      "side": 1,
+      "message": "For some reason I see this message occasionally, because the script does not find frontend_bundle.js (which is not needed for the tests AFAIU, because I assume these use Node module resolution instead). I\u0027m not sure why exactly that happens, can file a bug to investigate it further if you would like.",
+      "parentUuid": "75344a8d_c4e57b59",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 259,
+        "endChar": 3
+      },
+      "revId": "6cf1462bf74f648838b0118665d140ed33020b27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
