@@ -44,6 +44,7 @@ import {
   publishThreads,
 } from '../frontend/publish';
 import {Router} from '../frontend/router';
+import {TraceSizeTab} from '../frontend/trace_size_panel';
 
 import {
   CounterAggregationController,
@@ -537,6 +538,13 @@ export class TraceController extends Controller<States> {
           text: 'Reliable Range Start',
         }));
       }
+    }
+
+    if (ANALYZE_TRACE_PROTO_CONTENT_FLAG.get()) {
+      frontendGlobals.bottomTabList.addTab({
+        kind: TraceSizeTab.kind,
+        config: {},
+      });
     }
 
     return engineMode;
