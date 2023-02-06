@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "482a4b49_81750083",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-06T13:39:51Z",
+      "side": 1,
+      "message": "Sorry for the delay",
+      "revId": "8596a48017d9fc072e67bda5596d03acd7c25f22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf5ae3f_43cdd69e",
+        "filename": "include/perfetto/ext/base/threading/channel.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-06T13:39:51Z",
+      "side": 1,
+      "message": "or closed?",
+      "range": {
+        "startLine": 52,
+        "startChar": 73,
+        "endLine": 52,
+        "endChar": 78
+      },
+      "revId": "8596a48017d9fc072e67bda5596d03acd7c25f22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a3746f9_6b6eaba8",
+        "filename": "include/perfetto/ext/base/threading/channel.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-06T13:39:51Z",
+      "side": 1,
+      "message": "Nit: maybe it\u0027s just me, but the names Read() and Write() sound like names of blocking functions. How `ReadNonBlocking`?",
+      "range": {
+        "startLine": 82,
+        "startChar": 13,
+        "endLine": 82,
+        "endChar": 17
+      },
+      "revId": "8596a48017d9fc072e67bda5596d03acd7c25f22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d0bd2e7_358cf44d",
+        "filename": "include/perfetto/ext/base/threading/channel.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-06T13:39:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 68
+      },
+      "revId": "8596a48017d9fc072e67bda5596d03acd7c25f22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa98ddb6_4d131b23",
+        "filename": "include/perfetto/ext/base/threading/channel.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-06T13:39:51Z",
+      "side": 1,
+      "message": "I think it would be nice for the API to handle the case where the channel is closed gracefully.\n\nGiven that the channel is multiproducer, there can be multiple entities trying to Close the channel without coordinating with each other.\n\nWhat if Write returned a struct with two values (success and is_closed)?",
+      "range": {
+        "startLine": 100,
+        "startChar": 51,
+        "endLine": 100,
+        "endChar": 76
+      },
+      "revId": "8596a48017d9fc072e67bda5596d03acd7c25f22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "873475c6_e46a4afe",
+        "filename": "include/perfetto/ext/base/threading/channel.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-06T13:39:51Z",
+      "side": 1,
+      "message": "PERFETTO_WARN_UNUSED_RESULT",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 6
+      },
+      "revId": "8596a48017d9fc072e67bda5596d03acd7c25f22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed13cc64_2d8e5f31",
+        "filename": "src/base/threading/channel_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-06T13:39:51Z",
+      "side": 1,
+      "message": "PERFETTO_CHECK",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "8596a48017d9fc072e67bda5596d03acd7c25f22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
