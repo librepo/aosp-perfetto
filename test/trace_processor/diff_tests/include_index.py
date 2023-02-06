@@ -28,6 +28,7 @@ sys.path.append(TRACE_PROCESSOR_TEST_DIR)
 from diff_tests.android.tests import Android
 from diff_tests.android.tests_bugreport import AndroidBugreport
 from diff_tests.android.tests_games import AndroidGames
+from diff_tests.android.tests_adservices import AndroidAdservices
 from diff_tests.atrace.tests import Atrace
 from diff_tests.atrace.tests_error_handling import AtraceErrorHandling
 from diff_tests.camera.tests import Camera
@@ -90,6 +91,7 @@ sys.path.pop()
 def fetch_all_diff_tests(index_path: str) -> List['testing.TestCase']:
   return [
       *Android(index_path, 'android', 'Android').fetch(),
+      *AndroidAdservices(index_path, 'android', 'AndroidAdservices').fetch(),
       *AndroidBugreport(index_path, 'android', 'AndroidBugreport').fetch(),
       *AndroidGames(index_path, 'android', 'AndroidGames').fetch(),
       *Atrace(index_path, 'atrace', 'Atrace').fetch(),
