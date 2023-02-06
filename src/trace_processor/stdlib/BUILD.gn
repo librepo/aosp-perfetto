@@ -24,6 +24,7 @@ perfetto_amalgamated_sql_header("gen_amalgamated_stdlib") {
     "common",
     "experimental",
     "pkvm",
+    "sched",
   ]
   generated_header = "amalgamated_stdlib.h"
   namespace = "stdlib"
