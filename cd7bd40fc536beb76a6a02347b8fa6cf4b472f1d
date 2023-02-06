@@ -51,6 +51,24 @@
       "message": "Please resolve the merge conflict. For example, the `test/trace_processor/android/index` file no longer exists.",
       "revId": "cd7bd40fc536beb76a6a02347b8fa6cf4b472f1d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebf1826_6ac67755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1789915
+      },
+      "writtenOn": "2023-02-06T17:11:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7c34278_3516db9e",
+      "revId": "cd7bd40fc536beb76a6a02347b8fa6cf4b472f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

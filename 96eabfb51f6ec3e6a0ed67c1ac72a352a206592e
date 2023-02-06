@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b787c3_06dd9c87",
+        "filename": "src/trace_processor/metrics/sql/android/adservices.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1789915
+      },
+      "writtenOn": "2023-02-06T17:11:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d114ce8_74b056fd",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "96eabfb51f6ec3e6a0ed67c1ac72a352a206592e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57168fab_4befe58d",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-01T09:14:21Z",
       "side": 1,
       "message": "About adding a new file: this is a good idea in general, but this is discouraged if you think there will not be any more tests in the future. If testing AndroidAdsercvices is a one off, it would be better to add it to android/tests.py.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "96eabfb51f6ec3e6a0ed67c1ac72a352a206592e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3b7353_3c5fb0b9",
+        "filename": "test/trace_processor/diff_tests/android/tests_adservices.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1789915
+      },
+      "writtenOn": "2023-02-06T17:11:18Z",
+      "side": 1,
+      "message": "The assumption is that we\u0027ll want to add additional metrics at some point. Let me know if you\u0027d prefer us to put this in android.py for the time being.",
+      "parentUuid": "57168fab_4befe58d",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53c74cfd_2c0b3ffe",
+        "filename": "test/trace_processor/diff_tests/android/tests_adservices.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1789915
+      },
+      "writtenOn": "2023-02-06T17:11:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c85d4587_dcf2964c",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "96eabfb51f6ec3e6a0ed67c1ac72a352a206592e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e42a4f8_be2d41f6",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-02-01T09:14:21Z",
       "side": 1,
       "message": "Could you keep alphabetical order?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 77
+      },
+      "revId": "96eabfb51f6ec3e6a0ed67c1ac72a352a206592e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "347db0d7_ef571b5c",
+        "filename": "test/trace_processor/diff_tests/include_index.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1789915
+      },
+      "writtenOn": "2023-02-06T17:11:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e42a4f8_be2d41f6",
       "range": {
         "startLine": 96,
         "startChar": 0,
