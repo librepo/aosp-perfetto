@@ -37,6 +37,8 @@ interface PopupMenuButtonAttrs {
   icon: string;
   // List of popup menu items
   items: PopupMenuItem[];
+
+  props?: any;
 }
 
 // To ensure having at most one popup menu on the screen at a time, we need to
@@ -142,6 +144,7 @@ export class PopupMenuButton implements m.ClassComponent<PopupMenuButtonAttrs> {
   }
 
   view(vnode: m.Vnode<PopupMenuButtonAttrs, this>) {
+    const props = vnode.attrs.props;
     return m(
         '.dropdown',
         m('i.material-icons',
@@ -149,6 +152,7 @@ export class PopupMenuButton implements m.ClassComponent<PopupMenuButtonAttrs> {
             onclick: () => {
               this.setVisible(!this.popupShown);
             },
+            ...props,
           },
           vnode.attrs.icon),
         m(this.popupShown ? '.popup-menu.opened' : '.popup-menu.closed',
