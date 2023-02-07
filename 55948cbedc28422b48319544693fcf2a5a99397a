@@ -34,6 +34,52 @@
       "parentUuid": "7bbe462c_325c1173",
       "revId": "55948cbedc28422b48319544693fcf2a5a99397a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9aa3809_baa549d7",
+        "filename": "src/traced/probes/power/linux_power_sysfs_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-07T16:51:24Z",
+      "side": 1,
+      "message": "`\u0026\u0026 *voltage !\u003d 0`",
+      "range": {
+        "startLine": 95,
+        "startChar": 13,
+        "endLine": 95,
+        "endChar": 14
+      },
+      "revId": "55948cbedc28422b48319544693fcf2a5a99397a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de20ce5f_dd5a1fd8",
+        "filename": "src/traced/probes/power/linux_power_sysfs_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-07T16:51:24Z",
+      "side": 1,
+      "message": "`\u0026\u0026 *voltage !\u003d 0`\n\nJust to avoid dividing by 0 if the sysfs data doesn\u0027t make sense",
+      "range": {
+        "startLine": 95,
+        "startChar": 13,
+        "endLine": 95,
+        "endChar": 14
+      },
+      "revId": "55948cbedc28422b48319544693fcf2a5a99397a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
