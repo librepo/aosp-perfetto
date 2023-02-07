@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91139521_55364362",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-07T18:00:32Z",
+      "side": 1,
+      "message": "\"now\"?",
+      "range": {
+        "startLine": 19,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "76b870977a8efb34de8275c10b6d40b614fcf677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56309feb_3cb72cbd",
+        "filename": "src/ipc/client_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-07T18:00:32Z",
+      "side": 1,
+      "message": "As discussed offline, can we just go through queued_requests_ and filter by kMsgBindServiceFieldNumber",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 77
+      },
+      "revId": "76b870977a8efb34de8275c10b6d40b614fcf677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32ca4796_d6e9a186",
+        "filename": "src/ipc/client_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-07T18:00:32Z",
+      "side": 1,
+      "message": "As discussed offline this should be an OnConnect(false) because the ServiceProcy never saw the OnConnect (because that happens only when the binding is successful).",
+      "range": {
+        "startLine": 199,
+        "startChar": 23,
+        "endLine": 199,
+        "endChar": 35
+      },
+      "revId": "76b870977a8efb34de8275c10b6d40b614fcf677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
