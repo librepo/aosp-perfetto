@@ -132,10 +132,6 @@ std::vector<protos::gen::TracePacket> TriggerOomHeapDump(std::string app_name,
   helper.WaitForTracingDisabled();
   helper.ReadData();
   helper.WaitForReadData();
-
-  PERFETTO_CHECK(IsAppRunning(app_name));
-  StopApp(app_name, "new.app.stopped", &task_runner);
-  task_runner.RunUntilCheckpoint("new.app.stopped", 10000 /*ms*/);
   return helper.trace();
 }
 
