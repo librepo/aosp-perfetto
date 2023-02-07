@@ -19,6 +19,7 @@ perfetto_sql_source_set("common") {
     "counters.sql",
     "metadata.sql",
     "percentiles.sql",
+    "sched_span.sql",
     "slices.sql",
     "timestamps.sql",
   ]
