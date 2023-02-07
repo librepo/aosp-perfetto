@@ -104,5 +104,67 @@ TEST(LinuxPowerSysfsDataSourceTest, MultipleBatteries) {
   EXPECT_EQ(*battery_info_->GetChargeCounterUah(main_battery_idx), 3074000);
 }
 
+TEST(LinuxPowerSysfsDataSourceTest, EnergyNowVoltageMissing) {
+  base::TmpDirTree tmpdir;
+  std::unique_ptr<LinuxPowerSysfsDataSource::BatteryInfo> battery_info_;
+
+  tmpdir.AddDir("BAT0");
+  tmpdir.AddFile("BAT0/type", "Battery\n");
+  tmpdir.AddFile("BAT0/present", "1\n");
+  tmpdir.AddFile("BAT0/capacity", "95\n");          // 95 percent.
+  tmpdir.AddFile("BAT0/energy_now", "56680000\n");  // 56680000 µWh.
+
+  battery_info_.reset(
+      new LinuxPowerSysfsDataSource::BatteryInfo(tmpdir.path().c_str()));
+
+  EXPECT_EQ(battery_info_->num_batteries(), 1u);
+  EXPECT_EQ(*battery_info_->GetCapacityPercent(0), 95);
+  // Can't calculate charge_now: the battery doesn't report its voltage value.
+  EXPECT_FALSE(battery_info_->GetChargeCounterUah(0));
+}
+
+TEST(LinuxPowerSysfsDataSourceTest, EnergyNowVoltageNow) {
+  base::TmpDirTree tmpdir;
+  std::unique_ptr<LinuxPowerSysfsDataSource::BatteryInfo> battery_info_;
+
+  tmpdir.AddDir("BAT0");
+  tmpdir.AddFile("BAT0/type", "Battery\n");
+  tmpdir.AddFile("BAT0/present", "1\n");
+  tmpdir.AddFile("BAT0/capacity", "95\n");           // 95 percent.
+  tmpdir.AddFile("BAT0/energy_now", "56680000\n");   // 56680000 µWh.
+  tmpdir.AddFile("BAT0/voltage_now", "17356000\n");  // Now at 17.356 µV.
+
+  battery_info_.reset(
+      new LinuxPowerSysfsDataSource::BatteryInfo(tmpdir.path().c_str()));
+
+  EXPECT_EQ(battery_info_->num_batteries(), 1u);
+  EXPECT_EQ(*battery_info_->GetCapacityPercent(0), 95);
+  // Calculate charge_now from energy_now divided by voltage_now.
+  EXPECT_EQ(*battery_info_->GetChargeCounterUah(0), 3265729);
+}
+
+TEST(LinuxPowerSysfsDataSourceTest, EnergyNowVoltageMaxDesign) {
+  base::TmpDirTree tmpdir;
+  std::unique_ptr<LinuxPowerSysfsDataSource::BatteryInfo> battery_info_;
+
+  tmpdir.AddDir("BAT0");
+  tmpdir.AddFile("BAT0/type", "Battery\n");
+  tmpdir.AddFile("BAT0/present", "1\n");
+  tmpdir.AddFile("BAT0/capacity", "95\n");           // 95 percent.
+  tmpdir.AddFile("BAT0/energy_now", "56680000\n");   // 56680000 µWh.
+  tmpdir.AddFile("BAT0/voltage_now", "17356000\n");  // Now at 17.356 V.
+  tmpdir.AddFile("BAT0/voltage_max_design",
+                 "19000000\n");  // Max 19 V by design.
+
+  battery_info_.reset(
+      new LinuxPowerSysfsDataSource::BatteryInfo(tmpdir.path().c_str()));
+
+  EXPECT_EQ(battery_info_->num_batteries(), 1u);
+  EXPECT_EQ(*battery_info_->GetCapacityPercent(0), 95);
+  // Calculate charge_now from energy_now divided by voltage_max_design, which
+  // takes precedence over voltage_now.
+  EXPECT_EQ(*battery_info_->GetChargeCounterUah(0), 2983157);
+}
+
 }  // namespace
 }  // namespace perfetto

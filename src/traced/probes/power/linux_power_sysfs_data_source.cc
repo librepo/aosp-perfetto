@@ -80,8 +80,22 @@ base::Optional<int64_t>
 LinuxPowerSysfsDataSource::BatteryInfo::GetChargeCounterUah(
     size_t battery_idx) {
   PERFETTO_CHECK(battery_idx < sysfs_battery_subdirs_.size());
-  return ReadFileAsInt64(power_supply_dir_path_ + "/" +
-                         sysfs_battery_subdirs_[battery_idx] + "/charge_now");
+  auto battery_path =
+      power_supply_dir_path_ + "/" + sysfs_battery_subdirs_[battery_idx] + "/";
+  auto charge_now = ReadFileAsInt64(battery_path + "charge_now");
+  if (charge_now)
+    return charge_now;
+
+  // If charge_now is missing, try to calculate charge_now from energy_now
+  // divided by voltage_now or voltage_max_design.
+  auto energy_now = ReadFileAsInt64(battery_path + "energy_now");
+  auto voltage = ReadFileAsInt64(battery_path + "voltage_max_design");
+  if (!voltage)
+    voltage = ReadFileAsInt64(battery_path + "voltage_now");
+  if (voltage && energy_now)
+    return *energy_now * 1000000 / *voltage;
+
+  return base::nullopt;
 }
 
 base::Optional<int64_t>
