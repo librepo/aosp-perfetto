@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8fed93d_a9fd7b38",
+        "filename": "src/trace_processor/metrics/sql/android/adservices.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-07T09:35:54Z",
+      "side": 1,
+      "message": "Could you please move to drop to be just over the CREATE VIEW line? This is the standard way we use in our metrics.",
+      "parentUuid": "10b787c3_06dd9c87",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "96eabfb51f6ec3e6a0ed67c1ac72a352a206592e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57168fab_4befe58d",
         "filename": "test/trace_processor/diff_tests/android/tests_adservices.py",
         "patchSetId": 7
