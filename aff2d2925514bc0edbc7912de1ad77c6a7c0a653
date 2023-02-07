@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a6f82ac_2255f2c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-07T17:19:26Z",
+      "side": 1,
+      "message": "Thanks, I guess I don\u0027t have a lot to add to Eric\u0027s review!",
+      "revId": "aff2d2925514bc0edbc7912de1ad77c6a7c0a653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2753c63f_dfc1bd21",
@@ -77,6 +94,23 @@
         "endLine": 27,
         "endChar": 56
       },
+      "revId": "aff2d2925514bc0edbc7912de1ad77c6a7c0a653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12dfa4a6_fe42d1e8",
+        "filename": "docs/reference/synthetic-track-event.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-07T17:19:26Z",
+      "side": 1,
+      "message": "Nit: the textproto indentation is sometimes a little inconsistent. How about running the textproto through a formatter (2 spaces indentations look best to me).",
       "revId": "aff2d2925514bc0edbc7912de1ad77c6a7c0a653",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
