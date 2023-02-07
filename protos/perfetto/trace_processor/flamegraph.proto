@@ -45,5 +45,5 @@ message FlamegraphData {
     repeated Node children = 3;
   }
 
-  repeated Node root_nodes = 2;
+  optional Node root = 2;
 }

@@ -25,6 +25,7 @@
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/trace_processor/demangle.h"
+#include "protos/perfetto/trace_processor/profile_builder.pbzero.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/util/annotated_callsites.h"
@@ -233,6 +234,42 @@ bool GProfileBuilder::AddSample(uint32_t callsite_id,
   return true;
 }
 
+bool GProfileBuilder::AddSample(const protos::pbzero::Stack_Decoder& stack,
+                                const protozero::PackedVarInt& values) {
+  PERFETTO_CHECK(!finalized_);
+  std::vector<uint64_t> location_ids;
+  for (auto it = stack.frames(); it; ++it) {
+    protos::pbzero::Frame_Decoder frame(it->data(), it->size());
+    if (frame.has_name()) {
+      uint64_t location_id =
+          WriteFakeLocationIfNeeded(frame.name().ToStdString());
+      location_ids.push_back(location_id);
+    } else if (frame.has_callsite_id()) {
+      const protozero::PackedVarInt& ids =
+          GetLocationIdsForCallsite(CallsiteId(frame.callsite_id()));
+      for (auto* p = ids.data(); p < ids.data() + ids.size();) {
+        uint64_t location_id;
+        p = protozero::proto_utils::ParseVarInt(p, ids.data() + ids.size(),
+                                                &location_id);
+        location_ids.push_back(location_id);
+      }
+    }
+  }
+
+  if (location_ids.size() == 0) {
+    return false;
+  }
+
+  protozero::PackedVarInt packed_location_ids;
+  for (auto it = location_ids.rbegin(); it != location_ids.rend(); ++it) {
+    packed_location_ids.Append(*it);
+  }
+  auto* sample = result_->add_sample();
+  sample->set_value(values);
+  sample->set_location_id(packed_location_ids);
+  return true;
+}
+
 void GProfileBuilder::Finalize() {
   if (finalized_) {
     return;
@@ -314,14 +351,34 @@ uint64_t GProfileBuilder::WriteLocationIfNeeded(
   return id;
 }
 
+uint64_t GProfileBuilder::WriteFakeLocationIfNeeded(const std::string& name) {
+  int64_t name_id = string_table_.InternString(base::StringView(name));
+  auto it = seen_fake_locations_.find(name_id);
+  if (it != seen_fake_locations_.end()) {
+    return it->second;
+  }
+
+  uint64_t& id =
+      locations_[Location{0, 0, {{WriteFakeFunctionIfNeeded(name_id), 0}}}];
+
+  if (id == 0) {
+    id = locations_.size();
+  }
+
+  seen_fake_locations_.insert({name_id, id});
+
+  return id;
+}
+
 void GProfileBuilder::WriteLocations() {
   for (const auto& entry : locations_) {
     auto* location = result_->add_location();
     location->set_id(entry.second);
     location->set_mapping_id(entry.first.mapping_id);
-    location->set_address(entry.first.rel_pc +
-                          GetMapping(entry.first.mapping_id).memory_start);
-
+    if (entry.first.mapping_id != 0) {
+      location->set_address(entry.first.rel_pc +
+                            GetMapping(entry.first.mapping_id).memory_start);
+    }
     for (const Line& line : entry.first.lines) {
       auto* l = location->add_line();
       l->set_function_id(line.function_id);
@@ -378,6 +435,13 @@ std::vector<GProfileBuilder::Line> GProfileBuilder::GetLinesForSymbolSetId(
   GetMapping(mapping_id).debug_info.has_line_numbers = true;
 
   return lines;
+}
+
+uint64_t GProfileBuilder::WriteFakeFunctionIfNeeded(int64_t name_id) {
+  auto ins = functions_.insert(
+      {Function{name_id, kEmptyStringIndex, kEmptyStringIndex},
+       functions_.size() + 1});
+  return ins.first->second;
 }
 
 uint64_t GProfileBuilder::WriteFunctionIfNeeded(
