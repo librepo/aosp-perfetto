@@ -348,6 +348,7 @@ function compileProtos() {
     'protos/perfetto/trace/trace.proto',
     'protos/perfetto/trace/trace_packet.proto',
     'protos/perfetto/trace_processor/trace_processor.proto',
+    'protos/perfetto/trace_processor/flamegraph.proto',
   ];
   // Can't put --no-comments here - The comments are load bearing for
   // the pbts invocation which follows.
