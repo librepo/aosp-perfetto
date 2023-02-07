@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b4032b8_1d414566",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-07T03:45:51Z",
+      "side": 1,
+      "message": "Eric, Daniele: would appreciate both your input to see if everything makes sense or something could be done in more optimal way.",
+      "revId": "aff2d2925514bc0edbc7912de1ad77c6a7c0a653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
