@@ -20,6 +20,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <cstddef>
 #include <limits>
 #include <memory>
 
@@ -64,6 +65,11 @@ class TraceBlobView {
     blob_.reset(new TraceBlob(std::move(blob)));
   }
 
+  TraceBlobView(RefPtr<TraceBlob> blob, size_t offset, uint32_t length)
+      : blob_(std::move(blob)), data_(blob_->data() + offset), length_(length) {
+    PERFETTO_DCHECK(offset + length_ <= blob_->size());
+  }
+
   // Trivial empty ctor.
   TraceBlobView() : data_(nullptr), length_(0) {}
 
@@ -105,9 +111,10 @@ class TraceBlobView {
   bool operator!=(const TraceBlobView& rhs) const { return !(*this == rhs); }
 
   const uint8_t* data() const { return data_; }
-  // TODO(primiano): normalize length() vs size() usage.
+  size_t offset() const { return static_cast<size_t>(data_ - blob_->data()); }
   size_t length() const { return length_; }
   size_t size() const { return length_; }
+  RefPtr<TraceBlob> blob() const { return blob_; }
 
  private:
   TraceBlobView(RefPtr<TraceBlob> blob, const uint8_t* data, uint32_t length)
