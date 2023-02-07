@@ -136,6 +136,10 @@ class RefPtr {
   bool operator==(const RefPtr<U>& rhs) const {
     return ptr_ == rhs.ptr_;
   }
+  template <typename U>
+  bool operator!=(const RefPtr<U>& rhs) const {
+    return !(*this == rhs);
+  }
 
   T* get() const { return ptr_; }
   T* operator->() const { return ptr_; }
