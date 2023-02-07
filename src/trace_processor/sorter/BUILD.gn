@@ -20,6 +20,8 @@ assert(enable_perfetto_trace_processor)
 
 source_set("sorter") {
   sources = [
+    "tokenized_object_store.cc",
+    "tokenized_object_store.h",
     "trace_sorter.cc",
     "trace_sorter.h",
     "trace_sorter_internal.h",
@@ -41,6 +43,7 @@ source_set("sorter") {
 perfetto_unittest_source_set("unittests") {
   testonly = true
   sources = [
+    "tokenized_object_store_unittest.cc",
     "trace_sorter_queue_unittest.cc",
     "trace_sorter_unittest.cc",
   ]
