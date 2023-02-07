@@ -16,6 +16,24 @@
       "message": "A drive-by comment: can we emit raw data into the trace (i.e. as read from proc/sys-fs) and do  this math in TraceProcessor?\nTraceProcessor should be the place where we normalize things and make them uniform, not trace recording. If we do in traced_probes we\u0027ll never be able to debug cases where the kernel gives us weird values.\nI\u0027d suggest to move the normalization down into TP. We already deal with all sort of kernel versioning there.",
       "revId": "55948cbedc28422b48319544693fcf2a5a99397a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04a9a41b_8025a70f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-02-07T10:56:23Z",
+      "side": 1,
+      "message": "Sounds good. I\u0027ll move the conversion into TP.",
+      "parentUuid": "7bbe462c_325c1173",
+      "revId": "55948cbedc28422b48319544693fcf2a5a99397a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
