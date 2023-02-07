@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7a12e7e_f3b5d1ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-07T17:11:04Z",
+      "side": 1,
+      "message": "Ack as discussed offline. This was always meant to be an atomic relaxed check, surprised we didn\u0027t hit Tsan before on this, but hey.",
+      "revId": "76433aafe8d2a877975c59d3fd08c8f14f39d0cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e87f6e61_de0ff70e",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5577,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-07T17:11:04Z",
+      "side": 1,
+      "message": "Can you add a `std::this_thread::yield`",
+      "revId": "76433aafe8d2a877975c59d3fd08c8f14f39d0cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
