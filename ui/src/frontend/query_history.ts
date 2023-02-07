@@ -85,6 +85,19 @@ export class HistoryItemComponent implements
               },
             },
             m('i.material-icons', 'delete'))),
+          m('button',
+            {
+              onclick: () => {
+                const queryInput =
+                    document.querySelector('.query-input') as HTMLTextAreaElement;
+                if (queryInput !== null) {
+                  queryInput.value += query;
+                  // trigger textarea input event
+                  queryInput.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+              },
+            },
+            m('i.material-icons', 'edit')),
         m('pre', query));
   }
 }
