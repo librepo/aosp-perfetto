@@ -17,4 +17,6 @@
 trace_processor_protos = [
   "trace_processor",
   "metatrace_categories",
+  "flamegraph",
+  "profile_builder",
 ]

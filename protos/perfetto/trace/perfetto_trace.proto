@@ -10020,6 +10020,18 @@ message MemoryTrackerSnapshot {
 
 // End of protos/perfetto/trace/memory_graph.proto
 
+// Begin of protos/perfetto/trace/metadata.proto
+
+message Metadata {
+  message Entry {
+    optional string key = 1;
+    optional string value = 2;
+  }
+  repeated Entry entries = 1;
+}
+
+// End of protos/perfetto/trace/metadata.proto
+
 // Begin of protos/perfetto/trace/perfetto/perfetto_metatrace.proto
 
 // Used to trace the execution of perfetto itself.
@@ -11815,6 +11827,8 @@ message TracePacket {
     // The "range of interest" for track events. See the message definition
     // comments for more details.
     TrackEventRangeOfInterest track_event_range_of_interest = 90;
+
+    Metadata metadata = 91;
 
     // This field is only used for testing.
     // In previous versions of this proto this field had the id 268435455

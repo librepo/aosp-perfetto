@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package perfetto.protos;
+
+message Frame {
+  oneof frame {
+    string name = 1;
+    uint32 callsite_id = 2;
+    uint32 frame_id = 3;
+  }
+}
+
+message Stack {
+  repeated Frame frames = 1;
+}
