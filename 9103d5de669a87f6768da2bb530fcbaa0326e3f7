@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79271bbf_6c88a02a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-07T11:36:54Z",
+      "side": 1,
+      "message": "lgtm % 2 questions, sorry for the delay",
+      "revId": "9103d5de669a87f6768da2bb530fcbaa0326e3f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44aa78f5_f17c1d7e",
+        "filename": "tools/gen_grpc_build_gn.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-07T11:36:54Z",
+      "side": 1,
+      "message": "Should we add this to gen_all and/or a presubmit?",
+      "revId": "9103d5de669a87f6768da2bb530fcbaa0326e3f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b42dfde0_488c98ed",
+        "filename": "tools/gen_grpc_build_gn.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-07T11:36:54Z",
+      "side": 1,
+      "message": "Maybe we should also `assert(enable_perfetto_cloud_trace_processor)` here? To stop others growing deps on it.",
+      "revId": "9103d5de669a87f6768da2bb530fcbaa0326e3f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
