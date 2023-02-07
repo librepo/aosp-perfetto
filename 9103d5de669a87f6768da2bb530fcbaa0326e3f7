@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b93e510_5463f8d0",
+        "filename": "tools/gen_grpc_build_gn.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-07T23:52:53Z",
+      "side": 1,
+      "message": "I don\u0027t think so. This script is quite slow to run and really only needs to be re-run when we uprev gRPC. TBH given our past uprevving, I doubt this will be run that often so no point wasting dev cycles on it.",
+      "parentUuid": "44aa78f5_f17c1d7e",
+      "revId": "9103d5de669a87f6768da2bb530fcbaa0326e3f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b42dfde0_488c98ed",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-02-07T11:36:54Z",
       "side": 1,
       "message": "Maybe we should also `assert(enable_perfetto_cloud_trace_processor)` here? To stop others growing deps on it.",
+      "revId": "9103d5de669a87f6768da2bb530fcbaa0326e3f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0df0df8_2b4b5a29",
+        "filename": "tools/gen_grpc_build_gn.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-07T23:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b42dfde0_488c98ed",
       "revId": "9103d5de669a87f6768da2bb530fcbaa0326e3f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
