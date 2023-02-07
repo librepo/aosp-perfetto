@@ -33,6 +33,24 @@
       "message": "Can you add a `std::this_thread::yield`",
       "revId": "76433aafe8d2a877975c59d3fd08c8f14f39d0cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4268f1eb_d18e9410",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5577,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-07T17:36:17Z",
+      "side": 1,
+      "message": "Good idea, the race can be reproduced with the yield as well. Done",
+      "parentUuid": "e87f6e61_de0ff70e",
+      "revId": "76433aafe8d2a877975c59d3fd08c8f14f39d0cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
