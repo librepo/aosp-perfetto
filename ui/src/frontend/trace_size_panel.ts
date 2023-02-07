@@ -4,7 +4,7 @@ import {BLOB} from '../common/query_result';
 import {perfetto} from '../gen/protos';
 
 import {BottomTab, bottomTabRegistry, NewBottomTabArgs} from './bottom_tab';
-import {Flamegraph} from './flamegraph_v2';
+import {FlamegraphV2} from './flamegraph_v2';
 
 import RawFlamegraphData = perfetto.protos.FlamegraphData;
 
@@ -25,7 +25,27 @@ export class TraceSizeTab extends BottomTab<TraceSizeTabConfig> {
 
   async loadData(): Promise<void> {
     const queryResult = await this.engine.query(`
-     SELECT get_trace_contents_flamegraph() as contents;
+        WITH
+        R AS (
+          SELECT
+            c.size AS self_size,
+            CAT_FRAMES(TO_FRAME(p.field_name), TO_FRAME(p.field_type)) AS stack,
+            p.parent_id AS parent_id
+          FROM EXPERIMENTAL_PROTO_CONTENT AS c
+          LEFT JOIN EXPERIMENTAL_PROTO_PATH AS p
+          WHERE c.path_id = p.id
+          UNION ALL
+          SELECT
+            c.self_size AS self_size,
+            CAT_FRAMES(TO_FRAME(p.field_name), TO_FRAME(p.field_type), c.stack)
+              AS stack,
+            p.parent_id AS parent_id
+          FROM EXPERIMENTAL_PROTO_PATH AS p, R AS c
+          WHERE p.id = c.parent_id
+        )
+      SELECT FLAMEGRAPH(stack, self_size) AS contents
+      FROM R
+      WHERE parent_id IS NULL;
     `);
 
     const row = queryResult.firstRow({
@@ -33,10 +53,10 @@ export class TraceSizeTab extends BottomTab<TraceSizeTabConfig> {
     });
 
     const rawData = RawFlamegraphData.decode(row.contents);
-    this.flamegraph = new Flamegraph(rawData, 0);
+    this.flamegraph = new FlamegraphV2(rawData, 0);
   }
 
-  flamegraph?: Flamegraph;
+  flamegraph?: FlamegraphV2;
 
   renderTabCanvas() {}
 

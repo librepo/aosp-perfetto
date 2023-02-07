@@ -172,7 +172,7 @@ abstract class FlamegraphNodeBase {
           },
           onmouseleave: () => {
             console.log(`mouseleave: ${this.name}`);
-          }
+          },
         },
         m('rect', {
           x: 0.25,
@@ -319,22 +319,25 @@ function createNode(
     }
   }
   const value = node.selfValues ? node.selfValues[metricIndex] : 0;
-  return new FlamegraphNode(delegate, node.name || '', value, children);
+  return new FlamegraphNode(
+      delegate, node.name || '', value ? value : 0, children);
 }
 
-export class Flamegraph implements FlamegraphNodeDelegate {
+export class FlamegraphV2 implements FlamegraphNodeDelegate {
   private root: FlamegraphNodeBase;
   unit: RawFlamegraphData.Metric.Unit = RawFlamegraphData.Metric.Unit.BYTES;
 
   constructor(data: RawFlamegraphData, metricIndex: number) {
     const rootChildren: FlamegraphNode[] = [];
 
-    for (const child of data.rootNodes) {
-      rootChildren.push(createNode(this, child, metricIndex));
+    if (data.root && data.root.children) {
+      for (const child of data.root.children) {
+        rootChildren.push(createNode(this, child, metricIndex));
+      }
     }
 
-    const rootValue =
-        rootChildren.map(child => child.valueTotal).reduce((a, b) => a + b, 0);
+    const rootValue = rootChildren.map((child) => child.valueTotal)
+                          .reduce((a, b) => a + b, 0);
     this.root = new FlamegraphNode(
         this, displayValue(rootValue, this.unit), 0, rootChildren);
   }

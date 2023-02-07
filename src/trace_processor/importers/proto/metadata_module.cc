@@ -26,6 +26,7 @@
 #include "src/trace_processor/util/protozero_to_text.h"
 
 #include "protos/perfetto/config/trace_config.pbzero.h"
+#include "protos/perfetto/trace/metadata.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 #include "protos/perfetto/trace/trace_uuid.pbzero.h"
 #include "protos/perfetto/trace/trigger.pbzero.h"
@@ -43,6 +44,7 @@ MetadataModule::MetadataModule(TraceProcessorContext* context)
   RegisterForField(TracePacket::kUiStateFieldNumber, context);
   RegisterForField(TracePacket::kTriggerFieldNumber, context);
   RegisterForField(TracePacket::kTraceUuidFieldNumber, context);
+  RegisterForField(TracePacket::kMetadataFieldNumber, context);
 }
 
 ModuleResult MetadataModule::TokenizePacket(
@@ -75,6 +77,19 @@ ModuleResult MetadataModule::TokenizePacket(
         context_->metadata_tracker->SetMetadata(metadata::trace_uuid,
                                                 Variadic::String(id));
         context_->uuid_found_in_trace = true;
+      }
+      return ModuleResult::Handled();
+    }
+    case TracePacket::kMetadataFieldNumber: {
+      protos::pbzero::Metadata::Decoder metadata_packet(decoder.metadata());
+      for (auto it = metadata_packet.entries(); it; ++it) {
+        protos::pbzero::Metadata::Entry::Decoder entry(*it);
+        auto key =
+            context_->storage->InternString(base::StringView(entry.key()));
+        auto value =
+            context_->storage->InternString(base::StringView(entry.value()));
+        context_->metadata_tracker->SetDynamicMetadata(key,
+                                                       Variadic::String(value));
       }
       return ModuleResult::Handled();
     }

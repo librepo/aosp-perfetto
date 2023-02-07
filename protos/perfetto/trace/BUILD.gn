@@ -34,6 +34,7 @@ proto_sources_non_minimal = [
   "trace.proto",
   "extension_descriptor.proto",
   "memory_graph.proto",
+  "metadata.proto",
   "ui_state.proto",
 ]
 
