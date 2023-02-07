@@ -62,6 +62,19 @@ export class HistoryItemComponent implements
           m('button',
             {
               onclick: () => {
+                const queryInput =
+                    document.querySelector('.query-input') as HTMLTextAreaElement;
+                if (queryInput !== null) {
+                  queryInput.value += query;
+                  // trigger textarea input event
+                  queryInput.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+              },
+            },
+            m('i.material-icons', 'edit')),
+          m('button',
+            {
+              onclick: () => {
                 queryHistoryStorage.setStarred(
                     vnode.attrs.index, !vnode.attrs.entry.starred);
                 globals.rafScheduler.scheduleFullRedraw();
