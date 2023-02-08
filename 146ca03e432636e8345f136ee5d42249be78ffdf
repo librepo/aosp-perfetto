@@ -253,6 +253,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f4b261_77e400e0",
+        "filename": "include/perfetto/public/abi/data_source_abi.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "e983c537_5b980381",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "146ca03e432636e8345f136ee5d42249be78ffdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dc98202_d211461d",
@@ -266,6 +290,30 @@
       "writtenOn": "2023-02-02T14:20:27Z",
       "side": 1,
       "message": "not sure I understand why this take an (opaque?) args and the one below takes the Stopper. Seems a bit complicated",
+      "range": {
+        "startLine": 80,
+        "startChar": 11,
+        "endLine": 80,
+        "endChar": 31
+      },
+      "revId": "146ca03e432636e8345f136ee5d42249be78ffdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c94be0ee_5975c1f8",
+        "filename": "include/perfetto/public/abi/data_source_abi.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "The only reason is that this way we can extend PerfettoDsOnStopArgs without breaking ABI.\n\nI\u0027m not sure that\u0027s a strong enough reason and I\u0027m open to alternatives...",
+      "parentUuid": "2dc98202_d211461d",
       "range": {
         "startLine": 80,
         "startChar": 11,

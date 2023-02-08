@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5de7811_6e018a74",
+        "filename": "include/perfetto/public/abi/data_source_abi.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "080baa92_e0e10e41",
+      "range": {
+        "startLine": 95,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 36
+      },
+      "revId": "e88ca74b75ff5e59d1967f7111c0fe79a9da9ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b493b493_5796eac0",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-02T14:20:27Z",
       "side": 1,
       "message": "Q: do we really need to expose the creation/deletion of incremental state? Can\u0027t it be nested/wrapped within TLS? I guess I don\u0027t understand (unrelated to your code, I mean at the C++ level) the lifecycle of the incremental state and why is different than TLS. Is it because of the periodic invalidations?",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 0
+      },
+      "revId": "e88ca74b75ff5e59d1967f7111c0fe79a9da9ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "646de03f_d66624a3",
+        "filename": "include/perfetto/public/abi/data_source_abi.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "Exactly, we have to differentiate due to periodic invalidations.",
+      "parentUuid": "b493b493_5796eac0",
       "range": {
         "startLine": 124,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e910672_ea41241f",
+        "filename": "include/perfetto/public/abi/data_source_abi.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "It can be called also after.",
+      "parentUuid": "f441c1a5_653d8643",
+      "range": {
+        "startLine": 135,
+        "startChar": 24,
+        "endLine": 135,
+        "endChar": 25
+      },
+      "revId": "e88ca74b75ff5e59d1967f7111c0fe79a9da9ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f678c9e_bca802da",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-02-02T14:20:27Z",
       "side": 1,
       "message": "ds_impl must be obtained via a call to PerfettoDsImplCreate()",
+      "range": {
+        "startLine": 139,
+        "startChar": 44,
+        "endLine": 139,
+        "endChar": 45
+      },
+      "revId": "e88ca74b75ff5e59d1967f7111c0fe79a9da9ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbca30c0_310dd0ef",
+        "filename": "include/perfetto/public/abi/data_source_abi.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f678c9e_bca802da",
       "range": {
         "startLine": 139,
         "startChar": 44,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a1c194_2003c3fb",
+        "filename": "include/perfetto/public/abi/data_source_abi.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "I can\u0027t. There is already a PerfettoDsRegister function in the API headers. Most ABI functions/types that have Impl in their name are like this because there is a matching API without the Impl (and the rest have Impl for consistency).",
+      "parentUuid": "95b925cc_46db2097",
+      "range": {
+        "startLine": 149,
+        "startChar": 35,
+        "endLine": 149,
+        "endChar": 39
+      },
+      "revId": "e88ca74b75ff5e59d1967f7111c0fe79a9da9ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea8f01f1_71e5894d",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-02-02T14:20:27Z",
       "side": 1,
       "message": "is this |ctx| the same user_arg that gets returned by the callback below?\nIf yes, name the the same.\nIf not explain what this is, because that\u0027s it\u0027s very obscure otherwise.",
+      "range": {
+        "startLine": 250,
+        "startChar": 48,
+        "endLine": 250,
+        "endChar": 51
+      },
+      "revId": "e88ca74b75ff5e59d1967f7111c0fe79a9da9ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e8e06a_b04d7c0e",
+        "filename": "include/perfetto/public/abi/data_source_abi.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "Ah yes, good point, thanks.\n\nI renamed it to `user_arg`",
+      "parentUuid": "ea8f01f1_71e5894d",
       "range": {
         "startLine": 250,
         "startChar": 48,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f5c1e1_3642e2b1",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "This is not a fast path, so I don\u0027t think there\u0027s any benefit in avoiding allocations.",
+      "parentUuid": "d1df218a_64839b2d",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 27
+      },
+      "revId": "e88ca74b75ff5e59d1967f7111c0fe79a9da9ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8a2db41_a82e6c27",
@@ -196,6 +364,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac0df7a_4f183bec",
+        "filename": "include/perfetto/public/pb_utils.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "I don\u0027t think I should add the guards here, this is not an ABI headers (all the ABI headers are under abi/)\n\nI tried adding guards to all the ABI headers, but now the C++ compiler is not happy in some cases. You cannot include templates (e.g. std::atomic) inside extern \"C\" and we have to.\n\nSo I\u0027m going to have to put the guards only where required. The linker will fail if we forget the guards.",
+      "parentUuid": "c8a2db41_a82e6c27",
+      "revId": "e88ca74b75ff5e59d1967f7111c0fe79a9da9ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8524b139_14755894",
@@ -209,6 +395,30 @@
       "writtenOn": "2023-02-02T14:20:27Z",
       "side": 1,
       "message": "out of curiosity, why are you creating fine-grained source_sets vs just putting everything under libperfetto_c ?\nDo you have a need to depend on them independently? If not, it creates unnecessary mainteinance churn",
+      "range": {
+        "startLine": 15,
+        "startChar": 12,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "e88ca74b75ff5e59d1967f7111c0fe79a9da9ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e9addc5_089a3b52",
+        "filename": "src/shared_lib/BUILD.gn",
+        "patchSetId": 42
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "Ah good point, I do not need them. I added all the source files directly to the library target.",
+      "parentUuid": "8524b139_14755894",
       "range": {
         "startLine": 15,
         "startChar": 12,
@@ -242,6 +452,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5416c5_cb4d19ef",
+        "filename": "src/shared_lib/data_source.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "makes sense, thanks!",
+      "parentUuid": "0eda511f_395f8ea3",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 6
+      },
+      "revId": "e88ca74b75ff5e59d1967f7111c0fe79a9da9ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f7511f6_b883dc34",
@@ -255,6 +489,30 @@
       "writtenOn": "2023-02-02T14:20:27Z",
       "side": 1,
       "message": "micro bikeshedding: maybe keep calling it cpp_type? state makes it think too much of the static_state",
+      "range": {
+        "startLine": 56,
+        "startChar": 17,
+        "endLine": 56,
+        "endChar": 22
+      },
+      "revId": "e88ca74b75ff5e59d1967f7111c0fe79a9da9ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "241e20e1_31b29355",
+        "filename": "src/shared_lib/data_source.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f7511f6_b883dc34",
       "range": {
         "startLine": 56,
         "startChar": 17,
@@ -282,6 +540,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d46a23b2_29885b60",
+        "filename": "src/shared_lib/data_source.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad059b3a_1cf320a6",
+      "revId": "e88ca74b75ff5e59d1967f7111c0fe79a9da9ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c82f155_72da18b8",
@@ -295,6 +571,30 @@
       "writtenOn": "2023-02-02T14:20:27Z",
       "side": 1,
       "message": "impl_ ?",
+      "range": {
+        "startLine": 115,
+        "startChar": 18,
+        "endLine": 115,
+        "endChar": 23
+      },
+      "revId": "e88ca74b75ff5e59d1967f7111c0fe79a9da9ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a03fecb2_91f4fc57",
+        "filename": "src/shared_lib/data_source.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "I\u0027m not sure...impl_ makes me think that there\u0027s a 1-1 relation between ShlibDataSource and PerfettoDsImpl (and this is wrong, you rightfully suggested I explain this in the comments).",
+      "parentUuid": "6c82f155_72da18b8",
       "range": {
         "startLine": 115,
         "startChar": 18,
@@ -328,6 +628,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7993ca_4a5758a1",
+        "filename": "src/shared_lib/data_source.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3ebb2fa_71645666",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 10
+      },
+      "revId": "e88ca74b75ff5e59d1967f7111c0fe79a9da9ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e76bddeb_68e3eccc",
@@ -341,6 +665,30 @@
       "writtenOn": "2023-02-02T14:20:27Z",
       "side": 1,
       "message": "maybe add a comment specifying that this is declared in include/perfetto/public/abi/data_source_abi.h ?",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 47
+      },
+      "revId": "e88ca74b75ff5e59d1967f7111c0fe79a9da9ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7dcdb6f_5f893328",
+        "filename": "src/shared_lib/data_source.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e76bddeb_68e3eccc",
       "range": {
         "startLine": 167,
         "startChar": 0,
@@ -374,6 +722,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5093d67a_df3105ff",
+        "filename": "src/shared_lib/data_source.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "TIL.\n\nI don\u0027t think it makes a difference in this case, but let\u0027s be consistent.\n\nThanks!",
+      "parentUuid": "f4202da4_0e5d0dd9",
+      "range": {
+        "startLine": 170,
+        "startChar": 27,
+        "endLine": 170,
+        "endChar": 28
+      },
+      "revId": "e88ca74b75ff5e59d1967f7111c0fe79a9da9ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c0f25b7_59a4a927",
@@ -387,6 +759,30 @@
       "writtenOn": "2023-02-02T14:20:27Z",
       "side": 1,
       "message": "base::ignore_result(...)",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 259,
+        "endChar": 8
+      },
+      "revId": "e88ca74b75ff5e59d1967f7111c0fe79a9da9ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e469cc2d_66a5f4ca",
+        "filename": "src/shared_lib/data_source.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c0f25b7_59a4a927",
       "range": {
         "startLine": 259,
         "startChar": 2,
@@ -420,6 +816,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48001710_fbbba933",
+        "filename": "src/shared_lib/data_source.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0928cbe8_4387c4f2",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 33
+      },
+      "revId": "e88ca74b75ff5e59d1967f7111c0fe79a9da9ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c52d71f6_12774bf5",
@@ -433,6 +853,30 @@
       "writtenOn": "2023-02-02T14:20:27Z",
       "side": 1,
       "message": "nit: it (we called iterators it elsewhere).\nAlso below \"ii.i\" looks very funny, looks like it\u0027s proguarded code 😊",
+      "range": {
+        "startLine": 348,
+        "startChar": 36,
+        "endLine": 348,
+        "endChar": 38
+      },
+      "revId": "e88ca74b75ff5e59d1967f7111c0fe79a9da9ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "050f3472_e6bc8628",
+        "filename": "src/shared_lib/data_source.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c52d71f6_12774bf5",
       "range": {
         "startLine": 348,
         "startChar": 36,
