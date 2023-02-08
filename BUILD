@@ -1819,6 +1819,8 @@ perfetto_filegroup(
 perfetto_filegroup(
     name = "src_trace_processor_sorter_sorter",
     srcs = [
+        "src/trace_processor/sorter/tokenized_object_store.cc",
+        "src/trace_processor/sorter/tokenized_object_store.h",
         "src/trace_processor/sorter/trace_sorter.cc",
         "src/trace_processor/sorter/trace_sorter.h",
         "src/trace_processor/sorter/trace_sorter_internal.h",
