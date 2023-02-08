@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a628aa7_4f7c06f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-08T18:00:44Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "50eabacee01f98a9236c20719bd08ae92fbb95c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca9a27ed_026564b8",
+        "filename": "ui/src/controller/pivot_table_redux_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-08T18:00:44Z",
+      "side": 1,
+      "message": "nit: please put error message here",
+      "range": {
+        "startLine": 50,
+        "startChar": 17,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "50eabacee01f98a9236c20719bd08ae92fbb95c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "233600a4_daea04b4",
+        "filename": "ui/src/controller/pivot_table_redux_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-08T18:00:44Z",
+      "side": 1,
+      "message": "The first one returns the length and the second one the actual columns themselves but the naming scheme is the same.\n\nIf it were me I would probably name the length one `numPivotColumns` or something.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "50eabacee01f98a9236c20719bd08ae92fbb95c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b9dd36_0289e6b7",
+        "filename": "ui/src/controller/pivot_table_tree_builder_unittest.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-08T18:00:44Z",
+      "side": 1,
+      "message": "nit: 3 unless this is a move",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "50eabacee01f98a9236c20719bd08ae92fbb95c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73bc664f_921cbf6b",
+        "filename": "ui/src/frontend/pivot_table_redux_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-08T18:00:44Z",
+      "side": 1,
+      "message": "This adds quite a lot of complexity throughout the codepath a lot of which is quite subtle. Like we end up relying on the fact that `pivotColumns` is one shorter than `aggregates` in the tree to avoid displaying `hidden_count`\n\nI assume an `COUNT()` is fairly cheap? (`select count() as foo, count() as hidden_cout` vs. `select count() as foo`) If so maybe it is not worth trying to reuse an existing `COUNT()` column.\n\nThat at least helps a small amount (no need to have the `lastHiddenCount` boolean so we can kill one code path).\n\nIt would be nice to avoid faking the extra fake pivot column all together but I\u0027ve been thinking all day and can\u0027t come up with anything which is nicer but also avoids major surgery on this file.",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 3
+      },
+      "revId": "50eabacee01f98a9236c20719bd08ae92fbb95c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
