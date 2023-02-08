@@ -1,0 +1,33 @@
+packet {
+    track_descriptor {
+        uuid: 4489498
+        name: "My special counter"
+    }
+}
+packet {
+  timestamp: 200
+  track_event {
+    type: TYPE_COUNTER
+    track_uuid: 4489498
+    counter_value: 34567
+  }
+  trusted_packet_sequence_id: 3903809
+}
+packet {
+  timestamp: 200
+  track_event {
+    type: TYPE_COUNTER
+    track_uuid: 4489498
+    counter_value: 67890
+  }
+  trusted_packet_sequence_id: 3903809
+}
+packet {
+  timestamp: 200
+  track_event {
+    type: TYPE_COUNTER
+    track_uuid: 4489498
+    counter_value: 12345
+  }
+  trusted_packet_sequence_id: 3903809
+}
