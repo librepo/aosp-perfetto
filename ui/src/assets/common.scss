@@ -306,6 +306,10 @@ $table-border-color: rgba(60, 76, 92, 0.4);
   position: relative;
 }
 
+.dropdown-button {
+  cursor: pointer;
+}
+
 .popup-menu {
   position: absolute;
   background-color: white;
