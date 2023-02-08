@@ -88,3 +88,13 @@ export function drawIncompleteSlice(
   ctx.lineTo(x, y + height);
   ctx.fill();
 }
+
+export function primary(ctx: CanvasRenderingContext2D) {
+  ctx.fillStyle = '#999';
+  ctx.font = '10px Roboto Condensed';
+}
+
+export function secondary(ctx: CanvasRenderingContext2D) {
+  ctx.fillStyle = '#aaa';
+  ctx.font = '9px Roboto Condensed';
+}

@@ -158,5 +158,7 @@ export function createEmptyState(): State {
       textEntry: '',
       hideNonMatching: true,
     },
+
+    absoluteTime: false,
   };
 }

@@ -1156,6 +1156,10 @@ export const StateActions = {
     state.logFilteringCriteria.hideNonMatching =
         !state.logFilteringCriteria.hideNonMatching;
   },
+
+  toggleAbsoluteTime(state: StateDraft, _: {}) {
+    state.absoluteTime = !state.absoluteTime;
+  },
 };
 
 // When we are on the frontend side, we don't really want to execute the
