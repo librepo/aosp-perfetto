@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f78d05b_83b52c58",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 27
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:16:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff561c0a_88f340a3",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 27
+      },
+      "revId": "c5892df814ee429feeef9812193fc3801ee8c6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d82c9b9_cd6e3728",
@@ -192,6 +216,30 @@
       "side": 1,
       "message": "That makes sense thank you!\n\nBy the way, I don\u0027t believe this is the last iteration I\u0027m going to make to these ABIs: I\u0027d eventually like to support separate initialization of separate backends: that\u0027d be very useful in a shared library.\n\n\u003e The ABI functions are the one that we committ to maintain longer-term, but are also the ones that in most cases I\u0027d discourage most users to use directly, as it\u0027s hard to handle API compat for them.\n\nYes, we want the people to use the API, because it\u0027s easier to use, but they don\u0027t really risk breakage if they use the ABI directly: we have to maintain compatibility for that anyway.",
       "parentUuid": "4eba5a6e_13c05428",
+      "range": {
+        "startLine": 30,
+        "startChar": 25,
+        "endLine": 30,
+        "endChar": 45
+      },
+      "revId": "c5892df814ee429feeef9812193fc3801ee8c6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7806d0d3_3ea785ab",
+        "filename": "include/perfetto/public/abi/producer.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T15:16:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6773817e_086e22fe",
       "range": {
         "startLine": 30,
         "startChar": 25,
