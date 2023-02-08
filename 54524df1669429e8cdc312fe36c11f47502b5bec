@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eb563bf_6770cd7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-08T17:02:25Z",
+      "side": 1,
+      "message": "Haven\u0027t looked at the tests since I\u0027d strongly prefer if we prioritised getting the actual implementation in good shape (both in terms of readability and confirmed to be working on our own devices) before spending time on unittests.\n\nSo I\u0027m posting comments, but don\u0027t think we should be merging this patch without also having the followups LGTM\u0027d first.",
+      "revId": "54524df1669429e8cdc312fe36c11f47502b5bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06cec73a_6b631d9f",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-08T17:02:25Z",
+      "side": 1,
+      "message": "Suggested wording (needs some wrapping):\n```\n// Warning: feature under development as of 2023-02-08. Do not expect it to work.\n// If |instance_name| is not empty, then attempt to use that tracefs instance for event recording. Normally, this means `/sys/kernel/tracing/instances/$instance_name`.\n// The instance must already exist, the tracing daemon *will not* create it for you as it typically doesn\u0027t have such permissions.\n// Only a subset of features is guaranteed to work with non-default instances, at the time of writing:\n// * ftrace_events\n// * buffer_size_kb\n// TODO(b/249050813): reword comment once intance support is stable.\n```",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "54524df1669429e8cdc312fe36c11f47502b5bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c445ed_5926fb00",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-08T17:02:25Z",
+      "side": 1,
+      "message": "I\u0027m going to stop pointing out that the header includes are constantly messed up, but please fix them whenever you upload a patchset intended for submission.",
+      "range": {
+        "startLine": 32,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "54524df1669429e8cdc312fe36c11f47502b5bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8483c5e_edf4b0ca",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-08T17:02:25Z",
+      "side": 1,
+      "message": "Is the automatic destructor by itself incorrect? Should either have a comment explaining why these clears are necessary in this specific order, or just default the destructor.",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 1
+      },
+      "revId": "54524df1669429e8cdc312fe36c11f47502b5bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "899a82bd_862b39b4",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-08T17:02:25Z",
+      "side": 1,
+      "message": "Have you seen this happen in practice? I\u0027d expect there to be exactly-once semantics of AddDataSource per incoming ipc. If that doesn\u0027t hold, then we need to file a perfetto bug.",
+      "range": {
+        "startLine": 453,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 45
+      },
+      "revId": "54524df1669429e8cdc312fe36c11f47502b5bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87338184_567b9854",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-08T17:02:25Z",
+      "side": 1,
+      "message": "Probably want to attempt this regardless of whether the instance is present? There are so many sets/maps where the data sources are tracked throughout these classes that we\u0027re bound to miss some corner case. I\u0027d prefer we attempt as much of the erasusres as possible instead of potentially leaking an entry.",
+      "range": {
+        "startLine": 505,
+        "startChar": 2,
+        "endLine": 505,
+        "endChar": 52
+      },
+      "revId": "54524df1669429e8cdc312fe36c11f47502b5bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5852750_6dbfaa2d",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-08T17:02:25Z",
+      "side": 1,
+      "message": "optional: how about \"CreateInstanceIfNeeded\" name? This name at the callsite implies that it always creates something, which isn\u0027t the case if it already exists.",
+      "range": {
+        "startLine": 545,
+        "startChar": 23,
+        "endLine": 545,
+        "endChar": 34
+      },
+      "revId": "54524df1669429e8cdc312fe36c11f47502b5bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "225d3668_9d58f7bd",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-08T17:02:25Z",
+      "side": 1,
+      "message": "This seems like a step backwards. Either we make the controller\u0027s `data_sources_` field per-instance as we did with `started_data_sources_`, or we ask the muxer for this size. Whichever is more sensible.",
+      "range": {
+        "startLine": 119,
+        "startChar": 11,
+        "endLine": 119,
+        "endChar": 24
+      },
+      "revId": "54524df1669429e8cdc312fe36c11f47502b5bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
