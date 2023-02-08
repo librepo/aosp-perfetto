@@ -33,6 +33,24 @@
       "message": "I noticed that when using hardware counter based sampling `perf` appears to collect samples more frequently than the specified frequency.\n\nI\u0027ll look at a way to specifying event counts instead in a followup CL.",
       "revId": "88847adfb7f72bf88ef8ee82562953998629c845",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04a23440_db7f73ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-08T12:37:22Z",
+      "side": 1,
+      "message": "Multiple possible explanations depending on what exact recording commands/configs you\u0027re comparing. One point is that traced_perf does per-cpu sampling (so N hz on each core) and retains only the samples that fit the \"scope\" in the config. Most of the times the samples won\u0027t actually be for the target process. And for counters that don\u0027t have a particularly stable rate of counting, the kernel will sometimes get into overly long (extrapolated) sampling intervals.",
+      "parentUuid": "0becfc2a_436e9676",
+      "revId": "88847adfb7f72bf88ef8ee82562953998629c845",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
