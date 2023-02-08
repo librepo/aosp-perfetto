@@ -202,10 +202,10 @@ PerfettoCmd::PerfettoCmd() {
 
 PerfettoCmd::~PerfettoCmd() {
   PERFETTO_DCHECK(g_perfetto_cmd == this);
+  g_perfetto_cmd = nullptr;
   if (ctrl_c_handler_installed_) {
     task_runner_.RemoveFileDescriptorWatch(ctrl_c_evt_.fd());
   }
-  g_perfetto_cmd = nullptr;
 }
 
 void PerfettoCmd::PrintUsage(const char* argv0) {
@@ -804,11 +804,14 @@ base::Optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
 #endif
     }
 
-    base::Daemonize([this]() -> int {
-      background_wait_pipe_.wr.reset();
+    auto weak_this = weak_factory_.GetWeakPtr();
+    base::Daemonize([weak_this]() -> int {
+      // |this| is always valid in this sync callback.
+      PERFETTO_DCHECK(weak_this.get());
+      weak_this->background_wait_pipe_.wr.reset();
 
-      if (background_wait_) {
-        return WaitOnBgProcessPipe();
+      if (weak_this->background_wait_) {
+        return weak_this->WaitOnBgProcessPipe();
       }
 
       return 0;
@@ -881,11 +884,12 @@ int PerfettoCmd::ConnectToServiceAndRun() {
     LogTriggerEvents(PerfettoTriggerAtom::kCmdTrigger, triggers_to_activate_);
 
     bool finished_with_success = false;
+    auto weak_this = weak_factory_.GetWeakPtr();
     TriggerProducer producer(
         &task_runner_,
-        [this, &finished_with_success](bool success) {
+        [weak_this, &finished_with_success](bool success) {
           finished_with_success = success;
-          task_runner_.Quit();
+          weak_this->task_runner_.Quit();
         },
         &triggers_to_activate_);
     task_runner_.Run();
@@ -980,9 +984,12 @@ void PerfettoCmd::OnConnect() {
   }
 
   if (query_service_) {
+    auto weak_this = weak_factory_.GetWeakPtr();
     consumer_endpoint_->QueryServiceState(
-        [this](bool success, const TracingServiceState& svc_state) {
-          PrintServiceState(success, svc_state);
+        [weak_this](bool success, const TracingServiceState& svc_state) {
+          // |this| is always valid in this callback.
+          PERFETTO_DCHECK(weak_this.get());
+          weak_this->PrintServiceState(success, svc_state);
           fflush(stdout);
           exit(success ? 0 : 1);
         });
@@ -1208,13 +1215,18 @@ void PerfettoCmd::SetupCtrlCSignalHandler() {
       return;
     g_perfetto_cmd->SignalCtrlC();
   });
-  task_runner_.AddFileDescriptorWatch(ctrl_c_evt_.fd(), [this] {
+  auto weak_this = weak_factory_.GetWeakPtr();
+  task_runner_.AddFileDescriptorWatch(ctrl_c_evt_.fd(), [weak_this] {
+    if (!weak_this)
+      return;
     PERFETTO_LOG("SIGINT/SIGTERM received: disabling tracing.");
-    ctrl_c_evt_.Clear();
-    consumer_endpoint_->Flush(0, [this](bool flush_success) {
+    weak_this->ctrl_c_evt_.Clear();
+    weak_this->consumer_endpoint_->Flush(0, [weak_this](bool flush_success) {
+      if (!weak_this)
+        return;
       if (!flush_success)
         PERFETTO_ELOG("Final flush unsuccessful.");
-      consumer_endpoint_->DisableTracing();
+      weak_this->consumer_endpoint_->DisableTracing();
     });
   });
 }
@@ -1249,10 +1261,13 @@ void PerfettoCmd::OnAttach(bool success, const TraceConfig& trace_config) {
   PERFETTO_DCHECK(trace_config_->write_into_file());
 
   if (stop_trace_once_attached_) {
-    consumer_endpoint_->Flush(0, [this](bool flush_success) {
+    auto weak_this = weak_factory_.GetWeakPtr();
+    consumer_endpoint_->Flush(0, [weak_this](bool flush_success) {
+      if (!weak_this)
+        return;
       if (!flush_success)
         PERFETTO_ELOG("Final flush unsuccessful.");
-      consumer_endpoint_->DisableTracing();
+      weak_this->consumer_endpoint_->DisableTracing();
     });
   }
 }
