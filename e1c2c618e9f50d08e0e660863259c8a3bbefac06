@@ -39,6 +39,23 @@
       "message": "thanks!",
       "revId": "e1c2c618e9f50d08e0e660863259c8a3bbefac06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55623cc5_ff9eab35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-08T18:28:54Z",
+      "side": 1,
+      "message": "You\u0027ll want to add my corp account (i.e. lalitm@) than my personal account for me to see CLs in a timely way 😊",
+      "revId": "e1c2c618e9f50d08e0e660863259c8a3bbefac06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
