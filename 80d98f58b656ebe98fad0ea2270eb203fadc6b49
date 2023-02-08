@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c21a65d_22d3eef1",
+        "filename": "examples/shared_lib/example_shlib_data_source.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T18:07:41Z",
+      "side": 1,
+      "message": "You\u0027re right, I shout initialize to 0, in case we add other fields. I can achieve this with `\u003d {0}` (it will initialize all the structure to 0).\n\nThanks!",
+      "parentUuid": "14e877b2_54bba6ea",
+      "range": {
+        "startLine": 20,
+        "startChar": 38,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "revId": "80d98f58b656ebe98fad0ea2270eb203fadc6b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fddd5490_37bc2a3f",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-02-08T17:22:43Z",
       "side": 1,
       "message": "as discussed offline, let\u0027s add ifdef cplusplus + extern \"C\" in any header expose to C, regardless on whether we actually need it for function names mangling?",
+      "revId": "80d98f58b656ebe98fad0ea2270eb203fadc6b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e6eb42_25bf1002",
+        "filename": "include/perfetto/public/abi/backend_type.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T18:07:41Z",
+      "side": 1,
+      "message": "Turns out I can\u0027t do that everywhere. The C++ compiler won\u0027t allow me to have std::atomic\u003c\u003e inside extern \"C\". I need std::atomic inside some ABI headers and I can\u0027t put it on all the headers. So I\u0027ve decided to put it only where required.",
+      "parentUuid": "fddd5490_37bc2a3f",
       "revId": "80d98f58b656ebe98fad0ea2270eb203fadc6b49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -83,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89e1bac6_70b0f723",
+        "filename": "include/perfetto/public/abi/export.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T18:07:41Z",
+      "side": 1,
+      "message": "So here\u0027s my reasoning:\n\nI want these headers to be copyable as they are and be useful to link with the library.\n\nThese headers are not part of the amalgamated build yet, but if we decide to put them there we can always add a build flag (the amalgamated build includes generated build flags).",
+      "parentUuid": "92419aaa_66de7253",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "80d98f58b656ebe98fad0ea2270eb203fadc6b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7deee68b_6de58e7a",
         "filename": "include/perfetto/public/abi/producer.h",
         "patchSetId": 31
@@ -94,6 +160,30 @@
       "writtenOn": "2023-02-08T17:22:43Z",
       "side": 1,
       "message": "out of curiosity why did you go for 3 different ABI calls rather than one that takes a flag like it is today? Not a big deal but it seems it triplicates boilerplate for no big reason?\nIt seems you first multiplex at the inline func level, going from flags to 3 ABI calls, and then de-multiplex in the cc level to go back to flags.",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 51
+      },
+      "revId": "80d98f58b656ebe98fad0ea2270eb203fadc6b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dbbc012_34e36421",
+        "filename": "include/perfetto/public/abi/producer.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-08T18:07:41Z",
+      "side": 1,
+      "message": "So that we can build versions of the share library without in process or system backends, to reduce binary size.",
+      "parentUuid": "7deee68b_6de58e7a",
       "range": {
         "startLine": 29,
         "startChar": 25,
