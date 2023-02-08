@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c8a97d_0375f707",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-08T17:22:43Z",
+      "side": 1,
+      "message": "LGTM with some final comments",
+      "revId": "80d98f58b656ebe98fad0ea2270eb203fadc6b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14e877b2_54bba6ea",
+        "filename": "examples/shared_lib/example_shlib_data_source.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-08T17:22:43Z",
+      "side": 1,
+      "message": "technically, given that this is C code, shouldn\u0027t you memset(0) the struct, to avoid that future values are left uninitialized?\nMost people will copy-paste this code without thinking too much.",
+      "range": {
+        "startLine": 20,
+        "startChar": 38,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "revId": "80d98f58b656ebe98fad0ea2270eb203fadc6b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fddd5490_37bc2a3f",
+        "filename": "include/perfetto/public/abi/backend_type.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-08T17:22:43Z",
+      "side": 1,
+      "message": "as discussed offline, let\u0027s add ifdef cplusplus + extern \"C\" in any header expose to C, regardless on whether we actually need it for function names mangling?",
+      "revId": "80d98f58b656ebe98fad0ea2270eb203fadc6b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92419aaa_66de7253",
+        "filename": "include/perfetto/public/abi/export.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-08T17:22:43Z",
+      "side": 1,
+      "message": "out of curiosity, why are we using negative logic here? Isn\u0027t this something that we need in most cases only in our standalone build?\nThis means that in the amalgamated build, this will by default generate dellexport/dllimport",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "80d98f58b656ebe98fad0ea2270eb203fadc6b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7deee68b_6de58e7a",
+        "filename": "include/perfetto/public/abi/producer.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-08T17:22:43Z",
+      "side": 1,
+      "message": "out of curiosity why did you go for 3 different ABI calls rather than one that takes a flag like it is today? Not a big deal but it seems it triplicates boilerplate for no big reason?\nIt seems you first multiplex at the inline func level, going from flags to 3 ABI calls, and then de-multiplex in the cc level to go back to flags.",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 51
+      },
+      "revId": "80d98f58b656ebe98fad0ea2270eb203fadc6b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
