@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "216c0f8b_58af3d71",
+        "filename": "src/trace_processor/stdlib/sched/BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-09T08:15:34Z",
+      "side": 1,
+      "message": "I think this might have to go to experimental until it gets full shape/functionality.",
+      "range": {
+        "startLine": 17,
+        "startChar": 25,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "f40c91cdcaeda809434c435746c0d4617a63d88d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35544925_fb1fac47",
+        "filename": "src/trace_processor/stdlib/sched/sched_span.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-09T08:15:34Z",
+      "side": 1,
+      "message": "From what I understand, the notion of sched_span is not generally known. I\u0027d try to make naming more descriptive or really define somewhere what do you mean by sched_span.",
+      "range": {
+        "startLine": 91,
+        "startChar": 7,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "f40c91cdcaeda809434c435746c0d4617a63d88d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d52659a5_740d0f46",
+        "filename": "src/trace_processor/stdlib/sched/sched_span.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-09T08:15:34Z",
+      "side": 1,
+      "message": "maybe `*, height`?",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 25
+      },
+      "revId": "f40c91cdcaeda809434c435746c0d4617a63d88d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc8efd58_5fb625eb",
+        "filename": "src/trace_processor/stdlib/sched/sched_span.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-09T08:15:34Z",
+      "side": 1,
+      "message": "Can you use JOIN in place of INNER JOIN? It would make code more consistent.",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 10
+      },
+      "revId": "f40c91cdcaeda809434c435746c0d4617a63d88d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c5aac6_b4a14018",
+        "filename": "src/trace_processor/stdlib/sched/sched_span.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-09T08:15:34Z",
+      "side": 1,
+      "message": "Aggregated views/functions shouldn\u0027t go into stdlib. The table getting aggregated should be described well enough for user to understand what aggregations might be needed for their usecase. Aggregated views/functions should be internal and can be used for other, more complicated operations.",
+      "range": {
+        "startLine": 496,
+        "startChar": 0,
+        "endLine": 496,
+        "endChar": 53
+      },
+      "revId": "f40c91cdcaeda809434c435746c0d4617a63d88d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acea7aa1_bf85745f",
+        "filename": "src/trace_processor/stdlib/sched/sched_span.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-09T08:15:34Z",
+      "side": 1,
+      "message": "Same as the commend about aggregated functions.",
+      "range": {
+        "startLine": 542,
+        "startChar": 0,
+        "endLine": 543,
+        "endChar": 12
+      },
+      "revId": "f40c91cdcaeda809434c435746c0d4617a63d88d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a769e91_d7709307",
+        "filename": "src/trace_processor/stdlib/sched/sched_span.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-09T08:15:34Z",
+      "side": 1,
+      "message": "The name should be more general - at this point you are not really talking about sched_spans. Also, the description should be a lot more descriptive so that other users can also use this function.",
+      "range": {
+        "startLine": 627,
+        "startChar": 31,
+        "endLine": 627,
+        "endChar": 44
+      },
+      "revId": "f40c91cdcaeda809434c435746c0d4617a63d88d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

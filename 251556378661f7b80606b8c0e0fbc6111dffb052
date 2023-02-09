@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9604462_59cfeb8b",
+        "filename": "src/trace_processor/stdlib/sched/sched_span.sql",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-09T08:15:34Z",
+      "side": 1,
+      "message": "Please make it more verbose",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 3
+      },
+      "revId": "251556378661f7b80606b8c0e0fbc6111dffb052",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d914c5fd_e8e6c38d",
+        "filename": "src/trace_processor/stdlib/sched/sched_span.sql",
+        "patchSetId": 14
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-09T08:15:34Z",
+      "side": 1,
+      "message": "Why don\u0027t you combine those two? You are not reusing internal_wakeups_and_sleeps_pairs",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 86
+      },
+      "revId": "251556378661f7b80606b8c0e0fbc6111dffb052",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc47014_2be7368f",
+        "filename": "src/trace_processor/stdlib/sched/sched_span.sql",
+        "patchSetId": 14
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-09T08:15:34Z",
+      "side": 1,
+      "message": "Maybe you can just do `*, depth, root_id`?",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 25
+      },
+      "revId": "251556378661f7b80606b8c0e0fbc6111dffb052",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
