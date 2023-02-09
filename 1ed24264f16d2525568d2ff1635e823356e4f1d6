@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd530f04_b8490431",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-09T13:56:43Z",
+      "side": 1,
+      "message": "Replied on the bug as I believe the correct fix is in a downstream branch.",
+      "revId": "1ed24264f16d2525568d2ff1635e823356e4f1d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
