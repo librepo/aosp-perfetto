@@ -8117,6 +8117,8 @@ filegroup {
     name: "perfetto_src_base_futures_unittests",
     srcs: [
         "src/base/futures/future_unittest.cc",
+        "src/base/futures/poll_multiplexer_unittest.cc",
+        "src/base/futures/stream_unittest.cc",
         "src/base/futures/task_runner_poller_unittest.cc",
     ],
 }
