@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6cf9c160_42c4396b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-10T12:39:58Z",
+      "side": 1,
+      "message": "Thanks! Updated it, ptal :)",
+      "parentUuid": "c3e9ac15_ac833a5d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 2
+      },
+      "revId": "f0d2076a6f17be7e9ed69c138fe9ea1a3fd29991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c8c3b711_0e0fb49d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -71,6 +95,30 @@
       "writtenOn": "2023-02-10T10:00:44Z",
       "side": 1,
       "message": "Is it correct that this logic used to what has been triggered by `postMessage` on a port? If so, why the change for the presence of conditional?",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 38
+      },
+      "revId": "f0d2076a6f17be7e9ed69c138fe9ea1a3fd29991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b53f45a_501c2506",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-10T12:39:58Z",
+      "side": 1,
+      "message": "Yes that\u0027s correct:\n- [onmessage](https://source.corp.google.com/android/external/perfetto/ui/src/controller/index.ts;l\u003d29?q\u003dcontroller%2Findex\u0026sq\u003dpackage:android$%20f:external%2Fperfetto)\n- [runControllers](https://source.corp.google.com/android/external/perfetto/ui/src/controller/globals.ts;l\u003d44)\n\nThe conditional is an optimisation (e.g. it shouldn\u0027t hurt to run the controllers more often by removing the `if`) however in the interest of changing less stuff I\u0027ve put it back.",
+      "parentUuid": "4259a52b_81795d36",
       "range": {
         "startLine": 107,
         "startChar": 6,
