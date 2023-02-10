@@ -18,6 +18,11 @@ import {TRACK_BORDER_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
 import {TimeScale} from './time_scale';
 
+const SECS = 1e9;
+const MINS = 60 * SECS;
+const HOURS = 60 * MINS;
+const DAYS = 24 * HOURS;
+
 // Returns the optimal step size (in seconds) and tick pattern of ticks within
 // the step. The returned step size has two properties: (1) It is 1, 2, or 5,
 // multiplied by some integer power of 10. (2) It is maximised given the
@@ -28,9 +33,7 @@ export function getStepSize(
   // desired step size, and use it as our initial step size.
   // For example, if the range is 2345ms and the desired steps is 10, then the
   // minimum step size is 234.5ms so the step size will initialise to 100.
-  const minStepSize = range / maxNumberOfSteps;
-  const zeros = Math.floor(Math.log10(minStepSize));
-  const initialStepSize = Math.pow(10, zeros);
+  const initialStepSize = 1e-9;
 
   // We know that |initialStepSize| is a power of 10, and
   // initialStepSize <= desiredStepSize <= 10 * initialStepSize. There are four
@@ -44,18 +47,57 @@ export function getStepSize(
   //  | = Major tick
   //  : = Medium tick
   //  . = Minor tick
-  const stepSizeMultipliers: [number, string][] =
-      [[1, '|....:....'], [2, '|.:.'], [5, '|....'], [10, '|....:....']];
+  const stepSizeMultipliers: [number, string][] = [
+    [1, '|....:....'],
+    [2, '|.:.'],
+    [5, '|....'],
+    [10, '|....:....'],
+    [20, '|.:.'],
+    [50, '|....'],
+    [100, '|....:....'],
+    [200, '|.:.'],
+    [500, '|....'],
+    [1_000, '|....:....'],
+    [2_000, '|.:.'],
+    [5_000, '|....'],
+    [10_000, '|....:....'],
+    [20_000, '|.:.'],
+    [50_000, '|....'],
+    [100_000, '|....:....'],
+    [200_000, '|.:.'],
+    [500_000, '|....'],
+    [1_000_000, '|....:....'],
+    [2_000_000, '|.:.'],
+    [5_000_000, '|....'],
+    [10_000_000, '|....:....'],
+    [20_000_000, '|.:.'],
+    [50_000_000, '|....'],
+    [100_000_000, '|....:....'],
+    [200_000_000, '|.:.'],
+    [500_000_000, '|....'],
+    [1 * SECS, '|....:....'],
+    [2 * SECS, '|.:.'],
+    [5 * SECS, '|....'],
+    [10 * SECS, '|....:....'],
+    [1 * MINS, '|.:.:.:.:.:.'],
+    [2 * MINS, '|...........'],
+    [5 * MINS, '|....'],
+    [10 * MINS, '|....:....'],
+    [1 * HOURS, '|.:.:.:.:.:.'],
+    [2 * HOURS, '|.:.'],
+    [5 * HOURS, '|....'],
+    [10 * HOURS, '|....:....'],
+    [1 * DAYS, '|...........'],
+    [2 * DAYS, '|.:.'],
+  ];
 
-  for (const [multiplier, pattern] of stepSizeMultipliers) {
+  const [multiplier, pattern] = stepSizeMultipliers.find(([multiplier, _]) => {
     const newStepSize = multiplier * initialStepSize;
     const numberOfNewSteps = range / newStepSize;
-    if (numberOfNewSteps <= maxNumberOfSteps) {
-      return [newStepSize, pattern];
-    }
-  }
+    return numberOfNewSteps <= maxNumberOfSteps;
+  })!;
 
-  throw new Error('Something has gone horribly wrong with maths');
+  return [multiplier * initialStepSize, pattern];
 }
 
 function tickPatternToArray(pattern: string): TickType[] {
@@ -158,8 +200,12 @@ export class TickGenerator implements Iterable<Tick> {
 export function timeScaleForVisibleWindow(
     startPx: number, endPx: number): TimeScale {
   const span = globals.frontendLocalState.visibleWindowTime;
-  const spanRelative = span.add(-globals.state.traceTime.startSec);
-  return new TimeScale(spanRelative, [startPx, endPx]);
+  if (globals.state.absoluteTime) {
+    return new TimeScale(span, [startPx, endPx]);
+  } else {
+    const spanRelative = span.add(-globals.state.traceTime.startSec);
+    return new TimeScale(spanRelative, [startPx, endPx]);
+  }
 }
 
 export function drawGridLines(
