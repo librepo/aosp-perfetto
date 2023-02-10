@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3e9ac15_ac833a5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-10T10:00:44Z",
+      "side": 1,
+      "message": "Can you please provide more context in the commit message about the CL? Specifically, I\u0027m not quite sure whether this change is\na) no-op cleanup or has some functionality changed\nb) is a one-off refactoring or is a part of a bigger project (TracksV2?)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 2
+      },
+      "revId": "f0d2076a6f17be7e9ed69c138fe9ea1a3fd29991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c8c3b711_0e0fb49d",
@@ -31,6 +54,29 @@
       "writtenOn": "2023-02-09T17:01:30Z",
       "side": 1,
       "message": "ptal, thanks!",
+      "revId": "f0d2076a6f17be7e9ed69c138fe9ea1a3fd29991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4259a52b_81795d36",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-10T10:00:44Z",
+      "side": 1,
+      "message": "Is it correct that this logic used to what has been triggered by `postMessage` on a port? If so, why the change for the presence of conditional?",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 38
+      },
       "revId": "f0d2076a6f17be7e9ed69c138fe9ea1a3fd29991",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
