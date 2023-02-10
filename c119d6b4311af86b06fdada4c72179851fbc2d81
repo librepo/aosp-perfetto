@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8eee655_049a02e3",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-02-10T04:54:47Z",
+      "side": 0,
+      "message": "I\u0027m slightly worried that now since the Stop() is asynchronous, something unfortunate might happen while the Stop() is pending and we haven\u0027t cleared the instance flag yet. Could you check that things fail gracefully if you try to create a new trace writer after the system producer has disconnected and the stop is still pending?",
+      "range": {
+        "startLine": 1944,
+        "startChar": 8,
+        "endLine": 1944,
+        "endChar": 42
+      },
+      "revId": "c119d6b4311af86b06fdada4c72179851fbc2d81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

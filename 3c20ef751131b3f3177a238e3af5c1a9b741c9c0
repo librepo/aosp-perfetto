@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82486c5b_8ccad0c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-02-10T04:54:47Z",
+      "side": 1,
+      "message": "Thanks, looks good % a question about sync stop.",
+      "revId": "3c20ef751131b3f3177a238e3af5c1a9b741c9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb261fb6_8c26b645",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1924,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-02-10T04:54:47Z",
+      "side": 1,
+      "message": "I think we want to stop data sources even if we reached the reconnection limit, so please add the new logic here instead.",
+      "range": {
+        "startLine": 1924,
+        "startChar": 11,
+        "endLine": 1924,
+        "endChar": 23
+      },
+      "revId": "3c20ef751131b3f3177a238e3af5c1a9b741c9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e68695f_3badd801",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-02-10T04:54:47Z",
+      "side": 1,
+      "message": "Maybe add a comment here explaining why we need to stop the data sources.",
+      "revId": "3c20ef751131b3f3177a238e3af5c1a9b741c9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05faee3a_f3e9fa5b",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5709,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-02-10T04:54:47Z",
+      "side": 1,
+      "message": "Should we check that at least one of these was received?",
+      "range": {
+        "startLine": 5709,
+        "startChar": 14,
+        "endLine": 5709,
+        "endChar": 26
+      },
+      "revId": "3c20ef751131b3f3177a238e3af5c1a9b741c9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
