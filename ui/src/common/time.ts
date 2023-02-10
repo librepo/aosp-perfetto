@@ -29,6 +29,33 @@ export function timeToString(sec: number) {
   return `${sign < 0 ? '-' : ''}${Math.round(n * 10) / 10} ${units[u]}`;
 }
 
+export function timeToFullTimestamp(
+    time: number, spaceChar: string = '\u2009'): [string, string] {
+  const timeInNanos = Math.round(time * 1_000_000_000);
+  // TODO(stevegolton) - This is an absolute minefield.
+  // Wait until we can switch to BigInt or similar for storing time.
+  const nanos = timeInNanos % 1_000;
+  const micros = Math.floor(timeInNanos / 1_000) % 1_000;
+  const millis = Math.floor(timeInNanos / 1_000_000) % 1_000;
+  const seconds = Math.floor(timeInNanos / 1_000_000_000) % 60;
+  const minutes = Math.floor(timeInNanos / 60_000_000_000) % 60;
+  const hours = Math.floor(timeInNanos / 3_600_000_000_000) % 24;
+  const days = Math.floor(timeInNanos / 86_400_000_000_000);
+
+  const nanosStr = nanos.toString().padStart(3, '0');
+  const microsStr = micros.toString().padStart(3, '0');
+  const millisStr = millis.toString().padStart(3, '0');
+  const secondsStr = seconds.toString().padStart(2, '0');
+  const minutesStr = minutes.toString().padStart(2, '0');
+  const hoursStr = hours.toString().padStart(2, '0');
+  const daysStr = days.toString();
+
+  return [
+    `${daysStr}d${spaceChar}${hoursStr}:${minutesStr}:${secondsStr}`,
+    `${millisStr}.${microsStr}${spaceChar}${nanosStr}${spaceChar}ms`,
+  ];
+}
+
 export function fromNs(ns: number) {
   return ns / 1e9;
 }

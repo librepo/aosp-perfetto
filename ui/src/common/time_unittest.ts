@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {TimeSpan, timeToCode} from './time';
+import {TimeSpan, timeToCode, timeToFullTimestamp} from './time';
 
 test('seconds to code', () => {
   expect(timeToCode(3)).toEqual('3s');
@@ -34,4 +34,15 @@ test('Time span equality', () => {
   expect((new TimeSpan(0, 1)).equals(new TimeSpan(0, 2))).toBe(false);
   expect((new TimeSpan(0, 1)).equals(new TimeSpan(0, 1 + Number.EPSILON)))
       .toBe(true);
+});
+
+describe('timeToFullTimestamp', () => {
+  it('should generate sensible timestamps', () => {
+    expect(timeToFullTimestamp(8.88, ' '))
+        .toEqual(['0d 00:00:08', '880.000 000 ms']);
+    expect(timeToFullTimestamp(8.1799999999, ' '))
+        .toEqual(['0d 00:00:08', '180.000 000 ms']);
+    expect(timeToFullTimestamp(8.18, ' '))
+        .toEqual(['0d 00:00:08', '180.000 000 ms']);
+  });
 });

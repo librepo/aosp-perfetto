@@ -14,9 +14,12 @@
 
 import * as m from 'mithril';
 
-import {timeToString} from '../common/time';
+import {Actions} from '../common/actions';
+import {primary, secondary} from '../common/canvas_utils';
+import {timeToFullTimestamp} from '../common/time';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
+import {PerfettoMouseEvent} from './events';
 import {globals} from './globals';
 import {
   TickGenerator,
@@ -27,7 +30,14 @@ import {Panel, PanelSize} from './panel';
 
 export class TimeAxisPanel extends Panel {
   view() {
-    return m('.time-axis-panel');
+    return m('.time-axis-panel', {
+      onclick: (e: PerfettoMouseEvent) => {
+        if (e.layerY < TRACK_SHELL_WIDTH) {
+          globals.dispatch(Actions.toggleAbsoluteTime({}));
+          e.stopPropagation();
+        }
+      },
+    });
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
@@ -35,8 +45,15 @@ export class TimeAxisPanel extends Panel {
     ctx.font = '10px Roboto Condensed';
     ctx.textAlign = 'left';
 
-    const startTime = timeToString(globals.state.traceTime.startSec);
-    ctx.fillText(startTime + ' +', 6, 11);
+    if (!globals.state.absoluteTime) {
+      const traceStartTime = globals.state.traceTime.startSec;
+      const [sec, subsec] = timeToFullTimestamp(traceStartTime);
+      primary(ctx);
+      ctx.fillText(sec, 6, 10);
+      ctx.fillText('+', 68, 15);
+      secondary(ctx);
+      ctx.fillText(subsec, 6, 20);
+    }
 
     // Draw time axis.
     const timeScale = timeScaleForVisibleWindow(TRACK_SHELL_WIDTH, size.width);
@@ -44,8 +61,13 @@ export class TimeAxisPanel extends Panel {
       const tickGen = new TickGenerator(timeScale);
       for (const {type, time, position} of tickGen) {
         if (type === TickType.MAJOR) {
+          const [sec, subsec] = timeToFullTimestamp(time);
+          ctx.fillStyle = '#999';
           ctx.fillRect(position, 0, 1, size.height);
-          ctx.fillText(time.toFixed(tickGen.digits) + ' s', position + 5, 10);
+          primary(ctx);
+          ctx.fillText(sec, position + 5, 10);
+          secondary(ctx);
+          ctx.fillText(subsec, position + 5, 20);
         }
       }
     }

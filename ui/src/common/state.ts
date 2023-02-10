@@ -98,7 +98,8 @@ export const MAX_TIME = 180;
 // 26: Add tags for filtering Android log entries.
 // 27. Add a text entry for filtering Android log entries.
 // 28. Add a boolean indicating if non matching log entries are hidden.
-export const STATE_VERSION = 28;
+// 29. Absolute time.
+export const STATE_VERSION = 29;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -579,6 +580,8 @@ export interface State {
 
   // Omnibox info.
   omniboxState: OmniboxState;
+
+  absoluteTime: boolean;
 }
 
 export const defaultTraceTime = {
