@@ -8110,6 +8110,9 @@ filegroup {
 // GN: //src/base/futures:futures
 filegroup {
     name: "perfetto_src_base_futures_futures",
+    srcs: [
+        "src/base/futures/poll_multiplexer.cc",
+    ],
 }
 
 // GN: //src/base/futures:unittests

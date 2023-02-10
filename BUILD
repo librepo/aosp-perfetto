@@ -188,6 +188,155 @@ perfetto_cc_binary(
     ] + PERFETTO_CONFIG.deps.protobuf_full,
 )
 
+# GN target: //src/trace_processor/cloud:cloud_trace_processor
+perfetto_cc_library(
+    name = "cloud_trace_processor",
+    srcs = [
+        ":src_base_futures_futures",
+        ":src_base_threading_threading",
+        ":src_kernel_utils_syscall_table",
+        ":src_protozero_proto_ring_buffer",
+        ":src_trace_processor_db_db",
+        ":src_trace_processor_dynamic_dynamic",
+        ":src_trace_processor_export_json",
+        ":src_trace_processor_importers_android_bugreport_android_bugreport",
+        ":src_trace_processor_importers_common_common",
+        ":src_trace_processor_importers_common_parser_types",
+        ":src_trace_processor_importers_common_trace_parser_hdr",
+        ":src_trace_processor_importers_ftrace_ftrace_descriptors",
+        ":src_trace_processor_importers_ftrace_full",
+        ":src_trace_processor_importers_ftrace_minimal",
+        ":src_trace_processor_importers_fuchsia_fuchsia_record",
+        ":src_trace_processor_importers_fuchsia_full",
+        ":src_trace_processor_importers_fuchsia_minimal",
+        ":src_trace_processor_importers_gzip_full",
+        ":src_trace_processor_importers_i2c_full",
+        ":src_trace_processor_importers_json_full",
+        ":src_trace_processor_importers_json_minimal",
+        ":src_trace_processor_importers_memory_tracker_graph_processor",
+        ":src_trace_processor_importers_ninja_ninja",
+        ":src_trace_processor_importers_proto_full",
+        ":src_trace_processor_importers_proto_minimal",
+        ":src_trace_processor_importers_proto_packet_sequence_state_generation_hdr",
+        ":src_trace_processor_importers_proto_proto_importer_module",
+        ":src_trace_processor_importers_syscalls_full",
+        ":src_trace_processor_importers_systrace_full",
+        ":src_trace_processor_importers_systrace_systrace_line",
+        ":src_trace_processor_importers_systrace_systrace_parser",
+        ":src_trace_processor_lib",
+        ":src_trace_processor_metatrace",
+        ":src_trace_processor_metrics_metrics",
+        ":src_trace_processor_prelude_functions_functions",
+        ":src_trace_processor_prelude_operators_operators",
+        ":src_trace_processor_rpc_rpc",
+        ":src_trace_processor_sorter_sorter",
+        ":src_trace_processor_sqlite_sqlite",
+        ":src_trace_processor_sqlite_sqlite_minimal",
+        ":src_trace_processor_storage_minimal",
+        ":src_trace_processor_storage_storage",
+        ":src_trace_processor_tables_tables",
+        ":src_trace_processor_tables_tables_python",
+        ":src_trace_processor_types_types",
+        ":src_trace_processor_util_descriptors",
+        ":src_trace_processor_util_glob",
+        ":src_trace_processor_util_gzip",
+        ":src_trace_processor_util_interned_message_view",
+        ":src_trace_processor_util_profile_builder",
+        ":src_trace_processor_util_proto_profiler",
+        ":src_trace_processor_util_proto_to_args_parser",
+        ":src_trace_processor_util_protozero_to_text",
+        ":src_trace_processor_util_sql_argument",
+        ":src_trace_processor_util_stack_traces_util",
+        ":src_trace_processor_util_stdlib",
+        ":src_trace_processor_util_util",
+        ":src_trace_processor_util_zip_reader",
+        ":src_trace_processor_views_views",
+        "src/trace_processor/cloud/manager_impl.cc",
+        "src/trace_processor/cloud/manager_impl.h",
+        "src/trace_processor/cloud/task_runner_rpc_handler.cc",
+        "src/trace_processor/cloud/task_runner_rpc_handler.h",
+        "src/trace_processor/cloud/trace_processor_rpc_handler.cc",
+        "src/trace_processor/cloud/trace_processor_rpc_handler.h",
+        "src/trace_processor/cloud/virtual_destructors.cc",
+        "src/trace_processor/cloud/worker_impl.cc",
+        "src/trace_processor/cloud/worker_impl.h",
+    ],
+    hdrs = [
+        ":include_perfetto_base_base",
+        ":include_perfetto_ext_base_base",
+        ":include_perfetto_ext_base_futures_futures",
+        ":include_perfetto_ext_base_threading_threading",
+        ":include_perfetto_ext_trace_processor_cloud_cloud",
+        ":include_perfetto_ext_trace_processor_demangle",
+        ":include_perfetto_ext_trace_processor_export_json",
+        ":include_perfetto_ext_trace_processor_importers_memory_tracker_memory_tracker",
+        ":include_perfetto_ext_traced_sys_stats_counters",
+        ":include_perfetto_protozero_protozero",
+        ":include_perfetto_public_abi_base",
+        ":include_perfetto_public_base",
+        ":include_perfetto_trace_processor_basic_types",
+        ":include_perfetto_trace_processor_storage",
+        ":include_perfetto_trace_processor_trace_processor",
+    ],
+    deps = [
+               ":protos_perfetto_common_lite",
+               ":protos_perfetto_common_zero",
+               ":protos_perfetto_config_android_zero",
+               ":protos_perfetto_config_ftrace_zero",
+               ":protos_perfetto_config_gpu_zero",
+               ":protos_perfetto_config_inode_file_zero",
+               ":protos_perfetto_config_interceptors_zero",
+               ":protos_perfetto_config_power_zero",
+               ":protos_perfetto_config_process_stats_zero",
+               ":protos_perfetto_config_profiling_zero",
+               ":protos_perfetto_config_statsd_zero",
+               ":protos_perfetto_config_sys_stats_zero",
+               ":protos_perfetto_config_system_info_zero",
+               ":protos_perfetto_config_track_event_zero",
+               ":protos_perfetto_config_zero",
+               ":protos_perfetto_trace_android_zero",
+               ":protos_perfetto_trace_chrome_zero",
+               ":protos_perfetto_trace_filesystem_zero",
+               ":protos_perfetto_trace_ftrace_zero",
+               ":protos_perfetto_trace_gpu_zero",
+               ":protos_perfetto_trace_interned_data_zero",
+               ":protos_perfetto_trace_minimal_zero",
+               ":protos_perfetto_trace_non_minimal_zero",
+               ":protos_perfetto_trace_perfetto_zero",
+               ":protos_perfetto_trace_power_zero",
+               ":protos_perfetto_trace_processor_lite",
+               ":protos_perfetto_trace_processor_metrics_impl_zero",
+               ":protos_perfetto_trace_processor_zero",
+               ":protos_perfetto_trace_profiling_zero",
+               ":protos_perfetto_trace_ps_zero",
+               ":protos_perfetto_trace_statsd_zero",
+               ":protos_perfetto_trace_sys_stats_zero",
+               ":protos_perfetto_trace_system_info_zero",
+               ":protos_perfetto_trace_track_event_zero",
+               ":protos_perfetto_trace_translation_zero",
+               ":protos_third_party_pprof_zero",
+               ":protozero",
+               ":src_base_base",
+               ":src_base_http_http",
+               ":src_base_version",
+               ":src_trace_processor_containers_containers",
+               ":src_trace_processor_importers_proto_gen_cc_chrome_track_event_descriptor",
+               ":src_trace_processor_importers_proto_gen_cc_config_descriptor",
+               ":src_trace_processor_importers_proto_gen_cc_statsd_atoms_descriptor",
+               ":src_trace_processor_importers_proto_gen_cc_trace_descriptor",
+               ":src_trace_processor_importers_proto_gen_cc_track_event_descriptor",
+               ":src_trace_processor_metrics_gen_cc_all_chrome_metrics_descriptor",
+               ":src_trace_processor_metrics_gen_cc_metrics_descriptor",
+               ":src_trace_processor_metrics_sql_gen_amalgamated_sql_metrics",
+               ":src_trace_processor_stdlib_gen_amalgamated_stdlib",
+           ] + PERFETTO_CONFIG.deps.jsoncpp +
+           PERFETTO_CONFIG.deps.sqlite +
+           PERFETTO_CONFIG.deps.sqlite_ext_percentile +
+           PERFETTO_CONFIG.deps.zlib +
+           PERFETTO_CONFIG.deps.demangle_wrapper,
+    linkstatic = True,
+)
+
 # GN target: //test:client_api_example
 perfetto_cc_binary(
     name = "client_api_example",
@@ -375,12 +524,37 @@ perfetto_filegroup(
     ],
 )
 
+# GN target: //include/perfetto/ext/base/futures:futures
+perfetto_filegroup(
+    name = "include_perfetto_ext_base_futures_futures",
+    srcs = [
+        "include/perfetto/ext/base/futures/combinators.h",
+        "include/perfetto/ext/base/futures/future.h",
+        "include/perfetto/ext/base/futures/poll.h",
+        "include/perfetto/ext/base/futures/poll_multiplexer.h",
+        "include/perfetto/ext/base/futures/stream.h",
+        "include/perfetto/ext/base/futures/stream_combinators.h",
+        "include/perfetto/ext/base/futures/task_runner_poller.h",
+    ],
+)
+
 # GN target: //include/perfetto/ext/base/http:http
 perfetto_filegroup(
     name = "include_perfetto_ext_base_http_http",
     srcs = [
         "include/perfetto/ext/base/http/http_server.h",
         "include/perfetto/ext/base/http/sha1.h",
+    ],
+)
+
+# GN target: //include/perfetto/ext/base/threading:threading
+perfetto_filegroup(
+    name = "include_perfetto_ext_base_threading_threading",
+    srcs = [
+        "include/perfetto/ext/base/threading/channel.h",
+        "include/perfetto/ext/base/threading/channel_read.h",
+        "include/perfetto/ext/base/threading/channel_write.h",
+        "include/perfetto/ext/base/threading/thread_pool.h",
     ],
 )
 
@@ -458,6 +632,16 @@ perfetto_filegroup(
         "include/perfetto/ext/ipc/service.h",
         "include/perfetto/ext/ipc/service_descriptor.h",
         "include/perfetto/ext/ipc/service_proxy.h",
+    ],
+)
+
+# GN target: //include/perfetto/ext/trace_processor/cloud:cloud
+perfetto_filegroup(
+    name = "include_perfetto_ext_trace_processor_cloud_cloud",
+    srcs = [
+        "include/perfetto/ext/trace_processor/cloud/environment.h",
+        "include/perfetto/ext/trace_processor/cloud/session.h",
+        "include/perfetto/ext/trace_processor/cloud/session_rpc.h",
     ],
 )
 
@@ -723,6 +907,14 @@ perfetto_filegroup(
     ],
 )
 
+# GN target: //src/base/futures:futures
+perfetto_filegroup(
+    name = "src_base_futures_futures",
+    srcs = [
+        "src/base/futures/poll_multiplexer.cc",
+    ],
+)
+
 # GN target: //src/base/http:http
 perfetto_cc_library(
     name = "src_base_http_http",
@@ -742,6 +934,14 @@ perfetto_cc_library(
         ":src_base_unix_socket",
     ],
     linkstatic = True,
+)
+
+# GN target: //src/base/threading:threading
+perfetto_filegroup(
+    name = "src_base_threading_threading",
+    srcs = [
+        "src/base/threading/thread_pool.cc",
+    ],
 )
 
 # GN target: //src/base:base
@@ -2906,6 +3106,14 @@ perfetto_cc_protocpp_library(
     ],
 )
 
+# GN target: //protos/perfetto/common:lite
+perfetto_cc_proto_library(
+    name = "protos_perfetto_common_lite",
+    deps = [
+        ":protos_perfetto_common_protos",
+    ],
+)
+
 # GN target: //protos/perfetto/common:source_set
 perfetto_proto_library(
     name = "protos_perfetto_common_protos",
@@ -4009,6 +4217,14 @@ perfetto_cc_protozero_library(
     deps = [
         ":protos_perfetto_common_zero",
         ":protos_perfetto_trace_power_protos",
+    ],
+)
+
+# GN target: //protos/perfetto/trace_processor:lite
+perfetto_cc_proto_library(
+    name = "protos_perfetto_trace_processor_lite",
+    deps = [
+        ":protos_perfetto_trace_processor_protos",
     ],
 )
 

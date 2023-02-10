@@ -18,4 +18,119 @@ syntax = "proto2";
 
 package perfetto.protos;
 
-service CloudTraceProcessorWorkerService {}
+import "protos/perfetto/trace_processor/trace_processor.proto";
+
+service CloudTraceProcessorManager {
+  rpc SessionCreate(SessionCreateArgs) returns (SessionCreateResponse);
+  rpc SessionLoadTraces(SessionLoadTracesArgs)
+      returns (stream SessionLoadTracesResponse);
+  rpc SessionQuery(SessionQueryArgs) returns (stream SessionQueryResponse);
+  rpc SessionDestroy(SessionDestroyArgs) returns (SessionDestroyResponse);
+
+  rpc TracePoolChangeTraces(TracePoolChangeTracesArgs)
+      returns (TracePoolChangeTracesResponse);
+  rpc TracePoolQuery(TracePoolQueryArgs)
+      returns (stream TracePoolQueryResponse);
+
+  rpc TracePoolCreate(TracePoolCreateArgs) returns (TracePoolCreateResponse);
+  rpc TracePoolDestroy(TracePoolDestroyArgs) returns (TracePoolDestroyResponse);
+}
+
+service CloudTraceProcessorWorker {
+  rpc TraceGroupCreate(GroupCreateArgs) returns (stream GroupCreateResponse);
+  rpc TraceGroupSetTraces(GroupSetTracesArgs) returns (GroupSetTracesResponse);
+  rpc TraceGroupQuery(GroupQueryArgs) returns (stream GroupQueryResponse);
+  rpc TraceGroupDestroy(GroupDestroyArgs) returns (GroupDestroyResponse);
+}
+
+message TracePoolCreateArgs {
+  optional string pool_name = 1;
+}
+message TracePoolCreateResponse {}
+
+message TracePoolChangeTracesArgs {
+  optional string pool_name = 1;
+  repeated string traces_to_add = 2;
+  repeated string traces_to_remove = 3;
+}
+message TracePoolChangeTracesResponse {}
+
+message TracePoolQueryArgs {
+  optional string pool_name = 1;
+  optional QueryArgs args = 2;
+  // TODO(lalitm): consider adding filters on top of pools to limit the number
+  // of traces being considered.
+}
+message TracePoolQueryResponse {
+  optional string trace = 1;
+  optional QueryResult result = 2;
+}
+
+message TracePoolDestroyArgs {
+  optional string pool_name = 1;
+}
+message TracePoolDestroyResponse {}
+
+message SessionCreateArgs {}
+message SessionCreateResponse {
+  optional string session_id = 1;
+}
+
+message SessionLoadTracesArgs {
+  repeated string traces = 1;
+}
+message SessionLoadTracesResponse {
+  optional string trace = 1;
+}
+
+message SessionQueryArgs {
+  optional string session_id = 1;
+  optional QueryArgs args = 2;
+}
+message SessionQueryResponse {
+  optional string trace = 1;
+  optional QueryResult result = 2;
+}
+
+message SessionDestroyArgs {
+  optional string session_id = 1;
+}
+message SessionDestroyResponse {}
+
+enum GroupType {
+  STATEFUL = 1;
+  STATELESS = 2;
+}
+message GroupCreateArgs {
+  optional GroupType group_type = 1;
+}
+message GroupCreateResponse {
+  optional string group_id = 1;
+}
+
+message GroupSetTracesArgs {
+  optional string group_id = 1;
+  repeated string traces = 2;
+}
+message GroupSetTracesResponse {
+  optional string trace = 1;
+}
+
+message GroupQueryArgs {
+  optional string group_id = 1;
+  optional QueryArgs args = 2;
+}
+message GroupQueryResponse {
+  optional string trace = 1;
+  optional QueryResult result = 2;
+}
+
+message GroupDestroyArgs {
+  optional string group_id = 1;
+}
+message GroupDestroyResponse {}
+
+message SessionGetStatusResponse {
+  optional string trace = 1;
+  optional string result = 2;
+}
