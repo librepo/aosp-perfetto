@@ -23,6 +23,8 @@ perfetto_unittest_source_set("unittests") {
   testonly = true
   sources = [
     "future_unittest.cc",
+    "poll_multiplexer_unittest.cc",
+    "stream_unittest.cc",
     "task_runner_poller_unittest.cc",
   ]
   deps = [
