@@ -27,6 +27,8 @@ from compat import iteritems
 SOURCE_TARGET = [
     ('protos/perfetto/trace_processor/trace_processor.proto',
      'python/perfetto/trace_processor/trace_processor.descriptor'),
+    ('protos/perfetto/trace_processor/cloud_trace_processor.proto',
+     'python/perfetto/trace_processor/cloud_trace_processor.descriptor'),
     ('protos/perfetto/metrics/metrics.proto',
      'python/perfetto/trace_processor/metrics.descriptor'),
 ]
