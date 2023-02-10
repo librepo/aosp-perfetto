@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e50180bb_eea65f38",
+        "filename": "include/perfetto/trace_processor/trace_blob_view.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-10T17:42:46Z",
+      "side": 0,
+      "message": "Is this no longer relevant?",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 56
+      },
+      "revId": "cb3122ae742d2a8d59b8137e0c6c5e482b0aa3a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
