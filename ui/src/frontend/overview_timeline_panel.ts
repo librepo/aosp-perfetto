@@ -15,8 +15,9 @@
 import * as m from 'mithril';
 
 import {assertExists} from '../base/logging';
+import {primary, secondary} from '../common/canvas_utils';
 import {hueForCpu} from '../common/colorizer';
-import {TimeSpan} from '../common/time';
+import {TimeSpan, timeToFullTimestamp} from '../common/time';
 
 import {
   OVERVIEW_TIMELINE_NON_VISIBLE_COLOR,
@@ -76,31 +77,47 @@ export class OverviewTimelinePanel extends Panel {
     return m('.overview-timeline');
   }
 
+  timeSpan() {
+    if (globals.state.absoluteTime) {
+      return this.totTime;
+    } else {
+      return new TimeSpan(0, this.totTime.duration);
+    }
+  }
+
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
     if (this.width === undefined) return;
     if (this.timeScale === undefined) return;
-    const headerHeight = 25;
+    const headerHeight = 35;
     const tracksHeight = size.height - headerHeight;
-    const timeSpan = new TimeSpan(0, this.totTime.duration);
 
+    const timeSpan = this.timeSpan();
     const timeScale = new TimeScale(timeSpan, [TRACK_SHELL_WIDTH, this.width]);
+
+    ctx.fillStyle = '#999';
+    ctx.fillRect(TRACK_SHELL_WIDTH - 1, 0, 1, headerHeight);
 
     if (timeScale.timeSpan.duration > 0 && timeScale.widthPx > 0) {
       const tickGen = new TickGenerator(timeScale);
 
       // Draw time labels on the top header.
-      ctx.font = '10px Roboto Condensed';
-      ctx.fillStyle = '#999';
       for (const {type, time, position} of tickGen) {
         const xPos = Math.round(position);
         if (xPos <= 0) continue;
         if (xPos > this.width) break;
         if (type === TickType.MAJOR) {
+          ctx.fillStyle = '#999';
           ctx.fillRect(xPos - 1, 0, 1, headerHeight - 5);
-          ctx.fillText(time.toFixed(tickGen.digits) + ' s', xPos + 5, 18);
+          const [sec, subsec] = timeToFullTimestamp(time);
+          primary(ctx);
+          ctx.fillText(sec, xPos + 5, 18);
+          secondary(ctx);
+          ctx.fillText(subsec, xPos + 5, 28);
         } else if (type == TickType.MEDIUM) {
+          ctx.fillStyle = '#999';
           ctx.fillRect(xPos - 1, 0, 1, 8);
         } else if (type == TickType.MINOR) {
+          ctx.fillStyle = '#999';
           ctx.fillRect(xPos - 1, 0, 1, 5);
         }
       }
