@@ -19,8 +19,10 @@ import {Actions} from '../common/actions';
 import {QueryResponse} from '../common/queries';
 import {Row} from '../common/query_result';
 import {fromNs} from '../common/time';
+import {BlobUtils} from './blob_utils';
 
 import {copyToClipboard, queryResponseToClipboard} from './clipboard';
+import {FlamegraphV2Tab} from './flamegraph_v2_panel';
 import {globals} from './globals';
 import {Panel} from './panel';
 import {Router} from './router';
@@ -43,7 +45,7 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
     return true;
   }
 
-  static rowOnClickHandler(
+  static onSliceClickedHandler(
       event: Event, row: Row, nextTab: 'CurrentSelection'|'QueryResults') {
     // TODO(dproy): Make click handler work from analyze page.
     if (Router.parseUrl(window.location.href).page !== '/viewer') return;
@@ -75,26 +77,58 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
     }
   }
 
+  static onFlamegraphClickedHandler(event: Event, rowContents: Uint8Array) {
+    // TODO(dproy): Make click handler work from analyze page.
+    if (Router.parseUrl(window.location.href).page !== '/viewer') return;
+    // If the click bubbles up to the pan and zoom handler that will deselect
+    // the slice.
+    event.stopPropagation();
+
+    globals.bottomTabList?.addTab({
+      kind: FlamegraphV2Tab.kind,
+      config: {data: rowContents},
+      tag: 'flamegraph_v2',
+    });
+    globals.dispatch(Actions.setCurrentTab({tab: 'flamegraph_v2'}));
+  }
+
   view(vnode: m.Vnode<QueryTableRowAttrs>) {
     const cells = [];
     const {row, columns} = vnode.attrs;
+    let hasCellHandle = false;
     for (const col of columns) {
       const value = row[col];
       if (value instanceof Uint8Array) {
-        cells.push(m('td', `<BLOB sz=${value.length}>`));
+        const rawFlamegraph = BlobUtils.extractFlamegraph(value);
+        if (rawFlamegraph) {
+          const onClick = (e: Event) =>
+              QueryTableRow.onFlamegraphClickedHandler(e, rawFlamegraph);
+          cells.push(
+              m('td',
+                {'onclick': onClick, 'ondblclick': onClick, 'clickable': true},
+                `<BLOB(FLAMEGRAPH_V2) sz=${value.length}>`));
+          hasCellHandle = true;
+        } else {
+          cells.push(m('td', `<BLOB sz=${value.length}>`));
+        }
       } else {
         cells.push(m('td', value));
       }
     }
-    const containsSliceLocation =
-        QueryTableRow.columnsContainsSliceLocation(columns);
-    const maybeOnClick = containsSliceLocation ?
-        (e: Event) => QueryTableRow.rowOnClickHandler(e, row, 'QueryResults') :
-        null;
-    const maybeOnDblClick = containsSliceLocation ?
-        (e: Event) =>
-            QueryTableRow.rowOnClickHandler(e, row, 'CurrentSelection') :
-        null;
+
+    let maybeOnClick = null;
+    let maybeOnDblClick = null;
+    if (QueryTableRow.columnsContainsSliceLocation(columns)) {
+      maybeOnClick = (e: Event) =>
+          QueryTableRow.onSliceClickedHandler(e, row, 'QueryResults');
+      maybeOnDblClick = (e: Event) =>
+          QueryTableRow.onSliceClickedHandler(e, row, 'CurrentSelection');
+    }
+
+    if (hasCellHandle) {
+      return m('tr', cells);
+    }
+
     return m(
         'tr',
         {
@@ -102,7 +136,7 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
           // TODO(altimin): Consider improving the logic here (e.g. delay?) to
           // account for cases when dblclick fires late.
           'ondblclick': maybeOnDblClick,
-          'clickable': containsSliceLocation,
+          'clickable': maybeOnClick ? true : false,
         },
         cells);
   }

@@ -285,6 +285,9 @@ $table-border-color: rgba(60, 76, 92, 0.4);
     td:last-child {
       padding-right: 5px;
     }
+    td[clickable] {
+      cursor: pointer;
+    }
     &:hover {
       background-color: hsl(214, 22%, 90%);
     }

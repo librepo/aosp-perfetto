@@ -1,12 +1,13 @@
 import {Children} from 'mithril';
 
-import {BLOB} from '../common/query_result';
+import {BLOB_NULL} from '../common/query_result';
 import {perfetto} from '../gen/protos';
 
 import {BottomTab, bottomTabRegistry, NewBottomTabArgs} from './bottom_tab';
-import {Flamegraph} from './flamegraph_v2';
+import {FlamegraphV2} from './flamegraph_v2';
 
 import RawFlamegraphData = perfetto.protos.FlamegraphData;
+import {BlobUtils} from './blob_utils';
 
 interface TraceSizeTabConfig {}
 
@@ -19,30 +20,60 @@ export class TraceSizeTab extends BottomTab<TraceSizeTabConfig> {
 
   constructor(args: NewBottomTabArgs) {
     super(args);
-
+    this.loading = false;
     this.loadData();
   }
 
   async loadData(): Promise<void> {
+    this.loading = true;
     const queryResult = await this.engine.query(`
-     SELECT get_trace_contents_flamegraph() as contents;
+        WITH
+        R AS (
+          SELECT
+            c.size AS self_size,
+            CAT_STACKS(p.field_name, p.field_type) AS stack,
+            p.parent_id AS parent_id
+          FROM EXPERIMENTAL_PROTO_CONTENT AS c
+          LEFT JOIN EXPERIMENTAL_PROTO_PATH AS p
+          WHERE c.path_id = p.id
+          UNION ALL
+          SELECT
+            c.self_size AS self_size,
+            CAT_STACKS(p.field_name, p.field_type, c.stack)
+              AS stack,
+            p.parent_id AS parent_id
+          FROM EXPERIMENTAL_PROTO_PATH AS p, R AS c
+          WHERE p.id = c.parent_id
+        )
+      SELECT FLAMEGRAPH(stack, self_size) AS contents
+      FROM R
+      WHERE parent_id IS NULL;
     `);
 
     const row = queryResult.firstRow({
-      contents: BLOB,
+      contents: BLOB_NULL,
     });
 
-    const rawData = RawFlamegraphData.decode(row.contents);
-    this.flamegraph = new Flamegraph(rawData, 0);
+    if (row.contents) {
+      const rawData = BlobUtils.extractFlamegraph(row.contents);
+      if (rawData) {
+        this.flamegraph =
+            new FlamegraphV2(RawFlamegraphData.decode(rawData), 0);
+      }
+    }
+    this.loading = false;
   }
 
-  flamegraph?: Flamegraph;
+  flamegraph?: FlamegraphV2;
+  loading: boolean;
 
   renderTabCanvas() {}
 
   viewTab(): void|Children {
-    if (!this.flamegraph) {
+    if (this.loading) {
       return m('h2', 'Loading');
+    } else if (!this.flamegraph) {
+      return m('h2', 'No data');
     }
     return this.flamegraph.render();
   }

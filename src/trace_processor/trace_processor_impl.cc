@@ -58,11 +58,11 @@
 #include "src/trace_processor/iterator_impl.h"
 #include "src/trace_processor/prelude/functions/create_function.h"
 #include "src/trace_processor/prelude/functions/create_view_function.h"
-#include "src/trace_processor/prelude/functions/flamegraph.h"
 #include "src/trace_processor/prelude/functions/import.h"
 #include "src/trace_processor/prelude/functions/pprof_functions.h"
 #include "src/trace_processor/prelude/functions/register_function.h"
 #include "src/trace_processor/prelude/functions/sqlite3_str_split.h"
+#include "src/trace_processor/prelude/functions/stack_functions.h"
 #include "src/trace_processor/prelude/functions/utils.h"
 #include "src/trace_processor/prelude/functions/window_functions.h"
 #include "src/trace_processor/prelude/operators/span_join_operator.h"
@@ -743,16 +743,16 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
                            std::unique_ptr<Import::Context>(new Import::Context{
                                db_.get(), this, &sql_modules_}));
 
-  RegisterFunction<GetTraceContentsFlamegraph>(
-      db, "GET_TRACE_CONTENTS_FLAMEGRAPH", -1,
-      std::unique_ptr<GetTraceContentsFlamegraph::Context>(
-          new GetTraceContentsFlamegraph::Context{context_.storage.get()}));
-
   // Old style function registration.
   // TODO(lalitm): migrate this over to using RegisterFunction once aggregate
   // functions are supported.
   RegisterLastNonNullFunction(db);
   RegisterValueAtMaxTsFunction(db);
+  {
+    base::Status status = RegisterStackFunctions(db, &context_);
+    if (!status.ok())
+      PERFETTO_ELOG("%s", status.c_message());
+  }
   {
     base::Status status = PprofFunctions::Register(db, &context_);
     if (!status.ok())

@@ -24,8 +24,6 @@ source_set("functions") {
     "create_function_internal.h",
     "create_view_function.cc",
     "create_view_function.h",
-    "flamegraph.cc",
-    "flamegraph.h",
     "import.cc",
     "import.h",
     "pprof_functions.cc",
@@ -34,6 +32,8 @@ source_set("functions") {
     "register_function.h",
     "sqlite3_str_split.cc",
     "sqlite3_str_split.h",
+    "stack_functions.cc",
+    "stack_functions.h",
     "utils.h",
     "window_functions.h",
   ]

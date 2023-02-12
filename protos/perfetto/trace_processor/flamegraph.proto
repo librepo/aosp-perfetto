@@ -18,32 +18,3 @@ syntax = "proto2";
 
 package perfetto.protos;
 
-message FlamegraphData {
-  message Metric {
-    enum Unit {
-      UNKNOWN = 0;
-
-      NANOSECONDS = 1;
-      MICROSECONDS = 2;
-      MILLISECONDS = 3;
-      SECONDS = 4;
-
-      BYTES = 5;
-      KIBIBYTES = 6;
-      MEBIBYTES = 7;
-    }
-
-    optional string display_name = 1;
-    optional Unit unit = 2;
-  }
-
-  repeated Metric metric = 1;
-
-  message Node {
-    optional string name = 1;
-    repeated uint64 self_values = 2;
-    repeated Node children = 3;
-  }
-
-  repeated Node root_nodes = 2;
-}
