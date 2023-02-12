@@ -15,19 +15,38 @@
  */
 
 #include "src/trace_processor/prelude/functions/pprof_functions.h"
+#include <malloc.h>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
+#include "perfetto/ext/base/optional.h"
+#include "perfetto/ext/base/string_view.h"
+#include "perfetto/protozero/packed_repeated_fields.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/status.h"
+#include "protos/perfetto/trace_processor/blob.pbzero.h"
+#include "protos/perfetto/trace_processor/profile_builder.pbzero.h"
+#include "src/trace_processor/db/typed_column.h"
+#include "src/trace_processor/prelude/functions/register_function.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
+#include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/tables/profiler_tables.h"
+#include "src/trace_processor/tables/slice_tables.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/util/profile_builder.h"
 #include "src/trace_processor/util/status_macros.h"
 
 #include <cinttypes>
+#include <cstddef>
 #include <cstdint>
+#include <cstring>
+#include <iostream>
 #include <limits>
+#include <sstream>
+#include <string>
+#include <unordered_map>
 #include <utility>
+#include <vector>
 
 // TODO(carlscab): We currently recreate the GProfileBuilder for every group. We
 // should cache this somewhere maybe even have a helper table that stores all
@@ -82,6 +101,8 @@ class ProfileFunctionBase {
       : tp_context_(tp_context),
         name_(std::move(name)),
         annotate_callsites_(annotate_callsites) {}
+
+  protozero::PackedVarInt sample_value_;
 
  private:
   static std::unique_ptr<GProfileBuilder> ReleaseProfileBuilder(
@@ -147,10 +168,7 @@ class ProfileFunctionBase {
       std::vector<GProfileBuilder::ValueType>& sample_types) const = 0;
 
   // Will only be called if ValidateArguments returned successfully.
-  virtual base::Status AddSample(uint32_t callsite_id,
-                                 int argc,
-                                 sqlite3_value** argv,
-                                 GProfileBuilder& builder) = 0;
+  virtual base::Status UpdateSampleValue(int argc, sqlite3_value** argv) = 0;
 
   // Returns number of arguments expected by the function. -1 for variable
   // number of arguments.
@@ -171,12 +189,30 @@ class ProfileFunctionBase {
       RETURN_IF_ERROR(CreateProfileBuilder(argc, argv, builder));
     }
 
-    // Needs to be initialized to avoid compiler warning. Do it to a most likely
-    // invalid callsite_id.
-    uint32_t callsite_id = std::numeric_limits<uint32_t>::max();
-    RETURN_IF_ERROR(GetCallsiteId(argv[0], callsite_id));
-
-    return AddSample(callsite_id, argc, argv, **builder);
+    SqlValue value = sqlite_utils::SqliteValueToSqlValue(argv[0]);
+    if (value.type == SqlValue::kLong) {
+      // Needs to be initialized to avoid compiler warning. Do it to a most
+      // likely invalid callsite_id.
+      uint32_t callsite_id = std::numeric_limits<uint32_t>::max();
+      RETURN_IF_ERROR(GetCallsiteId(argv[0], callsite_id));
+      RETURN_IF_ERROR(UpdateSampleValue(argc, argv));
+      if (!(*builder)->AddSample(callsite_id, sample_value_)) {
+        return base::ErrStatus("invalid callsite_id: %" PRIu32, callsite_id);
+      }
+      return util::OkStatus();
+    }
+    if (value.type == SqlValue::kBytes) {
+      protos::pbzero::BlobData_Decoder decoder(
+          reinterpret_cast<const uint8_t*>(value.bytes_value),
+          value.bytes_count);
+      RETURN_IF_ERROR(UpdateSampleValue(argc, argv));
+      if (!decoder.has_stack() ||
+          !(*builder)->AddSample(decoder.stack(), sample_value_)) {
+        return base::ErrStatus("Failed to add callstack");
+      }
+      return util::OkStatus();
+    }
+    return base::ErrStatus("Expected callsite_id or callstack");
   }
 
   base::Status CreateProfileBuilder(int argc,
@@ -189,17 +225,16 @@ class ProfileFunctionBase {
     return util::OkStatus();
   }
 
-  base::Status ValidateCallsiteIdArgument(int argc,
-                                          sqlite3_value** argv) const {
+  base::Status ValidateCallsiteIdArgument(int argc, sqlite3_value**) const {
     if (argc < 1) {
       return base::ErrStatus("missing argument callstack_id");
     }
 
-    base::Status status =
-        sqlite_utils::TypeCheckSqliteValue(argv[0], SqlValue::kLong);
-    if (!status.ok()) {
-      return base::ErrStatus("argument 1; value %s", status.c_message());
-    }
+    // base::Status status =
+    //     sqlite_utils::TypeCheckSqliteValue(argv[0], SqlValue::kLong);
+    // if (!status.ok()) {
+    //   return base::ErrStatus("argument 1; value %s", status.c_message());
+    // }
 
     return util::OkStatus();
   }
@@ -215,7 +250,7 @@ class PerfProfileFunction : public ProfileFunctionBase {
                       std::string name,
                       bool annotate_callsites)
       : ProfileFunctionBase(context, name, annotate_callsites) {
-    single_count_value_.Append(1);
+    sample_value_.Append(1);
   }
 
  private:
@@ -239,17 +274,9 @@ class PerfProfileFunction : public ProfileFunctionBase {
     return util::OkStatus();
   }
 
-  base::Status AddSample(uint32_t callsite_id,
-                         int,
-                         sqlite3_value**,
-                         GProfileBuilder& builder) override {
-    if (!builder.AddSample(callsite_id, single_count_value_)) {
-      return base::ErrStatus("invalid callsite_id: %" PRIu32, callsite_id);
-    }
+  base::Status UpdateSampleValue(int, sqlite3_value**) override {
     return util::OkStatus();
   }
-
-  protozero::PackedVarInt single_count_value_;
 };
 
 class ProfileFunction : public ProfileFunctionBase {
@@ -324,21 +351,15 @@ class ProfileFunction : public ProfileFunctionBase {
     return util::OkStatus();
   }
 
-  base::Status AddSample(uint32_t callsite_id,
-                         int argc,
-                         sqlite3_value** argv,
-                         GProfileBuilder& builder) override {
+  base::Status UpdateSampleValue(int argc, sqlite3_value** argv) override {
     PERFETTO_CHECK(argc >= 4 && (argc - 1) % 3 == 0);
 
-    protozero::PackedVarInt values;
+    sample_value_.Reset();
 
     for (int i = 3; i < argc; i += 3) {
-      values.Append(sqlite3_value_int64(argv[i]));
+      sample_value_.Append(sqlite3_value_int64(argv[i]));
     }
 
-    if (!builder.AddSample(callsite_id, values)) {
-      return base::ErrStatus("invalid callsite_id: %" PRIu32, callsite_id);
-    }
     return util::OkStatus();
   }
 };

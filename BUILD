@@ -1769,8 +1769,6 @@ perfetto_filegroup(
         "src/trace_processor/prelude/functions/create_function_internal.h",
         "src/trace_processor/prelude/functions/create_view_function.cc",
         "src/trace_processor/prelude/functions/create_view_function.h",
-        "src/trace_processor/prelude/functions/flamegraph.cc",
-        "src/trace_processor/prelude/functions/flamegraph.h",
         "src/trace_processor/prelude/functions/import.cc",
         "src/trace_processor/prelude/functions/import.h",
         "src/trace_processor/prelude/functions/pprof_functions.cc",
@@ -1779,6 +1777,8 @@ perfetto_filegroup(
         "src/trace_processor/prelude/functions/register_function.h",
         "src/trace_processor/prelude/functions/sqlite3_str_split.cc",
         "src/trace_processor/prelude/functions/sqlite3_str_split.h",
+        "src/trace_processor/prelude/functions/stack_functions.cc",
+        "src/trace_processor/prelude/functions/stack_functions.h",
         "src/trace_processor/prelude/functions/utils.h",
         "src/trace_processor/prelude/functions/window_functions.h",
     ],
@@ -4035,6 +4035,7 @@ perfetto_cc_protozero_library(
 perfetto_proto_library(
     name = "protos_perfetto_trace_processor_protos",
     srcs = [
+        "protos/perfetto/trace_processor/blob.proto",
         "protos/perfetto/trace_processor/flamegraph.proto",
         "protos/perfetto/trace_processor/metatrace_categories.proto",
         "protos/perfetto/trace_processor/trace_processor.proto",
