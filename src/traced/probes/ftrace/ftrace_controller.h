@@ -138,16 +138,23 @@ class FtraceController {
   FtraceController(const FtraceController&) = delete;
   FtraceController& operator=(const FtraceController&) = delete;
 
+  void CreateCpuReaders(FtraceInstanceState* instance);
+
   // Periodic task that reads all per-cpu ftrace buffers.
   void ReadTick(int generation);
+  // Reads all per-cpu ftrace buffers of the given ftrace instance.
+  bool ReadTickForInstance(FtraceInstanceState* instance, uint8_t* parsing_buf);
+
+  // Flushes given ftrace instance.
+  void FlushForInstance(FtraceInstanceState* instance);
 
   uint32_t GetDrainPeriodMs();
 
   FtraceInstanceState* CreateInstanceIfNeeded(const std::string& instance_name);
   FtraceInstanceState* GetInstance(const std::string& instance_name);
 
-  void StartIfNeeded();
-  void StopIfNeeded();
+  void StartIfNeeded(FtraceInstanceState* instance);
+  void StopIfNeeded(FtraceInstanceState* instance);
 
   void MaybeSnapshotFtraceClock();
 
