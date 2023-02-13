@@ -459,12 +459,18 @@ TEST(FtraceControllerTest, SecondaryInstance) {
   // a single recurring read task will be posted as part of starting the data
   // sources.
   Mock::VerifyAndClearExpectations(controller->runner());
+  EXPECT_CALL(*controller->runner(), PostDelayedTask(_, _)).Times(1);
+
+  EXPECT_CALL(*secondary_instance.procfs(),
+              WriteToFile("/root/instances/secondary/tracing_on", "1"));
+  ASSERT_TRUE(controller->StartDataSource(data_source.get()));
+
+  // Verify single posted read task.
+  Mock::VerifyAndClearExpectations(controller->runner());
 
   // A bunch of calls will happen during the d-tor, but we don't care about
   // them.
   Mock::VerifyAndClearExpectations(secondary_instance.procfs());
-  // TODO(ioffe): extend test when starting/stopping secondary data sources is
-  // supported
 }
 
 TEST(FtraceControllerTest, SecondaryInstanceIsProperlyCleaned) {
