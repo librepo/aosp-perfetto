@@ -94,20 +94,9 @@ class FtraceController {
     return weak_factory_.GetWeakPtr();
   }
 
- protected:
-  // Protected for testing.
-  FtraceController(std::unique_ptr<FtraceProcfs>,
-                   std::unique_ptr<ProtoTranslationTable>,
-                   std::unique_ptr<FtraceConfigMuxer>,
-                   base::TaskRunner*,
-                   Observer*);
-
-  // Protected and virtual for testing.
-  virtual uint64_t NowMs() const;
-
- private:
-  friend class TestFtraceController;
-
+  // Exposed as public to be able to use in tests.
+  // TODO(ioffe): might be cleaner to make FtraceInstanceState a class and
+  // PerCpuState a struct inside.
   struct PerCpuState {
     PerCpuState(std::unique_ptr<CpuReader> _reader, size_t _period_page_quota)
         : reader(std::move(_reader)), period_page_quota(_period_page_quota) {}
@@ -120,12 +109,31 @@ class FtraceController {
                         std::unique_ptr<ProtoTranslationTable> table_,
                         std::unique_ptr<FtraceConfigMuxer> ftrace_config_muxer);
 
+    ~FtraceInstanceState();
+
     std::unique_ptr<FtraceProcfs> ftrace_procfs_;
     std::unique_ptr<ProtoTranslationTable> table_;
     std::unique_ptr<FtraceConfigMuxer> ftrace_config_muxer_;
     std::vector<PerCpuState> per_cpu_;  // empty if tracing isn't active
     std::set<FtraceDataSource*> started_data_sources_;
   };
+
+ protected:
+  // Protected for testing.
+  FtraceController(std::unique_ptr<FtraceProcfs>,
+                   std::unique_ptr<ProtoTranslationTable>,
+                   std::unique_ptr<FtraceConfigMuxer>,
+                   base::TaskRunner*,
+                   Observer*);
+
+  // Protected and virtual for testing.
+  virtual uint64_t NowMs() const;
+
+  virtual std::unique_ptr<FtraceInstanceState> CreateSecondaryInstance(
+      const std::string& instance_name) const;
+
+ private:
+  friend class TestFtraceController;
 
   FtraceController(const FtraceController&) = delete;
   FtraceController& operator=(const FtraceController&) = delete;
@@ -134,6 +142,9 @@ class FtraceController {
   void ReadTick(int generation);
 
   uint32_t GetDrainPeriodMs();
+
+  FtraceInstanceState* CreateInstanceIfNeeded(const std::string& instance_name);
+  FtraceInstanceState* GetInstance(const std::string& instance_name);
 
   void StartIfNeeded();
   void StopIfNeeded();
@@ -146,6 +157,8 @@ class FtraceController {
   base::ScopedFile cpu_zero_stats_fd_;
   std::unique_ptr<LazyKernelSymbolizer> symbolizer_;
   FtraceInstanceState primary_;
+  std::map<std::string, std::unique_ptr<FtraceInstanceState>>
+      secondary_instances_;
   std::unique_ptr<FtraceClockSnapshot> ftrace_clock_snapshot_;
   int generation_ = 0;
   bool retain_ksyms_on_stop_ = false;
