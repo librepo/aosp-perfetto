@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6882106_1477fc3e",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-13T17:56:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4ce92a7_882bc07b",
+      "range": {
+        "startLine": 312,
+        "startChar": 26,
+        "endLine": 312,
+        "endChar": 36
+      },
+      "revId": "c7ffc8f3c6af51c0acf88da238e8d5a96b7411c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db3c54de_346da928",
@@ -83,6 +107,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c8a936ca_5ae36217",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-13T17:56:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db3c54de_346da928",
+      "range": {
+        "startLine": 208,
+        "startChar": 26,
+        "endLine": 208,
+        "endChar": 29
+      },
+      "revId": "c7ffc8f3c6af51c0acf88da238e8d5a96b7411c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "35265e11_c08dd0f3",
         "filename": "gn/proto_library.gni",
         "patchSetId": 3
@@ -94,6 +142,30 @@
       "writtenOn": "2023-02-10T13:01:51Z",
       "side": 1,
       "message": "fyi since you also have the fun of writing a lot of gn templates :P I stumbled on this doc the other day and it had some good content: https://chromium.googlesource.com/chromium/src/+/HEAD/build/docs/writing_gn_templates.md#using-forward_variables_from\n\nMostly stuff we do already but good to have it written down somewhere.",
+      "range": {
+        "startLine": 211,
+        "startChar": 2,
+        "endLine": 211,
+        "endChar": 10
+      },
+      "revId": "c7ffc8f3c6af51c0acf88da238e8d5a96b7411c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27af1cc1_5adb0cc9",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-13T17:56:19Z",
+      "side": 1,
+      "message": "Awesome thanks!",
+      "parentUuid": "35265e11_c08dd0f3",
       "range": {
         "startLine": 211,
         "startChar": 2,
