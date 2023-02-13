@@ -80,6 +80,54 @@
       },
       "revId": "55948cbedc28422b48319544693fcf2a5a99397a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a036fd25_67bb7815",
+        "filename": "src/traced/probes/power/linux_power_sysfs_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-02-13T08:53:05Z",
+      "side": 1,
+      "message": "Done in the trace processor (with diff test).",
+      "parentUuid": "de20ce5f_dd5a1fd8",
+      "range": {
+        "startLine": 95,
+        "startChar": 13,
+        "endLine": 95,
+        "endChar": 14
+      },
+      "revId": "55948cbedc28422b48319544693fcf2a5a99397a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29934cd_e13cf946",
+        "filename": "src/traced/probes/power/linux_power_sysfs_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-02-13T08:53:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9aa3809_baa549d7",
+      "range": {
+        "startLine": 95,
+        "startChar": 13,
+        "endLine": 95,
+        "endChar": 14
+      },
+      "revId": "55948cbedc28422b48319544693fcf2a5a99397a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
