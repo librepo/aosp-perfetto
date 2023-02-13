@@ -19,7 +19,10 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+#include <memory>
 
+#include "ftrace_config_muxer.h"
+#include "ftrace_controller.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "src/traced/probes/ftrace/compact_sched.h"
 #include "src/traced/probes/ftrace/cpu_reader.h"
@@ -99,45 +102,46 @@ std::unique_ptr<FtraceConfigMuxer> FakeModel(FtraceProcfs* ftrace,
 
 class MockFtraceProcfs : public FtraceProcfs {
  public:
-  explicit MockFtraceProcfs(size_t cpu_count = 1) : FtraceProcfs("/root/") {
+  explicit MockFtraceProcfs(const std::string& root, size_t cpu_count = 1)
+      : FtraceProcfs(root) {
     ON_CALL(*this, NumberOfCpus()).WillByDefault(Return(cpu_count));
     EXPECT_CALL(*this, NumberOfCpus()).Times(AnyNumber());
 
-    ON_CALL(*this, ReadFileIntoString("/root/trace_clock"))
+    ON_CALL(*this, ReadFileIntoString(root + "trace_clock"))
         .WillByDefault(Return("local global [boot]"));
-    EXPECT_CALL(*this, ReadFileIntoString("/root/trace_clock"))
+    EXPECT_CALL(*this, ReadFileIntoString(root + "trace_clock"))
         .Times(AnyNumber());
 
-    ON_CALL(*this, ReadFileIntoString("/root/per_cpu/cpu0/stats"))
+    ON_CALL(*this, ReadFileIntoString(root + "per_cpu/cpu0/stats"))
         .WillByDefault(Return(""));
-    EXPECT_CALL(*this, ReadFileIntoString("/root/per_cpu/cpu0/stats"))
+    EXPECT_CALL(*this, ReadFileIntoString(root + "per_cpu/cpu0/stats"))
         .Times(AnyNumber());
 
-    ON_CALL(*this, ReadFileIntoString("/root/events//not_an_event/format"))
+    ON_CALL(*this, ReadFileIntoString(root + "events//not_an_event/format"))
         .WillByDefault(Return(""));
-    EXPECT_CALL(*this, ReadFileIntoString("/root/events//not_an_event/format"))
+    EXPECT_CALL(*this, ReadFileIntoString(root + "events//not_an_event/format"))
         .Times(AnyNumber());
 
-    ON_CALL(*this, ReadFileIntoString("/root/events/group/bar/format"))
+    ON_CALL(*this, ReadFileIntoString(root + "events/group/bar/format"))
         .WillByDefault(Return(""));
-    EXPECT_CALL(*this, ReadFileIntoString("/root/events/group/bar/format"))
+    EXPECT_CALL(*this, ReadFileIntoString(root + "events/group/bar/format"))
         .Times(AnyNumber());
 
     ON_CALL(*this, WriteToFile(_, _)).WillByDefault(Return(true));
     ON_CALL(*this, ClearFile(_)).WillByDefault(Return(true));
 
-    ON_CALL(*this, WriteToFile("/root/tracing_on", _))
+    ON_CALL(*this, WriteToFile(root + "tracing_on", _))
         .WillByDefault(Invoke(this, &MockFtraceProcfs::WriteTracingOn));
-    ON_CALL(*this, ReadOneCharFromFile("/root/tracing_on"))
+    ON_CALL(*this, ReadOneCharFromFile(root + "tracing_on"))
         .WillByDefault(Invoke(this, &MockFtraceProcfs::ReadTracingOn));
-    EXPECT_CALL(*this, ReadOneCharFromFile("/root/tracing_on"))
+    EXPECT_CALL(*this, ReadOneCharFromFile(root + "tracing_on"))
         .Times(AnyNumber());
 
-    ON_CALL(*this, WriteToFile("/root/current_tracer", _))
+    ON_CALL(*this, WriteToFile(root + "current_tracer", _))
         .WillByDefault(Invoke(this, &MockFtraceProcfs::WriteCurrentTracer));
-    ON_CALL(*this, ReadFileIntoString("/root/current_tracer"))
+    ON_CALL(*this, ReadFileIntoString(root + "current_tracer"))
         .WillByDefault(Invoke(this, &MockFtraceProcfs::ReadCurrentTracer));
-    EXPECT_CALL(*this, ReadFileIntoString("/root/current_tracer"))
+    EXPECT_CALL(*this, ReadFileIntoString(root + "current_tracer"))
         .Times(AnyNumber());
   }
 
@@ -182,6 +186,24 @@ class MockFtraceProcfs : public FtraceProcfs {
 
 }  // namespace
 
+class TestFtraceInstanceState {
+ public:
+  TestFtraceInstanceState(
+      std::unique_ptr<FtraceController::FtraceInstanceState> instance,
+      MockFtraceProcfs* raw_procfs)
+      : instance_(std::move(instance)), raw_procfs_(raw_procfs) {}
+
+  MockFtraceProcfs* procfs() { return raw_procfs_; }
+
+  std::unique_ptr<FtraceController::FtraceInstanceState> instance() {
+    return std::move(instance_);
+  }
+
+ private:
+  std::unique_ptr<FtraceController::FtraceInstanceState> instance_;
+  MockFtraceProcfs* raw_procfs_;
+};
+
 class TestFtraceController : public FtraceController,
                              public FtraceController::Observer {
  public:
@@ -215,6 +237,10 @@ class TestFtraceController : public FtraceController,
 
   uint64_t now_ms = 0;
 
+  MOCK_CONST_METHOD1(
+      CreateSecondaryInstance,
+      std::unique_ptr<FtraceInstanceState>(const std::string& path));
+
  private:
   TestFtraceController(const TestFtraceController&) = delete;
   TestFtraceController& operator=(const TestFtraceController&) = delete;
@@ -225,6 +251,19 @@ class TestFtraceController : public FtraceController,
 
 namespace {
 
+TestFtraceInstanceState CreateTestSecondaryInstance(
+    const std::string& instance_path) {
+  auto ftrace_procfs =
+      std::unique_ptr<MockFtraceProcfs>(new MockFtraceProcfs(instance_path));
+  auto table = FakeTable(ftrace_procfs.get());
+  auto model = FakeModel(ftrace_procfs.get(), table.get());
+  MockFtraceProcfs* raw_procfs = ftrace_procfs.get();
+  auto instance = std::unique_ptr<FtraceController::FtraceInstanceState>(
+      new FtraceController::FtraceInstanceState(
+          std::move(ftrace_procfs), std::move(table), std::move(model)));
+  return TestFtraceInstanceState(std::move(instance), raw_procfs);
+}
+
 std::unique_ptr<TestFtraceController> CreateTestController(
     bool procfs_is_nice_mock,
     size_t cpu_count = 1) {
@@ -234,10 +273,10 @@ std::unique_ptr<TestFtraceController> CreateTestController(
   std::unique_ptr<MockFtraceProcfs> ftrace_procfs;
   if (procfs_is_nice_mock) {
     ftrace_procfs = std::unique_ptr<MockFtraceProcfs>(
-        new NiceMock<MockFtraceProcfs>(cpu_count));
+        new NiceMock<MockFtraceProcfs>("/root/", cpu_count));
   } else {
-    ftrace_procfs =
-        std::unique_ptr<MockFtraceProcfs>(new MockFtraceProcfs(cpu_count));
+    ftrace_procfs = std::unique_ptr<MockFtraceProcfs>(
+        new MockFtraceProcfs("/root/", cpu_count));
   }
 
   auto table = FakeTable(ftrace_procfs.get());
@@ -371,6 +410,193 @@ TEST(FtraceControllerTest, MultipleSinks) {
   EXPECT_CALL(*controller->procfs(), WriteToFile("/root/tracing_on", "1"));
   data_sourceB.reset();
   EXPECT_TRUE(controller->procfs()->is_tracing_on());
+}
+
+TEST(FtraceControllerTest, AddSecondaryInstanceInstanceDoesNotExist) {
+  auto controller = CreateTestController(false /* nice procfs */);
+
+  FtraceConfig config = CreateFtraceConfig({"group/foo"});
+  config.set_instance_name("instances/secondary");
+
+  ASSERT_EQ(nullptr, controller->AddFakeDataSource(config));
+}
+
+TEST(FtraceControllerTest, SecondaryInstance) {
+  auto controller = CreateTestController(false /* nice procfs */);
+
+  FtraceConfig config = CreateFtraceConfig({"group/foo", "group/bar"});
+  config.set_instance_name("instances/secondary/");
+
+  // No read tasks posted as part of adding the data sources.
+  EXPECT_CALL(*controller->runner(), PostDelayedTask(_, _)).Times(0);
+
+  auto secondary_instance =
+      CreateTestSecondaryInstance("/root/instances/secondary/");
+
+  EXPECT_CALL(*controller, CreateSecondaryInstance("instances/secondary/"))
+      .WillOnce(Return(ByMove(secondary_instance.instance())));
+
+  EXPECT_CALL(*secondary_instance.procfs(),
+              WriteToFile("/root/instances/secondary/buffer_size_kb", _));
+  EXPECT_CALL(*secondary_instance.procfs(),
+              WriteToFile("/root/instances/secondary/tracing_on", "0"));
+  EXPECT_CALL(*secondary_instance.procfs(),
+              WriteToFile("/root/instances/secondary/events/enable", "0"));
+  EXPECT_CALL(*secondary_instance.procfs(),
+              ClearFile("/root/instances/secondary/trace"))
+      .WillOnce(Return(true));
+  EXPECT_CALL(*secondary_instance.procfs(),
+              ClearFile(MatchesRegex(
+                  "/root/instances/secondary/per_cpu/cpu[0-9]/trace")))
+      .WillRepeatedly(Return(true));
+  EXPECT_CALL(
+      *secondary_instance.procfs(),
+      WriteToFile("/root/instances/secondary/events/group/foo/enable", "1"));
+  EXPECT_CALL(
+      *secondary_instance.procfs(),
+      WriteToFile("/root/instances/secondary/events/group/bar/enable", "1"));
+  auto data_source = controller->AddFakeDataSource(config);
+  ASSERT_NE(nullptr, data_source);
+
+  // Verify that no read tasks have been posted. And set up expectation that
+  // a single recurring read task will be posted as part of starting the data
+  // sources.
+  Mock::VerifyAndClearExpectations(controller->runner());
+
+  // A bunch of calls will happen during the d-tor, but we don't care about
+  // them.
+  Mock::VerifyAndClearExpectations(secondary_instance.procfs());
+  // TODO(ioffe): extend test when starting/stopping secondary data sources is
+  // supported
+}
+
+TEST(FtraceControllerTest, SecondaryInstanceIsProperlyCleaned) {
+  auto controller = CreateTestController(false /* nice procfs */);
+
+  FtraceConfig configA = CreateFtraceConfig({"group/foo"});
+  configA.set_instance_name("instances/secondary/");
+
+  FtraceConfig configB = CreateFtraceConfig({"group/foo", "group/bar"});
+  configB.set_instance_name("instances/secondary/");
+
+  FtraceConfig configC = CreateFtraceConfig({"group/foo"});
+  configC.set_instance_name("instances/tertiary/");
+
+  auto secondary_instance =
+      CreateTestSecondaryInstance("/root/instances/secondary/");
+  auto tertiary_instance =
+      CreateTestSecondaryInstance("/root/instances/tertiary/");
+
+  EXPECT_CALL(*controller, CreateSecondaryInstance("instances/secondary/"))
+      .WillOnce(Return(ByMove(secondary_instance.instance())));
+  EXPECT_CALL(*controller, CreateSecondaryInstance("instances/tertiary/"))
+      .WillOnce(Return(ByMove(tertiary_instance.instance())));
+
+  EXPECT_CALL(*secondary_instance.procfs(),
+              WriteToFile("/root/instances/secondary/buffer_size_kb", _));
+  EXPECT_CALL(*secondary_instance.procfs(),
+              WriteToFile("/root/instances/secondary/tracing_on", "0"));
+  EXPECT_CALL(*secondary_instance.procfs(),
+              WriteToFile("/root/instances/secondary/events/enable", "0"));
+  EXPECT_CALL(*secondary_instance.procfs(),
+              ClearFile("/root/instances/secondary/trace"))
+      .WillOnce(Return(true));
+  EXPECT_CALL(*secondary_instance.procfs(),
+              ClearFile(MatchesRegex(
+                  "/root/instances/secondary/per_cpu/cpu[0-9]/trace")))
+      .WillRepeatedly(Return(true));
+
+  EXPECT_CALL(
+      *secondary_instance.procfs(),
+      WriteToFile("/root/instances/secondary/events/group/foo/enable", "1"));
+  auto data_sourceA = controller->AddFakeDataSource(configA);
+  ASSERT_NE(nullptr, data_sourceA);
+
+  EXPECT_CALL(
+      *secondary_instance.procfs(),
+      WriteToFile("/root/instances/secondary/events/group/bar/enable", "1"));
+  auto data_sourceB = controller->AddFakeDataSource(configB);
+  ASSERT_NE(nullptr, data_sourceB);
+
+  EXPECT_CALL(*tertiary_instance.procfs(),
+              WriteToFile("/root/instances/tertiary/buffer_size_kb", _));
+  EXPECT_CALL(*tertiary_instance.procfs(),
+              WriteToFile("/root/instances/tertiary/tracing_on", "0"));
+  EXPECT_CALL(*tertiary_instance.procfs(),
+              WriteToFile("/root/instances/tertiary/events/enable", "0"));
+  EXPECT_CALL(*tertiary_instance.procfs(),
+              ClearFile("/root/instances/tertiary/trace"))
+      .WillOnce(Return(true));
+  EXPECT_CALL(*tertiary_instance.procfs(),
+              ClearFile(MatchesRegex(
+                  "/root/instances/tertiary/per_cpu/cpu[0-9]/trace")))
+      .WillRepeatedly(Return(true));
+
+  EXPECT_CALL(
+      *tertiary_instance.procfs(),
+      WriteToFile("/root/instances/tertiary/events/group/foo/enable", "1"));
+  auto data_sourceC = controller->AddFakeDataSource(configC);
+  ASSERT_NE(nullptr, data_sourceC);
+
+  // Removing data_sourceA shouldn't result in any operations on secondary
+  // instance, since the data_sourceB is not removed. It also shouldn't impact
+  // tertiary instance, as it's a different ftrace instance.
+  controller->RemoveDataSource(data_sourceA.get());
+
+  Mock::VerifyAndClearExpectations(secondary_instance.procfs());
+  Mock::VerifyAndClearExpectations(tertiary_instance.procfs());
+
+  // Verify that tertiary_instance will be destroyed.
+  EXPECT_CALL(
+      *tertiary_instance.procfs(),
+      WriteToFile("/root/instances/tertiary/events/group/foo/enable", "0"));
+  // The MockFtraceProcf is created with tracing enabled by default, and muxer
+  // d-tor will restore the default state of the tracing, hence this
+  // EXPECT_CALL.
+  EXPECT_CALL(*tertiary_instance.procfs(),
+              WriteToFile("/root/instances/tertiary/tracing_on", "1"));
+  EXPECT_CALL(*tertiary_instance.procfs(),
+              WriteToFile("/root/instances/tertiary/buffer_size_kb", _));
+  EXPECT_CALL(*tertiary_instance.procfs(),
+              WriteToFile("/root/instances/tertiary/events/enable", "0"));
+  EXPECT_CALL(*tertiary_instance.procfs(),
+              ClearFile("/root/instances/tertiary/trace"))
+      .WillOnce(Return(true));
+  EXPECT_CALL(*tertiary_instance.procfs(),
+              ClearFile(MatchesRegex(
+                  "/root/instances/tertiary/per_cpu/cpu[0-9]/trace")))
+      .WillRepeatedly(Return(true));
+  controller->RemoveDataSource(data_sourceC.get());
+
+  // Verify that secondary_instance will be destroyed.
+  EXPECT_CALL(
+      *secondary_instance.procfs(),
+      WriteToFile("/root/instances/secondary/events/group/foo/enable", "0"));
+  EXPECT_CALL(
+      *secondary_instance.procfs(),
+      WriteToFile("/root/instances/secondary/events/group/bar/enable", "0"));
+  // The MockFtraceProcf is created with tracing enabled by default, and muxer
+  // d-tor will restore the default state of the tracing, hence this
+  // EXPECT_CALL.
+  EXPECT_CALL(*secondary_instance.procfs(),
+              WriteToFile("/root/instances/secondary/tracing_on", "1"));
+  EXPECT_CALL(*secondary_instance.procfs(),
+              WriteToFile("/root/instances/secondary/buffer_size_kb", _));
+  EXPECT_CALL(*secondary_instance.procfs(),
+              WriteToFile("/root/instances/secondary/events/enable", "0"));
+  EXPECT_CALL(*secondary_instance.procfs(),
+              ClearFile("/root/instances/secondary/trace"))
+      .WillOnce(Return(true));
+  EXPECT_CALL(*secondary_instance.procfs(),
+              ClearFile(MatchesRegex(
+                  "/root/instances/secondary/per_cpu/cpu[0-9]/trace")))
+      .WillRepeatedly(Return(true));
+  controller->RemoveDataSource(data_sourceB.get());
+
+  // A bunch of calls will happen during the d-tor, but we don't care about
+  // them.
+  Mock::VerifyAndClearExpectations(secondary_instance.procfs());
+  Mock::VerifyAndClearExpectations(tertiary_instance.procfs());
 }
 
 TEST(FtraceControllerTest, ControllerMayDieFirst) {
