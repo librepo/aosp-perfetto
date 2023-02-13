@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d049c73a_5f6c3b24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-13T13:28:07Z",
+      "side": 1,
+      "message": "Patch adding support for starting/stopping secondary instances will be uploaded shortly :)",
+      "parentUuid": "1eb563bf_6770cd7d",
+      "revId": "54524df1669429e8cdc312fe36c11f47502b5bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06cec73a_6b631d9f",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-02-08T17:02:25Z",
       "side": 1,
       "message": "Suggested wording (needs some wrapping):\n```\n// Warning: feature under development as of 2023-02-08. Do not expect it to work.\n// If |instance_name| is not empty, then attempt to use that tracefs instance for event recording. Normally, this means `/sys/kernel/tracing/instances/$instance_name`.\n// The instance must already exist, the tracing daemon *will not* create it for you as it typically doesn\u0027t have such permissions.\n// Only a subset of features is guaranteed to work with non-default instances, at the time of writing:\n// * ftrace_events\n// * buffer_size_kb\n// TODO(b/249050813): reword comment once intance support is stable.\n```",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "54524df1669429e8cdc312fe36c11f47502b5bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5473b10e_8e92f569",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-13T13:28:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06cec73a_6b631d9f",
       "range": {
         "startLine": 39,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aff37ef_02002e27",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-13T13:28:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62c445ed_5926fb00",
+      "range": {
+        "startLine": 32,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "54524df1669429e8cdc312fe36c11f47502b5bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8483c5e_edf4b0ca",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-02-08T17:02:25Z",
       "side": 1,
       "message": "Is the automatic destructor by itself incorrect? Should either have a comment explaining why these clears are necessary in this specific order, or just default the destructor.",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 1
+      },
+      "revId": "54524df1669429e8cdc312fe36c11f47502b5bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc0307a_2cd22df8",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-13T13:28:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8483c5e_edf4b0ca",
       "range": {
         "startLine": 192,
         "startChar": 0,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7600ef7_58d63e61",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-13T13:28:07Z",
+      "side": 1,
+      "message": "I haven\u0027t seen AddDataSource being called multiple times, this comment is mostly about defense-in-depth.\n\nRemove it, since if I understand you correctly, we shouldn\u0027t worry about it :)",
+      "parentUuid": "899a82bd_862b39b4",
+      "range": {
+        "startLine": 453,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 45
+      },
+      "revId": "54524df1669429e8cdc312fe36c11f47502b5bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87338184_567b9854",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-02-08T17:02:25Z",
       "side": 1,
       "message": "Probably want to attempt this regardless of whether the instance is present? There are so many sets/maps where the data sources are tracked throughout these classes that we\u0027re bound to miss some corner case. I\u0027d prefer we attempt as much of the erasusres as possible instead of potentially leaking an entry.",
+      "range": {
+        "startLine": 505,
+        "startChar": 2,
+        "endLine": 505,
+        "endChar": 52
+      },
+      "revId": "54524df1669429e8cdc312fe36c11f47502b5bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d78625f_786bbeda",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-13T13:28:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87338184_567b9854",
       "range": {
         "startLine": 505,
         "startChar": 2,
@@ -156,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a747d3_9d3de7fc",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-13T13:28:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5852750_6dbfaa2d",
+      "range": {
+        "startLine": 545,
+        "startChar": 23,
+        "endLine": 545,
+        "endChar": 34
+      },
+      "revId": "54524df1669429e8cdc312fe36c11f47502b5bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "225d3668_9d58f7bd",
@@ -169,6 +331,30 @@
       "writtenOn": "2023-02-08T17:02:25Z",
       "side": 1,
       "message": "This seems like a step backwards. Either we make the controller\u0027s `data_sources_` field per-instance as we did with `started_data_sources_`, or we ask the muxer for this size. Whichever is more sensible.",
+      "range": {
+        "startLine": 119,
+        "startChar": 11,
+        "endLine": 119,
+        "endChar": 24
+      },
+      "revId": "54524df1669429e8cdc312fe36c11f47502b5bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e86ba5_a7f549ea",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-13T13:28:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "225d3668_9d58f7bd",
       "range": {
         "startLine": 119,
         "startChar": 11,
