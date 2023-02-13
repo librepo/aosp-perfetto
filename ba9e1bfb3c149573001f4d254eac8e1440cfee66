@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ff950c_5bf491bc",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-13T21:14:16Z",
+      "side": 1,
+      "message": "TBH I think you should probably remove the extra_warnings config in the rules where you add this one.",
+      "range": {
+        "startLine": 1506,
+        "startChar": 4,
+        "endLine": 1513,
+        "endChar": 5
+      },
+      "revId": "ba9e1bfb3c149573001f4d254eac8e1440cfee66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
