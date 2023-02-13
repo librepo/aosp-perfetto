@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c8af0e_726ab716",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1924,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-13T15:13:33Z",
+      "side": 1,
+      "message": "Good point, done!",
+      "parentUuid": "cb261fb6_8c26b645",
+      "range": {
+        "startLine": 1924,
+        "startChar": 11,
+        "endLine": 1924,
+        "endChar": 23
+      },
+      "revId": "3c20ef751131b3f3177a238e3af5c1a9b741c9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e68695f_3badd801",
@@ -58,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad0506f_5442c60a",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-13T15:13:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e68695f_3badd801",
+      "revId": "3c20ef751131b3f3177a238e3af5c1a9b741c9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05faee3a_f3e9fa5b",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-02-10T04:54:47Z",
       "side": 1,
       "message": "Should we check that at least one of these was received?",
+      "range": {
+        "startLine": 5709,
+        "startChar": 14,
+        "endLine": 5709,
+        "endChar": 26
+      },
+      "revId": "3c20ef751131b3f3177a238e3af5c1a9b741c9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec4c54f6_a9edf187",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5709,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-13T15:13:33Z",
+      "side": 1,
+      "message": "Not(IsEmpty()) makes sure of that.",
+      "parentUuid": "05faee3a_f3e9fa5b",
       "range": {
         "startLine": 5709,
         "startChar": 14,

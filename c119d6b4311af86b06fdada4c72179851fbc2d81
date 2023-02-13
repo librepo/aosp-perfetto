@@ -22,6 +22,30 @@
       },
       "revId": "c119d6b4311af86b06fdada4c72179851fbc2d81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6a24512_8b34b0d3",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-13T15:13:33Z",
+      "side": 0,
+      "message": "Good point, I changed the test to cover this case as well.",
+      "parentUuid": "e8eee655_049a02e3",
+      "range": {
+        "startLine": 1944,
+        "startChar": 8,
+        "endLine": 1944,
+        "endChar": 42
+      },
+      "revId": "c119d6b4311af86b06fdada4c72179851fbc2d81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
