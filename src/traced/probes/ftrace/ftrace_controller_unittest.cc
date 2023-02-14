@@ -459,12 +459,18 @@ TEST(FtraceControllerTest, SecondaryInstance) {
   // a single recurring read task will be posted as part of starting the data
   // sources.
   Mock::VerifyAndClearExpectations(controller->runner());
+  EXPECT_CALL(*controller->runner(), PostDelayedTask(_, _)).Times(1);
+
+  EXPECT_CALL(*secondary_instance.procfs(),
+              WriteToFile("/root/instances/secondary/tracing_on", "1"));
+  ASSERT_TRUE(controller->StartDataSource(data_source.get()));
+
+  // Verify single posted read task.
+  Mock::VerifyAndClearExpectations(controller->runner());
 
   // A bunch of calls will happen during the d-tor, but we don't care about
   // them.
   Mock::VerifyAndClearExpectations(secondary_instance.procfs());
-  // TODO(ioffe): extend test when starting/stopping secondary data sources is
-  // supported
 }
 
 TEST(FtraceControllerTest, SecondaryInstanceIsProperlyCleaned) {
@@ -594,6 +600,81 @@ TEST(FtraceControllerTest, SecondaryInstanceIsProperlyCleaned) {
   // them.
   Mock::VerifyAndClearExpectations(secondary_instance.procfs());
   Mock::VerifyAndClearExpectations(tertiary_instance.procfs());
+}
+
+TEST(FtraceControllerTest, PostReadTick) {
+  auto controller = CreateTestController(false /* nice procfs */);
+
+  FtraceConfig configA = CreateFtraceConfig({"group/foo"});
+
+  FtraceConfig configB = CreateFtraceConfig({"group/foo", "group/bar"});
+  configB.set_instance_name("instances/secondary/");
+
+  // No read tasks posted as part of adding the data sources.
+  EXPECT_CALL(*controller->runner(), PostDelayedTask(_, _)).Times(0);
+
+  EXPECT_CALL(*controller->procfs(), WriteToFile("/root/tracing_on", "0"));
+  EXPECT_CALL(*controller->procfs(), WriteToFile("/root/events/enable", "0"));
+  EXPECT_CALL(*controller->procfs(), ClearFile("/root/trace"))
+      .WillOnce(Return(true));
+  EXPECT_CALL(*controller->procfs(),
+              ClearFile(MatchesRegex("/root/per_cpu/cpu[0-9]/trace")))
+      .WillRepeatedly(Return(true));
+  EXPECT_CALL(*controller->procfs(), WriteToFile("/root/buffer_size_kb", _));
+  EXPECT_CALL(*controller->procfs(), WriteToFile(kFooEnablePath, "1"));
+  auto data_sourceA = controller->AddFakeDataSource(configA);
+
+  auto secondary_instance =
+      CreateTestSecondaryInstance("/root/instances/secondary/");
+
+  EXPECT_CALL(*controller, CreateSecondaryInstance("instances/secondary/"))
+      .WillOnce(Return(ByMove(secondary_instance.instance())));
+
+  EXPECT_CALL(*secondary_instance.procfs(),
+              WriteToFile("/root/instances/secondary/buffer_size_kb", _));
+  EXPECT_CALL(*secondary_instance.procfs(),
+              WriteToFile("/root/instances/secondary/tracing_on", "0"));
+  EXPECT_CALL(*secondary_instance.procfs(),
+              WriteToFile("/root/instances/secondary/events/enable", "0"));
+  EXPECT_CALL(*secondary_instance.procfs(),
+              ClearFile("/root/instances/secondary/trace"))
+      .WillOnce(Return(true));
+  EXPECT_CALL(*secondary_instance.procfs(),
+              ClearFile(MatchesRegex(
+                  "/root/instances/secondary/per_cpu/cpu[0-9]/trace")))
+      .WillRepeatedly(Return(true));
+
+  EXPECT_CALL(
+      *secondary_instance.procfs(),
+      WriteToFile("/root/instances/secondary/events/group/foo/enable", "1"));
+  EXPECT_CALL(
+      *secondary_instance.procfs(),
+      WriteToFile("/root/instances/secondary/events/group/bar/enable", "1"));
+  auto data_sourceB = controller->AddFakeDataSource(configB);
+  ASSERT_NE(nullptr, data_sourceB);
+
+  // Verify that no read tasks have been posted. And set up expectation that
+  // a single recurring read task will be posted as part of starting the data
+  // sources.
+  Mock::VerifyAndClearExpectations(controller->runner());
+  EXPECT_CALL(*controller->runner(), PostDelayedTask(_, _)).Times(1);
+
+  EXPECT_CALL(*controller->procfs(), WriteToFile("/root/tracing_on", "1"));
+  ASSERT_TRUE(controller->StartDataSource(data_sourceA.get()));
+
+  // Verify that read task was posted, and set up expectation that new read
+  // task won't be posted when second data source is stated.
+  Mock::VerifyAndClearExpectations(controller->runner());
+  EXPECT_CALL(*controller->runner(), PostDelayedTask(_, _)).Times(0);
+
+  EXPECT_CALL(*secondary_instance.procfs(),
+              WriteToFile("/root/instances/secondary/tracing_on", "1"));
+  ASSERT_TRUE(controller->StartDataSource(data_sourceB.get()));
+
+  Mock::VerifyAndClearExpectations(controller->runner());
+
+  Mock::VerifyAndClearExpectations(controller->procfs());
+  Mock::VerifyAndClearExpectations(secondary_instance.procfs());
 }
 
 TEST(FtraceControllerTest, ControllerMayDieFirst) {
