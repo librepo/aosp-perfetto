@@ -16,6 +16,23 @@
       "message": "Hi Primiano,\n\nThis CL removes the android log filter borders and drop shadows, which you mentioned in a meeting a while back.\n\nLet me know if this is what you had in mind?\n\nThanks!",
       "revId": "5385caafc04189d3ab86dfd3a2cc00ce3e3cc425",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57fdf3a6_3a0bde45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-14T21:22:07Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "5385caafc04189d3ab86dfd3a2cc00ce3e3cc425",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
