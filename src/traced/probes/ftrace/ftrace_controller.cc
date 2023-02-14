@@ -188,6 +188,8 @@ FtraceController::FtraceInstanceState::FtraceInstanceState(
       table_(std::move(table)),
       ftrace_config_muxer_(std::move(ftrace_config_muxer)) {}
 
+FtraceController::FtraceInstanceState::~FtraceInstanceState() = default;
+
 FtraceController::FtraceController(std::unique_ptr<FtraceProcfs> ftrace_procfs,
                                    std::unique_ptr<ProtoTranslationTable> table,
                                    std::unique_ptr<FtraceConfigMuxer> model,
@@ -205,6 +207,7 @@ FtraceController::~FtraceController() {
     primary_.ftrace_config_muxer_->RemoveConfig(data_source->config_id());
   data_sources_.clear();
   primary_.started_data_sources_.clear();
+  secondary_instances_.clear();
   StopIfNeeded();
 }
 
@@ -427,15 +430,24 @@ bool FtraceController::AddDataSource(FtraceDataSource* data_source) {
   if (!ValidConfig(data_source->config()))
     return false;
 
+  std::string instance_name = data_source->config().instance_name();
+
+  FtraceInstanceState* instance = CreateInstanceIfNeeded(instance_name);
+  if (!instance) {
+    return false;
+  }
+
+  // RemoveDataSource will be called even if AddDataSource failed, so we won't leak
+  // the secondary instance if the SetupConfig below fails.
   FtraceConfigId config_id = next_cfg_id_++;
-  if (!primary_.ftrace_config_muxer_->SetupConfig(
+  if (!instance->ftrace_config_muxer_->SetupConfig(
           config_id, data_source->config(),
           data_source->mutable_setup_errors())) {
     return false;
   }
 
   const FtraceDataSourceConfig* ds_config =
-      primary_.ftrace_config_muxer_->GetDataSourceConfig(config_id);
+      instance->ftrace_config_muxer_->GetDataSourceConfig(config_id);
   auto it_and_inserted = data_sources_.insert(data_source);
   PERFETTO_DCHECK(it_and_inserted.second);
   data_source->Initialize(config_id, ds_config);
@@ -474,11 +486,22 @@ bool FtraceController::StartDataSource(FtraceDataSource* data_source) {
 }
 
 void FtraceController::RemoveDataSource(FtraceDataSource* data_source) {
-  primary_.started_data_sources_.erase(data_source);
-  size_t removed = data_sources_.erase(data_source);
-  if (!removed)
-    return;  // Can happen if AddDataSource failed (e.g. too many sessions).
-  primary_.ftrace_config_muxer_->RemoveConfig(data_source->config_id());
+  data_sources_.erase(data_source);
+
+  std::string instance_name = data_source->config().instance_name();
+  FtraceInstanceState* instance = GetInstance(instance_name);
+  if (!instance) {
+    return;
+  }
+
+  instance->started_data_sources_.erase(data_source);
+  instance->ftrace_config_muxer_->RemoveConfig(data_source->config_id());
+
+  if (!instance_name.empty() &&
+      instance->ftrace_config_muxer_->GetDataSourcesCount() == 0) {
+    secondary_instances_.erase(instance_name);
+  }
+
   StopIfNeeded();
 }
 
@@ -508,6 +531,93 @@ void FtraceController::MaybeSnapshotFtraceClock() {
   // A value of zero will cause this snapshot to be skipped.
   ftrace_clock_snapshot_->ftrace_clock_ts =
       ReadFtraceNowTs(cpu_zero_stats_fd_).value_or(0);
+}
+
+FtraceController::FtraceInstanceState* FtraceController::CreateInstanceIfNeeded(
+    const std::string& instance_name) {
+  if (instance_name.empty()) {
+    // Primary ftrace instance is created together with the controller.
+    return &primary_;
+  }
+
+  auto it = secondary_instances_.find(instance_name);
+  if (it != secondary_instances_.end()) {
+    return it->second.get();
+  }
+
+  auto instance = CreateSecondaryInstance(instance_name);
+  if (!instance) {
+    return nullptr;
+  }
+
+  auto it_and_inserted = secondary_instances_.emplace(
+      std::piecewise_construct, std::forward_as_tuple(instance_name),
+      std::forward_as_tuple(std::move(instance)));
+  PERFETTO_CHECK(it_and_inserted.second);
+  return it_and_inserted.first->second.get();
+}
+
+FtraceController::FtraceInstanceState* FtraceController::GetInstance(
+    const std::string& instance_name) {
+  if (instance_name.empty()) {
+    return &primary_;
+  }
+
+  auto it = secondary_instances_.find(instance_name);
+  if (it == secondary_instances_.end()) {
+    return nullptr;
+  }
+  return it->second.get();
+}
+
+// TODO(ioffe): in the follow-up path merge logic of this function and the
+// FtraceController::Create.
+std::unique_ptr<FtraceController::FtraceInstanceState>
+FtraceController::CreateSecondaryInstance(
+    const std::string& instance_name) const {
+  std::string instance_path =
+      primary_.ftrace_procfs_->GetRootPath() + instance_name;
+
+  auto ftrace_procfs = FtraceProcfs::Create(instance_path);
+  if (!ftrace_procfs) {
+    PERFETTO_ELOG("Failed to create ftrace procfs for %s",
+                  instance_path.c_str());
+    return nullptr;
+  }
+
+  auto table = ProtoTranslationTable::Create(
+      ftrace_procfs.get(), GetStaticEventInfo(), GetStaticCommonFieldsInfo());
+
+  if (!table) {
+    PERFETTO_ELOG("Failed to create proto translation table for %s",
+                  instance_path.c_str());
+    return nullptr;
+  }
+
+  std::map<std::string, std::vector<GroupAndName>> vendor_evts;
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  if (base::FileExists(vendor_tracepoints::kCategoriesFile)) {
+    base::Status status =
+        vendor_tracepoints::DiscoverAccessibleVendorTracepointsWithFile(
+            vendor_tracepoints::kCategoriesFile, &vendor_evts,
+            ftrace_procfs.get());
+    if (!status.ok()) {
+      PERFETTO_ELOG("Cannot load vendor categories: %s", status.c_message());
+    }
+  } else {
+    AtraceHalWrapper hal;
+    vendor_evts = vendor_tracepoints::DiscoverVendorTracepointsWithHal(
+        &hal, ftrace_procfs.get());
+  }
+#endif
+
+  auto syscalls = SyscallTable::FromCurrentArch();
+
+  auto model = std::unique_ptr<FtraceConfigMuxer>(new FtraceConfigMuxer(
+      ftrace_procfs.get(), table.get(), std::move(syscalls), vendor_evts,
+      /* secondary_instance= */ true));
+  return std::unique_ptr<FtraceInstanceState>(new FtraceInstanceState(
+      std::move(ftrace_procfs), std::move(table), std::move(model)));
 }
 
 FtraceController::Observer::~Observer() = default;
