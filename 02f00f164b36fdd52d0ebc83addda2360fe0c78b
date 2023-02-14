@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17d58a62_20d0adc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-14T15:29:54Z",
+      "side": 1,
+      "message": "General comment: it\u0027d be very helpful to decide on and write down in a comment:\n* when is the root instance started? -\u003e right now, whenever there\u0027s at least one started data source across all of the instances.\n* when is a secondary instance constructed? -\u003e between the first SetupDS and last RemoveDS for a data source with a matching instance name.\n* when is a secondary instance started? -\u003e between StartDS and RemoveDS for a matching instance.\n\nIt\u0027d help build confidence if we can boil these to simple conditions we could DCHECK for throughout the implementation (of the \"is the constraint for active root instance holding at this point?\" checks). On a related note, I feel like the if-tests along the RemoveDS and StopIfNeeded are more complicated than they should be.",
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eadf96ff_d7a045b5",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-14T15:29:54Z",
+      "side": 1,
+      "message": "could use a short comment above the definition highlighting that we ensure that the root instance is started as long as there\u0027s a single active config, even if it belongs to a secondary instance.\n\nThough see other comment, maybe it\u0027ll make for a less complex implementation if we don\u0027t try to guarantee that property.",
+      "range": {
+        "startLine": 228,
+        "startChar": 23,
+        "endLine": 228,
+        "endChar": 36
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10449e48_1ac90cbb",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-14T15:29:54Z",
+      "side": 1,
+      "message": "nit: can we delete this dcheck, it\u0027s so useless given the preceding line",
+      "range": {
+        "startLine": 232,
+        "startChar": 2,
+        "endLine": 232,
+        "endChar": 60
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f7bc7d4_73495ba8",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-14T15:29:54Z",
+      "side": 1,
+      "message": "Can you add a short explanation comment that this is not within `if (primary_.per_cpu_.empty())` because we don\u0027t know the clock until we see the first config for the root instance?\n\nOtherwise it looks odd that the below if-condition can start the primary instance without necessarily having hit this one, even though they both pertain to the root instance.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 3
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af6c449_b37c700a",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-14T15:29:54Z",
+      "side": 1,
+      "message": "I don\u0027t think the instance-\u003eper_cpu_ can be nonempty at this point due to the if-checks at the start of the function? Even if we want to be conservative here, can we DCHECK that it\u0027s empty?\n\nalso nit: drop the \"\u003d\u003d 1\"",
+      "range": {
+        "startLine": 257,
+        "startChar": 57,
+        "endLine": 257,
+        "endChar": 62
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "046ee301_49c7afaf",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-14T15:29:54Z",
+      "side": 1,
+      "message": "Are you sure that removing the test is correct? This is a perpetual self-repeating callback, so it needs to go away if we\u0027re done with work. This new code looks like it\u0027ll keep a zombie ReadTick alive even after all DSes are cleaned up?\n\ngeneration_ currently covers the case when the controller was stopped and restarted within one period (s.t. we don\u0027t end up with N separate readticks all thinking they\u0027re working on the current set of data sources). Maybe we could also bump the generation in the controller-stop codepath for this if-condition to stop the redundant readticks.",
+      "range": {
+        "startLine": 318,
+        "startChar": 2,
+        "endLine": 318,
+        "endChar": 4
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81d1d61e_70b21438",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-14T15:29:54Z",
+      "side": 1,
+      "message": "It\u0027s fine for instances to use different clocks iirc, we just need to ensure that the proto packet writer tags them with the right clock domain for the trace_processor parsing to make sense. I think the existing code already does the right thing, but didn\u0027t double-check.",
+      "range": {
+        "startLine": 388,
+        "startChar": 2,
+        "endLine": 388,
+        "endChar": 69
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1420a48_5ea39747",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-14T15:29:54Z",
+      "side": 1,
+      "message": "Think both of these are unused, and can be removed?",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 1
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6f6a136_9bcac88c",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-14T15:29:54Z",
+      "side": 1,
+      "message": "hmm, might need to take care around the case where the primary instance is started due to a secondary instance existing, but doesn\u0027t have any active configs for itself (so muxer state might be surprising).\n\nMaybe we shouldn\u0027t be starting the primary_ instance when seeing only a secondary instance data source after all... Not sure, would need to see how it looks in practice. I\u0027ll leave it up to your judgmement which lifetime is easier to implement.",
+      "range": {
+        "startLine": 449,
+        "startChar": 2,
+        "endLine": 449,
+        "endChar": 18
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c343fe1_3e27e3f4",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-14T15:29:54Z",
+      "side": 1,
+      "message": "is this check accidentally inverted? I\u0027m having difficulties reasoning through this function and its callsite.",
+      "range": {
+        "startLine": 482,
+        "startChar": 0,
+        "endLine": 485,
+        "endChar": 0
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b8c01f_6dad1834",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-14T15:29:54Z",
+      "side": 1,
+      "message": "why this test? The preceding lines are already doing definitive cleanup, so why is only this part guarded?",
+      "range": {
+        "startLine": 514,
+        "startChar": 6,
+        "endLine": 514,
+        "endChar": 30
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14491799_baa20add",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-14T15:29:54Z",
+      "side": 1,
+      "message": "Do we need two separate StopIfNeeded invocations? This looks overcomplicated compared to StartIfNeeded, which \"just does the right thing\" on keeping the primary_ instance started as long as there\u0027s at least one active data source.",
+      "range": {
+        "startLine": 592,
+        "startChar": 0,
+        "endLine": 599,
+        "endChar": 0
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
