@@ -295,6 +295,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db66ba25_22f81a4b",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-14T17:05:33Z",
+      "side": 1,
+      "message": "Oh, I read your comment the other way, sorry. Moved the data_sources_.erase(data_source) at the top of this function",
+      "parentUuid": "8938bb61_d4a0802c",
+      "range": {
+        "startLine": 505,
+        "startChar": 2,
+        "endLine": 505,
+        "endChar": 52
+      },
+      "revId": "54524df1669429e8cdc312fe36c11f47502b5bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5852750_6dbfaa2d",
