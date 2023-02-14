@@ -43,6 +43,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0231b964_3108f3d3",
+        "filename": "ui/src/frontend/components/button.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-14T21:02:22Z",
+      "side": 1,
+      "message": "I find using the term \"active\" here quite confusing — what exactly do you mean here? :)\n\nIn particular, I have two possible meanings here:\n- \"Active\" as in \"togglable state\": so that when the button is pressed, its state changes to the opposite with the corresponding visual feedback.\n- \"Active\" as in \"can this button be clicked?\" (e.g. \"back\" button in the Chrome UI when there is no navigation entry to go back to: greyed out and not clickable).",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "4d94e17487ccc18a6bafd34bffff48652aa4fd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "204a624d_ea3c74e2",
+        "filename": "ui/src/frontend/components/button.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-14T21:02:22Z",
+      "side": 1,
+      "message": "I wonder if it makes sense to handle it explicitly: the current code seems to rely on passing it opaquely through |htmlAttrs|, which is a bit confusing.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "4d94e17487ccc18a6bafd34bffff48652aa4fd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf25246f_39d03a9b",
         "filename": "ui/src/frontend/components/button.ts",
         "patchSetId": 2
@@ -66,6 +112,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a08f03ec_8223b0a1",
+        "filename": "ui/src/frontend/components/button.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-14T21:02:22Z",
+      "side": 1,
+      "message": "nit: we can remove the duplication by moving this into a dedicated |class| variable.",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 53
+      },
+      "revId": "4d94e17487ccc18a6bafd34bffff48652aa4fd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23bbba7f_4a9c0347",
+        "filename": "ui/src/frontend/components/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-14T21:02:22Z",
+      "side": 1,
+      "message": "Should this be \"components\" or \"widgets\"? \n\nPrimiano mentioned \"widgets\" as a potential name and I think I prefer \"widgets\" over \"components\" (as \"components\" is more ambiguous and might refer to non-user-visible components).",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "4d94e17487ccc18a6bafd34bffff48652aa4fd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "691db5e9_63e89c19",
         "filename": "ui/src/frontend/components/index.ts",
         "patchSetId": 2
@@ -77,6 +169,30 @@
       "writtenOn": "2023-02-14T15:39:38Z",
       "side": 1,
       "message": "Hmm not sure I like that pattern: I personally use IntelliJ which should add import mostly automatically, and having the same class being available to import from two different files will add another click to that flow.\n\nCould you give some context about why would you like to have this? I was assuming VSCode has a mechanism to insert an appropriate import by a shortcut.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "4d94e17487ccc18a6bafd34bffff48652aa4fd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba88545_6688938f",
+        "filename": "ui/src/frontend/components/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-14T21:02:22Z",
+      "side": 1,
+      "message": "+1, I don\u0027t think that we should be exporting the classes explicitly in index.ts.",
+      "parentUuid": "691db5e9_63e89c19",
       "range": {
         "startLine": 20,
         "startChar": 0,
