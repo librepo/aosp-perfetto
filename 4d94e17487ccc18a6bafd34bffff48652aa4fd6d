@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f98207b1_ebaa711f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-14T15:39:38Z",
+      "side": 1,
+      "message": "Thanks Steve!\n\nGeneral question: I don\u0027t think that we have got to a consensus about adding a component library we have looked at; have you decided to stop pursuing that direction?",
+      "revId": "4d94e17487ccc18a6bafd34bffff48652aa4fd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86704a3b_dad82f22",
+        "filename": "ui/src/assets/components/button.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-14T15:39:38Z",
+      "side": 1,
+      "message": "Why do you need button to be a flex container?",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "4d94e17487ccc18a6bafd34bffff48652aa4fd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf25246f_39d03a9b",
+        "filename": "ui/src/frontend/components/button.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-14T15:39:38Z",
+      "side": 1,
+      "message": "Why not just `htmlAttrs`?",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 24
+      },
+      "revId": "4d94e17487ccc18a6bafd34bffff48652aa4fd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "691db5e9_63e89c19",
+        "filename": "ui/src/frontend/components/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-14T15:39:38Z",
+      "side": 1,
+      "message": "Hmm not sure I like that pattern: I personally use IntelliJ which should add import mostly automatically, and having the same class being available to import from two different files will add another click to that flow.\n\nCould you give some context about why would you like to have this? I was assuming VSCode has a mechanism to insert an appropriate import by a shortcut.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "4d94e17487ccc18a6bafd34bffff48652aa4fd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
