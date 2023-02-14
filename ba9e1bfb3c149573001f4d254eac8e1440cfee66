@@ -22,6 +22,30 @@
       },
       "revId": "ba9e1bfb3c149573001f4d254eac8e1440cfee66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4091842e_a3be332a",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-14T23:42:47Z",
+      "side": 1,
+      "message": "I don\u0027t want to do that though because that will cause viral removal of extra_warnings from my code which can hide actual issues.",
+      "parentUuid": "60ff950c_5bf491bc",
+      "range": {
+        "startLine": 1506,
+        "startChar": 4,
+        "endLine": 1513,
+        "endChar": 5
+      },
+      "revId": "ba9e1bfb3c149573001f4d254eac8e1440cfee66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
