@@ -96,7 +96,7 @@ export abstract class BottomTab<Config = {}> extends BottomTabBase<Config> {
   // be accidentally used a mithril component.
   abstract renderTabCanvas(ctx: CanvasRenderingContext2D, size: PanelSize):
       void;
-  abstract viewTab(): void|m.Children;
+  abstract viewTab(): null|m.Children;
 
   createPanelVnode(): m.Vnode<any, any> {
     return m(BottomTabAdapter, {key: this.uuid, panel: this});
@@ -114,8 +114,13 @@ class BottomTabAdapter extends Panel<BottomTabAdapterAttrs> {
     vnode.attrs.panel.renderTabCanvas(ctx, size);
   }
 
-  view(vnode: m.CVnode<BottomTabAdapterAttrs>): void|m.Children {
-    return vnode.attrs.panel.viewTab();
+  view(vnode: m.CVnode<BottomTabAdapterAttrs>): null|m.Children {
+    const tabContents = vnode.attrs.panel.viewTab();
+    if (tabContents === null) return null;
+    return m(
+        'div.details-panel',
+        m('header.overview', m('span', 'Current Selection')),
+        tabContents);
   }
 }
 

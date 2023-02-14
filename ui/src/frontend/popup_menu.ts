@@ -23,6 +23,15 @@ export interface RegularPopupMenuItem {
   callback: () => void;
 }
 
+export function menuItem(
+    text: string, action: () => void): RegularPopupMenuItem {
+  return {
+    itemType: 'regular',
+    text,
+    callback: action,
+  };
+}
+
 export interface GroupPopupMenuItem {
   itemType: 'group';
   text: string;
