@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31bdf216_a6a7e7e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-14T14:04:04Z",
+      "side": 1,
+      "message": "Hi all - I thought it would be really nice if we had some reusable components for more simple elements such as buttons/inputs/checkboxes/etc. I\u0027ve built quite a few of these already but I\u0027m tentatively starting with this CL which just includes the a button component to keep diffs small.\n\nButtons seem simple enough, but when you start thinking about putting icons on them and showing them in different states, it starts to get more complex. The idea of this button component is to fold all this complexity into a single reusable component. It also helps to keep all buttons looking similar wherever they are located on UI.\n\nI tried to keep the design minimal, clean and simple, and themed in Perfetto colours, but there could definitely be room for improvement here.\n\nReally interested to hear your feedback on this one. Does it seem like a good idea, or am I totally off-base with this one?\n\nThe button isn\u0027t used anywhere in the UI yet, so here\u0027s a gif of the buttons in action: https://screenshot.googleplex.com/7LpVJRNTTxMPoPr.png",
+      "revId": "5306d22b9cbcfd3c178544bdfda07b736209f239",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
