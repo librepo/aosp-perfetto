@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d2547f_cd322070",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-14T17:20:47Z",
+      "side": 1,
+      "message": "Hi, I\u0027d like to to another release, with a single cherry pick (aosp/2422501) for a github issue (https://github.com/google/perfetto/issues/441).\n\nI verified that the luci artifacts are built correctly.",
+      "revId": "9d76b342f1df01563564c558cc02009243eef398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
