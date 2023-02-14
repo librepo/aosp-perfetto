@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37842754_7121a366",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-14T15:28:21Z",
+      "side": 1,
+      "message": "maybe a short reminder comment for future readers that RemoveDataSource will be called even if AddDataSource failed, so we don\u0027t leak the secondary instance in that scenario (afaict, didn\u0027t test).",
+      "range": {
+        "startLine": 440,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 3
+      },
+      "revId": "6a05bca57e8cf5bd3e8088e86c349015b41e1801",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
