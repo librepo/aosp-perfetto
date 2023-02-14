@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06298a7e_00217717",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-14T21:45:04Z",
+      "side": 1,
+      "message": "but then why do we use a weak poiinter?\nTo me is contra-intuitive to use a weak pointer but then add a dcheck and say \"this is always valid\". I\u0027d keep this as it was, without a weakptr.",
+      "range": {
+        "startLine": 809,
+        "startChar": 0,
+        "endLine": 809,
+        "endChar": 54
+      },
+      "revId": "c949b5e1cc6e59ed1e11339c109d10a54917e720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5160a70_91b28bed",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-14T21:45:04Z",
+      "side": 1,
+      "message": "this doesn\u0027t change the semantic as-is.\nYou need a \"if (weak_this) { ...}) guard to make it work.",
+      "range": {
+        "startLine": 892,
+        "startChar": 10,
+        "endLine": 892,
+        "endChar": 19
+      },
+      "revId": "c949b5e1cc6e59ed1e11339c109d10a54917e720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92651af7_5bdf3c76",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-14T21:45:04Z",
+      "side": 1,
+      "message": "ditto, then don\u0027t use weakptr",
+      "range": {
+        "startLine": 990,
+        "startChar": 0,
+        "endLine": 990,
+        "endChar": 53
+      },
+      "revId": "c949b5e1cc6e59ed1e11339c109d10a54917e720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e462974_10e054e8",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-14T21:45:04Z",
+      "side": 1,
+      "message": "right, this is the way it should be used",
+      "range": {
+        "startLine": 1220,
+        "startChar": 0,
+        "endLine": 1220,
+        "endChar": 19
+      },
+      "revId": "c949b5e1cc6e59ed1e11339c109d10a54917e720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
