@@ -32,6 +32,8 @@ source_set("functions") {
     "register_function.h",
     "sqlite3_str_split.cc",
     "sqlite3_str_split.h",
+    "stack_functions.cc",
+    "stack_functions.h",
     "utils.h",
     "window_functions.h",
   ]

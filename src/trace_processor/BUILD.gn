@@ -221,6 +221,7 @@ if (enable_perfetto_trace_processor_sqlite) {
         "../../protos/perfetto/metrics:descriptor",
         "../../protos/perfetto/trace:descriptor",
         "../../protos/perfetto/trace:test_extensions_descriptor",
+        "../../protos/perfetto/trace_processor:blob_descriptor",
       ]
     }
   }

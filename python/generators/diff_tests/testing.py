@@ -54,6 +54,12 @@ class TextProto:
 
 
 @dataclass
+class BinaryProto:
+  message_type: str
+  contents: str
+
+
+@dataclass
 class Systrace:
   contents: str
 
@@ -99,6 +105,9 @@ class DiffTestBlueprint:
 
   def is_out_texproto(self):
     return isinstance(self.out, TextProto)
+
+  def is_out_binaryproto(self):
+    return isinstance(self.out, BinaryProto)
 
   def is_out_csv(self):
     return isinstance(self.out, Csv)

@@ -28,6 +28,12 @@ perfetto_proto_library("@TYPE@") {
   }
 }
 
+perfetto_proto_library("blob_descriptor") {
+  proto_generators = [ "descriptor" ]
+  generate_descriptor = "blob.descriptor"
+  sources = [ "blob.proto" ]
+}
+
 perfetto_proto_library("metrics_impl_@TYPE@") {
   proto_generators = [
     "zero",

@@ -14,7 +14,7 @@
 # limitations under the License.
 
 from python.generators.diff_tests.testing import Path, DataPath, Metric
-from python.generators.diff_tests.testing import Csv, Json, TextProto
+from python.generators.diff_tests.testing import Csv, Json, TextProto, BinaryProto
 from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import TestSuite
 
@@ -219,4 +219,53 @@ class Functions(TestSuite):
         out=Csv("""
         "dur"
         0
+        """))
+
+  def test_stacks(self):
+    return DiffTestBlueprint(
+        trace=DataPath("perf_sample.pb"),
+        query="""
+        SELECT HEX(
+          CAT_STACKS(
+            "A", 
+            CAT_STACKS(
+              "B", 
+              CAT_STACKS(
+                "C",
+                STACK_FROM_STACK_PROFILE_CALLSITE(5),
+                "D")
+              ),
+            "E",
+            NULL,
+            STACK_FROM_STACK_PROFILE_CALLSITE(14),
+            STACK_FROM_STACK_PROFILE_CALLSITE(NULL),
+            STACK_FROM_STACK_PROFILE_FRAME(4),
+            STACK_FROM_STACK_PROFILE_FRAME(NULL)))
+        """,
+        out=BinaryProto(
+            "perfetto.protos.StackBlob", """
+        frame {
+          name: "A"
+        }
+        frame {
+          name: "B"
+        }
+        frame {
+          name: "C"
+        }
+        frame {
+          callsite_id: 5
+        }
+        frame {
+          name: "D"
+        }
+        frame {
+          name: "E"
+        }
+        frame {
+          callsite_id: 14
+        }
+        frame {
+          frame_id: 4
+        }
         """))
