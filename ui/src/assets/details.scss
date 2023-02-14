@@ -271,6 +271,9 @@
   }
 
   button {
+    // TODO(ddrone): there should not be generic style for button, as there is
+    // more than one kind of button (visually) we would like to have in the
+    // details panel. However, getting rid of it requires lengthy investigation.
     background-color: #262f3c;
     color: #fff;
     font-size: 0.875rem;
@@ -281,6 +284,13 @@
     border-radius: 0.25rem;
     margin-top: 12px;
     margin-left: 10px;
+  }
+
+  button.favorite {
+    background: transparent;
+    padding: 0;
+    margin: 0 0.5rem;
+    color: #262f3c;
   }
 }
 

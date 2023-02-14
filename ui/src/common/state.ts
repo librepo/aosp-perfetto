@@ -19,6 +19,7 @@ import {
   RegularColumn,
   TableColumn,
 } from '../frontend/pivot_table_redux_types';
+import {ColumnType} from './query_result';
 
 /**
  * A plain js object, holding objects of type |Class| keyed by string id.
@@ -475,8 +476,21 @@ export interface LoadedConfigNamed {
 export type LoadedConfig =
     LoadedConfigNone|LoadedConfigAutomatic|LoadedConfigNamed;
 
+// TODO(ddrone): clean this up
+export interface SqlTableData {
+  columns: string[];
+  rows: ColumnType[][];
+}
+
+export interface FavoriteSlicesState {
+  sliceIds: number[];
+  tableData: SqlTableData;
+  argNames: string[];
+}
+
 export interface NonSerializableState {
   pivotTableRedux: PivotTableReduxState;
+  favoriteSlices: FavoriteSlicesState;
 }
 
 export interface LogFilteringCriteria {

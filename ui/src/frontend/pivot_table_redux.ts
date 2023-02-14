@@ -51,7 +51,7 @@ import {
   PivotTree,
   TableColumn,
 } from './pivot_table_redux_types';
-import {PopupMenuButton, PopupMenuItem} from './popup_menu';
+import {PopupMenuButton, popupMenuIcon, PopupMenuItem} from './popup_menu';
 import {ReorderableCell, ReorderableCellGroup} from './reorderable_cells';
 
 
@@ -329,7 +329,6 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
       removeItem: boolean): ReorderableCell {
     const popupItems: PopupMenuItem[] = [];
     const state = globals.state.nonSerializableState.pivotTableRedux;
-    let icon = 'more_horiz';
     if (aggregation.sortDirection === undefined) {
       popupItems.push(
           this.sortingItem(index, 'DESC'), this.sortingItem(index, 'ASC'));
@@ -338,8 +337,6 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
       // opposite direction.
       popupItems.push(this.sortingItem(
           index, aggregation.sortDirection === 'DESC' ? 'ASC' : 'DESC'));
-      icon = aggregation.sortDirection === 'DESC' ? 'arrow_drop_down' :
-                                                    'arrow_drop_up';
     }
     const otherAggs: AggregationFunction[] = ['SUM', 'MAX', 'MIN'];
     if (aggregation.aggregationFunction !== 'COUNT') {
@@ -396,7 +393,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
       content: [
         this.readableAggregationName(aggregation),
         m(PopupMenuButton, {
-          icon,
+          icon: popupMenuIcon(aggregation.sortDirection),
           items: popupItems,
         }),
       ],
