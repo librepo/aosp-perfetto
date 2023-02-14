@@ -20,10 +20,11 @@ import os
 import subprocess
 import sys
 import tempfile
+from binascii import unhexlify
 from dataclasses import dataclass
 from typing import List, Tuple, Optional
 
-from google.protobuf import text_format
+from google.protobuf import text_format, message_factory, descriptor_pool
 from python.generators.diff_tests.testing import TestCase, TestType
 from python.generators.diff_tests.utils import (
     ColorFormatter, create_message_factory, get_env, get_trace_descriptor_path,
@@ -149,6 +150,20 @@ class TestCaseRunner:
   trace_descriptor_path: str
   colors: ColorFormatter
 
+  def __output_to_text_proto(self, actual: str, message_type: str) -> str:
+    try:
+      raw_data = unhexlify(actual.splitlines()[-1][1:-1])
+      out_path = os.path.dirname(self.trace_processor_path)
+      paths = [
+          os.path.join(ROOT_DIR, out_path, 'gen', 'protos', 'perfetto',
+                       'trace_processor', 'blob.descriptor')
+      ]
+      proto = create_message_factory(paths, message_type)()
+      proto.ParseFromString(raw_data)
+      return text_format.MessageToString(proto)
+    except:
+      return '<Invalid input for proto deserializaiton>'
+
   def __run_metrics_test(self, trace_path: str,
                          metrics_message_factory) -> TestResult:
 
@@ -247,8 +262,12 @@ class TestCaseRunner:
     tmp_perf_file.close()
     os.remove(tmp_perf_file.name)
 
-    return TestResult(self.test,
-                      trace_path, cmd, expected, stdout.decode('utf8'),
+    actual = stdout.decode('utf8')
+    if (self.test.blueprint.is_out_binaryproto()):
+      actual = self.__output_to_text_proto(actual,
+                                           self.test.blueprint.out.message_type)
+
+    return TestResult(self.test, trace_path, cmd, expected, actual,
                       stderr.decode('utf8'), tp.returncode, perf_lines)
 
   def __run(self, metrics_descriptor_paths: List[str],
