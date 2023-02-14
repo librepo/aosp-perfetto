@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7544a921_b7b43406",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-14T19:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17d58a62_20d0adc4",
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eadf96ff_d7a045b5",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b944da63_c64a8c8c",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-14T19:53:42Z",
+      "side": 1,
+      "message": "Changed the approach to only start a single instance in StartIfNeeded",
+      "parentUuid": "eadf96ff_d7a045b5",
+      "range": {
+        "startLine": 228,
+        "startChar": 23,
+        "endLine": 228,
+        "endChar": 36
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10449e48_1ac90cbb",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-02-14T15:29:54Z",
       "side": 1,
       "message": "nit: can we delete this dcheck, it\u0027s so useless given the preceding line",
+      "range": {
+        "startLine": 232,
+        "startChar": 2,
+        "endLine": 232,
+        "endChar": 60
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4de42b9_3378a376",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-14T19:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10449e48_1ac90cbb",
       "range": {
         "startLine": 232,
         "startChar": 2,
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9838e1db_a339d1f9",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-14T19:53:42Z",
+      "side": 1,
+      "message": "Changed the approach to only start a single instance in StartIfNeeded. LMK if you think we should still have the comment here",
+      "parentUuid": "8f7bc7d4_73495ba8",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 3
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9af6c449_b37c700a",
         "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
         "patchSetId": 2
@@ -100,6 +190,30 @@
       "writtenOn": "2023-02-14T15:29:54Z",
       "side": 1,
       "message": "I don\u0027t think the instance-\u003eper_cpu_ can be nonempty at this point due to the if-checks at the start of the function? Even if we want to be conservative here, can we DCHECK that it\u0027s empty?\n\nalso nit: drop the \"\u003d\u003d 1\"",
+      "range": {
+        "startLine": 257,
+        "startChar": 57,
+        "endLine": 257,
+        "endChar": 62
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49dfa51c_01593c23",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-14T19:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9af6c449_b37c700a",
       "range": {
         "startLine": 257,
         "startChar": 57,
@@ -133,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a0c62a_192ac1cc",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-14T19:53:42Z",
+      "side": 1,
+      "message": "Added GetStartedDataSources() \u003d\u003d 0 condition",
+      "parentUuid": "046ee301_49c7afaf",
+      "range": {
+        "startLine": 318,
+        "startChar": 2,
+        "endLine": 318,
+        "endChar": 4
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81d1d61e_70b21438",
@@ -146,6 +284,30 @@
       "writtenOn": "2023-02-14T15:29:54Z",
       "side": 1,
       "message": "It\u0027s fine for instances to use different clocks iirc, we just need to ensure that the proto packet writer tags them with the right clock domain for the trace_processor parsing to make sense. I think the existing code already does the right thing, but didn\u0027t double-check.",
+      "range": {
+        "startLine": 388,
+        "startChar": 2,
+        "endLine": 388,
+        "endChar": 69
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e5d004_89c828b6",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-14T19:53:42Z",
+      "side": 1,
+      "message": "Removed the comment.",
+      "parentUuid": "81d1d61e_70b21438",
       "range": {
         "startLine": 388,
         "startChar": 2,
@@ -179,6 +341,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b99f2c_404184dc",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-14T19:53:42Z",
+      "side": 1,
+      "message": "IsTrackingAvailable seems to be used. Removed ClearTrace",
+      "parentUuid": "e1420a48_5ea39747",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 1
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6f6a136_9bcac88c",
@@ -192,6 +378,30 @@
       "writtenOn": "2023-02-14T15:29:54Z",
       "side": 1,
       "message": "hmm, might need to take care around the case where the primary instance is started due to a secondary instance existing, but doesn\u0027t have any active configs for itself (so muxer state might be surprising).\n\nMaybe we shouldn\u0027t be starting the primary_ instance when seeing only a secondary instance data source after all... Not sure, would need to see how it looks in practice. I\u0027ll leave it up to your judgmement which lifetime is easier to implement.",
+      "range": {
+        "startLine": 449,
+        "startChar": 2,
+        "endLine": 449,
+        "endChar": 18
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83a47763_7ab3f70b",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-14T19:53:42Z",
+      "side": 1,
+      "message": "Added check in FlushForInstance to return early if instance doesn\u0027t have any started data sources.",
+      "parentUuid": "a6f6a136_9bcac88c",
       "range": {
         "startLine": 449,
         "startChar": 2,
@@ -225,6 +435,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4226a0f_88c09913",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-14T19:53:42Z",
+      "side": 1,
+      "message": "Good catch! Changed back to `!instance-\u003estarted_data_sources_.empty()`",
+      "parentUuid": "1c343fe1_3e27e3f4",
+      "range": {
+        "startLine": 482,
+        "startChar": 0,
+        "endLine": 485,
+        "endChar": 0
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1b8c01f_6dad1834",
@@ -248,6 +482,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc065d06_1a7f0e13",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-14T19:53:42Z",
+      "side": 1,
+      "message": "Good catch again! This check should\u0027ve been right after ResetCurrentTracer. Moved there",
+      "parentUuid": "a1b8c01f_6dad1834",
+      "range": {
+        "startLine": 514,
+        "startChar": 6,
+        "endLine": 514,
+        "endChar": 30
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14491799_baa20add",
@@ -261,6 +519,30 @@
       "writtenOn": "2023-02-14T15:29:54Z",
       "side": 1,
       "message": "Do we need two separate StopIfNeeded invocations? This looks overcomplicated compared to StartIfNeeded, which \"just does the right thing\" on keeping the primary_ instance started as long as there\u0027s at least one active data source.",
+      "range": {
+        "startLine": 592,
+        "startChar": 0,
+        "endLine": 599,
+        "endChar": 0
+      },
+      "revId": "02f00f164b36fdd52d0ebc83addda2360fe0c78b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f200a6cf_ec243ff4",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-02-14T19:53:42Z",
+      "side": 1,
+      "message": "Don\u0027t need this anymore.",
+      "parentUuid": "14491799_baa20add",
       "range": {
         "startLine": 592,
         "startChar": 0,
