@@ -6858,6 +6858,7 @@ message SchedWakingFtraceEvent {
   optional int32 prio = 3;
   optional int32 success = 4;
   optional int32 target_cpu = 5;
+  optional uint32 common_flags = 6;
 }
 message SchedWakeupNewFtraceEvent {
   optional string comm = 1;
@@ -8026,6 +8027,10 @@ message FtraceEventBundle {
     // One per event, index into |intern_table| corresponding to the
     // comm field of the event.
     repeated uint32 waking_comm_index = 11 [packed = true];
+
+    // One per event, index into |intern_table| corresponding to the
+    // common_flags field of the event.
+    repeated uint32 waking_flags = 12 [packed = true];
   }
   optional CompactSched compact_sched = 4;
 
