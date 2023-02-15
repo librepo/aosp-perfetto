@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80d220fd_84b13dcc",
+        "filename": "src/traced/service/builtin_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-15T08:46:06Z",
+      "side": 1,
+      "message": "How about adding unit tests in builtin_producer_unittest.cc? It\u0027s fine if we do it on a separate CL.",
+      "revId": "1fbc341543872b6b103a85a5728b597a26485e21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a20e353_e35ed40d",
         "filename": "src/traced/service/builtin_producer.cc",
         "patchSetId": 1
@@ -19,6 +36,75 @@
         "startChar": 106,
         "endLine": 135,
         "endChar": 107
+      },
+      "revId": "1fbc341543872b6b103a85a5728b597a26485e21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc1e10d_16b66763",
+        "filename": "src/traced/service/builtin_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-15T08:46:06Z",
+      "side": 1,
+      "message": "Nit: this is \u003e80 columns, could you run clang-format?",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 107
+      },
+      "revId": "1fbc341543872b6b103a85a5728b597a26485e21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "078efef1_03c244f3",
+        "filename": "src/traced/service/builtin_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-15T08:46:06Z",
+      "side": 1,
+      "message": "Nit: could you add a return, like the other if branches?",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 3
+      },
+      "revId": "1fbc341543872b6b103a85a5728b597a26485e21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "335673af_9f86c2d1",
+        "filename": "src/traced/service/builtin_producer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-15T08:46:06Z",
+      "side": 1,
+      "message": "Nit: Could you add a comment here? (It\u0027s ok in another CL, I just don\u0027t want to forget)",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 51
       },
       "revId": "1fbc341543872b6b103a85a5728b597a26485e21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
