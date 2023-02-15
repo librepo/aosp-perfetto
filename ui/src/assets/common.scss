@@ -314,6 +314,12 @@ $table-border-color: rgba(60, 76, 92, 0.4);
   /* TODO(hjd): Reduce and make z-index use sensible. */
   z-index: 1000;
 
+  // background: #fff;
+  // position: relative;
+  // width: 100%;
+  overflow-y: auto;
+  max-height: 400px;
+
   &.closed {
     display: none;
   }

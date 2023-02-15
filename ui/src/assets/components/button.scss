@@ -1,0 +1,89 @@
+// Copyright (C) 2023 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+@import 'theme';
+
+.perfetto-button {
+    font-family: $font;
+    color: white;
+    padding: 0px 8px;
+    border-radius: 3px;
+    margin: 0 3px 3px 0;
+    user-select: none;
+    line-height: 1.4;
+    background: $colour-primary;
+
+    transition: background 150ms;
+
+    & > i {
+        font-family: "Material Icons";
+        text-transform: none;
+        font-weight: normal;
+        font-style: normal;
+        letter-spacing: normal;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        display: block;
+        float: left;
+        -webkit-font-feature-settings: "liga";
+        -webkit-font-smoothing: antialiased;
+
+        // Make some room between the icon and the label if one exists
+        margin-right: 6px;
+        margin-left: -2px;
+    }
+
+    &:hover {
+        background: $colour-primary-highlight;
+    }
+
+    &:active, &.perfetto-active {
+        background: $colour-primary-active;
+    }
+
+    // Remove the border decorations in minimal mode
+    &.perfetto-minimal {
+        background: none;
+        color: $colour-text;
+
+        &:hover {
+            background: rgba($colour-primary-highlight, 0.2);
+        }
+    
+        &:active, &.perfetto-active {
+            background: rgba($colour-primary-active, 0.2);
+        }
+    }
+
+    &:last-child {
+        margin-right: 0;
+    }
+
+    // Reduct padding when compact
+    &.perfetto-compact {
+        padding: 0 4px;
+    }
+
+    // Uniform padding when we only have an icon
+    &.perfetto-button-icon-only {
+        & > i {
+            margin: 0;
+        }
+        padding: 0 4px;
+        &.perfetto-compact {
+            padding: 0;
+        }
+    }
+}

@@ -1,0 +1,66 @@
+@import "theme";
+
+$checkbox-t1: 50ms;
+$checkbox-t2: 150ms;
+$checkbox-t: 200ms;
+
+.perfetto-checkbox {
+    display: inline-block;
+    position: relative;
+    font-family: $font;
+    color: $colour-text;
+    padding-left: 22px;
+    margin: 0px 5px 5px 0px;
+    user-select: none;
+    cursor: pointer;
+
+    // Hide the standard checkbox
+    input {
+        display: none;
+    }
+
+    span {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 18px;
+        width: 18px;
+        border-radius: 3px;
+        border: solid 2px $colour-text;
+        transition: background-color $checkbox-t;
+
+        &:after {
+            content: "";
+            position: absolute;
+            display: block;
+            bottom: 7px;
+            left: 1px;
+            width: 0px;
+            height: 0px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform-origin: 0% 100%;
+            transform: rotate(45deg);
+            transition:
+                height $checkbox-t2,
+                width $checkbox-t1 $checkbox-t2;
+        }
+    }
+
+    input:checked~span {
+        border-color: $colour-primary;
+        background-color: $colour-primary;
+    }
+
+    input:checked~span:after {
+        width: 4px;
+        height: 9px;
+        transition:
+            height $checkbox-t2 $checkbox-t1,
+            width $checkbox-t2;
+    }
+
+    &:last-child {
+        margin-right: 0;
+    }
+}
