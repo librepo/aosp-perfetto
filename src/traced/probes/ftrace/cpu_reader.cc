@@ -991,6 +991,9 @@ void CpuReader::ParseSchedWakingCompact(const uint8_t* start,
       reinterpret_cast<const char*>(start + format->comm_offset);
   size_t iid = compact_buf->interner().InternComm(comm_ptr);
   compact_buf->sched_waking().comm_index().Append(iid);
+
+  uint32_t common_flags = ReadValue<uint8_t>(start + format->common_flags_offset);
+  compact_buf->sched_waking().common_flags().Append(common_flags);
 }
 
 }  // namespace perfetto
