@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a48401_4be7989f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-15T15:48:56Z",
+      "side": 1,
+      "message": "PTAL again: lost LGTM because of build rules",
+      "revId": "7708bc5ae4f77926cf017d7832d784bfc4685418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
