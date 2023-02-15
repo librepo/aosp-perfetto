@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27892e84_317c9cd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-15T15:50:57Z",
+      "side": 1,
+      "message": "+primiano for thoughts as well.",
+      "revId": "ef96ac933125afb115248b174864092c24c42a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8e3d03_f2eb6652",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-15T15:50:57Z",
+      "side": 1,
+      "message": "Did we decide to just add this for waking? Would this not be useful for all ftrace events as well or do we just want to do the minimal change for now?",
+      "range": {
+        "startLine": 63,
+        "startChar": 59,
+        "endLine": 64,
+        "endChar": 54
+      },
+      "revId": "ef96ac933125afb115248b174864092c24c42a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
