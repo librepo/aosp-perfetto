@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8647e8b_d0d93e60",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-02-15T04:57:00Z",
+      "side": 1,
+      "message": "Reverted this change in PS #2.\n\nIt feels inconsistent (and looks like bug even though it\u0027s not) that this class now supports weak pointer, but some callbacks capture raw pointer to this and some use weak pointer.\n\nAn alternative is only checking the global pointer g_perfetto_cmd and remove the usage of weak pointer, but I think using weak pointer makes the intent clearer.",
+      "parentUuid": "06298a7e_00217717",
+      "range": {
+        "startLine": 809,
+        "startChar": 0,
+        "endLine": 809,
+        "endChar": 54
+      },
+      "revId": "c949b5e1cc6e59ed1e11339c109d10a54917e720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5160a70_91b28bed",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe427fac_79c5de87",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-02-15T04:57:00Z",
+      "side": 1,
+      "message": "Ah, I missed the check for this change. Thanks.",
+      "parentUuid": "d5160a70_91b28bed",
+      "range": {
+        "startLine": 892,
+        "startChar": 10,
+        "endLine": 892,
+        "endChar": 19
+      },
+      "revId": "c949b5e1cc6e59ed1e11339c109d10a54917e720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92651af7_5bdf3c76",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-02-14T21:45:04Z",
       "side": 1,
       "message": "ditto, then don\u0027t use weakptr",
+      "range": {
+        "startLine": 990,
+        "startChar": 0,
+        "endLine": 990,
+        "endChar": 53
+      },
+      "revId": "c949b5e1cc6e59ed1e11339c109d10a54917e720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e6c84a4_c2d3fa93",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-02-15T04:57:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92651af7_5bdf3c76",
       "range": {
         "startLine": 990,
         "startChar": 0,
