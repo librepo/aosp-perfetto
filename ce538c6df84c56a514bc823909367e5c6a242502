@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15bf5501_17cdde83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-15T17:57:59Z",
+      "side": 1,
+      "message": "LGTM, but I have a few questions about this bump allocator:\n\n* What is this going to be used for? Do we have benchmarks that shows that it\u0027s faster than malloc for that use case?\n* Returning (and forcing the caller to maintain) an alloc id, is not very idiomatic. I do not see the callers, so I don\u0027t know if this is actually a problem, but arena allocators usually return void* and store their needed metadata (AllocId in this case), _before_ the returned void*, so that they can actually access it in Free().",
+      "revId": "ce538c6df84c56a514bc823909367e5c6a242502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
