@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64dad3da_86972f20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-15T16:07:54Z",
+      "side": 1,
+      "message": "As discussed, we\u0027re still trying to work this out.\n\nThis CL can be considered as part of my ftrace trace CL work - splitting things up into smaller chunks to keep the review size down.",
+      "parentUuid": "f98207b1_ebaa711f",
+      "revId": "4d94e17487ccc18a6bafd34bffff48652aa4fd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86704a3b_dad82f22",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f91206_64a68a73",
+        "filename": "ui/src/assets/components/button.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-15T16:07:54Z",
+      "side": 1,
+      "message": "It was difficult to align the icon with the label using the default button\u0027s inline-block. Material icons appear to have a well known issue:\n\nhttps://github.com/google/material-design-icons/issues/206\n\nA common workaround for this is to use a flex container. Though, I just noticed this causes vertical alignment problems with text outside the button on the same line.\n\nI\u0027ve re-worked this to align properly even when using an inline-block display type for the button.",
+      "parentUuid": "86704a3b_dad82f22",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "4d94e17487ccc18a6bafd34bffff48652aa4fd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0231b964_3108f3d3",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-02-14T21:02:22Z",
       "side": 1,
       "message": "I find using the term \"active\" here quite confusing — what exactly do you mean here? :)\n\nIn particular, I have two possible meanings here:\n- \"Active\" as in \"togglable state\": so that when the button is pressed, its state changes to the opposite with the corresponding visual feedback.\n- \"Active\" as in \"can this button be clicked?\" (e.g. \"back\" button in the Chrome UI when there is no navigation entry to go back to: greyed out and not clickable).",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "4d94e17487ccc18a6bafd34bffff48652aa4fd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ed2a31_5f276f6f",
+        "filename": "ui/src/frontend/components/button.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-15T16:07:54Z",
+      "side": 1,
+      "message": "Active here refers to the `:active` pseudo class, which is applied to a button when the user is clicking on it - https://developer.mozilla.org/en-US/docs/Web/CSS/:active. It\u0027s the terminology used in BlueprintJS and Construct-ui - see https://vrimar.github.io/construct-ui/#/components/button.\n\nI\u0027m planning to use it for when you click a button and it pops up a menu, so you can configure the button to remain looking \"pressed\" until you close the popup.\n\nI think I\u0027ll keep the name active - so we remain interop with Construct-ui if we switch to it, but the description could use some work, how about:\n\n\"Always show the button as if the active pseudo class is applied, which makes the button look like it\u0027s being clicked on even when it\u0027s not. Useful for when the button represents some toggleable state, such as showing a popup menu.\"",
+      "parentUuid": "0231b964_3108f3d3",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfe13bb5_7a8c6c80",
+        "filename": "ui/src/frontend/components/button.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-15T16:07:54Z",
+      "side": 1,
+      "message": "It\u0027s really only here for the sake of autocomplete, (typescript doesn\u0027t even care if you get the callback type wrong for instance due to htmlAttrs).\n\nWe could pass it explicitly, but I\u0027m not sure what it would do for us aside from adding more lines of code.\n\nOr we could handle the event internally and bounce it back through a new callback `onClick` which would be even more code but at least the attr would be in camel case...?\n\nOr maybe we could remove htmlAttrs entirely and handle everything explicitly.\n\nWhat do you think?",
+      "parentUuid": "204a624d_ea3c74e2",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "4d94e17487ccc18a6bafd34bffff48652aa4fd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf25246f_39d03a9b",
         "filename": "ui/src/frontend/components/button.ts",
         "patchSetId": 2
@@ -100,6 +190,30 @@
       "writtenOn": "2023-02-14T15:39:38Z",
       "side": 1,
       "message": "Why not just `htmlAttrs`?",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 24
+      },
+      "revId": "4d94e17487ccc18a6bafd34bffff48652aa4fd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b488bfd_96c5c67f",
+        "filename": "ui/src/frontend/components/button.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-15T16:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bf25246f_39d03a9b",
       "range": {
         "startLine": 40,
         "startChar": 10,
@@ -133,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3907a275_dd1bf9c9",
+        "filename": "ui/src/frontend/components/button.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-15T16:07:54Z",
+      "side": 1,
+      "message": "Sure! I\u0027ve reworked a lot of this anyway to be a lot more concise anyway",
+      "parentUuid": "a08f03ec_8223b0a1",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 53
+      },
+      "revId": "4d94e17487ccc18a6bafd34bffff48652aa4fd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23bbba7f_4a9c0347",
@@ -146,6 +284,30 @@
       "writtenOn": "2023-02-14T21:02:22Z",
       "side": 1,
       "message": "Should this be \"components\" or \"widgets\"? \n\nPrimiano mentioned \"widgets\" as a potential name and I think I prefer \"widgets\" over \"components\" (as \"components\" is more ambiguous and might refer to non-user-visible components).",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "4d94e17487ccc18a6bafd34bffff48652aa4fd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c81fcc_5eb917e3",
+        "filename": "ui/src/frontend/components/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-15T16:07:54Z",
+      "side": 1,
+      "message": "Yep, widgets works for me!",
+      "parentUuid": "23bbba7f_4a9c0347",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -193,6 +355,30 @@
       "side": 1,
       "message": "+1, I don\u0027t think that we should be exporting the classes explicitly in index.ts.",
       "parentUuid": "691db5e9_63e89c19",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "4d94e17487ccc18a6bafd34bffff48652aa4fd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c316893_6534a3f9",
+        "filename": "ui/src/frontend/components/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-15T16:07:54Z",
+      "side": 1,
+      "message": "The reason for this is to make the imports neater:\n```\nimport {Button, Checkbox, Input} from \u0027./components\u0027;\n```\n\nRather than:\n```\nimport {Button} from \u0027./components/button\u0027;\nimport {Checkbox} from \u0027./components/checkbox\u0027;\nimport {Input} from \u0027./components/input\u0027;\n```\n\nNote this isn\u0027t the root-level `index.ts`, it\u0027s `./ui/src/frontend/components/index.ts`\n\nGiven this, what do you guys think?",
+      "parentUuid": "7ba88545_6688938f",
       "range": {
         "startLine": 20,
         "startChar": 0,
