@@ -108,6 +108,8 @@ class FtraceController {
                         std::unique_ptr<ProtoTranslationTable> table_,
                         std::unique_ptr<FtraceConfigMuxer> ftrace_config_muxer);
 
+    FtraceInstanceState(FtraceInstanceState&&);
+
     ~FtraceInstanceState();
 
     std::unique_ptr<FtraceProcfs> ftrace_procfs_;
@@ -119,9 +121,7 @@ class FtraceController {
 
  protected:
   // Protected for testing.
-  FtraceController(std::unique_ptr<FtraceProcfs>,
-                   std::unique_ptr<ProtoTranslationTable>,
-                   std::unique_ptr<FtraceConfigMuxer>,
+  FtraceController(std::unique_ptr<FtraceInstanceState>,
                    base::TaskRunner*,
                    Observer*);
 
@@ -133,6 +133,10 @@ class FtraceController {
 
  private:
   friend class TestFtraceController;
+
+  static std::unique_ptr<FtraceInstanceState> CreateInstance(
+      std::unique_ptr<FtraceProcfs> ftrace_procfs,
+      bool secondary_instance);
 
   FtraceController(const FtraceController&) = delete;
   FtraceController& operator=(const FtraceController&) = delete;
@@ -167,7 +171,7 @@ class FtraceController {
   base::PagedMemory parsing_mem_;
   base::ScopedFile cpu_zero_stats_fd_;
   std::unique_ptr<LazyKernelSymbolizer> symbolizer_;
-  FtraceInstanceState primary_;
+  std::unique_ptr<FtraceInstanceState> primary_;
   std::map<std::string, std::unique_ptr<FtraceInstanceState>>
       secondary_instances_;
   std::unique_ptr<FtraceClockSnapshot> ftrace_clock_snapshot_;

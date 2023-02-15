@@ -137,21 +137,15 @@ bool HardResetFtraceState() {
 }
 
 // static
-std::unique_ptr<FtraceController> FtraceController::Create(
-    base::TaskRunner* runner,
-    Observer* observer,
-    bool preserve_ftrace_buffer) {
-  std::unique_ptr<FtraceProcfs> ftrace_procfs =
-      FtraceProcfs::CreateGuessingMountPoint("", preserve_ftrace_buffer);
-
-  if (!ftrace_procfs)
-    return nullptr;
-
+std::unique_ptr<FtraceController::FtraceInstanceState>
+FtraceController::CreateInstance(std::unique_ptr<FtraceProcfs> ftrace_procfs,
+                                 bool secondary_instance) {
   auto table = ProtoTranslationTable::Create(
       ftrace_procfs.get(), GetStaticEventInfo(), GetStaticCommonFieldsInfo());
 
-  if (!table)
+  if (!table) {
     return nullptr;
+  }
 
   std::map<std::string, std::vector<GroupAndName>> vendor_evts;
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
@@ -172,12 +166,29 @@ std::unique_ptr<FtraceController> FtraceController::Create(
 
   auto syscalls = SyscallTable::FromCurrentArch();
 
-  std::unique_ptr<FtraceConfigMuxer> model =
-      std::unique_ptr<FtraceConfigMuxer>(new FtraceConfigMuxer(
-          ftrace_procfs.get(), table.get(), std::move(syscalls), vendor_evts));
+  auto model = std::unique_ptr<FtraceConfigMuxer>(new FtraceConfigMuxer(
+      ftrace_procfs.get(), table.get(), std::move(syscalls), vendor_evts,
+      secondary_instance));
+  return std::unique_ptr<FtraceInstanceState>(new FtraceInstanceState(
+      std::move(ftrace_procfs), std::move(table), std::move(model)));
+}
+
+// static
+std::unique_ptr<FtraceController> FtraceController::Create(
+    base::TaskRunner* runner,
+    Observer* observer,
+    bool preserve_ftrace_buffer) {
+  std::unique_ptr<FtraceProcfs> ftrace_procfs =
+      FtraceProcfs::CreateGuessingMountPoint("", preserve_ftrace_buffer);
+
+  if (!ftrace_procfs)
+    return nullptr;
+
+  auto primary =
+      CreateInstance(std::move(ftrace_procfs), /* secondary_instance= */ false);
+
   return std::unique_ptr<FtraceController>(
-      new FtraceController(std::move(ftrace_procfs), std::move(table),
-                           std::move(model), runner, observer));
+      new FtraceController(std::move(primary), runner, observer));
 }
 
 FtraceController::FtraceInstanceState::FtraceInstanceState(
@@ -188,23 +199,24 @@ FtraceController::FtraceInstanceState::FtraceInstanceState(
       table_(std::move(table)),
       ftrace_config_muxer_(std::move(ftrace_config_muxer)) {}
 
+FtraceController::FtraceInstanceState::FtraceInstanceState(
+    FtraceInstanceState&&) = default;
+
 FtraceController::FtraceInstanceState::~FtraceInstanceState() = default;
 
-FtraceController::FtraceController(std::unique_ptr<FtraceProcfs> ftrace_procfs,
-                                   std::unique_ptr<ProtoTranslationTable> table,
-                                   std::unique_ptr<FtraceConfigMuxer> model,
+FtraceController::FtraceController(std::unique_ptr<FtraceInstanceState> primary,
                                    base::TaskRunner* task_runner,
                                    Observer* observer)
     : task_runner_(task_runner),
       observer_(observer),
       symbolizer_(new LazyKernelSymbolizer()),
-      primary_(std::move(ftrace_procfs), std::move(table), std::move(model)),
+      primary_(std::move(primary)),
       ftrace_clock_snapshot_(new FtraceClockSnapshot()),
       weak_factory_(this) {}
 
 FtraceController::~FtraceController() {
   for (const auto* data_source : data_sources_) {
-    primary_.ftrace_config_muxer_->RemoveConfig(data_source->config_id());
+    primary_->ftrace_config_muxer_->RemoveConfig(data_source->config_id());
     for (auto& it : secondary_instances_) {
       it.second->ftrace_config_muxer_->RemoveConfig(data_source->config_id());
     }
@@ -215,8 +227,8 @@ FtraceController::~FtraceController() {
     StopIfNeeded(it.second.get());
   }
   secondary_instances_.clear();
-  primary_.started_data_sources_.clear();
-  StopIfNeeded(&primary_);
+  primary_->started_data_sources_.clear();
+  StopIfNeeded(primary_.get());
 }
 
 uint64_t FtraceController::NowMs() const {
@@ -235,11 +247,11 @@ void FtraceController::StartIfNeeded(FtraceInstanceState* instance) {
   }
 
   // Only primary instance handles ftrace clock snapshotting.
-  if (instance == &primary_) {
+  if (instance == primary_.get()) {
     // If we're not using the boot clock, snapshot the ftrace clock.
-    FtraceClock clock = primary_.ftrace_config_muxer_->ftrace_clock();
+    FtraceClock clock = primary_->ftrace_config_muxer_->ftrace_clock();
     if (clock != FtraceClock::FTRACE_CLOCK_UNSPECIFIED) {
-      cpu_zero_stats_fd_ = primary_.ftrace_procfs_->OpenCpuStats(0 /* cpu */);
+      cpu_zero_stats_fd_ = primary_->ftrace_procfs_->OpenCpuStats(0 /* cpu */);
       MaybeSnapshotFtraceClock();
     }
   }
@@ -282,7 +294,7 @@ void FtraceController::CreateCpuReaders(FtraceInstanceState* instance) {
 }
 
 size_t FtraceController::GetStartedDataSourcesCount() const {
-  size_t cnt = primary_.started_data_sources_.size();
+  size_t cnt = primary_->started_data_sources_.size();
   for (auto& it : secondary_instances_) {
     cnt += it.second->started_data_sources_.size();
   }
@@ -322,7 +334,7 @@ void FtraceController::ReadTick(int generation) {
   // Read all cpu buffers with remaining per-period quota.
   uint8_t* parsing_buf = reinterpret_cast<uint8_t*>(parsing_mem_.Get());
 
-  bool all_cpus_done = ReadTickForInstance(&primary_, parsing_buf);
+  bool all_cpus_done = ReadTickForInstance(primary_.get(), parsing_buf);
   for (auto& it : secondary_instances_) {
     bool secondary_all_cpus_done =
         ReadTickForInstance(it.second.get(), parsing_buf);
@@ -342,8 +354,8 @@ void FtraceController::ReadTick(int generation) {
   } else {
     // Done until next drain period.
     size_t period_page_quota =
-        primary_.ftrace_config_muxer_->GetPerCpuBufferSizePages();
-    for (auto& per_cpu : primary_.per_cpu_)
+        primary_->ftrace_config_muxer_->GetPerCpuBufferSizePages();
+    for (auto& per_cpu : primary_->per_cpu_)
       per_cpu.period_page_quota = period_page_quota;
 
     for (auto& it : secondary_instances_) {
@@ -431,21 +443,21 @@ uint32_t FtraceController::GetDrainPeriodMs() {
 }
 
 bool FtraceController::IsTracingAvailable() {
-  return primary_.ftrace_procfs_->IsTracingAvailable();
+  return primary_->ftrace_procfs_->IsTracingAvailable();
 }
 
 void FtraceController::Flush(FlushRequestID flush_id) {
   metatrace::ScopedEvent evt(metatrace::TAG_FTRACE,
                              metatrace::FTRACE_CPU_FLUSH);
 
-  FlushForInstance(&primary_);
+  FlushForInstance(primary_.get());
   for (auto& it : secondary_instances_) {
     FlushForInstance(it.second.get());
   }
 
   observer_->OnFtraceDataWrittenIntoDataSourceBuffers();
 
-  for (FtraceDataSource* data_source : primary_.started_data_sources_) {
+  for (FtraceDataSource* data_source : primary_->started_data_sources_) {
     data_source->OnFtraceFlushComplete(flush_id);
   }
 
@@ -481,7 +493,7 @@ void FtraceController::StopIfNeeded(FtraceInstanceState* instance) {
 
   // We should only stop primary instance if all secondary instances are
   // inactive.
-  if (instance == &primary_) {
+  if (instance == primary_.get()) {
     for (auto& it : secondary_instances_) {
       if (!it.second->started_data_sources_.empty()) {
         return;
@@ -494,7 +506,7 @@ void FtraceController::StopIfNeeded(FtraceInstanceState* instance) {
   // non-graceful stop.
 
   instance->per_cpu_.clear();
-  if (instance == &primary_) {
+  if (instance == primary_.get()) {
     cpu_zero_stats_fd_.reset();
   }
 
@@ -604,7 +616,7 @@ void FtraceController::RemoveDataSource(FtraceDataSource* data_source) {
 }
 
 void FtraceController::DumpFtraceStats(FtraceStats* stats) {
-  DumpAllCpuStats(primary_.ftrace_procfs_.get(), stats);
+  DumpAllCpuStats(primary_->ftrace_procfs_.get(), stats);
   if (symbolizer_ && symbolizer_->is_valid()) {
     auto* symbol_map = symbolizer_->GetOrCreateKernelSymbolMap();
     stats->kernel_symbols_parsed =
@@ -618,7 +630,7 @@ void FtraceController::MaybeSnapshotFtraceClock() {
   if (!cpu_zero_stats_fd_)
     return;
 
-  auto ftrace_clock = primary_.ftrace_config_muxer_->ftrace_clock();
+  auto ftrace_clock = primary_->ftrace_config_muxer_->ftrace_clock();
   PERFETTO_DCHECK(ftrace_clock != protos::pbzero::FTRACE_CLOCK_UNSPECIFIED);
 
   // Snapshot the boot clock *before* reading CPU stats so that
@@ -635,7 +647,7 @@ FtraceController::FtraceInstanceState* FtraceController::CreateInstanceIfNeeded(
     const std::string& instance_name) {
   if (instance_name.empty()) {
     // Primary ftrace instance is created together with the controller.
-    return &primary_;
+    return primary_.get();
   }
 
   auto it = secondary_instances_.find(instance_name);
@@ -658,7 +670,7 @@ FtraceController::FtraceInstanceState* FtraceController::CreateInstanceIfNeeded(
 FtraceController::FtraceInstanceState* FtraceController::GetInstance(
     const std::string& instance_name) {
   if (instance_name.empty()) {
-    return &primary_;
+    return primary_.get();
   }
 
   auto it = secondary_instances_.find(instance_name);
@@ -668,13 +680,11 @@ FtraceController::FtraceInstanceState* FtraceController::GetInstance(
   return it->second.get();
 }
 
-// TODO(ioffe): in the follow-up path merge logic of this function and the
-// FtraceController::Create.
 std::unique_ptr<FtraceController::FtraceInstanceState>
 FtraceController::CreateSecondaryInstance(
     const std::string& instance_name) const {
   std::string instance_path =
-      primary_.ftrace_procfs_->GetRootPath() + instance_name;
+      primary_->ftrace_procfs_->GetRootPath() + instance_name;
 
   auto ftrace_procfs = FtraceProcfs::Create(instance_path);
   if (!ftrace_procfs) {
@@ -683,39 +693,8 @@ FtraceController::CreateSecondaryInstance(
     return nullptr;
   }
 
-  auto table = ProtoTranslationTable::Create(
-      ftrace_procfs.get(), GetStaticEventInfo(), GetStaticCommonFieldsInfo());
-
-  if (!table) {
-    PERFETTO_ELOG("Failed to create proto translation table for %s",
-                  instance_path.c_str());
-    return nullptr;
-  }
-
-  std::map<std::string, std::vector<GroupAndName>> vendor_evts;
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
-  if (base::FileExists(vendor_tracepoints::kCategoriesFile)) {
-    base::Status status =
-        vendor_tracepoints::DiscoverAccessibleVendorTracepointsWithFile(
-            vendor_tracepoints::kCategoriesFile, &vendor_evts,
-            ftrace_procfs.get());
-    if (!status.ok()) {
-      PERFETTO_ELOG("Cannot load vendor categories: %s", status.c_message());
-    }
-  } else {
-    AtraceHalWrapper hal;
-    vendor_evts = vendor_tracepoints::DiscoverVendorTracepointsWithHal(
-        &hal, ftrace_procfs.get());
-  }
-#endif
-
-  auto syscalls = SyscallTable::FromCurrentArch();
-
-  auto model = std::unique_ptr<FtraceConfigMuxer>(new FtraceConfigMuxer(
-      ftrace_procfs.get(), table.get(), std::move(syscalls), vendor_evts,
-      /* secondary_instance= */ true));
-  return std::unique_ptr<FtraceInstanceState>(new FtraceInstanceState(
-      std::move(ftrace_procfs), std::move(table), std::move(model)));
+  return CreateInstance(std::move(ftrace_procfs),
+                        /* secondary_instance= */ true);
 }
 
 FtraceController::Observer::~Observer() = default;

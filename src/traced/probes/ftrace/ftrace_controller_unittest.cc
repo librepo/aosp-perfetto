@@ -204,16 +204,10 @@ class TestFtraceInstanceState {
 class TestFtraceController : public FtraceController,
                              public FtraceController::Observer {
  public:
-  TestFtraceController(std::unique_ptr<MockFtraceProcfs> ftrace_procfs,
-                       std::unique_ptr<Table> table,
-                       std::unique_ptr<FtraceConfigMuxer> model,
+  TestFtraceController(std::unique_ptr<FtraceInstanceState> primary,
                        std::unique_ptr<MockTaskRunner> runner,
                        MockFtraceProcfs* raw_procfs)
-      : FtraceController(std::move(ftrace_procfs),
-                         std::move(table),
-                         std::move(model),
-                         runner.get(),
-                         /*observer=*/this),
+      : FtraceController(std::move(primary), runner.get(), /*observer=*/this),
         runner_(std::move(runner)),
         procfs_(raw_procfs) {}
 
@@ -281,9 +275,13 @@ std::unique_ptr<TestFtraceController> CreateTestController(
   auto model = FakeModel(ftrace_procfs.get(), table.get());
 
   MockFtraceProcfs* raw_procfs = ftrace_procfs.get();
+
+  auto instance = std::unique_ptr<FtraceController::FtraceInstanceState>(
+      new FtraceController::FtraceInstanceState(
+          std::move(ftrace_procfs), std::move(table), std::move(model)));
+
   return std::unique_ptr<TestFtraceController>(new TestFtraceController(
-      std::move(ftrace_procfs), std::move(table), std::move(model),
-      std::move(runner), raw_procfs));
+      std::move(instance), std::move(runner), raw_procfs));
 }
 
 }  // namespace
