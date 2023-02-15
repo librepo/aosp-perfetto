@@ -105,6 +105,8 @@ base::Optional<CompactSchedWakingFormat> ValidateSchedWakingFormat(
   bool target_cpu_valid = false;
   bool prio_valid = false;
   bool comm_valid = false;
+  bool common_flags_valid = false;
+
   for (const auto& field : event.fields) {
     switch (field.proto_field_id) {
       case SchedWakingFtraceEvent::kPidFieldNumber:
@@ -137,12 +139,18 @@ base::Optional<CompactSchedWakingFormat> ValidateSchedWakingFormat(
         comm_valid = (field.ftrace_type == kFtraceFixedCString &&
                       field.ftrace_size == CommInterner::kExpectedCommLength);
         break;
+      case SchedWakingFtraceEvent::kCommonFlagsFieldNumber:
+        waking_format.common_flags_offset = field.ftrace_offset;
+        waking_format.common_flags_type = field.ftrace_type;
+
+        common_flags_valid = (field.ftrace_type == kFtraceUint8);
+        break;
       default:
         break;
     }
   }
 
-  if (!pid_valid || !target_cpu_valid || !prio_valid || !comm_valid) {
+  if (!pid_valid || !target_cpu_valid || !prio_valid || !comm_valid || !common_flags_valid) {
     return base::nullopt;
   }
   return base::make_optional(waking_format);
@@ -237,6 +245,7 @@ void CompactSchedWakingBuffer::Write(
   compact_out->set_waking_target_cpu(target_cpu_);
   compact_out->set_waking_prio(prio_);
   compact_out->set_waking_comm_index(comm_index_);
+  compact_out->set_waking_flags(common_flags_);
 }
 
 void CompactSchedWakingBuffer::Reset() {
@@ -246,6 +255,7 @@ void CompactSchedWakingBuffer::Reset() {
   target_cpu_.Reset();
   prio_.Reset();
   comm_index_.Reset();
+  common_flags_.Reset();
 }
 
 void CommInterner::Write(
