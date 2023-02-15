@@ -39,6 +39,30 @@
       },
       "revId": "ef96ac933125afb115248b174864092c24c42a32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88705aa5_66856cf6",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-15T16:42:40Z",
+      "side": 1,
+      "message": "I didn\u0027t have much context on preceding discussions, but it sounded like the use-case is specifically for discerning whether a waking context is an interrupt or not. So compact_sched_waking is the minimal change.\n\nAdding this to all ftrace events would be at least 2 bytes per event. I can be convinced either way on whether this is worth it.\n\nRegardless, I don\u0027t think we should have the common_flags as a sub-field of the default-encoded sched waking proto. It\u0027d need to be at the top of the ftrace_event.proto with potentially emitting it only for waking events.",
+      "parentUuid": "0a8e3d03_f2eb6652",
+      "range": {
+        "startLine": 63,
+        "startChar": 59,
+        "endLine": 64,
+        "endChar": 54
+      },
+      "revId": "ef96ac933125afb115248b174864092c24c42a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
