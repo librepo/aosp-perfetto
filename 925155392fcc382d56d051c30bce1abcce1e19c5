@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b8d68a_412d199d",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-15T14:03:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bcd0d07_c0e643e9",
+      "range": {
+        "startLine": 314,
+        "startChar": 5,
+        "endLine": 314,
+        "endChar": 26
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8334ae93_5e79dc3f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-15T12:51:01Z",
       "side": 1,
       "message": "Nit: double dot",
+      "range": {
+        "startLine": 315,
+        "startChar": 13,
+        "endLine": 315,
+        "endChar": 15
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb69f3b3_1f7d44d8",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-15T14:03:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8334ae93_5e79dc3f",
       "range": {
         "startLine": 315,
         "startChar": 13,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21f52695_6e6a811b",
+        "filename": "ui/src/frontend/sql_types.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-15T14:03:13Z",
+      "side": 1,
+      "message": "@stevegolton@google.com taught me about this: this is type branding [1], which adds type safety to our variables (so we have type safety for different timestamps / ids / etc).\n\nThe type will be elided at runtime, but will prevent us from confusing timestamps-in-nanoseconds and timestamps-in-seconds.\n\n[1] https://dev.to/andercodes/typescript-tip-safer-functions-with-branded-types-14o4",
+      "parentUuid": "b7eb5f7b_59cda597",
+      "range": {
+        "startLine": 24,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e114c43_07961c40",
         "filename": "ui/src/frontend/sql_utils.ts",
         "patchSetId": 4
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-15T12:51:01Z",
       "side": 1,
       "message": "There\u0027s a `SortDirection` string enum defined, can you use it instead?\n\nAlso this doesn\u0027t really model the possibility for sorting orders that are present in SQL, e.g. I\u0027m not going to be able to do `order by field_a asc, field_b desc` in this formulation. I think `orderBy?: OrderClause[]` with\n\n```\ninterface OrderClause {\n  fieldName: string;\n  direction: SortDirection;\n}\n```\n\ndoesn\u0027t increase complexity of the code but makes it more expressive",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a49955f3_b8b7bb95",
+        "filename": "ui/src/frontend/sql_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-15T14:03:13Z",
+      "side": 1,
+      "message": "Great idea, thanks!",
+      "parentUuid": "1e114c43_07961c40",
       "range": {
         "startLine": 19,
         "startChar": 2,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa91ad8_5d4583c8",
+        "filename": "ui/src/frontend/sql_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-15T14:03:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6a8056d_9bcea25a",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28b80fbf_ec2bc4d8",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4475f6e7_7181c689",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-15T14:03:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28b80fbf_ec2bc4d8",
+      "range": {
+        "startLine": 67,
+        "startChar": 16,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c35b1690_a27279c4",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-02-15T12:51:01Z",
       "side": 1,
       "message": "Nit: trailing space",
+      "range": {
+        "startLine": 78,
+        "startChar": 12,
+        "endLine": 78,
+        "endChar": 13
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f983fe37_74c66af6",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-15T14:03:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c35b1690_a27279c4",
       "range": {
         "startLine": 78,
         "startChar": 12,
@@ -187,6 +355,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef7421b2_7b8ef916",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-15T14:03:13Z",
+      "side": 1,
+      "message": "The tricky bit here is that I want to differentiate between \"Current Selection\" use case and \"someone has added a random tab\" use case — they should have different titles.\n\nFor now, we only have Current Selection, so I\u0027m keeping the title as \"Current Selection\" for compatibility and planning to figure out proper \"Current Selection\" support story a bit later (e.g. I want to be have a \"copy current selection to a new tab\" button).",
+      "parentUuid": "6c4e5831_08867b44",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e8640ab_f192e7ca",
         "filename": "ui/src/frontend/value.ts",
         "patchSetId": 4
@@ -198,6 +390,30 @@
       "writtenOn": "2023-02-15T12:51:01Z",
       "side": 1,
       "message": "I much rather prefer\n\n```\ninterface ValueParams {\n  ...\n}\n\ninterface StringValueParams extends ValueParams {\n  ...\n}\n```\n\nInstead of doing the intersection types; that way is substantially easier to read.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 13
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb11d00_05648b88",
+        "filename": "ui/src/frontend/value.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-15T14:03:13Z",
+      "side": 1,
+      "message": "Great point, thanks!",
+      "parentUuid": "4e8640ab_f192e7ca",
       "range": {
         "startLine": 112,
         "startChar": 0,
