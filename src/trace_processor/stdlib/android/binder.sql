@@ -97,8 +97,9 @@ WITH
       ON binder_flow.slice_in = binder_reply.id
     INNER JOIN thread_track reply_thread_track ON binder_reply.track_id = reply_thread_track.id
     INNER JOIN thread reply_thread ON reply_thread.utid = reply_thread_track.utid
-    INNER JOIN process reply_process ON reply_process.upid = reply_thread.upid
+    LEFT JOIN process reply_process ON reply_process.upid = reply_thread.upid
     LEFT JOIN slice aidl ON aidl.parent_id = binder_reply.id
+    WHERE binder_reply.name = 'binder reply'
   )
 SELECT
   MIN(aidl_name) AS aidl_name,
