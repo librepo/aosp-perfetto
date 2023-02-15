@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a81466_4a7e10ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-15T14:38:55Z",
+      "side": 1,
+      "message": "LGTM with minor comments",
+      "revId": "f326afd4b6eb670c0a0a9919068323419aa9232e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3196093c_e29aafad",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-15T14:38:55Z",
+      "side": 1,
+      "message": "optional: I\u0027d prefer a static-cast\u003cuint64_t\u003e as it:\n* doesn\u0027t require knowing the semantics of this macro (there are no existing uses of these macros in perfetto). \n* the macro is technically `std::uint_least64_t` afaict, whereas the fixed-width type makes more sense.",
+      "range": {
+        "startLine": 890,
+        "startChar": 50,
+        "endLine": 890,
+        "endChar": 58
+      },
+      "revId": "f326afd4b6eb670c0a0a9919068323419aa9232e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce3b1cc4_4efd5698",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-15T14:38:55Z",
+      "side": 1,
+      "message": "probably still makes sense to call this in the invalid_buffer_config case. Not that we expect to hit either of these, but the file does try to ensure that every PERFETTO_SVC_ERR has a log event for telemetry-based tracing.",
+      "range": {
+        "startLine": 929,
+        "startChar": 0,
+        "endLine": 930,
+        "endChar": 69
+      },
+      "revId": "f326afd4b6eb670c0a0a9919068323419aa9232e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
