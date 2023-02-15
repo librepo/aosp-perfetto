@@ -16,6 +16,7 @@
     "@types/pngjs": "^6.0.1",
     "@types/uuid": "^8.3.4",
     "@types/w3c-web-usb": "^1.0.4",
+    "classnames": "^2.3.2",
     "color-convert": "^2.0.1",
     "custom_utils": "file:src/base/utils",
     "devtools-protocol": "0.0.847576",
