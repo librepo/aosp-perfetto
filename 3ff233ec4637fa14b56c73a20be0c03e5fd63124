@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ade075f_c843d0d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-15T16:36:45Z",
+      "side": 1,
+      "message": "I think aosp/2438492 is a cleaner fix for the issue.",
+      "revId": "3ff233ec4637fa14b56c73a20be0c03e5fd63124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
