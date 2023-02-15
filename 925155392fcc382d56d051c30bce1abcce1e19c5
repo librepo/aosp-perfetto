@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bcd0d07_c0e643e9",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-15T12:51:01Z",
+      "side": 1,
+      "message": "Please write \"marking the area\" instead, that would make the comment easier to follow (right now I need to go lookup Perfetto UI\u0027s keymap in order to figure out the meaning)",
+      "range": {
+        "startLine": 314,
+        "startChar": 5,
+        "endLine": 314,
+        "endChar": 26
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8334ae93_5e79dc3f",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-15T12:51:01Z",
+      "side": 1,
+      "message": "Nit: double dot",
+      "range": {
+        "startLine": 315,
+        "startChar": 13,
+        "endLine": 315,
+        "endChar": 15
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7eb5f7b_59cda597",
+        "filename": "ui/src/frontend/sql_types.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-15T12:51:01Z",
+      "side": 1,
+      "message": "Can I get some detailed explanation what\u0027s exactly happening here? This notation doesn\u0027t make much sense; how can a number have an additional field?",
+      "range": {
+        "startLine": 24,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e114c43_07961c40",
+        "filename": "ui/src/frontend/sql_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-15T12:51:01Z",
+      "side": 1,
+      "message": "There\u0027s a `SortDirection` string enum defined, can you use it instead?\n\nAlso this doesn\u0027t really model the possibility for sorting orders that are present in SQL, e.g. I\u0027m not going to be able to do `order by field_a asc, field_b desc` in this formulation. I think `orderBy?: OrderClause[]` with\n\n```\ninterface OrderClause {\n  fieldName: string;\n  direction: SortDirection;\n}\n```\n\ndoesn\u0027t increase complexity of the code but makes it more expressive",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6a8056d_9bcea25a",
+        "filename": "ui/src/frontend/sql_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-15T12:51:01Z",
+      "side": 1,
+      "message": "`constraintsToQueryFragment` would be more descriptive",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28b80fbf_ec2bc4d8",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-15T12:51:01Z",
+      "side": 1,
+      "message": "Do you need the brackets here?",
+      "range": {
+        "startLine": 67,
+        "startChar": 16,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c35b1690_a27279c4",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-15T12:51:01Z",
+      "side": 1,
+      "message": "Nit: trailing space",
+      "range": {
+        "startLine": 78,
+        "startChar": 12,
+        "endLine": 78,
+        "endChar": 13
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c4e5831_08867b44",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-15T12:51:01Z",
+      "side": 1,
+      "message": "I think this should be as easy as adding `title` as a parameter to `ThreadStateTabConfig` and therefore doesn\u0027t need to be a leftover",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e8640ab_f192e7ca",
+        "filename": "ui/src/frontend/value.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-15T12:51:01Z",
+      "side": 1,
+      "message": "I much rather prefer\n\n```\ninterface ValueParams {\n  ...\n}\n\ninterface StringValueParams extends ValueParams {\n  ...\n}\n```\n\nInstead of doing the intersection types; that way is substantially easier to read.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 13
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
