@@ -1,0 +1,22 @@
+@import "theme";
+
+.perfetto-input {
+    font-family: $font;
+    font-size: 16px;
+    padding: 2px 5px;
+    border: none;
+    border-bottom: solid 1px $colour-text;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    transition: border 200ms, box-shadow 200ms;
+
+    &:focus {
+        outline: none;
+        border-bottom: solid 1px $colour-primary;
+        box-shadow: 0 1px 0 $colour-primary;
+    }
+
+    &:last-child {
+        margin-right: 0;
+    }
+}

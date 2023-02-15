@@ -164,6 +164,27 @@ export interface ThreadDesc {
 }
 type ThreadMap = Map<number, ThreadDesc>;
 
+export interface FTraceEvent {
+  id: number;
+  ts: number;
+  name: string;
+  cpu: number;
+  thread: string;
+  args: string;
+}
+
+export interface FTracePanelData {
+  events: FTraceEvent[];
+  offset: number;
+  numEvents: number;  // Number of events in the visible window
+}
+;
+
+export interface FtraceStat {
+  name: string;
+  count: number;
+}
+
 function getRoot() {
   // Works out the root directory where the content should be served from
   // e.g. `http://origin/v1.2.3/`.
@@ -216,11 +237,12 @@ class Globals {
   private _traceErrors?: number = undefined;
   private _metricError?: string = undefined;
   private _metricResult?: MetricResult = undefined;
-  private _hasFtrace?: boolean = undefined;
+  public ftraceCounters?: FtraceStat[] = undefined;
   private _jobStatus?: Map<ConversionJobName, ConversionJobStatus> = undefined;
   private _router?: Router = undefined;
   private _embeddedMode?: boolean = undefined;
   private _hideSidebar?: boolean = undefined;
+  private _ftracePanelData?: FTracePanelData = undefined;
 
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
@@ -450,11 +472,10 @@ class Globals {
   }
 
   get hasFtrace(): boolean {
-    return !!this._hasFtrace;
-  }
-
-  set hasFtrace(value: boolean) {
-    this._hasFtrace = value;
+    if (!this.ftraceCounters) {
+      return false;
+    }
+    return this.ftraceCounters.length > 0;
   }
 
   getConversionJobStatus(name: ConversionJobName): ConversionJobStatus {
@@ -542,6 +563,14 @@ class Globals {
 
   getCurrentEngine(): EngineConfig|undefined {
     return this.state.engine;
+  }
+
+  get ftracePanelData(): FTracePanelData|undefined {
+    return this._ftracePanelData;
+  }
+
+  set ftracePanelData(data: FTracePanelData|undefined) {
+    this._ftracePanelData = data;
   }
 
   makeSelection(action: DeferredAction<{}>, tabToOpen = 'current_selection') {
