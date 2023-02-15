@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c5f851_3b6055fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-15T15:33:29Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "f326afd4b6eb670c0a0a9919068323419aa9232e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3196093c_e29aafad",
@@ -41,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86508ebc_c952b6e9",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-15T15:33:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3196093c_e29aafad",
+      "range": {
+        "startLine": 890,
+        "startChar": 50,
+        "endLine": 890,
+        "endChar": 58
+      },
+      "revId": "f326afd4b6eb670c0a0a9919068323419aa9232e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce3b1cc4_4efd5698",
@@ -54,6 +95,30 @@
       "writtenOn": "2023-02-15T14:38:55Z",
       "side": 1,
       "message": "probably still makes sense to call this in the invalid_buffer_config case. Not that we expect to hit either of these, but the file does try to ensure that every PERFETTO_SVC_ERR has a log event for telemetry-based tracing.",
+      "range": {
+        "startLine": 929,
+        "startChar": 0,
+        "endLine": 930,
+        "endChar": 69
+      },
+      "revId": "f326afd4b6eb670c0a0a9919068323419aa9232e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68baedbf_daac3f23",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-15T15:33:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce3b1cc4_4efd5698",
       "range": {
         "startLine": 929,
         "startChar": 0,
