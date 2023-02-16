@@ -38,6 +38,7 @@ struct InlineSchedWaking {
   int32_t target_cpu;
   int32_t prio;
   StringPool::Id comm;
+  uint32_t common_flags;
 };
 
 struct TracePacketData {

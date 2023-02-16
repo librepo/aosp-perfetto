@@ -32,7 +32,8 @@ namespace tables {
   C(StringPool::Id, name)                          \
   C(uint32_t, cpu)                                 \
   C(uint32_t, utid)                                \
-  C(uint32_t, arg_set_id)
+  C(uint32_t, arg_set_id)                          \
+  C(base::Optional<uint32_t>, common_flags)
 
 PERFETTO_TP_TABLE(PERFETTO_TP_RAW_TABLE_DEF);
 
