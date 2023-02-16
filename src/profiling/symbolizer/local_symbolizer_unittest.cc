@@ -162,6 +162,42 @@ TEST(LocalBinaryIndexerTest, SimpleTree) {
   EXPECT_EQ(bin2.value().file_name, tmp.path() + "/dir2/elf1");
 }
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+TEST(LocalBinaryIndexerTest, Symlinks) {
+  base::TmpDirTree tmp;
+  tmp.AddDir("real");
+  tmp.AddFile("real/elf1", CreateElfWithBuildId("AAAAAAAAAAAAAAAAAAAA"));
+  tmp.AddDir("real/dir1");
+  tmp.AddFile("real/dir1/elf2", CreateElfWithBuildId("BBBBBBBBBBBBBBBBBBBB"));
+  tmp.AddFile("real/dir1/elf3", CreateElfWithBuildId("CCCCCCCCCCCCCCCCCCCC"));
+  tmp.AddDir("sym");
+  symlink(tmp.AbsolutePath("real/elf1").c_str(),
+          tmp.AbsolutePath("sym/elf1").c_str());
+  tmp.TrackFile("sym/elf1");
+  symlink(tmp.AbsolutePath("real/dir1").c_str(),
+          tmp.AbsolutePath("sym/dir1").c_str());
+  tmp.TrackFile("sym/dir1");
+
+  LocalBinaryIndexer indexer({tmp.AbsolutePath("sym")});
+
+  base::Optional<FoundBinary> bin1 =
+      indexer.FindBinary("", "AAAAAAAAAAAAAAAAAAAA");
+  ASSERT_TRUE(bin1.has_value());
+  EXPECT_EQ(bin1.value().file_name, tmp.AbsolutePath("sym/elf1"));
+
+  base::Optional<FoundBinary> bin2 =
+      indexer.FindBinary("", "BBBBBBBBBBBBBBBBBBBB");
+  ASSERT_TRUE(bin2.has_value());
+  EXPECT_EQ(bin2.value().file_name, tmp.AbsolutePath("sym/dir1/elf2"));
+
+  base::Optional<FoundBinary> bin3 =
+      indexer.FindBinary("", "CCCCCCCCCCCCCCCCCCCC");
+  ASSERT_TRUE(bin3.has_value());
+  EXPECT_EQ(bin3.value().file_name, tmp.AbsolutePath("sym/dir1/elf3"));
+}
+#endif
+
 TEST(LocalBinaryFinderTest, AbsolutePath) {
   base::TmpDirTree tmp;
   tmp.AddDir("root");

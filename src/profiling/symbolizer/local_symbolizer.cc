@@ -19,6 +19,7 @@
 #include <fcntl.h>
 
 #include <cinttypes>
+#include <filesystem>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -278,14 +279,19 @@ bool StartsWithElfMagic(const std::string& fname) {
 std::map<std::string, FoundBinary> BuildIdIndex(std::vector<std::string> dirs) {
   std::map<std::string, FoundBinary> result;
   for (const std::string& dir : dirs) {
-    std::vector<std::string> files;
-    base::Status status = base::ListFilesRecursive(dir, files);
-    if (!status.ok()) {
-      PERFETTO_PLOG("Failed to list directory %s", dir.c_str());
-      continue;
-    }
-    for (const std::string& basename : files) {
-      std::string fname = dir + "/" + basename;
+    std::error_code ec;
+    for (std::filesystem::recursive_directory_iterator it(
+             dir,
+             std::filesystem::directory_options::follow_directory_symlink |
+                 std::filesystem::directory_options::skip_permission_denied,
+             ec);
+         it != std::filesystem::recursive_directory_iterator() && !ec;
+         it.increment(ec)) {
+      const std::filesystem::directory_entry& dir_entry = *it;
+      if (!dir_entry.is_regular_file()) {
+        continue;
+      }
+      std::string fname = dir_entry.path().string();
       if (!StartsWithElfMagic(fname)) {
         continue;
       }
@@ -295,6 +301,10 @@ std::map<std::string, FoundBinary> BuildIdIndex(std::vector<std::string> dirs) {
         result.emplace(build_id_and_load_bias->build_id,
                        FoundBinary{fname, build_id_and_load_bias->load_bias});
       }
+    }
+    if (!ec) {
+      PERFETTO_LOG("Failed to list directory %s. error: %s", dir.c_str(),
+                   ec.message().c_str());
     }
   }
 
