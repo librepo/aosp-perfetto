@@ -76,6 +76,11 @@ export function createEmptyNonSerializableState(): NonSerializableState {
       queryRequested: false,
       argumentNames: [],
     },
+    favoriteSlices: {
+      sliceIds: [],
+      argNames: [],
+      tableData: {columns: [], rows: [], sliceIdIndex: 0, trackIdIndex: 0},
+    },
   };
 }
 

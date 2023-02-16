@@ -16,6 +16,7 @@
 
 import * as m from 'mithril';
 
+import {SortDirection} from '../base/comparison_utils';
 import {sqliteString} from '../base/string_utils';
 import {Actions} from '../common/actions';
 import {DropDirection} from '../common/dragndrop_logic';
@@ -25,7 +26,7 @@ import {
   Area,
   PivotTableReduxAreaState,
   PivotTableReduxResult,
-  SortDirection,
+
 } from '../common/state';
 import {fromNs, timeToCode} from '../common/time';
 import {
@@ -33,10 +34,7 @@ import {
 } from '../controller/pivot_table_redux_controller';
 
 import {globals} from './globals';
-import {fullscreenModalContainer, ModalDefinition} from './modal';
 import {Panel} from './panel';
-import {AnyAttrsVnode} from './panel_container';
-import {ArgumentPopup} from './pivot_table_redux_argument_popup';
 import {
   aggregationIndex,
   areaFilter,
@@ -51,8 +49,9 @@ import {
   PivotTree,
   TableColumn,
 } from './pivot_table_redux_types';
-import {PopupMenuButton, PopupMenuItem} from './popup_menu';
+import {PopupMenuButton, popupMenuIcon, PopupMenuItem} from './popup_menu';
 import {ReorderableCell, ReorderableCellGroup} from './reorderable_cells';
+import {AttributeModalHolder} from './tables/attribute_modal_holder';
 
 
 interface PathItem {
@@ -108,6 +107,18 @@ export function markFirst(index: number) {
 }
 
 export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
+  constructor() {
+    super();
+    this.attributeModalHolder = new AttributeModalHolder((arg) => {
+      globals.dispatch(Actions.setPivotTablePivotSelected({
+        column: {kind: 'argument', argument: arg},
+        selected: true,
+      }));
+      globals.dispatch(
+          Actions.setPivotTableQueryRequested({queryRequested: true}));
+    });
+  }
+
   get pivotState() {
     return globals.state.nonSerializableState.pivotTableRedux;
   }
@@ -329,7 +340,6 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
       removeItem: boolean): ReorderableCell {
     const popupItems: PopupMenuItem[] = [];
     const state = globals.state.nonSerializableState.pivotTableRedux;
-    let icon = 'more_horiz';
     if (aggregation.sortDirection === undefined) {
       popupItems.push(
           this.sortingItem(index, 'DESC'), this.sortingItem(index, 'ASC'));
@@ -338,8 +348,6 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
       // opposite direction.
       popupItems.push(this.sortingItem(
           index, aggregation.sortDirection === 'DESC' ? 'ASC' : 'DESC'));
-      icon = aggregation.sortDirection === 'DESC' ? 'arrow_drop_down' :
-                                                    'arrow_drop_up';
     }
     const otherAggs: AggregationFunction[] = ['SUM', 'MAX', 'MIN'];
     if (aggregation.aggregationFunction !== 'COUNT') {
@@ -396,41 +404,14 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
       content: [
         this.readableAggregationName(aggregation),
         m(PopupMenuButton, {
-          icon,
+          icon: popupMenuIcon(aggregation.sortDirection),
           items: popupItems,
         }),
       ],
     };
   }
 
-  showModal = false;
-  typedArgument = '';
-
-  renderModal(): ModalDefinition {
-    return {
-      title: 'Enter argument name',
-      content: m(ArgumentPopup, {
-                 knownArguments: globals.state.nonSerializableState
-                                     .pivotTableRedux.argumentNames,
-                 onArgumentChange: (arg) => {
-                   this.typedArgument = arg;
-                 },
-               }) as AnyAttrsVnode,
-      buttons: [
-        {
-          text: 'Add',
-          action: () => {
-            globals.dispatch(Actions.setPivotTablePivotSelected({
-              column: {kind: 'argument', argument: this.typedArgument},
-              selected: true,
-            }));
-            globals.dispatch(
-                Actions.setPivotTableQueryRequested({queryRequested: true}));
-          },
-        },
-      ],
-    };
-  }
+  attributeModalHolder: AttributeModalHolder;
 
   renderPivotColumnHeader(
       queryResult: PivotTableReduxResult, pivot: TableColumn,
@@ -439,9 +420,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
       itemType: 'regular',
       text: 'Add argument pivot',
       callback: () => {
-        this.showModal = true;
-        this.typedArgument = '';
-        fullscreenModalContainer.createNew(this.renderModal());
+        this.attributeModalHolder.start();
       },
     }];
     if (queryResult.metadata.pivotColumns.length > 1) {
@@ -577,9 +556,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
   }
 
   view({attrs}: m.Vnode<PivotTableReduxAttrs>): m.Children {
-    if (this.showModal) {
-      fullscreenModalContainer.updateVdom(this.renderModal());
-    }
+    this.attributeModalHolder.update();
 
     return m('.pivot-table-redux', this.renderResultsTable(attrs));
   }
