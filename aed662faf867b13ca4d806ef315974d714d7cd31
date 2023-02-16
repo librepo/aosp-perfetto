@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae0ab801_0f153b0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-16T17:22:06Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "aed662faf867b13ca4d806ef315974d714d7cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f191b470_63f715a3",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-16T17:22:06Z",
+      "side": 1,
+      "message": "2023? (assuming this counts as a new file logically speaking)",
+      "revId": "aed662faf867b13ca4d806ef315974d714d7cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
