@@ -510,7 +510,7 @@
     .row {
       @include transition();
       position: absolute;
-      width: 100%;
+      min-width: 100%;
       height: 20px;
       line-height: 20px;
       background-color: hsl(214, 22%, 100%);
@@ -549,6 +549,7 @@
         overflow: scroll;
         padding-left: 10px;
         padding-right: 10px;
+        padding-bottom: 0px;
         display: inline-block;
         &:first-child {
           padding-left: 5px;
@@ -594,6 +595,220 @@
           &:nth-child(4) {
             width: calc(100% - 24rem);
           }
+        }
+
+        &.row-header {
+          text-align: left;
+          font-weight: bold;
+          font-size: 13px;
+        }
+
+        &.row-header:first-child {
+          padding-left: 15px;
+        }
+      }
+    }
+  }
+}
+
+.ftrace-panel {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  font-family: "Roboto Condensed", sans-serif;
+  user-select: text;
+
+  .sticky {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: white;
+    color: #3c4b5d;
+    padding: 5px;
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+
+  .ftrace-rows-label {
+    display: flex;
+    align-items: center;
+  }
+
+  .ftrace-filters {
+    display: flex;
+    margin-right: 5px;
+    align-items: center;
+
+    .ftrace-label {
+      padding-right: 0.35rem;
+    }
+
+    .tag-container {
+      height: auto;
+      min-height: 34px;
+      border: 2px solid #737679;
+      padding: 8px;
+      margin: 8px;
+      cursor: text;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+
+      box-shadow: 0 2px 6px rgba(25, 25, 25, 0.2);
+
+      .chips .chip {
+        display: inline-block;
+        width: auto;
+        float: left;
+
+        background-color: #0878b2;
+        color: #fff;
+        border-radius: 3px;
+        margin: 2px;
+        overflow: hidden;
+
+        .chip-button {
+          padding: 4px;
+          cursor: pointer;
+          background-color: #054570;
+          display: inline-block;
+        }
+
+        .chip-text {
+          padding: 4px;
+          display: inline-block;
+          pointer-events: none;
+        }
+      }
+
+      .chip-input {
+        margin-left: 5px;
+      }
+    }
+
+    .filter-widget {
+      user-select: none;
+      cursor: pointer;
+      position: relative;
+      display: inline-block;
+    }
+
+    .filter-widget .tooltip {
+      visibility: hidden;
+      width: 120px;
+      background-color: black;
+      color: #fff;
+      text-align: center;
+      border-radius: 6px;
+      padding: 5px 0;
+
+      /* Position the tooltip */
+      position: absolute;
+      z-index: 1;
+      top: 130%;
+      right: 50%;
+    }
+
+    .filter-widget:hover .tooltip {
+      visibility: visible;
+    }
+  }
+
+  header.stale {
+    color: grey;
+  }
+
+  .rows {
+    position: relative;
+    direction: ltr;
+    min-width: 100%;
+
+    .row {
+      @include transition();
+      position: absolute;
+      min-width: 100%;
+      height: 20px;
+      line-height: 20px;
+      background-color: hsl(214, 22%, 100%);
+      white-space: nowrap;
+
+      // &.stale {
+      //   color: #aaa;
+      // }
+      &:nth-child(even) {
+        background-color: hsl(214, 22%, 95%);
+      }
+      &:hover {
+        background-color: $table-hover-color;
+      }
+      .cell {
+        font-size: 11px;
+        font-family: var(--monospace-font);
+        white-space: nowrap;
+        // overflow: scroll;
+        padding-left: 10px;
+        padding-right: 10px;
+        padding-bottom: 0px;
+        display: inline-block;
+        &:first-child {
+          padding-left: 5px;
+        }
+        &:last-child {
+          padding-right: 5px;
+        }
+        &:only-child {
+          width: 100%;
+        }
+
+        // The following children will be used as columns in the table showing
+        // Android logs.
+
+        // Rank
+        &:nth-child(1) {
+          width: 4rem;
+          text-overflow: clip;
+          text-align: right;
+        }
+
+        // 1.ID
+        &:nth-child(2) {
+          width: 4rem;
+          text-overflow: clip;
+          text-align: right;
+        }
+
+        // 2.Timestamp
+        &:nth-child(3) {
+          width: 10rem;
+          text-overflow: clip;
+          text-align: right;
+        }
+
+        // 3.Name
+        &:nth-child(4) {
+          width: 12rem;
+        }
+
+        // CPU
+        &:nth-child(5) {
+          width: 4rem;
+        }
+
+        // Process
+        &:nth-child(6) {
+          width: 16rem;
+        }
+
+        // Thread
+        &:nth-child(7) {
+          width: 16rem;
+        }
+
+        // Args
+        &:nth-child(8) {
+          // width: 4rem;
         }
 
         &.row-header {

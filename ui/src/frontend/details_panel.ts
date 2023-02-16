@@ -32,6 +32,7 @@ import {
   FlowEventsAreaSelectedPanel,
   FlowEventsPanel,
 } from './flow_events_panel';
+import {FTracePanel} from './ftrace_panel';
 import {globals} from './globals';
 import {LogPanel} from './logs_panel';
 import {NotesEditorTab} from './notes_panel';
@@ -331,6 +332,14 @@ export class DetailsPanel implements m.ClassComponent {
         key: 'android_logs',
         name: 'Android Logs',
         vnode: m(LogPanel, {key: 'logs_panel'}),
+      });
+    }
+
+    if (globals.hasFtrace) {
+      detailsPanels.push({
+        key: 'ftrace_events',
+        name: 'FTrace Events',
+        vnode: m(FTracePanel, {key: 'ftrace_panel'}),
       });
     }
 
