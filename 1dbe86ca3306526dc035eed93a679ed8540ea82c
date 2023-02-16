@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b531f10a_9c54d3f0",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-16T14:30:46Z",
+      "side": 1,
+      "message": "Let\u0027s store just slice ids in the state and delegate all of the handling of the data to the slice tab.\n\nAlso, let\u0027s make them shareable and add them to serialisable state?",
+      "range": {
+        "startLine": 477,
+        "startChar": 0,
+        "endLine": 493,
+        "endChar": 0
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a54e86b_7b27c379",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-16T14:30:46Z",
+      "side": 1,
+      "message": "Let\u0027s just pass EngineProxy here.",
+      "range": {
+        "startLine": 45,
+        "startChar": 48,
+        "endLine": 45,
+        "endChar": 66
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "914434c8_5bc3d0a0",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-16T14:30:46Z",
+      "side": 1,
+      "message": "Let\u0027s make adding / updating tabs synchronous and move the responsibility of fetching the data into the constructor of the tab.\n\nThe main reason here is that TraceProcessor can be busy and the query might take a while, but we would want to keep the interface responsive (showing \"we are fetching the new data\" is much better than showing stale data after the user has updated it).",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 0
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a26729e2_9969dbd4",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-16T14:30:46Z",
+      "side": 1,
+      "message": "The most important bit here is displaying a list of slices — let\u0027s make it reusable for this use case: let\u0027s pass an explicit list of slice ids into config and task the tab with displaying it. \n\nI\u0027d recommend doing something similar to aosp/2435414: add an explicit `Slice` interface containing the necessary information, `getSlices(engine, ...): Promise\u003cSlice[]\u003e` helper and `slicesAsTable(Slice[]): TableData` function to render it into a table.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 51
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a73b57fc_4f7dc9ac",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-16T14:30:46Z",
+      "side": 1,
+      "message": "I wonder how it would work for things like timestamps / durations: we would probably want to display a formatted value, while we would want to sort by the underlying data.",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 0
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a01d351f_04e7d59a",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-16T14:30:46Z",
+      "side": 1,
+      "message": "I wonder if we could turn this into a generic helper to make a table / column sortable?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 0
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
