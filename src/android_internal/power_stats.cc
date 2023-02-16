@@ -129,6 +129,16 @@ bool GetEnergyConsumed(EnergyEstimationBreakdown* breakdown,
   return GetDataProvider()->GetEnergyConsumed(breakdown, size_of_arr);
 }
 
+bool GetPowerEntityStates(PowerEntityState* state, size_t* size_of_arr) {
+  return GetDataProvider()->GetPowerEntityStates(state, size_of_arr);
+}
+
+bool GetPowerEntityStateResidency(GetPowerEntityStateResidency* residency,
+                                  size_t* size_of_arr) {
+  return GetDataProvider()->GetPowerEntityStateResidency(residency,
+                                                         size_of_arr);
+}
+
 /*** Power Stats HAL Implemenation *******************************************/
 
 using android::hardware::hidl_vec;
@@ -215,6 +225,17 @@ bool PowerStatsHalDataProvider::GetEnergyConsumerInfo(EnergyConsumerInfo*,
 
 bool PowerStatsHalDataProvider::GetEnergyConsumed(EnergyEstimationBreakdown*,
                                                   size_t*) {
+  return false;
+}
+
+bool PowerStatsHalDataProvider::GetPowerEntityStates(PowerEntityState*,
+                                                     size_t*) {
+  return false;
+}
+
+bool PowerStatsHalDataProvider::GetPowerEntityStateResidency(
+    GetPowerEntityStateResidency*,
+    size_t*) {
   return false;
 }
 
@@ -381,6 +402,18 @@ bool PowerStatsAidlDataProvider::GetEnergyConsumed(
   }
   return true;
 }
+
+bool PowerStatsAidlDataProvider::GetPowerEntityStates(PowerEntityState* state,
+                                                      size_t* size_of_arr) {
+  return false;
+}
+
+bool PowerStatsAidlDataProvider::GetPowerEntityStateResidency(
+    GetPowerEntityStateResidency* residency,
+    size_t* size_of_arr) {
+  return false;
+}
+
 /*** End of Power Stats AIDL Implemenation ************************************/
 
 }  // namespace android_internal
