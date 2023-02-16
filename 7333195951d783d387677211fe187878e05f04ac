@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6133ef18_fa2d72d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-16T00:12:57Z",
+      "side": 1,
+      "message": "Overall looks reasonable. I\u0027m going to trust your judgement on the actual parsing logic so not checking that 😊\n\nMy major comment is to please add testing for this. Either diff tests or unittests are fine (ideally both) but this requires non-trivial given how much code you are landing here.",
+      "revId": "7333195951d783d387677211fe187878e05f04ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c580a0_0893e967",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-16T00:12:57Z",
+      "side": 1,
+      "message": "nit: this should be above the perfetto includes.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "7333195951d783d387677211fe187878e05f04ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
