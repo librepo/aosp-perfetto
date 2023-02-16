@@ -12469,6 +12469,7 @@ cc_binary_host {
         ":perfetto_src_traceconv_utils",
     ],
     static_libs: [
+        "libc++fs",
         "libsqlite",
         "libz",
         "perfetto_src_trace_processor_demangle",

@@ -243,6 +243,7 @@ additional_args = {
             },
         }),
     ],
+    'traceconv': [('static_libs', {'libc++fs'}),],
     'libperfetto_client_experimental': [
         ('apex_available', {
             '//apex_available:platform', 'com.android.art',
