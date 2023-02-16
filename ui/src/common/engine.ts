@@ -60,6 +60,12 @@ export interface TraceProcessorConfig {
   analyzeTraceProtoContent: boolean;
 }
 
+// Common interface between Engine and EngineProxy, created in order to make it
+// possible to write one function that can accept either one of those.
+export interface EngineLike {
+  query(sqlQuery: string, tag?: string): Promise<QueryResult>&QueryResult;
+}
+
 // Abstract interface of a trace proccessor.
 // This is the TypeScript equivalent of src/trace_processor/rpc.h.
 // There are two concrete implementations:
@@ -71,7 +77,7 @@ export interface TraceProcessorConfig {
 // 1. Implement the abstract rpcSendRequestBytes() function, sending the
 //    proto-encoded TraceProcessorRpc requests to the TraceProcessor instance.
 // 2. Call onRpcResponseBytes() when response data is received.
-export abstract class Engine {
+export abstract class Engine implements EngineLike {
   abstract readonly id: string;
   private _cpus?: number[];
   private _numGpus?: number;
@@ -451,7 +457,7 @@ export abstract class Engine {
 
 // Lightweight wrapper over Engine exposing only `query` method and annotating
 // all queries going through it with a tag.
-export class EngineProxy {
+export class EngineProxy implements EngineLike {
   private engine: Engine;
   private tag: string;
 

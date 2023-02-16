@@ -19,6 +19,7 @@ import {
   RegularColumn,
   TableColumn,
 } from '../frontend/pivot_table_redux_types';
+import {ColumnType} from './query_result';
 
 /**
  * A plain js object, holding objects of type |Class| keyed by string id.
@@ -429,8 +430,6 @@ export interface PivotTableReduxAreaState {
   tracks: string[];
 }
 
-export type SortDirection = 'DESC'|'ASC';
-
 export interface PivotTableReduxState {
   // Currently selected area, if null, pivot table is not going to be visible.
   selectionArea?: PivotTableReduxAreaState;
@@ -475,8 +474,26 @@ export interface LoadedConfigNamed {
 export type LoadedConfig =
     LoadedConfigNone|LoadedConfigAutomatic|LoadedConfigNamed;
 
+export interface SlicesSqlData {
+  columns: string[];
+  rows: ColumnType[][];
+
+  // In order to enable the "click to navigate" functionality, we need to know
+  // which columns contain slice and track IDs. Instead of looking them up by
+  // name, provide the indices in the data structure explicitly.
+  sliceIdIndex: number;
+  trackIdIndex: number;
+}
+
+export interface FavoriteSlicesState {
+  sliceIds: number[];
+  tableData: SlicesSqlData;
+  argNames: string[];
+}
+
 export interface NonSerializableState {
   pivotTableRedux: PivotTableReduxState;
+  favoriteSlices: FavoriteSlicesState;
 }
 
 export interface LogFilteringCriteria {
