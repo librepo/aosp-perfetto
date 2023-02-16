@@ -84,7 +84,7 @@ Architecture SyscallTable::ArchFromString(base::StringView machine) {
   }
 }
 
-SyscallTable SyscallTable::FromCurrentArch() {
+SyscallTable& SyscallTable::FromCurrentArch() {
   Architecture arch = kUnknown;
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
@@ -95,7 +95,8 @@ SyscallTable SyscallTable::FromCurrentArch() {
   }
 #endif
 
-  return SyscallTable(arch);
+  static SyscallTable table = SyscallTable(arch);
+  return table;
 }
 
 base::Optional<size_t> SyscallTable::GetByName(const std::string& name) const {
