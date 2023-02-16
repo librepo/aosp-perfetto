@@ -38,7 +38,8 @@ namespace internal {
 class PERFETTO_EXPORT_COMPONENT InProcessTracingBackend
     : public TracingBackend {
  public:
-  static TracingBackend* GetInstance();
+  static TracingProducerBackend* GetProducerInstance();
+  static TracingConsumerBackend* GetConsumerInstance();
 
   // TracingBackend implementation.
   std::unique_ptr<ProducerEndpoint> ConnectProducer(
@@ -49,6 +50,8 @@ class PERFETTO_EXPORT_COMPONENT InProcessTracingBackend
  private:
   InProcessTracingBackend();
   TracingService* GetOrCreateService(base::TaskRunner*);
+
+  static TracingBackend* GetInstance();
 
   std::unique_ptr<TracingService> service_;
 };

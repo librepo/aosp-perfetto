@@ -142,19 +142,28 @@ struct TracingInitArgs {
   // same in case of re-initialization.
   bool operator==(const TracingInitArgs& other) const {
     return std::tie(backends, custom_backend, platform, shmem_size_hint_kb,
-                    shmem_page_size_hint_kb, in_process_backend_factory_,
-                    system_backend_factory_, dcheck_is_on_,
+                    shmem_page_size_hint_kb,
+                    in_process_producer_backend_factory_,
+                    in_process_consumer_backend_factory_,
+                    system_producer_backend_factory_,
+                    system_consumer_backend_factory_, dcheck_is_on_,
                     enable_system_consumer) ==
            std::tie(other.backends, other.custom_backend, other.platform,
                     other.shmem_size_hint_kb, other.shmem_page_size_hint_kb,
-                    other.in_process_backend_factory_,
-                    other.system_backend_factory_, other.dcheck_is_on_,
+                    other.in_process_producer_backend_factory_,
+                    other.in_process_consumer_backend_factory_,
+                    other.system_producer_backend_factory_,
+                    other.system_consumer_backend_factory_, other.dcheck_is_on_,
                     other.enable_system_consumer);
   }
 
-  using BackendFactoryFunction = TracingBackend* (*)();
-  BackendFactoryFunction in_process_backend_factory_ = nullptr;
-  BackendFactoryFunction system_backend_factory_ = nullptr;
+  using ProducerBackendFactoryFunction = TracingProducerBackend* (*)();
+  using ConsumerBackendFactoryFunction = TracingConsumerBackend* (*)();
+
+  ProducerBackendFactoryFunction in_process_producer_backend_factory_ = nullptr;
+  ConsumerBackendFactoryFunction in_process_consumer_backend_factory_ = nullptr;
+  ProducerBackendFactoryFunction system_producer_backend_factory_ = nullptr;
+  ConsumerBackendFactoryFunction system_consumer_backend_factory_ = nullptr;
   bool dcheck_is_on_ = PERFETTO_DCHECK_IS_ON();
 };
 
@@ -178,16 +187,17 @@ class PERFETTO_EXPORT_COMPONENT Tracing {
     // reference to the backends' GetInstance() is emitted and that allows the
     // linker GC to get rid of the entire set of dependencies.
     if (args.backends & kInProcessBackend) {
-      args_copy.in_process_backend_factory_ =
-          &internal::InProcessTracingBackend::GetInstance;
+      args_copy.in_process_producer_backend_factory_ =
+          &internal::InProcessTracingBackend::GetProducerInstance;
+      args_copy.in_process_consumer_backend_factory_ =
+          &internal::InProcessTracingBackend::GetConsumerInstance;
     }
     if (args.backends & kSystemBackend) {
+      args_copy.system_producer_backend_factory_ =
+          &internal::SystemProducerTracingBackend::GetInstance;
       if (args.enable_system_consumer) {
-        args_copy.system_backend_factory_ =
-            &internal::SystemTracingBackend::GetInstance;
-      } else {
-        args_copy.system_backend_factory_ =
-            &internal::SystemTracingProducerOnlyBackend::GetInstance;
+        args_copy.system_consumer_backend_factory_ =
+            &internal::SystemConsumerTracingBackend::GetInstance;
       }
     }
     InitializeInternal(args_copy);

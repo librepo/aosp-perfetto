@@ -80,6 +80,16 @@ TracingBackend* InProcessTracingBackend::GetInstance() {
   return instance;
 }
 
+// static
+TracingProducerBackend* InProcessTracingBackend::GetProducerInstance() {
+  return GetInstance();
+}
+
+// static
+TracingConsumerBackend* InProcessTracingBackend::GetConsumerInstance() {
+  return GetInstance();
+}
+
 InProcessTracingBackend::InProcessTracingBackend() {}
 
 std::unique_ptr<ProducerEndpoint> InProcessTracingBackend::ConnectProducer(
