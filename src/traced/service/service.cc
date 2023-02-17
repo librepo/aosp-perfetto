@@ -92,6 +92,9 @@ Options and arguments
         <prod_mode> is the mode bits (e.g. 0660) for chmod the produce socket,
         <cons_group> is the group name for chgrp the consumer socket, and
         <cons_mode> is the mode bits (e.g. 0660) for chmod the consumer socket.
+    --remote-producer-socket <sock_name> : sets producer socket name for remote
+        connections, e.g. vsock://-1:10000 exposes a vsock endpoint with the
+        "ANY" context ID (-1) and port number 10000 for VM guests.
 
 Example:
     %s --set-socket-permissions traced-producer:0660:traced-consumer:0660
@@ -108,6 +111,7 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
     OPT_VERSION = 1000,
     OPT_SET_SOCKET_PERMISSIONS = 1001,
     OPT_BACKGROUND,
+    OPT_REMOTE_PRODUCER_SOCKET,
   };
 
   bool background = false;
@@ -117,10 +121,13 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
       {"version", no_argument, nullptr, OPT_VERSION},
       {"set-socket-permissions", required_argument, nullptr,
        OPT_SET_SOCKET_PERMISSIONS},
+      {"remote-producer-socket", required_argument, nullptr,
+       OPT_REMOTE_PRODUCER_SOCKET},
       {nullptr, 0, nullptr, 0}};
 
   std::string producer_socket_group, consumer_socket_group,
       producer_socket_mode, consumer_socket_mode;
+  std::vector<std::string> remote_producer_sockets;
 
   for (;;) {
     int option = getopt_long(argc, argv, "", long_options, nullptr);
@@ -144,6 +151,10 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
         producer_socket_mode = parts[1];
         consumer_socket_group = parts[2];
         consumer_socket_mode = parts[3];
+        break;
+      }
+      case OPT_REMOTE_PRODUCER_SOCKET: {
+        remote_producer_sockets.emplace_back(std::string(optarg));
         break;
       }
       default:
@@ -179,6 +190,7 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
     remove(GetProducerSocket());
     remove(GetConsumerSocket());
     started = svc->Start(GetProducerSocket(), GetConsumerSocket());
+    svc->StartRemoteProducers(remote_producer_sockets);
 
     if (!producer_socket_group.empty()) {
 #if defined(PERFETTO_SET_SOCKET_PERMISSIONS)
