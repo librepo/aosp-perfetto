@@ -458,12 +458,11 @@ $table-border-color: rgba(60, 76, 92, 0.4);
   position: relative;
   overflow-x: hidden;
   overflow-y: auto;
-  flex: 1 1 auto;
   // TODO(hjd): This causes the sticky header to flicker when scrolling.
   // Is will-change necessary in the details panel?
   // will-change: transform;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 100%;
   grid-template-rows: 1fr;
   grid-template-areas: "space";
 }
