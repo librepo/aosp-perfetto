@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee8e225_3a5b1926",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-17T15:04:39Z",
+      "side": 1,
+      "message": "Thanks Steve! The problem with that fix is that the horizontal scroll bar at the bottom now is not visible until you scroll to the end of the table: https://screenshot.googleplex.com/u7PPX3qcdcdpLbg, compared to the current UI: https://screenshot.googleplex.com/3aJQWPBw7QoLiVc\n\nIs it possible to modify the fix to address that?",
+      "revId": "7790357208e024c12c9ee798892931019143395c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
