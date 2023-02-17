@@ -62,6 +62,9 @@ class PERFETTO_EXPORT_COMPONENT ServiceIPCHost {
 
   virtual TracingService* service() const = 0;
 
+  virtual bool StartRemoteProducers(
+      std::vector<std::string> remote_producer_sockets) = 0;
+
  protected:
   ServiceIPCHost();
 
