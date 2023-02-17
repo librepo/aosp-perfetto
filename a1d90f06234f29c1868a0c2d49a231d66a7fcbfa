@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51fc82b9_3306a5b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-17T11:24:53Z",
+      "side": 1,
+      "message": "So from my point of view, this is basically two independent changes; is there a need to mix those in a single CL?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 70
+      },
+      "revId": "a1d90f06234f29c1868a0c2d49a231d66a7fcbfa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

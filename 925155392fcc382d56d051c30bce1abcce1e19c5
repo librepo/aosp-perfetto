@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8e64362_1061a28b",
+        "filename": "ui/src/frontend/sql_types.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-17T11:24:53Z",
+      "side": 1,
+      "message": "It would be useful to have this link, as well as the phrase \"branded type\" to appear in the comments to make it easier to read that code later.\n\nI also remember that there was a discussion about the timestamps in the UI code and different approaches to do it; and I\u0027m really surprised to see this introduces here as a part of refactoring CL.",
+      "parentUuid": "21f52695_6e6a811b",
+      "range": {
+        "startLine": 24,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e114c43_07961c40",
         "filename": "ui/src/frontend/sql_utils.ts",
         "patchSetId": 4
