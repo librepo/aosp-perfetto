@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c87fae14_2f8902e0",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2023-02-17T14:55:58Z",
+      "side": 1,
+      "message": "Oh of course!",
+      "parentUuid": "4a0b0b3c_eee9fb35",
+      "range": {
+        "startLine": 449,
+        "startChar": 24,
+        "endLine": 449,
+        "endChar": 32
+      },
+      "revId": "069c57d0d58ad25c4fd564644b2219906d1c81af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9421c715_a3e74073",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-17T14:40:06Z",
       "side": 1,
       "message": "Same",
+      "range": {
+        "startLine": 455,
+        "startChar": 26,
+        "endLine": 455,
+        "endChar": 34
+      },
+      "revId": "069c57d0d58ad25c4fd564644b2219906d1c81af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca464af7_5aa4f402",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2023-02-17T14:55:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9421c715_a3e74073",
       "range": {
         "startLine": 455,
         "startChar": 26,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a88868_9a4762c5",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2023-02-17T14:55:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59719a4a_80249050",
+      "range": {
+        "startLine": 500,
+        "startChar": 24,
+        "endLine": 500,
+        "endChar": 32
+      },
+      "revId": "069c57d0d58ad25c4fd564644b2219906d1c81af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f33384b8_07a8be20",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-02-17T14:40:06Z",
       "side": 1,
       "message": "Same",
+      "range": {
+        "startLine": 506,
+        "startChar": 26,
+        "endLine": 506,
+        "endChar": 34
+      },
+      "revId": "069c57d0d58ad25c4fd564644b2219906d1c81af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aaaaea8_4477b466",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2023-02-17T14:55:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f33384b8_07a8be20",
       "range": {
         "startLine": 506,
         "startChar": 26,
