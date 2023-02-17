@@ -32,22 +32,19 @@ type StringValue = {
 
 // Helper function to create a StringValue from string together with optional
 // parameters.
-export function value(value: string, params?: StringValueParams): StringValue {
+export function value(value: string, params?: StringValueParams): StringValue;
+export function value(
+    value: string|undefined, params?: StringValueParams): StringValue|null;
+export function value(
+    value: string|undefined, params?: StringValueParams): StringValue|null {
+  if (value === undefined) {
+    return null;
+  }
   return {
     kind: 'STRING',
     value,
     ...params,
   };
-}
-
-// Helper function to convert a potentially undefined value to StringValue or
-// null.
-export function maybeValue(v?: string, params?: StringValueParams): StringValue|
-    null {
-  if (!v) {
-    return null;
-  }
-  return value(v, params);
 }
 
 // A basic type for the JSON-like value, comprising a primitive type (string)
@@ -86,7 +83,7 @@ export type Array = {
 // Helper function to simplify creation of an array.
 // This function accepts and filters out nulls in the passed array (useful for
 // simplifying the code to render optional values).
-export function array(items: (Value|null)[], params?: ValueParams): Array {
+export function arr(items: (Value|null)[], params?: ValueParams): Array {
   return {
     kind: 'ARRAY',
     items: items.filter((item: Value|null) => item !== null) as Value[],
@@ -112,6 +109,8 @@ interface ValueParams {
 interface StringValueParams extends ValueParams {
   leftButton?: ButtonParams;
   rightButton?: ButtonParams;
+  // Make the text clickable.
+  link?: () => void;
 }
 
 export function isArray(value: Value): value is Array {
@@ -168,10 +167,15 @@ function*
         button.icon ? button.icon : 'call_made');
   };
   if (value.kind === 'STRING') {
+    const style = value.link ? '.perfetto-link' : '';
     row.push(
         m('td',
           renderButton(value.leftButton),
-          m('span', value.value),
+          m(`span${style}`,
+            {
+              onclick: value.link,
+            },
+            value.value),
           renderButton(value.rightButton)));
   }
   yield m('tr', row);

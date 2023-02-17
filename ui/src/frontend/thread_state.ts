@@ -16,28 +16,25 @@ import {Actions} from '../common/actions';
 import {EngineProxy} from '../common/engine';
 import {NUM, NUM_NULL, STR_NULL} from '../common/query_result';
 import {translateState} from '../common/thread_state';
-import {fromNs, timeToCode} from '../common/time';
 
-import {copyToClipboard} from './clipboard';
+import {duration, sqlReference, timestamp} from './extra_values';
 import {globals} from './globals';
-import {menuItem} from './popup_menu';
 import {scrollToTrackAndTs} from './scroll_helper';
 import {
   SchedSqlId,
   ThreadStateSqlId,
   toMaybeUtid,
-  toTraceTime,
   toUtid,
   TPTimestamp,
 } from './sql_types';
 import {constraintsToQueryFragment, SQLConstraints} from './sql_utils';
 import {
-  getProcessName,
   getThreadInfo,
-  getThreadName,
+  processReference,
   ThreadInfo,
+  threadReference,
 } from './thread_and_process_info';
-import {dict, Dict, maybeValue, Value, value} from './value';
+import {dict, Dict, Value, value} from './value';
 
 // Representation of a single thread state object, corresponding to
 // a row for the |thread_slice| table.
@@ -170,32 +167,21 @@ function stateToValue(
 export function threadStateToDict(state: ThreadState): Dict {
   const result: {[name: string]: Value|null} = {};
 
-  result['Start time'] = value(timeToCode(toTraceTime(state.ts)));
-  result['Duration'] = value(timeToCode(fromNs(state.dur)));
+  result['Start time'] = timestamp(state.ts);
+  result['Duration'] = duration(state.dur);
   result['State'] =
       stateToValue(state.state, state.cpu, state.schedSqlId, state.ts);
-  result['Blocked function'] = maybeValue(state.blockedFunction);
+  result['Blocked function'] = value(state.blockedFunction);
   const process = state?.thread?.process;
-  result['Process'] = maybeValue(process ? getProcessName(process) : undefined);
-  const thread = state?.thread;
-  result['Thread'] = maybeValue(thread ? getThreadName(thread) : undefined);
+  result['Process'] = processReference(process);
+  result['Thread'] = threadReference(state.thread);
   if (state.wakerThread) {
-    const process = state.wakerThread.process;
     result['Waker'] = dict({
-      'Process': maybeValue(process ? getProcessName(process) : undefined),
-      'Thread': maybeValue(getThreadName(state.wakerThread)),
+      'Process': processReference(state.wakerThread.process),
+      'Thread': threadReference(state.wakerThread),
     });
   }
-  result['SQL id'] = value(`thread_state[${state.threadStateSqlId}]`, {
-    contextMenu: [
-      menuItem(
-          'Copy SQL query',
-          () => {
-            copyToClipboard(`select * from thread_state where id=${
-                state.threadStateSqlId}`);
-          }),
-    ],
-  });
+  result['SQL id'] = sqlReference('thread_state', state.threadStateSqlId);
 
   return dict(result);
 }

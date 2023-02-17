@@ -69,3 +69,8 @@ export type SchedSqlId = number&{
 export type ThreadStateSqlId = number&{
   __type: 'ThreadStateSqlId'
 }
+
+// Id for a set of arguments, joinable with `args.arg_set_id`.
+export type ArgSetId = number&{
+  __type: 'ArgSetId'
+}
