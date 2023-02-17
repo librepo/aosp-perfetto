@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ef0885e_169c9fcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-17T14:40:06Z",
+      "side": 1,
+      "message": "Thanks! One minor comment, otherwise LGTM",
+      "revId": "069c57d0d58ad25c4fd564644b2219906d1c81af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0b0b3c_eee9fb35",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-17T14:40:06Z",
+      "side": 1,
+      "message": "This can just be just in_array_size. There\u0027s no need to compute result_count earlier.",
+      "range": {
+        "startLine": 449,
+        "startChar": 24,
+        "endLine": 449,
+        "endChar": 32
+      },
+      "revId": "069c57d0d58ad25c4fd564644b2219906d1c81af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9421c715_a3e74073",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-17T14:40:06Z",
+      "side": 1,
+      "message": "Same",
+      "range": {
+        "startLine": 455,
+        "startChar": 26,
+        "endLine": 455,
+        "endChar": 34
+      },
+      "revId": "069c57d0d58ad25c4fd564644b2219906d1c81af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59719a4a_80249050",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-17T14:40:06Z",
+      "side": 1,
+      "message": "Same",
+      "range": {
+        "startLine": 500,
+        "startChar": 24,
+        "endLine": 500,
+        "endChar": 32
+      },
+      "revId": "069c57d0d58ad25c4fd564644b2219906d1c81af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f33384b8_07a8be20",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-17T14:40:06Z",
+      "side": 1,
+      "message": "Same",
+      "range": {
+        "startLine": 506,
+        "startChar": 26,
+        "endLine": 506,
+        "endChar": 34
+      },
+      "revId": "069c57d0d58ad25c4fd564644b2219906d1c81af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
