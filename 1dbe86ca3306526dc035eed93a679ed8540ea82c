@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80172e3c_95176a09",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-17T12:02:09Z",
+      "side": 1,
+      "message": "Making the favorite slices serializable sounds interesting, but there is a complication that slice and track IDs are not stable across the trace processor versions. I think that makes it quite non-trivial design-wise, so I\u0027m not planning to do it in an initial version (especially since this CL is less about the favorite slices themselves and more about them being a usecase for generic table component).\n\nIf you\u0027re interested in having shareable favorite slices, please add them on UI features roadmap spreadsheet and we can schedule this work for a later point",
+      "parentUuid": "b531f10a_9c54d3f0",
+      "range": {
+        "startLine": 477,
+        "startChar": 0,
+        "endLine": 493,
+        "endChar": 0
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a54e86b_7b27c379",
         "filename": "ui/src/frontend/tables/favorite_slices.ts",
         "patchSetId": 3
@@ -106,6 +130,30 @@
       "writtenOn": "2023-02-16T14:30:46Z",
       "side": 1,
       "message": "I wonder how it would work for things like timestamps / durations: we would probably want to display a formatted value, while we would want to sort by the underlying data.",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 0
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab9f601_74bb7484",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-17T12:02:09Z",
+      "side": 1,
+      "message": "There shouldn\u0027t be a problem with that - sorting function is independent of rendering function; for timestamps rendering function `(row) \u003d\u003e row[i]` can be replaced with `(row) \u003d\u003e renderTimestamp(row[i])`",
+      "parentUuid": "a73b57fc_4f7dc9ac",
       "range": {
         "startLine": 133,
         "startChar": 0,
