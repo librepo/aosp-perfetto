@@ -14,7 +14,12 @@
 
 import {EngineProxy} from '../common/engine';
 import {NUM, NUM_NULL, STR, STR_NULL} from '../common/query_result';
-import {Upid, Utid} from './sql_types';
+
+import {bool, num, sqlReference, timestamp} from './extra_values';
+import {openProcessDetailsTab} from './process_details_tab';
+import {ArgSetId, TPTimestamp, Upid, Utid} from './sql_types';
+import {openThreadDetailsTab} from './thread_details_tab';
+import {dict, Dict, value, Value} from './value';
 
 // Interface definitions for process and thread-related information
 // and functions to extract them from SQL.
@@ -28,16 +33,44 @@ export interface ProcessInfo {
   upid: Upid;
   pid?: number;
   name?: string;
+  startTs?: TPTimestamp;
+  endTs?: TPTimestamp;
+  parentUpid?: Upid;
   uid?: number;
+  androidAppId?: number;
   packageName?: string;
   versionCode?: number;
+  cmdline?: string;
+  argSetId?: ArgSetId;
 }
 
-async function getProcessInfo(
+export async function getProcessInfo(
     engine: EngineProxy, upid: Upid): Promise<ProcessInfo> {
   const it = (await engine.query(`
-              SELECT pid, name, uid FROM process WHERE upid = ${upid};
-            `)).iter({pid: NUM, name: STR_NULL, uid: NUM_NULL});
+    SELECT 
+      pid, 
+      name, 
+      start_ts as startTs,
+      end_ts as endTs,
+      parent_upid as parentUpid,
+      uid,
+      android_appid as androidAppId,
+      cmdline,
+      arg_set_id as argSetId
+    FROM process
+    WHERE upid = ${upid};
+  `)).iter({
+    pid: NUM,
+    name: STR_NULL,
+    startTs: NUM_NULL,
+    endTs: NUM_NULL,
+    parentUpid: NUM_NULL,
+    uid: NUM_NULL,
+    androidAppId: NUM_NULL,
+    cmdline: STR_NULL,
+    argSetId: NUM_NULL,
+  });
+
   if (!it.valid()) {
     return {upid};
   }
@@ -45,6 +78,13 @@ async function getProcessInfo(
     upid,
     pid: it.pid || undefined,
     name: it.name || undefined,
+    startTs: (it.startTs || undefined) as TPTimestamp,
+    endTs: (it.endTs || undefined) as TPTimestamp,
+    parentUpid: (it.parentUpid || undefined) as Upid,
+    uid: it.uid || undefined,
+    androidAppId: it.androidAppId || undefined,
+    cmdline: it.cmdline || undefined,
+    argSetId: (it.argSetId || undefined) as ArgSetId,
   };
 
   if (it.pid === null) {
@@ -80,11 +120,43 @@ function getDisplayName(name: string|undefined, id: number|undefined): string|
   if (name === undefined) {
     return id === undefined ? undefined : `${id}`;
   }
-  return id === undefined ? name : `${name} [${id}]`;
+  return id === undefined ? name : `${name} ${id}`;
 }
 
-export function getProcessName(info?: ProcessInfo): string|undefined {
-  return getDisplayName(info?.name, info?.pid);
+export function getProcessName(process: ProcessInfo): string {
+  return getDisplayName(process.name, process.pid) ||
+      `Process upid=${process.upid}`;
+}
+
+export function processReference(process?: ProcessInfo): Value|null {
+  if (!process) {
+    return null;
+  }
+  return value(getProcessName(process), {
+    link: () => openProcessDetailsTab(process.upid),
+  });
+}
+
+export async function processDetails(
+    engine: EngineProxy, process: ProcessInfo): Promise<Dict> {
+  const result: {[name: string]: Value|null} = {};
+
+  const parentProcess = process.parentUpid !== undefined ?
+      await getProcessInfo(engine, process.parentUpid) :
+      undefined;
+  result['pid'] = num(process.pid);
+  result['Name'] = value(process.name);
+  result['Parent process'] = processReference(parentProcess);
+  result['Start time'] = timestamp(process.startTs);
+  result['End time'] = timestamp(process.endTs);
+  result['uid'] = num(process.uid);
+  result['Android app id'] = num(process.androidAppId);
+  result['Cmdline'] = value(process.cmdline);
+  result['Package name'] = value(process.packageName);
+  result['Version code'] = value(process.packageName);
+  result['SQL id'] = sqlReference('process', process.upid);
+
+  return dict(result);
 }
 
 export interface ThreadInfo {
@@ -92,15 +164,31 @@ export interface ThreadInfo {
   tid?: number;
   name?: string;
   process?: ProcessInfo;
+  startTs?: TPTimestamp;
+  endTs?: TPTimestamp;
+  isMainThread?: boolean;
 }
 
 export async function getThreadInfo(
     engine: EngineProxy, utid: Utid): Promise<ThreadInfo> {
   const it = (await engine.query(`
-        SELECT tid, name, upid
-        FROM thread
-        WHERE utid = ${utid};
-    `)).iter({tid: NUM, name: STR_NULL, upid: NUM_NULL});
+    SELECT
+      tid,
+      name,
+      upid,
+      start_ts as startTs,
+      end_ts as endTs,
+      is_main_thread as isMainThread
+    FROM thread
+    WHERE utid = ${utid};
+  `)).iter({
+    tid: NUM,
+    name: STR_NULL,
+    upid: NUM_NULL,
+    startTs: NUM_NULL,
+    endTs: NUM_NULL,
+    isMainThread: NUM_NULL,
+  });
   if (!it.valid()) {
     return {
       utid,
@@ -112,9 +200,36 @@ export async function getThreadInfo(
     tid: it.tid,
     name: it.name || undefined,
     process: upid ? await getProcessInfo(engine, upid) : undefined,
+    startTs: (it.startTs || undefined) as TPTimestamp,
+    endTs: (it.endTs || undefined) as TPTimestamp,
+    isMainThread: it.isMainThread !== null ? it.isMainThread !== 0 : undefined,
   };
 }
 
-export function getThreadName(info?: ThreadInfo): string|undefined {
-  return getDisplayName(info?.name, info?.tid);
+export function getThreadName(thread: ThreadInfo): string {
+  return getDisplayName(thread.name, thread.tid) ||
+      `Thread utid=${thread.utid}`;
+}
+
+export function threadReference(thread?: ThreadInfo): Value|null {
+  if (!thread) {
+    return null;
+  }
+  return value(getThreadName(thread), {
+    link: () => openThreadDetailsTab(thread.utid),
+  });
+}
+
+export function threadDetails(thread: ThreadInfo): Dict {
+  const result: {[name: string]: Value|null} = {};
+
+  result['tid'] = num(thread.tid);
+  result['Name'] = value(thread.name);
+  result['Process'] = processReference(thread.process);
+  result['Start time'] = timestamp(thread.startTs);
+  result['End time'] = timestamp(thread.endTs);
+  result['Is main thread'] = bool(thread.isMainThread);
+  result['SQL id'] = sqlReference('thread', thread.utid);
+
+  return dict(result);
 }
