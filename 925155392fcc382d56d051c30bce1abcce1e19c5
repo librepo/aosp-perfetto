@@ -166,6 +166,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af0a349_ac7d8d8c",
+        "filename": "ui/src/frontend/sql_types.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-17T11:46:54Z",
+      "side": 1,
+      "message": "Added a comment about type branding, but avoided adding a link as it\u0027s not quite official typescript documentation and just one of many articles which can be easily found by googling \"typescript type branding\".\n\nRe: timestamps: I\u0027ve chatted with Steve about this – the more fundamental problem with timestamps is different (precision) and we\u0027ve agreed that type safety is an orthogonal and an incremental win.",
+      "parentUuid": "f8e64362_1061a28b",
+      "range": {
+        "startLine": 24,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e114c43_07961c40",
@@ -391,6 +415,54 @@
       "side": 1,
       "message": "The tricky bit here is that I want to differentiate between \"Current Selection\" use case and \"someone has added a random tab\" use case — they should have different titles.\n\nFor now, we only have Current Selection, so I\u0027m keeping the title as \"Current Selection\" for compatibility and planning to figure out proper \"Current Selection\" support story a bit later (e.g. I want to be have a \"copy current selection to a new tab\" button).",
       "parentUuid": "6c4e5831_08867b44",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb96116a_5995c0bb",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-17T11:46:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ef7421b2_7b8ef916",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "925155392fcc382d56d051c30bce1abcce1e19c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec257ad_8619cb8a",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-17T11:46:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef7421b2_7b8ef916",
       "range": {
         "startLine": 46,
         "startChar": 4,

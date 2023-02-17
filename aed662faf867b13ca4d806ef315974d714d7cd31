@@ -33,6 +33,24 @@
       "message": "2023? (assuming this counts as a new file logically speaking)",
       "revId": "aed662faf867b13ca4d806ef315974d714d7cd31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed30cd7_633bc627",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-17T11:46:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f191b470_63f715a3",
+      "revId": "aed662faf867b13ca4d806ef315974d714d7cd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
