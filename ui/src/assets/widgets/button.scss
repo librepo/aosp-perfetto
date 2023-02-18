@@ -1,0 +1,97 @@
+// Copyright (C) 2023 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+@import 'theme';
+
+.perfetto-button {
+    font-family: $font;
+    line-height: 1;
+    user-select: none;
+    color: white;
+    background: $colour-primary;
+    transition: background 150ms;
+    border-radius: 3px;
+    padding: 4px 8px;
+
+    & > i {
+        font-family: "Material Icons";
+        text-transform: none;
+        font-weight: normal;
+        font-style: normal;
+        letter-spacing: normal;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        display: block;
+        float: left;
+        -webkit-font-feature-settings: "liga";
+        -webkit-font-smoothing: antialiased;
+
+        // Make some room between the icon and label
+        margin-right: 4px;
+    }
+
+    &:hover {
+        background: $colour-primary-highlight;
+    }
+
+    &:active, &.perfetto-active {
+        transition: none;
+        background: $colour-primary-active;
+        box-shadow: inset 2px 2px 5px #00000040;
+    }
+
+    &[disabled] {
+        background: #AAAAAA;
+        color: #666666;
+        box-shadow: none;
+        cursor: not-allowed;
+    }
+
+    // Remove default background in minimal mode, showing only the text
+    &.perfetto-minimal {
+        background: none;
+        color: $colour-text;
+
+        &:hover {
+            background: rgba($colour-primary-highlight, 0.2);
+        }
+    
+        &:active, &.perfetto-active {
+            background: rgba($colour-primary-active, 0.2);
+        }
+
+        &[disabled] {
+            color: #666666;
+            background: none;
+            cursor: not-allowed;
+        }
+    }
+
+    // Reduce padding when compact
+    &.perfetto-compact {
+        padding: 0 4px;
+    }
+
+    // Reduce padding when we are icon-only
+    &.perfetto-icon-only {
+        & > i {
+            margin: 0;
+        }
+        padding: 4px 4px;
+        &.perfetto-compact {
+            padding: 0;
+        }
+    }
+}
