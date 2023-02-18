@@ -21,13 +21,15 @@ import {
   DropdownAttrs,
   Probe,
   ProbeAttrs,
+  Slider,
+  SliderAttrs,
   Textarea,
   TextareaAttrs,
   Toggle,
   ToggleAttrs,
 } from '../record_widgets';
 
-import {RecordingSectionAttrs} from './recording_sections';
+import {POLL_INTERVAL_MS, RecordingSectionAttrs} from './recording_sections';
 
 const LOG_BUFFERS = new Map<string, string>();
 LOG_BUFFERS.set('LID_CRASH', 'Crash');
@@ -172,6 +174,23 @@ export class AndroidSettings implements
                     Requires Android 13 (T) or above.`,
           setEnabled: (cfg, val) => cfg.androidGameInterventionList = val,
           isEnabled: (cfg) => cfg.androidGameInterventionList,
-        } as ProbeAttrs));
+        } as ProbeAttrs),
+        m(Probe,
+          {
+            title: 'Network Tracing',
+            img: '',
+            descr: `Records detailed information on network packets.
+                      Requires Android 14 (U) or above.`,
+            setEnabled: (cfg, val) => cfg.androidNetworkTracing = val,
+            isEnabled: (cfg) => cfg.androidNetworkTracing,
+          } as ProbeAttrs,
+          m(Slider, {
+            title: 'Poll interval',
+            cssClass: '.thin',
+            values: POLL_INTERVAL_MS,
+            unit: 'ms',
+            set: (cfg, val) => cfg.androidNetworkTracingPollMs = val,
+            get: (cfg) => cfg.androidNetworkTracingPollMs,
+          } as SliderAttrs)));
   }
 }
