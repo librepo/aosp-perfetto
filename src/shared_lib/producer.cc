@@ -16,9 +16,6 @@
 
 #include "perfetto/public/abi/producer.h"
 
-#include <atomic>
-#include <bitset>
-
 #include "perfetto/tracing/backend_type.h"
 #include "perfetto/tracing/tracing.h"
 
@@ -31,11 +28,5 @@ void PerfettoProducerInProcessInit() {
 void PerfettoProducerSystemInit() {
   perfetto::TracingInitArgs args;
   args.backends = perfetto::kSystemBackend;
-  perfetto::Tracing::Initialize(args);
-}
-
-void PerfettoProducerInProcessAndSystemInit() {
-  perfetto::TracingInitArgs args;
-  args.backends = perfetto::kInProcessBackend | perfetto::kSystemBackend;
   perfetto::Tracing::Initialize(args);
 }
