@@ -86,6 +86,8 @@ message BackgroundTracingMetadata {
   // List of all active triggers in current session, when trace was triggered.
   repeated TriggerRule active_rules = 2;
 
-  // Hash of the scenario name.
-  optional fixed32 scenario_name_hash = 3;
+  // Background tracing scenario name.
+  optional string scenario_name_hash = 4;
+
+  reserved 3;
 }
