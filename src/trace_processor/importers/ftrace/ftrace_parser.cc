@@ -1039,9 +1039,9 @@ util::Status FtraceParser::ParseInlineSchedWaking(
   }
   using protos::pbzero::FtraceEvent;
   SchedEventTracker* sched_tracker = SchedEventTracker::GetOrCreate(context_);
-  sched_tracker->PushSchedWakingCompact(cpu, ts,
-                                        static_cast<uint32_t>(data.pid),
-                                        data.target_cpu, data.prio, data.comm);
+  sched_tracker->PushSchedWakingCompact(
+      cpu, ts, static_cast<uint32_t>(data.pid), data.target_cpu, data.prio,
+      data.comm, data.common_flags);
   return util::OkStatus();
 }
 
@@ -1235,8 +1235,8 @@ void FtraceParser::ParseSchedWaking(int64_t timestamp,
   auto wakee_utid = context_->process_tracker->UpdateThreadName(
       wakee_pid, name_id, ThreadNamePriority::kFtrace);
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  ThreadStateTracker::GetOrCreate(context_)->PushWakingEvent(timestamp,
-                                                             wakee_utid, utid);
+  ThreadStateTracker::GetOrCreate(context_)->PushWakingEvent(
+      timestamp, wakee_utid, utid, base::nullopt);
 }
 
 void FtraceParser::ParseSchedProcessFree(int64_t timestamp, ConstBytes blob) {

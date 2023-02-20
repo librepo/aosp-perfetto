@@ -48,9 +48,11 @@ void ThreadStateTracker::PushSchedSwitchEvent(int64_t event_ts,
   AddOpenState(event_ts, next_utid, running_string_id_, cpu);
 }
 
-void ThreadStateTracker::PushWakingEvent(int64_t event_ts,
-                                         UniqueTid utid,
-                                         UniqueTid waker_utid) {
+void ThreadStateTracker::PushWakingEvent(
+    int64_t event_ts,
+    UniqueTid utid,
+    UniqueTid waker_utid,
+    base::Optional<uint32_t> common_flags) {
   // Only open new runnable state if thread already had a sched switch event.
   if (!HasPreviousRowNumbersForUtid(utid)) {
     return;
@@ -67,7 +69,8 @@ void ThreadStateTracker::PushWakingEvent(int64_t event_ts,
 
   // Close the sleeping state and open runnable state.
   ClosePendingState(event_ts, utid, false);
-  AddOpenState(event_ts, utid, runnable_string_id_, base::nullopt, waker_utid);
+  AddOpenState(event_ts, utid, runnable_string_id_, base::nullopt, waker_utid,
+               common_flags);
 }
 
 void ThreadStateTracker::PushNewTaskEvent(int64_t event_ts,
@@ -103,7 +106,8 @@ void ThreadStateTracker::AddOpenState(int64_t ts,
                                       UniqueTid utid,
                                       StringId state,
                                       base::Optional<uint32_t> cpu,
-                                      base::Optional<UniqueTid> waker_utid) {
+                                      base::Optional<UniqueTid> waker_utid,
+                                      base::Optional<uint32_t> common_flags) {
   // Ignore utid 0 because it corresponds to the swapper thread which doesn't
   // make sense to insert.
   if (utid == 0)
@@ -117,6 +121,7 @@ void ThreadStateTracker::AddOpenState(int64_t ts,
   row.dur = -1;
   row.utid = utid;
   row.state = state;
+  row.common_flags = common_flags;
   auto row_num = storage_->mutable_thread_state_table()->Insert(row).row_number;
 
   if (utid >= prev_row_numbers_for_thread_.size()) {

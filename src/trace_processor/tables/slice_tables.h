@@ -96,7 +96,8 @@ PERFETTO_TP_TABLE(PERFETTO_TP_SCHED_SLICE_TABLE_DEF);
   C(StringPool::Id, state)                                  \
   C(base::Optional<uint32_t>, io_wait)                      \
   C(base::Optional<StringPool::Id>, blocked_function)       \
-  C(base::Optional<uint32_t>, waker_utid)
+  C(base::Optional<uint32_t>, waker_utid)                   \
+  C(base::Optional<uint32_t>, common_flags)
 
 PERFETTO_TP_TABLE(PERFETTO_TP_THREAD_STATE_TABLE_DEF);
 

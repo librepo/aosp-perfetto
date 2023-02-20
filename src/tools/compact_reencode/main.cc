@@ -105,6 +105,7 @@ void ReEncodeBundle(protos::pbzero::TracePacket* packet_out,
   std::unique_ptr<PackedVarInt> waking_target_cpu(new PackedVarInt());
   std::unique_ptr<PackedVarInt> waking_prio(new PackedVarInt());
   std::unique_ptr<PackedVarInt> waking_comm_index(new PackedVarInt());
+  std::unique_ptr<PackedVarInt> waking_flags(new PackedVarInt());
 
   uint64_t last_waking_timestamp = 0;
 
@@ -138,6 +139,7 @@ void ReEncodeBundle(protos::pbzero::TracePacket* packet_out,
       waking_pid->Append(swaking.pid());
       waking_target_cpu->Append(swaking.target_cpu());
       waking_prio->Append(swaking.prio());
+      waking_flags->Append(swaking.common_flags());
     }
   }
 
@@ -157,6 +159,7 @@ void ReEncodeBundle(protos::pbzero::TracePacket* packet_out,
   compact_sched->set_waking_target_cpu(*waking_target_cpu);
   compact_sched->set_waking_prio(*waking_prio);
   compact_sched->set_waking_comm_index(*waking_comm_index);
+  compact_sched->set_waking_flags(*waking_flags);
 }
 
 std::string ReEncode(const std::string& raw) {

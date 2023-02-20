@@ -49,7 +49,10 @@ class ThreadStateTracker : public Destructible {
                             UniqueTid next_utid);
 
   // Will add a runnable state for utid and close the previously blocked one.
-  void PushWakingEvent(int64_t event_ts, UniqueTid utid, UniqueTid waker_utid);
+  void PushWakingEvent(int64_t event_ts,
+                       UniqueTid utid,
+                       UniqueTid waker_utid,
+                       base::Optional<uint32_t> common_flags);
 
   // Will add a runnable state for utid. For a new task there are no previous
   // states to close.
@@ -65,7 +68,8 @@ class ThreadStateTracker : public Destructible {
                     UniqueTid utid,
                     StringId state,
                     base::Optional<uint32_t> cpu = base::nullopt,
-                    base::Optional<UniqueTid> waker_utid = base::nullopt);
+                    base::Optional<UniqueTid> waker_utid = base::nullopt,
+                    base::Optional<uint32_t> common_flags = base::nullopt);
   void ClosePendingState(int64_t end_ts, UniqueTid utid, bool data_loss);
 
   bool IsRunning(StringId state);
