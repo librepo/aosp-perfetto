@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "181aa525_329df8c0",
+        "filename": "ui/package-lock.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 2846,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-20T12:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8190eac1_9b4b4d50",
+      "range": {
+        "startLine": 2846,
+        "startChar": 6,
+        "endLine": 2846,
+        "endChar": 23
+      },
+      "revId": "7554258f0ebcb5636310af375cab1d02e05568d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0810e04b_0bac92be",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-20T11:31:08Z",
       "side": 1,
       "message": "Other files use two spaces for padding, can you use the same here to be consistent?\n\nI have used `prettier` to format Sass files in the past, I assume it should do this automatically. Command to run: `npx prettier --write path/to/file.scss` (preferrably we might want to have the style check as a presubmit, but I haven\u0027t had time to look into it)",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 4
+      },
+      "revId": "7554258f0ebcb5636310af375cab1d02e05568d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50d8cf9_626f4e45",
+        "filename": "ui/src/assets/widgets/button.scss",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-20T12:25:20Z",
+      "side": 1,
+      "message": "Good spot. +1 for having this as a presubmit check.",
+      "parentUuid": "0810e04b_0bac92be",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baca181f_96e35289",
+        "filename": "ui/src/assets/widgets/button.scss",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-20T12:25:20Z",
+      "side": 1,
+      "message": "Good point. Updated.",
+      "parentUuid": "a7e0a7b1_480ad7c1",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 9
+      },
+      "revId": "7554258f0ebcb5636310af375cab1d02e05568d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d8693b5_d4029435",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac52822e_07843b6d",
+        "filename": "ui/src/assets/widgets/button.scss",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-20T12:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d8693b5_d4029435",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 4
+      },
+      "revId": "7554258f0ebcb5636310af375cab1d02e05568d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99e1ed0b_bf698eb1",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-02-20T11:31:08Z",
       "side": 1,
       "message": "I think seeing \"false\" here is quite surprising and warrants a comment, something like\n\n\u003e It\u0027s common to want to have a class depending on a boolean flag, in which case we use `flag \u0026\u0026 className` which evaluates to either `false` or a string, which is why `false` is included in definition of `ArgType`",
+      "range": {
+        "startLine": 15,
+        "startChar": 22,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "7554258f0ebcb5636310af375cab1d02e05568d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e24e09f_edcc2763",
+        "filename": "ui/src/frontend/classnames.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-20T12:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99e1ed0b_bf698eb1",
       "range": {
         "startLine": 15,
         "startChar": 22,
