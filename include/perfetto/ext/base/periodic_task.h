@@ -39,6 +39,8 @@ class TaskRunner;
 // TODO(primiano): this should probably become a periodic timer scheduler, so we
 // can use one FD for everything rather than one FD per task. For now we take
 // the hit of a FD-per-task to keep this low-risk.
+// TODO(primiano): consider renaming this class to TimerTask. When |one_shot|
+// is set, the "Periodic" part of the class name becomes a lie.
 class PeriodicTask {
  public:
   explicit PeriodicTask(base::TaskRunner*);
@@ -49,6 +51,7 @@ class PeriodicTask {
     std::function<void()> task = nullptr;
     bool start_first_task_immediately = false;
     bool use_suspend_aware_timer = false;
+    bool one_shot = false;
   };
 
   void Start(Args);
