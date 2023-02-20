@@ -16,6 +16,374 @@
       "message": "Thanks!",
       "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ae3235a_b107ef90",
+        "filename": "src/trace_processor/importers/common/parser_types.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-20T11:00:09Z",
+      "side": 1,
+      "message": "You can remove the bracket",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 7
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61615301_e7c7d4e4",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-20T11:00:09Z",
+      "side": 1,
+      "message": "last_blob, back_blob, last_interned_blob or sth.",
+      "range": {
+        "startLine": 181,
+        "startChar": 18,
+        "endLine": 181,
+        "endChar": 22
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51616c2e_58d89ee5",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-20T11:00:09Z",
+      "side": 1,
+      "message": "NIT: remove",
+      "range": {
+        "startLine": 189,
+        "startChar": 57,
+        "endLine": 189,
+        "endChar": 63
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de5cb09_1f40d683",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-20T11:00:09Z",
+      "side": 1,
+      "message": "NIT: typo",
+      "range": {
+        "startLine": 213,
+        "startChar": 63,
+        "endLine": 213,
+        "endChar": 75
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dadf137_5bb9b240",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-20T11:00:09Z",
+      "side": 1,
+      "message": "should we \u0027get\u0027 in loop?",
+      "range": {
+        "startLine": 218,
+        "startChar": 23,
+        "endLine": 218,
+        "endChar": 32
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "596f7c2d_4d8f4098",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-20T11:00:09Z",
+      "side": 1,
+      "message": "InternTraceBlob for explanation. Code order might change fast, knowing us.",
+      "range": {
+        "startLine": 219,
+        "startChar": 48,
+        "endLine": 220,
+        "endChar": 18
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93b5102c_d37b0fce",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-20T11:00:09Z",
+      "side": 1,
+      "message": "why not void and optional higher?",
+      "range": {
+        "startLine": 236,
+        "startChar": 9,
+        "endLine": 236,
+        "endChar": 11
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeede95a_50f4650e",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-20T11:00:09Z",
+      "side": 1,
+      "message": "NIT: Typo",
+      "range": {
+        "startLine": 251,
+        "startChar": 9,
+        "endLine": 251,
+        "endChar": 19
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86be089b_b584c7f3",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-20T11:00:09Z",
+      "side": 1,
+      "message": "Could you please elaborate, or tell me I\u0027m wrong? I think that Id jest to be an identifier of sth. Id of a row, or Id of an object, or Id of an allocation. In here it is just id.",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 56
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f58779_ba12f150",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-20T11:00:09Z",
+      "side": 1,
+      "message": "I don\u0027t think it exists anymore.",
+      "range": {
+        "startLine": 54,
+        "startChar": 20,
+        "endLine": 54,
+        "endChar": 41
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "114a385d_3dd27250",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-20T11:00:09Z",
+      "side": 1,
+      "message": "Isn\u0027t it more allocation id than allocator it? There is only one allocator, BumpAllocator.",
+      "range": {
+        "startLine": 58,
+        "startChar": 11,
+        "endLine": 58,
+        "endChar": 20
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd52753_27bec1a3",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-20T11:00:09Z",
+      "side": 1,
+      "message": "Why did you add this bit field? Is there a memory gain? If it was used as a check (compile time) id like to see the comment for this.",
+      "range": {
+        "startLine": 64,
+        "startChar": 27,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16fe765a_c3b61521",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-20T11:00:09Z",
+      "side": 1,
+      "message": "Could you elaborate why Appending TracePacketData is exactly the same as appending TrackEventData from TracePacketData? I think there should be some comments about behaviour of append in here.\n\nIsn\u0027t that adding quite a bit of additional computation? Checking empty optionals and 0 additional counter values.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 3
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0804072f_26aa445c",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-20T11:00:09Z",
+      "side": 1,
+      "message": "I\u0027d like to be able to read what decides how much memory will be freed. Attempts suggests there is some limiting factor.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 15
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cadc3819_346acafd",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-20T11:00:09Z",
+      "side": 1,
+      "message": "Could you add a comment why are you doing this? I know that we are interning those for compression, but this will not be obv in the future.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 61
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a581fd79_50ef20bf",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-20T11:00:09Z",
+      "side": 1,
+      "message": "I don\u0027t understand this name. Could you refactor it to sth more readable?",
+      "range": {
+        "startLine": 127,
+        "startChar": 25,
+        "endLine": 127,
+        "endChar": 47
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

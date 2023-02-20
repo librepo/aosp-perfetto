@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc2c319_27fd8479",
+        "filename": "include/perfetto/trace_processor/trace_blob_view.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-20T11:00:09Z",
+      "side": 0,
+      "message": "Why are you removing this? It sounds like a valid thing to do.",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 56
+      },
+      "revId": "ce538c6df84c56a514bc823909367e5c6a242502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
