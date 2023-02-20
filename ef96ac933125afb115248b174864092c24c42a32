@@ -63,6 +63,30 @@
       },
       "revId": "ef96ac933125afb115248b174864092c24c42a32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e63f3057_6b2b7853",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-20T15:27:37Z",
+      "side": 1,
+      "message": "I discussed offline with Ryan. For now we should stick only to waking. This is a bit of a niche use case and until there is somethign bigger, I\u0027d avoid bloating the size of events without a clear use case in mind.\nIf we ever need them, then we need to plumb also wakeup and the non-compat events. But I wouldn\u0027t do that for now as that would add +2 bytes per event.\nFOr now this is fine (I didn\u0027t look at  the actual CL, only at the commentary)",
+      "parentUuid": "88705aa5_66856cf6",
+      "range": {
+        "startLine": 63,
+        "startChar": 59,
+        "endLine": 64,
+        "endChar": 54
+      },
+      "revId": "ef96ac933125afb115248b174864092c24c42a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
