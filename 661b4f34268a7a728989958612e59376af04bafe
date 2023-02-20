@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4d3cd28_d0d5a5f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-20T18:50:41Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "661b4f34268a7a728989958612e59376af04bafe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6904c1f5_612fdb22",
+        "filename": "protos/perfetto/config/data_source_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-20T18:50:41Z",
+      "side": 1,
+      "message": "I think the most backwards compatible way of doing this would be to introduce another field `trace_duration_boottime_ms` and make it oneof with `trace_duration_ms`.\n\nExisting data sources already have to handle the case where trace_duration_ms \u003d\u003d 0, they will simply not put any watchdog.\n\nBut, given that `DataSourceConfig.trace_duration_ms` is not used often and that suspend aware clock is faster than monotonic clock, this should be fine",
+      "range": {
+        "startLine": 74,
+        "startChar": 16,
+        "endLine": 74,
+        "endChar": 49
+      },
+      "revId": "661b4f34268a7a728989958612e59376af04bafe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f461b6e_b53bf7fa",
+        "filename": "src/base/periodic_task.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-20T18:50:41Z",
+      "side": 1,
+      "message": "Question: why do we call GetNextDelayMs with BOOT time here and with WALL time below? \n\n(This was true also before this CL, so it shouldn\u0027t block it).",
+      "range": {
+        "startLine": 51,
+        "startChar": 37,
+        "endLine": 51,
+        "endChar": 50
+      },
+      "revId": "661b4f34268a7a728989958612e59376af04bafe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
