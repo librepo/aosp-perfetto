@@ -177,6 +177,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c165abfc_1da8dad8",
+        "filename": "ui/src/frontend/components/button.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-20T10:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfe13bb5_7a8c6c80",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "4d94e17487ccc18a6bafd34bffff48652aa4fd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf25246f_39d03a9b",
@@ -379,6 +403,30 @@
       "side": 1,
       "message": "The reason for this is to make the imports neater:\n```\nimport {Button, Checkbox, Input} from \u0027./components\u0027;\n```\n\nRather than:\n```\nimport {Button} from \u0027./components/button\u0027;\nimport {Checkbox} from \u0027./components/checkbox\u0027;\nimport {Input} from \u0027./components/input\u0027;\n```\n\nNote this isn\u0027t the root-level `index.ts`, it\u0027s `./ui/src/frontend/components/index.ts`\n\nGiven this, what do you guys think?",
       "parentUuid": "7ba88545_6688938f",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "4d94e17487ccc18a6bafd34bffff48652aa4fd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5547a6b7_cf43f59a",
+        "filename": "ui/src/frontend/components/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-20T10:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c316893_6534a3f9",
       "range": {
         "startLine": 20,
         "startChar": 0,

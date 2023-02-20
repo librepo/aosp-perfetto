@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2115e93_8b9a4b0e",
+        "filename": "ui/package-lock.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-20T10:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08704106_3750793b",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "6bcaf2b4ea921b7f24175f580c3c2868527bf97b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f56447c_3c3e8df8",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-17T21:45:54Z",
       "side": 1,
       "message": "I like the idea of taking the habit of a prefix, but can we keep it short, as we\u0027ll use it everywhere.\nMaybe let\u0027s use pf- or pft- everywhere?",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 9
+      },
+      "revId": "6bcaf2b4ea921b7f24175f580c3c2868527bf97b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e207e3a1_1cbac823",
+        "filename": "ui/src/assets/widgets/button.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-20T10:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f56447c_3c3e8df8",
       "range": {
         "startLine": 17,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ceb890_0a81fdba",
+        "filename": "ui/src/assets/widgets/button.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-20T10:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3640394_a3e0226d",
+      "range": {
+        "startLine": 30,
+        "startChar": 16,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "6bcaf2b4ea921b7f24175f580c3c2868527bf97b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c2b5d04_66b30265",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-17T21:45:54Z",
       "side": 1,
       "message": "These should be prefixed as well. Something like pft-theme-col-text\n\nAlso gthe idea that there will be only one\"colour text\" seems optimistic. Depends a lot on where the text is rendered (sidebar vs canvas stuff vs other widgets).\n\nMaybe start with somethign more specific for now and factor in afterwards once we have more things",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 7
+      },
+      "revId": "6bcaf2b4ea921b7f24175f580c3c2868527bf97b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ece9940_6e009cef",
+        "filename": "ui/src/assets/widgets/theme.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-20T10:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c2b5d04_66b30265",
       "range": {
         "startLine": 15,
         "startChar": 1,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72f20598_4f05ea07",
+        "filename": "ui/src/assets/widgets/theme.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-20T10:53:17Z",
+      "side": 1,
+      "message": "I\u0027m struggling to meet all use cases here TBH. None of the widgets thusfar are going to work very well on a dark background for example. For this first step would it be OK just to get them working on the main page (perhaps just the details panel), then tackle different parts of the site later?",
+      "parentUuid": "2516f633_dd4710aa",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "6bcaf2b4ea921b7f24175f580c3c2868527bf97b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5cc6ccdc_1baf69d1",
         "filename": "ui/src/frontend/widgets/button.ts",
         "patchSetId": 3
@@ -129,6 +249,30 @@
       "writtenOn": "2023-02-17T21:45:54Z",
       "side": 1,
       "message": "Isn\u0027t this actually to have default buttons in the UI?",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 48
+      },
+      "revId": "6bcaf2b4ea921b7f24175f580c3c2868527bf97b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa5f6169_aa9d308c",
+        "filename": "ui/src/frontend/widgets/button.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-20T10:53:17Z",
+      "side": 1,
+      "message": "The idea was for the non-default buttons to use the minimal styling. Though, I think \"intent\" might be a better term for this. Unsure.\n\nAs discussed - best thing to do is use a checkbox styled as a button to represent a toggle-able state. Perhaps this could be a different component?\n\nAre you happy to leave this as a TODO, or seeing as this feature is not really that important, I could just remove it?",
+      "parentUuid": "5cc6ccdc_1baf69d1",
       "range": {
         "startLine": 21,
         "startChar": 5,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33defae5_eca58c57",
+        "filename": "ui/src/frontend/widgets/button.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-20T10:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6463d894_8be1f449",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "6bcaf2b4ea921b7f24175f580c3c2868527bf97b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae2ed2ae_4aa6ed1d",
@@ -175,6 +343,24 @@
       "writtenOn": "2023-02-17T21:45:54Z",
       "side": 1,
       "message": "why do we need this? Can we just import components as we need them? VSCode does that automatically while editing code. This is an extra thing to maintian.\n\nAlso what\u0027s going to happen is that we\u0027ll end up with a mixture of import \"widgets\" and \"import widget/button\". AFAIK very few people write import manually.\nMany others (me included) let vscode figure out the imports while writing code.\n\nIf you create 2 paths to get to the same import, I believe vscode will pick a ~random one based on heuristics / LRU",
+      "revId": "6bcaf2b4ea921b7f24175f580c3c2868527bf97b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c90e6e4_d831576f",
+        "filename": "ui/src/frontend/widgets/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-20T10:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae2ed2ae_4aa6ed1d",
       "revId": "6bcaf2b4ea921b7f24175f580c3c2868527bf97b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
