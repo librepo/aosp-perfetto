@@ -35,6 +35,9 @@ namespace stats {
   F(deobfuscate_location_parse_error,   kSingle,  kError,    kTrace,    ""),   \
   F(energy_breakdown_missing_values,    kSingle,  kError,    kAnalysis, ""),   \
   F(energy_descriptor_invalid,          kSingle,  kError,    kAnalysis, ""),   \
+  F(entity_state_descriptor_invalid,    kSingle,  kError,    kAnalysis, ""),   \
+  F(entity_state_residency_invalid,     kSingle,  kError,    kAnalysis, ""),   \
+  F(entity_state_residency_lookup_failed, kSingle,  kError,    kAnalysis, ""), \
   F(energy_uid_breakdown_missing_values,kSingle,  kError,    kAnalysis, ""),   \
   F(frame_timeline_event_parser_errors, kSingle,  kInfo,     kAnalysis, ""),   \
   F(ftrace_bundle_tokenizer_errors,     kSingle,  kError,    kAnalysis, ""),   \
