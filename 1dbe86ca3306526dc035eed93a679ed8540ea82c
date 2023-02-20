@@ -185,6 +185,139 @@
       },
       "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f28ef3_e2c2fef2",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-20T19:13:08Z",
+      "side": 1,
+      "message": "(played a bit more with this).\n\nYes, we definitely should make the support for sorting columns a first-class citizen and something that each callsite of the table can reuse with a very limited amount of boilerplate.",
+      "parentUuid": "a01d351f_04e7d59a",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 0
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35a0881b_d9a82347",
+        "filename": "ui/src/frontend/tables/table_component.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-20T19:13:08Z",
+      "side": 1,
+      "message": "This probably doesn\u0027t belong to the generic table — it seems like a specific property of a slice-related table, so we should move it there.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 41
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdcce3cc_6d6eb1ef",
+        "filename": "ui/src/frontend/tables/table_component.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-20T19:13:08Z",
+      "side": 1,
+      "message": "Is there a lot of value in using \"Component\" in the name - could it be just \"Table\" instead?",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca7c4209_3fdcfc47",
+        "filename": "ui/src/frontend/tables/types.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-20T19:13:08Z",
+      "side": 1,
+      "message": "Could we merge this with table_component? Otherwise both of these files are hard to follow.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93d9ce4f_d2ac2ba8",
+        "filename": "ui/src/frontend/tables/types.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-20T19:13:08Z",
+      "side": 1,
+      "message": "Is it actually being used?",
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3b43cf8_028fb570",
+        "filename": "ui/src/frontend/tables/types.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-20T19:13:08Z",
+      "side": 1,
+      "message": "We should not modify the data destructively (e.g. we should give the user the option to display the data as it was passed to us originally).\n\nLet\u0027s maintain our own sorting overlay on top of this instead.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
