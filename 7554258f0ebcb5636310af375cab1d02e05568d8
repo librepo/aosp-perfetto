@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f7f4aab_0c04aca7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-20T11:31:08Z",
+      "side": 1,
+      "message": "Thanks! Added a bunch of nits inline, but overall LGTM",
+      "revId": "7554258f0ebcb5636310af375cab1d02e05568d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8190eac1_9b4b4d50",
+        "filename": "ui/package-lock.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 2846,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-20T11:31:08Z",
+      "side": 1,
+      "message": "Since you\u0027ve reverted changes to `package.json`, I assume there\u0027s no need to change `package-lock.json`?",
+      "range": {
+        "startLine": 2846,
+        "startChar": 6,
+        "endLine": 2846,
+        "endChar": 23
+      },
+      "revId": "7554258f0ebcb5636310af375cab1d02e05568d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0810e04b_0bac92be",
+        "filename": "ui/src/assets/widgets/button.scss",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-20T11:31:08Z",
+      "side": 1,
+      "message": "Other files use two spaces for padding, can you use the same here to be consistent?\n\nI have used `prettier` to format Sass files in the past, I assume it should do this automatically. Command to run: `npx prettier --write path/to/file.scss` (preferrably we might want to have the style check as a presubmit, but I haven\u0027t had time to look into it)",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 4
+      },
+      "revId": "7554258f0ebcb5636310af375cab1d02e05568d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e0a7b1_480ad7c1",
+        "filename": "ui/src/assets/widgets/button.scss",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-20T11:31:08Z",
+      "side": 1,
+      "message": "Any reason why you\u0027re not using .material-icons class name here?",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 9
+      },
+      "revId": "7554258f0ebcb5636310af375cab1d02e05568d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8693b5_d4029435",
+        "filename": "ui/src/assets/widgets/button.scss",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-20T11:31:08Z",
+      "side": 1,
+      "message": "Nit: trailing spaces",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 4
+      },
+      "revId": "7554258f0ebcb5636310af375cab1d02e05568d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99e1ed0b_bf698eb1",
+        "filename": "ui/src/frontend/classnames.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-20T11:31:08Z",
+      "side": 1,
+      "message": "I think seeing \"false\" here is quite surprising and warrants a comment, something like\n\n\u003e It\u0027s common to want to have a class depending on a boolean flag, in which case we use `flag \u0026\u0026 className` which evaluates to either `false` or a string, which is why `false` is included in definition of `ArgType`",
+      "range": {
+        "startLine": 15,
+        "startChar": 22,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "7554258f0ebcb5636310af375cab1d02e05568d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
