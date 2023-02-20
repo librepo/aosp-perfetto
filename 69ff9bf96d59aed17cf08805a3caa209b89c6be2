@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1027011_467a4771",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-20T21:06:03Z",
+      "side": 1,
+      "message": "nice work! LG form my Side. Alex?",
+      "revId": "69ff9bf96d59aed17cf08805a3caa209b89c6be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -236,6 +236,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e91ec5_f7bf42c6",
+        "filename": "ui/src/assets/widgets/theme.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-20T21:06:03Z",
+      "side": 1,
+      "message": "Ack, let\u0027s start with this and then update/Refactor as needed.",
+      "parentUuid": "72f20598_4f05ea07",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "6bcaf2b4ea921b7f24175f580c3c2868527bf97b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cc6ccdc_1baf69d1",
