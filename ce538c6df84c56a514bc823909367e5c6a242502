@@ -16,6 +16,52 @@
       "message": "LGTM, but I have a few questions about this bump allocator:\n\n* What is this going to be used for? Do we have benchmarks that shows that it\u0027s faster than malloc for that use case?\n* Returning (and forcing the caller to maintain) an alloc id, is not very idiomatic. I do not see the callers, so I don\u0027t know if this is actually a problem, but arena allocators usually return void* and store their needed metadata (AllocId in this case), _before_ the returned void*, so that they can actually access it in Free().",
       "revId": "ce538c6df84c56a514bc823909367e5c6a242502",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae69a345_a76cb9a3",
+        "filename": "src/trace_processor/util/bump_allocator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-20T09:57:51Z",
+      "side": 1,
+      "message": "Can you comment why did you overload those operators? For sorting, I\u0027m guessing.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 72
+      },
+      "revId": "ce538c6df84c56a514bc823909367e5c6a242502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b95829d_f5f35096",
+        "filename": "src/trace_processor/util/bump_allocator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-20T09:57:51Z",
+      "side": 1,
+      "message": "It has to be PastTheEndId or AfterEndId or BehindEndId. PastEndId sounds to me like there is an object called \u0027PastEnd\u0027 and it has it\u0027s Id. The word \u0027Past\u0027 is just too overloaded IMO. Same with other functions using PastEnd in this code.",
+      "range": {
+        "startLine": 141,
+        "startChar": 10,
+        "endLine": 141,
+        "endChar": 19
+      },
+      "revId": "ce538c6df84c56a514bc823909367e5c6a242502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
