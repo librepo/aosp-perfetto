@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "271d8bf3_b8db6e5d",
+        "filename": "protos/perfetto/config/data_source_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-20T20:00:18Z",
+      "side": 1,
+      "message": "\u003e I think the most backwards compatible way of doing this would be to introduce another field `trace_duration_boottime_ms` and make it oneof with `trace_duration_ms`.\n\u003e \n\u003e Existing data sources already have to handle the case where trace_duration_ms \u003d\u003d 0, they will simply not put any watchdog.\n\nTBH not sure I agree with this, because there might be data sources out there that rely on trace_duration_ms \u003d\u003d 0 having a special meaning (trace indefinitely) and a different field could trick them into thinking so.\n\n\u003e \n\u003e But, given that `DataSourceConfig.trace_duration_ms` is not used often and that suspend aware clock is faster than monotonic clock, this should be fine",
+      "parentUuid": "6904c1f5_612fdb22",
+      "range": {
+        "startLine": 74,
+        "startChar": 16,
+        "endLine": 74,
+        "endChar": 49
+      },
+      "revId": "661b4f34268a7a728989958612e59376af04bafe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f461b6e_b53bf7fa",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-20T18:50:41Z",
       "side": 1,
       "message": "Question: why do we call GetNextDelayMs with BOOT time here and with WALL time below? \n\n(This was true also before this CL, so it shouldn\u0027t block it).",
+      "range": {
+        "startLine": 51,
+        "startChar": 37,
+        "endLine": 51,
+        "endChar": 50
+      },
+      "revId": "661b4f34268a7a728989958612e59376af04bafe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae306de4_b7a428ac",
+        "filename": "src/base/periodic_task.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-20T20:00:18Z",
+      "side": 1,
+      "message": "periodic_task.cc supports both CLOCK_MONO and BOOT. The logic is the following:\n\n- if `use_suspend_aware_timer\u003dtrue` -\u003e uses timerfd (which is the only one that allows CLOCK_BOOTTIME)\n\nIf `use_suspend_aware_timer\u003dfalse` uses PostDelayedTask, as it internally uses CLOCK_MONO.\n\nThese are the two paths that you see, and why I factored out that GetNextDelayMs",
+      "parentUuid": "6f461b6e_b53bf7fa",
       "range": {
         "startLine": 51,
         "startChar": 37,
