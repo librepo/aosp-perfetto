@@ -31,9 +31,6 @@ PERFETTO_SDK_EXPORT void PerfettoProducerSystemInit(void);
 // Initializes the global in-process perfetto producer.
 PERFETTO_SDK_EXPORT void PerfettoProducerInProcessInit(void);
 
-// Initializes both the global in-process and system perfetto producer.
-PERFETTO_SDK_EXPORT void PerfettoProducerInProcessAndSystemInit(void);
-
 #ifdef __cplusplus
 }
 #endif

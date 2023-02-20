@@ -29,12 +29,10 @@ struct PerfettoProducerInitArgs {
 
 // Initializes the global perfetto producer.
 static inline void PerfettoProducerInit(struct PerfettoProducerInitArgs args) {
-  if (args.backends & PERFETTO_BACKEND_IN_PROCESS &&
-      args.backends & PERFETTO_BACKEND_SYSTEM) {
-    PerfettoProducerInProcessAndSystemInit();
-  } else if (args.backends & PERFETTO_BACKEND_IN_PROCESS) {
+  if (args.backends & PERFETTO_BACKEND_IN_PROCESS) {
     PerfettoProducerInProcessInit();
-  } else if (args.backends & PERFETTO_BACKEND_SYSTEM) {
+  }
+  if (args.backends & PERFETTO_BACKEND_SYSTEM) {
     PerfettoProducerSystemInit();
   }
 }
