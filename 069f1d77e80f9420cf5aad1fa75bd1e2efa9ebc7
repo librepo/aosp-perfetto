@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "068d72df_4ef49c6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:12:24Z",
+      "side": 1,
+      "message": "Happy for this to go ahead in that case.",
+      "revId": "069f1d77e80f9420cf5aad1fa75bd1e2efa9ebc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
