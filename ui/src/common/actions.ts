@@ -40,10 +40,11 @@ import {
   CallsiteInfo,
   EngineMode,
   FlamegraphStateViewingOption,
+  FtraceEventBlacklistPatch,
   LoadedConfig,
-  LogsPagination,
   NewEngineMode,
   OmniboxState,
+  Pagination,
   PivotTableReduxResult,
   PrimaryTrackSortKey,
   ProfileType,
@@ -823,8 +824,30 @@ export const StateActions = {
     state.currentSelection = null;
   },
 
-  updateLogsPagination(state: StateDraft, args: LogsPagination): void {
+  updateLogsPagination(state: StateDraft, args: Pagination): void {
     state.logsPagination = args;
+  },
+
+  updateFtracePagination(state: StateDraft, args: Pagination): void {
+    state.ftracePagination = args;
+  },
+
+  updateFtraceBlacklist(state: StateDraft, {diffs}: FtraceEventBlacklistPatch) {
+    for (const {name, append} of diffs) {
+      if (append) {
+        state.ftraceEventBlacklist.add(name);
+      } else {
+        state.ftraceEventBlacklist.delete(name);
+      }
+    }
+  },
+
+  updateFtracePanelState(state: StateDraft, {open}: {open: boolean}) {
+    state.ftraceBlacklistPanelState.open = open;
+  },
+
+  updateFtracePanelSearch(state: StateDraft, {search}: {search: string}) {
+    state.ftraceBlacklistPanelState.search = search;
   },
 
   startRecording(state: StateDraft, _: {}): void {
@@ -1006,8 +1029,8 @@ export const StateActions = {
     state.searchIndex = args.index;
   },
 
-  setHoveredLogsTimestamp(state: StateDraft, args: {ts: number}) {
-    state.hoveredLogsTimestamp = args.ts;
+  setHoverCursorTimestamp(state: StateDraft, args: {ts: number}) {
+    state.hoverCursorTimestamp = args.ts;
   },
 
   setHoveredNoteTimestamp(state: StateDraft, args: {ts: number}) {

@@ -1,0 +1,19 @@
+@import "theme";
+
+.pf-empty-state {
+  display: inline-flex;
+  flex-direction: column;
+  margin: 10px;
+  user-select: none;
+
+  & > i {
+    margin: auto;
+    font-size: 84px;
+    color: $pf-minimal-foreground;
+  }
+
+  .detail {
+    margin: auto;
+    color: $pf-minimal-foreground;
+  }
+}

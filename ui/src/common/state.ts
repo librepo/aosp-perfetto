@@ -98,7 +98,8 @@ export const MAX_TIME = 180;
 // 26: Add tags for filtering Android log entries.
 // 27. Add a text entry for filtering Android log entries.
 // 28. Add a boolean indicating if non matching log entries are hidden.
-export const STATE_VERSION = 28;
+// 29. Add ftrace state.
+export const STATE_VERSION = 29;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -370,9 +371,18 @@ export type Selection =
      AreaSelection|PerfSamplesSelection|LogSelection)&{trackId?: string};
 export type SelectionKind = Selection['kind'];  // 'THREAD_STATE' | 'SLICE' ...
 
-export interface LogsPagination {
+export interface Pagination {
   offset: number;
   count: number;
+}
+
+export interface FtraceEventBlacklistDiff {
+  name: string;
+  append: boolean;
+}
+
+export interface FtraceEventBlacklistPatch {
+  diffs: FtraceEventBlacklistDiff[];
 }
 
 export interface RecordingTarget {
@@ -522,7 +532,10 @@ export interface State {
   status: Status;
   currentSelection: Selection|null;
   currentFlamegraphState: FlamegraphState|null;
-  logsPagination: LogsPagination;
+  logsPagination: Pagination;
+  ftracePagination: Pagination;
+  ftraceEventBlacklist: Set<string>;
+  ftraceBlacklistPanelState: {open: boolean, search: string};
   traceConversionInProgress: boolean;
   visualisedArgs: string[];
 
@@ -543,7 +556,7 @@ export interface State {
   // Hovered and focused events
   hoveredUtid: number;
   hoveredPid: number;
-  hoveredLogsTimestamp: number;
+  hoverCursorTimestamp: number;
   hoveredNoteTimestamp: number;
   highlightedSliceId: number;
   focusedFlowIdLeft: number;

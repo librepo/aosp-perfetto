@@ -242,6 +242,12 @@ export class PanAndZoomHandler {
   }
 
   private onKeyDown(e: KeyboardEvent) {
+    if (e.target instanceof HTMLInputElement) {
+      if ((e.target as HTMLInputElement).type == 'text') {
+        return;
+      }
+    }
+
     this.updateShift(e.shiftKey);
 
     // Handle key events that are not pan or zoom.
