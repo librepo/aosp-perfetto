@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3f7692c_de391841",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-21T14:25:05Z",
+      "side": 1,
+      "message": "nit: imagine",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "a12b6ad4b1bd3a560c77842f049fb755a95731c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c09e67a_c7de745a",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-21T14:25:05Z",
+      "side": 1,
+      "message": "Can we specify these by exclusion? e.g. \"All parameters except for \u003c\u003e can only be set the first time...\"",
+      "range": {
+        "startLine": 173,
+        "startChar": 41,
+        "endLine": 173,
+        "endChar": 71
+      },
+      "revId": "a12b6ad4b1bd3a560c77842f049fb755a95731c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c13cce74_333e127c",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-21T14:25:05Z",
+      "side": 1,
+      "message": "WDYT about adding a CHECK/DCHECK here that no backends are currently registered?\n\n(would guard against accidental double-init of the muxer)",
+      "revId": "a12b6ad4b1bd3a560c77842f049fb755a95731c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4c7c51_9a9d6b3d",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-21T14:25:05Z",
+      "side": 1,
+      "message": "Let\u0027s update the docs on this arg to mention that we may still create the consumer backend if NewTrace() specifying the system backend is called after init.",
+      "range": {
+        "startLine": 954,
+        "startChar": 13,
+        "endLine": 954,
+        "endChar": 35
+      },
+      "revId": "a12b6ad4b1bd3a560c77842f049fb755a95731c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f45bebab_88878560",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2142,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-21T14:25:05Z",
+      "side": 1,
+      "message": "IIRC, if you don\u0027t specify a requested_backend_type in NewTrace(), this code was previously prioritizing backends in the order they were initialized in Initialize() -- i.e. system \u003e in-process \u003e custom, I presume.\n\nWith the change in ordering in consumer_backends_, this will change and be a bit less deterministic. Can/should we keep the previous prioritization here somehow?\n\n(Same for CreateStartupTracingSession below)",
+      "revId": "a12b6ad4b1bd3a560c77842f049fb755a95731c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
