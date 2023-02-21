@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b56e2f_1e55b3a0",
+        "filename": "src/trace_processor/importers/proto/android_probes_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-21T14:27:10Z",
+      "side": 1,
+      "message": "Bitwise operations on signed integers are implementation defined (or maybe undefined behavior) in C++ until 20, I believe.\n\nSee (internal only, sorry): go/totw/91\n\nHere\u0027s how I would do it:\n\n```\nuint64_t EntityStateKey(int32_t entity_id, int32_t state_id) {\n  return (static_cast\u003cuint64_t\u003e(entity_id) \u003c\u003c 32) | static_cast\u003cuint32_t\u003e(state_id);\n}\n```\n\nThe map key needs to be uint64_t instead of int64_t as well.",
+      "range": {
+        "startLine": 149,
+        "startChar": 32,
+        "endLine": 149,
+        "endChar": 33
+      },
+      "revId": "4265c61edf5df0e59585ca97d53a2c1f51e54ba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
