@@ -393,6 +393,54 @@
   }
 }
 
+.perfetto-link {
+  cursor: pointer;
+  border-bottom: 1px dashed;
+}
+
+.tab-header {
+  display: block;
+  align-content: middle;
+  background-color: hsl(213, 22%, 82%);
+  color: hsl(213, 22%, 20%);
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  padding: 4px 10px;
+  vertical-align: middle;
+  border-color: hsl(213, 22%, 75%);
+  border-style: solid;
+  border-width: 1px 0;
+  margin-bottom: 5px;
+
+  .subtitle {
+    font-size: 13px;
+    color: hsl(213, 22%, 40%);
+    margin-left: 10px;
+    text-overflow: ellipsis;
+  }
+
+  .buttons {
+    float: right;
+
+    button {
+			background: #262f3c;
+			color: white;
+			border-radius: 10px;
+			font-size: 10px;
+			height: 18px;
+			line-height: 18px;
+			min-width: 7em;
+			margin: auto 0 auto 1rem;
+			padding: 0px;
+    }
+  }
+
+  span.spacer {
+    flex-grow: 1;
+  }
+}
+
 .log-panel {
   width: 100%;
   height: 100%;
