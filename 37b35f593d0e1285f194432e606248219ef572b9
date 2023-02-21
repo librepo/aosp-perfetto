@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "674f7fc2_69cc4caa",
+        "filename": "src/trace_processor/sorter/trace_sorter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:39:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "116ccbe3_c717bb38",
+      "range": {
+        "startLine": 224,
+        "startChar": 21,
+        "endLine": 224,
+        "endChar": 58
+      },
+      "revId": "37b35f593d0e1285f194432e606248219ef572b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48c0ee86_5b88347a",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-02-20T09:50:54Z",
       "side": 1,
       "message": "It\u0027s no longer desc",
+      "range": {
+        "startLine": 233,
+        "startChar": 50,
+        "endLine": 233,
+        "endChar": 54
+      },
+      "revId": "37b35f593d0e1285f194432e606248219ef572b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "064bb8c1_8c014ddd",
+        "filename": "src/trace_processor/sorter/trace_sorter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:39:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48c0ee86_5b88347a",
       "range": {
         "startLine": 233,
         "startChar": 50,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ba8563_f56460d8",
+        "filename": "src/trace_processor/sorter/trace_sorter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:39:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99f3e436_112672b2",
+      "range": {
+        "startLine": 238,
+        "startChar": 17,
+        "endLine": 238,
+        "endChar": 61
+      },
+      "revId": "37b35f593d0e1285f194432e606248219ef572b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37062437_43df6baa",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-02-20T09:50:54Z",
       "side": 1,
       "message": "Why can\u0027t you create an object and then emplace it?",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 47
+      },
+      "revId": "37b35f593d0e1285f194432e606248219ef572b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f7e29a8_00e006ad",
+        "filename": "src/trace_processor/sorter/trace_sorter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:39:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37062437_43df6baa",
       "range": {
         "startLine": 252,
         "startChar": 0,
