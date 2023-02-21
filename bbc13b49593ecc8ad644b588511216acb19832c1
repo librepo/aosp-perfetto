@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b384ed_d79c4d0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-21T19:42:45Z",
+      "side": 1,
+      "message": "Thanks! I left a few comments inline, but two major ones are:\na) let\u0027s move the sorting into Table and make it generic\nb) let\u0027s add SliceTable component.\n\nIn the meantime, I think that the core bits of the table component look good so let\u0027s split them off and land them ASAP (I have quite a few use cases where I want to start using the core table) — sorting support and SliceTable can come as separate patches.",
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a3f1157_a4efd995",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-21T19:42:45Z",
+      "side": 1,
+      "message": "Almost all functionality in this file is really about a \"SliceTable\" rather than \"favourite slices\" per se. Given that we\u0027d want to display a list of slices in a lot of places, let\u0027s add an explicit SliceTable component. \n\nA sketch of the potential API here:\n\n```\nclass SliceTableState extends TableState {\n  argNames: string[]; \n  // probably cached state?\n}\n\nclass SliceTableAttrs {\n  sliceIds: number[]; // In the future, also view or a set of filters.\n  engine: EngineProxy;\n  state: SliceTableState;\n}\n\nclass SliceTable implements m.ClassComponent\u003cSliceTableAttrs\u003e {\n}\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "250ffe41_cb621e01",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-21T19:42:45Z",
+      "side": 1,
+      "message": "Why do we need this wrapper? I\u0027d have thought that calling `this.modalHolder.update()` from `viewTab` should be enough?",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5330ccb_96f0a660",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-21T19:42:45Z",
+      "side": 1,
+      "message": "Let\u0027s avoid explicit state version management wherever possible as it adds a lot of complexity, makes everything much harder to reason about and is bound to give us a lot of headaches.\n\nInstead, let\u0027s just pass the necessary parameters (e.g. a list of slice ids) to the BottomTab / component and make them constant for a given BottomTab / component.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 39
+      },
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f99dae_44db7395",
+        "filename": "ui/src/frontend/tables/table_component.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-21T19:42:45Z",
+      "side": 1,
+      "message": "Should it be just table.ts for now?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a904064b_88039f6b",
+        "filename": "ui/src/frontend/tables/table_component.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-21T19:42:45Z",
+      "side": 1,
+      "message": "That\u0027s probably too specific for the generic table: won\u0027t \"name\" be enough?\n\n(if not, we\u0027d be probably better off introducing something like per-column \"key\").",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d262ec_eb986d9f",
+        "filename": "ui/src/frontend/tables/table_component.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-21T19:42:45Z",
+      "side": 1,
+      "message": "I would separate the \"fundamental\" data (e.g. sorting info) and the \"derived\" data (e.g. the actual permutation) order — the fundamental data should be in the component\u0027s attribute (e.g. TableData / TableState), while we should store the derived data inside the Table component.\n\nExposing both complicates API as we\u0027d have to think about consistency.\n\nP. S. Thinking more about this (in context of the SliceTableState above, where we would probably want to save the slice data).\n\nWe probably can achieve the same by using private / public methods and making a bunch of things readonly:\n- Make all of the data private.\n- Add an explicit API to set / update \"fundamental\" data.\n- Add a readonly-API to read the \"derived\" data.\n\nFor the \"updating data\" bit, we could add an explicit method to this class (e.g. create new TableData/TableState with the same fundamental settings, but with this data).",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52114294_e7c925d0",
+        "filename": "ui/src/frontend/tables/table_component.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-21T19:42:45Z",
+      "side": 1,
+      "message": "I wonder if it makes sense to separate `data` from `state` here, e.g.\n\n```\ninterface TableAttrs {\n data: T[];\n state: TableState;\n}\n```.\n\nI have two main considerations here:\na) how it would work with SliceTable, which will have its own state (i.e. arguments that would be displayed).\nb) Potentially sharing state (both between different components within a single UI instance e.g. when opening a new tab) and using the share-trace-via-link option.\n\nIt seems that allowing us to update the underlying data (e.g. by applying additional filters), but retaining the state would be quite helpful.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

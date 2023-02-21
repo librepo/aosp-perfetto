@@ -309,6 +309,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d6d5d02_70385b64",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-21T19:42:45Z",
+      "side": 1,
+      "message": "The key question for this is \"what information do we need to have to sort a column\"? The default answer is \"a some sort of the sort key\".\n\nSo I think by just adding `sortKey: (row: T) \u003d\u003e any` to the generic table component, storing the necessary data in TableState (which we do already) and generating the buttons inside `Table.view` we\u0027ll be there.",
+      "parentUuid": "75b0ff4e_3bd28255",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 0
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35a0881b_d9a82347",
         "filename": "ui/src/frontend/tables/table_component.ts",
         "patchSetId": 3
