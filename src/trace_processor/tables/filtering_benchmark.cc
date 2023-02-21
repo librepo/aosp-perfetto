@@ -18,16 +18,21 @@
 #include "perfetto/ext/base/string_utils.h"
 #include "src/base/test/utils.h"
 
-#include "src/trace_processor/storage/trace_storage.h"
-
 #include <benchmark/benchmark.h>
+#include "src/trace_processor/tables/filtering_v2.cc"
+#include "src/trace_processor/tables/slice_tables.h"
 
 namespace {
 
 using namespace perfetto;
+using perfetto::trace_processor::Column;
+using perfetto::trace_processor::Constraint;
 using perfetto::trace_processor::StringPool;
 using perfetto::trace_processor::tables::SliceTable;
 using perfetto::trace_processor::tables::ThreadTrackTable;
+using trace_processor::FilterOp;
+using trace_processor::RowMap;
+using trace_processor::SqlValue;
 
 std::vector<std::string> SplitCSVLine(const std::string& line) {
   std::vector<std::string> output;
@@ -76,7 +81,7 @@ std::vector<SliceTable::Row> LoadRowsFromCSV() {
 }
 
 struct SizedTable {
-  explicit SizedTable(int64_t size) : table_(SliceTable(&pool_, nullptr)) {
+  explicit SizedTable(int64_t size) : table_{&pool_, nullptr} {
     auto rows = LoadRowsFromCSV();
     PERFETTO_CHECK(size < static_cast<int64_t>(rows.size()));
     for (uint32_t i = 0; i < size; ++i) {
@@ -87,20 +92,48 @@ struct SizedTable {
   SliceTable table_;
 };
 
+RowMap FilterV1(SliceTable& table, Constraint c, uint32_t size) {
+  RowMap rm(0, size);
+  table.GetColumn(c.col_idx).FilterInto(c.op, c.value, &rm);
+  return rm;
+}
+
+RowMap FilterV2(SliceTable& table, Constraint c, uint32_t size) {
+  RowMap rm(0, size);
+  perfetto::trace_processor::filter_v2::Filter_v2(table.GetColumn(c.col_idx),
+                                                  c.op, c.value, rm);
+  return rm;
+}
+
 template <class... Args>
 static void BM_FilterGEMedianTs(benchmark::State& state, Args&&... args) {
   auto args_tuple = std::make_tuple(std::move(args)...);
-  SizedTable table(std::get<0>(args_tuple));
+  uint32_t size = static_cast<uint32_t>(std::get<0>(args_tuple));
+  bool v2 = std::get<1>(args_tuple);
+  SizedTable table(size);
 
-  auto timestamps = table.table_.ts().ToVectorForTesting();
-  auto median_ts = timestamps[timestamps.size() / 2];
-  for (auto _ : state) {
-    benchmark::DoNotOptimize(
-        table.table_.Filter({table.table_.ts().ge(median_ts)}));
+  auto durs = table.table_.dur().ToVectorForTesting();
+  auto median_dur = durs[durs.size() / 2];
+  Constraint c(table.table_.dur().eq(median_dur));
+
+  if (v2) {
+    for (auto _ : state) {
+      benchmark::DoNotOptimize(FilterV2(table.table_, c, size));
+    }
+  } else {
+    for (auto _ : state) {
+      benchmark::DoNotOptimize(FilterV1(table.table_, c, size));
+    }
   }
 }
 
-BENCHMARK_CAPTURE(BM_FilterGEMedianTs, small, 10);
-BENCHMARK_CAPTURE(BM_FilterGEMedianTs, medium, 1000);
-BENCHMARK_CAPTURE(BM_FilterGEMedianTs, big, 20000);
+BENCHMARK_CAPTURE(BM_FilterGEMedianTs, v1 - Small, 10, /*v2=*/false);
+BENCHMARK_CAPTURE(BM_FilterGEMedianTs, v2 - Small, 10, /*v2=*/true);
+
+BENCHMARK_CAPTURE(BM_FilterGEMedianTs, v1 - Med, 1000, /*v2=*/false);
+BENCHMARK_CAPTURE(BM_FilterGEMedianTs, v2 - Med, 1000, /*v2=*/true);
+
+BENCHMARK_CAPTURE(BM_FilterGEMedianTs, v1 - Big, 10000, /*v2=*/false);
+BENCHMARK_CAPTURE(BM_FilterGEMedianTs, v2 - Big, 10000, /*v2=*/true);
+
 }  // namespace

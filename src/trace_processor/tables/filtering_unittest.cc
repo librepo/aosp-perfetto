@@ -1,0 +1,70 @@
+/*
+ * Copyright (C) 2019 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "src/trace_processor/tables/filtering_v2.h"
+#include "src/trace_processor/tables/macros.h"
+
+#include "test/gtest_and_gmock.h"
+
+namespace perfetto {
+namespace trace_processor {
+namespace {
+
+// @param arg_set_id {@joinable args.arg_set_id}
+#define PERFETTO_TP_TEST_TABLE_DEF(NAME, PARENT, C) \
+  NAME(TestTable, "table")                          \
+  PARENT(PERFETTO_TP_ROOT_TABLE_PARENT_DEF, C)      \
+  C(int64_t, nums)
+PERFETTO_TP_TABLE(PERFETTO_TP_TEST_TABLE_DEF);
+
+TestTable::~TestTable() = default;
+
+template <typename T>
+std::vector<T> RandVector(uint32_t size, T range) {
+  std::vector<T> x;
+  for (size_t i = 0; i < size; i++) {
+    T val = static_cast<T>(rand()) % range;
+    x.push_back(val);
+  }
+  return x;
+}
+
+class ColumnFilteringUnittests : public ::testing::Test {
+ protected:
+  StringPool pool_;
+  TestTable table{&pool_, nullptr};
+};
+
+TEST_F(ColumnFilteringUnittests, VerifyFiltering) {
+  uint32_t size = 200;
+  std::vector<int64_t> val_vect = RandVector<int64_t>(size, 10);
+  for (size_t i = 0; i < size; i++) {
+    table.Insert(TestTable::Row(val_vect[i]));
+  }
+  RowMap row_map_v1(0, size);
+  RowMap row_map_v2(0, size);
+  Constraint c(table.nums().eq(val_vect[2]));
+
+  table.GetColumn(c.col_idx).FilterInto(c.op, c.value, &row_map_v1);
+  perfetto::trace_processor::filter_v2::Filter_v2(table.GetColumn(c.col_idx),
+                                                  c.op, c.value, row_map_v2);
+  ASSERT_NE(row_map_v2.size(), size);
+  ASSERT_EQ(row_map_v1.size(), row_map_v2.size());
+}
+
+}  // namespace
+}  // namespace trace_processor
+}  // namespace perfetto
