@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b0da2ea_5398ae1e",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4570,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-02-21T16:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48cacf11_3f5bb445",
+      "revId": "f183f030052273b73ce50efdc81861af3bdcb32e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ec091cf_1222cd8d",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-02-21T13:44:09Z",
       "side": 1,
       "message": "actually can we also check that the snapshot has the same timestamp as the subsequent event, when the event isn\u0027t using the absolute clock?",
+      "revId": "f183f030052273b73ce50efdc81861af3bdcb32e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8df97a_13c84b76",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4596,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-02-21T16:31:44Z",
+      "side": 1,
+      "message": "Not sure I understand this. If the event uses incremental clock, then right after the clock snapshot its timestamp should be 0. Is this what you want to check?",
+      "parentUuid": "4ec091cf_1222cd8d",
       "revId": "f183f030052273b73ce50efdc81861af3bdcb32e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
