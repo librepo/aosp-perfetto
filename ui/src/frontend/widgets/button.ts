@@ -64,6 +64,7 @@ export class Button implements m.ClassComponent<ButtonAttrs> {
 
     const classes = classNames(
         'pf-button',
+        'pf-control',
         active && 'pf-active',
         compact && 'pf-compact',
         minimal && 'pf-minimal',

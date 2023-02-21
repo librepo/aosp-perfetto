@@ -1,0 +1,24 @@
+@import "theme";
+
+.pf-input {
+  font-family: $pf-font;
+  font-size: 16px;
+  padding: 2px 5px;
+  border: none;
+  border-bottom: solid 1px $pf-minimal-foreground;
+  background: none;
+  transition: border $pf-anim-timing, box-shadow $pf-anim-timing,
+    background $pf-anim-timing;
+  border-radius: $pf-border-radius $pf-border-radius 0 0;
+
+  &:hover {
+    background: $pf-minimal-background-hover;
+  }
+
+  &:focus {
+    outline: none;
+    background: $pf-minimal-background-hover;
+    border-bottom: solid 1px $pf-primary-background;
+    box-shadow: 0 1px 0 $pf-primary-background;
+  }
+}
