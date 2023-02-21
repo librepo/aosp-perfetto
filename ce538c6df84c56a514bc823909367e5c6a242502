@@ -22,6 +22,30 @@
       },
       "revId": "ce538c6df84c56a514bc823909367e5c6a242502",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02b463cb_67980ae3",
+        "filename": "include/perfetto/trace_processor/trace_blob_view.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:35:12Z",
+      "side": 0,
+      "message": "I already commented previously. TLDR: we are never going to fix this so it\u0027s not worth keeping the TODO.",
+      "parentUuid": "2fc2c319_27fd8479",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 56
+      },
+      "revId": "ce538c6df84c56a514bc823909367e5c6a242502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c680b7ca_20458f9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:35:12Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ae3235a_b107ef90",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-02-20T11:00:09Z",
       "side": 1,
       "message": "You can remove the bracket",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 7
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10aeec77_b8f80254",
+        "filename": "src/trace_processor/importers/common/parser_types.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ae3235a_b107ef90",
       "range": {
         "startLine": 62,
         "startChar": 0,
@@ -64,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd75247f_728c3752",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61615301_e7c7d4e4",
+      "range": {
+        "startLine": 181,
+        "startChar": 18,
+        "endLine": 181,
+        "endChar": 22
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51616c2e_58d89ee5",
@@ -77,6 +142,30 @@
       "writtenOn": "2023-02-20T11:00:09Z",
       "side": 1,
       "message": "NIT: remove",
+      "range": {
+        "startLine": 189,
+        "startChar": 57,
+        "endLine": 189,
+        "endChar": 63
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96e554fd_61c67827",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51616c2e_58d89ee5",
       "range": {
         "startLine": 189,
         "startChar": 57,
@@ -110,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c4fad3_dff2fa11",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2de5cb09_1f40d683",
+      "range": {
+        "startLine": 213,
+        "startChar": 63,
+        "endLine": 213,
+        "endChar": 75
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dadf137_5bb9b240",
@@ -123,6 +236,30 @@
       "writtenOn": "2023-02-20T11:00:09Z",
       "side": 1,
       "message": "should we \u0027get\u0027 in loop?",
+      "range": {
+        "startLine": 218,
+        "startChar": 23,
+        "endLine": 218,
+        "endChar": 32
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a074030_bd40c4f6",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:35:12Z",
+      "side": 1,
+      "message": "Get is free. it\u0027s just an field lookup - the compiler will 100% see through it.",
+      "parentUuid": "7dadf137_5bb9b240",
       "range": {
         "startLine": 218,
         "startChar": 23,
@@ -156,6 +293,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7e757ce_8d3b9f7e",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "596f7c2d_4d8f4098",
+      "range": {
+        "startLine": 219,
+        "startChar": 48,
+        "endLine": 220,
+        "endChar": 18
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93b5102c_d37b0fce",
@@ -169,6 +330,30 @@
       "writtenOn": "2023-02-20T11:00:09Z",
       "side": 1,
       "message": "why not void and optional higher?",
+      "range": {
+        "startLine": 236,
+        "startChar": 9,
+        "endLine": 236,
+        "endChar": 11
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b164e69_d1d9c898",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:35:12Z",
+      "side": 1,
+      "message": "Sure that would work but this just makes the code above much nicer IMO.",
+      "parentUuid": "93b5102c_d37b0fce",
       "range": {
         "startLine": 236,
         "startChar": 9,
@@ -202,6 +387,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "855ac3bf_1692afb2",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeede95a_50f4650e",
+      "range": {
+        "startLine": 251,
+        "startChar": 9,
+        "endLine": 251,
+        "endChar": 19
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86be089b_b584c7f3",
@@ -215,6 +424,30 @@
       "writtenOn": "2023-02-20T11:00:09Z",
       "side": 1,
       "message": "Could you please elaborate, or tell me I\u0027m wrong? I think that Id jest to be an identifier of sth. Id of a row, or Id of an object, or Id of an allocation. In here it is just id.",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 56
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c32e3462_88e82274",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:35:12Z",
+      "side": 1,
+      "message": "In this case it\u0027s idenitifying a token in this buffer. Not sure what else you would call this?",
+      "parentUuid": "86be089b_b584c7f3",
       "range": {
         "startLine": 48,
         "startChar": 6,
@@ -248,6 +481,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74988e85_dcff9662",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:35:12Z",
+      "side": 1,
+      "message": "It still does 😊",
+      "parentUuid": "a0f58779_ba12f150",
+      "range": {
+        "startLine": 54,
+        "startChar": 20,
+        "endLine": 54,
+        "endChar": 41
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "114a385d_3dd27250",
@@ -261,6 +518,30 @@
       "writtenOn": "2023-02-20T11:00:09Z",
       "side": 1,
       "message": "Isn\u0027t it more allocation id than allocator it? There is only one allocator, BumpAllocator.",
+      "range": {
+        "startLine": 58,
+        "startChar": 11,
+        "endLine": 58,
+        "endChar": 20
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a39275d_52534288",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "114a385d_3dd27250",
       "range": {
         "startLine": 58,
         "startChar": 11,
@@ -294,6 +575,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa2a01d_358341d2",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:35:12Z",
+      "side": 1,
+      "message": "The size of this field must match TraceSorter::Timestamped descriptor. The static_assert is in the followup CL. Added a comment.",
+      "parentUuid": "cdd52753_27bec1a3",
+      "range": {
+        "startLine": 64,
+        "startChar": 27,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16fe765a_c3b61521",
@@ -307,6 +612,30 @@
       "writtenOn": "2023-02-20T11:00:09Z",
       "side": 1,
       "message": "Could you elaborate why Appending TracePacketData is exactly the same as appending TrackEventData from TracePacketData? I think there should be some comments about behaviour of append in here.\n\nIsn\u0027t that adding quite a bit of additional computation? Checking empty optionals and 0 additional counter values.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 3
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd922d23_28818669",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:35:12Z",
+      "side": 1,
+      "message": "\u003e Could you elaborate why Appending TracePacketData is exactly the same as appending TrackEventData from TracePacketData? I think there should be some comments about behaviour of append in here.\n\nAdd a comment.\n\n\u003e Isn\u0027t that adding quite a bit of additional computation? Checking empty optionals and 0 additional counter values.\n\nA branch never taken is essentially free (something you will learn as you work on TP performance 😊)",
+      "parentUuid": "16fe765a_c3b61521",
       "range": {
         "startLine": 81,
         "startChar": 0,
@@ -340,6 +669,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "808b819f_03b3e83a",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:35:12Z",
+      "side": 1,
+      "message": "This should be best-effort and implementation defined IMO. Added a comment.",
+      "parentUuid": "0804072f_26aa445c",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 15
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cadc3819_346acafd",
@@ -363,6 +716,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f985872b_60d0317b",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cadc3819_346acafd",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 61
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a581fd79_50ef20bf",
@@ -376,6 +753,30 @@
       "writtenOn": "2023-02-20T11:00:09Z",
       "side": 1,
       "message": "I don\u0027t understand this name. Could you refactor it to sth more readable?",
+      "range": {
+        "startLine": 127,
+        "startChar": 25,
+        "endLine": 127,
+        "endChar": 47
+      },
+      "revId": "ac33783a197a33f8d17b60931d94441aae919bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99152340_2aef3cec",
+        "filename": "src/trace_processor/sorter/trace_token_buffer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-02-21T05:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a581fd79_50ef20bf",
       "range": {
         "startLine": 127,
         "startChar": 25,
