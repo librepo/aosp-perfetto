@@ -88,6 +88,12 @@ namespace {
 using protozero::ConstBytes;
 using protozero::ProtoDecoder;
 
+bool IsHypEvent(uint16_t event_id) {
+  using protos::pbzero::FtraceEvent;
+  return event_id == FtraceEvent::kHypEnterFieldNumber ||
+         event_id == FtraceEvent::kHypExitFieldNumber;
+}
+
 struct FtraceEventAndFieldId {
   uint32_t event_id;
   uint32_t field_id;
@@ -305,7 +311,8 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
           context_->storage->InternString("cma_nr_migrate_fail")),
       cma_nr_test_fail_id_(context_->storage->InternString("cma_nr_test_fail")),
       syscall_ret_id_(context->storage->InternString("ret")),
-      syscall_args_id_(context->storage->InternString("args")) {
+      syscall_args_id_(context->storage->InternString("args")),
+      hyp_id_(context->storage->InternString("hyp")) {
   // Build the lookup table for the strings inside ftrace events (e.g. the
   // name of ftrace event fields and the names of their args).
   for (size_t i = 0; i < GetDescriptorsSize(); i++) {
@@ -547,10 +554,11 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
   PacketSequenceStateGeneration* seq_state = data.sequence_state.get();
   ProtoDecoder decoder(event.data(), event.length());
   uint64_t raw_pid = 0;
+  bool no_pid = false;
   if (auto pid_field = decoder.FindField(FtraceEvent::kPidFieldNumber)) {
     raw_pid = pid_field.as_uint64();
   } else {
-    return util::ErrStatus("Pid field not found in ftrace packet");
+    no_pid = true;
   }
   uint32_t pid = static_cast<uint32_t>(raw_pid);
 
@@ -560,6 +568,9 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
     if (is_metadata_field)
       continue;
 
+    if (no_pid && !IsHypEvent(fld.id())) {
+      return util::ErrStatus("Pid field not found in ftrace packet");
+    }
     ConstBytes fld_bytes = fld.as_bytes();
     if (fld.id() == FtraceEvent::kGenericFieldNumber) {
       ParseGenericFtrace(ts, cpu, pid, fld_bytes);
@@ -999,7 +1010,12 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         mali_gpu_event_tracker_.ParseMaliGpuEvent(ts, fld.id(), pid);
         break;
       }
-
+      case FtraceEvent::kHypEnterFieldNumber:
+        ParseHypEnter(cpu, ts);
+        break;
+      case FtraceEvent::kHypExitFieldNumber:
+        ParseHypExit(cpu, ts);
+        break;
       default:
         break;
     }
@@ -2946,6 +2962,30 @@ void FtraceParser::ParseFuncgraphExit(
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
   TrackId track = context_->track_tracker->InternThreadTrack(utid);
   context_->slice_tracker->End(timestamp, track, kNullStringId, name_id);
+}
+
+void FtraceParser::ParseHypEnter(uint32_t cpu, int64_t timestamp) {
+  base::StackString<255> track_name("Hyp Cpu %d", cpu);
+  StringId track_name_id =
+      context_->storage->InternString(track_name.string_view());
+
+  base::StackString<255> slice_name("Hyp CPU (%d)", cpu);
+  StringId slice_name_id =
+      context_->storage->InternString(slice_name.string_view());
+  TrackId track = context_->track_tracker->InternCpuTrack(track_name_id, cpu);
+  context_->slice_tracker->Begin(timestamp, track, hyp_id_, slice_name_id);
+}
+
+void FtraceParser::ParseHypExit(uint32_t cpu, int64_t timestamp) {
+  base::StackString<255> track_name("Hyp Cpu %d", cpu);
+  StringId track_name_id =
+      context_->storage->InternString(track_name.string_view());
+
+  base::StackString<255> slice_name("Hyp CPU (%d)", cpu);
+  StringId slice_name_id =
+      context_->storage->InternString(slice_name.string_view());
+  TrackId track = context_->track_tracker->InternCpuTrack(track_name_id, cpu);
+  context_->slice_tracker->End(timestamp, track, hyp_id_, slice_name_id);
 }
 
 StringId FtraceParser::InternedKernelSymbolOrFallback(

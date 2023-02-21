@@ -49,7 +49,7 @@ class SyscallTable {
 
   // Returns the syscall table based on the current machine's architecture. Only
   // works on Linux based systems.
-  static SyscallTable FromCurrentArch();
+  static SyscallTable& FromCurrentArch();
 
   // Returns the syscall id for the syscall with the given name. If the syscall
   // is not found, returns nullopt.
