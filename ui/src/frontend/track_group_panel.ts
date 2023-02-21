@@ -227,44 +227,29 @@ export class TrackGroupPanel extends Panel<Attrs> {
 
     this.highlightIfTrackSelected(ctx, size);
 
+    const drawLine = (timestamp: number, color: string) =>
+        drawVerticalLineAtTime(
+            ctx, localState.timeScale, timestamp, size.height, color);
+
     const localState = globals.frontendLocalState;
-    // Draw vertical line when hovering on the notes panel.
-    if (globals.state.hoveredNoteTimestamp !== -1) {
-      drawVerticalLineAtTime(
-          ctx,
-          localState.timeScale,
-          globals.state.hoveredNoteTimestamp,
-          size.height,
-          `#aaa`);
-    }
-    if (globals.state.hoveredLogsTimestamp !== -1) {
-      drawVerticalLineAtTime(
-          ctx,
-          localState.timeScale,
-          globals.state.hoveredLogsTimestamp,
-          size.height,
-          `#344596`);
+    // Draw vertical line when hovering over an object associated with a
+    // timestamp.
+    if (globals.hover !== undefined) {
+      drawLine(globals.hover.timestamp, '#344596');
+      if (globals.hover.duration !== undefined) {
+        drawLine(globals.hover.timestamp + globals.hover.duration, '#344596');
+      }
     }
     if (globals.state.currentSelection !== null) {
       if (globals.state.currentSelection.kind === 'NOTE') {
         const note = globals.state.notes[globals.state.currentSelection.id];
         if (note.noteType === 'DEFAULT') {
-          drawVerticalLineAtTime(
-              ctx,
-              localState.timeScale,
-              note.timestamp,
-              size.height,
-              note.color);
+          drawLine(note.timestamp, note.color);
         }
       }
       if (globals.state.currentSelection.kind === 'SLICE' &&
           globals.sliceDetails.wakeupTs !== undefined) {
-        drawVerticalLineAtTime(
-            ctx,
-            localState.timeScale,
-            globals.sliceDetails.wakeupTs,
-            size.height,
-            `black`);
+        drawLine(globals.sliceDetails.wakeupTs, 'black');
       }
     }
     // All marked areas should have semi-transparent vertical lines

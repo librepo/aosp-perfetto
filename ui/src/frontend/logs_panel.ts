@@ -80,11 +80,13 @@ export class LogPanel extends Panel<{}> {
   }
 
   onRowOver(ts: number) {
-    globals.dispatch(Actions.setHoveredLogsTimestamp({ts}));
+    globals.hover = {
+      timestamp: ts,
+    };
   }
 
   onRowOut() {
-    globals.dispatch(Actions.setHoveredLogsTimestamp({ts: -1}));
+    globals.hover = undefined;
   }
 
   private totalRows():

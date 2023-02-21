@@ -376,20 +376,13 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
     this.highlightIfTrackSelected(ctx, size);
 
     const localState = globals.frontendLocalState;
-    // Draw vertical line when hovering on the notes panel.
-    if (globals.state.hoveredNoteTimestamp !== -1) {
+    // Draw vertical line when user hovers over an object associated with a
+    // timestamp.
+    if (globals.hover?.timestamp !== undefined) {
       drawVerticalLineAtTime(
           ctx,
           localState.timeScale,
-          globals.state.hoveredNoteTimestamp,
-          size.height,
-          `#aaa`);
-    }
-    if (globals.state.hoveredLogsTimestamp !== -1) {
-      drawVerticalLineAtTime(
-          ctx,
-          localState.timeScale,
-          globals.state.hoveredLogsTimestamp,
+          globals.hover.timestamp,
           size.height,
           `#344596`);
     }

@@ -21,6 +21,7 @@ import {Row} from '../common/query_result';
 import {fromNs} from '../common/time';
 
 import {copyToClipboard, queryResponseToClipboard} from './clipboard';
+import {duration, timestamp} from './extra_values';
 import {globals} from './globals';
 import {Panel} from './panel';
 import {Router} from './router';
@@ -28,6 +29,13 @@ import {
   focusHorizontalRange,
   verticalScrollToTrack,
 } from './scroll_helper';
+import {TPTimestamp} from './sql_types';
+import {
+  ColumnDescriptor,
+  TableComponent,
+  TableState
+} from './tables/table_component';
+import {renderStringValue} from './value';
 
 interface QueryTableRowAttrs {
   row: Row;
@@ -108,18 +116,122 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
   }
 }
 
+interface QueryTableHeaderAttrs {
+  query: string;
+  durationMs?: number;
+  response?: QueryResponse;
+  close?: () => void;
+}
+
+class QueryTableHeader implements m.ClassComponent<QueryTableHeaderAttrs> {
+  view(vnode: m.Vnode<QueryTableHeaderAttrs>): m.Child {
+    const duration = vnode.attrs.durationMs === undefined ?
+        'Loading' :
+        `${Math.round(vnode.attrs.durationMs)} ms`;
+    const resp = vnode.attrs.response;
+    const close = vnode.attrs.close;
+    return m(
+        'header.overview',
+        m('span', duration),
+        m('span.code.text-select', vnode.attrs.query),
+        m('span.spacer'),
+        m('button.query-ctrl',
+          {
+            onclick: () => {
+              copyToClipboard(vnode.attrs.query);
+            },
+          },
+          'Copy query'),
+        resp === undefined || resp.error ? null :
+                                           m('button.query-ctrl',
+                                             {
+                                               onclick: () => {
+                                                 queryResponseToClipboard(resp);
+                                               },
+                                             },
+                                             'Copy result (.tsv)'),
+        close === undefined ? null :
+                              m('button.query-ctrl',
+                                {
+                                  onclick: () => {
+                                    close();
+                                    globals.rafScheduler.scheduleFullRedraw();
+                                  },
+                                },
+                                'Close'),
+    );
+  }
+}
+
 interface QueryTableAttrs {
   queryId: string;
 }
 
-export class QueryTable extends Panel<QueryTableAttrs> {
-  private previousResponse?: QueryResponse;
+function timestampColumn(column: string): ColumnDescriptor<Row> {
+  return {
+    name: column, subtitle: 'timestamp', render: (row: Row) => {
+      const value = row[column];
+      if (typeof value === 'number') {
+        return renderStringValue(timestamp(value as TPTimestamp));
+      }
+      return `${value}`;
+    }, sortKey: (row: Row) => row[column],
+  }
+}
 
+function timeRangeColumn(
+    durColumn: string, tsColumn: string): ColumnDescriptor<Row> {
+  return {
+    name: durColumn, subtitle: `time range (${tsColumn}, ${durColumn})`,
+        render: (row: Row) => {
+          const ts = row[tsColumn];
+          const dur = row[durColumn];
+          if (typeof ts === 'number' && typeof dur === 'number') {
+            return renderStringValue(duration(dur, ts as TPTimestamp));
+          }
+          return `${dur}`;
+        }, sortKey: (row: Row) => row[durColumn],
+  }
+}
+
+export class QueryTable extends Panel<QueryTableAttrs> {
+  // private previousResponse?: QueryResponse;
+  private tableState = new TableState;
+
+  /*
   onbeforeupdate(vnode: m.CVnode<QueryTableAttrs>) {
     const {queryId} = vnode.attrs;
     const resp = globals.queryResults.get(queryId) as QueryResponse;
     const res = resp !== this.previousResponse;
     return res;
+  }
+  */
+
+  getColumnDescriptor(column: string, resp: QueryResponse):
+      ColumnDescriptor<Row> {
+    if (column === 'ts' || column.endsWith('_ts')) {
+      return timestampColumn(column);
+    }
+    if (column === 'dur' && resp.columns.includes('ts')) {
+      return timeRangeColumn(column, 'ts');
+    }
+    return {
+      name: column, render: (row: Row) => `${row[column]}`,
+                                  sortKey: (row: Row) => row[column],
+    }
+  }
+
+  renderTable(resp: QueryResponse): m.Child {
+    if (resp.error) {
+      return m('.query-error', `SQL error: ${resp.error}`);
+    }
+    return m(
+        '.query-table-container.x-scrollable', m(TableComponent, {
+          // tableClass: 'query-table',
+          data: resp.rows,
+          columns: resp.columns.map((c) => this.getColumnDescriptor(c, resp)),
+          state: this.tableState,
+        }));
   }
 
   view(vnode: m.CVnode<QueryTableAttrs>) {
@@ -128,12 +240,11 @@ export class QueryTable extends Panel<QueryTableAttrs> {
     if (resp === undefined) {
       return m('');
     }
-    this.previousResponse = resp;
+    // this.previousResponse = resp;
     const cols = [];
     for (const col of resp.columns) {
       cols.push(m('td', col));
     }
-    const header = m('tr', cols);
 
     const rows = [];
     for (let i = 0; i < resp.rows.length; i++) {
@@ -141,37 +252,15 @@ export class QueryTable extends Panel<QueryTableAttrs> {
     }
 
     const headers = [
-      m(
-          'header.overview',
-          m('span', `Query result - ${Math.round(resp.durationMs)} ms`),
-          m('span.code.text-select', resp.query),
-          m('span.spacer'),
-          m('button.query-ctrl',
-            {
-              onclick: () => {
-                copyToClipboard(resp.query);
-              },
-            },
-            'Copy query'),
-          resp.error ? null :
-                       m('button.query-ctrl',
-                         {
-                           onclick: () => {
-                             queryResponseToClipboard(resp);
-                           },
-                         },
-                         'Copy result (.tsv)'),
-          m('button.query-ctrl',
-            {
-              onclick: () => {
-                globals.queryResults.delete(queryId);
-                globals.rafScheduler.scheduleFullRedraw();
-              },
-            },
-            'Close'),
-          ),
+      m(QueryTableHeader, {
+        query: resp.query,
+        durationMs: resp.durationMs,
+        response: resp,
+        close: () => {
+          globals.queryResults.delete(queryId);
+        }
+      }),
     ];
-
 
     if (resp.statementWithOutputCount > 1) {
       headers.push(
@@ -180,14 +269,7 @@ export class QueryTable extends Panel<QueryTableAttrs> {
                 `statements returned a result. Only the results for the last ` +
                 `statement are displayed in the table below.`));
     }
-
-    return m(
-        'div',
-        ...headers,
-        resp.error ?
-            m('.query-error', `SQL error: ${resp.error}`) :
-            m('.query-table-container.x-scrollable',
-              m('table.query-table', m('thead', header), m('tbody', rows))));
+    return m('div', ...headers, this.renderTable(resp));
   }
 
   renderCanvas() {}

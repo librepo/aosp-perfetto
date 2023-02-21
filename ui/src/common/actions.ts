@@ -577,7 +577,9 @@ export const StateActions = {
     };
   },
 
-  addNote(state: StateDraft, args: {timestamp: number, color: string}): void {
+  addNote(
+      state: StateDraft,
+      args: {timestamp: number, color: string, select?: boolean}): void {
     const id = generateNextId(state);
     state.notes[id] = {
       noteType: 'DEFAULT',
@@ -586,7 +588,9 @@ export const StateActions = {
       color: args.color,
       text: '',
     };
-    this.selectNote(state, {id});
+    if (args.select === undefined || args.select === true) {
+      this.selectNote(state, {id});
+    }
   },
 
   markCurrentArea(
@@ -1004,14 +1008,6 @@ export const StateActions = {
 
   setSearchIndex(state: StateDraft, args: {index: number}) {
     state.searchIndex = args.index;
-  },
-
-  setHoveredLogsTimestamp(state: StateDraft, args: {ts: number}) {
-    state.hoveredLogsTimestamp = args.ts;
-  },
-
-  setHoveredNoteTimestamp(state: StateDraft, args: {ts: number}) {
-    state.hoveredNoteTimestamp = args.ts;
   },
 
   setCurrentTab(state: StateDraft, args: {tab: string|undefined}) {

@@ -25,7 +25,7 @@ import {PopupMenuButton, PopupMenuItem} from './popup_menu';
 
 // Leaf (non-dict and non-array) value which can be displayed to the user
 // together with the rendering customisation parameters.
-type StringValue = {
+export type StringValue = {
   kind: 'STRING',
   value: string,
 }&StringValueParams;
@@ -111,6 +111,9 @@ interface StringValueParams extends ValueParams {
   rightButton?: ButtonParams;
   // Make the text clickable.
   link?: () => void;
+  nowrap?: boolean;
+  onMouseOver?: () => void;
+  onMouseOut?: () => void;
 }
 
 export function isArray(value: Value): value is Array {
@@ -154,6 +157,13 @@ function*
     }
     return;
   }
+  if (value.kind === 'STRING') {
+    row.push(m('td', renderStringValue(value)));
+  }
+  yield m('tr', row);
+}
+
+export function renderStringValue(value: StringValue): m.Children {
   const renderButton = (button?: ButtonParams) => {
     if (!button) {
       return null;
@@ -166,19 +176,23 @@ function*
         },
         button.icon ? button.icon : 'call_made');
   };
-  if (value.kind === 'STRING') {
-    const style = value.link ? '.perfetto-link' : '';
-    row.push(
-        m('td',
-          renderButton(value.leftButton),
-          m(`span${style}`,
-            {
-              onclick: value.link,
-            },
-            value.value),
-          renderButton(value.rightButton)));
+  const cssClass = value.link ? '.perfetto-link' : '';
+  const style: {[key: string]: string} = {};
+  if (value.nowrap === true) {
+    style['white-space'] = 'nowrap';
   }
-  yield m('tr', row);
+  return [
+    renderButton(value.leftButton),
+    m(`span${cssClass}`,
+      {
+        onclick: value.link,
+        style,
+        onmouseover: value.onMouseOver,
+        onmouseout: value.onMouseOut,
+      },
+      value.value),
+    renderButton(value.rightButton)
+  ];
 }
 
 // Render a given dictionary into a vnode.

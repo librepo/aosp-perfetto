@@ -174,12 +174,20 @@ function getRoot() {
   return root;
 }
 
+interface Hover {
+  timestamp: number;
+  duration?: number;
+  color?: string;
+}
+
 /**
  * Global accessors for state/dispatch in the frontend.
  */
 class Globals {
   readonly root = getRoot();
 
+  // A list of the tab displayed in the bottom panel of the UI, e.g.
+  // additional details about the current selection.
   bottomTabList?: BottomTabList = undefined;
 
   private _testing = false;
@@ -216,6 +224,9 @@ class Globals {
   private _router?: Router = undefined;
   private _embeddedMode?: boolean = undefined;
   private _hideSidebar?: boolean = undefined;
+  // Information about the object user currently hovers over, to be used to
+  // customize (e.g. highlight) other parts of the UI.
+  private _hover?: Hover = undefined;
 
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
@@ -594,6 +605,15 @@ class Globals {
 
   get testing() {
     return this._testing;
+  }
+
+  get hover(): Hover|undefined {
+    return this._hover;
+  }
+
+  set hover(hover: Hover|undefined) {
+    this._hover = hover;
+    this.rafScheduler.scheduleRedraw();
   }
 
   // Used when switching to the legacy TraceViewer UI.
