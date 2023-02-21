@@ -69,6 +69,24 @@
       "message": "Can we pick this back up and also implement this for AOT triggers? Timing for U is getting tight...",
       "revId": "a7356199d7fdfeef19b7ad9c996e8ffd1746d241",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd72108_ea198f53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-21T16:02:14Z",
+      "side": 1,
+      "message": "Yessir. Let me deal with promo today/tomorrow and will be back on this on thu \u0026 fri",
+      "parentUuid": "419cf15c_2245d0b4",
+      "revId": "a7356199d7fdfeef19b7ad9c996e8ffd1746d241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
