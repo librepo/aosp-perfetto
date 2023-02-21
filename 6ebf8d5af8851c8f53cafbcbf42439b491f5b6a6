@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92675966_223f2f5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-21T10:50:14Z",
+      "side": 1,
+      "message": "Next component: a checkbox widget with nice animations and a styling that matches the button widget from the last CL.\nCheck out the gif to see what it looks like: https://screenshot.googleplex.com/JK44h7RX72DDh5k.png",
+      "revId": "6ebf8d5af8851c8f53cafbcbf42439b491f5b6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
