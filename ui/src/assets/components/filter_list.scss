@@ -1,0 +1,14 @@
+.perfetto-list {
+    max-height: 500px;
+    overflow: auto;
+    min-width: 300px;
+}
+
+.perfetto-filter-list {
+    & > .group-select-buttons {
+        margin-bottom: 8px;
+    }
+    & > .search-bar {
+        margin-bottom: 8px;
+    }
+}

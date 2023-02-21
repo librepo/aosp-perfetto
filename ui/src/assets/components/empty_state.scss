@@ -1,0 +1,18 @@
+@import "theme";
+
+.nothing {
+    display: flex;
+    flex-direction: column;
+    margin: 10px;
+
+    .icon {
+        margin: auto;
+        font-size: 84px;
+        color: $colour-text;
+    }
+
+    .detail {
+        margin: auto;
+        color: $colour-text;
+    }
+}
