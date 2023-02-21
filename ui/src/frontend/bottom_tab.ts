@@ -15,15 +15,22 @@
 import * as m from 'mithril';
 import {v4 as uuidv4} from 'uuid';
 
+import {assertExists} from '../base/logging';
+import {Actions} from '../common/actions';
 import {EngineProxy} from '../common/engine';
 import {Registry} from '../common/registry';
 
+import {globals} from './globals';
 import {Panel, PanelSize, PanelVNode} from './panel';
+
+export type TabId = string&{
+  __type: 'org.perfetto.BottomTabId',
+}
 
 export interface NewBottomTabArgs {
   engine: EngineProxy;
   tag?: string;
-  uuid: string;
+  uuid: TabId;
   config: {};
 }
 
@@ -65,7 +72,7 @@ export abstract class BottomTabBase<Config = {}> {
   readonly tag?: string;
   // Unique id for this details panel. Can be used to close previously opened
   // panel.
-  readonly uuid: string;
+  readonly uuid: TabId;
 
   constructor(args: NewBottomTabArgs) {
     this.config = args.config as Config;
@@ -119,15 +126,53 @@ class BottomTabAdapter extends Panel<BottomTabAdapterAttrs> {
   }
 }
 
+// Shorthand for invoking BottomTabList.closeTabById.
+export function closeTab(uuid: TabId) {
+  const tabList = globals.bottomTabList;
+  if (!tabList) {
+    return;
+  }
+  tabList.closeTabById(uuid);
+}
+
+// Shorthand for invoking BottomTabList.closeTabByTag.
+export function closeTabByTag(tag: string) {
+  const tabList = globals.bottomTabList;
+  if (!tabList) {
+    return;
+  }
+  tabList.closeTabByTag(tag);
+}
+
 export type AddTabArgs = {
   kind: string,
   config: {},
   tag?: string,
+  // Switch focus to the new tab. True by default.
+  focus?: boolean,
 };
 
-export type AddTabResult = {
-  uuid: string;
+export interface AddOrSelectTabArgs extends AddTabArgs {
+  tag: string;
 }
+
+export type AddTabResult = {
+  uuid: TabId;
+}
+
+// Shorthand for invoking BottomTabList.addTab.
+export function
+addTab(args: AddTabArgs):
+    AddTabResult {
+      return assertExists(globals.bottomTabList).addTab(args);
+    }
+
+// Shorthand for invoking BottomTabList.addTab.
+export function
+addOrSelectTab(args: AddOrSelectTabArgs):
+    AddTabResult {
+      return assertExists(globals.bottomTabList).addTab(args);
+    }
 
 export class BottomTabList {
   tabs: BottomTabBase[] = [];
@@ -137,11 +182,11 @@ export class BottomTabList {
     this.engine = engine;
   }
 
-  // Add and create a new panel with given kind and config, replacing an
+  // Add and create a new tag with given kind and config, replacing an
   // existing panel with the same tag if needed. Returns the uuid of a newly
   // created panel (which can be used in the future to close it).
   addTab(args: AddTabArgs): AddTabResult {
-    const uuid = uuidv4();
+    const uuid = uuidv4() as TabId;
     const newPanel = bottomTabRegistry.get(args.kind).create({
       engine: this.engine,
       uuid,
@@ -157,16 +202,58 @@ export class BottomTabList {
       this.tabs[index] = newPanel;
     }
 
+    if (args.focus === undefined || args.focus === true) {
+      globals.dispatch(Actions.setCurrentTab({tab: uuid}));
+    }
+
     return {
       uuid,
     };
   }
 
-  closeTabByTag(tag: string) {
-    this.tabs = this.tabs.filter((panel) => panel.tag !== tag);
+  // Switch to a tab with the given tag if it exists, otherwise create a new
+  // one. Similar to |addTab|, but the tag is required.
+  addOrSelectTab(args: AddOrSelectTabArgs): AddTabResult {
+    const tabWithTag = this.tabs.filter((tab) => tab.tag === args.tag);
+    if (tabWithTag.length > 0) {
+      const uuid = tabWithTag[0].uuid;
+      globals.dispatch(Actions.setCurrentTab({tab: uuid}));
+      return {
+        uuid,
+      };
+    }
+    return this.addTab(args);
   }
 
-  closeTabById(uuid: string) {
-    this.tabs = this.tabs.filter((panel) => panel.uuid !== uuid);
+  closeTabByTag(tag: string) {
+    for (let i = 0; i < this.tabs.length; ++i) {
+      if (this.tabs[i].tag === tag) {
+        this.removeTabAtIndex(i);
+        return;
+      }
+    }
+  }
+
+  closeTabById(uuid: TabId) {
+    for (let i = 0; i < this.tabs.length; ++i) {
+      if (this.tabs[i].uuid === uuid) {
+        this.removeTabAtIndex(i);
+        return;
+      }
+    }
+  }
+
+  private removeTabAtIndex(index: number) {
+    const tab = this.tabs[index];
+    this.tabs.splice(index, 1);
+    // If the current tab was closed, select the tab to the right of it, if
+    // exists; or the new last tab if the current tab was last before it was
+    // closed.
+    if (tab.uuid === globals.state.currentTab && this.tabs.length > 0) {
+      const newActiveIndex = index === this.tabs.length ? index - 1 : index;
+      globals.dispatch(
+          Actions.setCurrentTab({tab: this.tabs[newActiveIndex].uuid}));
+    }
+    globals.rafScheduler.scheduleFullRedraw();
   }
 }
