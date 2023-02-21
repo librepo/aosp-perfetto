@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d026f5a9_7199f63e",
+        "filename": "src/trace_processor/tables/filtering_v2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-21T09:24:49Z",
+      "side": 1,
+      "message": "I\u0027m getting \n```\n../../src/trace_processor/db/column.h:453:21: error: implicit instantiation of undefined template \u0027perfetto::trace_processor::ColumnTypeHelper\u003cunsigned long\u003e\u0027\n    PERFETTO_DCHECK(ColumnTypeHelper\u003cT\u003e::ToColumnType() \u003d\u003d type_);\n                    ^\n../../src/trace_processor/tables/filtering_v2.h:193:19: note: in instantiation of function template specialization \u0027perfetto::trace_processor::Column::storage\u003cunsigned long\u003e\u0027 requested here\n              col.storage\u003cstored_type\u003cdecltype(col_type)\u003e\u003e();\n                  ^\n../../src/trace_processor/db/column.h:81:8: note: template is declared here\nstruct ColumnTypeHelper;\n       ^\n../../src/trace_processor/db/column.h:453:40: error: incomplete definition of type \u0027perfetto::trace_processor::ColumnTypeHelper\u003cunsigned long\u003e\u0027\n    PERFETTO_DCHECK(ColumnTypeHelper\u003cT\u003e::ToColumnType() \u003d\u003d type_);\n                    ~~~~~~~~~~~~~~~~~~~^~\n../../include/perfetto/base/logging.h:238:22: note: expanded from macro \u0027PERFETTO_DCHECK\u0027\n  } while (false \u0026\u0026 (x))\n```\nwhile compiling and I think something here is the culprit. It worked before where I manually passed `int64_t` as type. Any ideas/help?",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 61
+      },
+      "revId": "2172cc8ef05bf70df4541ee324228ccc80c0c8b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
