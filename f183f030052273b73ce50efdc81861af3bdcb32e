@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "f183f030052273b73ce50efdc81861af3bdcb32e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48cacf11_3f5bb445",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4570,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-21T13:43:12Z",
+      "side": 1,
+      "message": "Could we instead call into the muxer to reset incremental state manually somehow, so we\u0027re sure that it has taken effect (i.e. incremented the generation counter)?\n\nI could see this introduce flakiness, because incr state reset notifications are cross-thread.",
+      "revId": "f183f030052273b73ce50efdc81861af3bdcb32e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
