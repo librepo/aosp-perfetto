@@ -32,6 +32,8 @@ interface CommonAttrs {
   // will be fired.
   // Defaults to false.
   disabled?: boolean;
+  // Additional classes to forward to the underlying button element.
+  classes?: string|string[];
   // Remaining attributes forwarded to the underlying HTML <button>.
   [htmlAttrs: string]: any;
 }
@@ -59,6 +61,7 @@ export class Button implements m.ClassComponent<ButtonAttrs> {
       compact = false,
       minimal = false,
       disabled = false,
+      classes: moreClasses,
       ...htmlAttrs
     } = attrs;
 
@@ -68,6 +71,7 @@ export class Button implements m.ClassComponent<ButtonAttrs> {
         compact && 'pf-compact',
         minimal && 'pf-minimal',
         (icon && !label) && 'pf-icon-only',
+        moreClasses,
     );
 
     return m(
