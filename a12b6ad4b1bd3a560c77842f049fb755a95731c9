@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da94bbf_be765baf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-22T11:59:56Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "c3f7692c_de391841",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "a12b6ad4b1bd3a560c77842f049fb755a95731c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c09e67a_c7de745a",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-21T14:25:05Z",
       "side": 1,
       "message": "Can we specify these by exclusion? e.g. \"All parameters except for \u003c\u003e can only be set the first time...\"",
+      "range": {
+        "startLine": 173,
+        "startChar": 41,
+        "endLine": 173,
+        "endChar": 71
+      },
+      "revId": "a12b6ad4b1bd3a560c77842f049fb755a95731c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed4162e9_6d4f0e0b",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-22T11:59:56Z",
+      "side": 1,
+      "message": "Done, thanks.",
+      "parentUuid": "0c09e67a_c7de745a",
       "range": {
         "startLine": 173,
         "startChar": 41,
@@ -64,6 +112,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f47243e_81d61254",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-22T11:59:56Z",
+      "side": 1,
+      "message": "Good idea, done",
+      "parentUuid": "c13cce74_333e127c",
+      "revId": "a12b6ad4b1bd3a560c77842f049fb755a95731c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a4c7c51_9a9d6b3d",
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ce23318_5bd04f70",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-22T11:59:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a4c7c51_9a9d6b3d",
+      "range": {
+        "startLine": 954,
+        "startChar": 13,
+        "endLine": 954,
+        "endChar": 35
+      },
+      "revId": "a12b6ad4b1bd3a560c77842f049fb755a95731c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f45bebab_88878560",
@@ -100,6 +190,24 @@
       "writtenOn": "2023-02-21T14:25:05Z",
       "side": 1,
       "message": "IIRC, if you don\u0027t specify a requested_backend_type in NewTrace(), this code was previously prioritizing backends in the order they were initialized in Initialize() -- i.e. system \u003e in-process \u003e custom, I presume.\n\nWith the change in ordering in consumer_backends_, this will change and be a bit less deterministic. Can/should we keep the previous prioritization here somehow?\n\n(Same for CreateStartupTracingSession below)",
+      "revId": "a12b6ad4b1bd3a560c77842f049fb755a95731c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72036b66_a7d05bda",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2142,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-22T11:59:56Z",
+      "side": 1,
+      "message": "Good point.\n\nI\u0027m now keeping the lists sorted by backend type.\n\nIt feels a little bit too general, but specializing (i.e. listing explicitly all the possible backend types as members in TracingMuxerImpl) is much more verbose.\n\nWDYT? Thanks!",
+      "parentUuid": "f45bebab_88878560",
       "revId": "a12b6ad4b1bd3a560c77842f049fb755a95731c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
