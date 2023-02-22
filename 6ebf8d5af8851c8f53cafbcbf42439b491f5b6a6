@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb1381e3_55af4ef3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-22T18:07:35Z",
+      "side": 1,
+      "message": "Can I see how this looks like somewhere? DO you have an example page?",
+      "revId": "6ebf8d5af8851c8f53cafbcbf42439b491f5b6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa6d0715_2f10be50",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-02-22T15:25:38Z",
       "side": 1,
       "message": "I wonder whether this implementation is a bit of an overkill :)\nI don\u0027t necessarily think this is a big problem since the component itself is self-contained, but I wonder whether just styling an \u003cinput\u003e would be a better tradeoff? Do I undestand correctly that the current implementation allows CSS transitions to be implemented and that would not be possible with just styling \u003cinput\u003e?",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "6ebf8d5af8851c8f53cafbcbf42439b491f5b6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11dcdfa8_d7e93727",
+        "filename": "ui/src/assets/widgets/checkbox.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-22T18:07:35Z",
+      "side": 1,
+      "message": "Yeah I\u0027d +1 this. I often see this being done as a styling of \u003cinput\u003e. Also that makes tab navigation / accessibility easier to handle, because from the browser viewpoint it\u0027s still an input element.",
+      "parentUuid": "fa6d0715_2f10be50",
       "range": {
         "startLine": 22,
         "startChar": 3,
