@@ -16,6 +16,24 @@
       "message": "Please, fix merge conflict, but otherwise LGTM :)",
       "revId": "a7165200d048992031a22f2abbad701b3efba0e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7cabe2e_8c0c7886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1789915
+      },
+      "writtenOn": "2023-02-22T17:18:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4fde4acf_7b6b4de0",
+      "revId": "a7165200d048992031a22f2abbad701b3efba0e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
