@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {EqualsBuilder} from '../common/comparator_builder';
-import {ColumnType} from '../common/query_result';
+import {SqlValueType} from '../common/query_result';
 import {SortDirection} from '../common/state';
 
 // Node in the hierarchical pivot tree. Only leaf nodes contain data from the
@@ -24,11 +24,11 @@ export interface PivotTree {
   isCollapsed: boolean;
 
   // Non-empty only in internal nodes.
-  children: Map<ColumnType, PivotTree>;
-  aggregates: ColumnType[];
+  children: Map<SqlValueType, PivotTree>;
+  aggregates: SqlValueType[];
 
   // Non-empty only in leaf nodes.
-  rows: ColumnType[][];
+  rows: SqlValueType[][];
 }
 
 export type AggregationFunction = 'COUNT'|'SUM'|'MIN'|'MAX';

@@ -15,7 +15,6 @@
 import {EngineProxy} from '../common/engine';
 import {NUM, NUM_NULL, STR, STR_NULL} from '../common/query_result';
 import {Upid, Utid} from './sql_types';
-import {fromNumNull} from './sql_utils';
 
 // Interface definitions for process and thread-related information
 // and functions to extract them from SQL.
@@ -107,7 +106,7 @@ export async function getThreadInfo(
       utid,
     };
   }
-  const upid = fromNumNull(it.upid) as (Upid | undefined);
+  const upid = it.upid as (Upid | undefined);
   return {
     utid,
     tid: it.tid,

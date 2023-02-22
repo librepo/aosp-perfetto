@@ -20,7 +20,7 @@ import {sqliteString} from '../base/string_utils';
 import {Actions} from '../common/actions';
 import {DropDirection} from '../common/dragndrop_logic';
 import {COUNT_AGGREGATION} from '../common/empty_state';
-import {ColumnType} from '../common/query_result';
+import {SqlValueType} from '../common/query_result';
 import {
   Area,
   PivotTableReduxAreaState,
@@ -57,7 +57,7 @@ import {ReorderableCell, ReorderableCellGroup} from './reorderable_cells';
 
 interface PathItem {
   tree: PivotTree;
-  nextKey: ColumnType;
+  nextKey: SqlValueType;
 }
 
 interface PivotTableReduxAttrs {
@@ -66,7 +66,7 @@ interface PivotTableReduxAttrs {
 
 interface DrillFilter {
   column: TableColumn;
-  value: ColumnType;
+  value: SqlValueType;
 }
 
 function drillFilterColumnName(column: TableColumn): string {
@@ -189,7 +189,7 @@ export class PivotTableRedux extends Panel<PivotTableReduxAttrs> {
     return m('tr', renderedCells);
   }
 
-  renderCell(column: TableColumn, value: ColumnType): string {
+  renderCell(column: TableColumn, value: SqlValueType): string {
     if (column.kind === 'regular' &&
         (column.column === 'dur' || column.column === 'thread_dur')) {
       if (typeof value === 'number') {

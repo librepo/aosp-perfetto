@@ -39,7 +39,7 @@ test('QueryResult.SimpleOneRow', () => {
 
   // First try iterating without selecting any column.
   {
-    const iter = qr.iter({});
+    const iter = qr.iter();
     expect(iter.valid()).toBe(true);
     iter.next();
     expect(iter.valid()).toBe(false);
@@ -196,7 +196,7 @@ test('QueryResult.EarlyError', () => {
   qr.appendResultBatch(QueryResultProto.encode(resProto).finish());
   expect(qr.error()).toContain('Oh dear');
   expect(qr.isComplete()).toBe(true);
-  const iter = qr.iter({});
+  const iter = qr.iter();
   expect(iter.valid()).toBe(false);
 });
 

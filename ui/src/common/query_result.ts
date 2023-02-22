@@ -53,14 +53,82 @@ import {defer, Deferred} from '../base/deferred';
 import {assertExists, assertFalse, assertTrue} from '../base/logging';
 import {utf8Decode} from '../base/string_utils';
 
-export const NUM = 0;
-export const STR = 'str';
-export const NUM_NULL: number|null = 1;
-export const STR_NULL: string|null = 'str_null';
-export const BLOB: Uint8Array = new Uint8Array();
-export const BLOB_NULL: Uint8Array|null = new Uint8Array();
+type ColumnTypes = {
+  NUM: number,
+  NUM_NULL: number|null,
+  NUM_UNDEFINED: number|undefined,
+  STR: string,
+  STR_NULL: string|null,
+  STR_UNDEFINED: string|undefined,
+  BLOB: Uint8Array,
+  BLOB_NULL: Uint8Array|null,
+  BLOB_UNDEFINED: Uint8Array|undefined,
+}
 
-export type ColumnType = string|number|null|Uint8Array;
+type ColumnType = keyof ColumnTypes;
+
+export const NUM: 'NUM' = 'NUM';
+export const NUM_NULL: 'NUM_NULL' = 'NUM_NULL';
+export const NUM_UNDEFINED: 'NUM_UNDEFINED' = 'NUM_UNDEFINED';
+export const STR: 'STR' = 'STR';
+export const STR_NULL: 'STR_NULL' = 'STR_NULL';
+export const STR_UNDEFINED: 'STR_UNDEFINED' = 'STR_UNDEFINED';
+export const BLOB: 'BLOB' = 'BLOB';
+export const BLOB_NULL: 'BLOB_NULL' = 'BLOB_NULL';
+export const BLOB_UNDEFINED: 'BLOB_UNDEFINED' = 'BLOB_UNDEFINED';
+
+// This is the type for spec defined by the user, e.g.
+// { id: 'NUM', name: 'STR' }.
+export type Spec = {
+  [id: string]: ColumnType
+};
+
+export type SqlValueType = string|number|null|Uint8Array;
+
+// This helper takes a user-provided Spec and turns it into a type of an actual
+// row, e.g. { id: number, name: string }.
+export type RowType<S extends Spec> = {
+  [Key in keyof S]: ColumnTypes[S[Key]];
+}
+
+function
+supportsUndefined(colType: ColumnType):
+    boolean {
+      switch (colType) {
+        case NUM_UNDEFINED:
+        case STR_UNDEFINED:
+        case BLOB_UNDEFINED:
+          return true;
+        case NUM:
+        case STR:
+        case BLOB:
+        case NUM_NULL:
+        case STR_NULL:
+        case BLOB_NULL:
+          return false;
+      }
+      return false;
+    }
+
+function
+supportsNull(colType: ColumnType):
+    boolean {
+      switch (colType) {
+        case NUM_NULL:
+        case STR_NULL:
+        case BLOB_NULL:
+          return true;
+        case NUM:
+        case STR:
+        case BLOB:
+        case NUM_UNDEFINED:
+        case STR_UNDEFINED:
+        case BLOB_UNDEFINED:
+          return false;
+      }
+      return false;
+    }
+
 
 // Info that could help debug a query error. For example the query
 // in question, the stack where the query was issued, the active
@@ -84,7 +152,7 @@ export class QueryError extends Error {
 
 // One row extracted from an SQL result:
 export interface Row {
-  [key: string]: ColumnType;
+  [key: string]: SqlValueType;
 }
 
 // The methods that any iterator has to implement.
@@ -96,10 +164,10 @@ export interface RowIteratorBase {
   // (e.g. the query result table for user-provided SQL queries).
   // It throws if the passed column name doesn't exist.
   // Example usage:
-  // for (const it = queryResult.iter({}); it.valid(); it.next()) {
+  // for (const it = queryResult.iter(); it.valid(); it.next()) {
   //   for (const columnName : queryResult.columns()) {
   //      console.log(it.get(columnName));
-  get(columnName: string): ColumnType;
+  get(columnName: string): SqlValueType;
 }
 
 // A RowIterator is a type that has all the fields defined in the query spec
@@ -109,39 +177,22 @@ export interface RowIteratorBase {
 // const iter = queryResult.iter({name: STR, surname: STR, id: NUM});
 // for (; iter.valid(); iter.next())
 //  console.log(iter.name, iter.surname);
-export type RowIterator<T extends Row> = RowIteratorBase&T;
-
-function columnTypeToString(t: ColumnType): string {
-  switch (t) {
-    case NUM:
-      return 'NUM';
-    case NUM_NULL:
-      return 'NUM_NULL';
-    case STR:
-      return 'STR';
-    case STR_NULL:
-      return 'STR_NULL';
-    case BLOB:
-      return 'BLOB';
-    case BLOB_NULL:
-      return 'BLOB_NULL';
-    default:
-      return `INVALID(${t})`;
-  }
-}
+export type RowIterator<S extends Spec> = RowIteratorBase&RowType<S>;
 
 function isCompatible(actual: CellType, expected: ColumnType): boolean {
   switch (actual) {
     case CellType.CELL_NULL:
-      return expected === NUM_NULL || expected === STR_NULL ||
-          expected === BLOB_NULL;
+      return supportsUndefined(expected) || supportsNull(expected);
     case CellType.CELL_VARINT:
     case CellType.CELL_FLOAT64:
-      return expected === NUM || expected === NUM_NULL;
+      return expected === NUM || expected === NUM_NULL ||
+          expected === NUM_UNDEFINED;
     case CellType.CELL_STRING:
-      return expected === STR || expected === STR_NULL;
+      return expected === STR || expected === STR_NULL ||
+          expected === STR_UNDEFINED;
     case CellType.CELL_BLOB:
-      return expected === BLOB || expected === BLOB_NULL;
+      return expected === BLOB || expected === BLOB_NULL ||
+          expected == STR_UNDEFINED;
     default:
       throw new Error(`Unknown CellType ${actual}`);
   }
@@ -180,13 +231,12 @@ export interface QueryResult {
   // we don't want to accumulate everything in memory. OTOH UI tracks want to
   // keep the data around so they can redraw them on each animation frame. For
   // now we keep everything in memory in the QueryResultImpl object.
-  // iter<T extends Row>(spec: T): RowIterator<T>;
-  iter<T extends Row>(spec: T): RowIterator<T>;
+  iter<S extends Spec>(spec?: S): RowIterator<S>;
 
   // Like iter() for queries that expect only one row. It embeds the valid()
   // check (i.e. throws if no rows are available) and returns directly the
   // first result.
-  firstRow<T extends Row>(spec: T): T;
+  firstRow<S extends Spec>(spec?: S): RowType<S>;
 
   // If != undefined the query errored out and error() contains the message.
   error(): string|undefined;
@@ -296,15 +346,15 @@ class QueryResultImpl implements QueryResult, WritableQueryResult {
     return this._statementWithOutputCount;
   }
 
-  iter<T extends Row>(spec: T): RowIterator<T> {
-    const impl = new RowIteratorImplWithRowData(spec, this);
-    return impl as {} as RowIterator<T>;
+  iter<S extends Spec>(spec?: S): RowIterator<S> {
+    const impl = new RowIteratorImplWithRowData<S>(spec, this);
+    return impl as {} as RowIterator<S>;
   }
 
-  firstRow<T extends Row>(spec: T): T {
+  firstRow<S extends Spec>(spec?: S): RowType<S> {
     const impl = new RowIteratorImplWithRowData(spec, this);
     assertTrue(impl.valid());
-    return impl as {} as RowIterator<T>as T;
+    return impl as {} as RowIterator<S>as RowType<S>;
   }
 
   // Can be called only once.
@@ -559,15 +609,16 @@ class ResultBatch {
   }
 }
 
-class RowIteratorImpl implements RowIteratorBase {
+class RowIteratorImpl<S extends Spec> implements RowIteratorBase {
   // The spec passed to the iter call containing the expected types, e.g.:
   // {'colA': NUM, 'colB': NUM_NULL, 'colC': STRING}.
+  // If the spec is non-null, the row will contain only the requested columns.
   // This doesn't ever change.
-  readonly rowSpec: Row;
+  readonly rowSpec?: S;
 
-  // The object that holds the current row. This points to the parent
-  // RowIteratorImplWithRowData instance that created this class.
-  rowData: Row;
+  // The object that holds the current row according to the spec. This points to
+  // the parent RowIteratorImplWithRowData instance that created this class.
+  rowData: {[key: string]: SqlValueType|undefined};
 
   // The QueryResult object we are reading data from. The engine will pump
   // batches over time into this object.
@@ -596,10 +647,14 @@ class RowIteratorImpl implements RowIteratorBase {
   private nextBlobCell = 0;
   private isValid = false;
 
-  constructor(querySpec: Row, rowData: Row, res: QueryResultImpl) {
+  constructor(
+      querySpec: S|undefined, rowData: {[key: string]: SqlValueType|undefined},
+      res: QueryResultImpl) {
     Object.assign(this, querySpec);
     this.rowData = rowData;
-    this.rowSpec = {...querySpec};  // ... -> Copy all the key/value pairs.
+    if (querySpec !== undefined) {
+      this.rowSpec = {...querySpec};  // ... -> Copy all the key/value pairs.
+    }
     this.resultObj = res;
     this.next();
   }
@@ -608,13 +663,15 @@ class RowIteratorImpl implements RowIteratorBase {
     return this.isValid;
   }
 
-
-  get(columnName: string): ColumnType {
-    const res = this.rowData[columnName];
-    if (res === undefined) {
+  get(columnName: string): SqlValueType {
+    if (!Object.keys(this.rowData).includes(columnName)) {
       throw new Error(
           `Column '${columnName}' doesn't exist. ` +
           `Actual columns: [${this.columnNames.join(',')}]`);
+    }
+    const res = this.rowData[columnName];
+    if (res === undefined) {
+      return null;
     }
     return res;
   }
@@ -643,43 +700,44 @@ class RowIteratorImpl implements RowIteratorBase {
       }
     }
 
-    const rowData = this.rowData;
     const numColumns = this.numColumns;
+
+    const readCell = (cellType: CellType, convertToUndefined: boolean) => {
+      switch (cellType) {
+        case CellType.CELL_NULL:
+          return convertToUndefined ? undefined : null;
+        case CellType.CELL_VARINT:
+          const val = this.varIntReader.int64();
+          // This is very subtle. The return type of int64 can be either a
+          // number or a Long.js {high:number, low:number} if Long.js
+          // support is enabled. The default state seems different in node
+          // and browser. We force-disable Long.js support in the top of
+          // this source file.
+          return val as {} as number;
+        case CellType.CELL_FLOAT64:
+          return this.float64Cells[this.nextFloat64Cell++];
+        case CellType.CELL_STRING:
+          return this.stringCells[this.nextStringCell++];
+        case CellType.CELL_BLOB:
+          return this.blobCells[this.nextBlobCell++];
+        default:
+          throw new Error(`Invalid cell type ${cellType}`);
+      }
+    };
 
     // Read the current row.
     for (let i = 0; i < numColumns; i++) {
       const cellType = this.batchBytes[this.nextCellTypeOff++];
       const colName = this.columnNames[i];
+      const colType =
+          this.rowSpec === undefined ? undefined : this.rowSpec[colName];
+      const skipColumn = this.rowSpec !== undefined &&
+          !Object.keys(this.rowSpec).includes(colName);
 
-      switch (cellType) {
-        case CellType.CELL_NULL:
-          rowData[colName] = null;
-          break;
-
-        case CellType.CELL_VARINT:
-          const val = this.varIntReader.int64();
-          // This is very subtle. The return type of int64 can be either a
-          // number or a Long.js {high:number, low:number} if Long.js support is
-          // enabled. The default state seems different in node and browser.
-          // We force-disable Long.js support in the top of this source file.
-          rowData[colName] = val as {} as number;
-          break;
-
-        case CellType.CELL_FLOAT64:
-          rowData[colName] = this.float64Cells[this.nextFloat64Cell++];
-          break;
-
-        case CellType.CELL_STRING:
-          rowData[colName] = this.stringCells[this.nextStringCell++];
-          break;
-
-        case CellType.CELL_BLOB:
-          const blob = this.blobCells[this.nextBlobCell++];
-          rowData[colName] = blob;
-          break;
-
-        default:
-          throw new Error(`Invalid cell type ${cellType}`);
+      const value = readCell(
+          cellType, colType !== undefined ? supportsUndefined(colType) : false);
+      if (!skipColumn) {
+        this.rowData[colName] = value;
       }
     }  // For (cells)
     this.isValid = true;
@@ -709,15 +767,6 @@ class RowIteratorImpl implements RowIteratorBase {
     this.nextStringCell = 0;
     this.nextBlobCell = 0;
 
-    // Check that all the expected columns are present.
-    for (const expectedCol of Object.keys(this.rowSpec)) {
-      if (this.columnNames.indexOf(expectedCol) < 0) {
-        throw new Error(
-            `Column ${expectedCol} not found in the SQL result ` +
-            `set {${this.columnNames.join(' ')}}`);
-      }
-    }
-
     // Check that the cells types are consistent.
     const numColumns = this.numColumns;
     if (batch.numCells === 0) {
@@ -729,6 +778,21 @@ class RowIteratorImpl implements RowIteratorBase {
       // recursive call to tryMoveToNextBatch().
       assertTrue(batch.isLastBatch);
       return false;
+    }
+
+    // If the spec is not provided, no further validation is necessary and
+    // next() will just read all of the available columns.
+    if (this.rowSpec === undefined) {
+      return true;
+    }
+
+    // Check that all the expected columns are present.
+    for (const expectedCol of Object.keys(this.rowSpec)) {
+      if (this.columnNames.indexOf(expectedCol) < 0) {
+        throw new Error(
+            `Column ${expectedCol} not found in the SQL result ` +
+            `set {${this.columnNames.join(' ')}}`);
+      }
     }
 
     assertTrue(numColumns > 0);
@@ -746,12 +810,11 @@ class RowIteratorImpl implements RowIteratorBase {
       if (!isCompatible(actualType, expType)) {
         if (actualType === CellType.CELL_NULL) {
           err = 'SQL value is NULL but that was not expected' +
-              ` (expected type: ${columnTypeToString(expType)}). ` +
+              ` (expected type: ${expType}). ` +
               'Did you intend to use NUM_NULL, STR_NULL or BLOB_NULL?';
         } else {
-          err = `Incompatible cell type. Expected: ${
-              columnTypeToString(
-                  expType)} actual: ${CELL_TYPE_NAMES[actualType]}`;
+          err = `Incompatible cell type. Expected: ${expType} actual: ${
+              CELL_TYPE_NAMES[actualType]}`;
         }
       }
       if (err.length > 0) {
@@ -769,15 +832,15 @@ class RowIteratorImpl implements RowIteratorBase {
 // The only reason why this is disjoint from RowIteratorImpl is to avoid
 // naming collisions between the members variables required by RowIteratorImpl
 // and the column names returned by the iterator.
-class RowIteratorImplWithRowData implements RowIteratorBase {
-  private _impl: RowIteratorImpl;
+class RowIteratorImplWithRowData<S extends Spec> implements RowIteratorBase {
+  private _impl: RowIteratorImpl<S>;
 
   next: () => void;
   valid: () => boolean;
-  get: (columnName: string) => ColumnType;
+  get: (columnName: string) => SqlValueType;
 
-  constructor(querySpec: Row, res: QueryResultImpl) {
-    const thisAsRow = this as {} as Row;
+  constructor(querySpec: S|undefined, res: QueryResultImpl) {
+    const thisAsRow = this as {} as RowType<S>;
     Object.assign(thisAsRow, querySpec);
     this._impl = new RowIteratorImpl(querySpec, thisAsRow, res);
     this.next = this._impl.next.bind(this._impl);
@@ -802,10 +865,10 @@ class WaitableQueryResultImpl implements QueryResult, WritableQueryResult,
   }
 
   // QueryResult implementation. Proxies all calls to the impl object.
-  iter<T extends Row>(spec: T) {
+  iter<S extends Spec>(spec?: S) {
     return this.impl.iter(spec);
   }
-  firstRow<T extends Row>(spec: T) {
+  firstRow<S extends Spec>(spec?: S) {
     return this.impl.firstRow(spec);
   }
   waitAllRows() {

@@ -138,7 +138,7 @@ export class SelectionController extends Controller<'main'> {
     const [details, args] = await Promise.all([promisedDetails, promisedArgs]);
 
     if (details.numRows() <= 0) return;
-    const rowIter = details.iter({});
+    const rowIter = details.iter();
     assertTrue(rowIter.valid());
 
     // A few columns are hard coded as part of the SliceDetails interface.

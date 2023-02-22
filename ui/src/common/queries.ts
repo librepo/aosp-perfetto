@@ -52,7 +52,7 @@ export async function runQuery(
   const rows: Row[] = [];
   const columns = queryRes.columns();
   let numRows = 0;
-  for (const iter = queryRes.iter({}); iter.valid(); iter.next()) {
+  for (const iter = queryRes.iter(); iter.valid(); iter.next()) {
     const row: Row = {};
     for (const colName of columns) {
       const value = iter.get(colName);

@@ -14,7 +14,12 @@
 
 import {Actions} from '../common/actions';
 import {EngineProxy} from '../common/engine';
-import {NUM, NUM_NULL, STR_NULL} from '../common/query_result';
+import {
+  NUM,
+  NUM_NULL,
+  NUM_UNDEFINED,
+  STR_UNDEFINED,
+} from '../common/query_result';
 import {translateState} from '../common/thread_state';
 import {fromNs, timeToCode} from '../common/time';
 
@@ -31,7 +36,6 @@ import {
 } from './sql_types';
 import {
   constraintsToQueryFragment,
-  fromNumNull,
   SQLConstraints,
 } from './sql_utils';
 import {
@@ -87,13 +91,13 @@ export async function getThreadStateFromConstraints(
     ${constraintsToQueryFragment(constraints)}`);
   const it = query.iter({
     threadStateSqlId: NUM,
-    schedSqlId: NUM_NULL,
+    schedSqlId: NUM_UNDEFINED,
     ts: NUM,
     dur: NUM,
-    cpu: NUM_NULL,
-    state: STR_NULL,
-    blockedFunction: STR_NULL,
-    ioWait: NUM_NULL,
+    cpu: NUM_UNDEFINED,
+    state: STR_UNDEFINED,
+    blockedFunction: STR_UNDEFINED,
+    ioWait: NUM_UNDEFINED,
     utid: NUM,
     wakerUtid: NUM_NULL,
   });
@@ -101,19 +105,19 @@ export async function getThreadStateFromConstraints(
   const result: ThreadState[] = [];
 
   for (; it.valid(); it.next()) {
-    const ioWait = it.ioWait === null ? undefined : it.ioWait > 0;
+    const ioWait = it.ioWait === undefined ? undefined : it.ioWait > 0;
     const wakerUtid = asUtid(it.wakerUtid || undefined);
 
     // TODO(altimin): Consider fetcing thread / process info using a single
     // query instead of one per row.
     result.push({
       threadStateSqlId: it.threadStateSqlId as ThreadStateSqlId,
-      schedSqlId: fromNumNull(it.schedSqlId) as (SchedSqlId | undefined),
+      schedSqlId: it.schedSqlId as (SchedSqlId | undefined),
       ts: it.ts as TPTimestamp,
       dur: it.dur,
-      cpu: fromNumNull(it.cpu),
-      state: translateState(it.state || undefined, ioWait),
-      blockedFunction: it.blockedFunction || undefined,
+      cpu: it.cpu,
+      state: translateState(it.state, ioWait),
+      blockedFunction: it.blockedFunction,
       thread: await getThreadInfo(engine, asUtid(it.utid)),
       wakerThread: wakerUtid ? await getThreadInfo(engine, wakerUtid) :
                                undefined,

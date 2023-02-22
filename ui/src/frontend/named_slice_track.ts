@@ -17,7 +17,7 @@ import {
   Color,
   hslForSlice,
 } from '../common/colorizer';
-import {STR_NULL} from '../common/query_result';
+import {RowType, STR_NULL} from '../common/query_result';
 
 import {
   BASE_SLICE_ROW,
@@ -55,10 +55,10 @@ export abstract class NamedSliceTrack<
   }
 
   // Converts a SQL result row to an "Impl" Slice.
-  rowToSlice(row: T['row']): T['slice'] {
+  rowToSlice(row: RowType<T['row']>): T['slice'] {
     const baseSlice = super.rowToSlice(row);
     // Ignore PIDs or numeric arguments when hashing.
-    const name = row.name || '';
+    const name: string = row.name || '';
     const nameForHashing = name.replace(/\s?\d+/g, '');
     const hsl = hslForSlice(nameForHashing, /* isSelected=*/ false);
     // We cache the color so we hash only once per query.

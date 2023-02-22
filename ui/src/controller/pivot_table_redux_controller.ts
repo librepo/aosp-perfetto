@@ -18,7 +18,7 @@ import {Actions} from '../common/actions';
 import {DEFAULT_CHANNEL, getCurrentChannel} from '../common/channels';
 import {Engine} from '../common/engine';
 import {featureFlags} from '../common/feature_flags';
-import {ColumnType, STR} from '../common/query_result';
+import {SqlValueType, STR} from '../common/query_result';
 import {
   AreaSelection,
   PivotTableReduxQuery,
@@ -55,7 +55,7 @@ class TreeBuilder {
 
   constructor(
       pivotColumns: number, aggregateColumns: Aggregation[],
-      firstRow: ColumnType[]) {
+      firstRow: SqlValueType[]) {
     this.pivotColumns = pivotColumns;
     this.aggregateColumns = aggregateColumns;
     this.root = this.createNode(firstRow);
@@ -68,7 +68,7 @@ class TreeBuilder {
   }
 
   // Add incoming row to the tree being built.
-  ingestRow(row: ColumnType[]) {
+  ingestRow(row: SqlValueType[]) {
     let tree = this.root;
     this.updateAggregates(tree, row);
     for (let i = 0; i + 1 < this.pivotColumns; i++) {
@@ -89,7 +89,7 @@ class TreeBuilder {
     return this.root;
   }
 
-  updateAggregates(tree: PivotTree, row: ColumnType[]) {
+  updateAggregates(tree: PivotTree, row: SqlValueType[]) {
     for (let i = 0; i < this.aggregateColumns.length; i++) {
       const agg = this.aggregateColumns[i];
 
@@ -115,14 +115,14 @@ class TreeBuilder {
   // Helper method that inserts child node into the tree and returns it, used
   // for more concise modification of local variable pointing to the current
   // node being built.
-  insertChild(tree: PivotTree, key: ColumnType, child: PivotTree): PivotTree {
+  insertChild(tree: PivotTree, key: SqlValueType, child: PivotTree): PivotTree {
     tree.children.set(key, child);
 
     return child;
   }
 
   // Initialize PivotTree from a row.
-  createNode(row: ColumnType[]): PivotTree {
+  createNode(row: SqlValueType[]): PivotTree {
     const aggregates = [];
 
     for (let j = 0; j < this.aggregateColumns.length; j++) {
@@ -207,9 +207,9 @@ export class PivotTableReduxController extends Controller<{}> {
 
     const columns = result.columns();
 
-    const it = result.iter({});
-    function nextRow(): ColumnType[] {
-      const row: ColumnType[] = [];
+    const it = result.iter();
+    function nextRow(): SqlValueType[] {
+      const row: SqlValueType[] = [];
       for (const column of columns) {
         row.push(it.get(column));
       }

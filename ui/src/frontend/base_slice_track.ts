@@ -16,7 +16,7 @@ import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
 import {cropText, drawIncompleteSlice} from '../common/canvas_utils';
 import {colorCompare, colorToStr, GRAY_COLOR} from '../common/colorizer';
-import {NUM, QueryResult} from '../common/query_result';
+import {NUM, QueryResult, RowType} from '../common/query_result';
 import {SelectionKind} from '../common/state';
 import {fromNs, toNs} from '../common/time';
 
@@ -580,14 +580,14 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
     this.slices = slices;
   }
 
-  private rowToSliceInternal(row: T['row']): CastInternal<T['slice']> {
+  private rowToSliceInternal(row: RowType<T['row']>): CastInternal<T['slice']> {
     const slice = this.rowToSlice(row) as CastInternal<T['slice']>;
     slice.x = -1;
     slice.w = -1;
     return slice;
   }
 
-  rowToSlice(row: T['row']): T['slice'] {
+  rowToSlice(row: RowType<T['row']>): T['slice'] {
     const startNsQ = row.tsq;
     const startNs = row.ts;
     let flags = 0;

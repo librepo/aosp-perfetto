@@ -138,7 +138,7 @@ export abstract class AggregationController extends Controller<'main'> {
       return idx;
     }
 
-    const it = result.iter({});
+    const it = result.iter();
     for (let i = 0; it.valid(); it.next(), ++i) {
       for (const column of data.columns) {
         const item = it.get(column.columnId);
