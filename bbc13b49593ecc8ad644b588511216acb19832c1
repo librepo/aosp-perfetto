@@ -177,6 +177,30 @@
       },
       "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55ce27e6_5cfc5a0f",
+        "filename": "ui/src/frontend/tables/table_component.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-22T11:38:43Z",
+      "side": 1,
+      "message": "(upd: a single TableData class is fine, provided that we can better distinguish between private and public methods on it. Also let\u0027s add a comment somewhere that TableData captures the state as well).",
+      "parentUuid": "52114294_e7c925d0",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
