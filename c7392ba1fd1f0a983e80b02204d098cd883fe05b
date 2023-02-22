@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d719ff26_14d65c52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-22T11:28:12Z",
+      "side": 1,
+      "message": "Hi all,\n\nThe main reason for this change is to avoid using the overlay canvas in the slice details panel, so that ultimately we can remove it entirely.\n\nFor this change I tried to do the minimum possible change by just rendering they interrupt details to a small local canvas instead of using the overlay one (as opposed to using DOM elements or SVG or similar).\n\nHowever, positioning the canvas required some tweaking to the grid the CSS so I decided to put these changes into a new .scss file to avoid conflicts with other panels and to keep things simple.\n\nI think the panel looks and works a lot better now, and makes better use of the available horizontal space.",
+      "revId": "c7392ba1fd1f0a983e80b02204d098cd883fe05b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
