@@ -152,33 +152,50 @@ bool MergeFieldInfo(const FtraceEvent::Field& ftrace_field,
   return true;
 }
 
+// Check for any |field->ftrace_name| matches in |ftrace_fields|
+bool CheckFieldMatch(const std::vector<FtraceEvent::Field>& ftrace_fields,
+                     Field* field,
+                     const char* event_name_for_debug) {
+  bool success = false;
+
+  for (const FtraceEvent::Field& ftrace_field : ftrace_fields) {
+    if (GetNameFromTypeAndName(ftrace_field.type_and_name) ==
+        field->ftrace_name) {
+      success = MergeFieldInfo(ftrace_field, field, event_name_for_debug);
+      break;
+    }
+  }
+
+  return success;
+}
+
 // For each field in |fields| find the matching field from |ftrace_fields| (by
 // comparing ftrace_name) and copy the information from the FtraceEvent::Field
 // into the Field (mutating it). If there is no matching field in
 // |ftrace_fields| remove the Field from |fields|. Return the maximum observed
 // 'field end' (offset + size).
-uint16_t MergeFields(const std::vector<FtraceEvent::Field>& ftrace_fields,
-                     std::vector<Field>* fields,
-                     const char* event_name_for_debug) {
+uint16_t MergeFields(
+    const std::vector<FtraceEvent::Field>& ftrace_fields,
+    const std::vector<FtraceEvent::Field>& ftrace_common_fields,
+    std::vector<Field>* fields,
+    const char* event_name_for_debug) {
   uint16_t fields_end = 0;
 
   // Loop over each Field in |fields| modifying it with information from the
   // matching |ftrace_fields| field or removing it.
   auto field = fields->begin();
   while (field != fields->end()) {
-    bool success = false;
-    for (const FtraceEvent::Field& ftrace_field : ftrace_fields) {
-      if (GetNameFromTypeAndName(ftrace_field.type_and_name) !=
-          field->ftrace_name)
-        continue;
+    // Check botth |ftrace_fields| and |ftrace_common_fields| for matches with
+    // |field|. This handles cases where a 'common_' prefixed ftrace_name is not
+    // actually common to all fields but should be treated as 'non-common'
+    // field, e.g, common_flags in sched_waking
+    bool success =
+        CheckFieldMatch(ftrace_fields, &*field, event_name_for_debug) ||
+        CheckFieldMatch(ftrace_common_fields, &*field, event_name_for_debug);
 
-      success = MergeFieldInfo(ftrace_field, &*field, event_name_for_debug);
+    uint16_t field_end = field->ftrace_offset + field->ftrace_size;
+    fields_end = std::max<uint16_t>(fields_end, field_end);
 
-      uint16_t field_end = field->ftrace_offset + field->ftrace_size;
-      fields_end = std::max<uint16_t>(fields_end, field_end);
-
-      break;
-    }
     if (success) {
       ++field;
     } else {
@@ -478,12 +495,14 @@ std::unique_ptr<ProtoTranslationTable> ProtoTranslationTable::Create(
 
     if (!common_fields_processed) {
       common_fields_end =
-          MergeFields(ftrace_event.common_fields, &common_fields, event.name);
+          MergeFields(std::vector<FtraceEvent::Field>(),
+                      ftrace_event.common_fields, &common_fields, event.name);
       common_fields_processed = true;
     }
 
     uint16_t fields_end =
-        MergeFields(ftrace_event.fields, &event.fields, event.name);
+        MergeFields(ftrace_event.fields, ftrace_event.common_fields,
+                    &event.fields, event.name);
 
     event.size = std::max<uint16_t>(fields_end, common_fields_end);
   }

@@ -37,6 +37,7 @@ message SchedWakingFtraceEvent {
   optional int32 prio = 3;
   optional int32 success = 4;
   optional int32 target_cpu = 5;
+  optional uint32 common_flags = 6;
 }
 message SchedWakeupNewFtraceEvent {
   optional string comm = 1;
