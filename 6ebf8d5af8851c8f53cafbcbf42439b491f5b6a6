@@ -16,6 +16,52 @@
       "message": "Next component: a checkbox widget with nice animations and a styling that matches the button widget from the last CL.\nCheck out the gif to see what it looks like: https://screenshot.googleplex.com/JK44h7RX72DDh5k.png",
       "revId": "6ebf8d5af8851c8f53cafbcbf42439b491f5b6a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa6d0715_2f10be50",
+        "filename": "ui/src/assets/widgets/checkbox.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-22T15:25:38Z",
+      "side": 1,
+      "message": "I wonder whether this implementation is a bit of an overkill :)\nI don\u0027t necessarily think this is a big problem since the component itself is self-contained, but I wonder whether just styling an \u003cinput\u003e would be a better tradeoff? Do I undestand correctly that the current implementation allows CSS transitions to be implemented and that would not be possible with just styling \u003cinput\u003e?",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "6ebf8d5af8851c8f53cafbcbf42439b491f5b6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07c5c38a_98b63a09",
+        "filename": "ui/src/frontend/widgets/checkbox.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-22T15:25:38Z",
+      "side": 1,
+      "message": "We have discussed it on chat, but just wanted to leave a comment to track the task - it would be great to have a widget gallery route in the UI to be able to see the component in action on the CI build",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "6ebf8d5af8851c8f53cafbcbf42439b491f5b6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
