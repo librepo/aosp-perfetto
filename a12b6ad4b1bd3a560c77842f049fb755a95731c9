@@ -50,6 +50,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f775d15_ebbf7b58",
+        "filename": "CHANGELOG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-22T18:18:58Z",
+      "side": 1,
+      "message": "mention also the binary size reduction due to separating backends (And the fact that the option exists)? That seems the most relevant news",
+      "revId": "a12b6ad4b1bd3a560c77842f049fb755a95731c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c09e67a_c7de745a",
         "filename": "include/perfetto/tracing/tracing.h",
         "patchSetId": 4
@@ -208,6 +225,29 @@
       "side": 1,
       "message": "Good point.\n\nI\u0027m now keeping the lists sorted by backend type.\n\nIt feels a little bit too general, but specializing (i.e. listing explicitly all the possible backend types as members in TracingMuxerImpl) is much more verbose.\n\nWDYT? Thanks!",
       "parentUuid": "f45bebab_88878560",
+      "revId": "a12b6ad4b1bd3a560c77842f049fb755a95731c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a7c74e3_49bfe4a7",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-22T18:18:58Z",
+      "side": 1,
+      "message": "yes, thanks 😊\nwe tend to over-use vector, which tends to spew so much code on every instantiation (and it\u0027s not always ICF-folded, it can be folded only for the same \u003cT\u003e or for pods)",
+      "range": {
+        "startLine": 508,
+        "startChar": 7,
+        "endLine": 508,
+        "endChar": 11
+      },
       "revId": "a12b6ad4b1bd3a560c77842f049fb755a95731c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

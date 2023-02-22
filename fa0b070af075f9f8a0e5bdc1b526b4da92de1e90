@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd31b6d6_673d35d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-22T18:18:58Z",
+      "side": 1,
+      "message": "Makes sense to me, thanks! Only few comments. but i\u0027d like Eric to have a look as well.",
+      "revId": "fa0b070af075f9f8a0e5bdc1b526b4da92de1e90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
