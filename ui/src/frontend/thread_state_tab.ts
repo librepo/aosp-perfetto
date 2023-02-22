@@ -55,7 +55,7 @@ export class ThreadStateTab extends BottomTab<ThreadStateTabConfig> {
       return m('h2', 'Loading');
     }
     if (!this.state) {
-      return m('h2', `Thread state ${this.config.id} does not exist`);
+      return m('h2', `Thread state with id ${this.config.id} does not exist`);
     }
     return renderDict(threadStateToDict(this.state));
   }

@@ -20,6 +20,10 @@ import {
   isArgTreeArray,
   isArgTreeMap,
 } from '../common/arg_types';
+import {EngineProxy} from '../common/engine';
+import {STR, STR_NULL} from '../common/query_result';
+import {ArgSetId} from '../frontend/sql_types';
+import {arr, dict, Dict, value, Value} from '../frontend/value';
 
 // Converts a flats sequence of key-value pairs into a JSON-like nested
 // structure. Dots in keys are used to create a nested dictionary, indices in
@@ -123,6 +127,36 @@ function fillObject(object: ArgsTreeMap, path: string[], value: string) {
   }
 }
 
+function argsTreeMapToDict(args: ArgsTreeMap): Dict {
+  const convertDict = (tree: ArgsTreeMap) => {
+    const result: {[name: string]: Value} = {};
+    for (const [key, value] of Object.entries(tree)) {
+      result[key] = convertValue(value);
+    }
+    return dict(result);
+  };
+
+  const convertArray = (array: ArgsTreeArray) => {
+    const result: Value[] = [];
+    for (const value of array) {
+      result.push(convertValue(value));
+    }
+    return arr(result);
+  };
+
+  const convertValue = (v: ArgsTree) => {
+    if (isArgTreeArray(v)) {
+      return convertArray(v);
+    } else if (isArgTreeMap(v)) {
+      return convertDict(v);
+    } else {
+      return value(v);
+    }
+  };
+
+  return convertDict(args);
+}
+
 // Segment is either a simple key (e.g. "foo") or a key with an index (e.g.
 // "bar[42]"). This function returns a pair of key and index (if present).
 function parsePathSegment(segment: string): [string, number?] {
@@ -133,4 +167,28 @@ function parsePathSegment(segment: string): [string, number?] {
   const indexStart = segment.indexOf('[');
   const indexString = segment.substring(indexStart + 1, segment.length - 1);
   return [segment.substring(0, indexStart), Math.floor(Number(indexString))];
+}
+
+export async function getArgs(
+    engine: EngineProxy, argSetId: ArgSetId): Promise<Dict> {
+  const query = await engine.query(`
+  select
+    key,
+    display_value as value
+  from args
+  where arg_set_id=${argSetId}
+  `);
+
+  const it = query.iter({
+    key: STR,
+    value: STR_NULL,
+  });
+
+  const result: ArgsTreeMap = {};
+  for (; it.valid(); it.next()) {
+    const value = it.value || 'NULL';
+    fillObject(result, it.key.split('.'), value);
+  }
+
+  return argsTreeMapToDict(result);
 }
