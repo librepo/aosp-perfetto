@@ -20,6 +20,7 @@ import {QueryResponse} from '../common/queries';
 
 import {globals} from './globals';
 import {createPage} from './pages';
+import {WidgetGallery} from './widgets/widget_gallery';
 
 
 interface StatsSectionAttrs {
@@ -334,5 +335,11 @@ export const TraceInfoPage = createPage({
 
         }),
     );
+  },
+});
+
+export const WidgetGalleryPage = createPage({
+  view() {
+    return m(WidgetGallery);
   },
 });
