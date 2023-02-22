@@ -183,5 +183,20 @@ bool TracingMuxerImplInternalsForTest::DoesSystemBackendHaveSMB() {
   return service && service->shared_memory();
 }
 
+// static
+void TracingMuxerImplInternalsForTest::ClearIncrementalState() {
+  auto* muxer =
+      reinterpret_cast<TracingMuxerImpl*>(TracingMuxerImpl::instance_);
+  for (const auto& data_source : muxer->data_sources_) {
+    for (uint32_t i = 0; i < internal::kMaxDataSourceInstances; i++) {
+      auto* internal_state = data_source.static_state->TryGet(i);
+      if (!internal_state)
+        continue;
+      muxer->ClearDataSourceIncrementalState(
+          internal_state->backend_id, internal_state->data_source_instance_id);
+    }
+  }
+}
+
 }  // namespace test
 }  // namespace perfetto
