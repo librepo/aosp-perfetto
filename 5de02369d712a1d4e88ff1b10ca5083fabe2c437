@@ -34,6 +34,24 @@
       "parentUuid": "2808280f_77114d33",
       "revId": "5de02369d712a1d4e88ff1b10ca5083fabe2c437",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b8796ad_5977c374",
+        "filename": "src/tracing/test/api_test_support.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-02-22T10:45:32Z",
+      "side": 1,
+      "message": "Calling TracingMuxerImpl::ClearDataSourceIncrementalState fails on a thread check. I think setting the flag directly in the datasource makes more sense in this case.",
+      "parentUuid": "c71c66f7_0bd39392",
+      "revId": "5de02369d712a1d4e88ff1b10ca5083fabe2c437",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
