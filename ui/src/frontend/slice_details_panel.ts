@@ -23,24 +23,60 @@ import {globals, SliceDetails, ThreadDesc} from './globals';
 import {PanelSize} from './panel';
 import {scrollToTrackAndTs} from './scroll_helper';
 import {SlicePanel} from './slice_panel';
+import {Button} from './widgets/button';
 
 export class SliceDetailsPanel extends SlicePanel {
+  private readonly canvasWidth = 360;
+  private readonly canvasHeight = 300;
   view() {
     const sliceInfo = globals.sliceDetails;
     if (sliceInfo.utid === undefined) return;
     const threadInfo = globals.threads.get(sliceInfo.utid);
 
+    const [sliceHeader, sliceContent] =
+        this.renderSliceDetails(sliceInfo, threadInfo);
+    const [intHeader, intContent] = this.renderIntDetails(sliceInfo);
+
+    // This guy is formatted as a 2x2 grid, so we need to populate the elements
+    // row by row
     return m(
-        '.details-panel',
-        m('.details-panel-heading',
-          m('h2.split', `Slice Details`),
-          (sliceInfo.wakeupTs && sliceInfo.wakerUtid) ?
-              m('h2.split', 'Scheduling Latency') :
-              ''),
-        this.getDetails(sliceInfo, threadInfo));
+        '.slice-details-panel',
+        sliceHeader,
+        intHeader,
+        sliceContent,
+        intContent,
+    );
   }
 
-  getDetails(sliceInfo: SliceDetails, threadInfo: ThreadDesc|undefined) {
+  private renderSliceDetails(sliceInfo: SliceDetails, threadInfo?: ThreadDesc) {
+    return [
+      m('h1', 'Slice Details'),
+      this.renderDetails(sliceInfo, threadInfo),
+    ];
+  }
+
+  private renderIntDetails(sliceInfo: SliceDetails) {
+    if (this.hasInterruptDetails(sliceInfo)) {
+      const style = {
+        width: `${this.canvasWidth}px`,
+        height: `${this.canvasHeight}px`,
+      };
+      return [
+        m('h1', 'Scheduling Latency'),
+        m('canvas[ref=canvas]', {style}),
+      ];
+    } else {
+      // Return two empty divs when we don't have interrupt details, which
+      // keeps the grid ordering happy. These divs will collapse to 0 width.
+      return [m(''), m('')];
+    }
+  }
+
+  private hasInterruptDetails({wakeupTs, wakerUtid}: SliceDetails) {
+    return wakeupTs !== undefined && wakerUtid !== undefined;
+  }
+
+  private renderDetails(sliceInfo: SliceDetails, threadInfo?: ThreadDesc) {
     if (!threadInfo || sliceInfo.ts === undefined ||
         sliceInfo.dur === undefined) {
       return null;
@@ -49,13 +85,22 @@ export class SliceDetailsPanel extends SlicePanel {
         m('tr',
           m('th', `Process`),
           m('td', `${threadInfo.procName} [${threadInfo.pid}]`)),
-        m('tr',
-          m('th', `Thread`),
-          m('td',
-            `${threadInfo.threadName} [${threadInfo.tid}]`,
-            m('i.material-icons.grey',
-              {onclick: () => this.goToThread(), title: 'Go to thread'},
-              'call_made'))),
+        m(
+            'tr',
+            m('th', `Thread`),
+            m(
+                'td',
+                `${threadInfo.threadName} [${threadInfo.tid}]`,
+                m(Button, {
+                  icon: 'call_made',
+                  title: 'Go to thread',
+                  minimal: true,
+                  compact: true,
+                  onclick: () => this.goToThread(),
+                  classes: 'line-end-link',
+                }),
+                ),
+            ),
         m('tr', m('th', `Cmdline`), m('td', threadInfo.cmdline)),
         m('tr', m('th', `Start time`), m('td', `${timeToCode(sliceInfo.ts)}`)),
         m('tr',
@@ -83,10 +128,7 @@ export class SliceDetailsPanel extends SlicePanel {
         }
       }
 
-      return m(
-          '.details-table',
-          m('table.half-width-panel', tableRows),
-      );
+      return m('table', tableRows);
     }
   }
 
@@ -120,14 +162,38 @@ export class SliceDetailsPanel extends SlicePanel {
     }
   }
 
+  oncreate(vnode: m.VnodeDOM) {
+    this.onupdate(vnode);
+  }
 
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+  onupdate({dom}: m.VnodeDOM) {
+    if (!dom) return;
+    const el = dom.querySelector('[ref=canvas]');
+    if (!el) return;
+    const canvasEl = el as HTMLCanvasElement;
+    const ctx = canvasEl.getContext('2d')!;
+
+    const scale = window.devicePixelRatio;
+    canvasEl.width = Math.floor(this.canvasWidth * scale);
+    canvasEl.height = Math.floor(this.canvasHeight * scale);
+    ctx.scale(scale, scale);
+    const size: PanelSize = {
+      width: canvasEl.width,
+      height: canvasEl.height,
+    };
+    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+    this.renderLocalCanvas(ctx, size);
+  }
+
+  renderCanvas(_ctx: CanvasRenderingContext2D, _size: PanelSize) {}
+
+  private renderLocalCanvas(ctx: CanvasRenderingContext2D, _size: PanelSize) {
     const details = globals.sliceDetails;
     // Show expanded details on the scheduling of the currently selected slice.
     if (details.wakeupTs && details.wakerUtid !== undefined) {
       const threadInfo = globals.threads.get(details.wakerUtid);
       // Draw diamond and vertical line.
-      const startDraw = {x: size.width / 2 + 20, y: 52};
+      const startDraw = {x: 20, y: 20};
       ctx.beginPath();
       ctx.moveTo(startDraw.x, startDraw.y + 28);
       ctx.fillStyle = 'black';
