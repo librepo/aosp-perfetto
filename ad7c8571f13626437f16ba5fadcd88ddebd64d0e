@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f5fe8e_c070b8b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-23T16:22:14Z",
+      "side": 1,
+      "message": "I don\u0027t like the idea of having both NUM_NULL and NUM_UNDEFINED as that causes too much cognitive complexity and people will start using them arbitrarily.\nCan we instead have a helper function to wrap conversions from undefined?",
+      "revId": "ad7c8571f13626437f16ba5fadcd88ddebd64d0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
