@@ -52,6 +52,24 @@
       "parentUuid": "562af172_395b4d57",
       "revId": "ad7c8571f13626437f16ba5fadcd88ddebd64d0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab3dfe90_33764e54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-23T16:38:47Z",
+      "side": 1,
+      "message": "WDYT about replacing NUM_NULL with NUM_UNDEFINED completely? It\u0027s more of a churn, but maybe it will get us in a better place for the longer term?",
+      "parentUuid": "b9afa10a_f7c77a97",
+      "revId": "ad7c8571f13626437f16ba5fadcd88ddebd64d0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
