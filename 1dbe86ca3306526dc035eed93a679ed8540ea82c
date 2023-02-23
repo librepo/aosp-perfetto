@@ -357,6 +357,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bfab239c_b449efb6",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-23T13:28:41Z",
+      "side": 1,
+      "message": "We can implement this comparison ourselves using `instanceof` on top of `sortKey`, right?\n\nI think that requiring the users to pass comparator will add unnecessarily boilerplate to the users of this table component.",
+      "parentUuid": "89aea749_0d0e1cd1",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 0
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35a0881b_d9a82347",
         "filename": "ui/src/frontend/tables/table_component.ts",
         "patchSetId": 3

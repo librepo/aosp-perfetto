@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a414857b_b2128c9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-23T13:28:41Z",
+      "side": 1,
+      "message": "Hm, could you help me understand how https://r.android.com/2447305 affects this patch?\n\nOverall I would still recommend splitting and landing the core bits here without sorting support now without waiting for anything else.",
+      "parentUuid": "aca8e437_b7e3d96b",
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a3f1157_a4efd995",
         "filename": "ui/src/frontend/tables/favorite_slices.ts",
         "patchSetId": 4
