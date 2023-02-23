@@ -65,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb9e39e_2c55f1c2",
+        "filename": "CHANGELOG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-23T14:38:59Z",
+      "side": 1,
+      "message": "There\u0027s a CHANGELOG entry for that in the previous release already.",
+      "parentUuid": "6f775d15_ebbf7b58",
+      "revId": "a12b6ad4b1bd3a560c77842f049fb755a95731c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c09e67a_c7de745a",
