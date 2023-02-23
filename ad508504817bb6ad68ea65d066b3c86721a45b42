@@ -60,6 +60,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58c97167_1342170e",
+        "filename": "protos/perfetto/trace_processor/blob.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-23T23:41:34Z",
+      "side": 1,
+      "message": "Is there a use case for representing the stack as multiple callsite_id?\nPerhaps otherwise the stack could be represented as (this seems conceptually simpler):\n\n```\n  message Entry {\n    oneof entry {\n      string name \u003d 1;\n      uint32 frame_id \u003d 2;\n    }\n  }\n\n  oneof {\n    repeated Entry entries \u003d 1;\n    uint32 callsite_id \u003d 2;\n  }\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 62
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "654e5779_457150fb",
+        "filename": "protos/perfetto/trace_processor/blob.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-23T23:41:34Z",
+      "side": 1,
+      "message": "Nit: entries",
+      "range": {
+        "startLine": 35,
+        "startChar": 29,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13fd3d9c_76424082",
         "filename": "src/tools/protoprofile/main.cc",
         "patchSetId": 2
