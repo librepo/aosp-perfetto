@@ -34,6 +34,23 @@
       "parentUuid": "4f662ffa_2ae981bf",
       "revId": "cb42600857c6e3a830c3a5685139f255083f4b9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2993e29d_a65b18ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-23T16:54:14Z",
+      "side": 1,
+      "message": "ok thanks for the explanation. if this is onnly in TP agree with your assessment",
+      "revId": "cb42600857c6e3a830c3a5685139f255083f4b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
