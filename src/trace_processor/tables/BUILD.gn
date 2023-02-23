@@ -26,7 +26,12 @@ perfetto_tp_tables("tables_python") {
 source_set("tables") {
   sources = [
     "android_tables.h",
+    "comparators.cc",
+    "comparators.h",
     "counter_tables.h",
+    "filtering_utils.h",
+    "filtering_v2.cc",
+    "filtering_v2.h",
     "flow_tables.h",
     "macros.h",
     "macros_internal.h",
@@ -53,6 +58,7 @@ perfetto_tp_tables("py_tables_unittest") {
 source_set("unittests") {
   testonly = true
   sources = [
+    "filtering_unittest.cc",
     "macros_unittest.cc",
     "py_tables_unittest.cc",
   ]
