@@ -16,6 +16,23 @@
       "message": "classic \"works for me locally\" :) but no idea if it\u0027s the right way, or even if you folks want this..",
       "revId": "e1a3d622cf725eb1e141d5360a14e103c9450b96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65b0d5ee_c24ed620",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-23T10:49:15Z",
+      "side": 1,
+      "message": "thanks! :)",
+      "revId": "e1a3d622cf725eb1e141d5360a14e103c9450b96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
