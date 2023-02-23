@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84cf3595_1e56a77f",
+        "filename": "test/trace_processor/diff_tests/android/tests_adservices.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-23T10:17:49Z",
+      "side": 1,
+      "message": "You don\u0027t need to specify such a long name. The name of the test will already be AndroidAdservices::test_{sth sth}, so you can just name it test_select_ads for example",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 40
+      },
+      "revId": "96d796e562b73e9d946226dec9e6b299af3522e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b787660_1e8a3df5",
+        "filename": "test/trace_processor/diff_tests/android/tests_adservices.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-23T10:17:49Z",
+      "side": 1,
+      "message": "Whitespace",
+      "range": {
+        "startLine": 40,
+        "startChar": 9,
+        "endLine": 40,
+        "endChar": 13
+      },
+      "revId": "96d796e562b73e9d946226dec9e6b299af3522e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
