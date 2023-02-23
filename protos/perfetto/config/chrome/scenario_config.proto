@@ -1,0 +1,96 @@
+/*
+ * Copyright (C) 2023 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package perfetto.protos;
+
+import "protos/perfetto/config/trace_config.proto";
+
+message TimeDelta {
+  oneof time {
+    // The length of time in milliseconds, seconds, minutes and hours
+    // respectively.
+    int64 milliseconds = 1;
+    int64 seconds = 2;
+    int64 minutes = 3;
+    int64 hours = 4;
+  }
+}
+
+// Rule that triggers scenario events (e.g. start, stop).
+message TriggerRule {
+  // Rule unique name.
+  optional string name = 1;
+
+  // A value between 0 and 1 which encodes the probability this rule is
+  // triggered.
+  optional float trigger_chance = 2;
+
+  // Additional delay on the trigger below.
+  optional TimeDelta delay = 3;
+
+  // Chrome histogram rule.
+  message HistogramTrigger {
+    optional string histogram_name = 1;
+    optional int64 lower_value = 2;
+    optional int64 upper_value = 3;
+  }
+  // Repeating timer.
+  message RepeatingInterval {
+    optional TimeDelta period = 1;
+    optional bool randomized = 2;
+  }
+  oneof trigger {
+    // Named triggers defined in client code.
+    string manual_trigger_name = 4;
+    HistogramTrigger histogram = 5;
+    RepeatingInterval repeating_interval = 6;
+  }
+}
+
+// Common config for a root scenario and interesting region.
+message BasicScenarioConfig {
+  // Scenario unique name.
+  optional string name = 1;
+
+  // When triggered, starts the scenario. This starts a tracing session and data
+  // sources for root scenarios.
+  repeated TriggerRule start_rule = 3;
+  // When triggered, stops the tracing session and attempts to upload the trace.
+  repeated TriggerRule upload_rule = 4;
+  // When triggered, stops the scenario. This stops the tracing session discards
+  // the trace for root scenarios, and reverts back to the root scenario for
+  // interesting regions.
+  repeated TriggerRule stop_rule = 5;
+}
+
+// Root scenario config.
+message ScenarioConfig {
+  optional BasicScenarioConfig basic_config = 1;
+
+  // When triggered, starts the scenario by initializing a tracing session,
+  // without starting data sources, and wait for a `start_rule`.
+  repeated TriggerRule setup_rule = 2;
+
+  optional TraceConfig trace_config = 3;
+
+  repeated BasicScenarioConfig interesting_region = 4;
+}
+
+message ScenarioConfigSet {
+  repeated ScenarioConfig scenario = 1;
+}
