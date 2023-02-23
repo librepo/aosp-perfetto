@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c68163c_1f868b1e",
+        "filename": "ui/src/assets/widgets_page.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-23T10:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3048a5e9_4d82adbf",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 8
+      },
+      "revId": "13d30878b4b137b667bbbf7e295b5236d52e7b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c8cb146_cc01ff78",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a460ec_277c86fd",
+        "filename": "ui/src/assets/widgets_page.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-23T10:59:13Z",
+      "side": 1,
+      "message": "Nope, good spot.",
+      "parentUuid": "8c8cb146_cc01ff78",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "13d30878b4b137b667bbbf7e295b5236d52e7b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adf19bae_c19c2218",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-02-23T10:21:18Z",
       "side": 1,
       "message": "Nit: `this.opts ?? initialOpts`",
+      "range": {
+        "startLine": 36,
+        "startChar": 17,
+        "endLine": 36,
+        "endChar": 53
+      },
+      "revId": "13d30878b4b137b667bbbf7e295b5236d52e7b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d91f5e3_4c607634",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-23T10:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adf19bae_c19c2218",
       "range": {
         "startLine": 36,
         "startChar": 17,

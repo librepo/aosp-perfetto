@@ -130,6 +130,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0beaeb1e_904b6f1f",
+        "filename": "ui/src/assets/widgets/checkbox.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-23T10:59:13Z",
+      "side": 1,
+      "message": "Interesting point. Should be addressed in Patchset 4.",
+      "parentUuid": "c22b5b79_76b23067",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "6ebf8d5af8851c8f53cafbcbf42439b491f5b6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07c5c38a_98b63a09",
