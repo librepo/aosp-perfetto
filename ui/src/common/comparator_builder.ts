@@ -23,7 +23,8 @@ export class EqualsBuilder<T> {
     this.second = second;
   }
 
-  comparePrimitive(getter: (arg: T) => string | number): EqualsBuilder<T> {
+  comparePrimitive(getter: (arg: T) => string | number | boolean):
+      EqualsBuilder<T> {
     if (this.result) {
       this.result = getter(this.first) === getter(this.second);
     }

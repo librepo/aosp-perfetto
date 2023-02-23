@@ -19,6 +19,7 @@ import {
   RegularColumn,
   TableColumn,
 } from '../frontend/pivot_table_redux_types';
+import {ColumnType} from './query_result';
 
 /**
  * A plain js object, holding objects of type |Class| keyed by string id.
@@ -429,8 +430,6 @@ export interface PivotTableReduxAreaState {
   tracks: string[];
 }
 
-export type SortDirection = 'DESC'|'ASC';
-
 export interface PivotTableReduxState {
   // Currently selected area, if null, pivot table is not going to be visible.
   selectionArea?: PivotTableReduxAreaState;
@@ -475,8 +474,28 @@ export interface LoadedConfigNamed {
 export type LoadedConfig =
     LoadedConfigNone|LoadedConfigAutomatic|LoadedConfigNamed;
 
+export interface Slice {
+  id: number;
+  trackId: number;
+  name: string;
+  category: string;
+  arguments: ColumnType[];
+}
+
+export interface SlicesSqlData {
+  slices: Slice[];
+  argumentNames: string[];
+}
+
+export interface FavoriteSlicesState {
+  stateVersion: number;
+  sliceIds: number[];
+  argNames: string[];
+}
+
 export interface NonSerializableState {
   pivotTableRedux: PivotTableReduxState;
+  favoriteSlices: FavoriteSlicesState;
 }
 
 export interface LogFilteringCriteria {
