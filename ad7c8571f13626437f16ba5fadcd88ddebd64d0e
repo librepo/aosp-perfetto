@@ -88,6 +88,24 @@
       "parentUuid": "ab3dfe90_33764e54",
       "revId": "ad7c8571f13626437f16ba5fadcd88ddebd64d0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995a6aac_7982334c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-23T16:49:17Z",
+      "side": 1,
+      "message": "\u003e\u003e You could argue that it\u0027s as dangerous as doing that in other places.\n\nNot sure how many places return number | null or string | null in the web APIs — object | null is not really a problem and I guess a majority of returned things are objects?\n\n\nBtw, I totally agree with you that having both NUM_NULL and NUM_UNDEFINED is unfortunate and I\u0027m interested in a better solution (still hoping that something better than \"let\u0027s hope that folks don\u0027t forget to use the right helper\" exists).\n\nWDYT about having a separate method / parameter in addition to `iter` and `firstRow` which would automatically replace nulls with undefined?",
+      "parentUuid": "80c0fc75_5d617b9a",
+      "revId": "ad7c8571f13626437f16ba5fadcd88ddebd64d0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
