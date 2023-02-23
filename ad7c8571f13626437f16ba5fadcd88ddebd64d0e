@@ -34,6 +34,24 @@
       "parentUuid": "01f5fe8e_c070b8b6",
       "revId": "ad7c8571f13626437f16ba5fadcd88ddebd64d0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9afa10a_f7c77a97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-23T16:35:32Z",
+      "side": 1,
+      "message": "Maybe we should have a presubmit then.\nYou could argue that it\u0027s as dangerous as doing that in other places.\nUnforutnately this null thing is super annoying. Even more because some web apis return null, some of them undefined, it\u0027s a mess.\nI wouldn\u0027t fix this problem at this layer.",
+      "parentUuid": "562af172_395b4d57",
+      "revId": "ad7c8571f13626437f16ba5fadcd88ddebd64d0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
