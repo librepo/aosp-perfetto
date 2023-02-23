@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbb4d177_0461cdd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-23T14:17:46Z",
+      "side": 1,
+      "message": "I\u0027d like to avoid working on the component in complete isolation - widget gallery will give us a way to iterate on the component while having a way to interact with it",
+      "parentUuid": "a414857b_b2128c9f",
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a3f1157_a4efd995",
         "filename": "ui/src/frontend/tables/favorite_slices.ts",
         "patchSetId": 4

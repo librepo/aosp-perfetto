@@ -381,6 +381,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc4d190c_c67270dc",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-23T14:17:46Z",
+      "side": 1,
+      "message": "I have added utility comparison functions for builtin types, as well as a way to combine those (having an API similar to sort key) and builtin functions for the case where the ColumnDescriptor returns a primitive value. I think that should be sufficient to avoid most of the boilerplate.\n\n`instanceof` checks require sacrificing type safety, which is fine in some cases but I don\u0027t think that\u0027s one of those.",
+      "parentUuid": "bfab239c_b449efb6",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 0
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35a0881b_d9a82347",
         "filename": "ui/src/frontend/tables/table_component.ts",
         "patchSetId": 3
