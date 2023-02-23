@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deded984_b9c6c17c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-23T21:06:56Z",
+      "side": 1,
+      "message": "Etienne, this is how protoprofile would look like with the new functions.",
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
