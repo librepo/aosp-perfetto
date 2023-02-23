@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b0ccc3_9930ff5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-23T11:34:48Z",
+      "side": 1,
+      "message": "Thanks! Looks great IMO, I\u0027ll leave Primiano to approve in case he has further concerns about not using \u003cinput\u003e",
+      "revId": "70d85c9e42c2a08cd28893fedba41c86f030795b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
