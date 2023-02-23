@@ -16,6 +16,299 @@
       "message": "Etienne, this is how protoprofile would look like with the new functions.",
       "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df38564a_513f6e83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-23T21:34:09Z",
+      "side": 1,
+      "message": "On the high level, looks good! On the lower level, here\u0027s a bunch of nits for you.",
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "674618d7_41cd0567",
+        "filename": "protos/perfetto/trace_processor/blob.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-23T21:34:09Z",
+      "side": 1,
+      "message": "BLOB is not really an attribute of a proto message, but how trace processor / SQL pass it around, yes?\n\nIf that\u0027s the case, maybe just `Stack` is an appropriate name here?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13fd3d9c_76424082",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-23T21:34:09Z",
+      "side": 1,
+      "message": "Could we add PROTO_CONTENT_TO_STACK function to stdlib?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 8
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942b8597_e2cd5902",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-23T21:34:09Z",
+      "side": 1,
+      "message": "Could we avoid duplication (the code handling field name / field type / arg_set_id /etc.",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 16
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49444860_bce2b17f",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-23T21:34:09Z",
+      "side": 1,
+      "message": "I find recursive SQL very confusing so I wonder if we could take a few steps to mitigate that:\n- Explicitly separate the steps preparing the data from the step performing the recursion. \n- Explicitly call out recursion in a comment.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 45
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d0f9f6_9720b695",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-23T21:34:09Z",
+      "side": 1,
+      "message": "protoprofile also exposes a few other different parameters, so let\u0027s account for that as well?",
+      "range": {
+        "startLine": 61,
+        "startChar": 31,
+        "endLine": 61,
+        "endChar": 62
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c9245c_9dce6a56",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-23T21:34:09Z",
+      "side": 1,
+      "message": "This sounds fairly generic, I wonder if it already exists or if it should be moved to a shared location.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 56
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb7f0c53_4e75fffd",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-23T21:34:09Z",
+      "side": 1,
+      "message": "A fly-by improvement idea while we at it:\n\nHaving to explicitly manage memory here sounds horrible. I wonder if instead passing SqlValue\u0026, SqlFunction::Destructors\u0026 to these functions we could pass a dedicated `ReturnValue` interface?\n\n`ReturnValue` could have explicit `ReturnStaticString` and `ReturnDynamicString` methods and hide all of the explicit memory management from its users.",
+      "range": {
+        "startLine": 83,
+        "startChar": 32,
+        "endLine": 83,
+        "endChar": 69
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fd32521_851d2c01",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-23T21:34:09Z",
+      "side": 1,
+      "message": "Here and below: let\u0027s add brief comments to these functions?",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 47
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddb8a47e_f3cd5c56",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-23T21:34:09Z",
+      "side": 1,
+      "message": "root?",
+      "range": {
+        "startLine": 106,
+        "startChar": 42,
+        "endLine": 106,
+        "endChar": 46
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c87b3a_10ab665c",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-23T21:34:09Z",
+      "side": 1,
+      "message": "Which function?",
+      "range": {
+        "startLine": 106,
+        "startChar": 17,
+        "endLine": 106,
+        "endChar": 29
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2254634d_f07c3ef7",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-23T21:34:09Z",
+      "side": 1,
+      "message": "nit: iterates",
+      "range": {
+        "startLine": 107,
+        "startChar": 43,
+        "endLine": 107,
+        "endChar": 50
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f385f2c2_5661ce2e",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-23T21:34:09Z",
+      "side": 1,
+      "message": "Let\u0027s explicitly list the functions here?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
