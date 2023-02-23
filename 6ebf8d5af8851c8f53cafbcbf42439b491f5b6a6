@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af16435c_62a2c35f",
+        "filename": "ui/src/assets/widgets/checkbox.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-23T09:47:41Z",
+      "side": 1,
+      "message": "AFAICT it\u0027s not just about transitions, you can\u0027t style the default checkbox at all without entirely replacing it.",
+      "parentUuid": "11dcdfa8_d7e93727",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "6ebf8d5af8851c8f53cafbcbf42439b491f5b6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07c5c38a_98b63a09",
         "filename": "ui/src/frontend/widgets/checkbox.ts",
         "patchSetId": 2
@@ -95,6 +119,30 @@
       "writtenOn": "2023-02-22T15:25:38Z",
       "side": 1,
       "message": "We have discussed it on chat, but just wanted to leave a comment to track the task - it would be great to have a widget gallery route in the UI to be able to see the component in action on the CI build",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "6ebf8d5af8851c8f53cafbcbf42439b491f5b6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52f4fc71_d718cc4e",
+        "filename": "ui/src/frontend/widgets/checkbox.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-23T09:47:41Z",
+      "side": 1,
+      "message": "See the latest patchset - I.e. https://storage.googleapis.com/perfetto-ci-artifacts/20230222212613--cls-2447305-3--ui-clang-x86_64-release/ui/index.html#!/widgets",
+      "parentUuid": "07c5c38a_98b63a09",
       "range": {
         "startLine": 32,
         "startChar": 0,

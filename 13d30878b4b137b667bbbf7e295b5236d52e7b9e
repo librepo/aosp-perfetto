@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "580116bd_f05fea1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-23T09:47:41Z",
+      "side": 1,
+      "message": "Added a widgets page at the /widgets route. You can see the result here: https://storage.googleapis.com/perfetto-ci-artifacts/20230222212613--cls-2447305-3--ui-clang-x86_64-release/ui/index.html#!/widgets",
+      "revId": "13d30878b4b137b667bbbf7e295b5236d52e7b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
