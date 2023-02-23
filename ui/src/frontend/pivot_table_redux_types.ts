@@ -12,9 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {SortDirection} from '../base/comparison_utils';
 import {EqualsBuilder} from '../common/comparator_builder';
 import {ColumnType} from '../common/query_result';
-import {SortDirection} from '../common/state';
 
 // Node in the hierarchical pivot tree. Only leaf nodes contain data from the
 // query result.
