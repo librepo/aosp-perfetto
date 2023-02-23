@@ -151,7 +151,7 @@
 #endif
 
 #define PERFETTO_INTERNAL_SCOPED_TRACK_EVENT(category, name, ...)             \
-  struct PERFETTO_UID(ScopedEvent) {                                          \
+  struct {                                                                    \
     struct EventFinalizer {                                                   \
       /* The parameter is an implementation detail. It allows the          */ \
       /* anonymous struct to use aggregate initialization to invoke the    */ \
