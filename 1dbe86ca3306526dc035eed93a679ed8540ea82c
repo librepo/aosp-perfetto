@@ -331,6 +331,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89aea749_0d0e1cd1",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-23T12:22:26Z",
+      "side": 1,
+      "message": "`sortKey` doesn\u0027t really works because there is no uniform way to compare even primitive values in JavaScript. Ended up adding binary comparison predicate as an optional attribute to ColumnDescriptor.",
+      "parentUuid": "1d6d5d02_70385b64",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 0
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35a0881b_d9a82347",

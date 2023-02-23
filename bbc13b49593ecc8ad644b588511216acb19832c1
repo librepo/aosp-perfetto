@@ -20,6 +20,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aca8e437_b7e3d96b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-23T12:22:26Z",
+      "side": 1,
+      "message": "So far it looks like sorting is going to be quite fundamental feature of the table, since after the changes predicate has been moved into `ColumnDescriptor`. The split across slice/non-slice boundary might be feasible though; for the moment I\u0027ll wait submission of https://r.android.com/2447305 before working on splitting because that would give us a way to have a usage of component in the CL that introduces it (which would be useful if it would need some iterations)",
+      "parentUuid": "07b384ed_d79c4d0e",
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e2ca192_72de6532",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-23T12:22:26Z",
+      "side": 1,
+      "message": "(Not all comments have been addressed yet, sending intermediate patch with some updates on comment threads)",
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a3f1157_a4efd995",
         "filename": "ui/src/frontend/tables/favorite_slices.ts",
         "patchSetId": 4
@@ -54,6 +89,30 @@
       "writtenOn": "2023-02-21T19:42:45Z",
       "side": 1,
       "message": "Why do we need this wrapper? I\u0027d have thought that calling `this.modalHolder.update()` from `viewTab` should be enough?",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d7a9a4_f019ff67",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-23T12:22:26Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "250ffe41_cb621e01",
       "range": {
         "startLine": 47,
         "startChar": 6,
@@ -110,6 +169,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf37f660_68bd04a6",
+        "filename": "ui/src/frontend/tables/table_component.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-23T12:22:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93f99dae_44db7395",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a904064b_88039f6b",
@@ -123,6 +206,30 @@
       "writtenOn": "2023-02-21T19:42:45Z",
       "side": 1,
       "message": "That\u0027s probably too specific for the generic table: won\u0027t \"name\" be enough?\n\n(if not, we\u0027d be probably better off introducing something like per-column \"key\").",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9a261e4_5957468c",
+        "filename": "ui/src/frontend/tables/table_component.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-23T12:22:26Z",
+      "side": 1,
+      "message": "I\u0027ve dropped this completely; since the sorting is a builtin feature of the table component, it makes sense to put a sorting predicate directly into `ColumnDescriptor`.",
+      "parentUuid": "a904064b_88039f6b",
       "range": {
         "startLine": 29,
         "startChar": 0,
