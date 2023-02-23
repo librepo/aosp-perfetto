@@ -70,6 +70,24 @@
       "parentUuid": "b9afa10a_f7c77a97",
       "revId": "ad7c8571f13626437f16ba5fadcd88ddebd64d0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80c0fc75_5d617b9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-23T16:40:18Z",
+      "side": 1,
+      "message": "hmm that breaks the principle of least surprise.\nit is very unexpected that a NULL column returns undefined rather than null.\nAlso go figure all the places, pretty sure we\u0027ll break various places in the attempt of migrating over.",
+      "parentUuid": "ab3dfe90_33764e54",
+      "revId": "ad7c8571f13626437f16ba5fadcd88ddebd64d0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
