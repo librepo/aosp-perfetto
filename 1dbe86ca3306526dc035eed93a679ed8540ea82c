@@ -189,6 +189,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89e49770_9b8e00d2",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-23T16:02:26Z",
+      "side": 1,
+      "message": "I\u0027ve renamed the file and classes to reflect that this can be a tab with generic slices, rather than favorite slices per se; and while there\u0027s no explicit `slicesAsTable` function as in your sketch, `getSlices` does return a typed collection of slices.",
+      "parentUuid": "a26729e2_9969dbd4",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 51
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a73b57fc_4f7dc9ac",

@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8e39283_1324426f",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-23T16:02:26Z",
+      "side": 1,
+      "message": "Just to clarify, do you want *both* generic bottom tab for displaying a bunch of slices, as well as extracting a separate component? (I assume this can be useful if you want a new tab with slices table as well as some additional components, but the table itself is quite big so I\u0027m not sure anything like that would look good)",
+      "parentUuid": "8a3f1157_a4efd995",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "250ffe41_cb621e01",
         "filename": "ui/src/frontend/tables/favorite_slices.ts",
         "patchSetId": 4
@@ -172,6 +196,54 @@
       "writtenOn": "2023-02-21T19:42:45Z",
       "side": 1,
       "message": "Let\u0027s avoid explicit state version management wherever possible as it adds a lot of complexity, makes everything much harder to reason about and is bound to give us a lot of headaches.\n\nInstead, let\u0027s just pass the necessary parameters (e.g. a list of slice ids) to the BottomTab / component and make them constant for a given BottomTab / component.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 39
+      },
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ce15bd_6ee3da82",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-23T16:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5330ccb_96f0a660",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 39
+      },
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b71f7fc7_1330dd36",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-23T16:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5330ccb_96f0a660",
       "range": {
         "startLine": 96,
         "startChar": 0,
@@ -299,6 +371,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5801f03_53574933",
+        "filename": "ui/src/frontend/tables/table_component.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-23T16:02:26Z",
+      "side": 1,
+      "message": "Good point about hiding the members, done. All the methods that are available right now are supposed to be public API.",
+      "parentUuid": "71d262ec_eb986d9f",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52114294_e7c925d0",
@@ -336,6 +432,30 @@
       "side": 1,
       "message": "(upd: a single TableData class is fine, provided that we can better distinguish between private and public methods on it. Also let\u0027s add a comment somewhere that TableData captures the state as well).",
       "parentUuid": "52114294_e7c925d0",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ac60a1_88b56c0a",
+        "filename": "ui/src/frontend/tables/table_component.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-23T16:02:26Z",
+      "side": 1,
+      "message": "Added a comment, made members private",
+      "parentUuid": "55ce27e6_5cfc5a0f",
       "range": {
         "startLine": 70,
         "startChar": 0,
