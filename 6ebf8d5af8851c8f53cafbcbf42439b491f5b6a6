@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c22b5b79_76b23067",
+        "filename": "ui/src/assets/widgets/checkbox.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-23T10:21:18Z",
+      "side": 1,
+      "message": "I\u0027ve tried out navigating by checkboxes using Tab button in the current implementation on the widget gallery page, and I don\u0027t think it works at all. I think that might be fixable in the current implementation though? (`:focused` state can be styled, however I\u0027m not sure whether the tab order can include hidden input elements)\n\nTo be fair, broken keyboard navigation is the case right now for a lot of widgets in Perfetto UI at the moment. If this component will be working correctly with it and we\u0027ll start to use it more consistently this can lead to significant improvements in terms of being able to use the UI from the keyboard, that\u0027s why I think it\u0027s useful to address now.",
+      "parentUuid": "af16435c_62a2c35f",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "6ebf8d5af8851c8f53cafbcbf42439b491f5b6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07c5c38a_98b63a09",
         "filename": "ui/src/frontend/widgets/checkbox.ts",
         "patchSetId": 2

@@ -16,6 +16,75 @@
       "message": "Added a widgets page at the /widgets route. You can see the result here: https://storage.googleapis.com/perfetto-ci-artifacts/20230222212613--cls-2447305-3--ui-clang-x86_64-release/ui/index.html#!/widgets",
       "revId": "13d30878b4b137b667bbbf7e295b5236d52e7b9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3048a5e9_4d82adbf",
+        "filename": "ui/src/assets/widgets_page.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-23T10:21:18Z",
+      "side": 1,
+      "message": "Start with copyright header please",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 8
+      },
+      "revId": "13d30878b4b137b667bbbf7e295b5236d52e7b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c8cb146_cc01ff78",
+        "filename": "ui/src/assets/widgets_page.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-23T10:21:18Z",
+      "side": 1,
+      "message": "Do you need this empty ruleset?",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "13d30878b4b137b667bbbf7e295b5236d52e7b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adf19bae_c19c2218",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-23T10:21:18Z",
+      "side": 1,
+      "message": "Nit: `this.opts ?? initialOpts`",
+      "range": {
+        "startLine": 36,
+        "startChar": 17,
+        "endLine": 36,
+        "endChar": 53
+      },
+      "revId": "13d30878b4b137b667bbbf7e295b5236d52e7b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
