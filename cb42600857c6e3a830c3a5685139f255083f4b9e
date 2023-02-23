@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f662ffa_2ae981bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-23T16:24:17Z",
+      "side": 1,
+      "message": "Hmm there was some reason I can\u0027t remember why we moved away from fts. I vaguely remember it had something to do with libfts not being there in some weird deployment (some mainline module? cant\u0027 remember).\nCan you do some archaeology to figure out?\nI still feel would be easier to write a recursive function with a recursion depth lmits (or just carry a std::set\u003c\u003e around across invocations to dedupe the realpath)",
+      "revId": "cb42600857c6e3a830c3a5685139f255083f4b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
