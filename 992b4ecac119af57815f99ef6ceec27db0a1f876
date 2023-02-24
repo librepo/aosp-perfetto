@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbec6da0_7442cdaa",
+        "filename": "src/trace_processor/stdlib/experimental/proto_path.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T13:26:16Z",
+      "side": 1,
+      "message": "Note to self. Remove these",
+      "range": {
+        "startLine": 16,
+        "startChar": 60,
+        "endLine": 16,
+        "endChar": 61
+      },
+      "revId": "992b4ecac119af57815f99ef6ceec27db0a1f876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
