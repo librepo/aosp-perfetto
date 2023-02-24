@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e888c5e1_67ed8abf",
+        "filename": "protos/perfetto/trace_processor/blob.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T11:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "674618d7_41cd0567",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58c97167_1342170e",
@@ -128,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24f7f7dd_cd103e0d",
+        "filename": "protos/perfetto/trace_processor/blob.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T11:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "654e5779_457150fb",
+      "range": {
+        "startLine": 35,
+        "startChar": 29,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13fd3d9c_76424082",
@@ -141,6 +189,30 @@
       "writtenOn": "2023-02-23T21:34:09Z",
       "side": 1,
       "message": "Could we add PROTO_CONTENT_TO_STACK function to stdlib?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 8
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b270270_b6c4b82e",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T11:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13fd3d9c_76424082",
       "range": {
         "startLine": 34,
         "startChar": 0,
@@ -174,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14cf3b97_7383a652",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T11:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "942b8597_e2cd5902",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 16
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49444860_bce2b17f",
@@ -187,6 +283,30 @@
       "writtenOn": "2023-02-23T21:34:09Z",
       "side": 1,
       "message": "I find recursive SQL very confusing so I wonder if we could take a few steps to mitigate that:\n- Explicitly separate the steps preparing the data from the step performing the recursion. \n- Explicitly call out recursion in a comment.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 45
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b52c9762_30cbeef1",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T11:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49444860_bce2b17f",
       "range": {
         "startLine": 57,
         "startChar": 0,
@@ -222,6 +342,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3ab52eb_645e79e9",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T11:21:39Z",
+      "side": 1,
+      "message": "Not yet AFAICT, I believe there are inflight patches for that. Should be easy to add to this in those.",
+      "parentUuid": "13d0f9f6_9720b695",
+      "range": {
+        "startLine": 61,
+        "startChar": 31,
+        "endLine": 61,
+        "endChar": 62
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7c9245c_9dce6a56",
         "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
         "patchSetId": 2
@@ -233,6 +377,30 @@
       "writtenOn": "2023-02-23T21:34:09Z",
       "side": 1,
       "message": "This sounds fairly generic, I wonder if it already exists or if it should be moved to a shared location.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 56
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add9b5d5_092cb629",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T11:21:39Z",
+      "side": 1,
+      "message": "We do have TypeCheckSqliteValue in sql_utils, we could move it there if you think this would be useful.",
+      "parentUuid": "d7c9245c_9dce6a56",
       "range": {
         "startLine": 43,
         "startChar": 0,
@@ -268,6 +436,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "547ce5f8_5cc28ada",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T11:21:39Z",
+      "side": 1,
+      "message": "Yes I also found all this a bit too inconvenient but that is how SqlFunction currently works. We should probably do this but I think it deserves its own patch.",
+      "parentUuid": "eb7f0c53_4e75fffd",
+      "range": {
+        "startLine": 83,
+        "startChar": 32,
+        "endLine": 83,
+        "endChar": 69
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fd32521_851d2c01",
         "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
         "patchSetId": 2
@@ -279,6 +471,30 @@
       "writtenOn": "2023-02-23T21:34:09Z",
       "side": 1,
       "message": "Here and below: let\u0027s add brief comments to these functions?",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 47
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db01143_dda32618",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T11:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fd32521_851d2c01",
       "range": {
         "startLine": 95,
         "startChar": 0,
@@ -335,6 +551,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d307cb_146fd9f4",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T11:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46c87b3a_10ab665c",
+      "range": {
+        "startLine": 106,
+        "startChar": 17,
+        "endLine": 106,
+        "endChar": 29
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aed750d_f4d3c678",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T11:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddb8a47e_f3cd5c56",
+      "range": {
+        "startLine": 106,
+        "startChar": 42,
+        "endLine": 106,
+        "endChar": 46
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2254634d_f07c3ef7",
@@ -358,6 +622,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8625382_715aba1f",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T11:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2254634d_f07c3ef7",
+      "range": {
+        "startLine": 107,
+        "startChar": 43,
+        "endLine": 107,
+        "endChar": 50
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f385f2c2_5661ce2e",
@@ -371,6 +659,30 @@
       "writtenOn": "2023-02-23T21:34:09Z",
       "side": 1,
       "message": "Let\u0027s explicitly list the functions here?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b09bc1e_0468b552",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T11:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f385f2c2_5661ce2e",
       "range": {
         "startLine": 31,
         "startChar": 0,
