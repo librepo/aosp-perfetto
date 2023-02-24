@@ -91,6 +91,64 @@ class FuturePollable {
   virtual FuturePollResult<T> Poll(PollContext&) = 0;
 };
 
+// Indicates that the Stream has been exhausted and no more values will be
+// returned.
+struct DonePollResult {};
+
+// Return value of Stream<T>::Poll. Essentially a wrapper around std::variant<T,
+// PendingPollResult, DonePollResult> but C++11 compatibile and with higher
+// level API.
+template <typename T>
+class StreamPollResult {
+ public:
+  using PollT = T;
+
+  // Intentionally implicit to allow idiomatic returns.
+  StreamPollResult(const PendingPollResult&) : state_(PollState::kPending) {}
+  StreamPollResult(const DonePollResult&) : state_(PollState::kDone) {}
+  StreamPollResult(T item)
+      : state_(PollState::kReady), item_(std::move(item)) {}
+
+  // Returns whether the Stream is still pending.
+  bool IsPending() const { return state_ == PollState::kPending; }
+
+  // Returns whether the Stream is done.
+  bool IsDone() const { return state_ == PollState::kDone; }
+
+  // The real value inside this result: requires !IsPending() and !IsDone().
+  T& item() { return this->item_.value(); }
+  const T& item() const { return this->item_.value(); }
+
+  // The real value inside this result: requires !IsPending() and !IsDone().
+  T* operator->() { return &item(); }
+  const T* operator->() const { return &item(); }
+
+ private:
+  enum class PollState {
+    kReady,
+    kPending,
+    kDone,
+  };
+  PollState state_;
+  Optional<T> item_;
+};
+
+// Interface for implementing the Stream<T>::Poll function.
+//
+// This is essentially analagous to FuturePollable<T> for streams: check the
+// documentation of that class for why this exists.
+template <typename T>
+class StreamPollable {
+ public:
+  using PollT = T;
+
+  virtual ~StreamPollable() = default;
+
+  // Implementation of the Poll function of a Stream: see Stream documentation
+  // for how this should be implemented.
+  virtual StreamPollResult<T> Poll(PollContext&) = 0;
+};
+
 // Context class passed to Pollable classes.
 //
 // Implementations of Pollable which simply wrap another Pollable will use
@@ -138,6 +196,16 @@ class PollContext {
       return base::PendingPollResult();               \
   } while (0);                                        \
   auto var = std::move(assign_and_return_if_poll_##var.item())
+
+// Evaluates |expr|, which should return a PollResult. If IsPending is
+// true, returns base::PendingPollResult().
+#define ASSIGN_OR_RETURN_IF_PENDING_STREAM(var, expr) \
+  auto assign_and_return_if_poll_##var = (expr);      \
+  do {                                                \
+    if (assign_and_return_if_poll_##var.IsPending())  \
+      return base::PendingPollResult();               \
+  } while (0);                                        \
+  auto var = std::move(assign_and_return_if_poll_##var)
 
 }  // namespace base
 }  // namespace perfetto
