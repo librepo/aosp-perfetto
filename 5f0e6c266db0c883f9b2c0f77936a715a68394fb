@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3817bdc_1611544c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-24T11:51:27Z",
+      "side": 1,
+      "message": "Bug: missing (just to keep all the CLs nicely listed in the bug)",
+      "revId": "5f0e6c266db0c883f9b2c0f77936a715a68394fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
