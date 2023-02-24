@@ -3,6 +3,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "415a4559_2750dbc2",
+        "filename": "src/trace_processor/prelude/functions/pprof_functions.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T13:41:57Z",
+      "side": 1,
+      "message": "Could we add a brief comment here as well?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 23
+      },
+      "revId": "992b4ecac119af57815f99ef6ceec27db0a1f876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc95a82_e78d849c",
+        "filename": "src/trace_processor/prelude/functions/pprof_functions.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T13:41:57Z",
+      "side": 1,
+      "message": "Should we use SqlFunction here, by the way or is there a reason we can\u0027t? Is it because it\u0027s an aggregated function?",
+      "range": {
+        "startLine": 75,
+        "startChar": 14,
+        "endLine": 75,
+        "endChar": 40
+      },
+      "revId": "992b4ecac119af57815f99ef6ceec27db0a1f876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "965deaa1_16350c0d",
+        "filename": "src/trace_processor/prelude/functions/pprof_functions.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T13:41:57Z",
+      "side": 1,
+      "message": "should this be \":\" (here and below)?",
+      "range": {
+        "startLine": 148,
+        "startChar": 53,
+        "endLine": 148,
+        "endChar": 54
+      },
+      "revId": "992b4ecac119af57815f99ef6ceec27db0a1f876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b261bab3_bcf08f3f",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T13:41:57Z",
+      "side": 1,
+      "message": "Could we add \"see the comments in the Stack proto\" somewhere here?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 54
+      },
+      "revId": "992b4ecac119af57815f99ef6ceec27db0a1f876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbec6da0_7442cdaa",
         "filename": "src/trace_processor/stdlib/experimental/proto_path.sql",
         "patchSetId": 3

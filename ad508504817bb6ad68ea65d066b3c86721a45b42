@@ -366,6 +366,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30ead3f0_21b9bc77",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T13:41:57Z",
+      "side": 1,
+      "message": "The current protoprofile (which doesn\u0027t use the trace processor) does it, so Etienne has been adding support for it as a part of migrating protoprofile to use trace processor, I believe.",
+      "parentUuid": "d3ab52eb_645e79e9",
+      "range": {
+        "startLine": 61,
+        "startChar": 31,
+        "endLine": 61,
+        "endChar": 62
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7c9245c_9dce6a56",
         "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
         "patchSetId": 2
@@ -448,6 +472,30 @@
       "side": 1,
       "message": "Yes I also found all this a bit too inconvenient but that is how SqlFunction currently works. We should probably do this but I think it deserves its own patch.",
       "parentUuid": "eb7f0c53_4e75fffd",
+      "range": {
+        "startLine": 83,
+        "startChar": 32,
+        "endLine": 83,
+        "endChar": 69
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e28095_c9a6d65b",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T13:41:57Z",
+      "side": 1,
+      "message": "Yeah, it would have to be a different patch, sure.",
+      "parentUuid": "547ce5f8_5cc28ada",
       "range": {
         "startLine": 83,
         "startChar": 32,
