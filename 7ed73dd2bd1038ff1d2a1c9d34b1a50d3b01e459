@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10a7628e_dce057b4",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-02-24T16:43:45Z",
+      "side": 1,
+      "message": "Actually there\u0027re some _ms fields in (other) perfetto protos, for instance: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/protos/perfetto/trace/perfetto_trace.proto;l\u003d269;drc\u003d661b4f34268a7a728989958612e59376af04bafe, https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/protos/perfetto/trace/perfetto_trace.proto;l\u003d2410;drc\u003d661b4f34268a7a728989958612e59376af04bafe.\n\nBut I wonder if we can indeed choose one time unit for each field here - to keep the overall proto structure simpler?",
+      "parentUuid": "9c9e2771_26c23d15",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f4bcb52_e7be33d5",
         "filename": "protos/perfetto/config/chrome/scenario_config.proto",
         "patchSetId": 5
@@ -139,6 +163,30 @@
       "writtenOn": "2023-02-24T16:22:38Z",
       "side": 1,
       "message": "Hm, I\u0027m wondering if this really deserves to have a common proto 😊\n\nIt\u0027s a neat trick for code reuse, but the proto isn\u0027t very long, and the \"\u003cdoes something\u003e for a root scenario, and \u003cdoes something else\u003e for interesting regions\" comments are a bit confusing... 😊\n\nDo we lose anything by having a separate InterestingRegion proto? (Might actually be beneficial if we end up wanting to add an additional field only to interesting regions later, and not to root scenarios?)",
+      "range": {
+        "startLine": 65,
+        "startChar": 3,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6b0ef75_cc7ef78b",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-02-24T16:43:45Z",
+      "side": 1,
+      "message": "+1, I think that separate messages make the config simpler overall, even if this file gets a little bit bigger as result.",
+      "parentUuid": "32298ab3_ba0ad2f9",
       "range": {
         "startLine": 65,
         "startChar": 3,
@@ -230,6 +278,24 @@
       "writtenOn": "2023-02-24T16:22:38Z",
       "side": 1,
       "message": "WDYT about documenting the client behavior on a high level somewhere in the protos? i.e. how a client chooses a scenario, what happens if a scenario is already active and another scenario\u0027s setup/start rule trigger, what/that other factors may affect scenario choice (e.g. upload limits?).",
+      "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc11375_51069f19",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-02-24T16:43:45Z",
+      "side": 1,
+      "message": "+1 to some high-level docs in this file - otherwise anyone without the google doc access (for instance external developers) might have a hard time understanding this.",
+      "parentUuid": "adbd483c_4619c0d4",
       "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
