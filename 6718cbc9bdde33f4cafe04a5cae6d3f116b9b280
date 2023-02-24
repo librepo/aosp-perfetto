@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe5e469_8e261319",
+        "filename": "src/shared_lib/pb_decoder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-24T12:13:55Z",
+      "side": 1,
+      "message": "imho an explicit uint32_t makes it easier to reason about here",
+      "range": {
+        "startLine": 55,
+        "startChar": 25,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "6718cbc9bdde33f4cafe04a5cae6d3f116b9b280",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca0eeec_091e66b3",
+        "filename": "src/shared_lib/pb_decoder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-24T12:13:55Z",
+      "side": 1,
+      "message": "can this be folded into the upper if, just to reduce a bit verbosity here, e.g.:\n\n` if (end_of_len \u003d\u003d read_ptr || !Uint64RepresentableIn\u003csize_t\u003e(len)) {`",
+      "range": {
+        "startLine": 67,
+        "startChar": 10,
+        "endLine": 67,
+        "endChar": 45
+      },
+      "revId": "6718cbc9bdde33f4cafe04a5cae6d3f116b9b280",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
