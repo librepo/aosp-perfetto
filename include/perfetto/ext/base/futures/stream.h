@@ -18,6 +18,7 @@
 #define INCLUDE_PERFETTO_EXT_BASE_FUTURES_STREAM_H_
 
 #include <functional>
+
 #include "perfetto/ext/base/futures/future.h"
 #include "perfetto/ext/base/futures/stream_combinators.h"
 
@@ -60,17 +61,32 @@ class Stream {
                                                   std::move(map_fn));
   }
 
+  Stream<T> Concat(Stream<T> concat) && {
+    return MakeStream<ConcatStreamImpl<T>>(std::move(*this), std::move(concat));
+  }
+
   template <typename Collector>
   Future<typename Collector::CollectedT> Collect(Collector collector) && {
     return MakeFuture<CollectImpl<Collector, T>>(std::move(*this),
                                                  std::move(collector));
   }
 
-  StreamPollResult<T> Poll(PollContext& ctx) { return pollable_->Poll(ctx); }
+  StreamPollResult<T> PollNext(PollContext& ctx) {
+    return pollable_->PollNext(ctx);
+  }
 
  private:
   std::unique_ptr<StreamPollable<T>> pollable_;
 };
+
+template <typename T>
+using StatusOrStream = base::Stream<base::StatusOr<T>>;
+
+// TODO(lalitm): document this.
+template <typename T, typename Function>
+Stream<T> OnDestroyStream(Function fn) {
+  return MakeStream<OnDestroyStreamImpl<T, Function>>(std::move(fn));
+}
 
 // Creates a Stream<T> which returns the next value inside |vector| every time
 // Stream<T>::Poll is called.
@@ -138,6 +154,11 @@ inline FutureCheckedCollectorImpl<T> ToFutureCheckedCollector() {
 // once the stream completes.
 inline VoidCollectorImpl VoidCollector() {
   return VoidCollectorImpl();
+}
+
+template <typename T>
+inline StatusOrVectorCollectorImpl<T> StatusOrVectorCollector() {
+  return StatusOrVectorCollectorImpl<T>();
 }
 
 }  // namespace base

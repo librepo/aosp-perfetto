@@ -48,11 +48,12 @@ TARGET_TEMPLATE = """
   configs -= [ "//gn/standalone:extra_warnings" ]
 }}"""
 
-LIBRARY_IGNORE_LIST = set([
+LIBRARY_ALLOW_LIST = set([
     'grpcpp_channelz',
     'grpc++_reflection',
     'benchmark_helpers',
     'boringssl_test_util',
+    'grpc_insecure',
 ])
 
 TARGET_ALLOW_LIST = set([
@@ -94,6 +95,10 @@ def bazel_label_to_gn_target(dep: str) -> str:
 def get_deps_for_target(target: str) -> List[str]:
   if target == 'grpc_plugin_support':
     return ['..:protoc_lib']
+  if target == 'grpc':
+    return [':re2', '../../gn:zlib']
+  if target == 'grpc_authorization_provider':
+    return [':re2']
   return []
 
 

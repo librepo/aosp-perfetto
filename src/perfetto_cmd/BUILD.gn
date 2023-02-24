@@ -53,6 +53,7 @@ source_set("perfetto_cmd") {
     ":trigger_producer",
     "../../gn:default_deps",
     "../../protos/perfetto/common:cpp",
+    "../../protos/perfetto/common:cpp",
     "../../protos/perfetto/config:cpp",
     "../../protos/perfetto/config/ftrace:cpp",
     "../android_stats",
