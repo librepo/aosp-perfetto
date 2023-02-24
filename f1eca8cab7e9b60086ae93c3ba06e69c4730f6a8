@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ef0b24_7ca14e03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-24T17:10:36Z",
+      "side": 1,
+      "message": "LGTM, let\u0027s get someone with more SQL experience than me have a pass",
+      "revId": "f1eca8cab7e9b60086ae93c3ba06e69c4730f6a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
