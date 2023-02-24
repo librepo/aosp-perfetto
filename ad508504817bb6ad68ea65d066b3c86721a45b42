@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ed54099_3c5dff19",
+        "filename": "protos/perfetto/trace_processor/blob.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T13:54:34Z",
+      "side": 1,
+      "message": "Alexander do you have any thoughts here?",
+      "parentUuid": "78c0f88f_293ade66",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 62
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "654e5779_457150fb",
         "filename": "protos/perfetto/trace_processor/blob.proto",
         "patchSetId": 2
@@ -390,6 +414,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f336b794_d23bb25d",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T13:54:34Z",
+      "side": 1,
+      "message": "Looking at https://r.android.com/2302939 it seems that we need to add that support to the virtual table first. I am happy to merge that patch into this one (add the changes to src/trace_processor/importers/proto/content_analyzer.cc)",
+      "parentUuid": "30ead3f0_21b9bc77",
+      "range": {
+        "startLine": 61,
+        "startChar": 31,
+        "endLine": 61,
+        "endChar": 62
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7c9245c_9dce6a56",
         "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
         "patchSetId": 2
@@ -496,6 +544,30 @@
       "side": 1,
       "message": "Yeah, it would have to be a different patch, sure.",
       "parentUuid": "547ce5f8_5cc28ada",
+      "range": {
+        "startLine": 83,
+        "startChar": 32,
+        "endLine": 83,
+        "endChar": 69
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57070984_f1c07b70",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T13:54:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "84e28095_c9a6d65b",
       "range": {
         "startLine": 83,
         "startChar": 32,

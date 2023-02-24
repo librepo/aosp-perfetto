@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a248bda3_9e9dcedb",
+        "filename": "src/trace_processor/prelude/functions/pprof_functions.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T13:54:34Z",
+      "side": 1,
+      "message": "Yep, we do not have an equivalent for aggregate functions. I believe because we do not have that many of them.",
+      "parentUuid": "6fc95a82_e78d849c",
+      "range": {
+        "startLine": 75,
+        "startChar": 14,
+        "endLine": 75,
+        "endChar": 40
+      },
+      "revId": "992b4ecac119af57815f99ef6ceec27db0a1f876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "965deaa1_16350c0d",
