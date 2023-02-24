@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f48076cb_bd67b46b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-24T02:59:38Z",
+      "side": 1,
+      "message": "Can you please rebase on top of aosp/2452109 and revert anything that isn\u0027t proto / trace_processor. With that, the contents look good to me. Thanks.",
+      "revId": "cdbaf2050088d7027251f5a36df890441e7a1ba2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6609f4eb_bb8efb68",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-24T02:59:38Z",
+      "side": 1,
+      "message": "Should use a more descriptive name. ~Nobody knows what a hyp event is.\n\n\"IsPkvmHypervisorEvent\"? You know better what the correct term here is.\n\nAlso nit: push the function below the next struct\u0027s definition.",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 15
+      },
+      "revId": "cdbaf2050088d7027251f5a36df890441e7a1ba2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8d7bbeb_0ab6cee5",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-24T02:59:38Z",
+      "side": 1,
+      "message": "Can you please add a \n`// TODO(rsavitski): handle traces that use multiple ftrace instances (e.g. /sys/kernel/tracing/foo) as they each emit ftrace stats. Currently this parser will set the stats to the last packet\u0027s values.",
+      "range": {
+        "startLine": 389,
+        "startChar": 19,
+        "endLine": 389,
+        "endChar": 35
+      },
+      "revId": "cdbaf2050088d7027251f5a36df890441e7a1ba2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e526efa6_4239c14e",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-24T02:59:38Z",
+      "side": 1,
+      "message": "Please add an explicit comment saying that hypervisor events are recorded as ftrace events, but have no task pid context, so the trace actually doesn\u0027t have a value for the pid. The rest of the parsing will pretend the pid is zero (i.e. swapper context) for the lack of a better option.",
+      "range": {
+        "startLine": 572,
+        "startChar": 6,
+        "endLine": 572,
+        "endChar": 69
+      },
+      "revId": "cdbaf2050088d7027251f5a36df890441e7a1ba2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
