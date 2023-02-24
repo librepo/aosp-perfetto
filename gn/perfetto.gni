@@ -131,15 +131,6 @@ if (build_with_chromium) {
 }
 
 declare_args() {
-  # Enables build of platform-wide tracing services (traced, traced_probes)
-  # and executables (perfetto_cmd, trigger_perfetto).
-  # When disabled, only the client library and other auxiliary tools can be
-  # built (for Chromium and other GN embedders).
-  # Note that traced_probes is further conditioned by the GN variable
-  # enable_perfetto_traced_probes, in the declare_args() section below.
-  enable_perfetto_platform_services =
-      perfetto_build_standalone || perfetto_build_with_android
-
   # Allow the embedder to use the IPC layer. In turn this allows to use the
   # system backend in the client library.
   # This includes building things that rely on POSIX sockets, this places
@@ -149,22 +140,36 @@ declare_args() {
   enable_perfetto_ipc =
       !is_nacl && (perfetto_build_standalone || perfetto_build_with_android ||
                    (build_with_chromium && !is_win) || is_fuchsia)
+}
+
+declare_args() {
+  # Enables build of platform-wide tracing services (traced, traced_probes)
+  # and executables (perfetto_cmd, trigger_perfetto).
+  # When disabled, only the client library and other auxiliary tools can be
+  # built (for Chromium and other GN embedders).
+  # Note that traced_probes is further conditioned by the GN variable
+  # enable_perfetto_traced_probes, in the declare_args() section below.
+  enable_perfetto_platform_services =
+      enable_perfetto_ipc &&
+      (perfetto_build_standalone || perfetto_build_with_android)
 
   # Makes the heap profiling daemon target reachable. It works only on Android,
   # but is built on Linux as well for test/compiler coverage.
   # On Android, it requires API level 26 due to libunwindstack.
   enable_perfetto_heapprofd =
-      perfetto_build_with_android ||
-      (perfetto_build_standalone && is_clang &&
-       (is_linux || (is_android && android_api_level >= 26)))
+      enable_perfetto_ipc &&
+      (perfetto_build_with_android ||
+       (perfetto_build_standalone && is_clang &&
+        (is_linux || (is_android && android_api_level >= 26))))
 
   # Build the perf event profiler (traced_perf).
   # TODO(rsavitski): figure out how to make the android-core dependencies build
   # under gcc (_Atomic and other issues).
   enable_perfetto_traced_perf =
-      perfetto_build_with_android ||
-      (perfetto_build_standalone && is_clang &&
-       (is_linux || (is_android && android_api_level >= 29)))
+      enable_perfetto_ipc &&
+      (perfetto_build_with_android ||
+       (perfetto_build_standalone && is_clang &&
+        (is_linux || (is_android && android_api_level >= 29))))
 
   # The Trace Processor: offline analytical engine to process traces and compute
   # metrics using a SQL engine.
@@ -190,12 +195,15 @@ declare_args() {
                               build_with_chromium || perfetto_build_with_android
 
   enable_perfetto_integration_tests =
-      perfetto_build_standalone || perfetto_build_with_android
+      enable_perfetto_ipc &&
+      (perfetto_build_standalone || perfetto_build_with_android)
 
-  enable_perfetto_benchmarks = perfetto_build_standalone && !is_win
+  enable_perfetto_benchmarks =
+      enable_perfetto_ipc && (perfetto_build_standalone && !is_win)
 
   enable_perfetto_fuzzers =
-      perfetto_build_standalone && defined(is_fuzzer) && is_fuzzer
+      enable_perfetto_ipc &&
+      (perfetto_build_standalone && defined(is_fuzzer) && is_fuzzer)
 
   # Enables the write_version_header.py tool that generates a .h that contains a
   # macro with the current git revision and latest release version from
@@ -293,7 +301,7 @@ declare_args() {
   # Enables httpd RPC support in the trace processor.
   # Further per-OS conditionals are applied in gn/BUILD.gn.
   enable_perfetto_trace_processor_httpd =
-      enable_perfetto_trace_processor &&
+      enable_perfetto_trace_processor && enable_perfetto_ipc &&
       (perfetto_build_standalone || perfetto_build_with_android)
 
   # Enables Zlib support. This is used both by the "perfetto" cmdline client

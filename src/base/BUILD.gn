@@ -234,7 +234,7 @@ perfetto_unittest_source_set("unittests") {
     if (is_linux || is_android) {
       sources += [ "watchdog_unittest.cc" ]
     }
-    if (!is_win) {
+    if (enable_perfetto_ipc && !is_win) {
       sources += [ "unix_socket_unittest.cc" ]
       deps += [ ":unix_socket" ]
     }
