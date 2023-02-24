@@ -16,6 +16,29 @@
       "message": "Thanks! Looks great IMO, I\u0027ll leave Primiano to approve in case he has further concerns about not using \u003cinput\u003e",
       "revId": "70d85c9e42c2a08cd28893fedba41c86f030795b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "302d2274_f1f41352",
+        "filename": "ui/src/frontend/widgets/checkbox.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-24T11:31:47Z",
+      "side": 1,
+      "message": "why only disabled is initialized to false?\nOr does `label, checked, disabled \u003d false` mean\n`label\u003dfalse, checked\u003dfalse, disabled \u003d false`?",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "70d85c9e42c2a08cd28893fedba41c86f030795b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
