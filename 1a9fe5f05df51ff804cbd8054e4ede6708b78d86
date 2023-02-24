@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a95a1b1_6f89e45f",
+        "filename": "test/trace_processor/diff_tests/functions/tests.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T19:03:33Z",
+      "side": 1,
+      "message": "note to self, remove here and below",
+      "range": {
+        "startLine": 230,
+        "startChar": 15,
+        "endLine": 230,
+        "endChar": 17
+      },
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
