@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac347c28_707239f6",
+        "filename": "include/perfetto/public/pb_msg.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-24T11:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6253346b_f2f87f8d",
+      "range": {
+        "startLine": 30,
+        "startChar": 26,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "0f4e76e1b168549972b4ba7414a1db34b18d94df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6833b1c7_fe5004af",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-24T11:46:03Z",
       "side": 1,
       "message": "why this opaque-in-opaque struct? seems a bit weird TBH.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 2
+      },
+      "revId": "0f4e76e1b168549972b4ba7414a1db34b18d94df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b68a3b7_7a62a248",
+        "filename": "include/perfetto/public/pb_msg.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-24T11:54:54Z",
+      "side": 1,
+      "message": "PerfettoStreamWriter is not opaque, it is visible through ABI.\n\nThe reason I\u0027m wrapping it is because one day we might want to add a field to PerefttoPbMsgWriter (which is not ABI), without adding it to PerfettoStreamWriter (which is ABI).\n\nWDYT?",
+      "parentUuid": "6833b1c7_fe5004af",
       "range": {
         "startLine": 34,
         "startChar": 0,

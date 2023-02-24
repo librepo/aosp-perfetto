@@ -39,6 +39,30 @@
       },
       "revId": "1cf598a93663fe4bd461a1de0351ae975c21f7d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff71b856_4163dc3a",
+        "filename": "include/perfetto/public/pb_msg.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-24T11:54:54Z",
+      "side": 1,
+      "message": "static_assert is a thing in C11 as well",
+      "parentUuid": "5b8ce959_27a1dc0b",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 15
+      },
+      "revId": "1cf598a93663fe4bd461a1de0351ae975c21f7d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
