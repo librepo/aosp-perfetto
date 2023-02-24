@@ -213,6 +213,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d7536c_2185ccec",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T14:59:17Z",
+      "side": 1,
+      "message": "Yeah, if the SliceTable component would take slices: Slices[] in its attrs, then no further transformation is necessary.",
+      "parentUuid": "89e49770_9b8e00d2",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 51
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a73b57fc_4f7dc9ac",
@@ -417,6 +441,30 @@
       "side": 1,
       "message": "I have added utility comparison functions for builtin types, as well as a way to combine those (having an API similar to sort key) and builtin functions for the case where the ColumnDescriptor returns a primitive value. I think that should be sufficient to avoid most of the boilerplate.\n\n`instanceof` checks require sacrificing type safety, which is fine in some cases but I don\u0027t think that\u0027s one of those.",
       "parentUuid": "bfab239c_b449efb6",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 0
+      },
+      "revId": "1dbe86ca3306526dc035eed93a679ed8540ea82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48c71a82_b84635dd",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T14:59:17Z",
+      "side": 1,
+      "message": "Thinking more about this: we also want to support number | string columns as well (NUM_NULL in SQL turns into number | \u0027NULL\u0027), as well as number | undefined and string | undefined columns.\n\nGiven that, I think we should not require the 99% of of the users to think about which specific comparator (NUMBER_COMPARE or STRING_COMPARE) they would want to use and just provide a good one by default.\n\nWhether we want to allow fully custom comparisons is a good question — maybe yes, but then it\u0027s also a question of user expectations (e.g. would users understand which value it\u0027s being sorted by).\n\nGiven that, let\u0027s start with a universal `sortKey` and revisit this when we have a use-case which doesn\u0027t fit into it.",
+      "parentUuid": "dc4d190c_c67270dc",
       "range": {
         "startLine": 114,
         "startChar": 0,

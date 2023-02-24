@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea2194f5_302d8486",
+        "filename": "ui/src/frontend/tables/favorite_slices.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T14:59:17Z",
+      "side": 1,
+      "message": "The table component is more important, but overall yes.\n\nI agree that stacking things horizontally doesn\u0027t seem to be a good option, but stacking things vertically (e.g. by adding different headers) seem to be a good idea.",
+      "parentUuid": "c8e39283_1324426f",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "bbc13b49593ecc8ad644b588511216acb19832c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "250ffe41_cb621e01",
         "filename": "ui/src/frontend/tables/favorite_slices.ts",
         "patchSetId": 4

@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37791244_9f1d9bca",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T14:59:17Z",
+      "side": 1,
+      "message": "It doesn\u0027t have to be in the state.ts now, right?\n\nCould we move this to a dedicated slice.ts file, similar to thread_state.ts, together with functions to get a list of slices from the trace processor?\n\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/frontend/thread_state.ts;l\u003d47?q\u003dthread_state.ts\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 476,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 0
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b3adc5_54f0a26e",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T14:59:17Z",
+      "side": 1,
+      "message": "Per Hector\u0027s recommendation, let\u0027s avoid adding more things to NonSerializableState and instead let\u0027s just add it to globals?",
+      "range": {
+        "startLine": 497,
+        "startChar": 0,
+        "endLine": 497,
+        "endChar": 38
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e36949b6_b5cdf9f5",
+        "filename": "ui/src/frontend/tables/attribute_modal_holder.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T14:59:17Z",
+      "side": 1,
+      "message": "By the way, having to select the argument from a global list of arguments is a really bad user experience.\n\nWe can do it in a separate patch, but let\u0027s explicitly fetch the list of arguments from the affected slices and show only them.",
+      "range": {
+        "startLine": 42,
+        "startChar": 33,
+        "endLine": 43,
+        "endChar": 67
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05d479e1_2c6187bf",
+        "filename": "ui/src/frontend/tables/slice_table_utils.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T14:59:17Z",
+      "side": 1,
+      "message": "Could we pass SQLConstraints from sql_utils.ts here?",
+      "range": {
+        "startLine": 26,
+        "startChar": 25,
+        "endLine": 26,
+        "endChar": 47
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5544cfb8_408b29f4",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T14:59:17Z",
+      "side": 1,
+      "message": "No need to save the engine explicitly, it\u0027s already available due to BottomTab exposing it.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfcdbdc7_1c2cb8b5",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T14:59:17Z",
+      "side": 1,
+      "message": "Do we really need \u0027no_data\u0027 state here — could we directly request the data instead?",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe384d3_ef769815",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T14:59:17Z",
+      "side": 1,
+      "message": "Let\u0027s use @stevegolton@google.com\u0027s new Button component here.",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 21
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1dae06b_66afc218",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T14:59:17Z",
+      "side": 1,
+      "message": "Should this be an item on each column?",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 10
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3c77585_b6468936",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T14:59:17Z",
+      "side": 1,
+      "message": "Given that we\u0027ve moved sorting to the table component, it should handle \"restore original order\" as well.",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 10
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69b5b14c_ec9bfc1f",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T14:59:17Z",
+      "side": 1,
+      "message": "We will likely add more optional params, so let\u0027s add ColumnDescriptorOptionalParams (for now just `{ contextMenu?: PopupMenuItem[]; }`) and pass it here as a `params` dictionary?",
+      "range": {
+        "startLine": 36,
+        "startChar": 43,
+        "endLine": 36,
+        "endChar": 73
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5e441e_5543bd8c",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T14:59:17Z",
+      "side": 1,
+      "message": "Does it need to be exported?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 6
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ab0b7b_ab97ad75",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T14:59:17Z",
+      "side": 1,
+      "message": "columnIndex isn\u0027t really stable (e.g. if the user of this API decides to hide a column). Let\u0027s either use column\u0027s name or add explicit unique key for each column.\n\n(And let\u0027s add a dcheck that all passed names are unique for each column)",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c97f52b_1832c5fe",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T14:59:17Z",
+      "side": 1,
+      "message": "We store both |lastSortingFn| and |columnIndex| here, which supposed to be the effectively the same. Could we store only one of them?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 42
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0218bdc_261dd0b1",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T14:59:17Z",
+      "side": 1,
+      "message": "We should request a redraw here, probably.",
+      "range": {
+        "startLine": 107,
+        "startChar": 9,
+        "endLine": 107,
+        "endChar": 22
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74457028_5b8d1d4b",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T14:59:17Z",
+      "side": 1,
+      "message": "We should make this sort stable to allow users to sort the data by column A first and then by column B, effectively sorting by (B, A) key.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 0
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa3f4c4d_3f9e35b9",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T14:59:17Z",
+      "side": 1,
+      "message": "If the column is not sorted, WDYT about exposing \"Sort (descending)\" and \"Sort (ascending)\" options, changing to \"Sort (descending/ascending)\" and \"Restore original order\" if the column is sorted?",
+      "range": {
+        "startLine": 137,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 10
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
