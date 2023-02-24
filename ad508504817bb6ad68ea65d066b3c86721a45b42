@@ -83,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78c0f88f_293ade66",
+        "filename": "protos/perfetto/trace_processor/blob.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T09:44:05Z",
+      "side": 1,
+      "message": "I don\u0027t think so but we definitely want to augment call sites with other entries. And that would not work here.\n\nWe could have\n\n```\nStack {\n  Frame {\n    oneof frame {\n      string name \u003d 1;\n      uint32 frame_id \u003d 2;\n    }\n  }\n  \n  repeated Entry entries_before \u003d 1;\n  uint32 callsite_id \u003d 2;\n  // Not so sure about this one  \n  repeated Entry entries_after \u003d 3;\n} \n\nAlternatively we could just say that we do not put call sites into the Stack and resolve them in STACK_FROM_STACK_PROFILE_CALLSITE to a list of frames.\n\nYou could still have multiple call sites in a message though, the building of the profile could no longer use the call site -\u003e location_ids mapping and we would be passing a lot more data around in the case you just want a profile for call sites. That is why I wanted to keep the callsite_id.\n\n\n\n```",
+      "parentUuid": "58c97167_1342170e",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 62
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "654e5779_457150fb",
         "filename": "protos/perfetto/trace_processor/blob.proto",
         "patchSetId": 2
