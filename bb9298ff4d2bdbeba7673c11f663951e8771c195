@@ -86,6 +86,24 @@
       "parentUuid": "67ab51cb_076481a3",
       "revId": "bb9298ff4d2bdbeba7673c11f663951e8771c195",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac54da16_cdc69076",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-02-24T15:18:00Z",
+      "side": 1,
+      "message": "I was able to reproduce the effect in perfetto standalone build after removing the -g flag from compile options:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/gn/standalone/BUILD.gn;l\u003d193?q\u003d%5C%22-g%5C%22%20f:perfetto\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "parentUuid": "c6d52ef7_339bfeff",
+      "revId": "bb9298ff4d2bdbeba7673c11f663951e8771c195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
