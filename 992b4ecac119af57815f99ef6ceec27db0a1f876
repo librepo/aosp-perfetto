@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea2f9789_5338847c",
+        "filename": "src/trace_processor/prelude/functions/pprof_functions.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-24T15:18:39Z",
+      "side": 1,
+      "message": "Actually while writing the comment it occured to me that we could also change the how the ANNOTATE_ bit works. This will only make a difference for callstacks, so I wonder if we should add that as a param to the STACK_FROM_STACK_PROFILE_CALLSITE function\n\nSTACK_FROM_STACK_PROFILE_CALLSITE(callsite_id LONG, [BOOL annotate])\n\nor maybe do it in a followup wdyt?",
+      "parentUuid": "415a4559_2750dbc2",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 23
+      },
+      "revId": "992b4ecac119af57815f99ef6ceec27db0a1f876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fc95a82_e78d849c",
         "filename": "src/trace_processor/prelude/functions/pprof_functions.cc",
         "patchSetId": 3
