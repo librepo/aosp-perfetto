@@ -1940,7 +1940,12 @@ perfetto_filegroup(
     name = "src_trace_processor_tables_tables",
     srcs = [
         "src/trace_processor/tables/android_tables.h",
+        "src/trace_processor/tables/comparators.cc",
+        "src/trace_processor/tables/comparators.h",
         "src/trace_processor/tables/counter_tables.h",
+        "src/trace_processor/tables/filtering_utils.h",
+        "src/trace_processor/tables/filtering_v2.cc",
+        "src/trace_processor/tables/filtering_v2.h",
         "src/trace_processor/tables/flow_tables.h",
         "src/trace_processor/tables/macros.h",
         "src/trace_processor/tables/macros_internal.h",

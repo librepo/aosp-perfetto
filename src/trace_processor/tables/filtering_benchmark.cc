@@ -14,20 +14,50 @@
  * limitations under the License.
  */
 
+#include <random>
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "src/base/test/utils.h"
 
-#include "src/trace_processor/storage/trace_storage.h"
-
 #include <benchmark/benchmark.h>
+#include "src/trace_processor/tables/filtering_v2.h"
+#include "src/trace_processor/tables/macros.h"
+#include "src/trace_processor/tables/slice_tables.h"
+
+namespace perfetto {
+namespace trace_processor {
+namespace {
+
+#define PERFETTO_TP_RANDOM_TABLE(NAME, PARENT, C) \
+  NAME(RandomTable, "random_table")               \
+  PERFETTO_TP_ROOT_TABLE(PARENT, C)               \
+  C(uint32_t, nums_sorted, Column::Flag::kSorted) \
+  C(uint32_t, nums)                               \
+  C(base::Optional<uint32_t>, nums_nullable)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_RANDOM_TABLE);
+
+RandomTable::~RandomTable() = default;
+
+}  // namespace
+}  // namespace trace_processor
+}  // namespace perfetto
 
 namespace {
 
 using namespace perfetto;
+using perfetto::trace_processor::Column;
+using perfetto::trace_processor::Constraint;
 using perfetto::trace_processor::StringPool;
 using perfetto::trace_processor::tables::SliceTable;
 using perfetto::trace_processor::tables::ThreadTrackTable;
+using trace_processor::FilterOp;
+using trace_processor::RowMap;
+using trace_processor::SqlValue;
+
+enum FilteringVersion { V1, V2 };
+
+// Benchmarking real table
 
 std::vector<std::string> SplitCSVLine(const std::string& line) {
   std::vector<std::string> output;
@@ -76,7 +106,7 @@ std::vector<SliceTable::Row> LoadRowsFromCSV() {
 }
 
 struct SizedTable {
-  explicit SizedTable(int64_t size) : table_(SliceTable(&pool_, nullptr)) {
+  explicit SizedTable(int64_t size) : table_{&pool_, nullptr} {
     auto rows = LoadRowsFromCSV();
     PERFETTO_CHECK(size < static_cast<int64_t>(rows.size()));
     for (uint32_t i = 0; i < size; ++i) {
@@ -87,20 +117,161 @@ struct SizedTable {
   SliceTable table_;
 };
 
-template <class... Args>
-static void BM_FilterGEMedianTs(benchmark::State& state, Args&&... args) {
-  auto args_tuple = std::make_tuple(std::move(args)...);
-  SizedTable table(std::get<0>(args_tuple));
+RowMap FilterV1(const Column& column, Constraint c, uint32_t size) {
+  RowMap rm(0, size);
+  column.FilterInto(c.op, c.value, &rm);
+  return rm;
+}
 
-  auto timestamps = table.table_.ts().ToVectorForTesting();
-  auto median_ts = timestamps[timestamps.size() / 2];
+RowMap FilterV2(const Column& column, Constraint c, uint32_t size) {
+  RowMap rm(0, size);
+  perfetto::trace_processor::filter_v2::Filter_v2(column, c.op, c.value, rm);
+  return rm;
+}
+
+static void BenchmarkForV2(benchmark::State& state,
+                           const Column& col,
+                           Constraint c,
+                           uint32_t size) {
   for (auto _ : state) {
-    benchmark::DoNotOptimize(
-        table.table_.Filter({table.table_.ts().ge(median_ts)}));
+    auto start = std::chrono::high_resolution_clock::now();
+    benchmark::DoNotOptimize(FilterV2(col, c, size));
+    auto end = std::chrono::high_resolution_clock::now();
+    auto elapsed_seconds =
+        std::chrono::duration_cast<std::chrono::duration<double>>(end - start)
+            .count();
+    state.counters["RowsPerSec"] = size / elapsed_seconds;
+    state.SetIterationTime(elapsed_seconds);
   }
 }
 
-BENCHMARK_CAPTURE(BM_FilterGEMedianTs, small, 10);
-BENCHMARK_CAPTURE(BM_FilterGEMedianTs, medium, 1000);
-BENCHMARK_CAPTURE(BM_FilterGEMedianTs, big, 20000);
+static void BenchmarkForV1(benchmark::State& state,
+                           const Column& col,
+                           Constraint c,
+                           uint32_t size) {
+  for (auto _ : state) {
+    auto start = std::chrono::high_resolution_clock::now();
+    benchmark::DoNotOptimize(FilterV1(col, c, size));
+    auto end = std::chrono::high_resolution_clock::now();
+    auto elapsed_seconds =
+        std::chrono::duration_cast<std::chrono::duration<double>>(end - start)
+            .count();
+    state.counters["RowsPerSec"] = size / elapsed_seconds;
+    state.SetIterationTime(elapsed_seconds);
+  }
+}
+
+static void BM_FilterReal(benchmark::State& state) {
+  uint32_t size = static_cast<uint32_t>(state.range(1));
+  SizedTable table(size);
+
+  auto durs = table.table_.dur().ToVectorForTesting();
+  auto first_dur = durs[0];
+  Constraint c(table.table_.dur().ge(first_dur));
+  const Column& col = table.table_.GetColumn(c.col_idx);
+
+  if (state.range(0) == FilteringVersion::V2) {
+    BenchmarkForV2(state, col, c, size);
+  } else {
+    BenchmarkForV1(state, col, c, size);
+  }
+}
+
+BENCHMARK(BM_FilterReal)
+    ->ArgsProduct({{FilteringVersion::V1, FilteringVersion::V2},
+                   /*size=*/{100, 1000, 10000}})
+    ->UseManualTime();
+
+static void BM_FilterRealNullable(benchmark::State& state) {
+  uint32_t size = static_cast<uint32_t>(state.range(1));
+  SizedTable table(size);
+
+  auto durs = table.table_.thread_dur().ToVectorForTesting();
+  Constraint c(table.table_.dur().ge(1000));
+  const Column& col = table.table_.GetColumn(c.col_idx);
+
+  if (state.range(0) == FilteringVersion::V2) {
+    BenchmarkForV2(state, col, c, size);
+  } else {
+    BenchmarkForV1(state, col, c, size);
+  }
+}
+
+BENCHMARK(BM_FilterRealNullable)
+    ->ArgsProduct({{FilteringVersion::V1, FilteringVersion::V2},
+                   /*size=*/{100, 1000, 10000}})
+    ->UseManualTime();
+
+// Benchmarking random table
+
+using perfetto::trace_processor::RandomTable;
+
+std::vector<base::Optional<uint32_t>> RandomOptional(
+    uint32_t size,
+    uint32_t not_null_percent) {
+  std::vector<base::Optional<uint32_t>> vect(size, base::nullopt);
+  std::minstd_rand0 rnd_engine(42);
+
+  for (uint32_t i = 0; i < (size * not_null_percent) / 100; i++) {
+    uint32_t index = rnd_engine() % size;
+    vect[index] = static_cast<uint32_t>(rnd_engine());
+  }
+  return vect;
+}
+
+struct SizedRandomTable {
+  explicit SizedRandomTable(uint32_t size, uint32_t not_null_percent)
+      : table_{&pool_, nullptr} {
+    std::minstd_rand0 rnd_engine(42);
+    auto random_opt_vect = RandomOptional(size, not_null_percent);
+    for (uint32_t i = 0; i < size; ++i) {
+      uint32_t x = static_cast<uint32_t>(rnd_engine());
+      table_.Insert({i, x, random_opt_vect[i]});
+    }
+  }
+  StringPool pool_;
+  RandomTable table_;
+};
+
+static void BM_FilterRandom(benchmark::State& state) {
+  uint32_t size = static_cast<uint32_t>(state.range(1));
+  uint32_t not_null_percent = static_cast<uint32_t>(state.range(2));
+
+  SizedRandomTable table(size, not_null_percent);
+  Constraint c(table.table_.nums().ge(10000));
+  const Column& col = table.table_.GetColumn(c.col_idx);
+
+  if (state.range(0) == FilteringVersion::V2) {
+    BenchmarkForV2(state, col, c, size);
+  } else {
+    BenchmarkForV1(state, col, c, size);
+  }
+}
+
+BENCHMARK(BM_FilterRandom)
+    ->ArgsProduct({{FilteringVersion::V1, FilteringVersion::V2},
+                   /*size=*/{100, 1000, 10000},
+                   /*not_null_percent=*/{80}})
+    ->UseManualTime();
+
+static void BM_FilterRandomNullable(benchmark::State& state) {
+  uint32_t size = static_cast<uint32_t>(state.range(1));
+  uint32_t not_null_percent = static_cast<uint32_t>(state.range(2));
+
+  SizedRandomTable table(size, not_null_percent);
+  Constraint c(table.table_.nums_nullable().ge(10000));
+  const Column& col = table.table_.GetColumn(c.col_idx);
+
+  if (state.range(0) == FilteringVersion::V2) {
+    BenchmarkForV2(state, col, c, size);
+  } else {
+    BenchmarkForV1(state, col, c, size);
+  }
+}
+
+BENCHMARK(BM_FilterRandomNullable)
+    ->ArgsProduct({{FilteringVersion::V1, FilteringVersion::V2},
+                   /*size=*/{100, 1000, 10000, static_cast<long>(1e6)},
+                   /*not_null_percent=*/{95, 5}})
+    ->UseManualTime();
 }  // namespace
