@@ -25,21 +25,17 @@ class ProtoFactory:
     # Declare descriptor pool
     self.descriptor_pool = DescriptorPool()
 
-    # Load trace processor descriptor and add to descriptor pool
-    tp_desc = platform_delegate.get_resource('trace_processor.descriptor')
-    tp_file_desc_set_pb2 = descriptor_pb2.FileDescriptorSet()
-    tp_file_desc_set_pb2.MergeFromString(tp_desc)
+    def add_all_to_pool(path: str):
+      desc = platform_delegate.get_resource(path)
+      desc_set_pb2 = descriptor_pb2.FileDescriptorSet()
+      desc_set_pb2.MergeFromString(desc)
 
-    for f_desc_pb2 in tp_file_desc_set_pb2.file:
-      self.descriptor_pool.Add(f_desc_pb2)
+      for f_desc_pb2 in desc_set_pb2.file:
+        self.descriptor_pool.Add(f_desc_pb2)
 
-    # Load metrics descriptor and add to descriptor pool
-    metrics_desc = platform_delegate.get_resource('metrics.descriptor')
-    metrics_file_desc_set_pb2 = descriptor_pb2.FileDescriptorSet()
-    metrics_file_desc_set_pb2.MergeFromString(metrics_desc)
-
-    for f_desc_pb2 in metrics_file_desc_set_pb2.file:
-      self.descriptor_pool.Add(f_desc_pb2)
+    add_all_to_pool('trace_processor.descriptor')
+    add_all_to_pool('metrics.descriptor')
+    add_all_to_pool('cloud_trace_processor.descriptor')
 
     def create_message_factory(message_type):
       message_desc = self.descriptor_pool.FindMessageTypeByName(message_type)
@@ -61,3 +57,7 @@ class ProtoFactory:
         'perfetto.protos.DisableAndReadMetatraceResult')
     self.CellsBatch = create_message_factory(
         'perfetto.protos.QueryResult.CellsBatch')
+    self.CloudTraceProcessorSessionRpc = create_message_factory(
+        'perfetto.protos.CloudTraceProcessorSessionRpc')
+    self.TraceProcessorRpc = create_message_factory(
+        'perfetto.protos.TraceProcessorRpc')

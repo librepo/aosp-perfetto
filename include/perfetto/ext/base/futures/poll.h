@@ -146,7 +146,7 @@ class StreamPollable {
 
   // Implementation of the Poll function of a Stream: see Stream documentation
   // for how this should be implemented.
-  virtual StreamPollResult<T> Poll(PollContext&) = 0;
+  virtual StreamPollResult<T> PollNext(PollContext&) = 0;
 };
 
 // Context class passed to Pollable classes.

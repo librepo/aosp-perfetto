@@ -157,6 +157,11 @@ class Channel {
     write_fd_.Notify();
   }
 
+  bool IsClosed() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return is_closed_;
+  }
+
   // Notification FD for when |ReadNonBlocking| would succeed. Can be useful to
   // pass to AddFileDescriptorWatch to read data from the channel.
   base::PlatformHandle read_fd() const { return read_fd_.fd(); }
@@ -166,7 +171,7 @@ class Channel {
   base::PlatformHandle write_fd() const { return write_fd_.fd(); }
 
  private:
-  std::mutex mutex_;
+  mutable std::mutex mutex_;
   base::CircularQueue<T> elements_;
   bool is_closed_ = false;
 

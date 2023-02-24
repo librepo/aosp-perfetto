@@ -20,7 +20,9 @@
 
 #include "perfetto/base/platform_handle.h"
 #include "perfetto/ext/base/file_utils.h"
+#include "perfetto/ext/base/futures/stream.h"
 #include "perfetto/ext/base/optional.h"
+#include "perfetto/ext/base/threading/util.h"
 #include "perfetto/ext/base/utils.h"
 #include "test/gtest_and_gmock.h"
 
@@ -181,6 +183,17 @@ TEST(ChannelUnittest, FullClosedChannel) {
   ASSERT_EQ(channel.ReadNonBlocking(), ReadResult(100, true));
   ASSERT_TRUE(IsReady(channel.write_fd()));
   ASSERT_TRUE(IsReady(channel.read_fd()));
+}
+
+// TODO(lalitm move this).
+TEST(ChannelUnittest, ReadStream) {
+  // Channel<int> channel(1);
+  // Stream<int> read_stream = ReadChannelStream(&channel);
+  // ASSERT_TRUE(read_stream.PollNext(ctx_).IsPending());
+  // ASSERT_TRUE(channel.Write(100));
+  // ASSERT_EQ(read_stream.PollNext(ctx_).item(), 100);
+  // channel.Close();
+  // ASSERT_TRUE(read_stream.PollNext(ctx_).IsDone());
 }
 
 }  // namespace

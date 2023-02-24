@@ -21,6 +21,7 @@
 
 #include "perfetto/ext/base/futures/combinators.h"
 #include "perfetto/ext/base/futures/poll.h"
+#include "perfetto/ext/base/status_or.h"
 
 namespace perfetto {
 namespace base {
@@ -85,6 +86,11 @@ class Future final {
   // enough to invest time into.
   std::unique_ptr<FuturePollable<T>> pollable_;
 };
+
+using StatusFuture = base::Future<base::Status>;
+
+template <typename T>
+using StatusOrFuture = base::Future<base::StatusOr<T>>;
 
 }  // namespace base
 }  // namespace perfetto

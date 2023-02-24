@@ -17,13 +17,13 @@ import("../../../../../gn/perfetto.gni")
 source_set("threading") {
   sources = [
     "channel.h",
-    "channel_read.h",
-    "channel_write.h",
+    "task_runner_poller.h",
     "thread_pool.h",
+    "util.h",
   ]
   deps = [
     "..:base",
-    "../futures",
     "../../../../../gn:default_deps",
+    "../futures",
   ]
 }
