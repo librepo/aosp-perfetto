@@ -137,25 +137,34 @@ struct CatStacksFunction : public SqlFunction {
   }
 };
 
-// STACK_FROM_STACK_PROFILE_CALLSITE(callsite_id LONG)
+// STACK_FROM_STACK_PROFILE_CALLSITE(callsite_id LONG, [annotate BOOLEAN])
 // Creates a stack by taking a callsite_id (reference to the
 // stack_profile_callsite table) and generating a list of frames (by walking the
 // stack_profile_callsite table)
+// Optionally annotates frames (annotate param has a default value of false)
+//
+// Important: Annotations might interfere with certain aggregations, as we
+// will could have a frame that is annotated with different annotations. That
+// will lead to multiple functions being generated (same name, line etc, but
+// different annotation).
 struct StackFromStackProfileCallsiteFunction : public SqlFunction {
   static constexpr char kFunctionName[] = "STACK_FROM_STACK_PROFILE_CALLSITE";
-  static constexpr int kArgc = 1;
   using Context = TraceStorage;
   static base::Status Run(TraceStorage* storage,
                           size_t argc,
                           sqlite3_value** argv,
                           SqlValue& out,
                           Destructors& destructors) {
-    PERFETTO_CHECK(argc == kArgc);
+    if (argc != 1 && argc != 2) {
+      return base::ErrStatus(
+          "%s; Invalid number of arguments: expected 1 or 2, actual %zu",
+          kFunctionName, argc);
+    }
+
     SqlValue value = sqlite_utils::SqliteValueToSqlValue(argv[0]);
     if (value.is_null()) {
       return util::OkStatus();
     }
-
     RETURN_IF_ERROR(
         ValidateArgument(kFunctionName, 1, SqlValue::Type::kLong, value.type));
 
@@ -167,11 +176,23 @@ struct StackFromStackProfileCallsiteFunction : public SqlFunction {
       return base::ErrStatus("%s; callsite_id does not exist: %" PRId64,
                              kFunctionName, value.AsLong());
     }
-
     uint32_t callsite_id = static_cast<uint32_t>(value.AsLong());
+
+    bool annotate = false;
+    if (argc == 2) {
+      value = sqlite_utils::SqliteValueToSqlValue(argv[1]);
+      RETURN_IF_ERROR(ValidateArgument(kFunctionName, 2, SqlValue::Type::kLong,
+                                       value.type));
+      // true = 1 and false = 0 in SQL
+      annotate = (value.AsLong() != 0);
+    }
+
     protozero::HeapBuffered<BlobData> data;
-    auto stack = data->set_stack();
-    stack->add_entries()->set_callsite_id(callsite_id);
+    auto callsite = data->set_stack()->add_entries()->set_callsite();
+    callsite->set_callsite_id(callsite_id);
+    if (annotate) {
+      callsite->set_annotate(true);
+    }
     return SetBlobOutputValue(kFunctionName, data, out, destructors);
   }
 };

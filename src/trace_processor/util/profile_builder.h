@@ -256,7 +256,8 @@ class GProfileBuilder {
       const tables::StackProfileCallsiteTable::ConstRowReference& callsite);
 
   const protozero::PackedVarInt& GetLocationIdsForCallsite(
-      const CallsiteId& callsite_id);
+      const CallsiteId& callsite_id,
+      bool annotated);
 
   std::vector<Line> GetLinesForSymbolSetId(
       base::Optional<uint32_t> symbol_set_id,
@@ -268,10 +269,6 @@ class GProfileBuilder {
       CallsiteAnnotation annotation,
       uint64_t mapping_id);
 
-  uint64_t WriteLocationIfNeeded(
-      const tables::StackProfileCallsiteTable::ConstRowReference& callsite) {
-    return WriteLocationIfNeeded(callsite.frame_id(), GetAnnotation(callsite));
-  }
   uint64_t WriteLocationIfNeeded(FrameId frame_id,
                                  CallsiteAnnotation annotation);
   uint64_t WriteFakeLocationIfNeeded(const std::string& name);
@@ -320,9 +317,27 @@ class GProfileBuilder {
   bool finalized_{false};
   base::Optional<AnnotatedCallsites> annotations_;
 
-  // Caches a CallsiteId (callstack) to the list of locations emitted to the
-  // profile.
-  std::unordered_map<CallsiteId, protozero::PackedVarInt> cached_location_ids_;
+  // Caches a (possibly annotated) CallsiteId (callstack) to the list of
+  // locations emitted to the profile.
+  struct MaybeAnnotatedCallsiteId {
+    struct Hash {
+      size_t operator()(const MaybeAnnotatedCallsiteId& id) const {
+        return static_cast<size_t>(
+            perfetto::base::Hasher::Combine(id.callsite_id.value, id.annotate));
+      }
+    };
+
+    CallsiteId callsite_id;
+    bool annotate;
+
+    bool operator==(const MaybeAnnotatedCallsiteId& other) const {
+      return callsite_id == other.callsite_id && annotate == other.annotate;
+    }
+  };
+  std::unordered_map<MaybeAnnotatedCallsiteId,
+                     protozero::PackedVarInt,
+                     MaybeAnnotatedCallsiteId::Hash>
+      cached_location_ids_;
 
   // Helpers to map TraceProcessor rows to already written Profile entities
   // (their ids).

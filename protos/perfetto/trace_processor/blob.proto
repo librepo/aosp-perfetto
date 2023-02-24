@@ -21,13 +21,17 @@ package perfetto.protos;
 // Representation of a stack. To be used as input to generate flame charts
 // or pprof.
 message Stack {
+  message Callsite {
+    optional uint32 callsite_id = 1;
+    optional bool annotate = 2;
+  }
   // A stack is an ordered list of these entries. Think of them as frames in the
   // stack, although we support entire call stacks as an entry (for efficiency,
   // no need to copy entire stacks around if we can just copy a callsite_id).
   message Entry {
     oneof entry {
       string name = 1;
-      uint32 callsite_id = 2;
+      Callsite callsite = 2;
       uint32 frame_id = 3;
     }
   }
