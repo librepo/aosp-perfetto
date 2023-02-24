@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66006912_58dc32e4",
+        "filename": "ui/src/base/pending_value.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-24T11:19:47Z",
+      "side": 1,
+      "message": "When I was looking at the code first, I was confused why this flag is needed even though the class member is optional and `set` always accepts the type `T`, not `T|undefined`. Add some unit tests to make it clear that this is done in order to be able to support instantiating `T` to `SomeType|undefined`.",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 34
+      },
+      "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f53af0b_c2bbed42",
+        "filename": "ui/src/controller/args_parser.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-24T11:19:47Z",
+      "side": 1,
+      "message": "Nit: I\u0027d indent the query for readability",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 8
+      },
+      "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a33b83b_ac86814d",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-24T11:19:47Z",
+      "side": 1,
+      "message": "I don\u0027t like seeing this pattern all over the place. Let\u0027s define a typealias\n\n```\ntype Brand\u003cType, Tag extends string\u003e \u003d Type \u0026 {\n  __type: Tag\n};\n```\n\nand use it like `type TabId \u003d Brand\u003cstring, \u0027org.perfetto.BottomTabId\u0027\u003e` instead of having this quite magic syntax everywhere.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deab3191_1491a304",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-24T11:19:47Z",
+      "side": 1,
+      "message": "This is something I\u0027ve meant to discuss but kept forgetting - I think having to check `globals.bottomTabList` for `undefined` each time is extremely annoying. Can you think of a way to get rid of those checks? E.g. maybe having a getter method that would throw an error if it\u0027s undefined.",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 15
+      },
+      "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33eaa995_b84a5086",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-24T11:19:47Z",
+      "side": 1,
+      "message": "What\u0027s up with the formatting here? Is that something `git cl format --js` returns?",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 25
+      },
+      "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "711a7f8d_12212a27",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-24T11:19:47Z",
+      "side": 1,
+      "message": "Confused about the wording, what does the \"new last tab\" means here?",
+      "range": {
+        "startLine": 250,
+        "startChar": 15,
+        "endLine": 250,
+        "endChar": 34
+      },
+      "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "353772c5_a3227830",
+        "filename": "ui/src/frontend/text_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-24T11:19:47Z",
+      "side": 1,
+      "message": "There\u0027s already file called `string_utils.ts`, I think this should be moved there.",
+      "range": {
+        "startLine": 15,
+        "startChar": 16,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10461e64_d1223609",
+        "filename": "ui/src/frontend/text_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-24T11:19:47Z",
+      "side": 1,
+      "message": "Add a couple of unit tests for the function",
+      "range": {
+        "startLine": 18,
+        "startChar": 16,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3b7ea4e_22628a44",
+        "filename": "ui/src/frontend/value.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-24T11:19:47Z",
+      "side": 1,
+      "message": "This comment does not match the type of the field, something like `Optional click handler which would make the text styled as clickable` would be a better fit.",
+      "range": {
+        "startLine": 112,
+        "startChar": 5,
+        "endLine": 112,
+        "endChar": 28
+      },
+      "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
