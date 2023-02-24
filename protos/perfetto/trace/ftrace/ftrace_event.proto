@@ -585,5 +585,7 @@ message FtraceEvent {
     MaliMaliKCPUFENCESIGNALFtraceEvent mali_mali_KCPU_FENCE_SIGNAL = 473;
     MaliMaliKCPUFENCEWAITSTARTFtraceEvent mali_mali_KCPU_FENCE_WAIT_START = 474;
     MaliMaliKCPUFENCEWAITENDFtraceEvent mali_mali_KCPU_FENCE_WAIT_END = 475;
+    MaliMaliPMPWRONL2FtraceEvent mali_mali_PM_PWRON_L2 = 476;
+    MaliMaliPMPWROFFL2FtraceEvent mali_mali_PM_PWROFF_L2 = 477;
   }
 }

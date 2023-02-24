@@ -6506,6 +6506,16 @@ message MaliMaliKCPUFENCEWAITENDFtraceEvent {
   optional uint32 kctx_id = 4;
   optional uint32 id = 5;
 }
+message MaliMaliPMPWRONL2FtraceEvent {
+  optional int32 kctx_tgid = 1;
+  optional uint32 kctx_id = 2;
+  optional uint64 info_val = 3;
+}
+message MaliMaliPMPWROFFL2FtraceEvent {
+  optional int32 kctx_tgid = 1;
+  optional uint32 kctx_id = 2;
+  optional uint64 info_val = 3;
+}
 
 // End of protos/perfetto/trace/ftrace/mali.proto
 
@@ -7997,6 +8007,8 @@ message FtraceEvent {
     MaliMaliKCPUFENCESIGNALFtraceEvent mali_mali_KCPU_FENCE_SIGNAL = 473;
     MaliMaliKCPUFENCEWAITSTARTFtraceEvent mali_mali_KCPU_FENCE_WAIT_START = 474;
     MaliMaliKCPUFENCEWAITENDFtraceEvent mali_mali_KCPU_FENCE_WAIT_END = 475;
+    MaliMaliPMPWRONL2FtraceEvent mali_mali_PM_PWRON_L2 = 476;
+    MaliMaliPMPWROFFL2FtraceEvent mali_mali_PM_PWROFF_L2 = 477;
   }
 }
 
