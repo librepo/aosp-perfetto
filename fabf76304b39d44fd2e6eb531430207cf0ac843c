@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7c95e73_2b3f9657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-24T15:00:05Z",
+      "side": 1,
+      "message": "Steve, could you take a look here? Especially for CSS bits, which I\u0027m not qualified at all to review.",
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37791244_9f1d9bca",
