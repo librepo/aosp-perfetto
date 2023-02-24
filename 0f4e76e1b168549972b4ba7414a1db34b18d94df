@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6253346b_f2f87f8d",
+        "filename": "include/perfetto/public/pb_msg.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-24T11:46:03Z",
+      "side": 1,
+      "message": "add: \"Keep this in sync with kMessageLengthFieldSize in proto_utils.h\"",
+      "range": {
+        "startLine": 30,
+        "startChar": 26,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "0f4e76e1b168549972b4ba7414a1db34b18d94df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6833b1c7_fe5004af",
+        "filename": "include/perfetto/public/pb_msg.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-24T11:46:03Z",
+      "side": 1,
+      "message": "why this opaque-in-opaque struct? seems a bit weird TBH.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 2
+      },
+      "revId": "0f4e76e1b168549972b4ba7414a1db34b18d94df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
