@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00403586_36b07139",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-24T21:02:37Z",
+      "side": 1,
+      "message": "Comment removed by: Bill Rassieur; Reason: Requested deletion.",
+      "parentUuid": "44aa3dec_76fce2cf",
+      "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c9e2771_26c23d15",
@@ -99,6 +117,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b87ef4_c0de8cbe",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-24T21:02:37Z",
+      "side": 1,
+      "message": "\"period_ns\" sounds good, with gcl helper functions.\n\n\u003e Actually there\u0027re some _ms fields in (other) perfetto protos, for instance\n\nDo you have a preference for one or the other?",
+      "parentUuid": "10a7628e_dce057b4",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f4bcb52_e7be33d5",
@@ -112,6 +154,24 @@
       "writtenOn": "2023-02-24T16:22:38Z",
       "side": 1,
       "message": "WDYT about phrasing these comments about the trigger conditions instead, e.g. \"Triggers when a value within the specified bounds is emitted into a Chrome histogram.\"",
+      "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73064968_068df92a",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-24T21:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f4bcb52_e7be33d5",
       "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -133,6 +193,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef2baf4_8cc57bc3",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-24T21:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d4f3c9e_fd8c1f25",
+      "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58f10aaf_7c57987f",
@@ -146,6 +224,24 @@
       "writtenOn": "2023-02-24T16:22:38Z",
       "side": 1,
       "message": "What does this do? (comment might be useful) 😊",
+      "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a79d9f3_dda07c1a",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-24T21:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58f10aaf_7c57987f",
       "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -197,6 +293,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2165dd1a_ec078bcd",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-24T21:02:37Z",
+      "side": 1,
+      "message": "Done\nFor a bit of context, both scenario and interesting regions share a bit of code in the client implementation as well, but I think we can manage supporting initialization from different protos\nhttps://chromium-review.googlesource.com/c/chromium/src/+/4277467/6/content/browser/tracing/background_tracing_scenario.h",
+      "parentUuid": "e6b0ef75_cc7ef78b",
+      "range": {
+        "startLine": 65,
+        "startChar": 3,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d07d60d2_25d71e7c",
@@ -210,6 +330,24 @@
       "writtenOn": "2023-02-24T16:22:38Z",
       "side": 1,
       "message": "What does \"unique\" mean here? every scenario in ScenarioConfigSet needs to have a unique name? (let\u0027s be specific 😊)\n\nIs this the region name in the case of a region?",
+      "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b2136a1_65980dbc",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-24T21:02:37Z",
+      "side": 1,
+      "message": "Added a comment.",
+      "parentUuid": "d07d60d2_25d71e7c",
       "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -231,6 +369,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66fe77a8_c5b60e44",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-24T21:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ede4bf5d_229aff9d",
+      "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f80d13d4_6d76d251",
@@ -248,6 +404,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4508463_6933cdfd",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-24T21:02:37Z",
+      "side": 1,
+      "message": "Yes, I added a comment.\nThe state goes back to \u0027idle\u0027 and all scenarios are observed again (once the current trace is finalized).",
+      "parentUuid": "f80d13d4_6d76d251",
+      "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cedaa220_0ed02c1f",
@@ -261,6 +435,24 @@
       "writtenOn": "2023-02-24T16:22:38Z",
       "side": 1,
       "message": "Let\u0027s describe the relationship between scenarios and interesting regions somewhere. Might even be useful to draw a schematic into the source docs, showing the state transitions of scenarios and interesting regions. WDYT?",
+      "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e315f5ba_85693d20",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-24T21:02:37Z",
+      "side": 1,
+      "message": "I added high level comments that relate scenario and interesting regions.\nI couldn\u0027t come up with a descent schematic, but I added description of state transitions inline on specific rules.",
+      "parentUuid": "cedaa220_0ed02c1f",
       "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -296,6 +488,24 @@
       "side": 1,
       "message": "+1 to some high-level docs in this file - otherwise anyone without the google doc access (for instance external developers) might have a hard time understanding this.",
       "parentUuid": "adbd483c_4619c0d4",
+      "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f3a97e_937182b0",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-24T21:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdc11375_51069f19",
       "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
