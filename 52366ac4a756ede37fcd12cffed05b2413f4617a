@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62a9fd47_90159525",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-24T15:51:05Z",
+      "side": 1,
+      "message": "Should be a quick one: A simple text input field with material-ish styling including focus/disabled styles.",
+      "revId": "52366ac4a756ede37fcd12cffed05b2413f4617a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
