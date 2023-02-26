@@ -15,6 +15,7 @@
  */
 
 #include "src/trace_processor/util/bump_allocator.h"
+#include <limits>
 
 #include "perfetto/base/compiler.h"
 #include "perfetto/base/logging.h"
@@ -81,12 +82,14 @@ void BumpAllocator::Free(AllocId id) {
 }
 
 void* BumpAllocator::GetPointer(AllocId id) {
-  uint32_t queue_index = ChunkIndexToQueueIndex(id.chunk_index);
-  return chunks_.at(queue_index).allocation.get() + id.chunk_offset;
+  uint64_t queue_index = ChunkIndexToQueueIndex(id.chunk_index);
+  PERFETTO_CHECK(queue_index <= std::numeric_limits<size_t>::max());
+  return chunks_.at(static_cast<size_t>(queue_index)).allocation.get() +
+         id.chunk_offset;
 }
 
-uint32_t BumpAllocator::EraseFrontFreeChunks() {
-  uint32_t to_erase_chunks = 0;
+uint64_t BumpAllocator::EraseFrontFreeChunks() {
+  uint64_t to_erase_chunks = 0;
   for (; to_erase_chunks < chunks_.size(); ++to_erase_chunks) {
     // Break on the first chunk which still has unfreed allocations.
     if (chunks_.at(to_erase_chunks).unfreed_allocations > 0) {
