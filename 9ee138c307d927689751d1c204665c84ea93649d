@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fcd30eb_fe6f6d9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-27T11:07:38Z",
+      "side": 1,
+      "message": "Should be a quick one - a simple widget shown when you have empty search results.",
+      "revId": "9ee138c307d927689751d1c204665c84ea93649d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
