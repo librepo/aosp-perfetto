@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91cf0c61_cdc2ec45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-27T12:44:01Z",
+      "side": 1,
+      "message": "lots of UI component libraries have something similar: https://primer.style/design/ui-patterns/empty-states#the-blankslate-component\n\nbut either way is fine with me.",
+      "parentUuid": "2098f29d_7cf73727",
+      "revId": "3ffe36f7ce23e1356366d7bdee7f4580fbfd7c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "123fbdd7_2ec6541c",
         "filename": "ui/src/frontend/widgets/empty_state.ts",
         "patchSetId": 3
