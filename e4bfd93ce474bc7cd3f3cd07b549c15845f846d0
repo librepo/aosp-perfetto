@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f5b371f_40f60150",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-27T18:50:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f554588c_26a893c5",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 16
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "725e4bd5_33e9dbad",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-27T13:51:20Z",
       "side": 1,
       "message": "nit: on (?)",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3612384_a66d7e62",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-27T18:50:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "725e4bd5_33e9dbad",
       "range": {
         "startLine": 42,
         "startChar": 14,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3dcd071_10755d9f",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-27T18:50:24Z",
+      "side": 1,
+      "message": "Ah, it would tick within the `period_ns` (10min) window, I updated the comment.\nDo you think there\u0027s a use case for smaller window? e.g. anytime in a 5min window every 10min.",
+      "parentUuid": "00e469df_a5c30279",
+      "range": {
+        "startLine": 43,
+        "startChar": 35,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "799bb38f_d3c0a84d",
         "filename": "protos/perfetto/config/chrome/scenario_config.proto",
         "patchSetId": 7
@@ -100,6 +172,30 @@
       "writtenOn": "2023-02-27T13:51:20Z",
       "side": 1,
       "message": "We\u0027re mixing some nomenclature now (\"(interesting) region\" and \"nested scenario\"), e.g. in the \"NestedScenarioConfig\" message name, field comments in that message referring to \"region\", field name in ScenarioConfig etc. Should we stick with one or the other?\n\nI think I like the \"nested scenario\" name as a mechanism, which could be used to track interesting user journeys etc., but could also be used for other purposes. The \"interesting region\" then just becomes one use case of it (that we don\u0027t have to encode in field names etc). WDYT?",
+      "range": {
+        "startLine": 59,
+        "startChar": 33,
+        "endLine": 60,
+        "endChar": 58
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ce69a36_444cb781",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-27T18:50:24Z",
+      "side": 1,
+      "message": "I like it.",
+      "parentUuid": "799bb38f_d3c0a84d",
       "range": {
         "startLine": 59,
         "startChar": 33,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ede96939_80031933",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-27T18:50:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ffd9d67_55639c33",
+      "range": {
+        "startLine": 63,
+        "startChar": 25,
+        "endLine": 63,
+        "endChar": 32
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ab627c9_d0f88712",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-02-27T13:51:20Z",
       "side": 1,
       "message": "nit: based",
+      "range": {
+        "startLine": 64,
+        "startChar": 29,
+        "endLine": 64,
+        "endChar": 33
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2f785d5_b3f073b2",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-27T18:50:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ab627c9_d0f88712",
       "range": {
         "startLine": 64,
         "startChar": 29,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d6c76c2_f19445ae",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-27T18:50:24Z",
+      "side": 1,
+      "message": "Interesting.\nThere\u0027s a few instances (in internal protos) where repeated field aren\u0027t pluralized so I wasn\u0027t sure if there were codified rules on this.",
+      "parentUuid": "f78ecc37_d851d0e6",
+      "range": {
+        "startLine": 95,
+        "startChar": 23,
+        "endLine": 95,
+        "endChar": 33
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7db7ff0b_64ec90bf",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-02-27T13:51:20Z",
       "side": 1,
       "message": "nit: waits",
+      "range": {
+        "startLine": 103,
+        "startChar": 50,
+        "endLine": 103,
+        "endChar": 54
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa86344b_b390c5e8",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-27T18:50:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7db7ff0b_64ec90bf",
       "range": {
         "startLine": 103,
         "startChar": 50,
@@ -221,6 +413,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2b98f50_74a75d83",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-27T18:50:24Z",
+      "side": 1,
+      "message": "I was thinking upload_rule should activate without actually uploading anything (equivalent to stop in that case).\nThis might be counter intuitive though. \nMaybe another way to go is to only activate stop_rule here. nested_scenarios should also be observed (entering a nested_scenarios would be equivalent to hitting a start_rule, i.e. it starts recording).",
+      "parentUuid": "8ff29fb4_171f8e6c",
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22e6aeb4_6cd4a541",
         "filename": "protos/perfetto/config/chrome/scenario_config.proto",
         "patchSetId": 7
@@ -232,6 +442,30 @@
       "writtenOn": "2023-02-27T13:51:20Z",
       "side": 1,
       "message": "nested_scenarios?",
+      "range": {
+        "startLine": 109,
+        "startChar": 32,
+        "endLine": 109,
+        "endChar": 50
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dbcba99_ba8af9ae",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-27T18:50:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22e6aeb4_6cd4a541",
       "range": {
         "startLine": 109,
         "startChar": 32,
