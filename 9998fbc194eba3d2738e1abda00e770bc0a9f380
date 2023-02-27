@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad5982e_1bb8cde2",
+        "filename": "ui/src/controller/pivot_table_tree_builder.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-27T11:44:51Z",
+      "side": 1,
+      "message": "I think the change is fine as an incremental one, will resolve this thread and submit it as is - more significant change to the data model would have to wait.",
+      "parentUuid": "a2347f65_3dce1a96",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 0
+      },
+      "revId": "9998fbc194eba3d2738e1abda00e770bc0a9f380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bac4c709_22271e4c",
