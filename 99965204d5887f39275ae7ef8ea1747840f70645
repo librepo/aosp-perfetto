@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "297645cb_182a7147",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-27T11:40:22Z",
+      "side": 1,
+      "message": "Renamed to \"roll\"",
+      "parentUuid": "f7ca33ef_c0a466f9",
+      "revId": "99965204d5887f39275ae7ef8ea1747840f70645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f6da731_95b3ea56",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-02-24T16:12:08Z",
       "side": 1,
       "message": "shouldn\u0027t you first do a `git remote update`?\nOtherwise you\u0027ll end up uprevving to whatever is the last result of git fetch/update",
+      "range": {
+        "startLine": 19,
+        "startChar": 38,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "99965204d5887f39275ae7ef8ea1747840f70645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4bf9009_8165afde",
+        "filename": "ui/release/update_canary.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-27T11:40:22Z",
+      "side": 1,
+      "message": "Yup good point, added `git remote update` to both scripts",
+      "parentUuid": "1f6da731_95b3ea56",
       "range": {
         "startLine": 19,
         "startChar": 38,
