@@ -104,6 +104,24 @@
       "parentUuid": "c6d52ef7_339bfeff",
       "revId": "bb9298ff4d2bdbeba7673c11f663951e8771c195",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "582594cf_60b2cc04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-02-27T09:46:38Z",
+      "side": 1,
+      "message": "Apparently the binary size reduction is due to symbol names exclusively. There\u0027s no reduction in the stripped binary. Still, the effect is real in Chrome official build, so I\u0027ll land this.",
+      "parentUuid": "ac54da16_cdc69076",
+      "revId": "bb9298ff4d2bdbeba7673c11f663951e8771c195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
