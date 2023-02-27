@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f87cd5_65dc9e2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1993860
+      },
+      "writtenOn": "2023-02-27T23:31:55Z",
+      "side": 1,
+      "message": "I probably don\u0027t have write access to this repository, so could you please submit this on my behalf once you approve it? Thanks!",
+      "revId": "e94521d1e8b624bd349955116bc80ba9f91e1c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
