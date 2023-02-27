@@ -4294,6 +4294,14 @@ perfetto_proto_library(
     ],
 )
 
+# GN target: //protos/third_party/pprof:cpp
+perfetto_cc_protocpp_library(
+    name = "protos_third_party_pprof_cpp",
+    deps = [
+        ":protos_third_party_pprof_protos",
+    ],
+)
+
 # GN target: //protos/third_party/pprof:source_set
 perfetto_proto_library(
     name = "protos_third_party_pprof_protos",
@@ -4651,6 +4659,7 @@ perfetto_cc_library(
                ":protos_perfetto_trace_system_info_zero",
                ":protos_perfetto_trace_track_event_zero",
                ":protos_perfetto_trace_translation_zero",
+               ":protos_third_party_pprof_cpp",
                ":protos_third_party_pprof_zero",
                ":protozero",
                ":src_base_base",
@@ -4790,6 +4799,7 @@ perfetto_cc_binary(
                ":protos_perfetto_trace_system_info_zero",
                ":protos_perfetto_trace_track_event_zero",
                ":protos_perfetto_trace_translation_zero",
+               ":protos_third_party_pprof_cpp",
                ":protos_third_party_pprof_zero",
                ":protozero",
                ":src_base_base",
@@ -4996,6 +5006,7 @@ perfetto_cc_binary(
                ":protos_perfetto_trace_system_info_zero",
                ":protos_perfetto_trace_track_event_zero",
                ":protos_perfetto_trace_translation_zero",
+               ":protos_third_party_pprof_cpp",
                ":protos_third_party_pprof_zero",
                ":protozero",
                ":src_base_base",
