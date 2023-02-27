@@ -1,0 +1,3 @@
+       SELECT HEX(
+          WRITE_FILE("pepe.pprof", EXPERIMENTAL_PROFILE(
+            STACK_FROM_STACK_PROFILE_CALLSITE(callsite_id)))) FROM perf_sample
