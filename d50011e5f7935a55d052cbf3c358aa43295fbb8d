@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6eca4ba_077319b2",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-27T20:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbd9988f_9a128f7f",
+      "range": {
+        "startLine": 39,
+        "startChar": 19,
+        "endLine": 39,
+        "endChar": 30
+      },
+      "revId": "d50011e5f7935a55d052cbf3c358aa43295fbb8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea56578a_f6e22f03",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-27T19:06:22Z",
       "side": 1,
       "message": "nit: scenarios 😊",
+      "range": {
+        "startLine": 115,
+        "startChar": 26,
+        "endLine": 115,
+        "endChar": 34
+      },
+      "revId": "d50011e5f7935a55d052cbf3c358aa43295fbb8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d452614_567dd46d",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-27T20:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea56578a_f6e22f03",
       "range": {
         "startLine": 115,
         "startChar": 26,

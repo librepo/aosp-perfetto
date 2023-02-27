@@ -183,6 +183,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32b7d6d3_acaf3a8f",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-27T20:42:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "645917bc_8a10d2ef",
+      "range": {
+        "startLine": 43,
+        "startChar": 35,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "799bb38f_d3c0a84d",
@@ -467,6 +491,24 @@
       "side": 1,
       "message": "\u003e Maybe another way to go is to only activate stop_rule here. nested_scenarios should also be observed (entering a nested_scenarios would be equivalent to hitting a start_rule, i.e. it starts recording).\n\nThat sounds reasonable.",
       "parentUuid": "a2b98f50_74a75d83",
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed6ff449_ff739e3c",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-02-27T20:42:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dcc8940b_f43f7fa9",
       "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
