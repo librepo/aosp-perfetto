@@ -34,6 +34,46 @@
       "parentUuid": "f6176c57_25a9b8f1",
       "revId": "3ffe36f7ce23e1356366d7bdee7f4580fbfd7c4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e06b05d_368a100f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-27T12:42:23Z",
+      "side": 1,
+      "message": "lgtm % nit Thanks!",
+      "revId": "3ffe36f7ce23e1356366d7bdee7f4580fbfd7c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "123fbdd7_2ec6541c",
+        "filename": "ui/src/frontend/widgets/empty_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-27T12:42:23Z",
+      "side": 1,
+      "message": "nit: `!\u003d\u003d undefined` maybe to avoid unexpectedly doing the second case for the empty string.",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "3ffe36f7ce23e1356366d7bdee7f4580fbfd7c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
