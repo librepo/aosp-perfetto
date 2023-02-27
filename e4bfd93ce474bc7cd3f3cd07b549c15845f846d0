@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08f658de_f5090e98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-02-27T10:54:51Z",
+      "side": 1,
+      "message": "Overall LGTM. Let\u0027s decide if it should live here or in chromium.",
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f554588c_26a893c5",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-02-27T10:54:51Z",
+      "side": 1,
+      "message": "Nit: `uint64`? Most (all?) duration in other perfetto protos are unsigned: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/protos/perfetto/trace/perfetto_trace.proto;l\u003d3657;drc\u003d661b4f34268a7a728989958612e59376af04bafe + we can\u0027t really wait for a negative amount of time.",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 16
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
