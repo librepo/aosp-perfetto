@@ -19,15 +19,19 @@
 #include <cstring>
 #include <deque>
 #include <iterator>
+#include <memory>
 #include <type_traits>
+#include <unordered_map>
 #include <vector>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/no_destructor.h"
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/status.h"
 #include "protos/perfetto/trace_processor/blob.pbzero.h"
+#include "protos/third_party/pprof/profile.gen.h"
 #include "src/trace_processor/prelude/functions/register_function.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -37,7 +41,13 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
+using perfetto::third_party::perftools::profiles::gen::Function;
+using perfetto::third_party::perftools::profiles::gen::Location;
+using perfetto::third_party::perftools::profiles::gen::Profile;
+using perfetto::third_party::perftools::profiles::gen::Sample;
 using protos::pbzero::BlobData;
+using protos::pbzero::Flamegraph;
+using protos::pbzero::Stack;
 
 util::Status ValidateArgument(const char* function_name,
                               size_t arg_index,
@@ -96,8 +106,7 @@ util::Status SetBlobOutputValue(const char* function_name,
 // it generates a fake Frame
 struct CatStacksFunction : public SqlFunction {
   static constexpr char kFunctionName[] = "CAT_STACKS";
-  using Context = TraceStorage;
-  static base::Status Run(TraceStorage*,
+  static base::Status Run(void*,
                           size_t argc,
                           sqlite3_value** argv,
                           SqlValue& out,
@@ -214,18 +223,132 @@ struct StackFromStackProfileFrameFunction : public SqlFunction {
   }
 };
 
+struct FlamegraphFunction : SqlFunction {
+  static constexpr char kFunctionName[] = "EXPERIMENTAL_FLAMEGRAPH";
+  static constexpr int kArgc = 1;
+
+  static base::Status Run(void*,
+                          size_t argc,
+                          sqlite3_value** argv,
+                          SqlValue& out,
+                          Destructors& destructors) {
+    PERFETTO_CHECK(argc == kArgc);
+    SqlValue value = sqlite_utils::SqliteValueToSqlValue(argv[0]);
+    if (value.is_null()) {
+      return util::OkStatus();
+    }
+
+    RETURN_IF_ERROR(
+        ValidateArgument(kFunctionName, 1, SqlValue::Type::kBytes, value.type));
+
+    Profile profile;
+    if (!profile.ParseFromArray(value.AsBytes(), value.bytes_count)) {
+      return base::ErrStatus("%s; Failed to parse input as a Profile",
+                             kFunctionName);
+    }
+
+    static constexpr char kFlamegraphHeader[] = "FLAMEGRAPH_V2";
+    protozero::HeapBuffered<protos::pbzero::BlobData> blob_data;
+    blob_data->set_header(kFlamegraphHeader);
+    FlamegraphBuilder::WriteToProto(profile,
+                                    *blob_data->set_flamegraph()->set_root());
+    return SetBlobOutputValue(kFunctionName, blob_data, out, destructors);
+  }
+
+ private:
+  struct Node {
+    std::vector<uint64_t> values;
+    std::unordered_map<int64_t, Node> children;
+  };
+
+  class FlamegraphBuilder {
+   public:
+    static void WriteToProto(const Profile& profile,
+                             protos::pbzero::Flamegraph::Node& pb) {
+      FlamegraphBuilder builder(&profile);
+      for (const auto& sample : profile.sample()) {
+        builder.AddSample(sample);
+      }
+
+      builder.WriteToProto(pb);
+    }
+
+   private:
+    explicit FlamegraphBuilder(const Profile* profile) : profile_(*profile) {
+      std::unordered_map<uint64_t, const Function&> functions;
+      for (const auto& f : profile_.function()) {
+        functions.insert({f.id(), f});
+      }
+
+      for (const auto& loc : profile_.location()) {
+        auto& location = locations_[loc.id()];
+        location.reserve(loc.line().size());
+        for (auto line = loc.line().rbegin(); line != loc.line().crend();
+             ++line) {
+          const auto& func = functions.at(line->function_id());
+          int64_t name_id = func.has_name() ? func.name() : func.system_name();
+          location.push_back(name_id);
+        }
+      }
+    }
+
+    void AddSample(const Sample& sample) {
+      Node& node = GetNodeForSample(sample);
+      node.values.resize(sample.value().size());
+      std::transform(node.values.begin(), node.values.end(),
+                     sample.value().begin(), node.values.begin(),
+                     std::plus<int64_t>());
+    }
+
+    Node& GetNodeForSample(const Sample& sample) {
+      Node* node = &root_;
+      for (auto loc_id = sample.location_id().rbegin();
+           loc_id != sample.location_id().rend(); ++loc_id) {
+        for (int64_t name_id : locations_.at(*loc_id)) {
+          node = &node->children[name_id];
+        }
+      }
+      return *node;
+    }
+
+    void WriteToProto(protos::pbzero::Flamegraph::Node& pb) const {
+      WriteToProto(root_, pb);
+    }
+
+    void WriteToProto(const Node& node,
+                      protos::pbzero::Flamegraph::Node& pb) const {
+      for (const auto& entry : node.children) {
+        auto* n = pb.add_children();
+        n->set_name(
+            profile_.string_table().at(static_cast<size_t>(entry.first)));
+        protozero::PackedVarInt v;
+        for (uint64_t value : entry.second.values) {
+          v.Append(value);
+        }
+        n->set_self_values(v);
+        WriteToProto(entry.second, *n);
+      }
+    }
+    const Profile& profile_;
+    std::unordered_map<uint64_t, std::vector<int64_t>> locations_;
+    Node root_;
+  };
+};
+
 }  // namespace
 
 base::Status RegisterStackFunctions(sqlite3* db,
                                     TraceProcessorContext* context) {
   RETURN_IF_ERROR(RegisterSqlFunction<CatStacksFunction>(
-      db, CatStacksFunction::kFunctionName, -1, context->storage.get()));
+      db, CatStacksFunction::kFunctionName, -1, nullptr));
   RETURN_IF_ERROR(RegisterSqlFunction<StackFromStackProfileFrameFunction>(
       db, StackFromStackProfileFrameFunction::kFunctionName, 1,
       context->storage.get()));
   RETURN_IF_ERROR(RegisterSqlFunction<StackFromStackProfileCallsiteFunction>(
       db, StackFromStackProfileCallsiteFunction::kFunctionName, 1,
       context->storage.get()));
+  RETURN_IF_ERROR(RegisterSqlFunction<FlamegraphFunction>(
+      db, FlamegraphFunction::kFunctionName, 1, nullptr));
 
   return util::OkStatus();
 }

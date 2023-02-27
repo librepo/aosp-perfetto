@@ -45,6 +45,7 @@ source_set("functions") {
     "../../../../gn:sqlite",
     "../../../../protos/perfetto/common:zero",
     "../../../../protos/perfetto/trace/ftrace:zero",
+    "../../../../protos/third_party/pprof:cpp",
     "../../../base",
     "../../containers",
     "../../db",
