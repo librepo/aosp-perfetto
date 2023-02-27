@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60f16207_c22993d4",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-27T18:36:00Z",
+      "side": 1,
+      "message": "+1 this - something like this https://github.com/kourge/ts-brand",
+      "parentUuid": "2a33b83b_ac86814d",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "deab3191_1491a304",
         "filename": "ui/src/frontend/bottom_tab.ts",
         "patchSetId": 5
@@ -187,6 +211,64 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c15623e7_5c54316c",
+        "filename": "ui/src/frontend/text_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-27T18:36:00Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "10461e64_d1223609",
+      "range": {
+        "startLine": 18,
+        "startChar": 16,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1f93aec_bad40ab9",
+        "filename": "ui/src/frontend/thread_and_process_info.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-27T18:36:00Z",
+      "side": 1,
+      "message": "This is obviously down to personal preference, but you could define this in one chunk like so:\n```\nresult \u003d {\n  \u0027Name\u0027: value(process.name),\n  \u0027Parent process: processReference(parentProcess),\n  ... etc ...\n}\n```\n.. which saves duping `result[..]` every line.",
+      "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0b5b66_24059007",
+        "filename": "ui/src/frontend/thread_and_process_info.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-27T18:36:00Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3b7ea4e_22628a44",
         "filename": "ui/src/frontend/value.ts",
         "patchSetId": 5
@@ -204,6 +286,40 @@
         "endLine": 112,
         "endChar": 28
       },
+      "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25d8d392_11766157",
+        "filename": "ui/src/frontend/value.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-27T18:36:00Z",
+      "side": 1,
+      "message": "Thinking about this design pattern a little more, I\u0027m starting to wonder if it\u0027s really necessary to encode what we want in the fields in this intermediate format before converting it to vnodes, when vnodes do a pretty good job of this already.\n\nIf we wanted to e.g. put an Image in a field, I would have to create a new interface called `ImageValue` where `kind \u003d\u003d\u003d \u0027IMAGE\u0027`, then create a new helper function to help me create it, then I would have to update `renderValue` to support this new type and translate it into a vnode for mithril.\n\nIMHO it would be much easier if `renderValue` just accepted an arbitrary list/dictionary of vnodes, and just recursively blatted them out into a list of `tr`/`td`s, and it would be significantly less code.\n\nSee this example: https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2449529/5/ui/src/frontend/widgets/inspect.ts\nAnd it\u0027s usage: https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2449529/5/ui/src/frontend/slice_details_panel.ts#82",
+      "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e326d9_eaaf3d74",
+        "filename": "ui/src/frontend/value.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-27T18:36:00Z",
+      "side": 1,
+      "message": "Instead of rolling our own `kind` value here, could we use the object instance infrastructure and use `instanceof XXX`?",
       "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
