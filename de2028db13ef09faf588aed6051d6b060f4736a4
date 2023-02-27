@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6962f07_a150f48e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-27T13:39:53Z",
+      "side": 1,
+      "message": "I\u0027m expecting this one to be a little controversial. \n\nI\u0027m taking a lot of inspiration from Construct UI\u0027s \u0027Portal\u0027 \u0026 \u0027Popover\u0027 here.\n\nThe popover seems to work very well when used in anger with my new Ftrace filter panel. I\u0027ve fixed every corner case I can find, but I\u0027m sure there\u0027s things I\u0027ve missed.\n\nI have also introduced a 3rd party dependency - popper.js - which is a very useful little tool to manage positioning of the popup and the little arrow.\n\nInterested to know what you think.",
+      "revId": "de2028db13ef09faf588aed6051d6b060f4736a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
