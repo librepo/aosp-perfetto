@@ -1,0 +1,38 @@
+// Copyright (C) 2023 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+@import "theme";
+
+.pf-anchor {
+  color: $pf-primary-background;
+  cursor: pointer;
+  color: $pf-primary-background;
+  border-bottom: solid 1px $pf-primary-background;
+  // transition: color $pf-anim-timing, border $pf-anim-timing;
+  transition: none;
+
+  & > .material-icons {
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+    margin-left: 2px; // Make some room between the icon and text
+    transition: color $pf-anim-timing;
+    transition: none;
+  }
+
+  &:hover {
+    color: $pf-primary-background-hover;
+    border-bottom: solid 1px $pf-primary-background-hover;
+  }
+}

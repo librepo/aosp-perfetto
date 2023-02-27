@@ -1,4 +1,4 @@
-// Copyright (C) 2019 The Android Open Source Project
+// Copyright (C) 2023 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use size file except in compliance with the License.
@@ -13,82 +13,119 @@
 // limitations under the License.
 
 import * as m from 'mithril';
-
 import {Actions} from '../common/actions';
-import {drawDoubleHeadedArrow} from '../common/canvas_utils';
 import {translateState} from '../common/thread_state';
 import {timeToCode, toNs} from '../common/time';
 
+import {BottomTab, bottomTabRegistry, NewBottomTabArgs} from './bottom_tab';
+import {copyToClipboard} from './clipboard';
 import {globals, SliceDetails, ThreadDesc} from './globals';
-import {PanelSize} from './panel';
+import {menuItem, PopupMenuButton} from './popup_menu';
 import {scrollToTrackAndTs} from './scroll_helper';
-import {SlicePanel} from './slice_panel';
+import {ThreadStateSqlId} from './sql_types';
+import {Anchor} from './widgets/anchor';
+import {Button} from './widgets/button';
+import {Inspect, Inspectable} from './widgets/inspect';
 
-export class SliceDetailsPanel extends SlicePanel {
-  view() {
+interface SliceDetailsTabConfig {
+  // Id into |thread_state| sql table.
+  readonly id: ThreadStateSqlId;
+}
+
+function maybe(value: any, def: any) {
+  if (value === undefined) {
+    return def;
+  } else {
+    return value;
+  }
+}
+
+export class SliceDetailsTab extends BottomTab<SliceDetailsTabConfig> {
+  static readonly kind = 'org.perfetto.SliceDetailsTab';
+
+  static create(args: NewBottomTabArgs): SliceDetailsTab {
+    return new SliceDetailsTab(args);
+  }
+
+  constructor(args: NewBottomTabArgs) {
+    super(args);
+  }
+
+  getTitle() {
+    return 'Current Selection';
+  }
+
+  viewTab() {
     const sliceInfo = globals.sliceDetails;
     if (sliceInfo.utid === undefined) return;
     const threadInfo = globals.threads.get(sliceInfo.utid);
-
     return m(
-        '.details-panel',
-        m('.details-panel-heading',
-          m('h2.split', `Slice Details`),
-          (sliceInfo.wakeupTs && sliceInfo.wakerUtid) ?
-              m('h2.split', 'Scheduling Latency') :
-              ''),
-        this.getDetails(sliceInfo, threadInfo));
+        'div.details-panel',
+        m('header.overview', m('span', 'Slice Details')),
+        this.renderSliceDetails(sliceInfo, threadInfo),
+    );
   }
 
-  getDetails(sliceInfo: SliceDetails, threadInfo: ThreadDesc|undefined) {
+  renderTabCanvas(): void {}
+
+  private computeDuration(ts: number, dur: number): string {
+    return toNs(dur) === -1 ?
+        `${globals.state.traceTime.endSec - ts} (Did not end)` :
+        timeToCode(dur);
+  }
+
+  private renderSliceDetails(sliceInfo: SliceDetails, threadInfo?: ThreadDesc) {
     if (!threadInfo || sliceInfo.ts === undefined ||
         sliceInfo.dur === undefined) {
       return null;
     } else {
-      const tableRows = [
-        m('tr',
-          m('th', `Process`),
-          m('td', `${threadInfo.procName} [${threadInfo.pid}]`)),
-        m('tr',
-          m('th', `Thread`),
-          m('td',
-            `${threadInfo.threadName} [${threadInfo.tid}]`,
-            m('i.material-icons.grey',
-              {onclick: () => this.goToThread(), title: 'Go to thread'},
-              'call_made'))),
-        m('tr', m('th', `Cmdline`), m('td', threadInfo.cmdline)),
-        m('tr', m('th', `Start time`), m('td', `${timeToCode(sliceInfo.ts)}`)),
-        m('tr',
-          m('th', `Duration`),
-          m('td', this.computeDuration(sliceInfo.ts, sliceInfo.dur))),
-        (sliceInfo.threadDur === undefined ||
-         sliceInfo.threadTs === undefined) ?
-            '' :
-            m('tr',
-              m('th', 'Thread duration'),
-              m('td',
-                this.computeDuration(sliceInfo.threadTs, sliceInfo.threadDur))),
-        m('tr', m('th', `Prio`), m('td', `${sliceInfo.priority}`)),
-        m('tr',
-          m('th', `End State`),
-          m('td', translateState(sliceInfo.endState))),
-        m('tr',
-          m('th', `Slice ID`),
-          m('td',
-            (sliceInfo.id !== undefined) ? sliceInfo.id.toString() :
-                                           'Unknown')),
-      ];
+      const source: Inspectable = {
+        'Process': `${threadInfo.procName} [${threadInfo.pid}]`,
+        'Thread': m(Anchor, {
+          text: `${threadInfo.threadName} [${threadInfo.tid}]`,
+          icon: 'open_in_new',
+          onclick: () => this.goToThread(),
+        }),
+        'Cmdline': threadInfo.cmdline,
+        'Start time': timeToCode(sliceInfo.ts),
+        'Duration': this.computeDuration(sliceInfo.ts, sliceInfo.dur),
+        'Thread duration': (sliceInfo.threadDur === undefined ||
+                            sliceInfo.threadTs === undefined) ?
+            undefined :
+            this.computeDuration(sliceInfo.threadTs, sliceInfo.threadDur),
+        'Prio': sliceInfo.priority,
+        'End State': translateState(sliceInfo.endState),
+        'Slice ID': maybe(sliceInfo.id, 'Unknown'),
+        'User ID': sliceInfo.uid ? String(sliceInfo.uid) : undefined,
+        'Package name': sliceInfo.packageName,
+        'Version code': sliceInfo.versionCode ? String(sliceInfo.versionCode) :
+                                                undefined,
+        'Item with context menu': m('', 'Context menu', m(PopupMenuButton, {
+                                      icon: 'arrow_drop_down',
+                                      items: [
+                                        menuItem(
+                                            'Copy SQL query',
+                                            () => {
+                                              copyToClipboard('hello!');
+                                            }),
+                                      ],
+                                    })),
+        'Example Array': [
+          'Text',
+          m(Button, {label: 'Button'}),
+        ],
+        'Example Dict': {
+          'Text': 'Click me!',
+          'Anchor': m(Anchor, {text: 'I am an anchor', icon: 'call_made'}),
+          'An Image!': m('img', {
+            src: `${globals.root}assets/logo-3d.png`,
+            width: 200,
+            height: 200,
+          }),
+        },
+      };
 
-      for (const [key, value] of this.getProcessThreadDetails(sliceInfo)) {
-        if (value !== undefined) {
-          tableRows.push(m('tr', m('th', key), m('td', value)));
-        }
-      }
-
-      return m(
-          '.details-table',
-          m('table.half-width-panel', tableRows),
-      );
+      return m(Inspect, {source});
     }
   }
 
@@ -121,58 +158,6 @@ export class SliceDetailsPanel extends SlicePanel {
           trackId, toNs(sliceInfo.ts + globals.state.traceTime.startSec), true);
     }
   }
-
-
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
-    const details = globals.sliceDetails;
-    // Show expanded details on the scheduling of the currently selected slice.
-    if (details.wakeupTs && details.wakerUtid !== undefined) {
-      const threadInfo = globals.threads.get(details.wakerUtid);
-      // Draw diamond and vertical line.
-      const startDraw = {x: size.width / 2 + 20, y: 52};
-      ctx.beginPath();
-      ctx.moveTo(startDraw.x, startDraw.y + 28);
-      ctx.fillStyle = 'black';
-      ctx.lineTo(startDraw.x + 6, startDraw.y + 20);
-      ctx.lineTo(startDraw.x, startDraw.y + 12);
-      ctx.lineTo(startDraw.x - 6, startDraw.y + 20);
-      ctx.fill();
-      ctx.closePath();
-      ctx.fillRect(startDraw.x - 1, startDraw.y, 2, 100);
-
-      // Wakeup explanation text.
-      ctx.font = '13px Roboto Condensed';
-      ctx.fillStyle = '#3c4b5d';
-      if (threadInfo) {
-        const displayText = `Wakeup @ ${
-            timeToCode(
-                details.wakeupTs - globals.state.traceTime.startSec)} on CPU ${
-            details.wakerCpu} by`;
-        const processText = `P: ${threadInfo.procName} [${threadInfo.pid}]`;
-        const threadText = `T: ${threadInfo.threadName} [${threadInfo.tid}]`;
-        ctx.fillText(displayText, startDraw.x + 20, startDraw.y + 20);
-        ctx.fillText(processText, startDraw.x + 20, startDraw.y + 37);
-        ctx.fillText(threadText, startDraw.x + 20, startDraw.y + 55);
-      }
-
-      // Draw latency arrow and explanation text.
-      drawDoubleHeadedArrow(ctx, startDraw.x, startDraw.y + 80, 60, true);
-      if (details.ts) {
-        const displayLatency = `Scheduling latency: ${
-            timeToCode(
-                details.ts -
-                (details.wakeupTs - globals.state.traceTime.startSec))}`;
-        ctx.fillText(displayLatency, startDraw.x + 70, startDraw.y + 86);
-        const explain1 =
-            'This is the interval from when the task became eligible to run';
-        const explain2 =
-            '(e.g. because of notifying a wait queue it was suspended on) to';
-        const explain3 = 'when it started running.';
-        ctx.font = '10px Roboto Condensed';
-        ctx.fillText(explain1, startDraw.x + 70, startDraw.y + 86 + 16);
-        ctx.fillText(explain2, startDraw.x + 70, startDraw.y + 86 + 16 + 12);
-        ctx.fillText(explain3, startDraw.x + 70, startDraw.y + 86 + 16 + 24);
-      }
-    }
-  }
 }
+
+bottomTabRegistry.register(SliceDetailsTab);

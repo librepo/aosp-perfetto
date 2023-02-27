@@ -38,7 +38,7 @@ import {NotesEditorTab} from './notes_panel';
 import {AnyAttrsVnode, PanelContainer} from './panel_container';
 import {PivotTableRedux} from './pivot_table_redux';
 import {QueryTable} from './query_table';
-import {SliceDetailsPanel} from './slice_details_panel';
+import {SliceDetailsTab} from './slice_details_panel';
 import {ThreadStateTab} from './thread_state_tab';
 
 const UP_ICON = 'keyboard_arrow_up';
@@ -239,6 +239,15 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
         },
       });
       break;
+    case 'SLICE':
+      bottomTabList.addTab({
+        kind: SliceDetailsTab.kind,
+        tag: currentSelectionTag,
+        config: {
+          id: newSelection.id,
+        },
+      });
+      break;
     default:
       bottomTabList.closeTabByTag(currentSelectionTag);
   }
@@ -281,15 +290,6 @@ export class DetailsPanel implements m.ClassComponent {
               vnode: m(FlamegraphDetailsPanel, {key: 'flamegraph'}),
             });
           }
-          break;
-        case 'SLICE':
-          detailsPanels.push({
-            key: 'current_selection',
-            name: 'Current Selection',
-            vnode: m(SliceDetailsPanel, {
-              key: 'slice',
-            }),
-          });
           break;
         case 'COUNTER':
           detailsPanels.push({
