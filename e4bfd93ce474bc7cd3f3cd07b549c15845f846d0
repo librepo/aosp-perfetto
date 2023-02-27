@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "645917bc_8a10d2ef",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-27T19:06:22Z",
+      "side": 1,
+      "message": "Not sure. Should be reasonable easy to extend later if we do need it.",
+      "parentUuid": "e3dcd071_10755d9f",
+      "range": {
+        "startLine": 43,
+        "startChar": 35,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "799bb38f_d3c0a84d",
         "filename": "protos/perfetto/config/chrome/scenario_config.proto",
         "patchSetId": 7
@@ -425,6 +449,24 @@
       "side": 1,
       "message": "I was thinking upload_rule should activate without actually uploading anything (equivalent to stop in that case).\nThis might be counter intuitive though. \nMaybe another way to go is to only activate stop_rule here. nested_scenarios should also be observed (entering a nested_scenarios would be equivalent to hitting a start_rule, i.e. it starts recording).",
       "parentUuid": "8ff29fb4_171f8e6c",
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcc8940b_f43f7fa9",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-27T19:06:22Z",
+      "side": 1,
+      "message": "\u003e Maybe another way to go is to only activate stop_rule here. nested_scenarios should also be observed (entering a nested_scenarios would be equivalent to hitting a start_rule, i.e. it starts recording).\n\nThat sounds reasonable.",
+      "parentUuid": "a2b98f50_74a75d83",
       "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

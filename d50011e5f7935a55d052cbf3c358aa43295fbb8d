@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "664e11b5_639ed094",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-27T19:06:22Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "d50011e5f7935a55d052cbf3c358aa43295fbb8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd9988f_9a128f7f",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-27T19:06:22Z",
+      "side": 1,
+      "message": "optional: wdyt about min_value/max_value, if we use an inclusive interval?",
+      "range": {
+        "startLine": 39,
+        "startChar": 19,
+        "endLine": 39,
+        "endChar": 30
+      },
+      "revId": "d50011e5f7935a55d052cbf3c358aa43295fbb8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea56578a_f6e22f03",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-27T19:06:22Z",
+      "side": 1,
+      "message": "nit: scenarios 😊",
+      "range": {
+        "startLine": 115,
+        "startChar": 26,
+        "endLine": 115,
+        "endChar": 34
+      },
+      "revId": "d50011e5f7935a55d052cbf3c358aa43295fbb8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
