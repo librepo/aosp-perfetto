@@ -39,6 +39,207 @@
       },
       "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "725e4bd5_33e9dbad",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-27T13:51:20Z",
+      "side": 1,
+      "message": "nit: on (?)",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e469df_a5c30279",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-27T13:51:20Z",
+      "side": 1,
+      "message": "is there a range of randomness? e.g. if I specify \"every 10 min\", could it take 10 days to trigger, or is there a min/max?",
+      "range": {
+        "startLine": 43,
+        "startChar": 35,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "799bb38f_d3c0a84d",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-27T13:51:20Z",
+      "side": 1,
+      "message": "We\u0027re mixing some nomenclature now (\"(interesting) region\" and \"nested scenario\"), e.g. in the \"NestedScenarioConfig\" message name, field comments in that message referring to \"region\", field name in ScenarioConfig etc. Should we stick with one or the other?\n\nI think I like the \"nested scenario\" name as a mechanism, which could be used to track interesting user journeys etc., but could also be used for other purposes. The \"interesting region\" then just becomes one use case of it (that we don\u0027t have to encode in field names etc). WDYT?",
+      "range": {
+        "startLine": 59,
+        "startChar": 33,
+        "endLine": 60,
+        "endChar": 58
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ffd9d67_55639c33",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-27T13:51:20Z",
+      "side": 1,
+      "message": "nit: metric",
+      "range": {
+        "startLine": 63,
+        "startChar": 25,
+        "endLine": 63,
+        "endChar": 32
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab627c9_d0f88712",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-27T13:51:20Z",
+      "side": 1,
+      "message": "nit: based",
+      "range": {
+        "startLine": 64,
+        "startChar": 29,
+        "endLine": 64,
+        "endChar": 33
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f78ecc37_d851d0e6",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-27T13:51:20Z",
+      "side": 1,
+      "message": "nit: start_rules (let\u0027s pluralize the other repeated fields too 😊)\n\nhttps://protobuf.dev/programming-guides/style/#repeated-fields",
+      "range": {
+        "startLine": 95,
+        "startChar": 23,
+        "endLine": 95,
+        "endChar": 33
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7db7ff0b_64ec90bf",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-27T13:51:20Z",
+      "side": 1,
+      "message": "nit: waits",
+      "range": {
+        "startLine": 103,
+        "startChar": 50,
+        "endLine": 103,
+        "endChar": 54
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ff29fb4_171f8e6c",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-27T13:51:20Z",
+      "side": 1,
+      "message": "Does it make sense to activate upload_rule before start_rule has triggered, in this case?",
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22e6aeb4_6cd4a541",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-02-27T13:51:20Z",
+      "side": 1,
+      "message": "nested_scenarios?",
+      "range": {
+        "startLine": 109,
+        "startChar": 32,
+        "endLine": 109,
+        "endChar": 50
+      },
+      "revId": "e4bfd93ce474bc7cd3f3cd07b549c15845f846d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
