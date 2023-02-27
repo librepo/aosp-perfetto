@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6176c57_25a9b8f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-27T11:52:16Z",
+      "side": 1,
+      "message": "This one is quite different from the generic components in terms of reusability - are there several use cases you have in mind for that one?\n\nI guess the reason I\u0027m thinking about this is because the layout seems to be fairly specific (and therefore not really reusable in a lot of contexts) - if you have only one use case then it might be better to have it closer to the actual usage instead of generic \"widgets\" folder",
+      "revId": "3ffe36f7ce23e1356366d7bdee7f4580fbfd7c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
