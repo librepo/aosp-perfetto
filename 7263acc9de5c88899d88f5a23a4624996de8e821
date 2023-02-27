@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f100ac_1ca55e6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-27T13:29:03Z",
+      "side": 1,
+      "message": "ptal, Don\u0027t want to disrupt any in progress work with this so please shout if you have some CLs in flight you would rather not rebase but it seemed like a natrual break in the pivot table work given the current generic table stuff.",
+      "revId": "7263acc9de5c88899d88f5a23a4624996de8e821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
