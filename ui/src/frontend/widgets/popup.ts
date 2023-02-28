@@ -1,0 +1,226 @@
+// Copyright (C) 2023 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import {createPopper, Instance} from '@popperjs/core';
+import * as m from 'mithril';
+import {globals} from '../globals';
+import {Portal} from './portal';
+
+function isOrContains(container?: HTMLElement, target?: HTMLElement) {
+  if (!container || !target) return false;
+  return container === target || container.contains(target);
+}
+
+function findRef(root: HTMLElement, ref: string): HTMLElement|undefined {
+  const query = `[ref=${ref}]`;
+  if (root.matches(query)) {
+    return root;
+  } else {
+    const result = root.querySelector(query);
+    Element;
+    return result ? result as HTMLElement : undefined;
+  }
+}
+
+function safeCall(callable: any, ...args: any) {
+  if (callable) {
+    callable(...args);
+  }
+}
+
+export enum PopupPosition {
+  Auto = 'auto',
+  AutoStart = 'auto-start',
+  AutoEnd = 'auto-end',
+  Top = 'top',
+  TopStart = 'top-start',
+  TopEnd = 'top-end',
+  Bottom = 'bottom',
+  BottomStart = 'bottom-start',
+  BottomEnd = 'bottom-end',
+  Right = 'right',
+  RightStart = 'right-start',
+  RightEnd = 'right-end',
+  Left = 'left',
+  LeftStart = 'left-start',
+  LeftEnd = 'left-end',
+}
+
+type OnChangeCallback = (shouldOpen: boolean) => void;
+
+export interface PopupAttrs {
+  // Which side of the trigger to place to popup.
+  // Defaults to "Auto"
+  position?: PopupPosition;
+  // The element used to open and close the popup, and the target which the near
+  // which the popup should hover.
+  // Beware this element will have its `onclick`, `ref`, and `active` attributes
+  // overwritten.
+  trigger: m.Vnode<any, any>;
+  // Close when the escape key is pressed
+  // Defaults to true.
+  closeOnEscape?: boolean;
+  // Close on mouse down somewhere other than the popup or trigger.
+  // Defaults to true.
+  closeOnOutsideClick?: boolean;
+  // Controls whether the popup is open or not.
+  // If omitted, the popup operates in uncontrolled mode.
+  isOpen?: boolean;
+  // Called when the popup isOpen state should be changed in controlled mode.
+  onChange?: OnChangeCallback;
+}
+
+// A popup is a portal whose position is dynamically updated so that it floats
+// next to a trigger element. It is also styled with a nice backdrop, and
+// a little arrow pointing at the trigger element.
+// Useful for displaying things like popup menus.
+export class Popup implements m.ClassComponent<PopupAttrs> {
+  private isOpen: boolean = false;
+  private triggerElement?: HTMLElement;
+  private popupElement?: HTMLElement;
+  private popper?: Instance;
+  private onChange?: OnChangeCallback;
+  private closeOnEscape?: boolean;
+  private closeOnOutsideClick?: boolean;
+
+  private readonly TRIGGER_REF = 'trigger';
+  private readonly POPUP_REF = 'popup';
+
+  view({attrs, children}: m.CVnode<PopupAttrs>) {
+    const {
+      trigger,
+      isOpen = this.isOpen,
+      onChange,
+      closeOnEscape = true,
+      closeOnOutsideClick = true,
+    } = attrs;
+
+    this.isOpen = isOpen;
+    this.onChange = onChange;
+    this.closeOnEscape = closeOnEscape;
+    this.closeOnOutsideClick = closeOnOutsideClick;
+
+    return [
+      this.renderTrigger(trigger),
+      isOpen && this.renderPopup(attrs, children),
+    ];
+  }
+
+  private renderTrigger(trigger: m.Vnode<any, any>) {
+    trigger.attrs = {
+      ...trigger.attrs,
+      ref: this.TRIGGER_REF,
+      onclick: () => this.togglePopup(),
+      active: this.isOpen,
+    };
+    return trigger;
+  }
+
+  private renderPopup(attrs: PopupAttrs, children: any) {
+    const portalAttrs = {
+      onContentMount: (dom: HTMLElement) => {
+        this.popupElement = findRef(dom, this.POPUP_REF);
+        this.createOrUpdatePopper(attrs);
+        document.addEventListener('mousedown', this.handleDocMouseDown);
+        document.addEventListener('keydown', this.handleDocKeyPress);
+      },
+      onContentUnmount: () => {
+        document.removeEventListener('keydown', this.handleDocKeyPress);
+        document.removeEventListener('mousedown', this.handleDocMouseDown);
+        this.popper && this.popper.destroy();
+        this.popper = undefined;
+        this.popupElement = undefined;
+      },
+    };
+    return m(
+        Portal,
+        portalAttrs,
+        m(
+            '.pf-popup',
+            {ref: this.POPUP_REF},
+            m('.pf-popup-arrow[data-popper-arrow]'),
+            children,
+            ),
+    );
+  }
+
+  oncreate({dom}: m.VnodeDOM<PopupAttrs, this>) {
+    this.triggerElement = findRef(dom as HTMLElement, this.TRIGGER_REF);
+  }
+
+  onupdate({attrs}: m.VnodeDOM<PopupAttrs, this>) {
+    this.createOrUpdatePopper(attrs);
+  }
+
+  onremove(_: m.VnodeDOM<PopupAttrs, this>) {
+    this.triggerElement = undefined;
+  }
+
+  private createOrUpdatePopper(attrs: PopupAttrs) {
+    const {
+      position = PopupPosition.Auto,
+    } = attrs;
+
+    const options = {
+      placement: position,
+      modifiers: [
+        // Move the popup away from the target allowing room for the arrow
+        {name: 'offset', options: {offset: [0, 8]}},
+        // Don't let the popup touch the edge of the viewport
+        {name: 'preventOverflow', options: {padding: 8}},
+        // Don't let the arrow reach the end of the popup, which looks odd when
+        // the popup has rounded corners
+        {name: 'arrow', options: {padding: 8}},
+      ],
+    };
+
+    if (this.popper) {
+      this.popper.setOptions(options);
+    } else {
+      if (this.popupElement && this.triggerElement) {
+        this.popper =
+            createPopper(this.triggerElement, this.popupElement, options);
+      }
+    }
+  }
+
+  private handleDocMouseDown = (e: Event) => {
+    const target = e.target as HTMLElement;
+    const isClickOnTrigger = isOrContains(this.triggerElement, target);
+    const isClickOnPopup = isOrContains(this.popupElement, target);
+    if (this.closeOnOutsideClick && !isClickOnPopup && !isClickOnTrigger) {
+      this.closePopup();
+    }
+  };
+
+  private handleDocKeyPress = (e: KeyboardEvent) => {
+    if (this.closeOnEscape && e.key === 'Escape') {
+      this.closePopup();
+    }
+  };
+
+  private closePopup() {
+    if (this.isOpen) {
+      this.isOpen = false;
+      safeCall(this.onChange, false);
+      globals.rafScheduler.scheduleFullRedraw();
+    }
+  }
+
+  private togglePopup() {
+    this.isOpen = !this.isOpen;
+    safeCall(this.onChange, this.isOpen);
+    globals.rafScheduler.scheduleFullRedraw();
+  }
+}
