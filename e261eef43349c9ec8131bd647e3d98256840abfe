@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0697dc7_9f458ca1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-28T10:12:38Z",
+      "side": 1,
+      "message": "Quick one, checkboxes start to break when font size is changed or labels wrap. See bug for screenshots.",
+      "revId": "e261eef43349c9ec8131bd647e3d98256840abfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
