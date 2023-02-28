@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8053651_f9192568",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 11
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-28T20:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f0f418b_6c581ada",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 16
+      },
+      "revId": "c6185f9b32208b4fe57f376810eedde8454616e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25ad6c03_add278dd",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f434fe8a_85935e47",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 11
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-28T20:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ad6c03_add278dd",
+      "range": {
+        "startLine": 296,
+        "startChar": 17,
+        "endLine": 296,
+        "endChar": 21
+      },
+      "revId": "c6185f9b32208b4fe57f376810eedde8454616e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9076c4d0_6aaa68b6",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-02-28T17:14:20Z",
       "side": 1,
       "message": "delete this",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 43
+      },
+      "revId": "c6185f9b32208b4fe57f376810eedde8454616e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c7b876_2f4932d5",
+        "filename": "ui/src/frontend/slice_details_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-28T20:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9076c4d0_6aaa68b6",
       "range": {
         "startLine": 47,
         "startChar": 0,
