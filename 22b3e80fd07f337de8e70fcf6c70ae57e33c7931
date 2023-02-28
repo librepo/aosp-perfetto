@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2eed588_d3aad2bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-28T15:49:19Z",
+      "side": 1,
+      "message": "Should be another quick one. Make sure to check out the widgets page at #!/widgets once it\u0027s built.",
+      "revId": "22b3e80fd07f337de8e70fcf6c70ae57e33c7931",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
