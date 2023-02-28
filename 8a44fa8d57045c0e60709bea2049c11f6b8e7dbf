@@ -16,6 +16,115 @@
       "message": "PTAL thanks!",
       "revId": "8a44fa8d57045c0e60709bea2049c11f6b8e7dbf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "937085a6_a17771dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-28T12:54:44Z",
+      "side": 1,
+      "message": "Thanks! This looks very clean and well thought out.\n\nI left nit comments here and there and only one real question.",
+      "revId": "8a44fa8d57045c0e60709bea2049c11f6b8e7dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7247959e_179b386e",
+        "filename": "include/perfetto/ext/base/threading/future.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-28T12:54:44Z",
+      "side": 1,
+      "message": "Nit: who are \"they\"?",
+      "range": {
+        "startLine": 48,
+        "startChar": 23,
+        "endLine": 48,
+        "endChar": 27
+      },
+      "revId": "8a44fa8d57045c0e60709bea2049c11f6b8e7dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f7fa43_846bf792",
+        "filename": "include/perfetto/ext/base/threading/future.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-28T12:54:44Z",
+      "side": 1,
+      "message": "propagate",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "8a44fa8d57045c0e60709bea2049c11f6b8e7dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b352ba1e_008014a7",
+        "filename": "include/perfetto/ext/base/threading/poll.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-28T12:54:44Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand how this is going to be used in practice. Do you have any examples on how this integrates with a TaskRunner? (Can they be in this commit?)\n\nWhat do we need the ready_handles() for? Can we just have a IsHandleReady function instead?\n\nBtw I don\u0027t think there\u0027s any problem with this, I\u0027d just like to understand more",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 2
+      },
+      "revId": "8a44fa8d57045c0e60709bea2049c11f6b8e7dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a77448a_737752a0",
+        "filename": "include/perfetto/ext/base/threading/poll.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-28T12:54:44Z",
+      "side": 1,
+      "message": "Nit: Why the `do { } while(0)`? I don\u0027t think it buys us much here...",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 14
+      },
+      "revId": "8a44fa8d57045c0e60709bea2049c11f6b8e7dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
