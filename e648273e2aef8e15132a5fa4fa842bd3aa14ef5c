@@ -39,6 +39,30 @@
       },
       "revId": "e648273e2aef8e15132a5fa4fa842bd3aa14ef5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "625dd70d_06ec04e4",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-28T12:53:06Z",
+      "side": 1,
+      "message": "So the only usage of that method in in `Table.view` where the rows are converted into vdom nodes. It\u0027s not possible to just `.map` over `Generator\u003cSlice\u003e`, and I can just change the code that array of vnodes is built using a `for`-loop over `iterateItems` but I don\u0027t think it\u0027s going to change the performance that much?\n\nOr is that more of a concern about making `items()` a part of the API of the class?",
+      "parentUuid": "fdb04021_746af946",
+      "range": {
+        "startLine": 87,
+        "startChar": 12,
+        "endLine": 87,
+        "endChar": 15
+      },
+      "revId": "e648273e2aef8e15132a5fa4fa842bd3aa14ef5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
