@@ -282,6 +282,36 @@
     margin-top: 12px;
     margin-left: 10px;
   }
+
+  .slice-details-latency-panel {
+    // Make relative to make this panel a positioned element
+    // This is to allow the absolute text panels below to be positioned relative
+    // to this panel and not our parent.
+    position: relative;
+
+    // Since this panel's position is relative, it stacks on top of the sticky
+    // header, so this is a hack to force it to render underneath.
+    z-index: -1;
+    font-size: 13px;
+    user-select: auto;
+
+    .slice-details-wakeup-text {
+      position: absolute;
+      left: 40px;
+      top: 20px;
+    }
+  
+    .slice-details-latency-text {
+      position: absolute;
+      left: 106px;
+      top: 90px;
+    }
+  
+    .slice-details-image {
+      width: 360px;
+      height: 300px;
+    }
+  }
 }
 
 .details-table-multicolumn {
