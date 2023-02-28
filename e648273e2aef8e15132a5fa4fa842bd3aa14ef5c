@@ -16,6 +16,29 @@
       "message": "Not all comments have been addressed yet, uploading partial progress with some responses on different comment threads",
       "revId": "e648273e2aef8e15132a5fa4fa842bd3aa14ef5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb04021_746af946",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-28T12:10:03Z",
+      "side": 1,
+      "message": "Please don\u0027t use this method of creating an array when there is possibly a large number of items. See: http://aosp/36b3919c291cfb1fc991304ae620355e1849b0fc",
+      "range": {
+        "startLine": 87,
+        "startChar": 12,
+        "endLine": 87,
+        "endChar": 15
+      },
+      "revId": "e648273e2aef8e15132a5fa4fa842bd3aa14ef5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
