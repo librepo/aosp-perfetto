@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c551b5c_eaf50cad",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-28T17:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e04d8f73_96dc901f",
+      "range": {
+        "startLine": 78,
+        "startChar": 13,
+        "endLine": 78,
+        "endChar": 22
+      },
+      "revId": "b7dd736ce4a0727d7e76db37ca89deaafbe9a394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd841481_03fb2617",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-21T10:46:47Z",
       "side": 1,
       "message": "typo: \"bearing\"",
+      "range": {
+        "startLine": 123,
+        "startChar": 23,
+        "endLine": 123,
+        "endChar": 29
+      },
+      "revId": "b7dd736ce4a0727d7e76db37ca89deaafbe9a394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb58c3cb_72385a8e",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-28T17:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd841481_03fb2617",
       "range": {
         "startLine": 123,
         "startChar": 23,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c4ae93_12adca3b",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-28T17:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "690f372d_4f04a7dc",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 28
+      },
+      "revId": "b7dd736ce4a0727d7e76db37ca89deaafbe9a394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02b9491d_b45711f2",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-07-21T10:46:47Z",
       "side": 1,
       "message": "The way I\u0027d do caching here is:\n\n1. Have only one map of key -\u003e (cacheObj: T, lastAccess: number)   (or make the lastAccess a property of the cached object T)\n\n2. have a monotonic counter (some sort of virtual time) that you increment on every insert/lookup operation. You could also use DateTime,now() or performance.now() but those would be slower for no reason, you just need a monotonic key.\n\n3. Every time you lookup, you just increment the cacheObj.lastAcccess to the current monotonic counter.\n\n4. When you insert an entry, you iterate on the map and remove the entry with the smallest lastAccess.",
+      "range": {
+        "startLine": 173,
+        "startChar": 13,
+        "endLine": 173,
+        "endChar": 20
+      },
+      "revId": "b7dd736ce4a0727d7e76db37ca89deaafbe9a394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b7c1030_fcc5fefb",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-28T17:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02b9491d_b45711f2",
       "range": {
         "startLine": 173,
         "startChar": 13,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0cf4f8c_7dccbc7e",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-28T17:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51b8dc97_089ba035",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 1
+      },
+      "revId": "b7dd736ce4a0727d7e76db37ca89deaafbe9a394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca67b377_eecf9368",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-07-21T10:46:47Z",
       "side": 1,
       "message": "cliffhanger 😊 (on the comment)\n\nMakes sense to me to keep around if we need it.\nMaybe should be only in sliceInternal? I\u0027m easy with both",
+      "range": {
+        "startLine": 269,
+        "startChar": 17,
+        "endLine": 271,
+        "endChar": 0
+      },
+      "revId": "b7dd736ce4a0727d7e76db37ca89deaafbe9a394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed926bae_54db0b89",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-28T17:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca67b377_eecf9368",
       "range": {
         "startLine": 269,
         "startChar": 17,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "706b7874_54e83d00",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-28T17:43:06Z",
+      "side": 1,
+      "message": "Yes exactly.",
+      "parentUuid": "b02e71e2_91a8a7d8",
+      "range": {
+        "startLine": 307,
+        "startChar": 10,
+        "endLine": 307,
+        "endChar": 19
+      },
+      "revId": "b7dd736ce4a0727d7e76db37ca89deaafbe9a394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dd34c8b_7866ce56",
@@ -192,6 +360,30 @@
       "writtenOn": "2022-07-21T10:46:47Z",
       "side": 1,
       "message": "just to double check, is this always one of the 5 entries in |cache|? Or could this be something else?",
+      "range": {
+        "startLine": 310,
+        "startChar": 10,
+        "endLine": 310,
+        "endChar": 16
+      },
+      "revId": "b7dd736ce4a0727d7e76db37ca89deaafbe9a394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b0f4cf8_542b84b9",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-28T17:43:06Z",
+      "side": 1,
+      "message": "Yes (it\u0027s either an entry from the cache or an empty array)",
+      "parentUuid": "4dd34c8b_7866ce56",
       "range": {
         "startLine": 310,
         "startChar": 10,
@@ -227,6 +419,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8303700f_168250ad",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-28T17:43:06Z",
+      "side": 1,
+      "message": "I tried extracting it but it\u0027s a little bit of a pain because you need to call prepareSlices at the right time it wasn\u0027t clear to me how to do it without making it more confusing",
+      "parentUuid": "29230351_87b763d8",
+      "range": {
+        "startLine": 314,
+        "startChar": 10,
+        "endLine": 314,
+        "endChar": 20
+      },
+      "revId": "b7dd736ce4a0727d7e76db37ca89deaafbe9a394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f980f52b_d8c7a585",
         "filename": "ui/src/frontend/base_slice_track.ts",
         "patchSetId": 5
@@ -238,6 +454,30 @@
       "writtenOn": "2022-07-21T10:46:47Z",
       "side": 1,
       "message": "+once ?",
+      "range": {
+        "startLine": 361,
+        "startChar": 43,
+        "endLine": 361,
+        "endChar": 48
+      },
+      "revId": "b7dd736ce4a0727d7e76db37ca89deaafbe9a394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f57a3f_fdd23e83",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-28T17:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f980f52b_d8c7a585",
       "range": {
         "startLine": 361,
         "startChar": 43,
@@ -284,6 +524,30 @@
       "writtenOn": "2022-07-21T10:46:47Z",
       "side": 1,
       "message": "Math.min(1, ...) to avoid some weird div0 bugs if somebody resizes the window in a weird way that makes tracks not visible?",
+      "range": {
+        "startLine": 407,
+        "startChar": 27,
+        "endLine": 407,
+        "endChar": 63
+      },
+      "revId": "b7dd736ce4a0727d7e76db37ca89deaafbe9a394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf61a33_34ca1437",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-02-28T17:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b779f1b_43d7d912",
       "range": {
         "startLine": 407,
         "startChar": 27,
