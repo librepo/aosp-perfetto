@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ae1cafa_1010fdac",
+        "filename": "ui/src/frontend/widgets/popup.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-28T15:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a8e17e2_6e267d89",
+      "range": {
+        "startLine": 21,
+        "startChar": 65,
+        "endLine": 21,
+        "endChar": 66
+      },
+      "revId": "7cdbbf538f66991a1bcd7fca914fa23df4285f33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "befe800f_ce64d914",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-28T11:52:50Z",
       "side": 1,
       "message": "Can we use the type from popperjs rather than this?\n\nhttps://github.com/vusion/popper.js/blob/master/packages/popper/index.d.ts#L16",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "7cdbbf538f66991a1bcd7fca914fa23df4285f33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4292593_33b03077",
+        "filename": "ui/src/frontend/widgets/popup.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-28T15:28:58Z",
+      "side": 1,
+      "message": "TBH I originally did it like this so I could decouple the external interface of the Popup component from popper\u0027s types.\n\nI also need to list all the options in the widgets page, so I\u0027d have to type them out there is not here.",
+      "parentUuid": "befe800f_ce64d914",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cbb5904_884aa628",
+        "filename": "ui/src/frontend/widgets/popup.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-28T15:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33ede33e_bf4e771d",
+      "range": {
+        "startLine": 102,
+        "startChar": 20,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "7cdbbf538f66991a1bcd7fca914fa23df4285f33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04e46e49_ce22dc19",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-28T11:52:50Z",
       "side": 1,
       "message": "Is there a type for this in popperjs?\n\n(Will be somewhere in https://github.com/vusion/popper.js/blob/master/packages/popper/index.d.ts#L16 if it exists I guess)",
+      "range": {
+        "startLine": 175,
+        "startChar": 48,
+        "endLine": 175,
+        "endChar": 49
+      },
+      "revId": "7cdbbf538f66991a1bcd7fca914fa23df4285f33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a971aa_b79cd9f1",
+        "filename": "ui/src/frontend/widgets/popup.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-28T15:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04e46e49_ce22dc19",
       "range": {
         "startLine": 175,
         "startChar": 48,
@@ -110,6 +206,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ed0b88b_3b8ebde3",
+        "filename": "ui/src/frontend/widgets/popup.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-28T15:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66b28941_e37c55dc",
+      "revId": "7cdbbf538f66991a1bcd7fca914fa23df4285f33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9c194fb_814a2b51",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-02-28T11:52:50Z",
       "side": 1,
       "message": "nit:",
+      "range": {
+        "startLine": 62,
+        "startChar": 78,
+        "endLine": 62,
+        "endChar": 79
+      },
+      "revId": "7cdbbf538f66991a1bcd7fca914fa23df4285f33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d89e958a_5c0c1082",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-28T15:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9c194fb_814a2b51",
       "range": {
         "startLine": 62,
         "startChar": 78,
@@ -156,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9efe81ff_a0f04307",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-28T15:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0973f405_00d98f7f",
+      "range": {
+        "startLine": 242,
+        "startChar": 68,
+        "endLine": 242,
+        "endChar": 69
+      },
+      "revId": "7cdbbf538f66991a1bcd7fca914fa23df4285f33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79dafde4_a171a0e3",
@@ -169,6 +331,30 @@
       "writtenOn": "2023-02-28T11:52:50Z",
       "side": 1,
       "message": "nit:",
+      "range": {
+        "startLine": 278,
+        "startChar": 79,
+        "endLine": 278,
+        "endChar": 80
+      },
+      "revId": "7cdbbf538f66991a1bcd7fca914fa23df4285f33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5a8ba7_6f7a1c95",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-28T15:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79dafde4_a171a0e3",
       "range": {
         "startLine": 278,
         "startChar": 79,
