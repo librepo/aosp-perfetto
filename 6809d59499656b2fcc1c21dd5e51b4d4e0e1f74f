@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d6e9aae_cb217a35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-02-28T16:41:51Z",
+      "side": 1,
+      "message": "PTAL, this is only for local debugging (#ifdefed out by default, so it wasn\u0027t apparent that it doesn\u0027t build anymore).",
+      "revId": "6809d59499656b2fcc1c21dd5e51b4d4e0e1f74f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
