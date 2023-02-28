@@ -55,6 +55,18 @@ FROM functions
 JOIN android_startups launches ON launches.package GLOB '*' || functions.process_name || '*'
 WHERE functions.function_name GLOB "Choreographer#doFrame*" AND functions.ts > launches.ts;
 
+DROP VIEW IF EXISTS android_render_frame_times;
+CREATE VIEW android_render_frame_times AS
+SELECT
+  functions.ts AS ts,
+  functions.ts + functions.dur AS ts_end,
+  launches.package AS name,
+  launches.startup_id,
+  ROW_NUMBER() OVER(PARTITION BY launches.startup_id ORDER BY functions.ts ASC) AS number
+FROM functions
+JOIN android_startups launches ON launches.package GLOB '*' || functions.process_name || '*'
+WHERE functions.function_name GLOB "DrawFrame*" AND functions.ts > launches.ts;
+
 DROP VIEW IF EXISTS frame_times;
 CREATE VIEW frame_times AS
 SELECT startup_id AS launch_id, * FROM android_frame_times;
@@ -81,7 +93,7 @@ SELECT
 FROM android_frame_times
 JOIN android_startups launches ON launches.package GLOB '*' || android_frame_times.name || '*'
 WHERE android_frame_times.name GLOB "*id.calendar*" AND android_frame_times.startup_id = launches.startup_id
-ORDER BY ABS(android_frame_times.ts_end - (SELECT ts + dur FROM functions WHERE function_name GLOB "DrawFrame*" AND process_name GLOB "*id.calendar" ORDER BY ts LIMIT 1)) LIMIT 1;
+ORDER BY ABS(android_frame_times.ts_end - (SELECT ts_end FROM android_render_frame_times WHERE number = 5 AND name GLOB '*id.calendar')) LIMIT 1;
 
 -- Camera
 INSERT INTO hsc_based_startup_times
