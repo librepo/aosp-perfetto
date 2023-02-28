@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec6acb66_765743a6",
+        "filename": "BUILD.gn",
+        "patchSetId": 20
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-28T18:32:02Z",
+      "side": 1,
+      "message": "Two problems:\n\n1. The C++ perfetto_benchmarks link statically to some C++ perfetto functions. The same functions are going to be present in the shared library. I don\u0027t think this is properly supportable.\n2. (Like api_integrationtests.cc TBH) the APIs touch global state. It\u0027s easy to leak global state to other unittests/benchmarks that do not want it. I think for testing isolation it\u0027s better to have a separate process/executable.\n\nWDYT?",
+      "parentUuid": "b0feb5a2_baa059fc",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 52
+      },
+      "revId": "816f7f88dcb9e692a18ea77efb3e1465a5b2e837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55c2f2fd_a5905824",
         "filename": "include/perfetto/public/stream_writer.h",
         "patchSetId": 20
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-28T17:48:57Z",
       "side": 1,
       "message": "GetWsize / GetWrittenSize / WrittenSize ?",
+      "range": {
+        "startLine": 97,
+        "startChar": 41,
+        "endLine": 97,
+        "endChar": 48
+      },
+      "revId": "816f7f88dcb9e692a18ea77efb3e1465a5b2e837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a78157f_89eda4ef",
+        "filename": "include/perfetto/public/stream_writer.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-28T18:32:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55c2f2fd_a5905824",
       "range": {
         "startLine": 97,
         "startChar": 41,
@@ -110,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af1d3a78_76a01715",
+        "filename": "src/shared_lib/test/benchmark.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-28T18:32:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4074295_5da7bd12",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "816f7f88dcb9e692a18ea77efb3e1465a5b2e837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fb4f3e8_2ba5e73f",
@@ -123,6 +195,24 @@
       "writtenOn": "2023-02-28T17:48:57Z",
       "side": 1,
       "message": "maybe call this file something less generic than utils. This seems very specific to the pbzero decoder right?",
+      "revId": "816f7f88dcb9e692a18ea77efb3e1465a5b2e837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a2940a4_e62c1f3d",
+        "filename": "src/shared_lib/test/utils.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-02-28T18:32:02Z",
+      "side": 1,
+      "message": "There\u0027s other stuff here: TracingSession, which is a helper to create a tracing session as a consumer. A future commit is going to extend that as well.",
+      "parentUuid": "1fb4f3e8_2ba5e73f",
       "revId": "816f7f88dcb9e692a18ea77efb3e1465a5b2e837",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
