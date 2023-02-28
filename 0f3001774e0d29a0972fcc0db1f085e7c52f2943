@@ -16,6 +16,322 @@
       "message": "ptal, thanks!",
       "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e8e2618_de92e554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-28T20:21:46Z",
+      "side": 1,
+      "message": "Looks great, let\u0027s ship it (nits below)!",
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "020a9520_21a3569f",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-28T20:21:46Z",
+      "side": 1,
+      "message": "Feels like a good time to address it? 😊",
+      "range": {
+        "startLine": 138,
+        "startChar": 19,
+        "endLine": 138,
+        "endChar": 79
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43082372_07e29a60",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-28T20:21:46Z",
+      "side": 1,
+      "message": "WDYT about \"onUpdatedSlices\" name (for consistency with onSlice* and to make it clear that it\u0027s a callback for subtracks to customise)?",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 54
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59426a86_1cb431d2",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-28T20:21:46Z",
+      "side": 1,
+      "message": "What does \"state change\" mean here?",
+      "range": {
+        "startLine": 229,
+        "startChar": 57,
+        "endLine": 229,
+        "endChar": 75
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "229d17b6_4fe152b5",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-28T20:21:46Z",
+      "side": 1,
+      "message": "Could we add a brief comment why we doing this here?",
+      "range": {
+        "startLine": 511,
+        "startChar": 0,
+        "endLine": 511,
+        "endChar": 25
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa32b6a9_0587edf3",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-28T20:21:46Z",
+      "side": 1,
+      "message": "Follow-up suggestion: might be a good idea to count the number of slices we ended coalescing into a single bucket and use this information to display the slices more clearly when the viewport has changed sufficiently (e.g. we zoomed in) and TP is slow to respond to avoid cases when we display incorrect data.\n\n(Tracks V2 should make it much easier to either show the slice based on the raw timestamp or just show \"loading\" bit).",
+      "range": {
+        "startLine": 547,
+        "startChar": 0,
+        "endLine": 547,
+        "endChar": 11
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd89faf_4dfc89f0",
+        "filename": "ui/src/frontend/track_cache.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-28T20:21:46Z",
+      "side": 1,
+      "message": "it might be nice to add a brief description to allow folks to quickly grasp the concept without going into details, e.g., \"i.e. rounding the interval up and the bucket size down\".",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8216a02_b6cee9b8",
+        "filename": "ui/src/frontend/track_cache.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-28T20:21:46Z",
+      "side": 1,
+      "message": "Is it a meaningful property of |normal| or is it true for all possible CacheKeys?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 36
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc33fa3e_0bde2a30",
+        "filename": "ui/src/frontend/track_cache.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-28T20:21:46Z",
+      "side": 1,
+      "message": "I was playing with adding a branded type for timestamps coming from the trace processor to make it easier to distinguish them from other numbers [1].\n\n\nWDYT about using it here?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/frontend/sql_types.ts;l\u003d28;drc\u003d332f29aa1550de318a42be047ca955022ddfc92f",
+      "range": {
+        "startLine": 53,
+        "startChar": 20,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e743b64_ef8b1e14",
+        "filename": "ui/src/frontend/track_cache.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-28T20:21:46Z",
+      "side": 1,
+      "message": "Do we need to key the cache by |windowSizePx|? It seems to me that |bucketNs| seems to incorporate windowSizePx, so the latter might not be needed?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cad1333_79a0ddfe",
+        "filename": "ui/src/frontend/track_cache.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-28T20:21:46Z",
+      "side": 1,
+      "message": "It might be a bit easier to reason about stuff if we normalise the values in the constructor and assume that a constructed CacheKey is always normalised.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 0
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e0d02aa_e5ae5b56",
+        "filename": "ui/src/frontend/track_cache.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-28T20:21:46Z",
+      "side": 1,
+      "message": "The connection between comparing buckets and the word \"inside\" seems to be non-trivial. Let\u0027s add a comment or come up with a better name like \"isCoveredBy\" or \"isCompatible\"?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7cfd37d_6911018b",
+        "filename": "ui/src/frontend/track_cache.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-28T20:21:46Z",
+      "side": 1,
+      "message": "lastAccessId? (or let\u0027s add a more detailed comment about what it means).",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 8
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6f4c499_42a2e939",
+        "filename": "ui/src/frontend/track_cache.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-02-28T20:21:46Z",
+      "side": 1,
+      "message": "also lastAccessId?",
+      "range": {
+        "startLine": 126,
+        "startChar": 10,
+        "endLine": 126,
+        "endChar": 16
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
