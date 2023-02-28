@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "a074ed246aa250c496e21aa9566fa2b075e0ffaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cde0c7c_75d53431",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-02-28T17:01:59Z",
+      "side": 1,
+      "message": "Please fix CI",
+      "revId": "a074ed246aa250c496e21aa9566fa2b075e0ffaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
