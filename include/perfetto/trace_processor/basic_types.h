@@ -28,6 +28,7 @@
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/export.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/protozero/field.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -208,6 +209,11 @@ struct PERFETTO_EXPORT_COMPONENT SqlValue {
   const void* AsBytes() const {
     PERFETTO_CHECK(type == kBytes);
     return bytes_value;
+  }
+
+  ::protozero::ConstBytes AsConstBytes() const {
+    PERFETTO_CHECK(type == kBytes);
+    return {reinterpret_cast<const uint8_t*>(bytes_value), bytes_count};
   }
 
   bool is_null() const { return type == Type::kNull; }

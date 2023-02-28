@@ -23,6 +23,7 @@
 #include <vector>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/base/status.h"
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/trace_processor/basic_types.h"
@@ -31,13 +32,14 @@
 #include "src/trace_processor/prelude/functions/register_function.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
+#include "src/trace_processor/util/flamegraph_builder.h"
 #include "src/trace_processor/util/status_macros.h"
 
 namespace perfetto {
 namespace trace_processor {
 namespace {
 
-using protos::pbzero::BlobData;
+using ::perfetto::protos::pbzero::BlobData;
 
 util::Status ValidateArgument(const char* function_name,
                               size_t arg_index,
@@ -96,8 +98,7 @@ util::Status SetBlobOutputValue(const char* function_name,
 // it generates a fake Frame
 struct CatStacksFunction : public SqlFunction {
   static constexpr char kFunctionName[] = "CAT_STACKS";
-  using Context = TraceStorage;
-  static base::Status Run(TraceStorage*,
+  static base::Status Run(void*,
                           size_t argc,
                           sqlite3_value** argv,
                           SqlValue& out,
@@ -214,18 +215,52 @@ struct StackFromStackProfileFrameFunction : public SqlFunction {
   }
 };
 
+struct FlamegraphFunction : SqlFunction {
+  static constexpr char kFunctionName[] = "EXPERIMENTAL_FLAMEGRAPH";
+  static constexpr int kArgc = 1;
+
+  static base::Status Run(void*,
+                          size_t argc,
+                          sqlite3_value** argv,
+                          SqlValue& out,
+                          Destructors& destructors) {
+    PERFETTO_CHECK(argc == kArgc);
+    SqlValue value = sqlite_utils::SqliteValueToSqlValue(argv[0]);
+    if (value.is_null()) {
+      return util::OkStatus();
+    }
+
+    RETURN_IF_ERROR(
+        ValidateArgument(kFunctionName, 1, SqlValue::Type::kBytes, value.type));
+
+    static constexpr char kFlamegraphHeader[] = "FLAMEGRAPH_V2";
+    protozero::HeapBuffered<BlobData> blob_data;
+    blob_data->set_header(kFlamegraphHeader);
+
+    base::Status status = ConvertProfileToFlamegraph(
+        value.AsConstBytes(), *blob_data->set_flamegraph());
+    if (!status.ok()) {
+      return base::ErrStatus("%s; %s", kFunctionName, status.c_message());
+    }
+
+    return SetBlobOutputValue(kFunctionName, blob_data, out, destructors);
+  }
+};
+
 }  // namespace
 
 base::Status RegisterStackFunctions(sqlite3* db,
                                     TraceProcessorContext* context) {
   RETURN_IF_ERROR(RegisterSqlFunction<CatStacksFunction>(
-      db, CatStacksFunction::kFunctionName, -1, context->storage.get()));
+      db, CatStacksFunction::kFunctionName, -1, nullptr));
   RETURN_IF_ERROR(RegisterSqlFunction<StackFromStackProfileFrameFunction>(
       db, StackFromStackProfileFrameFunction::kFunctionName, 1,
       context->storage.get()));
   RETURN_IF_ERROR(RegisterSqlFunction<StackFromStackProfileCallsiteFunction>(
       db, StackFromStackProfileCallsiteFunction::kFunctionName, 1,
       context->storage.get()));
+  RETURN_IF_ERROR(RegisterSqlFunction<FlamegraphFunction>(
+      db, FlamegraphFunction::kFunctionName, 1, nullptr));
 
   return util::OkStatus();
 }
