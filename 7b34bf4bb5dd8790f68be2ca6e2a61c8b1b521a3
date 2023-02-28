@@ -18,6 +18,299 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bee003ce_e1a117cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-28T13:29:03Z",
+      "side": 1,
+      "message": "Great, thanks for all the work here.\nFew comments but otherwise lgtm.",
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5209dcdb_39e495ee",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-28T13:29:03Z",
+      "side": 1,
+      "message": "Maybe just stay EXPERIMENTAL\n\nWarning is a bit scary :)",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 49
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72310032_6dbb9f46",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-28T13:29:03Z",
+      "side": 1,
+      "message": "note for the future: I typically prefer to move the #if inside the body of the function to reduce the chance that somebody changes only one of the signatures and forgets about the others (although in this case would be caught immediately by the CI)",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 43
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee311bcf_f7427b01",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-28T13:29:03Z",
+      "side": 1,
+      "message": "??? \"could be\"?",
+      "range": {
+        "startLine": 220,
+        "startChar": 70,
+        "endLine": 220,
+        "endChar": 78
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6195e36_73c429e0",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-28T13:29:03Z",
+      "side": 1,
+      "message": "ELOG something  at this point?",
+      "range": {
+        "startLine": 474,
+        "startChar": 11,
+        "endLine": 474,
+        "endChar": 16
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "520d0872_c97aca8d",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-28T13:29:03Z",
+      "side": 1,
+      "message": "`DCHECK(!instance_name.empty());`\n\nAt this point would be very weird if we CreateScondaryInstance(\"\")",
+      "range": {
+        "startLine": 600,
+        "startChar": 1,
+        "endLine": 600,
+        "endChar": 2
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b554cf7_11dc730b",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-28T13:29:03Z",
+      "side": 1,
+      "message": "minor obsession with reducing COUNT(lines) when it doesn\u0027t hurt readability:\n\n`return it !\u003d secondary_instances_.end() ? it-\u003esecond.get() : nullptr;`",
+      "range": {
+        "startLine": 618,
+        "startChar": 0,
+        "endLine": 620,
+        "endChar": 17
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16a01718_a4e27a68",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-28T13:29:03Z",
+      "side": 1,
+      "message": "a better name could be `DestroyIfSecondary(instance)`",
+      "range": {
+        "startLine": 623,
+        "startChar": 23,
+        "endLine": 623,
+        "endChar": 43
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6a3240_080ffa4a",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-28T13:29:03Z",
+      "side": 1,
+      "message": "+\" ftrace\"",
+      "range": {
+        "startLine": 644,
+        "startChar": 26,
+        "endLine": 644,
+        "endChar": 27
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ef46f26_89663622",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-28T13:29:03Z",
+      "side": 1,
+      "message": "wrap in `\\\"%s\\\"` quotes, so doesn\u0027t read as \"procfs for \" in the default case.\nSame below",
+      "range": {
+        "startLine": 650,
+        "startChar": 54,
+        "endLine": 650,
+        "endChar": 56
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae13c071_5dd8fcf1",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-28T13:29:03Z",
+      "side": 1,
+      "message": "atrace and vendor tracepoint HAL.",
+      "range": {
+        "startLine": 663,
+        "startChar": 39,
+        "endLine": 663,
+        "endChar": 45
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c67c8c_edb22010",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-28T13:29:03Z",
+      "side": 1,
+      "message": "why not muxer?",
+      "range": {
+        "startLine": 668,
+        "startChar": 7,
+        "endLine": 668,
+        "endChar": 12
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a2ac49d_32d8ade8",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-28T13:29:03Z",
+      "side": 1,
+      "message": "imhot this is a bit too strict as doens\u0027t even allow _.\nMaybe just\n\n```\nif (iscntrl(c) || c \u003d\u003d \u0027/\u0027)\n  return nullopt.\n```",
+      "range": {
+        "startLine": 685,
+        "startChar": 9,
+        "endLine": 685,
+        "endChar": 16
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f8177fc_58489e3e",
@@ -36,6 +329,52 @@
         "startChar": 2,
         "endLine": 689,
         "endChar": 0
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4127c407_a51a7b2f",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-28T13:29:03Z",
+      "side": 1,
+      "message": "make a DLOG?\nSeems a bit too spammy for the general case",
+      "range": {
+        "startLine": 694,
+        "startChar": 4,
+        "endLine": 694,
+        "endChar": 16
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d73a1a1_82ec2482",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-28T13:29:03Z",
+      "side": 1,
+      "message": "note for the future: this could have been a std::list as we at most realistically have 1 instance, avoiding the binary spew of map or vector.\nbut not worth changing now",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 61
       },
       "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
