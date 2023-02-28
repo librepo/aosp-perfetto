@@ -87,6 +87,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae60ed7c_5219607f",
+        "filename": "ui/src/frontend/tables/attribute_modal_holder.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-28T11:10:59Z",
+      "side": 1,
+      "message": "Filed a bug to track that: http://b/270973848",
+      "parentUuid": "e36949b6_b5cdf9f5",
+      "range": {
+        "startLine": 42,
+        "startChar": 33,
+        "endLine": 43,
+        "endChar": 67
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05d479e1_2c6187bf",
@@ -110,6 +134,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe9ffb5_5651bab0",
+        "filename": "ui/src/frontend/tables/slice_table_utils.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-28T11:10:59Z",
+      "side": 1,
+      "message": "Done, but using `where` as a field name significantly screws up code formatting. I\u0027ve sent out a separate patch to rename it: https://r.android.com/2460190",
+      "parentUuid": "05d479e1_2c6187bf",
+      "range": {
+        "startLine": 26,
+        "startChar": 25,
+        "endLine": 26,
+        "endChar": 47
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5544cfb8_408b29f4",
@@ -123,6 +171,30 @@
       "writtenOn": "2023-02-24T14:59:17Z",
       "side": 1,
       "message": "No need to save the engine explicitly, it\u0027s already available due to BottomTab exposing it.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a6ee031_f5ac270c",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-28T11:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5544cfb8_408b29f4",
       "range": {
         "startLine": 58,
         "startChar": 0,
@@ -158,6 +230,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "710242c2_3e2ffd93",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-28T11:10:59Z",
+      "side": 1,
+      "message": "I think \u0027no_data\u0027 makes it conceptually easier to understand: any part of the code can reset the data by just modifying `this.loadingState` directly, and actually progressing the loading will be done by switch statement in `viewTab`.",
+      "parentUuid": "dfcdbdc7_1c2cb8b5",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fe384d3_ef769815",
         "filename": "ui/src/frontend/tables/slices_tab.ts",
         "patchSetId": 6
@@ -169,6 +265,30 @@
       "writtenOn": "2023-02-24T14:59:17Z",
       "side": 1,
       "message": "Let\u0027s use @stevegolton@google.com\u0027s new Button component here.",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 21
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb4496e_63a1f234",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-28T11:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fe384d3_ef769815",
       "range": {
         "startLine": 170,
         "startChar": 0,
@@ -202,6 +322,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c4ae29_d8449919",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-28T11:10:59Z",
+      "side": 1,
+      "message": "Don\u0027t think so, at least for now. It would make sense if these would be reorderable (then the meaning would be something like \"add a new argument after this column\"), but they are not at the moment.",
+      "parentUuid": "a1dae06b_66afc218",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 10
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3c77585_b6468936",
@@ -215,6 +359,30 @@
       "writtenOn": "2023-02-24T14:59:17Z",
       "side": 1,
       "message": "Given that we\u0027ve moved sorting to the table component, it should handle \"restore original order\" as well.",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 10
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb30af9_68bcc13a",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-28T11:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3c77585_b6468936",
       "range": {
         "startLine": 191,
         "startChar": 0,
@@ -248,6 +416,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0dc08b_58438652",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-28T11:10:59Z",
+      "side": 1,
+      "message": "I would be happy to refactor the signature if that\u0027s going to be the case; if I understand your suggestion correctly that would entail splitting `ColumnDescriptor` into `ColumnDescriptorRequiredAttrs` and `ColumnDescriptorOptionalAttrs` with `type ColumnDescriptor\u003cT\u003e \u003d ColumnDescriptorRequiredAttrs\u003cT\u003e \u0026 ColumnDescriptorOptionalAttrs\u003cT\u003e`.\n\nAs of right now, I think this is too much overhead for the sake of some future possibility that may or may not come to pass.",
+      "parentUuid": "69b5b14c_ec9bfc1f",
+      "range": {
+        "startLine": 36,
+        "startChar": 43,
+        "endLine": 36,
+        "endChar": 73
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a5e441e_5543bd8c",
@@ -261,6 +453,30 @@
       "writtenOn": "2023-02-24T14:59:17Z",
       "side": 1,
       "message": "Does it need to be exported?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 6
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ebba7b6_9579437e",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-28T11:10:59Z",
+      "side": 1,
+      "message": "Looks like it can be avoided, removed `export`",
+      "parentUuid": "7a5e441e_5543bd8c",
       "range": {
         "startLine": 57,
         "startChar": 0,
@@ -365,6 +581,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f8e6c36_35b7ab94",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-28T11:10:59Z",
+      "side": 1,
+      "message": "Table is already re-rendered correctly on the sorting, is there any specific reason you want to add extra redraw call?",
+      "parentUuid": "d0218bdc_261dd0b1",
+      "range": {
+        "startLine": 107,
+        "startChar": 9,
+        "endLine": 107,
+        "endChar": 22
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79231649_40c97cdc",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-28T11:10:59Z",
+      "side": 1,
+      "message": "MDN claims that the sort function is indeed stable: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort#sort_stability\n\nIf you have tested it and it doesn\u0027t work, what exactly was the test?",
+      "parentUuid": "74457028_5b8d1d4b",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 0
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa3f4c4d_3f9e35b9",
         "filename": "ui/src/frontend/tables/table.ts",
         "patchSetId": 6
@@ -376,6 +640,30 @@
       "writtenOn": "2023-02-24T14:59:17Z",
       "side": 1,
       "message": "If the column is not sorted, WDYT about exposing \"Sort (descending)\" and \"Sort (ascending)\" options, changing to \"Sort (descending/ascending)\" and \"Restore original order\" if the column is sorted?",
+      "range": {
+        "startLine": 137,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 10
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7beb8927_e6c911a8",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-28T11:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa3f4c4d_3f9e35b9",
       "range": {
         "startLine": 137,
         "startChar": 7,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ee5f3a_beef59b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-02-28T11:10:59Z",
+      "side": 1,
+      "message": "Not all comments have been addressed yet, uploading partial progress with some responses on different comment threads",
+      "revId": "e648273e2aef8e15132a5fa4fa842bd3aa14ef5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
