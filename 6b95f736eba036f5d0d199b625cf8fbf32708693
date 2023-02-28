@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "6b95f736eba036f5d0d199b625cf8fbf32708693",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aac8bd5_1d42f80a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-02-28T11:33:09Z",
+      "side": 1,
+      "message": "Eh wait I first want to do a pass to check that everything actually works. There were a couple of oddities last time I checked. Need some more testing.\nPing me in a week, should be able to get to that by then",
+      "revId": "6b95f736eba036f5d0d199b625cf8fbf32708693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
