@@ -486,6 +486,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48d26002_0c2d4196",
+        "filename": "src/tools/protoprofile/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-02-28T19:15:43Z",
+      "side": 1,
+      "message": "I did so in https://r.android.com/c/2456212/1. My question was more about merging that into this patch or having a separate one. If we want a separate one I don\u0027t really care who lands it 😊",
+      "parentUuid": "f2158f21_0a39907d",
+      "range": {
+        "startLine": 61,
+        "startChar": 31,
+        "endLine": 61,
+        "endChar": 62
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7c9245c_9dce6a56",
         "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
         "patchSetId": 2
