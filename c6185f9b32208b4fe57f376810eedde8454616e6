@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6de51e6d_518c9f80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-02-28T15:05:42Z",
+      "side": 1,
+      "message": "As requested - I switched to using only DOM elements, rather than rendering to a local canvas.\n\nThe results should be almost identical, bar the dynamic wrapping of longer text items.",
+      "revId": "c6185f9b32208b4fe57f376810eedde8454616e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
