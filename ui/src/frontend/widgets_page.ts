@@ -15,6 +15,7 @@
 import * as m from 'mithril';
 
 import {Anchor} from './anchor';
+import {classNames} from './classnames';
 import {globals} from './globals';
 import {createPage} from './pages';
 import {TableShowcase} from './tables/table_showcase';
@@ -26,6 +27,7 @@ import {TextInput} from './widgets/text_input';
 interface WidgetShowcaseAttrs {
   initialOpts: any;
   renderWidget: (options: any) => any;
+  wide?: boolean;
 }
 
 // A little helper class to render any vnode with a dynamic set of options
@@ -72,7 +74,13 @@ class WidgetShowcase implements m.ClassComponent<WidgetShowcaseAttrs> {
       m(
           '.widget-block',
           m(
-              '.widget-container',
+              'div',
+              {
+                class: classNames(
+                    'widget-container',
+                    attrs.wide && 'widget-container-wide',
+                    ),
+              },
               renderWidget(opts),
               ),
           this.renderOptions(listItems),
@@ -153,8 +161,11 @@ export const WidgetsPage = createPage({
           },
         }),
         m('h2', 'Table'),
-        m(WidgetShowcase,
-          {renderWidget: () => m(TableShowcase), initialOpts: {}}),
+        m(WidgetShowcase, {
+          renderWidget: () => m(TableShowcase),
+          initialOpts: {},
+          wide: true,
+        }),
     );
   },
 });
