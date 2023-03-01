@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3a19149_3532bbc4",
+        "filename": "ui/src/frontend/widgets/popup.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-01T15:30:51Z",
+      "side": 1,
+      "message": "Discussed offline, lgtm, lets just have a comment here saying why and which popperjs type this mirrors.",
+      "parentUuid": "e4292593_33b03077",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "7cdbbf538f66991a1bcd7fca914fa23df4285f33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33ede33e_bf4e771d",
