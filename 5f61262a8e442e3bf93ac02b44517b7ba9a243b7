@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "eacb1192_77c3d06d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T16:25:43Z",
+      "side": 1,
+      "message": "Could you link a bug here?",
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "94ed6c69_a7a6d05a",
@@ -14,6 +31,230 @@
       "writtenOn": "2023-03-01T15:43:17Z",
       "side": 1,
       "message": "Just to duplicate here: PS1 is the exact state of the code as in https://r.android.com/2434515, and you can use diff starting with it (https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2462179/1..2) to see how the comments on that last CL have been addressed",
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "966c9537_fbaee873",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T16:25:43Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7951d09f_1bd0f00a",
+        "filename": "ui/src/base/comparison_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T16:25:43Z",
+      "side": 1,
+      "message": "Fly-by / idea for a future patch: could we rename (or alias) \"ColumnType\" to SqlValue? Otherwise it\u0027s getting quite confusing in context like this.",
+      "range": {
+        "startLine": 42,
+        "startChar": 29,
+        "endLine": 42,
+        "endChar": 39
+      },
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7878808_860503fe",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T16:25:43Z",
+      "side": 1,
+      "message": "Let\u0027s add some comments here for each of the params?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4367e2a_3e9da9da",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T16:25:43Z",
+      "side": 1,
+      "message": "Could we just do attrs?.columnId \u003d\u003d\u003d undefined ? name : attrs.columnId and skip the undefined check above?",
+      "range": {
+        "startLine": 59,
+        "startChar": 14,
+        "endLine": 59,
+        "endChar": 42
+      },
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21235284_b5bdbe63",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T16:25:43Z",
+      "side": 1,
+      "message": "I wonder if we would also want to support passing `columndId` here?\n\nIf yes, it might be a good idea to split the `ColumnDescriptorAttrs` into `ColumnDescriptorAttrsBase` (columnId + contextMenu + more stuff in the future) + `SortableColumnDescriptorAttrs` (sortKey + ordering + extending ColumnDescriptorAttrsBase) and support passing optional ColumnDescriptorAttrsBase here.",
+      "range": {
+        "startLine": 74,
+        "startChar": 44,
+        "endLine": 74,
+        "endChar": 73
+      },
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfc30995_bd0f5de2",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T16:25:43Z",
+      "side": 1,
+      "message": "Ideally we shouldn\u0027t store the |ordering| here and instead figure a way to reuse the value stored in the ColumnDescriptor. Maybe let\u0027s add a TODO for now?",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 28
+      },
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20bca55b_d117a455",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T16:25:43Z",
+      "side": 1,
+      "message": "full redraw here and in `setItems` as well?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 34
+      },
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a48b978e_65b17c7d",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T16:25:43Z",
+      "side": 1,
+      "message": "nit: renderColumnHeader?\n\n(it\u0027s not really a popup, right?)",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 13
+      },
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f23eb42_ca4c09a8",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T16:25:43Z",
+      "side": 1,
+      "message": "Might be helpful to tell the user which key / name are being duplicated and also mention that if the names are the same, that they have to specify and optional columnId.",
+      "range": {
+        "startLine": 197,
+        "startChar": 44,
+        "endLine": 197,
+        "endChar": 50
+      },
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d602cca_e378fcba",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T16:25:43Z",
+      "side": 1,
+      "message": "Would be nice to make the view for the table a bit bigger than for the rest of the widgets.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 0
+      },
       "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
