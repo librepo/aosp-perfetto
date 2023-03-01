@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94ed6c69_a7a6d05a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-03-01T15:43:17Z",
+      "side": 1,
+      "message": "Just to duplicate here: PS1 is the exact state of the code as in https://r.android.com/2434515, and you can use diff starting with it (https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2462179/1..2) to see how the comments on that last CL have been addressed",
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
