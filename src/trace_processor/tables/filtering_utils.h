@@ -1,0 +1,182 @@
+/*
+ * Copyright (C) 2023 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#ifndef SRC_TRACE_PROCESSOR_TABLES_FILTERING_UTILS_H_
+#define SRC_TRACE_PROCESSOR_TABLES_FILTERING_UTILS_H_
+
+#include <variant>
+
+#include "perfetto/ext/base/status_or.h"
+#include "src/trace_processor/tables/slice_tables.h"
+
+namespace perfetto {
+namespace trace_processor {
+namespace filter_v2 {
+
+// All viable types for ColumnTypes.
+using NumericType = std::variant<uint32_t, int32_t, int64_t, double_t>;
+
+// Based on SqlValue and ColumnType, casts SqlValue to proper type, returns
+// base::nullopt if SqlValue can't be cast and should be considered invalid for
+// comparison.
+inline base::Optional<NumericType> GetNumericTypeVariant(ColumnType type,
+                                                         SqlValue val) {
+  switch (type) {
+    case ColumnType::kDouble:
+      return val.AsDouble();
+    case ColumnType::kInt64:
+      return val.AsLong();
+    case ColumnType::kInt32:
+      if (val.AsLong() > std::numeric_limits<int32_t>::max())
+        return base::nullopt;
+      return static_cast<int32_t>(val.AsLong());
+    case ColumnType::kUint32:
+      if (val.AsLong() > std::numeric_limits<uint32_t>::max())
+        return base::nullopt;
+      return static_cast<uint32_t>(val.AsLong());
+    case ColumnType::kString:
+    case ColumnType::kDummy:
+    case ColumnType::kId:
+      PERFETTO_FATAL("Column type variants support only numeric types");
+  }
+}
+
+// Based on SqlValue and ColumnType, casts SqlValue to proper type, returns
+// base::nullopt if SqlValue can't be cast and should be considered invalid for
+// comparison.
+inline base::Optional<NumericType> GetNumericTypeVariant(const Column& col,
+                                                         SqlValue val) {
+  return GetNumericTypeVariant(col.col_type(), val);
+}
+
+// Using the fact that binary operators in std are operators() of classes, we
+// can wrap those classes in variants and use them for std::visit in
+// SerialComparators. This helps prevent excess templating and switches.
+template <typename T>
+using FilterOpVariant = std::variant<std::greater<T>,
+                                     std::greater_equal<T>,
+                                     std::less<T>,
+                                     std::less_equal<T>,
+                                     std::equal_to<T>,
+                                     std::not_equal_to<T>>;
+
+// Fetch std binary comparator class based on FilterOp. Can be used in
+// std::visit for comparison.
+template <typename T>
+FilterOpVariant<T> GetFilterOpVariant(FilterOp op) {
+  switch (op) {
+    case FilterOp::kEq:
+      return FilterOpVariant<T>(std::equal_to<T>());
+    case FilterOp::kNe:
+      return FilterOpVariant<T>(std::not_equal_to<T>());
+    case FilterOp::kGe:
+      return FilterOpVariant<T>(std::greater_equal<T>());
+    case FilterOp::kGt:
+      return FilterOpVariant<T>(std::greater<T>());
+    case FilterOp::kLe:
+      return FilterOpVariant<T>(std::less_equal<T>());
+    case FilterOp::kLt:
+      return FilterOpVariant<T>(std::less<T>());
+    case FilterOp::kGlob:
+    case FilterOp::kIsNotNull:
+    case FilterOp::kIsNull:
+      PERFETTO_FATAL("Can only filter numeric");
+  }
+}
+
+template <typename T>
+using stored_type = typename tc_internal::TypeHandler<T>::stored_type;
+
+// Non typed bounds of storage data.
+struct StorageDataBounds {
+  const void* data_start;
+  uint32_t size;
+
+  static base::StatusOr<StorageDataBounds> Get(const Column& column,
+                                               SqlValue val) {
+    base::Optional<NumericType> var_val = GetNumericTypeVariant(column, val);
+    if (!var_val)
+      return base::Status("Value exceeds maximum size of the column type.");
+
+    return std::visit(
+        [&column](auto val_type) {
+          using T = decltype(val_type);
+          const auto& storage = column.storage<stored_type<T>>();
+          const T* start = storage.vector().data();
+          return StorageDataBounds(
+              {start, static_cast<uint32_t>(storage.size())});
+        },
+        *var_val);
+  }
+
+  static base::StatusOr<StorageDataBounds> Get(const Column& column) {
+    // We know that value exists at it's not exceeding any bounds.
+    NumericType var_val = *GetNumericTypeVariant(column, SqlValue::Long(0));
+
+    return std::visit(
+        [&column](auto val_type) {
+          using T = decltype(val_type);
+          const auto& storage = column.storage<stored_type<T>>();
+          return StorageDataBounds(
+              {nullptr, static_cast<uint32_t>(storage.size())});
+        },
+        var_val);
+  }
+};
+
+// Non typed bounds of nullable storage data.
+struct NullableDataBounds {
+  const void* data_start;
+  const BitVector& bit_vector;
+
+  static base::StatusOr<NullableDataBounds> Get(const Column& column,
+                                                SqlValue val) {
+    base::Optional<NumericType> var_val = GetNumericTypeVariant(column, val);
+    if (!var_val)
+      return base::Status("Value exceeds maximum size of the column type.");
+
+    return std::visit(
+        [&column](auto val_type) {
+          using T = decltype(val_type);
+          const auto& storage = column.storage<base::Optional<T>>();
+          const std::vector<T>& data_vector = storage.non_null_vector();
+          PERFETTO_DCHECK(data_vector.size() ==
+                          storage.non_null_bit_vector().CountSetBits());
+          return NullableDataBounds(
+              {data_vector.data(), storage.non_null_bit_vector()});
+        },
+        *var_val);
+  }
+
+  static base::StatusOr<NullableDataBounds> Get(const Column& column) {
+    // We know that value exists at it's not exceeding any bounds.
+    NumericType var_val = *GetNumericTypeVariant(column, SqlValue::Long(0));
+
+    return std::visit(
+        [&column](auto val_type) {
+          using T = decltype(val_type);
+          const auto& storage = column.storage<base::Optional<T>>();
+          return NullableDataBounds({nullptr, storage.non_null_bit_vector()});
+        },
+        var_val);
+  }
+};
+
+}  // namespace filter_v2
+}  // namespace trace_processor
+}  // namespace perfetto
+
+#endif  // SRC_TRACE_PROCESSOR_TABLES_FILTERING_UTILS_H_
