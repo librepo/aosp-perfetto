@@ -558,6 +558,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a40a9cdd_06bf091e",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-03-01T15:41:42Z",
+      "side": 1,
+      "message": "I\u0027ve added an explicit id, that defaults to name but can be overridden (e.g. in slices table I don\u0027t want to implicitly rely on the fact that argument name have to be different from \"builtin\" columns); with a uniqueness check in the Table component lifecycle methods.",
+      "parentUuid": "e9ab0b7b_ab97ad75",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c97f52b_1832c5fe",
@@ -571,6 +595,30 @@
       "writtenOn": "2023-02-24T14:59:17Z",
       "side": 1,
       "message": "We store both |lastSortingFn| and |columnIndex| here, which supposed to be the effectively the same. Could we store only one of them?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 42
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b88fa5fd_2b001b04",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-03-01T15:41:42Z",
+      "side": 1,
+      "message": "Not really, since getting the actual comparison predicate requires access to array of ColumnDescriptor which TableData doesn\u0027t really have a hold on. I think what does make sense, however, is to put the predicate directly inside SortingInfo, which I have done.",
+      "parentUuid": "2c97f52b_1832c5fe",
       "range": {
         "startLine": 67,
         "startChar": 0,
@@ -718,6 +766,30 @@
         "startChar": 0,
         "endLine": 107,
         "endChar": 0
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8664552b_fcad3969",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-03-01T15:41:42Z",
+      "side": 1,
+      "message": "Added a redraw",
+      "parentUuid": "ae06bed7_6fb1e528",
+      "range": {
+        "startLine": 107,
+        "startChar": 9,
+        "endLine": 107,
+        "endChar": 22
       },
       "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"

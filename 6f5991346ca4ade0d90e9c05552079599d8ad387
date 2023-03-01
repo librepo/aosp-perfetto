@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af17582_989345ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-03-01T15:41:42Z",
+      "side": 1,
+      "message": "Comments that are marked as resolved here are applied in the separate patch with generic table component only; the first version of that CL is exactly the same as the last state of this one. To see the diff you can use this link: https://r.android.com/c/platform/external/perfetto/+/2462179/1..2",
+      "revId": "6f5991346ca4ade0d90e9c05552079599d8ad387",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
