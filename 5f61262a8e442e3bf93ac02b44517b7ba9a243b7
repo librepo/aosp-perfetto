@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a984bc93_ae87b736",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-03-01T16:44:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eacb1192_77c3d06d",
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "94ed6c69_a7a6d05a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -98,6 +116,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43becb8a_14826b92",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-03-01T16:44:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7878808_860503fe",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4367e2a_3e9da9da",
@@ -111,6 +153,30 @@
       "writtenOn": "2023-03-01T16:25:43Z",
       "side": 1,
       "message": "Could we just do attrs?.columnId \u003d\u003d\u003d undefined ? name : attrs.columnId and skip the undefined check above?",
+      "range": {
+        "startLine": 59,
+        "startChar": 14,
+        "endLine": 59,
+        "endChar": 42
+      },
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f18506c0_683478e6",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-03-01T16:44:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4367e2a_3e9da9da",
       "range": {
         "startLine": 59,
         "startChar": 14,
@@ -146,6 +212,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8d12774_50939157",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-03-01T16:44:35Z",
+      "side": 1,
+      "message": "So there are several ways this can be done - I\u0027m thinking instead of trying to do this splitting of the attributes, I can replace `contextMenu` with full `ColumnDescriptorAttrs` and dcheck that it does not have neither `ordering` nor `sortKey`, WDYT?",
+      "parentUuid": "21235284_b5bdbe63",
+      "range": {
+        "startLine": 74,
+        "startChar": 44,
+        "endLine": 74,
+        "endChar": 73
+      },
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cfc30995_bd0f5de2",
         "filename": "ui/src/frontend/tables/table.ts",
         "patchSetId": 2
@@ -157,6 +247,30 @@
       "writtenOn": "2023-03-01T16:25:43Z",
       "side": 1,
       "message": "Ideally we shouldn\u0027t store the |ordering| here and instead figure a way to reuse the value stored in the ColumnDescriptor. Maybe let\u0027s add a TODO for now?",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 28
+      },
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58f44c81_8d3e2ad4",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-03-01T16:44:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfc30995_bd0f5de2",
       "range": {
         "startLine": 88,
         "startChar": 0,
@@ -190,6 +304,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5786d6c1_dc05d697",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-03-01T16:44:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20bca55b_d117a455",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 34
+      },
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a48b978e_65b17c7d",
@@ -203,6 +341,30 @@
       "writtenOn": "2023-03-01T16:25:43Z",
       "side": 1,
       "message": "nit: renderColumnHeader?\n\n(it\u0027s not really a popup, right?)",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 13
+      },
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55eef018_bfe1412b",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-03-01T16:44:35Z",
+      "side": 1,
+      "message": "Probably was at some point, renamed.",
+      "parentUuid": "a48b978e_65b17c7d",
       "range": {
         "startLine": 153,
         "startChar": 2,
@@ -238,6 +400,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72e201f7_a81fa0b5",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-03-01T16:44:35Z",
+      "side": 1,
+      "message": "Ack, will do in a follow-up",
+      "parentUuid": "0f23eb42_ca4c09a8",
+      "range": {
+        "startLine": 197,
+        "startChar": 44,
+        "endLine": 197,
+        "endChar": 50
+      },
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d602cca_e378fcba",
         "filename": "ui/src/frontend/widgets_page.ts",
         "patchSetId": 2
@@ -249,6 +435,30 @@
       "writtenOn": "2023-03-01T16:25:43Z",
       "side": 1,
       "message": "Would be nice to make the view for the table a bit bigger than for the rest of the widgets.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 0
+      },
+      "revId": "5f61262a8e442e3bf93ac02b44517b7ba9a243b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c789b29b_03867170",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-03-01T16:44:35Z",
+      "side": 1,
+      "message": "Will send in a separate CL",
+      "parentUuid": "0d602cca_e378fcba",
       "range": {
         "startLine": 156,
         "startChar": 0,

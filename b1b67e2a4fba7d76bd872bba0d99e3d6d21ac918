@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4a234ad_d62e6fe5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-03-01T16:44:35Z",
+      "side": 1,
+      "message": "As discussed in the chat, addressed some of the comments with rest to be done in follow-ups",
+      "revId": "b1b67e2a4fba7d76bd872bba0d99e3d6d21ac918",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
