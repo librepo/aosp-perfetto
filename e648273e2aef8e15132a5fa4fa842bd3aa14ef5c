@@ -63,6 +63,30 @@
       },
       "revId": "e648273e2aef8e15132a5fa4fa842bd3aa14ef5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41220bfb_5a4edadb",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-01T11:25:55Z",
+      "side": 1,
+      "message": "No it\u0027s not building the array in general, it\u0027s explicitly the `...` operator for arguments of functions.\n\nHowever actually `[...xs]` is fine now it turns out. Constructs like `new Array(...xs)` or `ys.push(...xs)` cause stack overflows if `xs` is too large but `[...xs]` is fine.\n\nI would prefer `Array.from(xs)` to construct an array from an iterable rather than this to avoid popularising this (e.g. people might rsonably assume `[...xs]` and `new Array(...xs)` should behave the exact same). but this is also fine given it doesn\u0027t suffer from the problem I had in mind\n\nSee: https://screenshot.googleplex.com/AqssvfpkxbqDTh7",
+      "parentUuid": "625dd70d_06ec04e4",
+      "range": {
+        "startLine": 87,
+        "startChar": 12,
+        "endLine": 87,
+        "endChar": 15
+      },
+      "revId": "e648273e2aef8e15132a5fa4fa842bd3aa14ef5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
