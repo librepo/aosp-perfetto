@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a34801c_1ac04ee2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T23:11:35Z",
+      "side": 1,
+      "message": "Thanks! Looks good to me, but let me CC Lalit in case there are any non-obvious side effects here.",
+      "revId": "0dca84907f3b83c2174b0fac6eee6dc64388a2ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
