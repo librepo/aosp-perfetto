@@ -1,0 +1,915 @@
+// Copyright (C) 2022 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import {EngineProxy} from './engine';
+import {NUM} from './query_result';
+
+// EventSet - an abstraction to power a) elegant and b) efficient
+
+// Following usecases:
+// - Single selection
+// - Multi selection
+// - Area selection
+// - Subtrack selection
+// - Search
+
+// For all of those want to be able to:
+// - Iterate
+// - Pivot
+// - Count
+// - Test for containment
+//
+// These features rely on being able to:
+// - Sort
+// - Filter
+// - Aggregate
+// - Project
+// - Union
+// - Intersect
+
+// Notes on naming in the file:
+// NaiveFoo -  Foo implements it's business logic in TypeScript rather
+//             than constructing a SQL query.
+
+// Expr
+// Filter
+// Sort
+// {Bin,}Op
+
+
+interface QueryPlan {
+  mainTable: string;
+}
+
+interface TableInfo {
+  name: string;
+  parent?: TableInfo;
+  columns: ColumnInfo[];
+}
+
+interface ColumnInfo {
+  name: string;
+}
+
+interface DatabaseInfo {
+  tables: TableInfo[];
+}
+
+class DatabaseSchema {
+  private info: DatabaseInfo;
+
+  constructor(info: DatabaseInfo) {
+    this.info = info;
+    console.log(this.info);
+  }
+
+  getAvailableKeys(_eventTable: string): string[] {
+    return [];
+  }
+
+  getQueryPlan(eventTable: string, _keys: string[]): QueryPlan {
+    return {
+      mainTable: eventTable,
+    };
+  }
+}
+
+const CACHED_SCHEMAS = new WeakMap<EngineProxy, DatabaseSchema>();
+async function getSchema(engine: EngineProxy): Promise<DatabaseSchema> {
+  const schema = CACHED_SCHEMAS.get(engine);
+  if (schema === undefined) {
+    const newSchema = await reflectTables(engine);
+    CACHED_SCHEMAS.set(engine, newSchema);
+    return newSchema;
+  }
+  return schema;
+}
+
+// async function reflectEventRoot(engine: EngineProxy, root: string, ) {
+//}
+
+async function reflectTables(_engine: EngineProxy): Promise<DatabaseSchema> {
+  // const result = await engine.query(`SELECT name FROM perfetto_tables`);
+  // const it = result.iter({
+  //  name: STR,
+  //});
+
+  const tables: TableInfo[] = [];
+  const database: DatabaseInfo = {
+    tables,
+  };
+
+  tables.push({
+    name: 'sched',
+    columns: ['id', 'ts', 'dur', 'cpu'].map(name => {
+      return {
+        name
+      }
+    }),
+  });
+
+  tables.push({
+    name: 'slice',
+    columns: ['id', 'ts', 'dur', 'name'].map(name => {
+      return {
+        name
+      }
+    }),
+  });
+
+  // for (; it.valid(); it.next()) {
+  //  tables.push({
+  //    name: it.name,
+  //  });
+  //}
+
+  return new DatabaseSchema(database);
+}
+
+type Primative = null|string|boolean|number;
+
+export type Event = {
+  readonly id: string; readonly [key: string]: null | string | number;
+}
+
+function
+union<T>(xs: Set<T>, ys: Set<T>): Set<T> {
+  if (xs.size === 0) {
+    return ys;
+  }
+  if (ys.size === 0) {
+    return xs;
+  }
+  const result = new Set<T>();
+  for (const x of xs) {
+    result.add(x);
+  }
+  for (const y of ys) {
+    result.add(y);
+  }
+  return result;
+}
+
+function intersect<T>(xs: Set<T>, ys: Set<T>): Set<T> {
+  if (xs.size === 0) {
+    return xs;
+  }
+  if (ys.size === 0) {
+    return ys;
+  }
+  const result = new Set<T>();
+  for (const x of xs) {
+    if (ys.has(x)) {
+      result.add(x);
+    }
+  }
+  return result;
+}
+
+interface Expr {
+  buildQueryFragment(binding: Map<string, string>): string;
+  execute(event: Event): Primative;
+  freeVariables(): Set<string>;
+}
+
+abstract class BinOp implements Expr {
+  readonly left: Expr;
+  readonly right: Expr;
+
+  constructor(left: Expr, right: Expr) {
+    this.left = left;
+    this.right = right;
+  }
+
+  buildQueryFragment(binding: Map<string, string>): string {
+    const a = this.left.buildQueryFragment(binding);
+    const b = this.right.buildQueryFragment(binding);
+    const op = this.sqlOp();
+    return `${a} ${op} ${b}`;
+  }
+
+  execute(event: Event): Primative {
+    const a = this.left.execute(event);
+    const b = this.right.execute(event);
+    return this.evaluate(a, b);
+  }
+
+  freeVariables(): Set<string> {
+    const a = this.left.freeVariables();
+    const b = this.right.freeVariables();
+    return union(a, b);
+  }
+
+  abstract sqlOp(): string;
+  abstract evaluate(lhs: Primative, rhs: Primative): Primative;
+}
+
+class Le extends BinOp implements Expr {
+  sqlOp(): string {
+    return '<=';
+  }
+
+  evaluate(lhs: Primative, rhs: Primative): Primative {
+    return lhs! <= rhs!;
+  }
+}
+
+class Lt extends BinOp implements Expr {
+  sqlOp(): string {
+    return '<';
+  }
+
+  evaluate(lhs: Primative, rhs: Primative): Primative {
+    return lhs! < rhs!;
+  }
+}
+
+class Ge extends BinOp implements Expr {
+  sqlOp(): string {
+    return '>=';
+  }
+
+  evaluate(lhs: Primative, rhs: Primative): Primative {
+    return lhs! >= rhs!;
+  }
+}
+
+class Gt extends BinOp implements Expr {
+  sqlOp(): string {
+    return '>';
+  }
+
+  evaluate(lhs: Primative, rhs: Primative): Primative {
+    return lhs! > rhs!;
+  }
+}
+
+class Eq extends BinOp implements Expr {
+  sqlOp(): string {
+    return '=';
+  }
+
+  evaluate(lhs: Primative, rhs: Primative): Primative {
+    return lhs === rhs;
+  }
+}
+
+class Ne extends BinOp implements Expr {
+  sqlOp(): string {
+    return '!=';
+  }
+
+  evaluate(lhs: Primative, rhs: Primative): Primative {
+    return lhs !== rhs;
+  }
+}
+
+class Var implements Expr {
+  readonly name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  buildQueryFragment(binding: Map<string, string>): string {
+    return binding.get(this.name)!;
+  }
+
+  execute(event: Event): Primative {
+    return event[this.name]!;
+  }
+
+  freeVariables(): Set<string> {
+    return new Set<string>([this.name]);
+  }
+}
+
+class Constant implements Expr {
+  readonly value: Primative;
+
+  constructor(value: Primative) {
+    this.value = value;
+  }
+
+  buildQueryFragment(_: Map<string, string>): string {
+    const value = this.value;
+    if (value === null) {
+      return 'NULL';
+    } else if (typeof value === 'string') {
+      return value;
+    } else if (typeof value === 'boolean') {
+      return value ? 'TRUE' : 'FALSE';
+    } else {
+      return String(value);
+    }
+  }
+
+  execute(_: Event): Primative {
+    return this.value;
+  }
+
+  freeVariables(): Set<string> {
+    return new Set<string>();
+  }
+}
+
+// A filter is just an expresion (normally boolean):
+type Filter = Expr;
+
+enum Direction {
+  Ascending = 1,
+  Descending = 2,
+}
+
+// A sort is an expresion plus a direction:
+interface Sort {
+  direction: Direction;
+  expresion: Expr;
+}
+
+export interface EventSet {
+  // Methods for refining the set:
+  // Note: these are all synchronous - we expect the cost (and hence any
+  // asynchronous queries) to be deferred to analysis time.
+  filter(...filters: Filter[]): EventSet;
+  sort(...sorts: Sort[]): EventSet;
+  union(other: EventSet): EventSet;
+  intersect(other: EventSet): EventSet;
+
+  // Methods for analysing the set:
+  // Note: these are all asynchronous - it's expected that these will
+  // often have to do queries.
+  count(): Promise<number>;
+  isEmpty(): Promise<boolean>;
+  materialise(keys?: string[]): Promise<ConcreteEventSet>;
+  // iter()?
+  // has(id)?
+}
+
+interface UnionEventSet extends EventSet {
+  readonly parents: EventSet[];
+  readonly isUnion: true;
+  create(...selections: EventSet[]): UnionEventSet
+}
+
+interface IntersectionEventSet extends EventSet {
+  readonly parents: EventSet[];
+  readonly isIntersection: true;
+  create(...selections: EventSet[]): IntersectionEventSet;
+}
+
+interface FilterEventSet extends EventSet {
+  readonly parent: EventSet;
+  readonly filters: Filter[];
+  readonly isFilter: true;
+}
+
+interface SortEventSet extends EventSet {
+  readonly parent: EventSet;
+  readonly sorts: Sort[];
+  readonly isSort: true;
+}
+
+// Optimisation
+abstract class OptimisingEventSet implements EventSet {
+  filter(...filters: Filter[]): EventSet {
+    const result = new NaiveFilterEventSet(this, filters);
+    const optimised = optimise(result);
+    return optimised;
+  }
+
+  sort(...sorts: Sort[]): EventSet {
+    const result = new NaiveSortEventSet(this, sorts);
+    const optimised = optimise(result);
+    return optimised;
+  }
+
+  union(other: EventSet): EventSet {
+    const result = new NaiveUnionEventSet(this, other);
+    const optimised = optimise(result);
+    return optimised;
+  }
+
+  intersect(other: EventSet): EventSet {
+    const result = new NaiveIntersectionEventSet(this, other);
+    const optimised = optimise(result);
+    return optimised;
+  }
+
+  abstract count(): Promise<number>;
+  abstract isEmpty(): Promise<boolean>;
+  abstract materialise(keys?: string[]): Promise<ConcreteEventSet>;
+}
+
+export class ConcreteEventSet extends OptimisingEventSet implements EventSet {
+  readonly isConcreteEventSet = true;
+  readonly events: Event[];
+
+  constructor(events: Event[]) {
+    super();
+    this.events = events;
+  }
+
+  count(): Promise<number> {
+    return Promise.resolve(this.events.length);
+  }
+
+  isEmpty(): Promise<boolean> {
+    return Promise.resolve(this.events.length === 0);
+  }
+
+  materialise(_keys?: string[]): Promise<ConcreteEventSet> {
+    // TODO(hjd): Further filter keys?
+    return Promise.resolve(this);
+  }
+}
+
+export class SliceEventSet extends OptimisingEventSet implements EventSet {
+  readonly engine: EngineProxy;
+  readonly filters: Filter[];
+  readonly sorts: Sort[];
+
+  static all(engine: EngineProxy): SliceEventSet {
+    return new SliceEventSet(engine, [], []);
+  }
+
+  constructor(engine: EngineProxy, filters: Filter[], sorts: Sort[]) {
+    super();
+    this.engine = engine;
+    this.filters = filters;
+    this.sorts = sorts;
+  }
+
+  private async buildQueryFragment(): Promise<string> {
+    const schema = await getSchema(this.engine);
+    const plan = schema.getQueryPlan('slice', []);
+    const mainTable = plan.mainTable;
+
+    const whereFragments = [];
+    for (const filter of this.filters) {
+      const freeVariables = filter.freeVariables();
+      const binding = new Map<string, string>();
+      for (const name of freeVariables) {
+        binding.set(name, name);
+      }
+      whereFragments.push(filter.buildQueryFragment(binding));
+    }
+
+    let whereClause = '';
+    if (whereFragments.length > 0) {
+      whereClause = ' WHERE ' + whereFragments.join(' AND ');
+    }
+    return `SELECT * FROM ${mainTable}${whereClause}`;
+  }
+
+  async count(): Promise<number> {
+    const fragment = await this.buildQueryFragment();
+    const query = `
+      SELECT COUNT(1) as cnt FROM (${fragment});
+    `;
+    const result = await this.engine.query(query);
+    const count = result.firstRow({cnt: NUM}).cnt;
+    return count;
+  }
+
+  async isEmpty(): Promise<boolean> {
+    const fragment = await this.buildQueryFragment();
+    const query = `
+      SELECT 1 as hasAtLeastOneRow FROM (${fragment}) LIMIT 1;
+    `;
+    const result = await this.engine.query(query);
+    return !result.iter({}).valid();
+  }
+
+  async materialise(keys?: string[]): Promise<ConcreteEventSet> {
+    const queryKeys = keys === undefined ? [] : keys;
+    if (!queryKeys.includes('id')) {
+      queryKeys.push('id');
+    }
+
+    let selectFragment = queryKeys.join(', ');
+
+    const fragment = await this.buildQueryFragment();
+    const query = `
+      SELECT ${selectFragment} FROM (${fragment});
+    `;
+    const result = await this.engine.query(query);
+    const it = result.iter({});
+    const events = [];
+    for (; it.valid(); it.next()) {
+      events.push(it.clone() as Event);
+    }
+    return Promise.resolve(new ConcreteEventSet(events));
+  }
+}
+
+// Implements filter of a parent set using TypeScript.
+class NaiveFilterEventSet extends OptimisingEventSet implements FilterEventSet {
+  readonly isFilter = true;
+  readonly parent: EventSet;
+  readonly filters: Filter[];
+
+  constructor(parent: EventSet, filters: Filter[]) {
+    super();
+    this.parent = parent;
+    this.filters = filters;
+  }
+
+  async count(): Promise<number> {
+    const concreateParent = await this.parent.materialise();
+    const events = concreateParent.events;
+    let total = 0;
+    for (const e of events) {
+      if (this.filters.every(f => f.execute(e))) {
+        total += 1;
+      }
+    }
+    return total;
+  }
+
+  async isEmpty(): Promise<boolean> {
+    const concreateParent = await this.parent.materialise();
+    const events = concreateParent.events;
+    for (const e of events) {
+      if (this.filters.every(f => f.execute(e))) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  async materialise(_keys?: string[]): Promise<ConcreteEventSet> {
+    const concreateParent = await this.parent.materialise();
+    let events = concreateParent.events;
+    for (const filter of this.filters) {
+      events = events.filter(e => filter.execute(e));
+    }
+    return new ConcreteEventSet(events);
+  }
+}
+
+// Implements sort of a parent set using TypeScript.
+class NaiveSortEventSet extends OptimisingEventSet implements SortEventSet {
+  readonly parent: EventSet;
+  readonly sorts: Sort[]
+  readonly isSort = true;
+
+  constructor(parent: EventSet, sorts: Sort[]) {
+    super();
+    this.parent = parent;
+    this.sorts = sorts;
+  }
+
+  count(): Promise<number> {
+    console.log(this.sorts);
+    return this.parent.count();
+  }
+
+  isEmpty(): Promise<boolean> {
+    return this.parent.isEmpty();
+  }
+
+  async materialise(keys?: string[]): Promise<ConcreteEventSet> {
+    const result = await this.parent.materialise(keys);
+    // TODO(hjd): apply sort here.
+    return result;
+  }
+}
+
+// Implements union of N parents set using TypeScript.
+export class NaiveUnionEventSet extends OptimisingEventSet implements
+    UnionEventSet {
+  readonly isUnion = true;
+  readonly parents: EventSet[];
+
+  constructor(...selections: EventSet[]) {
+    super();
+    this.parents = selections;
+  }
+
+  create(...selections: EventSet[]): NaiveUnionEventSet {
+    return new NaiveUnionEventSet(...selections);
+  }
+
+  count(): Promise<number> {
+    // TODO(hjd): fix
+    return Promise.resolve(0);
+  }
+
+  async isEmpty(): Promise<boolean> {
+    const promises = this.parents.map(p => p.isEmpty());
+    const isEmpties = await Promise.all(promises);
+    for (const empty of isEmpties) {
+      if (!empty) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  async materialise(keys?: string[]): Promise<ConcreteEventSet> {
+    const promises = this.parents.map(p => p.materialise(keys));
+    const materialisedParents = await Promise.all(promises);
+    const seen = new Set<string>();
+    const events = [];
+    // TODO(hjd): Should do this in two fast passes.
+    for (const parent of materialisedParents) {
+      for (const e of parent.events) {
+        if (!seen.has(e.id)) {
+          events.push(e);
+          seen.add(e.id);
+        }
+      }
+    }
+    return new ConcreteEventSet(events);
+  }
+}
+
+export class NaiveIntersectionEventSet extends OptimisingEventSet implements
+    IntersectionEventSet {
+  readonly parents: EventSet[];
+  readonly isIntersection = true;
+
+  constructor(...selections: EventSet[]) {
+    super();
+    this.parents = selections;
+  }
+
+  create(...selections: EventSet[]): NaiveIntersectionEventSet {
+    return new NaiveIntersectionEventSet(...selections);
+  }
+
+  count(): Promise<number> {
+    // TODO(hjd): fix
+    return Promise.resolve(0);
+  }
+
+  async isEmpty(): Promise<boolean> {
+    const promises = this.parents.map(p => p.isEmpty());
+    const isEmpties = await Promise.all(promises);
+    for (const empty of isEmpties) {
+      if (empty) {
+        return true;
+      }
+    }
+    // The intesection of zero sets maybe should be everything (and
+    // hence non-empty) ...but that's a bit mathsy for us.
+    return isEmpties.length > 0;
+  }
+
+  async materialise(keys?: string[]): Promise<ConcreteEventSet> {
+    if (this.parents.length === 0) {
+      return new ConcreteEventSet([]);
+    }
+
+    const parents = this.parents.slice();
+    const firstParent = parents.pop()!;
+
+    const promises = parents.map(p => p.materialise());
+    const firstPromise = firstParent.materialise(keys);
+
+    const materialised = await Promise.all(promises);
+    const firstMaterialised = await firstPromise;
+
+    let ids = new Set<string>();
+    for (const e of firstMaterialised.events) {
+      ids.add(e.id);
+    }
+    for (const m of materialised) {
+      const newIds = new Set<string>();
+      for (const e of m.events) {
+        newIds.add(e.id);
+      }
+      ids = intersect(ids, newIds);
+    }
+
+    const events = firstMaterialised.events.filter((e: Event) => ids.has(e.id));
+    return new ConcreteEventSet(events);
+  }
+}
+
+
+export class EmptyEventSet extends OptimisingEventSet implements EventSet {
+  readonly isEmptyEventSet = true;
+
+  constructor() {
+    super();
+  }
+
+  static get(): EmptyEventSet {
+    return emptyEventSet;
+  }
+
+  count(): Promise<number> {
+    return Promise.resolve(0);
+  }
+
+  isEmpty(): Promise<boolean> {
+    return Promise.resolve(true);
+  }
+
+  async materialise(): Promise<ConcreteEventSet> {
+    return Promise.resolve(new ConcreteEventSet([]));
+  }
+}
+
+export const emptyEventSet = new EmptyEventSet();
+
+export function isEmptyEventSet(s: EventSet|EmptyEventSet): s is EmptyEventSet {
+  return (s as EmptyEventSet).isEmptyEventSet;
+}
+
+export function isConcreteEventSet(s: EventSet|
+                                   EmptyEventSet): s is ConcreteEventSet {
+  return (s as ConcreteEventSet).isConcreteEventSet;
+}
+
+function isUnionEventSet(s: EventSet|UnionEventSet): s is UnionEventSet {
+  return (s as UnionEventSet).isUnion &&
+      Array.isArray((s as UnionEventSet).parents);
+}
+
+function isIntersectionEventSet(s: EventSet|IntersectionEventSet):
+    s is IntersectionEventSet {
+  return (s as IntersectionEventSet).isIntersection &&
+      Array.isArray((s as IntersectionEventSet).parents);
+}
+
+function isFilterEventSet(s: EventSet|FilterEventSet): s is FilterEventSet {
+  return (s as FilterEventSet).isFilter &&
+      Array.isArray((s as FilterEventSet).filters);
+}
+
+function isArrayOf<P, Q>(
+    predicate: (o: P|Q) => o is P, xs: (P|Q)[]): xs is P[] {
+  return xs.every(predicate);
+}
+
+function shallowEquals<T>(a: T[], b: T[]): boolean {
+  if (a.length !== b.length) {
+    return false;
+  }
+  for (let i = 0; i < a.length; ++i) {
+    if (a[i] !== b[i]) {
+      return false;
+    }
+  }
+  return true;
+}
+
+// Exported for testing.
+export function optimise(selection: EventSet): EventSet {
+  // Empty selection can't be futher optimised.
+  if (isEmptyEventSet(selection)) {
+    return selection;
+  }
+
+  if (isConcreteEventSet(selection)) {
+    // A concrete selection with zero elements is the empty selection.
+    if (selection.events.length === 0) {
+      return EmptyEventSet.get();
+    }
+    // ...but otherwise can not be optimised further.
+    return selection;
+  }
+
+  if (isUnionEventSet(selection)) {
+    let newParents = selection.parents.slice();
+
+    // Empty sets don't contribute to the union.
+    newParents = newParents.filter(p => p !== emptyEventSet);
+
+    // union([]) is empty.
+    if (newParents.length === 0) {
+      return EmptyEventSet.get();
+    }
+
+    // union([a]) is a.
+    if (newParents.length === 1) {
+      return newParents[0];
+    }
+
+    // TODO(hjd): Union([a, a]) === a but maybe not worth optimising.
+
+    // The union of concrete sets is a concrete set with all the events
+    // in.
+    if (isArrayOf(isConcreteEventSet, newParents)) {
+      // TODO(hjd): Should do this in two fast passes.
+      const seen = new Set<string>();
+      const events = [];
+      for (const p of newParents) {
+        for (const e of p.events) {
+          if (!seen.has(e.id)) {
+            events.push(e);
+            seen.add(e.id);
+          }
+        }
+      }
+      return new ConcreteEventSet(events);
+    }
+
+    if (shallowEquals(newParents, selection.parents)) {
+      return selection;
+    } else {
+      return selection.create(...newParents);
+    }
+  }
+
+  if (isIntersectionEventSet(selection)) {
+    // For any x: intersect([x, 0]) is 0
+    for (const parent of selection.parents) {
+      if (parent === emptyEventSet) {
+        return emptyEventSet;
+      }
+    }
+    return selection;
+  }
+
+  if (isFilterEventSet(selection)) {
+    if (isEmptyEventSet(selection.parent)) {
+      return EmptyEventSet.get();
+    }
+  }
+
+  return selection;
+}
+
+export function eq(left: Expr, right: Expr): Eq {
+  return new Eq(left, right);
+}
+export function ne(left: Expr, right: Expr): Ne {
+  return new Ne(left, right);
+}
+
+export function gt(left: Expr, right: Expr): Gt {
+  return new Gt(left, right);
+}
+
+export function ge(left: Expr, right: Expr): Ge {
+  return new Ge(left, right);
+}
+
+export function lt(left: Expr, right: Expr): Lt {
+  return new Lt(left, right);
+}
+
+export function le(left: Expr, right: Expr): Le {
+  return new Le(left, right);
+}
+
+export function c(value: Primative): Constant {
+  return new Constant(value);
+}
+
+export function v(name: string): Var {
+  return new Var(name);
+}
+
+// Expose all this in Devtools to allow for easy debugging:
+declare global {
+  interface Window {
+    SliceEventSet: typeof SliceEventSet;
+    EmptyEventSet: typeof EmptyEventSet;
+    Eq: typeof Eq;
+    Lt: typeof Lt;
+    Var: typeof Var;
+    Constant: typeof Constant;
+    v: typeof v;
+    c: typeof c;
+    eq: typeof eq;
+    ne: typeof ne;
+    lt: typeof lt;
+    gt: typeof gt;
+    le: typeof le;
+    ge: typeof ge;
+    reflectTables: typeof reflectTables;
+  }
+}
+
+window.SliceEventSet = SliceEventSet;
+window.EmptyEventSet = EmptyEventSet;
+window.Eq = Eq;
+window.Var = Var;
+window.Constant = Constant;
+window.Lt = Lt;
+window.v = v;
+window.c = c;
+window.eq = eq;
+window.lt = lt;
+window.gt = gt;
+window.ge = ge;
+window.le = le;
+window.reflectTables = reflectTables;
+
+// window.Filter = Filter;
