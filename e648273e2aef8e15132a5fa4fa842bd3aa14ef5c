@@ -87,6 +87,30 @@
       },
       "revId": "e648273e2aef8e15132a5fa4fa842bd3aa14ef5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16839fdc_b490db63",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-03-01T11:31:43Z",
+      "side": 1,
+      "message": "Thanks for elaboration, changed to `Array.from`",
+      "parentUuid": "41220bfb_5a4edadb",
+      "range": {
+        "startLine": 87,
+        "startChar": 12,
+        "endLine": 87,
+        "endChar": 15
+      },
+      "revId": "e648273e2aef8e15132a5fa4fa842bd3aa14ef5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
