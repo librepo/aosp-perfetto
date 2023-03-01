@@ -68,7 +68,7 @@ inline base::Optional<NumericType> GetNumericTypeVariant(const Column& col,
 // can wrap those classes in variants and use them for std::visit in
 // SerialComparators. This helps prevent excess templating and switches.
 template <typename T>
-using FilterOpVariant = std::variant<std::greater<T>,
+using StringOpVariant = std::variant<std::greater<T>,
                                      std::greater_equal<T>,
                                      std::less<T>,
                                      std::less_equal<T>,
@@ -78,20 +78,20 @@ using FilterOpVariant = std::variant<std::greater<T>,
 // Fetch std binary comparator class based on FilterOp. Can be used in
 // std::visit for comparison.
 template <typename T>
-FilterOpVariant<T> GetFilterOpVariant(FilterOp op) {
+StringOpVariant<T> GetFilterOpVariant(FilterOp op) {
   switch (op) {
     case FilterOp::kEq:
-      return FilterOpVariant<T>(std::equal_to<T>());
+      return StringOpVariant<T>(std::equal_to<T>());
     case FilterOp::kNe:
-      return FilterOpVariant<T>(std::not_equal_to<T>());
+      return StringOpVariant<T>(std::not_equal_to<T>());
     case FilterOp::kGe:
-      return FilterOpVariant<T>(std::greater_equal<T>());
+      return StringOpVariant<T>(std::greater_equal<T>());
     case FilterOp::kGt:
-      return FilterOpVariant<T>(std::greater<T>());
+      return StringOpVariant<T>(std::greater<T>());
     case FilterOp::kLe:
-      return FilterOpVariant<T>(std::less_equal<T>());
+      return StringOpVariant<T>(std::less_equal<T>());
     case FilterOp::kLt:
-      return FilterOpVariant<T>(std::less<T>());
+      return StringOpVariant<T>(std::less<T>());
     case FilterOp::kGlob:
     case FilterOp::kIsNotNull:
     case FilterOp::kIsNull:
