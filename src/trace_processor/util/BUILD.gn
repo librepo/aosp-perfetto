@@ -216,6 +216,19 @@ source_set("profile_builder") {
   ]
 }
 
+source_set("flamegraph_builder") {
+  sources = [
+    "flamegraph_builder.cc",
+    "flamegraph_builder.h",
+  ]
+  deps = [
+    "../../../gn:default_deps",
+    "../../../protos/perfetto/trace_processor:zero",
+    "../../../protos/third_party/pprof:zero",
+    "../../base",
+  ]
+}
+
 source_set("unittests") {
   sources = [
     "bump_allocator_unittest.cc",

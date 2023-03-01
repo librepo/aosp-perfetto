@@ -55,6 +55,7 @@ source_set("functions") {
     "../../storage",
     "../../types",
     "../../util",
+    "../../util:flamegraph_builder",
     "../../util:profile_builder",
     "../../util:sql_argument",
     "../../util:stdlib",

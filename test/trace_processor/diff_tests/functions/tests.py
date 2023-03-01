@@ -436,3 +436,66 @@ class Functions(TestSuite):
             string_table: "B"
             string_table: "A"
         """))
+
+  def test_flamegraph(self):
+    return DiffTestBlueprint(
+        trace=DataPath("perf_sample.pb"),
+        query="""
+        SELECT HEX(
+          EXPERIMENTAL_FLAMEGRAPH(EXPERIMENTAL_PROFILE(
+            STACK_FROM_STACK_PROFILE_CALLSITE(callsite_id)))) FROM perf_sample
+        """,
+        out=BinaryProto(
+            "perfetto.protos.BlobData", """
+            header: "FLAMEGRAPH_V2"
+            flamegraph {
+              metric {
+                display_name: "samples"
+                unit: COUNT
+              }
+              root {
+                children {
+                  name: "__libc_init"
+                  children {
+                    name: "perfetto::ServiceMain(int, char**)"
+                    children {
+                      name: "perfetto::base::UnixTaskRunner::Run()"
+                      children {
+                        name: "perfetto::base::UnixTaskRunner::RunImmediateAndDelayedTask()"
+                        children {
+                          name: "perfetto::base::UnixTaskRunner::RunFileDescriptorWatch(int)"
+                          children {
+                            name: "perfetto::base::UnixSocket::OnEvent()"
+                            children {
+                              name: "perfetto::ipc::BufferedFrameDeserializer::BeginReceive()"
+                              self_values: 1
+                            }
+                          }
+                        }
+                      }
+                      children {
+                        name: "poll"
+                        children {
+                          name: "__ppoll"
+                          self_values: 1
+                          children {
+                            name: "__kernel_rt_sigreturn"
+                            children {
+                              name: "HandleProfilingSignal(int, siginfo*, void*)"
+                              children {
+                                name: "(anonymous namespace)::netdClientConnect(int, sockaddr const*, unsigned int) (.cfi)"
+                                children {
+                                  name: "__connect"
+                                  self_values: 1
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            """))
