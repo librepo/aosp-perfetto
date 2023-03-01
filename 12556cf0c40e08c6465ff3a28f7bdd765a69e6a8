@@ -16,6 +16,23 @@
       "message": "Hi Steve, Alexander have suggested to have a possibility of wider widget space in the showcase that can be useful for some components like the table component, what do you think about that?",
       "revId": "12556cf0c40e08c6465ff3a28f7bdd765a69e6a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0134c719_75f9b9ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-01T17:18:20Z",
+      "side": 1,
+      "message": "Great idea! Thanks!",
+      "revId": "12556cf0c40e08c6465ff3a28f7bdd765a69e6a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
