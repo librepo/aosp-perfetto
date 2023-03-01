@@ -16,6 +16,23 @@
       "message": "PTAL, this is only for local debugging (#ifdefed out by default, so it wasn\u0027t apparent that it doesn\u0027t build anymore).",
       "revId": "6809d59499656b2fcc1c21dd5e51b4d4e0e1f74f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5eded09_b9fde2a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-01T07:14:39Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "6809d59499656b2fcc1c21dd5e51b4d4e0e1f74f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
