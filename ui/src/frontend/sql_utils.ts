@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {SortDirection} from '../common/state';
+import {SortDirection} from '../base/comparison_utils';
 
 interface OrderClause {
   fieldName: string;
