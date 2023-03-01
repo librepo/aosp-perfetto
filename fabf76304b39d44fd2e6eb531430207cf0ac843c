@@ -158,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed480208_ee3b30be",
+        "filename": "ui/src/frontend/tables/slice_table_utils.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T14:04:07Z",
+      "side": 1,
+      "message": "Thanks for fixing this!",
+      "parentUuid": "8fe9ffb5_5651bab0",
+      "range": {
+        "startLine": 26,
+        "startChar": 25,
+        "endLine": 26,
+        "endChar": 47
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5544cfb8_408b29f4",
@@ -242,6 +266,30 @@
       "side": 1,
       "message": "I think \u0027no_data\u0027 makes it conceptually easier to understand: any part of the code can reset the data by just modifying `this.loadingState` directly, and actually progressing the loading will be done by switch statement in `viewTab`.",
       "parentUuid": "dfcdbdc7_1c2cb8b5",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097738ae_83da5cbf",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T14:04:07Z",
+      "side": 1,
+      "message": "If we want to support different parts of the code triggering this, then let\u0027s add a \"reloadData\" function to both update the state and refetch the data. \n\nHaving an extra state transition and relying on fetching the data in viewTab (which itself relies on someone calling full redraw) is just too much pointless complexity.",
+      "parentUuid": "710242c2_3e2ffd93",
       "range": {
         "startLine": 83,
         "startChar": 0,
@@ -617,6 +665,54 @@
       "side": 1,
       "message": "MDN claims that the sort function is indeed stable: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort#sort_stability\n\nIf you have tested it and it doesn\u0027t work, what exactly was the test?",
       "parentUuid": "74457028_5b8d1d4b",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 0
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae06bed7_6fb1e528",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T14:04:07Z",
+      "side": 1,
+      "message": "Is there anything that actually guarantees to schedule a redraw? It might be the case that something unrelated makes it work for some reason now, but this would it quite brittle going forward.",
+      "parentUuid": "5f8e6c36_35b7ab94",
+      "range": {
+        "startLine": 107,
+        "startChar": 9,
+        "endLine": 107,
+        "endChar": 22
+      },
+      "revId": "fabf76304b39d44fd2e6eb531430207cf0ac843c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d56da7_f652256f",
+        "filename": "ui/src/frontend/tables/table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T14:04:07Z",
+      "side": 1,
+      "message": "Ah, good to know! I was looking at some outdated documentation, apparently.",
+      "parentUuid": "79231649_40c97cdc",
       "range": {
         "startLine": 104,
         "startChar": 0,

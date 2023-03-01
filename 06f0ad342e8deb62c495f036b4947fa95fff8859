@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f97f555_5a0b268c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T14:04:07Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "06f0ad342e8deb62c495f036b4947fa95fff8859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4857857_b92ac0a0",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T14:04:07Z",
+      "side": 1,
+      "message": "The gap between the button and the slice details looks too big - could we tweak that?",
+      "range": {
+        "startLine": 255,
+        "startChar": 11,
+        "endLine": 257,
+        "endChar": 59
+      },
+      "revId": "06f0ad342e8deb62c495f036b4947fa95fff8859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d2327e_159492a8",
+        "filename": "ui/src/frontend/tables/slice_table_utils.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T14:04:07Z",
+      "side": 1,
+      "message": "Could we do the following:\n\n```\nconst spec \u003d {\n   id: NUM,\n   trackId: NUM,\n   name: STR,\n   category: STR,\n};\n\nconst nonArgColumnCount \u003d Object.keys(spec).length;\n```",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 77
+      },
+      "revId": "06f0ad342e8deb62c495f036b4947fa95fff8859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dc08791_8e257ff1",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T14:04:07Z",
+      "side": 1,
+      "message": "Could we do `${this.config.tabName} (${this.config.sliceIds.length})` here?\n\nIt would be nice to show instant visual feedback (number changing) when the user clicks on a \"star\" button.",
+      "range": {
+        "startLine": 92,
+        "startChar": 11,
+        "endLine": 92,
+        "endChar": 30
+      },
+      "revId": "06f0ad342e8deb62c495f036b4947fa95fff8859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5fe1465_3c07a1ac",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T14:04:07Z",
+      "side": 1,
+      "message": "What would happen if the data is requested multiple times? (e.g. the user adds a new argument before the TP responds with the data from the previous time)",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 0
+      },
+      "revId": "06f0ad342e8deb62c495f036b4947fa95fff8859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b17f28_9bd9ae76",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T14:04:07Z",
+      "side": 1,
+      "message": "Should we update the name here?",
+      "range": {
+        "startLine": 124,
+        "startChar": 19,
+        "endLine": 124,
+        "endChar": 34
+      },
+      "revId": "06f0ad342e8deb62c495f036b4947fa95fff8859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67b702bd_66058b30",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T14:04:07Z",
+      "side": 1,
+      "message": "Could we add a column with favourite button here to allow users to quickly \"unfavourite\" slices as well?",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 46
+      },
+      "revId": "06f0ad342e8deb62c495f036b4947fa95fff8859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "610384e4_f993f70c",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T14:04:07Z",
+      "side": 1,
+      "message": "(I assume that the timestamp, duration, thread / process / track names would come in a follow-up patch, right?)",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "06f0ad342e8deb62c495f036b4947fa95fff8859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da7c15f5_68ffadfd",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T14:04:07Z",
+      "side": 1,
+      "message": "Could we make this the first column? Focusing the slices is one of the core use cases and it\u0027s easier to use it when it\u0027s on the left.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 15
+      },
+      "revId": "06f0ad342e8deb62c495f036b4947fa95fff8859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a530e7b3_563d02fe",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T14:04:07Z",
+      "side": 1,
+      "message": "I don\u0027t think that the \"arrow_right\" button is quite intuitive for \"Focus slice\" button.\n\nIdeally, we\u0027d have two buttons here \"Focus\" (change viewport, update selection and switch to the tab) and \"Select\" (which will update the selection and switch to the \"Current Selection\" tab).\n\nCould we come up with good material icons for them or just go with \"\" and",
+      "range": {
+        "startLine": 168,
+        "startChar": 10,
+        "endLine": 168,
+        "endChar": 30
+      },
+      "revId": "06f0ad342e8deb62c495f036b4947fa95fff8859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e6d98a_08eb58bc",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T14:04:07Z",
+      "side": 1,
+      "message": "Could we have two buttons here: one for \"scroll to\" and one for \"select\"?",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 30
+      },
+      "revId": "06f0ad342e8deb62c495f036b4947fa95fff8859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "511e6838_11596588",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T14:04:07Z",
+      "side": 1,
+      "message": "Could we avoid removing outline here? It makes it hard to understand that this button is clickable.",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 24
+      },
+      "revId": "06f0ad342e8deb62c495f036b4947fa95fff8859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "012954c3_b58053a1",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T14:04:07Z",
+      "side": 1,
+      "message": "I sometimes notice that pressing this button doesn\u0027t actually scroll viewport to the slice. Haven\u0027t been able to find a pattern, but it reproes pretty consistently. Could you look into this, please?\n\n(I wonder if we might need to explicitly scroll to the vertical / horizontal range, similarly to how we do it here in the query_table.ts:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/frontend/query_table.ts;l\u003d61;drc\u003db9395b94af6436f0459e169f06393fa03535cd05)",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 16
+      },
+      "revId": "06f0ad342e8deb62c495f036b4947fa95fff8859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb4791b3_d6f59ac0",
+        "filename": "ui/src/frontend/tables/slices_tab.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-01T14:04:07Z",
+      "side": 1,
+      "message": "By the way, why do we need a separate modalHolder — why simple showModal call isn\u0027t  enough here?",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 35
+      },
+      "revId": "06f0ad342e8deb62c495f036b4947fa95fff8859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
