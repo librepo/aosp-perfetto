@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4820afd9_045f738a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-03-01T18:48:25Z",
+      "side": 1,
+      "message": "Updated diff tests.\n+eseckler@ for chrome side.\nI\u0027ll need the proto change to roll into chrome in order to update the client code for triggered_rule_hash.\nscenario_name_hash was already added here https://chromium-review.googlesource.com/c/chromium/src/+/4194849",
+      "revId": "4f8be3f27bd8501aee3f66c1969d12690bc1846b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
