@@ -236,6 +236,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f6b8c6_83d68303",
+        "filename": "src/trace_processor/tables/filtering_v2.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "49101031_def0951e",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "aff4830e6802e5cf55c19397b919ddc0d1261fd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8039c513_0fe99eca",
@@ -367,6 +391,30 @@
       "side": 1,
       "message": "One is a comparator and one is Filter. Filter has one of the comparators. Linear is releated to algorithm inside and Comparator (serial) has implementation of how comparison is done.",
       "parentUuid": "2022e87e_51c77c2c",
+      "range": {
+        "startLine": 158,
+        "startChar": 6,
+        "endLine": 158,
+        "endChar": 18
+      },
+      "revId": "aff4830e6802e5cf55c19397b919ddc0d1261fd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4120d18c_35c08ef2",
+        "filename": "src/trace_processor/tables/filtering_v2.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2b14949e_9556ab17",
       "range": {
         "startLine": 158,
         "startChar": 6,

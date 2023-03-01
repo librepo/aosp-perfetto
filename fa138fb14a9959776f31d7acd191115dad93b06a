@@ -1,0 +1,458 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c675c8_88fbc952",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "The code overall seems very reasonable and clean but I have a) some concerns around the way code is structured b) significant concerns about naming.\n\nLet\u0027s discuss these offline.",
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a16e61_a2cfed86",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "Please separate this into its own CL and please add some tests",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b96c765_7e110243",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "This needs a comment.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 5
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e737df34_a5ec4f68",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "Do we need to expose this?",
+      "range": {
+        "startLine": 686,
+        "startChar": 0,
+        "endLine": 687,
+        "endChar": 71
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f9cb60_22539778",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "Can we remove these? These were hacks I introduced but should not be productionised.",
+      "range": {
+        "startLine": 878,
+        "startChar": 0,
+        "endLine": 894,
+        "endChar": 0
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2bc24f3_297b0ace",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "Does this really need to be public? Can this not be an implementation detail of filtering code?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 1
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b37611_5dda0f07",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "This needs a comment.",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 47
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9185a3ff_2359361e",
+        "filename": "src/trace_processor/tables/comparators.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "Why do you need these? why not make the methods pure virtual?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50af29e4_a83e1ab4",
+        "filename": "src/trace_processor/tables/comparators.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "\"3 as uint32_t\" would be clearer IMO",
+      "range": {
+        "startLine": 30,
+        "startChar": 58,
+        "endLine": 30,
+        "endChar": 68
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bacaa57c_94539eeb",
+        "filename": "src/trace_processor/tables/comparators.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "Each of these functions need descriptions.",
+      "range": {
+        "startLine": 35,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 47
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab397810_58565874",
+        "filename": "src/trace_processor/tables/comparators.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 47,
+        "startChar": 28,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e2adf0c_cb4c4d37",
+        "filename": "src/trace_processor/tables/filtering_benchmark.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "Please add some \"big picture\" comments here about the philosophy of these benchmarks.",
+      "range": {
+        "startLine": 58,
+        "startChar": 33,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1895913c_dedceb54",
+        "filename": "src/trace_processor/tables/filtering_v2.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "I have serious problems with the naming here. I really don\u0027t like the name Serial and Linear and I think we need to figure out much better names for both of them.",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ae078ca_472d7b29",
+        "filename": "src/trace_processor/tables/filtering_v2.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "At this point, there\u0027s no beneifit for this being operator(). I\u0027d have a real function instead.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 16
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a20357e8_9897c593",
+        "filename": "src/trace_processor/tables/filtering_v2.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "Why have this layer of indirection? What does it add?",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e882d262_60e1633e",
+        "filename": "src/trace_processor/tables/numeric_comparators.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "This is more an index than a distance in this context.",
+      "range": {
+        "startLine": 66,
+        "startChar": 28,
+        "endLine": 66,
+        "endChar": 48
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a20a81_b63f0db6",
+        "filename": "src/trace_processor/tables/numeric_comparators.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "NumericType is not an accurate name. This is not a type it\u0027s a struct. Something like \"NumericValue\" or \"NumericConstant\" would be more appropriate.",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d018a2b_284429f5",
+        "filename": "src/trace_processor/tables/numeric_comparators.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "\"Get\" is not a good name for this.",
+      "range": {
+        "startLine": 147,
+        "startChar": 44,
+        "endLine": 147,
+        "endChar": 47
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7b90b3_c598bf3f",
+        "filename": "src/trace_processor/tables/numeric_comparators.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "This is the most critical of critical functions and so IMO should be pulled out into its own file for easy auditing (e.g. copy/pasting into godbolt).",
+      "range": {
+        "startLine": 213,
+        "startChar": 64,
+        "endLine": 223,
+        "endChar": 11
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72b11d38_63d0ba1b",
+        "filename": "src/trace_processor/tables/numeric_comparators.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-01T21:55:09Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 234,
+        "startChar": 64,
+        "endLine": 239,
+        "endChar": 10
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
