@@ -26,12 +26,19 @@ perfetto_tp_tables("tables_python") {
 source_set("tables") {
   sources = [
     "android_tables.h",
+    "comparators.cc",
+    "comparators.h",
     "counter_tables.h",
+    "filtering_v2.h",
+    "filters.cc",
+    "filters.h",
     "flow_tables.h",
     "macros.h",
     "macros_internal.h",
     "memory_tables.h",
     "metadata_tables.h",
+    "numeric_comparators.cc",
+    "numeric_comparators.h",
     "profiler_tables.h",
     "slice_tables.h",
     "table_destructors.cc",
@@ -53,6 +60,7 @@ perfetto_tp_tables("py_tables_unittest") {
 source_set("unittests") {
   testonly = true
   sources = [
+    "filtering_unittest.cc",
     "macros_unittest.cc",
     "py_tables_unittest.cc",
   ]
@@ -71,7 +79,14 @@ if (enable_perfetto_benchmarks) {
       ":tables",
       "../../../gn:benchmark",
       "../../../gn:default_deps",
+      "../../../include/perfetto/base",
+      "../../../include/perfetto/ext/base",
+      "../../base:test_support",
+      "../storage",
     ]
-    sources = [ "macros_benchmark.cc" ]
+    sources = [
+      "filtering_benchmark.cc",
+      "macros_benchmark.cc",
+    ]
   }
 }
