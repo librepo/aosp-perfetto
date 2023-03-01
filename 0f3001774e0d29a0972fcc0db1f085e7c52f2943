@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcfd8258_a6682cef",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-01T21:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "020a9520_21a3569f",
+      "range": {
+        "startLine": 138,
+        "startChar": 19,
+        "endLine": 138,
+        "endChar": 79
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43082372_07e29a60",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-02-28T20:21:46Z",
       "side": 1,
       "message": "WDYT about \"onUpdatedSlices\" name (for consistency with onSlice* and to make it clear that it\u0027s a callback for subtracks to customise)?",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 54
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b6b9067_69bfb3a5",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-01T21:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43082372_07e29a60",
       "range": {
         "startLine": 226,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d25caf4_ef126f16",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-01T21:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59426a86_1cb431d2",
+      "range": {
+        "startLine": 229,
+        "startChar": 57,
+        "endLine": 229,
+        "endChar": 75
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "229d17b6_4fe152b5",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-02-28T20:21:46Z",
       "side": 1,
       "message": "Could we add a brief comment why we doing this here?",
+      "range": {
+        "startLine": 511,
+        "startChar": 0,
+        "endLine": 511,
+        "endChar": 25
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a61342_a5a163f0",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-01T21:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "229d17b6_4fe152b5",
       "range": {
         "startLine": 511,
         "startChar": 0,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8dd46ee_bd0fcc3f",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-01T21:01:02Z",
+      "side": 1,
+      "message": "Added a TODO for this.",
+      "parentUuid": "aa32b6a9_0587edf3",
+      "range": {
+        "startLine": 547,
+        "startChar": 0,
+        "endLine": 547,
+        "endChar": 11
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfd89faf_4dfc89f0",
@@ -173,6 +293,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d2b137e_d2864585",
+        "filename": "ui/src/frontend/track_cache.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-01T21:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfd89faf_4dfc89f0",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8216a02_b6cee9b8",
@@ -186,6 +330,30 @@
       "writtenOn": "2023-02-28T20:21:46Z",
       "side": 1,
       "message": "Is it a meaningful property of |normal| or is it true for all possible CacheKeys?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 36
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b15edb09_c68db20a",
+        "filename": "ui/src/frontend/track_cache.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-01T21:01:02Z",
+      "side": 1,
+      "message": "All possible CacheKeys, added more comments to make that clear.",
+      "parentUuid": "a8216a02_b6cee9b8",
       "range": {
         "startLine": 46,
         "startChar": 0,
@@ -221,6 +389,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cda7387f_0ba7cebf",
+        "filename": "ui/src/frontend/track_cache.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-01T21:01:02Z",
+      "side": 1,
+      "message": "branded type for timestamps -\u003e big yes\nUsing it right here -\u003e not yet.\n\nNext up for Steve after landing the ftrace track is fixing time in the UI including consistently using branded types everywhere, so I would rather wait for that than preempting it here. This is partly because I would like the new time datatimes to distinguish between instants (startNs) and durations (bucketNs) and I don\u0027t want to add that all to this CL. You\u0027ve waited long enough ;P",
+      "parentUuid": "dc33fa3e_0bde2a30",
+      "range": {
+        "startLine": 53,
+        "startChar": 20,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e743b64_ef8b1e14",
         "filename": "ui/src/frontend/track_cache.ts",
         "patchSetId": 9
@@ -232,6 +424,30 @@
       "writtenOn": "2023-02-28T20:21:46Z",
       "side": 1,
       "message": "Do we need to key the cache by |windowSizePx|? It seems to me that |bucketNs| seems to incorporate windowSizePx, so the latter might not be needed?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1137d564_af27a26d",
+        "filename": "ui/src/frontend/track_cache.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-01T21:01:02Z",
+      "side": 1,
+      "message": "I think we need `windowSizePx` to correctly compute the overbounds but I think it\u0027s true we don\u0027t need both. I\u0027ve changed it so `bucketNs` is computed internally.",
+      "parentUuid": "7e743b64_ef8b1e14",
       "range": {
         "startLine": 56,
         "startChar": 0,
@@ -267,6 +483,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "664dc52d_e7e020d0",
+        "filename": "ui/src/frontend/track_cache.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-01T21:01:02Z",
+      "side": 1,
+      "message": "yeah that\u0027s true. At moment there is one place you need the unnormalized CacheKey which is in base_slice to do the |isCoveredBy| check ...but potentially there we should just manually pass in some args rather than have the complexity of unnormalized cache keys. What I will do is land this as it is and in a follow up take a look at that since I would rather get this in the the state I\u0027ve tested it and know works than land it with some subtle bugs",
+      "parentUuid": "0cad1333_79a0ddfe",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 0
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e0d02aa_e5ae5b56",
         "filename": "ui/src/frontend/track_cache.ts",
         "patchSetId": 9
@@ -278,6 +518,30 @@
       "writtenOn": "2023-02-28T20:21:46Z",
       "side": 1,
       "message": "The connection between comparing buckets and the word \"inside\" seems to be non-trivial. Let\u0027s add a comment or come up with a better name like \"isCoveredBy\" or \"isCompatible\"?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8fe592a_445aad1b",
+        "filename": "ui/src/frontend/track_cache.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-01T21:01:02Z",
+      "side": 1,
+      "message": "renamed to `isCoveredBy`",
+      "parentUuid": "7e0d02aa_e5ae5b56",
       "range": {
         "startLine": 96,
         "startChar": 0,
@@ -311,6 +575,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec7ff18_3f2e9a88",
+        "filename": "ui/src/frontend/track_cache.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-01T21:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7cfd37d_6911018b",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 8
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6f4c499_42a2e939",
@@ -324,6 +612,30 @@
       "writtenOn": "2023-02-28T20:21:46Z",
       "side": 1,
       "message": "also lastAccessId?",
+      "range": {
+        "startLine": 126,
+        "startChar": 10,
+        "endLine": 126,
+        "endChar": 16
+      },
+      "revId": "0f3001774e0d29a0972fcc0db1f085e7c52f2943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f950fd8_baf93f2e",
+        "filename": "ui/src/frontend/track_cache.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-01T21:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6f4c499_42a2e939",
       "range": {
         "startLine": 126,
         "startChar": 10,
