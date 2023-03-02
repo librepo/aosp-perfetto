@@ -24,8 +24,8 @@ enum TrafficDirection {
   DIR_EGRESS = 2;
 }
 
-// NetworkPacketEvent records the details of a single packet sent or received
-// on the network (in Linux kernel terminology, one sk_buff struct).
+// NetworkPacketEvent records the details of one or more packets sent or
+// received on the network (in Linux kernel terminology, one sk_buff struct).
 message NetworkPacketEvent {
   // The direction traffic is flowing for this event.
   optional TrafficDirection direction = 1;
@@ -33,7 +33,9 @@ message NetworkPacketEvent {
   // The name of the interface if available (e.g. 'rmnet0').
   optional string interface = 2;
 
-  // The length of the packet in bytes (wire_size - L2_header_size).
+  // The length of the packet in bytes (wire_size - L2_header_size). Producers
+  // should prefer to normalize packets and write the packet lengths and times
+  // using the packet_offsets and packet_lengths.
   optional uint32 length = 3;
 
   // The Linux user id associated with the packet's socket.
@@ -53,4 +55,36 @@ message NetworkPacketEvent {
 
   // The remote udp/tcp port of the packet.
   optional uint32 remote_port = 9;
+
+  // The intern id which, if present, tells the trace processor to look up the
+  // corresponding packet context (i.e. all the fields above) in the interned
+  // data of the current packet sequence.
+  optional uint64 iid = 10;
+
+  // The fields below describe the set of packets matching the above values. In
+  // the base case, each packet's timestamp and length will be recorded by the
+  // packet_offsets and packet_lengths fields. If this event would have more
+  // than `aggregation_threshold` packets, only the packet count, total length
+  // and duration are recorded.
+
+  // The offset of the i-th packet's timestamp from the TracePacket timestamp.
+  repeated uint64 packet_offsets = 11 [packed = true];
+
+  // The length of the i-th packet in bytes (wire_size - L2_header_size).
+  repeated uint32 packet_lengths = 12 [packed = true];
+
+  // Total number of packets in the event (when above aggregation_threshold).
+  optional uint32 total_packets = 13;
+
+  // Duration between first and last packet (when above aggregation_threshold).
+  optional uint64 total_duration = 14;
+
+  // Total packet length in bytes (when above aggregation_threshold).
+  optional uint64 total_length = 15;
+}
+
+// An internable packet context. Only fields 1-9 should be set in ctx.
+message NetworkPacketContext {
+  optional uint64 iid = 1;
+  optional NetworkPacketEvent ctx = 2;
 }
