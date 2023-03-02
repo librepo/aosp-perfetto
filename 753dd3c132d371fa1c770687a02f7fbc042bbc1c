@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "831d7183_a1a7fc39",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T11:24:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7064574d_35dec73f",
+      "range": {
+        "startLine": 531,
+        "startChar": 5,
+        "endLine": 532,
+        "endChar": 63
+      },
+      "revId": "753dd3c132d371fa1c770687a02f7fbc042bbc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dff0d313_a690f758",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-02T01:50:19Z",
       "side": 1,
       "message": "I think it would actually be more correct to remove the\n```\nreturn base::OkStatus();\n```\nbelow and replace it with this. Would make the code easier to follow.",
+      "range": {
+        "startLine": 533,
+        "startChar": 23,
+        "endLine": 533,
+        "endChar": 50
+      },
+      "revId": "753dd3c132d371fa1c770687a02f7fbc042bbc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4de20c4_2a225845",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T11:24:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dff0d313_a690f758",
       "range": {
         "startLine": 533,
         "startChar": 23,
