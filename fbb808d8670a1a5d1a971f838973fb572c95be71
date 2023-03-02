@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c510bfa_ec0ae828",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:17:18Z",
+      "side": 1,
+      "message": "Just rebasing (including through the UI) is sufficient to cause a rerun",
+      "revId": "fbb808d8670a1a5d1a971f838973fb572c95be71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
