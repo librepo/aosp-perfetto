@@ -33,6 +33,24 @@
       "message": "Please fix CI",
       "revId": "a074ed246aa250c496e21aa9566fa2b075e0ffaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "502aadc9_68c95693",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T01:50:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cde0c7c_75d53431",
+      "revId": "a074ed246aa250c496e21aa9566fa2b075e0ffaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
