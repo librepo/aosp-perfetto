@@ -18,6 +18,230 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5129ce8b_7054992e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T11:43:13Z",
+      "side": 1,
+      "message": "Overall design looks quite clean - I like it!",
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db23bc39_091bba66",
+        "filename": "protos/perfetto/trace_processor/blob.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T11:43:13Z",
+      "side": 1,
+      "message": "In metrics code (see [1]) we already have some notion of \"typing\" blobs. My feeling is that we should reuse that notion if we can for consistency (or at least rebase that on top of this) instead of having two entirely different type-checking systems for blobs.\n\n[1] https://source.corp.google.com/aosp-master/external/perfetto/protos/perfetto/trace_processor/metrics_impl.proto;l\u003d49?q\u003df:perfetto%20f:metrics_impl.proto\u0026sq\u003dpackage:aosp-master",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30d95057_5aa0f511",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T11:43:13Z",
+      "side": 1,
+      "message": "nit: no brackets",
+      "range": {
+        "startLine": 276,
+        "startChar": 34,
+        "endLine": 277,
+        "endChar": 50
+      },
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0188b556_18a97b87",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T11:43:13Z",
+      "side": 1,
+      "message": "Not convinced about why we need this. Looking at the usage, what you really want is just adding message_type as an Optional[str] to TextProto. BinaryProto would really mean you are having binary proto encoding but you actually have text encoding but just with a non-Trace message type.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 15
+      },
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db62663e_74e2adc8",
+        "filename": "src/trace_processor/prelude/functions/pprof_functions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T11:43:13Z",
+      "side": 1,
+      "message": "nit: static_cast should work here.",
+      "range": {
+        "startLine": 149,
+        "startChar": 11,
+        "endLine": 149,
+        "endChar": 27
+      },
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7243ff_bcf02f68",
+        "filename": "src/trace_processor/prelude/functions/pprof_functions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T11:43:13Z",
+      "side": 1,
+      "message": "I\u0027m not understanding why we have both a for loop and manually incremeneting i. This is not tying in with the comment explaining this function. The function descritpion says there are only 3 arguments but seems like you can have any number (note we are not even checking that i is a multiple of 3)?",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb3c46f3_e4ebfc43",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T11:43:13Z",
+      "side": 1,
+      "message": "nit: you can just return this.",
+      "range": {
+        "startLine": 225,
+        "startChar": 31,
+        "endLine": 228,
+        "endChar": 31
+      },
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bcd29ce_25fa8b61",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T11:43:13Z",
+      "side": 1,
+      "message": "Can we create a new prelude page in the docs and document all of these functions there? Will make these functions a *lot* more discoverable.\n\nAlso I wonder if these functions should live in the prelude at all of if we should have some way to have C++ functions also in the standard library. These functions are quite \"specific\" to profiling and the prelude is intended up for \"generic\" functions. Really could go either way.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08e890f_b29ff923",
+        "filename": "src/trace_processor/stdlib/experimental/proto_path.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T11:43:13Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 7
+      },
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f151610_7812edcf",
+        "filename": "src/trace_processor/stdlib/experimental/proto_path.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T11:43:13Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 38,
+        "startChar": 75,
+        "endLine": 38,
+        "endChar": 76
+      },
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a95a1b1_6f89e45f",

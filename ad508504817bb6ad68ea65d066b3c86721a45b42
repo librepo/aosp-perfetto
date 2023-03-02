@@ -179,6 +179,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4889294f_922c170b",
+        "filename": "protos/perfetto/trace_processor/blob.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T11:43:13Z",
+      "side": 1,
+      "message": "I don\u0027t buy the need for this complexity either.\n\nInstead of having a simple `size(stack) \u003d size(entries)`, you have `size(stack) \u003d sum(size(callsite * size(callsite i))) + size(frame entries)`.\n\nThis is just much more difficult to reason about and I can imagine makes the implementation more complicated too for little benefit.",
+      "parentUuid": "10b7fdf6_b363e23c",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 62
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "654e5779_457150fb",
         "filename": "protos/perfetto/trace_processor/blob.proto",
         "patchSetId": 2
@@ -545,6 +569,30 @@
       "side": 1,
       "message": "We do have TypeCheckSqliteValue in sql_utils, we could move it there if you think this would be useful.",
       "parentUuid": "d7c9245c_9dce6a56",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 56
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b83db2d8_48f6359f",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T11:43:13Z",
+      "side": 1,
+      "message": "Generally in favour of moving to sql_utils if given it\u0027s genericness.",
+      "parentUuid": "add9b5d5_092cb629",
       "range": {
         "startLine": 43,
         "startChar": 0,
