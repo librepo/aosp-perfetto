@@ -33,6 +33,75 @@
       "message": "+Rasika who added the scenario_name_hash recently, +Igor as well",
       "revId": "4f8be3f27bd8501aee3f66c1969d12690bc1846b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70151c5e_a2c7dd65",
+        "filename": "protos/perfetto/trace/chrome/chrome_metadata.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-02T10:46:51Z",
+      "side": 1,
+      "message": "\"of the rule name\"? (If it\u0027s an ID, why do we need to hash it?)\n\n(Let\u0027s also add an empty line before this field, to match the format of the rest of the message)",
+      "range": {
+        "startLine": 81,
+        "startChar": 24,
+        "endLine": 81,
+        "endChar": 26
+      },
+      "revId": "4f8be3f27bd8501aee3f66c1969d12690bc1846b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12462b52_bbf5385d",
+        "filename": "protos/perfetto/trace/chrome/chrome_metadata.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-02T10:46:51Z",
+      "side": 1,
+      "message": "nit: name_hash? (to match the |name| field in TriggerRule of aosp/2448823)",
+      "range": {
+        "startLine": 82,
+        "startChar": 21,
+        "endLine": 82,
+        "endChar": 30
+      },
+      "revId": "4f8be3f27bd8501aee3f66c1969d12690bc1846b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c543299_68bda8ed",
+        "filename": "src/trace_processor/importers/proto/metadata_minimal_module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-02T10:46:51Z",
+      "side": 1,
+      "message": "nit: triggered_rule_name_hash",
+      "range": {
+        "startLine": 151,
+        "startChar": 34,
+        "endLine": 151,
+        "endChar": 53
+      },
+      "revId": "4f8be3f27bd8501aee3f66c1969d12690bc1846b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
