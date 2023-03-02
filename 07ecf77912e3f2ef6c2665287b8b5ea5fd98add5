@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "07ecf77912e3f2ef6c2665287b8b5ea5fd98add5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fca9ef5_162c10a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-02T11:34:44Z",
+      "side": 1,
+      "message": "Unrelated: should we make sure that that gen_grpc_build is run as part of gen_all, so that we check that it\u0027s up to date in CI?",
+      "revId": "07ecf77912e3f2ef6c2665287b8b5ea5fd98add5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
