@@ -107,6 +107,40 @@ TEST(BitVectorUnittest, Clear) {
   ASSERT_TRUE(bv.IsSet(2048));
 }
 
+TEST(BitVectorUnittest, BasicFlip) {
+  BitVector bv;
+  bv.AppendTrue();
+  bv.AppendFalse();
+  auto flipped = bv.Not();
+
+  ASSERT_EQ(flipped.size(), 2u);
+  ASSERT_FALSE(flipped.IsSet(0));
+  ASSERT_TRUE(flipped.IsSet(1));
+}
+
+TEST(BitVectorUnittest, Flip) {
+  // Create BitVector
+  BitVector bv(2049, true);
+  bv.Clear(0);
+  bv.Clear(1);
+  bv.Clear(511);
+  bv.Clear(512);
+  bv.Clear(2047);
+
+  BitVector flipped = bv.Not();
+
+  // Ensure the bits we touched are set.
+  ASSERT_TRUE(flipped.IsSet(0));
+  ASSERT_TRUE(flipped.IsSet(1));
+  ASSERT_TRUE(flipped.IsSet(511));
+  ASSERT_TRUE(flipped.IsSet(512));
+  ASSERT_TRUE(flipped.IsSet(2047));
+
+  ASSERT_FALSE(flipped.IsSet(2));
+
+  ASSERT_EQ(flipped.CountSetBits(), 5u);
+}
+
 TEST(BitVectorUnittest, AppendToEmpty) {
   BitVector bv;
   bv.AppendTrue();
@@ -460,6 +494,19 @@ TEST(BitVectorUnittest, Range) {
   }
   ASSERT_EQ(bv.size(), 1025u);
   ASSERT_EQ(bv.CountSetBits(), 341u);
+}
+
+TEST(BitVectorUnittest, Builder) {
+  BitVector::Builder builder(128);
+
+  // 000100100011010001010110011110001001 as a hex literal.
+  builder.AppendWord(0x123456789);
+  builder.AppendWord(0xFF);
+
+  BitVector bv = std::move(builder).Build();
+  ASSERT_TRUE(bv.IsSet(0));
+  ASSERT_FALSE(bv.IsSet(1));
+  ASSERT_FALSE(bv.IsSet(2));
 }
 
 TEST(BitVectorUnittest, QueryStressTest) {
