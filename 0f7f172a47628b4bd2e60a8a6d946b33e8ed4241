@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2111e4_8358b49c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-03-02T16:42:19Z",
+      "side": 1,
+      "message": "I was planning to add diff test in one of the follow-up changes, once I figure out the best approach of surfacing reason for entering the hypervisor",
+      "parentUuid": "33bd4785_34e6ec77",
+      "revId": "0f7f172a47628b4bd2e60a8a6d946b33e8ed4241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f0c2876_bab00ecc",
@@ -59,6 +77,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "606c7dcb_546f233e",
+        "filename": "src/trace_processor/importers/ftrace/pkvm_hyp_cpu_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-03-02T16:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f0c2876_bab00ecc",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "0f7f172a47628b4bd2e60a8a6d946b33e8ed4241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5574f05_ac1b2dbf",
@@ -72,6 +114,30 @@
       "writtenOn": "2023-03-02T16:26:32Z",
       "side": 1,
       "message": "Nit: don\u0027t think flat_hash_map or field includes are used",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "0f7f172a47628b4bd2e60a8a6d946b33e8ed4241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ea4dde_b9f3d4bc",
+        "filename": "src/trace_processor/importers/ftrace/pkvm_hyp_cpu_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-03-02T16:42:19Z",
+      "side": 1,
+      "message": "Yeah, an artifact of my different approach I was trying first. Removed",
+      "parentUuid": "c5574f05_ac1b2dbf",
       "range": {
         "startLine": 19,
         "startChar": 0,
