@@ -88,7 +88,7 @@ export class SearchController extends Controller<'main'> {
     this.previousSpan = new TimeSpan(start, end);
     this.previousResolution = newResolution;
     this.previousSearch = newSearch;
-    if (newSearch === '' || newSearch.length < 4) {
+    if (newSearch === '') {
       publishSearch({
         tsStarts: new Float64Array(0),
         tsEnds: new Float64Array(0),

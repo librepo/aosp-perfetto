@@ -118,7 +118,7 @@ class Omnibox implements m.ClassComponent {
               mode: commandMode ? 'COMMAND' : 'SEARCH',
             }));
             if (mode === SEARCH) {
-              displayStepThrough = value.length >= 4;
+              displayStepThrough = value.length > 0;
               globals.dispatch(Actions.setSearchIndex({index: -1}));
             }
           },
