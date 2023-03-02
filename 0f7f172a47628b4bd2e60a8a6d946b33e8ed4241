@@ -77,6 +77,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "138d9a02_7e854a20",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-03-02T16:58:18Z",
+      "side": 1,
+      "message": "Oh, that\u0027s my bad, sorry. It was supposed to be in a separate if outside of this if-else. Done",
+      "parentUuid": "b2acf28a_79b1d6ce",
+      "range": {
+        "startLine": 574,
+        "startChar": 50,
+        "endLine": 576,
+        "endChar": 61
+      },
+      "revId": "0f7f172a47628b4bd2e60a8a6d946b33e8ed4241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bac3e48_9a2496e7",
@@ -90,6 +114,30 @@
       "writtenOn": "2023-03-02T16:44:42Z",
       "side": 1,
       "message": "I\u0027m not convinced these should be slices. We\u0027ve used slices in the past to represent userspace slices only and used other tables for other purposes. I could be persuaded either way but I think Ryan should comment here.",
+      "range": {
+        "startLine": 64,
+        "startChar": 69,
+        "endLine": 75,
+        "endChar": 75
+      },
+      "revId": "0f7f172a47628b4bd2e60a8a6d946b33e8ed4241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a4ca2f_ca480dd8",
+        "filename": "src/trace_processor/importers/ftrace/pkvm_hyp_cpu_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-03-02T16:58:18Z",
+      "side": 1,
+      "message": "In the UI we want to see the amount of time that CPU was inside the hypervisor. Ideally it should be part of the CPU track, but for the time being we are OK with having separate hypervisor CPU tracks.\n\nHere is how it looks in the UI: https://screenshot.googleplex.com/KtmPVHTDxwMYVap, https://screenshot.googleplex.com/3jLdYcRbW3Kpwzx\n\nWhat is the recommended way for building such UI?",
+      "parentUuid": "0bac3e48_9a2496e7",
       "range": {
         "startLine": 64,
         "startChar": 69,
