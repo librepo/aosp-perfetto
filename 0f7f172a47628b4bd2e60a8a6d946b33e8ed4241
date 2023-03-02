@@ -150,6 +150,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "618dece0_ba7a59f3",
+        "filename": "src/trace_processor/importers/ftrace/pkvm_hyp_cpu_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-02T17:11:19Z",
+      "side": 1,
+      "message": "Summarising some offline conversations: slices are how we want to visualise this, but the `slice` table unfortunately has a lot of mandatory columns, which are N/A to these slices but could end up having a significant impact on memory footprint of trace_processor if these slices are too frequent. Unfortunately no light-weight slice storage alternative exists right now, and adding one would require plumbing the knowledge through to the UI.\n\nOur current estimate for event rate is O(ms) per cpu core. Imo we can start with `slice` and see how bad it is on actual traces.",
+      "parentUuid": "b6a4ca2f_ca480dd8",
+      "range": {
+        "startLine": 64,
+        "startChar": 69,
+        "endLine": 75,
+        "endChar": 75
+      },
+      "revId": "0f7f172a47628b4bd2e60a8a6d946b33e8ed4241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f0c2876_bab00ecc",
         "filename": "src/trace_processor/importers/ftrace/pkvm_hyp_cpu_tracker.h",
         "patchSetId": 1
