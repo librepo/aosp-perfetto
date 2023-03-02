@@ -653,6 +653,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e410fd5_89c39772",
+        "filename": "src/trace_processor/tables/filtering_v2.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:43:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a32cdb59_1fde57cc",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 16
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a20357e8_9897c593",
@@ -878,6 +902,30 @@
       "side": 1,
       "message": "I don\u0027t know how to extract it without visitor.",
       "parentUuid": "2a7b90b3_c598bf3f",
+      "range": {
+        "startLine": 213,
+        "startChar": 64,
+        "endLine": 223,
+        "endChar": 11
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ca5eda8_df576a85",
+        "filename": "src/trace_processor/tables/numeric_comparators.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:43:37Z",
+      "side": 1,
+      "message": "Can\u0027t you just define a template method on type T and use that?",
+      "parentUuid": "9ff8f480_709b231b",
       "range": {
         "startLine": 213,
         "startChar": 64,

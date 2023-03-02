@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b0c9868_5ddb1da8",
+        "filename": "src/trace_processor/containers/nullable_vector.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:43:37Z",
+      "side": 1,
+      "message": "Please split the changes in the non-filtering files into their own CL.",
+      "range": {
+        "startLine": 70,
+        "startChar": 68,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "12c2c9d7b31480c95b90ff3c85d30c3fa2299695",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767d4d12_a6ff419a",
+        "filename": "src/trace_processor/tables/BUILD.gn",
+        "patchSetId": 22
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:43:37Z",
+      "side": 1,
+      "message": "All this code should live in db/ not in tables/",
+      "range": {
+        "startLine": 28,
+        "startChar": 23,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "12c2c9d7b31480c95b90ff3c85d30c3fa2299695",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef975ee2_b51739da",
+        "filename": "src/trace_processor/tables/comparators.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:43:37Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 52
+      },
+      "revId": "12c2c9d7b31480c95b90ff3c85d30c3fa2299695",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72f06dc8_606d0e02",
+        "filename": "src/trace_processor/tables/comparators.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:43:37Z",
+      "side": 1,
+      "message": "This should live in anonymous namespace.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 1
+      },
+      "revId": "12c2c9d7b31480c95b90ff3c85d30c3fa2299695",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc125ed0_7bd711fa",
+        "filename": "src/trace_processor/tables/comparators.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:43:37Z",
+      "side": 1,
+      "message": "data in memory contiguous (i.e. stored in a std::vector)",
+      "range": {
+        "startLine": 29,
+        "startChar": 60,
+        "endLine": 29,
+        "endChar": 66
+      },
+      "revId": "12c2c9d7b31480c95b90ff3c85d30c3fa2299695",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "142cc445_b16a4171",
+        "filename": "src/trace_processor/tables/comparators.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:43:37Z",
+      "side": 1,
+      "message": "sub-class will",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "12c2c9d7b31480c95b90ff3c85d30c3fa2299695",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe1eca5_7449b001",
+        "filename": "src/trace_processor/tables/comparators.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:43:37Z",
+      "side": 1,
+      "message": "Feels like subclasses should be able to get this constant from BitVector",
+      "range": {
+        "startLine": 58,
+        "startChar": 11,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "12c2c9d7b31480c95b90ff3c85d30c3fa2299695",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "093da3a9_cdfe24aa",
+        "filename": "src/trace_processor/tables/comparators.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:43:37Z",
+      "side": 1,
+      "message": "Please rename this away from Fetch. Maybe `DecideComparatorImplementation` or similar.",
+      "range": {
+        "startLine": 63,
+        "startChar": 38,
+        "endLine": 63,
+        "endChar": 53
+      },
+      "revId": "12c2c9d7b31480c95b90ff3c85d30c3fa2299695",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "813e06b8_4af17893",
+        "filename": "src/trace_processor/tables/filtering_benchmark.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:43:37Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "12c2c9d7b31480c95b90ff3c85d30c3fa2299695",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d57b6f9_93c032e7",
+        "filename": "src/trace_processor/tables/filtering_benchmark.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:43:37Z",
+      "side": 1,
+      "message": "nit: tables",
+      "range": {
+        "startLine": 62,
+        "startChar": 41,
+        "endLine": 62,
+        "endChar": 42
+      },
+      "revId": "12c2c9d7b31480c95b90ff3c85d30c3fa2299695",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c71ad13_ee8d0062",
+        "filename": "src/trace_processor/tables/filtering_benchmark.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:43:37Z",
+      "side": 1,
+      "message": "a real trace",
+      "range": {
+        "startLine": 64,
+        "startChar": 3,
+        "endLine": 64,
+        "endChar": 26
+      },
+      "revId": "12c2c9d7b31480c95b90ff3c85d30c3fa2299695",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "856cdbba_8dc91f15",
+        "filename": "src/trace_processor/tables/filtering_benchmark.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:43:37Z",
+      "side": 1,
+      "message": "and scaling from small to large tables",
+      "range": {
+        "startLine": 67,
+        "startChar": 3,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "12c2c9d7b31480c95b90ff3c85d30c3fa2299695",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "227b26ba_a1d0774d",
+        "filename": "src/trace_processor/tables/filtering_v2.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:43:37Z",
+      "side": 1,
+      "message": "Rename this file to filtering.h",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 52
+      },
+      "revId": "12c2c9d7b31480c95b90ff3c85d30c3fa2299695",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69573774_f140dd39",
+        "filename": "src/trace_processor/tables/filtering_v2.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:43:37Z",
+      "side": 1,
+      "message": "FilterColumn",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "12c2c9d7b31480c95b90ff3c85d30c3fa2299695",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16008807_3e7fb161",
+        "filename": "src/trace_processor/tables/filters.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:43:37Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 41,
+        "startChar": 40,
+        "endLine": 41,
+        "endChar": 51
+      },
+      "revId": "12c2c9d7b31480c95b90ff3c85d30c3fa2299695",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fac6b62b_1eb77003",
+        "filename": "src/trace_processor/tables/filters.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:43:37Z",
+      "side": 1,
+      "message": "Instead of taking the comparator here, can we take it in the operator() instead. Would feel a lot nicer and allow independence between the two.",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 52
+      },
+      "revId": "12c2c9d7b31480c95b90ff3c85d30c3fa2299695",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33158b38_df91d414",
+        "filename": "src/trace_processor/tables/numeric_comparators.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:43:37Z",
+      "side": 1,
+      "message": "nit: if you\u0027re not going to define these in this CL, remove them.",
+      "range": {
+        "startLine": 255,
+        "startChar": 2,
+        "endLine": 261,
+        "endChar": 49
+      },
+      "revId": "12c2c9d7b31480c95b90ff3c85d30c3fa2299695",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
