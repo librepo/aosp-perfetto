@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "559f7977_501b73cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-02T09:41:03Z",
+      "side": 1,
+      "message": "So if the two implementations are different why would we want to have the interface? We would never use this via the base class. \n\nAlso note that most of the code here deals with creating the flame graph not with parsing the profile. You would have that no matter the implementation.\n\nRegarding lookups well you would have that too traversing the call sites frames symbols... Actually this would become way more complicated.\n\nSo we could look at sharing some of the code in GProfileBuilder. That class is currently very focused on producing the profile and I don\u0027t think much of the code there is reusable.\n\nDon\u0027t know, I feel this is the easiest thing that works. Regarding efficiency sure generating a pprof is probably not the most efficient way to get a flame graph, but you already have that hop with `pprof -flame`. (Which now that I think about it FLAMEGRAPH(EXPERIMENTAL_PROFILE()) is almost a 1:1 mapping of that syntax 😊)\n\nI did think of making both FLAMEGRAPH and EXPERIMENTAL_PROFILE share the same function signature and just make the PROFILE thing an implementation detail, but all the arg parsing and error handling added a lot of code and complexity. Still it might make sense to do so specially if we later decide the hop via pprof is too expensive, we could just change the implementation and all the SQL would stay the same.\n\nMaybe it make sense to discuss this in person",
+      "parentUuid": "d72ed0fe_13602659",
+      "revId": "87c4626abd2b0253a1faaf9766230c3fdd86160b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b04e960_5c34aa2e",
         "filename": "protos/perfetto/trace_processor/blob.proto",
         "patchSetId": 1
