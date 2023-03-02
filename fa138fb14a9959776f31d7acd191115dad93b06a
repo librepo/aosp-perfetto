@@ -133,6 +133,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c18eefe4_4170a42c",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T09:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2bc24f3_297b0ace",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 1
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81b37611_5dda0f07",
@@ -146,6 +170,30 @@
       "writtenOn": "2023-03-01T21:55:09Z",
       "side": 1,
       "message": "This needs a comment.",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 47
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ecaaee_9fd4d131",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T09:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81b37611_5dda0f07",
       "range": {
         "startLine": 383,
         "startChar": 0,
@@ -179,6 +227,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25efcf76_109c4ee5",
+        "filename": "src/trace_processor/tables/comparators.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T09:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9185a3ff_2359361e",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50af29e4_a83e1ab4",
@@ -192,6 +264,30 @@
       "writtenOn": "2023-03-01T21:55:09Z",
       "side": 1,
       "message": "\"3 as uint32_t\" would be clearer IMO",
+      "range": {
+        "startLine": 30,
+        "startChar": 58,
+        "endLine": 30,
+        "endChar": 68
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d8e4f9_53d68478",
+        "filename": "src/trace_processor/tables/comparators.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T09:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50af29e4_a83e1ab4",
       "range": {
         "startLine": 30,
         "startChar": 58,
@@ -225,6 +321,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fca75b5d_166cf647",
+        "filename": "src/trace_processor/tables/comparators.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T09:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bacaa57c_94539eeb",
+      "range": {
+        "startLine": 35,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 47
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab397810_58565874",
@@ -248,6 +368,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd00357a_3c70d8f9",
+        "filename": "src/trace_processor/tables/comparators.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T09:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab397810_58565874",
+      "range": {
+        "startLine": 47,
+        "startChar": 28,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e2adf0c_cb4c4d37",
@@ -261,6 +405,30 @@
       "writtenOn": "2023-03-01T21:55:09Z",
       "side": 1,
       "message": "Please add some \"big picture\" comments here about the philosophy of these benchmarks.",
+      "range": {
+        "startLine": 58,
+        "startChar": 33,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29c71c10_67b96ca2",
+        "filename": "src/trace_processor/tables/filtering_benchmark.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T09:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e2adf0c_cb4c4d37",
       "range": {
         "startLine": 58,
         "startChar": 33,
@@ -296,6 +464,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b9fd0d3_0c92f638",
+        "filename": "src/trace_processor/tables/filtering_v2.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T09:10:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1895913c_dedceb54",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ae078ca_472d7b29",
         "filename": "src/trace_processor/tables/filtering_v2.h",
         "patchSetId": 19
@@ -307,6 +499,30 @@
       "writtenOn": "2023-03-01T21:55:09Z",
       "side": 1,
       "message": "At this point, there\u0027s no beneifit for this being operator(). I\u0027d have a real function instead.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 16
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a32cdb59_1fde57cc",
+        "filename": "src/trace_processor/tables/filtering_v2.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T09:10:45Z",
+      "side": 1,
+      "message": "I don\u0027t understand why. To me it\u0027s the same as std::greater. It is a class, but it\u0027s execution is self explanatory, hence no `Run` or `Execute` or `Do`. It has an operator that takes arguments and it\u0027s fine.",
+      "parentUuid": "7ae078ca_472d7b29",
       "range": {
         "startLine": 90,
         "startChar": 0,
@@ -340,6 +556,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e73078_aac9a507",
+        "filename": "src/trace_processor/tables/filtering_v2.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T09:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a20357e8_9897c593",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e882d262_60e1633e",
@@ -353,6 +593,30 @@
       "writtenOn": "2023-03-01T21:55:09Z",
       "side": 1,
       "message": "This is more an index than a distance in this context.",
+      "range": {
+        "startLine": 66,
+        "startChar": 28,
+        "endLine": 66,
+        "endChar": 48
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "242915f3_7a12a4a1",
+        "filename": "src/trace_processor/tables/numeric_comparators.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T09:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e882d262_60e1633e",
       "range": {
         "startLine": 66,
         "startChar": 28,
@@ -386,6 +650,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3299689_5294193f",
+        "filename": "src/trace_processor/tables/numeric_comparators.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T09:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79a20a81_b63f0db6",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d018a2b_284429f5",
@@ -399,6 +687,30 @@
       "writtenOn": "2023-03-01T21:55:09Z",
       "side": 1,
       "message": "\"Get\" is not a good name for this.",
+      "range": {
+        "startLine": 147,
+        "startChar": 44,
+        "endLine": 147,
+        "endChar": 47
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c110db_2f3f5e30",
+        "filename": "src/trace_processor/tables/numeric_comparators.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T09:10:45Z",
+      "side": 1,
+      "message": "Changed to \u0027Create\u0027.",
+      "parentUuid": "1d018a2b_284429f5",
       "range": {
         "startLine": 147,
         "startChar": 44,
@@ -434,6 +746,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ff8f480_709b231b",
+        "filename": "src/trace_processor/tables/numeric_comparators.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T09:10:45Z",
+      "side": 1,
+      "message": "I don\u0027t know how to extract it without visitor.",
+      "parentUuid": "2a7b90b3_c598bf3f",
+      "range": {
+        "startLine": 213,
+        "startChar": 64,
+        "endLine": 223,
+        "endChar": 11
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72b11d38_63d0ba1b",
         "filename": "src/trace_processor/tables/numeric_comparators.h",
         "patchSetId": 19
@@ -445,6 +781,30 @@
       "writtenOn": "2023-03-01T21:55:09Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 234,
+        "startChar": 64,
+        "endLine": 239,
+        "endChar": 10
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8496aebb_4d26d80d",
+        "filename": "src/trace_processor/tables/numeric_comparators.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T09:10:45Z",
+      "side": 1,
+      "message": "As above",
+      "parentUuid": "72b11d38_63d0ba1b",
       "range": {
         "startLine": 234,
         "startChar": 64,
