@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "809bf45f_c363ee4d",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-02T15:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5209dcdb_39e495ee",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 49
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "72310032_6dbb9f46",
         "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
         "patchSetId": 12
@@ -71,6 +95,30 @@
       "writtenOn": "2023-02-28T13:29:03Z",
       "side": 1,
       "message": "note for the future: I typically prefer to move the #if inside the body of the function to reduce the chance that somebody changes only one of the signatures and forgets about the others (although in this case would be caught immediately by the CI)",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 43
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c1dd17a_394ad509",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-02T15:35:13Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "72310032_6dbb9f46",
       "range": {
         "startLine": 113,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "531e59f8_a9994bb8",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-02T15:35:13Z",
+      "side": 1,
+      "message": "reworded",
+      "parentUuid": "ee311bcf_f7427b01",
+      "range": {
+        "startLine": 220,
+        "startChar": 70,
+        "endLine": 220,
+        "endChar": 78
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6195e36_73c429e0",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-02-28T13:29:03Z",
       "side": 1,
       "message": "ELOG something  at this point?",
+      "range": {
+        "startLine": 474,
+        "startChar": 11,
+        "endLine": 474,
+        "endChar": 16
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "054ae942_002629aa",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-02T15:35:13Z",
+      "side": 1,
+      "message": "There\u0027s already enough surrounding logging, e.g.:\n```\n[552.100] trace_controller.cc:651 Failed to create ftrace procfs for /sys/kernel/tracing/instances/rsvx/\n[552.100]  probes_producer.cc:148 Failed to setup ftrace\n[552.100]  probes_producer.cc:410 Failed to create data source \u0027linux.ftrace\u0027\n```",
+      "parentUuid": "c6195e36_73c429e0",
       "range": {
         "startLine": 474,
         "startChar": 11,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7807544_2bc0cc93",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-02T15:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "520d0872_c97aca8d",
+      "range": {
+        "startLine": 600,
+        "startChar": 1,
+        "endLine": 600,
+        "endChar": 2
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b554cf7_11dc730b",
@@ -163,6 +283,30 @@
       "writtenOn": "2023-02-28T13:29:03Z",
       "side": 1,
       "message": "minor obsession with reducing COUNT(lines) when it doesn\u0027t hurt readability:\n\n`return it !\u003d secondary_instances_.end() ? it-\u003esecond.get() : nullptr;`",
+      "range": {
+        "startLine": 618,
+        "startChar": 0,
+        "endLine": 620,
+        "endChar": 17
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0079fe60_e7aed3fe",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-02T15:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b554cf7_11dc730b",
       "range": {
         "startLine": 618,
         "startChar": 0,
@@ -196,6 +340,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f11d9be9_239f233a",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-02T15:35:13Z",
+      "side": 1,
+      "message": "Changed to a more descriptive (although long, but eh) name.",
+      "parentUuid": "16a01718_a4e27a68",
+      "range": {
+        "startLine": 623,
+        "startChar": 23,
+        "endLine": 623,
+        "endChar": 43
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d6a3240_080ffa4a",
@@ -219,6 +387,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "762bb5cd_8cb6e962",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-02T15:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d6a3240_080ffa4a",
+      "range": {
+        "startLine": 644,
+        "startChar": 26,
+        "endLine": 644,
+        "endChar": 27
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ef46f26_89663622",
@@ -232,6 +424,30 @@
       "writtenOn": "2023-02-28T13:29:03Z",
       "side": 1,
       "message": "wrap in `\\\"%s\\\"` quotes, so doesn\u0027t read as \"procfs for \" in the default case.\nSame below",
+      "range": {
+        "startLine": 650,
+        "startChar": 54,
+        "endLine": 650,
+        "endChar": 56
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09156ca6_757fd570",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-02T15:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ef46f26_89663622",
       "range": {
         "startLine": 650,
         "startChar": 54,
@@ -288,6 +504,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa71f32_e41d5015",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-02T15:35:13Z",
+      "side": 1,
+      "message": "This is how the local variables for muxer were named since 2018. Might as well change it now. Done.",
+      "parentUuid": "39c67c8c_edb22010",
+      "range": {
+        "startLine": 668,
+        "startChar": 7,
+        "endLine": 668,
+        "endChar": 12
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a2ac49d_32d8ade8",
@@ -301,6 +541,30 @@
       "writtenOn": "2023-02-28T13:29:03Z",
       "side": 1,
       "message": "imhot this is a bit too strict as doens\u0027t even allow _.\nMaybe just\n\n```\nif (iscntrl(c) || c \u003d\u003d \u0027/\u0027)\n  return nullopt.\n```",
+      "range": {
+        "startLine": 685,
+        "startChar": 9,
+        "endLine": 685,
+        "endChar": 16
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd60972d_04b813bd",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-02T15:35:13Z",
+      "side": 1,
+      "message": "Right, changed to be more specific to dir traversal validation. Don\u0027t think there\u0027s actual harm in passing control chars to the filesystem.",
+      "parentUuid": "2a2ac49d_32d8ade8",
       "range": {
         "startLine": 685,
         "startChar": 9,
@@ -334,6 +598,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b80de833_8353b444",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-02T15:35:13Z",
+      "side": 1,
+      "message": "Addressed in the other comment.",
+      "parentUuid": "2f8177fc_58489e3e",
+      "range": {
+        "startLine": 683,
+        "startChar": 2,
+        "endLine": 689,
+        "endChar": 0
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4127c407_a51a7b2f",
@@ -347,6 +635,30 @@
       "writtenOn": "2023-02-28T13:29:03Z",
       "side": 1,
       "message": "make a DLOG?\nSeems a bit too spammy for the general case",
+      "range": {
+        "startLine": 694,
+        "startChar": 4,
+        "endLine": 694,
+        "endChar": 16
+      },
+      "revId": "7b34bf4bb5dd8790f68be2ca6e2a61c8b1b521a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c164957_ae016133",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-02T15:35:13Z",
+      "side": 1,
+      "message": "My thinking was to catch anyone legitimately trying to use \"hyp\" as an instance name and being surprised. I\u0027ll insist on keeping this for now.",
+      "parentUuid": "4127c407_a51a7b2f",
       "range": {
         "startLine": 694,
         "startChar": 4,
