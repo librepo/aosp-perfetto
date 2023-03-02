@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fad7a6ec_4f8949fa",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T14:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47a16e61_a2cfed86",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b96c765_7e110243",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-01T21:55:09Z",
       "side": 1,
       "message": "This needs a comment.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 5
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db7dce0_29344447",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T14:35:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0b96c765_7e110243",
       "range": {
         "startLine": 92,
         "startChar": 0,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45e9b047_64cb2287",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T14:35:03Z",
+      "side": 1,
+      "message": "I don\u0027t know how to make `Not()` cleaner without this. I can of course expose `void` func of Block which would AppendWords based on flipping the words, but I don\u0027t think it\u0027s cleaner. Also, it is a const ref, which is safe.",
+      "parentUuid": "e737df34_a5ec4f68",
+      "range": {
+        "startLine": 686,
+        "startChar": 0,
+        "endLine": 687,
+        "endChar": 71
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44f9cb60_22539778",
         "filename": "src/trace_processor/containers/bit_vector.h",
         "patchSetId": 19
@@ -100,6 +172,30 @@
       "writtenOn": "2023-03-01T21:55:09Z",
       "side": 1,
       "message": "Can we remove these? These were hacks I introduced but should not be productionised.",
+      "range": {
+        "startLine": 878,
+        "startChar": 0,
+        "endLine": 894,
+        "endChar": 0
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88c9a98_5dbb35c4",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T14:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44f9cb60_22539778",
       "range": {
         "startLine": 878,
         "startChar": 0,
@@ -476,6 +572,30 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "1895913c_dedceb54",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ca41d6_1b665973",
+        "filename": "src/trace_processor/tables/filtering_v2.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-02T14:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b9fd0d3_0c92f638",
       "range": {
         "startLine": 31,
         "startChar": 21,
