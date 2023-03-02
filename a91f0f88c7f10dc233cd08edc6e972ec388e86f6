@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f376fd_ac83e8a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-02T16:45:10Z",
+      "side": 1,
+      "message": "LGTM % Ryan\u0027s comment.",
+      "revId": "a91f0f88c7f10dc233cd08edc6e972ec388e86f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35cbecd5_bf3debcd",
