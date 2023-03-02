@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d72ed0fe_13602659",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-02T00:02:21Z",
+      "side": 1,
+      "message": "Overall doesn\u0027t look too bad, but I am still wondering if the following would be actually simpler:\n\nGProfileBuilder has a very simple interface (basically one function: AddSample).\n\nHow would it look like if we turn this into an ProfileBuilder interface and provide two implementation: GProfileBuilder (which won\u0027t change at all) and FlamegraphBuilder (which would just have an implementation based on AddSample — I have a feeling that it would be smaller than 200+ lines of code and would be easier to read and follow, given that we would cut a lot of \"look up an id in one table to look up an id which will be used to look up the real value in another table\" boilerplate.\n\nAlso for the cases when we do a lot of aggregation and coalescing, it actually should be more efficient than writing the full chart into pprof format.",
+      "revId": "87c4626abd2b0253a1faaf9766230c3fdd86160b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b04e960_5c34aa2e",
+        "filename": "protos/perfetto/trace_processor/blob.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-02T00:02:21Z",
+      "side": 1,
+      "message": "(btw, let\u0027s avoid adding all of the messages into blob.proto)",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "87c4626abd2b0253a1faaf9766230c3fdd86160b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
