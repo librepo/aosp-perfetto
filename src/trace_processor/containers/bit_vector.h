@@ -41,9 +41,96 @@ class SetBitsIterator;
 // A bitvector which compactly stores a vector of bools using a single bit
 // for each bool.
 class BitVector {
+ private:
+  class Block;
+
  public:
   using AllBitsIterator = internal::AllBitsIterator;
   using SetBitsIterator = internal::SetBitsIterator;
+
+  // Builder class which allows efficiently creating a BitVector by appending
+  // words. Using this class is generally far more efficient than trying to set
+  // bits directly in a BitVector or even appending one bit at a time.
+  class Builder {
+   public:
+    // Creates a Builder for building a BitVector of |size| bits.
+    explicit Builder(uint32_t size) : blocks_(BlockCeil(size)), size_(size) {
+      static_assert(sizeof(Block) == Block::kWords * sizeof(uint64_t),
+                    "Block must just consist of words.");
+      word_ptr_ = reinterpret_cast<uint64_t*>(blocks_.data());
+    }
+
+    // Skips forward |n| bits leaving them as zeroed.
+    void Skip(uint32_t n) {
+      PERFETTO_DCHECK(global_bit_offset_ + n <= size_);
+
+      uint32_t before_word_offset = global_bit_offset_ / BitWord::kBits;
+      uint32_t after_word_offset = (global_bit_offset_ + n) / BitWord::kBits;
+      global_bit_offset_ += n;
+      word_ptr_ +=
+          static_cast<intptr_t>(after_word_offset - before_word_offset);
+    }
+
+    // Appends a single bit to the builder.
+    // Note: |AppendWord| is far more efficient than this method so should be
+    // preferred.
+    void Append(bool value) {
+      PERFETTO_DCHECK(global_bit_offset_ < size_);
+
+      uint32_t bit_offset = global_bit_offset_ % BitWord::kBits;
+      *word_ptr_ |= static_cast<uint64_t>(value) << bit_offset;
+      word_ptr_ += bit_offset == BitWord::kBits - 1;
+      global_bit_offset_++;
+    }
+
+    // Appends a whole word to the Builder.
+    void AppendWord(uint64_t word) {
+      PERFETTO_DCHECK(global_bit_offset_ % BitWord::kBits == 0);
+      PERFETTO_DCHECK(global_bit_offset_ + BitWord::kBits <= size_);
+      *word_ptr_++ = word;
+      global_bit_offset_ += BitWord::kBits;
+    }
+
+    // Creates a BitVector from this Builder.
+    BitVector Build() && {
+      std::vector<uint32_t> counts(blocks_.size());
+      for (uint32_t i = 1; i < blocks_.size(); ++i) {
+        counts[i] += counts[i - 1] + blocks_[i - 1].CountSetBits();
+      }
+      return BitVector(std::move(blocks_), std::move(counts), size_);
+    }
+
+    // Returns the number of bits which are in complete words which can be
+    // appended to this builder before having to fallback to |Append| due to
+    // being close to the end.
+    uint32_t BitsInCompleteWordsUntilFull() {
+      uint32_t next_word = WordCeil(global_bit_offset_);
+      uint32_t end_word = WordFloor(size_);
+      uint32_t complete_words = next_word < end_word ? end_word - next_word : 0;
+      return complete_words * BitWord::kBits;
+    }
+
+    // Returns the number of bits which should be appended using |Append| either
+    // hitting a word boundary (and thus able to use |AppendWord|) or until the
+    // bitvector is full (i.e. no more Appends should happen), whichever would
+    // happen first.
+    uint32_t BitsUntilWordBoundaryOrFull() {
+      uint8_t word_bit_offset = global_bit_offset_ % BitWord::kBits;
+      return std::min(BitsUntilFull(),
+                      (BitWord::kBits - word_bit_offset) % BitWord::kBits);
+    }
+
+    // Returns the number of bits which should be appended using |Append| before
+    // hitting a word boundary (and thus able to use |AppendWord|) or until the
+    // bitvector is full (i.e. no more Appends should happen).
+    uint32_t BitsUntilFull() { return size_ - global_bit_offset_; }
+
+   private:
+    std::vector<Block> blocks_;
+    uint32_t global_bit_offset_ = 0;
+    uint64_t* word_ptr_ = nullptr;
+    uint32_t size_ = 0;
+  };
 
   // Creates an empty bitvector.
   BitVector();
@@ -59,6 +146,35 @@ class BitVector {
 
   // Create a copy of the bitvector.
   BitVector Copy() const;
+
+  BitVector Not() const {
+    Builder builder(size());
+
+    // Append all words from all blocks except the last one.
+    for (uint32_t i = 0; i < blocks_.size() - 1; ++i) {
+      const auto& words = blocks_[i].words();
+      for (uint32_t k = 0; k < words.size(); ++k) {
+        builder.AppendWord(words[k].Not());
+      }
+    }
+
+    // Append full words from the last block
+    const auto& last_words = blocks_.back().words();
+    uint32_t full_words =
+        builder.BitsInCompleteWordsUntilFull() / BitWord::kBits;
+    for (uint32_t i = 0; i < full_words; ++i) {
+      builder.AppendWord(last_words[i].Not());
+    }
+
+    // Append bits from the last word.
+    BitWord last_word = last_words[full_words];
+    uint32_t bits_until_full = builder.BitsUntilFull();
+    for (uint32_t i = 0; i < bits_until_full; ++i) {
+      builder.Append(!last_word.IsSet(i));
+    }
+
+    return std::move(builder).Build();
+  }
 
   // Returns the size of the bitvector.
   uint32_t size() const { return static_cast<uint32_t>(size_); }
@@ -383,6 +499,9 @@ class BitVector {
       return (word_ >> idx) & 1ull;
     }
 
+    // Bitwise not.
+    uint64_t Not() const { return ~word_; }
+
     // Bitwise ors the given |mask| to the current value.
     void Or(uint64_t mask) { word_ |= mask; }
 
@@ -560,6 +679,8 @@ class BitVector {
       words_[addr.word_idx].Clear(addr.bit_idx);
     }
 
+    const std::array<BitWord, kWords>& words() const { return words_; }
+
     // Gets the offset of the nth set bit in this block.
     BlockOffset IndexOfNthSet(uint32_t n) const {
       uint32_t count = 0;
@@ -683,7 +804,7 @@ class BitVector {
   // Set all the bits between the addresses given by |start| and |end|
   // (inclusive).
   // Note: this method does not update the counts vector - that is the
-  // responibility of the caller.
+  // responsibility of the caller.
   void Set(const Address& start, const Address& end) {
     static constexpr BlockOffset kFirstBlockOffset = BlockOffset{0, 0};
     static constexpr BlockOffset kLastBlockOffset =
@@ -720,6 +841,11 @@ class BitVector {
     } else {
       AppendFalse();
     }
+  }
+
+  // Returns the index of the word which would store |idx|.
+  static constexpr uint32_t WordFloor(uint32_t idx) {
+    return idx / BitWord::kBits;
   }
 
   // Returns the number of words which would be required to store a bit at
