@@ -20,6 +20,8 @@
 #include <sys/wait.h>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/android_utils.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/tracing/core/data_source_config.h"
 #include "src/base/test/test_task_runner.h"
 #include "test/android_test_utils.h"
@@ -33,6 +35,17 @@
 
 namespace perfetto {
 namespace {
+
+// Even though ART is a mainline module, there are dependencies on perfetto for
+// OOM heap dumps to work correctly.
+bool SupportsOomHeapDump() {
+  auto sdk = base::StringToInt32(base::GetAndroidProp("ro.system.build.version.sdk"));
+  if (sdk && *sdk >= 34) {
+    return true;
+  }
+
+  return base::GetAndroidProp("ro.system.build.version.sdk") == "UpsideDownCake";
+}
 
 std::string RandomSessionName() {
   std::random_device rd;
@@ -237,22 +250,27 @@ TEST(HeapprofdJavaCtsTest, DebuggableAppRuntimeByPid) {
 TEST(HeapprofdJavaCtsTest, DebuggableAppOom) {
   std::string app_name = "android.perfetto.cts.app.debuggable";
   const auto& packets = TriggerOomHeapDump(app_name, "*");
-  AssertGraphPresent(packets);
+  if (SupportsOomHeapDump()) {
+    AssertGraphPresent(packets);
+  }
 }
 
 TEST(HeapprofdJavaCtsTest, ProfileableAppOom) {
   std::string app_name = "android.perfetto.cts.app.profileable";
   const auto& packets = TriggerOomHeapDump(app_name, "*");
-  AssertGraphPresent(packets);
+  if (SupportsOomHeapDump()) {
+    AssertGraphPresent(packets);
+  }
 }
 
 TEST(HeapprofdJavaCtsTest, ReleaseAppOom) {
   std::string app_name = "android.perfetto.cts.app.release";
   const auto& packets = TriggerOomHeapDump(app_name, "*");
-  if (!IsUserBuild())
-    AssertGraphPresent(packets);
-  else
+  if (IsUserBuild()) {
     AssertNoProfileContents(packets);
+  } else if (SupportsOomHeapDump()) {
+    AssertGraphPresent(packets);
+  }
 }
 
 TEST(HeapprofdJavaCtsTest, DebuggableAppOomNotSelected) {
