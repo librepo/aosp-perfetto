@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcced46c_dc308a37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562839
+      },
+      "writtenOn": "2023-03-03T00:10:54Z",
+      "side": 1,
+      "message": "+Ady for Review\n+Lalit for Owner approval",
+      "revId": "cae40f18cf5216acfb70ab95b3a3412ac6b85e7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
