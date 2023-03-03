@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa411a9c_bd1368e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-03-03T18:53:04Z",
+      "side": 1,
+      "message": "Done (that was pretty much my original design anyways, I just wasn\u0027t sure about the typical practice here)",
+      "parentUuid": "2079b135_e4f97117",
+      "revId": "475fd5c76b24d2de2c54d354fa20eeb37f05ab74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8be1cdd9_52e564cf",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-03T16:21:31Z",
       "side": 1,
       "message": "Nit: I would include \"timestamp\" in this name",
+      "range": {
+        "startLine": 71,
+        "startChar": 18,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "475fd5c76b24d2de2c54d354fa20eeb37f05ab74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d562552d_f7826518",
+        "filename": "protos/perfetto/trace/android/network_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-03-03T18:53:04Z",
+      "side": 1,
+      "message": "Done. I checked FtraceEventBundle and it just says \"timestamps\" and mentioned the encoding in the comment so I changed it to packet_timestamps to be similar.",
+      "parentUuid": "8be1cdd9_52e564cf",
       "range": {
         "startLine": 71,
         "startChar": 18,
