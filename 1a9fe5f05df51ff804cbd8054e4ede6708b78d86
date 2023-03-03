@@ -176,6 +176,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1994caf_afc761cc",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-03T13:42:24Z",
+      "side": 1,
+      "message": "I meant we don\u0027t care if out is a TextProto Json or Css, only that it has a content field, i.e is_out_texproto() is never used. It seems that the code does not really care about the type of output (Json, csv or TextProto) only that it can be blindly compared with the content field.",
+      "parentUuid": "467d4991_759b75e9",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 15
+      },
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db62663e_74e2adc8",
