@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27d0807d_4c13981c",
+        "filename": "src/trace_processor/importers/proto/android_probes_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-03T17:54:29Z",
+      "side": 1,
+      "message": "Please pull ParseAndroidPackagesList into this file given that it is now being handled during tokenization.",
+      "range": {
+        "startLine": 115,
+        "startChar": 65,
+        "endLine": 117,
+        "endChar": 35
+      },
+      "revId": "26872fa8f460d568a5d57a3a615d88a789f62d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
