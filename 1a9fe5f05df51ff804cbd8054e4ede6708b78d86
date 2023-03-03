@@ -200,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff72e565_55a5d9d5",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-03T14:42:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a1994caf_afc761cc",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 15
+      },
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db62663e_74e2adc8",
