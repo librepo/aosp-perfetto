@@ -152,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "467d4991_759b75e9",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-03T11:15:10Z",
+      "side": 1,
+      "message": "TextProto is used extensively in the diff tests (see [1]). Your understanding is correct: I misunderstood what you were trying to accomplish here.\n\n[1] https://source.corp.google.com/aosp-master/external/perfetto/test/trace_processor/diff_tests/chrome/index.py;l\u003d1044?q\u003df:perfetto%20TextProto%20f:py\u0026sq\u003dpackage:aosp-master",
+      "parentUuid": "a9908d02_ba3a802f",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 15
+      },
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db62663e_74e2adc8",
