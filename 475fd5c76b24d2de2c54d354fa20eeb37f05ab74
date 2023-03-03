@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2079b135_e4f97117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-03T16:21:31Z",
+      "side": 1,
+      "message": "Alternative proposal, to improve readability:\n\nThe NetworkPacketEvent proto contains info about both aggregates and single packets. We have to comment in NetworkPacketContext that only some fields make sense.\n\nWhat if we create a new NetworkPacketAggregatedEvent message and leave NetworkPacketEvent as it is?\n\nSomething like:\n\n```\nNetworkPacketAggregatedEvent {\n  oneof {\n    uint64_t iid\n    NetworkPacketEvent data\n  }\n  repeated uint64 packet_offsets   [packed \u003d true];\n\n  repeated uint32 packet_lengths  [packed \u003d true];\n\n  optional uint32 total_packets ;\n\n  optional uint64 total_duration ;\n\n  optional uint64 total_length ;\n}\n```\n\nNow, we would need to add a new field in TracePacket and change the data source to use that instead.\n\nWe usually don\u0027t worry about compatibility with an old trace processor (and even the trace data format in this commit would not be 100% readable by an old trace processor anyway).\n\nThe downsides are that we have to reserve a new field in TracePacket and that t the case where we don\u0027t want to intern anything is now more expensive, because we wrapped it in a submessage (data).\n\nThe main benefit would be readability/maintainability.\n\nThis is just an idea, if you\u0027re comfortable with the current format, that\u0027s fine as it is, thanks!",
+      "revId": "475fd5c76b24d2de2c54d354fa20eeb37f05ab74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be1cdd9_52e564cf",
+        "filename": "protos/perfetto/trace/android/network_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-03T16:21:31Z",
+      "side": 1,
+      "message": "Nit: I would include \"timestamp\" in this name",
+      "range": {
+        "startLine": 71,
+        "startChar": 18,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "475fd5c76b24d2de2c54d354fa20eeb37f05ab74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
