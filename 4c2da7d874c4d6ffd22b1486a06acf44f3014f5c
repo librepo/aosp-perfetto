@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "928939ff_b15d9850",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1993860
+      },
+      "writtenOn": "2023-03-03T22:12:37Z",
+      "side": 1,
+      "message": "The test failure in patchset 2 seem to be unrelated as it\u0027s a compile failure in a .java file. I rebased this, so could you please try to submit it again on my behalf?",
+      "revId": "4c2da7d874c4d6ffd22b1486a06acf44f3014f5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
