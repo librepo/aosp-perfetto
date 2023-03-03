@@ -69,6 +69,30 @@
       },
       "revId": "2a0925cd9a82af2c2f8c9b7aa67a4433154a9d0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b5c9c9_6b5e6e1f",
+        "filename": "test/cts/heapprofd_java_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2023-03-03T11:54:42Z",
+      "side": 1,
+      "message": "Re AssertNoProfileContents: some devices might backport fixes, no need to penalize them (this is not a functional requirement.\n\nRe skipping test: Agree with Martin, we should exercise the code paths",
+      "parentUuid": "d14e25a4_02b4b86b",
+      "range": {
+        "startLine": 253,
+        "startChar": 2,
+        "endLine": 253,
+        "endChar": 30
+      },
+      "revId": "2a0925cd9a82af2c2f8c9b7aa67a4433154a9d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
