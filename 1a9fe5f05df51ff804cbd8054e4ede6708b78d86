@@ -106,6 +106,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9908d02_ba3a802f",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-03T09:43:39Z",
+      "side": 1,
+      "message": "I do have binary data (just hex encoded).\n\nThe output of my test queries is a blob (which the current test_runner does not support as we write the output of the query to a csv file). So that is why my tests use HEX().\n\nIdeally trace processor would output a text proto directly, or the test harness would use the python api instead of the commandline.\n\nHaving said that TextProto is not used anywhere, so I do not really know how it is intended to be used 😊 I just thought that Text proto would be reading protos already in text form",
+      "parentUuid": "0188b556_18a97b87",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 15
+      },
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db62663e_74e2adc8",
         "filename": "src/trace_processor/prelude/functions/pprof_functions.cc",
         "patchSetId": 4
@@ -140,6 +164,30 @@
       "writtenOn": "2023-03-02T11:43:13Z",
       "side": 1,
       "message": "I\u0027m not understanding why we have both a for loop and manually incremeneting i. This is not tying in with the comment explaining this function. The function descritpion says there are only 3 arguments but seems like you can have any number (note we are not even checking that i is a multiple of 3)?",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2179a14b_ad52c499",
+        "filename": "src/trace_processor/prelude/functions/pprof_functions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-03T09:43:39Z",
+      "side": 1,
+      "message": "We can have either 1 or 1 + N*3 arguments.\n\nWe are checking if argc is a multiple of three (indirectly), so this for loop is about parsing the N*3 arguments, so each iteration of the loop checks 3 args at a time, so that we can give appropriate error messages if say the 2nd is missing.\n\nI guess I could rewrite the loop to make this clearer\n\nfor (int i \u003d 1; i \u003c argc; i+\u003d 3) {\n  RETURN_IF_ERROR(ValidateSampleValueArguments(argv + i, argc - i));\n}\n\nWDYT?",
+      "parentUuid": "2d7243ff_bcf02f68",
       "range": {
         "startLine": 162,
         "startChar": 0,
