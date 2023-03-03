@@ -39,6 +39,30 @@
       },
       "revId": "a91f0f88c7f10dc233cd08edc6e972ec388e86f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44b22f44_0f66ae4a",
+        "filename": "test/data/example_android_trace_30s.csv.sha256",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-03T10:16:38Z",
+      "side": 1,
+      "message": "I have this file flying around, so I decided to just submit it finally wherever.",
+      "parentUuid": "35cbecd5_bf3debcd",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 64
+      },
+      "revId": "a91f0f88c7f10dc233cd08edc6e972ec388e86f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
