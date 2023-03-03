@@ -20,6 +20,7 @@ import {LogExists, LogExistsKey} from '../common/logs';
 import {QueryResponse} from '../common/queries';
 import {addSelectionChangeObserver} from '../common/selection_observer';
 import {Selection} from '../common/state';
+import {EmptyEventSet, EventSet} from '../common/event_set';
 
 import {AggregationPanel} from './aggregation_panel';
 import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
@@ -40,6 +41,7 @@ import {PivotTable} from './pivot_table';
 import {QueryTable} from './query_table';
 import {SliceDetailsPanel} from './slice_details_panel';
 import {ThreadStateTab} from './thread_state_tab';
+import {CountTab} from './count_tab';
 
 const UP_ICON = 'keyboard_arrow_up';
 const DOWN_ICON = 'keyboard_arrow_down';
@@ -201,8 +203,13 @@ function userVisibleQueryName(id: string): string|null {
   return null;
 }
 
+function getSelectionEventSet(): EventSet {
+  return EmptyEventSet.get();
+}
+
 function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
   const currentSelectionTag = 'current_selection';
+  const countTag = 'count_tag';
   const bottomTabList = globals.bottomTabList;
   if (!bottomTabList) return;
   if (newSelection === undefined) {
@@ -229,6 +236,14 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
           },
         });
       }
+      bottomTabList.addTab({
+        kind: CountTab.kind,
+        tag: countTag,
+        config: {
+          events: getSelectionEventSet(),
+        },
+      });
+
       break;
     case 'THREAD_STATE':
       bottomTabList.addTab({
@@ -241,6 +256,7 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
       break;
     default:
       bottomTabList.closeTabByTag(currentSelectionTag);
+      bottomTabList.closeTabByTag(countTag);
   }
 }
 addSelectionChangeObserver(handleSelectionChange);

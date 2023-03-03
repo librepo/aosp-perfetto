@@ -18,6 +18,7 @@ import {assertExists} from '../base/logging';
 import {Engine} from '../common/engine';
 import {TrackState} from '../common/state';
 import {TrackData} from '../common/track_data';
+import {EmptyEventSet, EventSet} from '../common/event_set';
 
 import {checkerboard} from './checkerboard';
 import {globals} from './globals';
@@ -208,5 +209,9 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
   getSliceRect(_tStart: number, _tEnd: number, _depth: number): SliceRect
       |undefined {
     return undefined;
+  }
+
+  get events(): EventSet {
+    return EmptyEventSet.get();
   }
 }
