@@ -173,6 +173,12 @@ class Graphics(TestSuite):
         query=Path('android_jank_cuj_query_test.sql'),
         out=Path('android_jank_cuj_query.out'))
 
+  def test_android_blocking_calls_cuj(self):
+    return DiffTestBlueprint(
+        trace=Path('android_blocking_calls_cuj_metric.py'),
+        query=Metric('android_blocking_calls_cuj_metric'),
+        out=Path('android_blocking_calls_cuj_metric.out'))
+
   # Frame Timeline event trace tests
   def test_expected_frame_timeline_events(self):
     return DiffTestBlueprint(

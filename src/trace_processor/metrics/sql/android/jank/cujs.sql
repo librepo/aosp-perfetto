@@ -38,7 +38,7 @@ WITH cujs AS (
   JOIN process USING (upid)
   JOIN process_metadata USING (upid)
   WHERE
-    slice.name GLOB 'J<*>'
+    slice.name GLOB 'J<*>' OR slice.name GLOB 'L<*>'
     AND (
       process.name GLOB 'com.google.android*'
       OR process.name GLOB 'com.android.*')
