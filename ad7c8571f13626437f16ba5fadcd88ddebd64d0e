@@ -124,6 +124,24 @@
       "parentUuid": "995a6aac_7982334c",
       "revId": "ad7c8571f13626437f16ba5fadcd88ddebd64d0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe218810_5b9e720e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-03T11:15:15Z",
+      "side": 1,
+      "message": "I think a lot of these issues could be fixed by replacing `value || undefined` with `value ?? undefined` - the nullish coalescing operator, which only short circuits if value is nullish (null or undefined).\n\nI realise this doesn\u0027t completely solve the issue as it still needs to be done manually, but at least it is less error prone than `value || undefined` and tidier than `value \u003d\u003d null? undefined : value`.\n\nAlso, we could just use nullable types rather than optional types in our data model interfaces. While it\u0027s more concise to write `value?: number` vs `value: number|null`, as @primiano said I think it makes more sense semantically in the context of the SQL data for values to be null rather than undefined aka \"optional\".",
+      "parentUuid": "0e65dcaf_e1853a3e",
+      "revId": "ad7c8571f13626437f16ba5fadcd88ddebd64d0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
