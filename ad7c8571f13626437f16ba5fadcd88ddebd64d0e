@@ -142,6 +142,24 @@
       "parentUuid": "0e65dcaf_e1853a3e",
       "revId": "ad7c8571f13626437f16ba5fadcd88ddebd64d0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ab7399_fb48a231",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-03T21:28:17Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t know about `operator ??`, it indeed solves the problem here, thanks!\n(I probably should go and update the existing places which I copied the approach from to avoid this problem in the future)",
+      "parentUuid": "fe218810_5b9e720e",
+      "revId": "ad7c8571f13626437f16ba5fadcd88ddebd64d0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
