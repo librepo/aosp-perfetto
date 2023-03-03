@@ -108,10 +108,13 @@ ModuleResult AndroidProbesModule::TokenizePacket(
   protos::pbzero::TracePacket::Decoder decoder(packet->data(),
                                                packet->length());
 
-  // The energy descriptor packet does not have a timestamp so needs to be
-  // handled at the tokenization phase.
+  // The energy descriptor and packages list packets do not have a timestamp so
+  // need to be handled at the tokenization phase.
   if (field_id == TracePacket::kAndroidEnergyEstimationBreakdownFieldNumber) {
     return ParseEnergyDescriptor(decoder.android_energy_estimation_breakdown());
+  } else if (field_id == TracePacket::kPackagesListFieldNumber) {
+    parser_.ParseAndroidPackagesList(decoder.packages_list());
+    return ModuleResult::Handled();
   } else if (field_id == TracePacket::kEntityStateResidencyFieldNumber) {
     ParseEntityStateDescriptor(decoder.entity_state_residency());
     // Ignore so that we get a go at parsing any actual residency data that
@@ -215,9 +218,6 @@ void AndroidProbesModule::ParseTracePacketData(
       return;
     case TracePacket::kAndroidLogFieldNumber:
       parser_.ParseAndroidLogPacket(decoder.android_log());
-      return;
-    case TracePacket::kPackagesListFieldNumber:
-      parser_.ParseAndroidPackagesList(decoder.packages_list());
       return;
     case TracePacket::kAndroidGameInterventionListFieldNumber:
       parser_.ParseAndroidGameIntervention(
