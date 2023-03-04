@@ -26,6 +26,7 @@ import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
 import {cachedHsluvToHex} from '../../frontend/hsluv_cache';
 import {NewTrackArgs, SliceRect, Track} from '../../frontend/track';
+import {SqlEventSet, EventSet, c, v, eq} from '../../common/event_set';
 
 export const SLICE_TRACK_KIND = 'ChromeSliceTrack';
 const SLICE_HEIGHT = 18;
@@ -447,6 +448,11 @@ export class ChromeSliceTrack extends Track<Config, Data> {
       visible:
           !(tEnd <= visibleWindowTime.start || tStart >= visibleWindowTime.end),
     };
+  }
+
+  get events(): EventSet {
+    const proxy = this.engine.getProxy("ChromeSliceTrack");
+    return SqlEventSet.all(proxy, 'slice').filter(eq(v("track_id"), c(this.config.trackId)));
   }
 }
 

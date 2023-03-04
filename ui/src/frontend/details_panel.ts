@@ -15,13 +15,15 @@
 import * as m from 'mithril';
 
 import {Actions} from '../common/actions';
-import {isEmptyData} from '../common/aggregation_data';
+// import {isEmptyData} from '../common/aggregation_data';
 import {LogExists, LogExistsKey} from '../common/logs';
 import {QueryResponse} from '../common/queries';
 import {addSelectionChangeObserver} from '../common/selection_observer';
 import {Selection} from '../common/state';
+import {EmptyEventSet, EventSet, and, lt, v, c} from '../common/event_set';
+import {toNs} from '../common/time';
 
-import {AggregationPanel} from './aggregation_panel';
+//import {AggregationPanel} from './aggregation_panel';
 import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
 import {CounterDetailsPanel} from './counter_panel';
 import {CpuProfileDetailsPanel} from './cpu_profile_panel';
@@ -40,6 +42,8 @@ import {PivotTable} from './pivot_table';
 import {QueryTable} from './query_table';
 import {SliceDetailsPanel} from './slice_details_panel';
 import {ThreadStateTab} from './thread_state_tab';
+import {CountTab} from './count_tab';
+import {HACKY_TRACKS} from './track';
 
 const UP_ICON = 'keyboard_arrow_up';
 const DOWN_ICON = 'keyboard_arrow_down';
@@ -201,6 +205,52 @@ function userVisibleQueryName(id: string): string|null {
   return null;
 }
 
+function getSelectionEventSet(selection: Selection): EventSet {
+  console.log(HACKY_TRACKS);
+  if (selection.kind === 'AREA') {
+    console.log('selection', selection);
+    const areaId = selection.areaId;
+    const area = globals.state.areas[areaId];
+    let events: EventSet = EmptyEventSet.get();
+    if (area !== undefined) {
+      console.log('area', area);
+      for (const trackId of area.tracks) {
+        const track = HACKY_TRACKS.get(trackId);
+        if (track !== undefined) {
+          console.log(track.events);
+          events = events.union(track.events);
+        }
+      }
+      const start = toNs(area.startSec);
+      const end = toNs(area.endSec);
+      events = events.filter(and(
+        lt(c(start), v('ts')),
+        lt(v('ts'), c(end)),
+      ));
+    }
+    console.log('final events', events);
+    return events;
+  }
+  return EmptyEventSet.get();
+}
+
+function handleSelection(newSelection?: Selection, _?: Selection): void {
+  const countTag = 'count_tag';
+  const bottomTabList = globals.bottomTabList;
+  if (!bottomTabList) return;
+  if (newSelection === undefined) {
+    bottomTabList.closeTabByTag(countTag);
+  } else {
+    bottomTabList.addTab({
+      kind: CountTab.kind,
+      tag: countTag,
+      config: {
+        events: getSelectionEventSet(newSelection),
+      },
+    });
+  }
+}
+
 function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
   const currentSelectionTag = 'current_selection';
   const bottomTabList = globals.bottomTabList;
@@ -229,6 +279,8 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
           },
         });
       }
+
+
       break;
     case 'THREAD_STATE':
       bottomTabList.addTab({
@@ -243,7 +295,9 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
       bottomTabList.closeTabByTag(currentSelectionTag);
   }
 }
-addSelectionChangeObserver(handleSelectionChange);
+console.log(handleSelectionChange);
+//addSelectionChangeObserver(handleSelectionChange);
+addSelectionChangeObserver(handleSelection);
 
 export class DetailsPanel implements m.ClassComponent {
   private detailsHeight = getDetailsHeight();
@@ -376,15 +430,15 @@ export class DetailsPanel implements m.ClassComponent {
       });
     }
 
-    for (const [key, value] of globals.aggregateDataStore.entries()) {
-      if (!isEmptyData(value)) {
-        detailsPanels.push({
-          key: value.tabName,
-          name: value.tabName,
-          vnode: m(AggregationPanel, {kind: key, key, data: value}),
-        });
-      }
-    }
+    //for (const [key, value] of globals.aggregateDataStore.entries()) {
+    //  if (!isEmptyData(value)) {
+    //    detailsPanels.push({
+    //      key: value.tabName,
+    //      name: value.tabName,
+    //      vnode: m(AggregationPanel, {kind: key, key, data: value}),
+    //    });
+    //  }
+    //}
 
     // Add this after all aggregation panels, to make it appear after 'Slices'
     if (globals.selectedFlows.length > 0) {
