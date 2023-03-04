@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f24179ac_c38ff2be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2023-03-04T04:33:26Z",
+      "side": 1,
+      "message": "I think this makes sense for now, but let\u0027s not close the bug quite yet. Let\u0027s also see if we can bridge the test setup gap.",
+      "revId": "e92791620288194c837021970c31d6c234b1c428",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
