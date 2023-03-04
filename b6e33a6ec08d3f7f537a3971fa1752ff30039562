@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6d044c3_8c854d4e",
+        "filename": "src/trace_processor/metrics/sql/android/startup/hsc.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2023-03-04T04:27:57Z",
+      "side": 1,
+      "message": "I\u0027m having trouble visualizing how we\u0027re choosing the frame here -- in other cases we\u0027re counting frames (or renderframes), but can you explain what\u0027s going on here with the (frame_times.ts_end - (the 5th render frame))?",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 41
+      },
+      "revId": "b6e33a6ec08d3f7f537a3971fa1752ff30039562",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
