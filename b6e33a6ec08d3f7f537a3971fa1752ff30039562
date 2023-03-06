@@ -22,6 +22,30 @@
       },
       "revId": "b6e33a6ec08d3f7f537a3971fa1752ff30039562",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db414a3e_ce0d9780",
+        "filename": "src/trace_processor/metrics/sql/android/startup/hsc.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1935010
+      },
+      "writtenOn": "2023-03-06T18:18:55Z",
+      "side": 1,
+      "message": "sure, so for that section we are finding the closest choreographer frame that occurs either before or after the 5th frame that is rendered.  However, its not clear to me why just the Calendar query was originally setup with this logic.  Guessing its related to the rendering delay.  Let me see if changing that section of the query to be more consistent with the other queries alters the metric value at all.",
+      "parentUuid": "b6d044c3_8c854d4e",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 41
+      },
+      "revId": "b6e33a6ec08d3f7f537a3971fa1752ff30039562",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
