@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659b275f_5d4843ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-06T22:55:20Z",
+      "side": 1,
+      "message": "Aaa of course, the test fails because the generated proto will have the messages ordered the same way as they are returned from a std::unordered_map (face palm).\n\nSo we could do a couple things\n- make the test a bit more clever and do some sorting on the actual proto.\n- Generate the profiles in a more predictable way (order functions, locations and mappings by id). Although samples would still be in the order returned by sqlite, so I don\u0027t quite like this.\n- No test? 😄\n\nI think I\u0027ll go with the sorting to the actual proto. Thoughts?",
+      "revId": "4dcf9d5244069eaaa69e049c5c08e357020573c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
