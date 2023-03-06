@@ -16,6 +16,74 @@
       "message": "ptal, thanks!",
       "revId": "e0ae3e8783b7c764f48cbfe99d8253538e19a1aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "125990de_223a8031",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-06T10:25:15Z",
+      "side": 1,
+      "message": "Looks really nice, love the new compact layout!",
+      "revId": "e0ae3e8783b7c764f48cbfe99d8253538e19a1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9801980_71ea5b58",
+        "filename": "ui/src/assets/widgets/theme.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-06T10:25:15Z",
+      "side": 1,
+      "message": "IMHO this looks like the corners aren\u0027t rounded at all on my normal DPI monitor (looks better on my high DPI macbook screen).\n\nI reckon we should either turn rounding off completely, or leave it at maybe 2 or 3, and apply it consistently to all elements. WDYT?",
+      "revId": "e0ae3e8783b7c764f48cbfe99d8253538e19a1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2925e9ef_d7da5023",
+        "filename": "ui/src/frontend/metrics_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-06T10:25:15Z",
+      "side": 1,
+      "message": "Ooh, very happy to see `Button`s being used! 😊",
+      "revId": "e0ae3e8783b7c764f48cbfe99d8253538e19a1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "895be8a6_8b7f45a2",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-06T10:25:15Z",
+      "side": 1,
+      "message": "Just wondering if this could diversely affect any badly designed tracks which rely on this minimum height being what it is?",
+      "revId": "e0ae3e8783b7c764f48cbfe99d8253538e19a1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
