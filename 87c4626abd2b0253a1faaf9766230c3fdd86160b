@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a32d48a5_52b90ab5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-06T23:44:39Z",
+      "side": 1,
+      "message": "At this point that\u0027s a good question, tbh.\n\nI have one answer which is no longer true and one which might still be:\n\n- Initially, I was hoping to avoid having to parse pprof and I thought that emitting directly in the flamegraph format would be more simpler (this is probably no longer true, given that we are parsing pprof anyway. \n\n- Performance / memory might be better: doing this in C++ should be faster than doing this in JS?\n\nAlso, parsing pprof proto would require us exposing more proto bindings to JS.\n\nHowever, I agree that both options don\u0027t seem to be materially different to me right now.",
+      "parentUuid": "a1f46894_95bfae1b",
+      "revId": "87c4626abd2b0253a1faaf9766230c3fdd86160b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b04e960_5c34aa2e",
         "filename": "protos/perfetto/trace_processor/blob.proto",
         "patchSetId": 1
