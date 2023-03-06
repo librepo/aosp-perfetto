@@ -344,6 +344,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e882a8c7_598c852d",
+        "filename": "src/trace_processor/prelude/functions/pprof_functions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-06T17:35:06Z",
+      "side": 1,
+      "message": "Ack I agree that would be cleaner.",
+      "parentUuid": "2179a14b_ad52c499",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb3c46f3_e4ebfc43",
         "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
         "patchSetId": 4
@@ -426,6 +450,30 @@
       "side": 1,
       "message": "I created a new Built-in Functions page in the docs. Maybe we could move all function documentation there? WDYT?",
       "parentUuid": "2bcd29ce_25fa8b61",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee5a7af_f78bd54c",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-06T17:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "024334c4_63068dd5",
       "range": {
         "startLine": 30,
         "startChar": 0,
