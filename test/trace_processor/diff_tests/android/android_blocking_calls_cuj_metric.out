@@ -1,0 +1,447 @@
+android_blocking_calls_cuj_metric {
+  cuj {
+    id: 1
+    name: "TEST_LAUNCHER_LATENCY_EVENT"
+    process {
+      name: "com.google.android.apps.nexuslauncher"
+      uid: 10002
+    }
+    ts: 2000000
+    dur: 15000000
+    blocking_calls {
+      name: "monitor contention with <...>"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 2
+    name: "TEST_SYSUI_JANK_EVENT"
+    process {
+      name: "com.android.systemui"
+      uid: 10001
+    }
+    ts: 2000000
+    dur: 15000000
+    blocking_calls {
+      name: "monitor contention with <...>"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 3
+    name: "TEST_LAUNCHER_LATENCY_EVENT"
+    process {
+      name: "com.google.android.apps.nexuslauncher"
+      uid: 10002
+    }
+    ts: 32000000
+    dur: 15000000
+    blocking_calls {
+      name: "SuspendThreadByThreadId <...>"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 4
+    name: "TEST_SYSUI_JANK_EVENT"
+    process {
+      name: "com.android.systemui"
+      uid: 10001
+    }
+    ts: 32000000
+    dur: 15000000
+    blocking_calls {
+      name: "SuspendThreadByThreadId <...>"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 5
+    name: "TEST_LAUNCHER_LATENCY_EVENT"
+    process {
+      name: "com.google.android.apps.nexuslauncher"
+      uid: 10002
+    }
+    ts: 62000000
+    dur: 15000000
+    blocking_calls {
+      name: "LoadApkAssetsFd <...>"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 6
+    name: "TEST_SYSUI_JANK_EVENT"
+    process {
+      name: "com.android.systemui"
+      uid: 10001
+    }
+    ts: 62000000
+    dur: 15000000
+    blocking_calls {
+      name: "LoadApkAssetsFd <...>"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 7
+    name: "TEST_LAUNCHER_LATENCY_EVENT"
+    process {
+      name: "com.google.android.apps.nexuslauncher"
+      uid: 10002
+    }
+    ts: 92000000
+    dur: 15000000
+    blocking_calls {
+      name: "res/<...>.xml"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 8
+    name: "TEST_SYSUI_JANK_EVENT"
+    process {
+      name: "com.android.systemui"
+      uid: 10001
+    }
+    ts: 92000000
+    dur: 15000000
+    blocking_calls {
+      name: "res/<...>.xml"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 9
+    name: "TEST_LAUNCHER_LATENCY_EVENT"
+    process {
+      name: "com.google.android.apps.nexuslauncher"
+      uid: 10002
+    }
+    ts: 122000000
+    dur: 15000000
+    blocking_calls {
+      name: "binder transaction"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 10
+    name: "TEST_SYSUI_JANK_EVENT"
+    process {
+      name: "com.android.systemui"
+      uid: 10001
+    }
+    ts: 122000000
+    dur: 15000000
+    blocking_calls {
+      name: "binder transaction"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 11
+    name: "TEST_LAUNCHER_LATENCY_EVENT"
+    process {
+      name: "com.google.android.apps.nexuslauncher"
+      uid: 10002
+    }
+    ts: 152000000
+    dur: 15000000
+    blocking_calls {
+      name: "inflate"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 12
+    name: "TEST_SYSUI_JANK_EVENT"
+    process {
+      name: "com.android.systemui"
+      uid: 10001
+    }
+    ts: 152000000
+    dur: 15000000
+    blocking_calls {
+      name: "inflate"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 13
+    name: "TEST_LAUNCHER_LATENCY_EVENT"
+    process {
+      name: "com.google.android.apps.nexuslauncher"
+      uid: 10002
+    }
+    ts: 182000000
+    dur: 15000000
+    blocking_calls {
+      name: "Lock contention on <...>"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 14
+    name: "TEST_SYSUI_JANK_EVENT"
+    process {
+      name: "com.android.systemui"
+      uid: 10001
+    }
+    ts: 182000000
+    dur: 15000000
+    blocking_calls {
+      name: "Lock contention on <...>"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 15
+    name: "TEST_LAUNCHER_LATENCY_EVENT"
+    process {
+      name: "com.google.android.apps.nexuslauncher"
+      uid: 10002
+    }
+    ts: 212000000
+    dur: 15000000
+    blocking_calls {
+      name: "measure"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 16
+    name: "TEST_SYSUI_JANK_EVENT"
+    process {
+      name: "com.android.systemui"
+      uid: 10001
+    }
+    ts: 212000000
+    dur: 15000000
+    blocking_calls {
+      name: "measure"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 17
+    name: "TEST_LAUNCHER_LATENCY_EVENT"
+    process {
+      name: "com.google.android.apps.nexuslauncher"
+      uid: 10002
+    }
+    ts: 242000000
+    dur: 15000000
+    blocking_calls {
+      name: "layout"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 18
+    name: "TEST_SYSUI_JANK_EVENT"
+    process {
+      name: "com.android.systemui"
+      uid: 10001
+    }
+    ts: 242000000
+    dur: 15000000
+    blocking_calls {
+      name: "layout"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 19
+    name: "TEST_LAUNCHER_LATENCY_EVENT"
+    process {
+      name: "com.google.android.apps.nexuslauncher"
+      uid: 10002
+    }
+    ts: 272000000
+    dur: 15000000
+    blocking_calls {
+      name: "configChanged"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 20
+    name: "TEST_SYSUI_JANK_EVENT"
+    process {
+      name: "com.android.systemui"
+      uid: 10001
+    }
+    ts: 272000000
+    dur: 15000000
+    blocking_calls {
+      name: "configChanged"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 21
+    name: "TEST_LAUNCHER_LATENCY_EVENT"
+    process {
+      name: "com.google.android.apps.nexuslauncher"
+      uid: 10002
+    }
+    ts: 302000000
+    dur: 15000000
+    blocking_calls {
+      name: "Contending for pthread mutex"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 22
+    name: "TEST_SYSUI_JANK_EVENT"
+    process {
+      name: "com.android.systemui"
+      uid: 10001
+    }
+    ts: 302000000
+    dur: 15000000
+    blocking_calls {
+      name: "Contending for pthread mutex"
+      cnt: 4
+      total_dur_ms: 6
+    }
+  }
+  cuj {
+    id: 23
+    name: "TEST_LAUNCHER_LATENCY_EVENT"
+    process {
+      name: "com.google.android.apps.nexuslauncher"
+      uid: 10002
+    }
+    ts: 332000000
+    dur: 15000000
+  }
+  cuj {
+    id: 24
+    name: "TEST_SYSUI_JANK_EVENT"
+    process {
+      name: "com.android.systemui"
+      uid: 10001
+    }
+    ts: 332000000
+    dur: 15000000
+  }
+  cuj {
+    id: 25
+    name: "CUJ_WITH_MANY_BLOCKING_CALLS"
+    process {
+      name: "com.android.systemui"
+      uid: 10001
+    }
+    ts: 380000000
+    dur: 24000000
+    blocking_calls {
+      name: "Contending for pthread mutex"
+      cnt: 1
+      total_dur_ms: 2
+    }
+    blocking_calls {
+      name: "LoadApkAssetsFd <...>"
+      cnt: 1
+      total_dur_ms: 2
+    }
+    blocking_calls {
+      name: "Lock contention on <...>"
+      cnt: 1
+      total_dur_ms: 2
+    }
+    blocking_calls {
+      name: "SuspendThreadByThreadId <...>"
+      cnt: 1
+      total_dur_ms: 2
+    }
+    blocking_calls {
+      name: "binder transaction"
+      cnt: 1
+      total_dur_ms: 2
+    }
+    blocking_calls {
+      name: "configChanged"
+      cnt: 1
+      total_dur_ms: 2
+    }
+    blocking_calls {
+      name: "inflate"
+      cnt: 1
+      total_dur_ms: 2
+    }
+    blocking_calls {
+      name: "layout"
+      cnt: 1
+      total_dur_ms: 2
+    }
+    blocking_calls {
+      name: "measure"
+      cnt: 1
+      total_dur_ms: 2
+    }
+    blocking_calls {
+      name: "monitor contention with <...>"
+      cnt: 1
+      total_dur_ms: 2
+    }
+    blocking_calls {
+      name: "res/<...>.xml"
+      cnt: 1
+      total_dur_ms: 2
+    }
+  }
+  cuj {
+    id: 26
+    name: "OVERLAPPING_CUJ_1"
+    process {
+      name: "com.android.systemui"
+      uid: 10001
+    }
+    ts: 405000000
+    dur: 10000000
+    blocking_calls {
+      name: "monitor contention with <...>"
+      cnt: 1
+      total_dur_ms: 10
+    }
+  }
+  cuj {
+    id: 27
+    name: "OVERLAPPING_CUJ_2"
+    process {
+      name: "com.android.systemui"
+      uid: 10001
+    }
+    ts: 407000000
+    dur: 10000000
+    blocking_calls {
+      name: "monitor contention with <...>"
+      cnt: 1
+      total_dur_ms: 10
+    }
+  }
+}
