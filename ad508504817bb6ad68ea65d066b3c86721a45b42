@@ -627,6 +627,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0743acf6_9dd99c20",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-06T17:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b83db2d8_48f6359f",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 56
+      },
+      "revId": "ad508504817bb6ad68ea65d066b3c86721a45b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb7f0c53_4e75fffd",

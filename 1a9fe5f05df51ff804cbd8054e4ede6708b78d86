@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74c4d32_61068cde",
+        "filename": "protos/perfetto/trace_processor/blob.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-06T17:28:20Z",
+      "side": 1,
+      "message": "Actually this is not really needed and does not add much here. This will be more interesting for the TO_FLAMEGRAPH function, so lest move this discussion there.",
+      "parentUuid": "db23bc39_091bba66",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30d95057_5aa0f511",
@@ -378,6 +402,30 @@
       "writtenOn": "2023-03-02T11:43:13Z",
       "side": 1,
       "message": "Can we create a new prelude page in the docs and document all of these functions there? Will make these functions a *lot* more discoverable.\n\nAlso I wonder if these functions should live in the prelude at all of if we should have some way to have C++ functions also in the standard library. These functions are quite \"specific\" to profiling and the prelude is intended up for \"generic\" functions. Really could go either way.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "1a9fe5f05df51ff804cbd8054e4ede6708b78d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "024334c4_63068dd5",
+        "filename": "src/trace_processor/prelude/functions/stack_functions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-06T17:28:20Z",
+      "side": 1,
+      "message": "I created a new Built-in Functions page in the docs. Maybe we could move all function documentation there? WDYT?",
+      "parentUuid": "2bcd29ce_25fa8b61",
       "range": {
         "startLine": 30,
         "startChar": 0,
