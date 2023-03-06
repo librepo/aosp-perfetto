@@ -16,6 +16,24 @@
       "message": "Two quick questions:\n\n1. Could we retain a small left padding for the track names? Currently it looks a bit unpleasant to me due to the track name being too close to the border.\n\n2.Should we keep a small border-radius for the search box?",
       "revId": "8002ca666a69fe1a258f001a1ef595b80e71533c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72279550_0ad04666",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-06T18:40:03Z",
+      "side": 1,
+      "message": "1. Okay I will fix in a follow up \n2. The border radius is increased relative to the screenshots, did you mean more than that?",
+      "parentUuid": "4d80270c_700dabf9",
+      "revId": "8002ca666a69fe1a258f001a1ef595b80e71533c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
