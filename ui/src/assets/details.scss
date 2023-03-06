@@ -276,19 +276,6 @@
     table-layout: auto;
   }
 
-  button {
-    background-color: #262f3c;
-    color: #fff;
-    font-size: 0.875rem;
-    padding-left: 1rem;
-    padding-right: 1rem;
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
-    border-radius: 0.25rem;
-    margin-top: 12px;
-    margin-left: 10px;
-  }
-
   .slice-details-latency-panel {
     // This panel is set to relative to make this panel a positioned element
     // This is to allow the absolute text panels below to be positioned relative
