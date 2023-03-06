@@ -14,6 +14,7 @@
 
 import {Draft} from 'immer';
 
+import {SortDirection} from '../base/comparison_utils';
 import {assertExists, assertTrue} from '../base/logging';
 import {RecordConfig} from '../controller/record_config_types';
 import {globals} from '../frontend/globals';
@@ -49,7 +50,6 @@ import {
   ProfileType,
   RecordingTarget,
   SCROLLING_TRACK_GROUP,
-  SortDirection,
   State,
   Status,
   ThreadTrackSortKey,

@@ -14,7 +14,7 @@
 
 import * as m from 'mithril';
 
-import {SortDirection} from '../common/state';
+import {SortDirection} from '../base/comparison_utils';
 
 import {globals} from './globals';
 

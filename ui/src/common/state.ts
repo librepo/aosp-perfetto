@@ -18,6 +18,7 @@ import {
   PivotTree,
   TableColumn,
 } from '../frontend/pivot_table_types';
+import {ColumnType} from './query_result';
 
 /**
  * A plain js object, holding objects of type |Class| keyed by string id.
@@ -429,8 +430,6 @@ export interface PivotTableAreaState {
   tracks: string[];
 }
 
-export type SortDirection = 'DESC'|'ASC';
-
 export interface PivotTableState {
   // Currently selected area, if null, pivot table is not going to be visible.
   selectionArea?: PivotTableAreaState;
@@ -475,8 +474,27 @@ export interface LoadedConfigNamed {
 export type LoadedConfig =
     LoadedConfigNone|LoadedConfigAutomatic|LoadedConfigNamed;
 
+export interface Slice {
+  id: number;
+  trackId: number;
+  name: string;
+  category: string;
+  arguments: ColumnType[];
+}
+
+export interface SlicesSqlData {
+  slices: Slice[];
+  argumentNames: string[];
+}
+
+export interface FavoriteSlicesState {
+  sliceIds: number[];
+  argNames: string[];
+}
+
 export interface NonSerializableState {
   pivotTable: PivotTableState;
+  favoriteSlices: FavoriteSlicesState;
 }
 
 export interface LogFilteringCriteria {
