@@ -46,6 +46,30 @@
       },
       "revId": "b6e33a6ec08d3f7f537a3971fa1752ff30039562",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eafcf997_901e0f1e",
+        "filename": "src/trace_processor/metrics/sql/android/startup/hsc.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1935010
+      },
+      "writtenOn": "2023-03-06T20:18:19Z",
+      "side": 1,
+      "message": "Updated the query to bring more inline with the others.  There does not seem to be any significant differences between the two with regards to hsc.full_startup metric ~744ms returned for existing query and ~743ms returned for most recent change.",
+      "parentUuid": "db414a3e_ce0d9780",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 41
+      },
+      "revId": "b6e33a6ec08d3f7f537a3971fa1752ff30039562",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
