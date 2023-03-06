@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d35e198e_3c29c2c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2023-03-06T12:31:35Z",
+      "side": 1,
+      "message": "Have you tested this out in batch on testlab traces? Are we getting useful results?",
+      "revId": "bdf56fce04f2e5f5b133a03ee4fe2805e4ae78ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892598e0_6665cfeb",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2023-03-06T12:31:35Z",
+      "side": 1,
+      "message": "that\u0027s not true, we do log cancelled CUJs to the trace and should eventually follow jank and start logging some markers to allow us to discard that data as invalid",
+      "range": {
+        "startLine": 56,
+        "startChar": 29,
+        "endLine": 56,
+        "endChar": 56
+      },
+      "revId": "bdf56fce04f2e5f5b133a03ee4fe2805e4ae78ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eaaafcd_8f366639",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2023-03-06T12:31:35Z",
+      "side": 1,
+      "message": "select columns by name explicitly when doing UNIONs, otherwise columns will get all mixed up whenever the schema of tables inevitably gets out of sync",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "bdf56fce04f2e5f5b133a03ee4fe2805e4ae78ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5b06e41_e756fc12",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2023-03-06T12:31:35Z",
+      "side": 1,
+      "message": "consider joining with the cujs table by upid",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "bdf56fce04f2e5f5b133a03ee4fe2805e4ae78ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee3be47_89ad73d3",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2023-03-06T12:31:35Z",
+      "side": 1,
+      "message": "I feel like this will get out of sync with the cujs tables filters",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 46
+      },
+      "revId": "bdf56fce04f2e5f5b133a03ee4fe2805e4ae78ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "febc2be7_738ea356",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2023-03-06T12:31:35Z",
+      "side": 1,
+      "message": "it\u0027s hard to read the whole WHERE clause, please fix the whitespace formatting here",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "bdf56fce04f2e5f5b133a03ee4fe2805e4ae78ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e3e8e2_f3e74386",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2023-03-06T12:31:35Z",
+      "side": 1,
+      "message": "for jank cujs the CUJ marker does not mark the ts of start/end (which also differ for different threads) but instead shows you which vsyncs to take into account\n\nSee https://g3doc.corp.google.com/company/teams/pitot/jank_traces_overview.md#about-the-jinteraction-nameoptional-tag-markers-in-traces\n\nYou probably want one of the tables from cujs_boundaries.sql script which tries to compute the ts boundaries on different threads",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 29
+      },
+      "revId": "bdf56fce04f2e5f5b133a03ee4fe2805e4ae78ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6507ed71_2de9a063",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2023-03-06T12:31:35Z",
+      "side": 1,
+      "message": "list all columns to group by",
+      "range": {
+        "startLine": 152,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 27
+      },
+      "revId": "bdf56fce04f2e5f5b133a03ee4fe2805e4ae78ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b61c70_44013089",
+        "filename": "test/trace_processor/diff_tests/android/android_blocking_calls_cuj_metric.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2023-03-06T12:31:35Z",
+      "side": 1,
+      "message": "Avoid putting logic/loops/computations in test setup, it makes tests harder to follow. Arguably these tests will be inherently complex regardless of what we do as it\u0027s a lot of steps to setup a trace but maybe we can can we simplify this test by not generating so many CUJs and having 2-3 cujs with multiple blocking and non-blocking calls in them?\n\nRepeating cujs x slice name on main thread does not really give a lot of additional test coverage here anyway - something with 2 cujs and 3 slice names will give ~same test coverage\n\nSee go/unit-testing-practices#logic",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "bdf56fce04f2e5f5b133a03ee4fe2805e4ae78ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
