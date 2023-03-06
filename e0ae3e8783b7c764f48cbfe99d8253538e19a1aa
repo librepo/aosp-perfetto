@@ -72,6 +72,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e5fba761_0a503e08",
+        "filename": "ui/src/assets/widgets/theme.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-06T15:03:23Z",
+      "side": 1,
+      "message": "Amazing! I\u0027ve come around to 2px actually. Looks less fuzzy than 3 on my normal DPI monitor too.",
+      "parentUuid": "73ea9377_e4fe4f60",
+      "revId": "e0ae3e8783b7c764f48cbfe99d8253538e19a1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2925e9ef_d7da5023",
         "filename": "ui/src/frontend/metrics_page.ts",
         "patchSetId": 4
@@ -118,6 +136,24 @@
       "side": 1,
       "message": "it could do yes - I spot checked a couple of traces and I couldn\u0027t see anything wrong with any of the tracks.\nI think because the default for `getHeight()` is so much larger (`40px`) almost all tracks are taller than the minimum. thread_state is the only one I can think of that is so short",
       "parentUuid": "895be8a6_8b7f45a2",
+      "revId": "e0ae3e8783b7c764f48cbfe99d8253538e19a1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c388042_8af93825",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-06T15:03:23Z",
+      "side": 1,
+      "message": "Cool, makes sense.",
+      "parentUuid": "e7df1b63_202cae90",
       "revId": "e0ae3e8783b7c764f48cbfe99d8253538e19a1aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
