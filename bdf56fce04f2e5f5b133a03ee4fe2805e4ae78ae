@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16a94ee0_0ced9fd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-03-06T22:11:30Z",
+      "side": 1,
+      "message": "From batch trace processor results, it seems number of occurrences is pretty stable from one run to the other for almost all blocking calls: https://screenshot.googleplex.com/9sNSQQ5xR5R4Fns  it should be possible to add alerts on top of them.\n\nRegarding duration, there isn\u0027t that much stability for all calls (e.g. Lock contention varies really a lot https://screenshot.googleplex.com/6PQZPsiXjS6ybgv), but I didn\u0027t try with smaller cujs. I believe in those it might be much more stable.",
+      "parentUuid": "01f9f000_74f1df06",
+      "revId": "bdf56fce04f2e5f5b133a03ee4fe2805e4ae78ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "892598e0_6665cfeb",
