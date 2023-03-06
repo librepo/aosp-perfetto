@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee08b67_8f9e6c2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-06T13:01:06Z",
+      "side": 1,
+      "message": "Thanks!\n\nSorry I only realised I broke the query star in the next CL:\nhttps://android-review.git.corp.google.com/c/platform/external/perfetto/+/2470801?tab\u003dcomments\n\nfyi there is also this file that we should figure out what to do with:\nhttps://source.corp.google.com/android/external/perfetto/ui/src/frontend/icons.ts;l\u003d1?q\u003dicons\u0026sq\u003dpackage:android$%20f:external%2Fperfetto\nmaybe just delete? or put the contents in the icon widget file?",
+      "revId": "b6ec0e77039e22ae64330671b739544c06cdb0a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
