@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01f9f000_74f1df06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-03-06T17:07:58Z",
+      "side": 1,
+      "message": "I\u0027ve tested on some real device traces, for one specific CUJ I\u0027m interested in for now, and this provides a very useful indication of what\u0027s happening, enabling me to understand the problem without even looking at the trace.\n\nWhether we can add alerts on top of those data is still unclear, but very likely. There are past regressions (e.g. b/265666399) where the number of binder calls in a CUJ skyrocketed. I believe this will help us preventing this in the future.\n\nI\u0027ll try the batch trace processor soon!",
+      "parentUuid": "d35e198e_3c29c2c0",
+      "revId": "bdf56fce04f2e5f5b133a03ee4fe2805e4ae78ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "892598e0_6665cfeb",
         "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-06T12:31:35Z",
       "side": 1,
       "message": "that\u0027s not true, we do log cancelled CUJs to the trace and should eventually follow jank and start logging some markers to allow us to discard that data as invalid",
+      "range": {
+        "startLine": 56,
+        "startChar": 29,
+        "endLine": 56,
+        "endChar": 56
+      },
+      "revId": "bdf56fce04f2e5f5b133a03ee4fe2805e4ae78ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e98e69_3cb85ba8",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-03-06T17:07:58Z",
+      "side": 1,
+      "message": "It seems that when they are [cancelled](http://cs/android-internal/frameworks/base/core/java/com/android/internal/util/LatencyTracker.java;l\u003d548;rcl\u003dbfee9669d2ee92ac5c5b5934ed0a45f37810776f) in LatencyTracker, they [are output](http://cs/android-internal/frameworks/base/core/java/com/android/internal/util/LatencyTracker.java;l\u003d645;rcl\u003d28e9b3c6280058c89920962de8e15be419168e37) in the trace anyway, without the same mechanism for jank cuj for now, so technically there is no difference between a completed one and a cancelled one, right?\n\nRemoving anyway, as eventually this will become outdated when the follow same jank cuj conventions",
+      "parentUuid": "892598e0_6665cfeb",
       "range": {
         "startLine": 56,
         "startChar": 29,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39feced0_a4d644d8",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-03-06T17:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eaaafcd_8f366639",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "bdf56fce04f2e5f5b133a03ee4fe2805e4ae78ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5b06e41_e756fc12",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-03-06T12:31:35Z",
       "side": 1,
       "message": "consider joining with the cujs table by upid",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "bdf56fce04f2e5f5b133a03ee4fe2805e4ae78ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fee59bf_420234d0",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-03-06T17:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5b06e41_e756fc12",
       "range": {
         "startLine": 89,
         "startChar": 0,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b5aaa7f_01550adb",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-03-06T17:07:58Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "0ee3be47_89ad73d3",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 46
+      },
+      "revId": "bdf56fce04f2e5f5b133a03ee4fe2805e4ae78ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "febc2be7_738ea356",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-03-06T12:31:35Z",
       "side": 1,
       "message": "it\u0027s hard to read the whole WHERE clause, please fix the whitespace formatting here",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "bdf56fce04f2e5f5b133a03ee4fe2805e4ae78ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e28841d_f382a516",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-03-06T17:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "febc2be7_738ea356",
       "range": {
         "startLine": 93,
         "startChar": 0,
@@ -156,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5bf13f8_bc86b044",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-03-06T17:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5e3e8e2_f3e74386",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 29
+      },
+      "revId": "bdf56fce04f2e5f5b133a03ee4fe2805e4ae78ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6507ed71_2de9a063",
@@ -179,6 +341,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "790cf9fc_c5c6b7ad",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-03-06T17:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6507ed71_2de9a063",
+      "range": {
+        "startLine": 152,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 27
+      },
+      "revId": "bdf56fce04f2e5f5b133a03ee4fe2805e4ae78ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51b61c70_44013089",
@@ -192,6 +378,30 @@
       "writtenOn": "2023-03-06T12:31:35Z",
       "side": 1,
       "message": "Avoid putting logic/loops/computations in test setup, it makes tests harder to follow. Arguably these tests will be inherently complex regardless of what we do as it\u0027s a lot of steps to setup a trace but maybe we can can we simplify this test by not generating so many CUJs and having 2-3 cujs with multiple blocking and non-blocking calls in them?\n\nRepeating cujs x slice name on main thread does not really give a lot of additional test coverage here anyway - something with 2 cujs and 3 slice names will give ~same test coverage\n\nSee go/unit-testing-practices#logic",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "bdf56fce04f2e5f5b133a03ee4fe2805e4ae78ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3deab10_08486882",
+        "filename": "test/trace_processor/diff_tests/android/android_blocking_calls_cuj_metric.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-03-06T17:07:58Z",
+      "side": 1,
+      "message": "Removed a lot of logic. I still kept a small loop, because I think it makes the code much less verbose, and makes it easier to add blocking calls in the future without making many changes",
+      "parentUuid": "51b61c70_44013089",
       "range": {
         "startLine": 52,
         "startChar": 0,
