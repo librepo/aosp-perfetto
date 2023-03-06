@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07baa086_17a55fe9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-06T09:28:24Z",
+      "side": 1,
+      "message": "LGTM assuming we have a way to generate the hash mappings (let\u0027s discuss internally) 😊",
+      "revId": "308e5241c3f8d7233580af9432ca5add63144fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
