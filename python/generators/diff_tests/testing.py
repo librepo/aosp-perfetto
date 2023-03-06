@@ -16,7 +16,7 @@
 import inspect
 import os
 from dataclasses import dataclass
-from typing import List, Union
+from typing import List, Union, Callable
 from enum import Enum
 import re
 
@@ -54,6 +54,13 @@ class TextProto:
 
 
 @dataclass
+class BinaryProto:
+  message_type: str
+  post_processing: Union[Callable, None]
+  contents: str
+
+
+@dataclass
 class Systrace:
   contents: str
 
@@ -71,7 +78,7 @@ class DiffTestBlueprint:
 
   trace: Union[Path, DataPath, Json, Systrace, TextProto]
   query: Union[str, Path, DataPath, Metric]
-  out: Union[Path, DataPath, Json, Csv, TextProto]
+  out: Union[Path, DataPath, Json, Csv, TextProto, BinaryProto]
 
   def is_trace_file(self):
     return isinstance(self.trace, Path)
@@ -99,6 +106,9 @@ class DiffTestBlueprint:
 
   def is_out_texproto(self):
     return isinstance(self.out, TextProto)
+
+  def is_out_binaryproto(self):
+    return isinstance(self.out, BinaryProto)
 
   def is_out_csv(self):
     return isinstance(self.out, Csv)
