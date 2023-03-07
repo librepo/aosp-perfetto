@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1576c07a_026f7ef5",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1358176
+      },
+      "writtenOn": "2023-03-07T15:37:47Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it make more sense to grab \"ImageDecoder#decodeDrawable\" here so you capture all image loads, not just the local resource ones?",
+      "range": {
+        "startLine": 34,
+        "startChar": 44,
+        "endLine": 34,
+        "endChar": 45
+      },
+      "revId": "5500dd6c833a4c5ff85e0e53608845e97129ca8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9afdefdf_34b41e33",
         "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
         "patchSetId": 7
