@@ -16,6 +16,46 @@
       "message": "All PTAL",
       "revId": "297f032c0638f3777e4a485812ff5fa72a88368d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3dfb2b9_5d162182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-07T16:00:25Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "297f032c0638f3777e4a485812ff5fa72a88368d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de156600_411cc9e6",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-07T16:00:25Z",
+      "side": 1,
+      "message": "doesn\u0027t this need `\u003d None` to prevent failures where you don\u0027t want to specify this. Also please add a comment on this.",
+      "range": {
+        "startLine": 58,
+        "startChar": 19,
+        "endLine": 59,
+        "endChar": 40
+      },
+      "revId": "297f032c0638f3777e4a485812ff5fa72a88368d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
