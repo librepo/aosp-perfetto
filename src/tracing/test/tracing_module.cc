@@ -16,8 +16,10 @@
 
 #include "src/tracing/test/tracing_module.h"
 
-#include "protos/perfetto/trace/track_event/log_message.pbzero.h"
 #include "src/tracing/test/tracing_module_categories.h"
+
+#include "protos/perfetto/trace/track_event/log_message.pbzero.h"
+#include "src/tracing/test/api_test_support.h"
 
 #include <stdio.h>
 
@@ -64,6 +66,9 @@ void EmitEvent() {
 }  // namespace test_ns2
 
 void InitializeCategories() {
+  perfetto::test::DataSourceInternalForTest::ClearTlsState<TrackEvent>();
+  perfetto::test::DataSourceInternalForTest::ClearTlsState<
+      tracing_extra::TrackEvent>();
   TrackEvent::Register();
   tracing_extra::TrackEvent::Register();
 }

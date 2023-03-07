@@ -2471,7 +2471,7 @@ void TracingMuxerImpl::InitializeInstance(const TracingInitArgs& args) {
 }
 
 // static
-void TracingMuxerImpl::ResetForTesting() {
+void TracingMuxerImpl::ResetForTesting(std::function<void()> cleanup) {
   // Ideally we'd tear down the entire TracingMuxerImpl, but the lifetimes of
   // various objects make that a non-starter. In particular:
   //
@@ -2491,12 +2491,13 @@ void TracingMuxerImpl::ResetForTesting() {
   auto* muxer = reinterpret_cast<TracingMuxerImpl*>(instance_);
 
   base::WaitableEvent reset_done;
-  auto do_reset = [muxer, &reset_done] {
+  auto do_reset = [muxer, &reset_done, cleanup] {
+    muxer->DestroyStoppedTraceWritersForCurrentThread();
     // Unregister all data sources so they don't interfere with any future
     // tracing sessions.
     for (RegisteredDataSource& rds : muxer->data_sources_) {
       for (RegisteredProducerBackend& backend : muxer->producer_backends_) {
-        if (!backend.producer->service_)
+        if (!backend.producer->service_ || !backend.producer->connected_)
           continue;
         backend.producer->service_->UnregisterDataSource(rds.descriptor.name());
       }
@@ -2533,6 +2534,12 @@ void TracingMuxerImpl::ResetForTesting() {
 
     g_prev_instance = muxer;
     instance_ = TracingMuxerFake::Get();
+
+    // Call the user provided cleanup on the muxer thread.
+    if (cleanup) {
+      cleanup();
+    }
+
     reset_done.Notify();
   };
 
@@ -2541,8 +2548,13 @@ void TracingMuxerImpl::ResetForTesting() {
   if (muxer->task_runner_->RunsTasksOnCurrentThread()) {
     do_reset();
   } else {
+    muxer->DestroyStoppedTraceWritersForCurrentThread();
     muxer->task_runner_->PostTask(std::move(do_reset));
     reset_done.Wait();
+    // Call the user provided cleanup also on this thread.
+    if (cleanup) {
+      cleanup();
+    }
   }
 }
 
