@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9afdefdf_34b41e33",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-07T14:58:56Z",
+      "side": 1,
+      "message": "Can we move this function into the standard library (along with making the naming better + adding documentation) - this seems general purpose enough that it doesn\u0027t need to be here.",
+      "range": {
+        "startLine": 20,
+        "startChar": 50,
+        "endLine": 39,
+        "endChar": 3
+      },
+      "revId": "5500dd6c833a4c5ff85e0e53608845e97129ca8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f07e8074_54986dc6",
         "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
         "patchSetId": 7
@@ -43,6 +66,29 @@
         "startChar": 0,
         "endLine": 128,
         "endChar": 9
+      },
+      "revId": "5500dd6c833a4c5ff85e0e53608845e97129ca8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a205e374_1ea3683e",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-07T14:58:56Z",
+      "side": 1,
+      "message": "Not sure I understand the need to split into two files? I\u0027d prefer if this was merged into just a single file.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 60
       },
       "revId": "5500dd6c833a4c5ff85e0e53608845e97129ca8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
