@@ -18,6 +18,7 @@ import {Actions} from '../common/actions';
 import {globals} from './globals';
 import {createPage} from './pages';
 import {Button} from './widgets/button';
+import {Select} from './widgets/select';
 
 function getCurrSelectedMetric() {
   const {availableMetrics, selectedIndex} = globals.state.metrics;
@@ -55,7 +56,7 @@ class MetricPicker implements m.ClassComponent {
 
     return m('div', [
       'Select a metric:',
-      m('select',
+      m(Select,
         {
           selectedIndex: globals.state.metrics.selectedIndex,
           onchange: (e: InputEvent) => {

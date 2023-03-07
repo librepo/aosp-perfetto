@@ -16,9 +16,12 @@ import * as m from 'mithril';
 
 import {channelChanged, getNextChannel, setChannel} from '../common/channels';
 import {featureFlags, Flag, OverrideState} from '../common/feature_flags';
+import {Anchor} from './anchor';
 
 import {globals} from './globals';
 import {createPage} from './pages';
+import {Button} from './widgets/button';
+import {Select} from './widgets/select';
 
 const RELEASE_PROCESS_URL =
     'https://perfetto.dev/docs/visualization/perfetto-ui-release-process';
@@ -43,7 +46,7 @@ class SelectWidget implements m.ClassComponent<SelectWidgetAttrs> {
         '.flag-widget',
         m('label', attrs.label),
         m(
-            'select',
+            Select,
             {
               onchange: (e: InputEvent) => {
                 const value = (e.target as HTMLSelectElement).value;
@@ -112,11 +115,14 @@ export const FlagsPage = createPage({
               label: 'Release channel',
               description: [
                 'Which release channel of the UI to use. See ',
-                m('a',
-                  {
-                    href: RELEASE_PROCESS_URL,
-                  },
-                  'Release Process'),
+                m(
+                    Anchor,
+                    {
+                      href: RELEASE_PROCESS_URL,
+                      icon: 'open_in_new',
+                      text: 'Release Process',
+                    },
+                    ),
                 ' for more information.',
               ],
               options: [
@@ -127,15 +133,16 @@ export const FlagsPage = createPage({
               selected: getNextChannel(),
               onSelect: (id) => setChannel(id),
             }),
-            m('button',
-              {
-                onclick: () => {
-                  featureFlags.resetAll();
-                  globals.rafScheduler.scheduleFullRedraw();
+            m(
+                Button,
+                {
+                  onclick: () => {
+                    featureFlags.resetAll();
+                    globals.rafScheduler.scheduleFullRedraw();
+                  },
+                  label: 'Reset all below',
                 },
-              },
-              'Reset all below'),
-
+                ),
             featureFlags.allFlags().map((flag) => m(FlagWidget, {flag})),
             ));
   },
