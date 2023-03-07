@@ -18,29 +18,33 @@
   background: white;
   border: solid 1px gray;
   border-radius: $pf-border-radius;
-  padding: 8px;
   box-shadow: 2px 2px 16px rgba(0, 0, 0, 0.2);
   position: absolute;
   z-index: 10; // Hack to show popups over certain other elements
-}
 
-.pf-popup-arrow,
-.pf-popup-arrow::before {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background: inherit;
-  border: inherit;
-}
+  .pf-popup-arrow,
+  .pf-popup-arrow::before {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: inherit;
+    border: inherit;
+  }
 
-.pf-popup-arrow {
-  visibility: hidden;
-}
+  .pf-popup-arrow {
+    visibility: hidden;
+  }
 
-.pf-popup-arrow::before {
-  visibility: visible;
-  content: "";
-  transform: rotate(45deg);
+  .pf-popup-arrow::before {
+    visibility: visible;
+    content: "";
+    transform: rotate(45deg);
+  }
+
+  .pf-popup-content {
+    // Ensures all content is rendered above the arrow
+    position: relative;
+  }
 }
 
 .pf-popup[data-popper-placement^="top"] > .pf-popup-arrow {

@@ -23,7 +23,9 @@ import {Button} from './widgets/button';
 import {Checkbox} from './widgets/checkbox';
 import {EmptyState} from './widgets/empty_state';
 import {Icon} from './widgets/icon';
+import {Menu, MenuDivider, MenuItem} from './widgets/menu';
 import {Popup, PopupPosition} from './widgets/popup';
+import {PopupMenu2} from './widgets/popup_menu_2';
 import {Portal} from './widgets/portal';
 import {TextInput} from './widgets/text_input';
 
@@ -87,6 +89,7 @@ function ControlledPopup() {
                 m(Button, {label: `${popupOpen ? 'Close' : 'Open'} Popup`}),
             isOpen: popupOpen,
             onChange: (shouldOpen: boolean) => popupOpen = shouldOpen,
+            extraClasses: 'pf-padded-popup',
           },
           m(Button, {
             label: 'Close Popup',
@@ -204,16 +207,18 @@ class WidgetShowcase implements m.ClassComponent<WidgetShowcaseAttrs> {
       return m('option', {value: option}, option);
     });
     return m(
-        'select',
-        {
-          value: this.optValues[key],
-          onchange: (e: Event) => {
-            const el = e.target as HTMLSelectElement;
-            this.optValues[key] = el.value;
-            globals.rafScheduler.scheduleFullRedraw();
+        'label',
+        key,
+        m('select',
+          {
+            value: this.optValues[key],
+            onchange: (e: Event) => {
+              const el = e.target as HTMLSelectElement;
+              this.optValues[key] = el.value;
+              globals.rafScheduler.scheduleFullRedraw();
+            },
           },
-        },
-        optionElements);
+          optionElements));
   }
 }
 
@@ -308,6 +313,7 @@ export const WidgetsPage = createPage({
               Popup,
               {
                 trigger: m(Button, {label: 'Toggle Popup'}),
+                extraClasses: 'pf-padded-popup',
                 ...opts,
               },
               lorem(),
@@ -338,6 +344,40 @@ export const WidgetsPage = createPage({
         m(WidgetShowcase, {
           renderWidget: (opts) => m(Icon, {icon: 'star', ...opts}),
           initialOpts: {filled: false},
-        }));
+        }),
+        m('h2', 'Menu'),
+        m(WidgetShowcase, {
+          renderWidget: () => m(Menu, {
+            items: [
+              m(MenuItem, {label: 'New', icon: 'add'}),
+              m(MenuItem, {label: 'Open', icon: 'folder_open'}),
+              m(MenuItem, {label: 'Save', icon: 'save', disabled: true}),
+              m(MenuDivider),
+              m(MenuItem, {label: 'Delete', icon: 'delete'}),
+            ],
+          }),
+        }),
+        m('h2', 'PopupMenu2'),
+        m(WidgetShowcase, {
+          renderWidget: (opts) => m(PopupMenu2, {
+            trigger: m(Button, {label: 'File', icon: 'expand_more'}),
+            items: [
+              m(MenuItem, {label: 'New', icon: 'add'}),
+              m(MenuItem, {label: 'Open', icon: 'folder_open'}),
+              m(MenuItem, {label: 'Save', icon: 'save', disabled: true}),
+              m(MenuDivider),
+              m(MenuItem, {label: 'Delete', icon: 'delete'}),
+            ],
+            ...opts,
+          }),
+          initialOpts: {
+            closeOnItemClick: true,
+            popupPosition: new EnumOption(
+                PopupPosition.Bottom,
+                Object.values(PopupPosition),
+                ),
+          },
+        }),
+    );
   },
 });
