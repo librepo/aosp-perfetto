@@ -16,6 +16,24 @@
       "message": "Aaa of course, the test fails because the generated proto will have the messages ordered the same way as they are returned from a std::unordered_map (face palm).\n\nSo we could do a couple things\n- make the test a bit more clever and do some sorting on the actual proto.\n- Generate the profiles in a more predictable way (order functions, locations and mappings by id). Although samples would still be in the order returned by sqlite, so I don\u0027t quite like this.\n- No test? 😄\n\nI think I\u0027ll go with the sorting to the actual proto. Thoughts?",
       "revId": "4dcf9d5244069eaaa69e049c5c08e357020573c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a4f1aa3_80e071d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-07T15:07:05Z",
+      "side": 1,
+      "message": "Not sure I understand the problem. Although SQLite can give it to you in any order, when you do the concatenation into the proto, you can choose the order right? Isn\u0027t it a matter of keeping track of all the data until the final step and then sorting + creating the proto?",
+      "parentUuid": "659b275f_5d4843ce",
+      "revId": "4dcf9d5244069eaaa69e049c5c08e357020573c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
