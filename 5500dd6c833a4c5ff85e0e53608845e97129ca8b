@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6399f36_ada797e0",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-03-07T14:14:45Z",
+      "side": 1,
+      "message": "I agree. I\u0027ve added a list of items from our offline discussion to go/sysui-cuj-binder-metrics. Will look into them as follow ups of this cl!",
+      "parentUuid": "f07e8074_54986dc6",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 9
+      },
+      "revId": "5500dd6c833a4c5ff85e0e53608845e97129ca8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ec8d597_2ba579cb",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-07T13:31:25Z",
       "side": 1,
       "message": "looks like it shouldn\u0027t be in the output?",
+      "range": {
+        "startLine": 4,
+        "startChar": 11,
+        "endLine": 4,
+        "endChar": 28
+      },
+      "revId": "5500dd6c833a4c5ff85e0e53608845e97129ca8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b374ddc_56322cee",
+        "filename": "test/trace_processor/diff_tests/android/android_blocking_calls_on_jank_cuj_metric.out",
+        "patchSetId": 7
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-03-07T14:14:45Z",
+      "side": 1,
+      "message": "As discussed offline, the name is misleading here. The previous version of android_jank_cuj was only considering the last cuj in the trace, so this would have been ignored.\nThe script has been updated, but not the name of the cuj.\nWill fix this in a follow up cl also for android_jank_cuj",
+      "parentUuid": "9ec8d597_2ba579cb",
       "range": {
         "startLine": 4,
         "startChar": 11,
