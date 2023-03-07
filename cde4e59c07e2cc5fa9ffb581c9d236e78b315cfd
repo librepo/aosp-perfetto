@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "639c1433_6db9d64c",
+        "filename": "test/cts/heapprofd_java_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1052644
+      },
+      "writtenOn": "2023-03-07T12:32:41Z",
+      "side": 1,
+      "message": "I think this should also be guarded by the `SupportsOomHeapDump()` condition from line 150.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 41
+      },
+      "revId": "cde4e59c07e2cc5fa9ffb581c9d236e78b315cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
