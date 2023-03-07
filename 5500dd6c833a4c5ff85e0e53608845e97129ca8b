@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "710194d9_204dd987",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-07T18:25:38Z",
+      "side": 1,
+      "message": "aosp/2475365 should fix this.",
+      "parentUuid": "114d53aa_43f18bc7",
+      "range": {
+        "startLine": 20,
+        "startChar": 50,
+        "endLine": 39,
+        "endChar": 3
+      },
+      "revId": "5500dd6c833a4c5ff85e0e53608845e97129ca8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f07e8074_54986dc6",
         "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj.sql",
         "patchSetId": 7
