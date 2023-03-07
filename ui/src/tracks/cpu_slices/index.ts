@@ -31,6 +31,7 @@ import {
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
 import {NewTrackArgs, Track} from '../../frontend/track';
+import {SqlEventSet, EventSet, c, v, eq} from '../../common/event_set';
 
 export const CPU_SLICE_TRACK_KIND = 'CpuSliceTrack';
 
@@ -450,6 +451,12 @@ class CpuSliceTrack extends Track<Config, Data> {
         Actions.selectSlice({id, trackId: this.trackState.id}));
     return true;
   }
+
+  get events(): EventSet {
+    const proxy = this.engine.getProxy("CpuSliceTrack");
+    return SqlEventSet.all(proxy, 'sched').filter(eq(v("cpu"), c(this.config.cpu)));
+  }
+
 }
 
 function activate(ctx: PluginContext) {

@@ -34,6 +34,7 @@ import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
 import {PopupMenuButton, PopupMenuItem} from '../../frontend/popup_menu';
 import {NewTrackArgs, Track} from '../../frontend/track';
+import {SqlEventSet, EventSet, c, v, eq} from '../../common/event_set';
 
 export const COUNTER_TRACK_KIND = 'CounterTrack';
 
@@ -527,6 +528,12 @@ class CounterTrack extends Track<Config, Data> {
       }));
       return true;
     }
+  }
+
+  get events(): EventSet {
+    const proxy = this.engine.getProxy("CounterTrack");
+    const table = this.namespaceTable('counter');
+    return SqlEventSet.all(proxy, table).filter(eq(v("track_id"), c(this.config.trackId)));
   }
 }
 

@@ -98,12 +98,15 @@ export abstract class BottomTab<Config = {}> extends BottomTabBase<Config> {
       void;
   abstract viewTab(): void|m.Children;
 
+  onCreate(_: m.CVnodeDOM<BottomTabAdapterAttrs>) {}
+  onDestroy() {}
+
   createPanelVnode(): m.Vnode<any, any> {
     return m(BottomTabAdapter, {key: this.uuid, panel: this});
   }
 }
 
-interface BottomTabAdapterAttrs {
+export interface BottomTabAdapterAttrs {
   panel: BottomTab;
 }
 
@@ -112,6 +115,14 @@ class BottomTabAdapter extends Panel<BottomTabAdapterAttrs> {
       ctx: CanvasRenderingContext2D, size: PanelSize,
       vnode: PanelVNode<BottomTabAdapterAttrs>): void {
     vnode.attrs.panel.renderTabCanvas(ctx, size);
+  }
+
+  oncreate(vnode: m.CVnodeDOM<BottomTabAdapterAttrs>): void {
+    vnode.attrs.panel.onCreate(vnode);
+  }
+
+  onremove(vnode: m.CVnodeDOM<BottomTabAdapterAttrs>): void {
+    vnode.attrs.panel.onDestroy();
   }
 
   view(vnode: m.CVnode<BottomTabAdapterAttrs>): void|m.Children {
