@@ -16,6 +16,92 @@
       "message": "PTAL, thanks!",
       "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf90315d_86d7c00c",
+        "filename": "ui/src/frontend/widgets/menu.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-07T18:57:46Z",
+      "side": 1,
+      "message": "Should we pass onclick here as well?",
+      "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "057df4a3_57e793d9",
+        "filename": "ui/src/frontend/widgets/popup_menu_2.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-07T18:57:46Z",
+      "side": 1,
+      "message": "One thing that I like about the old popup menu is that it\u0027s more strongly typed — it makes it easier to use (autocomplete) and a bit clearer from the readability perspective.\n\nDo you think that there is an option for us to pass a list of MenuItemAttrs here?\n\nI do appreciate the flexibility of vnodes, but I\u0027m worried that using them loses pretty much all type safety and associated benefits and makes it much harder to reason about how the component is actually used here (e.g. figuring out in the future if changing CSS style is safe to do or not is going to be veeeeery hard).",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 29
+      },
+      "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb1e8d95_f26269c9",
+        "filename": "ui/src/frontend/widgets/popup_menu_2.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-07T18:57:46Z",
+      "side": 1,
+      "message": "Could we document those?\n\nIn particular I have the following questions:\n- What is the trigger?\n- What is the default value for closeOnItemClick?\n- Do we have use cases for closeOnItemClick\u003dfalse? How the user should close the popup then?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3be7fc8_abae04a5",
+        "filename": "ui/src/frontend/widgets/popup_menu_2.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-07T18:57:46Z",
+      "side": 1,
+      "message": "Could we just call it PopupMenu to avoid churn?",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
