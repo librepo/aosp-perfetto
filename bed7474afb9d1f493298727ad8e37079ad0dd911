@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df85942c_e18bd558",
+        "filename": "src/trace_processor/stdlib/android/android_slices.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-07T18:10:16Z",
+      "side": 1,
+      "message": "Can you provide an example of the slices which you are changing. Also can you include the slice names at [1] since you\u0027re herre (obviously changing the format to match the format you\u0027ve defined here).\n\n[1] https://source.corp.google.com/aosp-master/external/perfetto/python/perfetto/experimental/slice_breakdown/breakdown.py;l\u003d57?q\u003dcompute_breakdown_for_startup\u0026sq\u003dpackage:aosp-master",
+      "range": {
+        "startLine": 16,
+        "startChar": 40,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "revId": "bed7474afb9d1f493298727ad8e37079ad0dd911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
