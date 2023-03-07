@@ -17,6 +17,7 @@ import("../../../../gn/perfetto_sql.gni")
 perfetto_sql_source_set("android") {
   deps = [ "startup" ]
   sources = [
+    "android_slices.sql",
     "battery.sql",
     "binder.sql",
     "process_metadata.sql",
