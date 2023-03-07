@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fada95af_2d037a1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-07T00:14:43Z",
+      "side": 1,
+      "message": "Wrt proto bindings you would have to expose the flamegraph proto.\n\nWrt performance, I am not sure either. Both options involve parsing a proto to generate some other structure. Memory wise pprof probably takes more memory but only during the parsing. TBH I would rather go the UI route first and if performance becomes an issue consider an alternative.",
+      "parentUuid": "a32d48a5_52b90ab5",
+      "revId": "87c4626abd2b0253a1faaf9766230c3fdd86160b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b04e960_5c34aa2e",
         "filename": "protos/perfetto/trace_processor/blob.proto",
         "patchSetId": 1
