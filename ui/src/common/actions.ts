@@ -40,10 +40,11 @@ import {
   CallsiteInfo,
   EngineMode,
   FlamegraphStateViewingOption,
+  FtraceFilterPatch,
   LoadedConfig,
-  LogsPagination,
   NewEngineMode,
   OmniboxState,
+  Pagination,
   PivotTableResult,
   PrimaryTrackSortKey,
   ProfileType,
@@ -823,8 +824,31 @@ export const StateActions = {
     state.currentSelection = null;
   },
 
-  updateLogsPagination(state: StateDraft, args: LogsPagination): void {
+  updateLogsPagination(state: StateDraft, args: Pagination): void {
     state.logsPagination = args;
+  },
+
+  updateFtracePagination(state: StateDraft, args: Pagination): void {
+    state.ftracePagination = args;
+  },
+
+  updateFtraceFilter(state: StateDraft, patch: FtraceFilterPatch) {
+    const {excludedNames} = patch;
+    for (const [addRemove, name] of excludedNames) {
+      switch (addRemove) {
+        case 'add':
+          state.ftraceFilter.excludedNames.add(name);
+          break;
+        case 'remove':
+          state.ftraceFilter.excludedNames.delete(name);
+          break;
+          // We could get typescript to exhaustively check our switch case here,
+          // but I'm not sure how to do it without the compiler complaining
+          // about an unused variable! default:
+          //   const _never: never = addRemove;
+          // TODO(stevegolton): Tweak the warnings settings here.
+      }
+    }
   },
 
   startRecording(state: StateDraft, _: {}): void {
@@ -1006,8 +1030,8 @@ export const StateActions = {
     state.searchIndex = args.index;
   },
 
-  setHoveredLogsTimestamp(state: StateDraft, args: {ts: number}) {
-    state.hoveredLogsTimestamp = args.ts;
+  setHoverCursorTimestamp(state: StateDraft, args: {ts: number}) {
+    state.hoverCursorTimestamp = args.ts;
   },
 
   setHoveredNoteTimestamp(state: StateDraft, args: {ts: number}) {
