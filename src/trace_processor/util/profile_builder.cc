@@ -195,13 +195,10 @@ int64_t GProfileBuilder::Mapping::ComputeMainBinaryScore() const {
 }
 
 GProfileBuilder::GProfileBuilder(const TraceProcessorContext* context,
-                                 const std::vector<ValueType>& sample_types,
-                                 bool annotated)
+                                 const std::vector<ValueType>& sample_types)
     : context_(*context),
-      string_table_(&result_, &context->storage->string_pool()) {
-  if (annotated) {
-    annotations_.emplace(context);
-  }
+      string_table_(&result_, &context->storage->string_pool()),
+      annotations_(context) {
   WriteSampleTypes(sample_types);
 }
 
@@ -248,9 +245,14 @@ bool GProfileBuilder::AddSample(const Stack::Decoder& stack,
   ++next;
   if (!next) {
     Stack::Entry::Decoder entry(it->as_bytes());
-    if (entry.has_callsite_id()) {
+    if (entry.has_callsite_id() || entry.has_annotated_callsite_id()) {
+      bool annotated = entry.has_annotated_callsite_id();
+      uint32_t callsite_id = entry.has_callsite_id()
+                                 ? entry.callsite_id()
+                                 : entry.annotated_callsite_id();
       return AddSample(
-          GetLocationIdsForCallsite(CallsiteId(entry.callsite_id())), values);
+          GetLocationIdsForCallsite(CallsiteId(callsite_id), annotated),
+          values);
     }
   }
 
@@ -262,9 +264,13 @@ bool GProfileBuilder::AddSample(const Stack::Decoder& stack,
     if (entry.has_name()) {
       location_ids.Append(
           WriteFakeLocationIfNeeded(entry.name().ToStdString()));
-    } else if (entry.has_callsite_id()) {
+    } else if (entry.has_callsite_id() || entry.has_annotated_callsite_id()) {
+      bool annotated = entry.has_annotated_callsite_id();
+      uint32_t callsite_id = entry.has_callsite_id()
+                                 ? entry.callsite_id()
+                                 : entry.annotated_callsite_id();
       const protozero::PackedVarInt& ids =
-          GetLocationIdsForCallsite(CallsiteId(entry.callsite_id()));
+          GetLocationIdsForCallsite(CallsiteId(callsite_id), annotated);
       for (auto* p = ids.data(); p < ids.data() + ids.size();) {
         uint64_t location_id;
         p = protozero::proto_utils::ParseVarInt(p, ids.data() + ids.size(),
@@ -294,23 +300,16 @@ std::string GProfileBuilder::Build() {
   return result_.SerializeAsString();
 }
 
-CallsiteAnnotation GProfileBuilder::GetAnnotation(
-    const tables::StackProfileCallsiteTable::ConstRowReference& callsite) {
-  if (!annotations_) {
-    return CallsiteAnnotation::kNone;
-  }
-
-  return annotations_->GetAnnotation(callsite);
-}
-
 const protozero::PackedVarInt& GProfileBuilder::GetLocationIdsForCallsite(
-    const CallsiteId& callsite_id) {
-  auto it = cached_location_ids_.find(callsite_id);
+    const CallsiteId& callsite_id,
+    bool annotated) {
+  auto it = cached_location_ids_.find({callsite_id, annotated});
   if (it != cached_location_ids_.end()) {
     return it->second;
   }
 
-  protozero::PackedVarInt& location_ids = cached_location_ids_[callsite_id];
+  protozero::PackedVarInt& location_ids =
+      cached_location_ids_[{callsite_id, annotated}];
 
   const auto& cs_table = context_.storage->stack_profile_callsite_table();
 
@@ -320,12 +319,17 @@ const protozero::PackedVarInt& GProfileBuilder::GetLocationIdsForCallsite(
     return location_ids;
   }
 
-  location_ids.Append(WriteLocationIfNeeded(*start_ref));
+  location_ids.Append(WriteLocationIfNeeded(
+      start_ref->frame_id(), annotated ? annotations_.GetAnnotation(*start_ref)
+                                       : CallsiteAnnotation::kNone));
 
   base::Optional<CallsiteId> parent_id = start_ref->parent_id();
   while (parent_id) {
     auto parent_ref = cs_table.FindById(*parent_id);
-    location_ids.Append(WriteLocationIfNeeded(*parent_ref));
+    location_ids.Append(WriteLocationIfNeeded(
+        parent_ref->frame_id(), annotated
+                                    ? annotations_.GetAnnotation(*parent_ref)
+                                    : CallsiteAnnotation::kNone));
     parent_id = parent_ref->parent_id();
   }
 
