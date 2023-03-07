@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb67485_9875bb92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-07T18:12:50Z",
+      "side": 1,
+      "message": "PTAL, a very simple select widget, little more than a wrapper to add the right CSS.",
+      "revId": "2ab0a50402e68d0a80dcf707c52c06ed432410c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
