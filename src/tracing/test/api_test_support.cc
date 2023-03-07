@@ -206,5 +206,12 @@ void TracingMuxerImplInternalsForTest::ClearIncrementalState() {
   }
 }
 
+// static
+void TracingMuxerImplInternalsForTest::DoOnReset(std::function<void()> f) {
+  auto* muxer =
+      reinterpret_cast<TracingMuxerImpl*>(TracingMuxerImpl::instance_);
+  muxer->DoOnReset(f);
+}
+
 }  // namespace test
 }  // namespace perfetto
