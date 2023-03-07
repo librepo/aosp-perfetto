@@ -34,6 +34,24 @@
       "parentUuid": "659b275f_5d4843ce",
       "revId": "4dcf9d5244069eaaa69e049c5c08e357020573c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b5ccd6_32541825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-07T15:58:40Z",
+      "side": 1,
+      "message": "Sorry I forgot to update this comment. I did sort the actual output in the test for this to work. I did not want to incur the extra cost of doing the sorting in the PROFILE function.",
+      "parentUuid": "1a4f1aa3_80e071d4",
+      "revId": "4dcf9d5244069eaaa69e049c5c08e357020573c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
