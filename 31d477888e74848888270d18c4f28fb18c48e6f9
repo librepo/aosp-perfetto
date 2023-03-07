@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55bb11f5_93434dfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-07T06:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb1fa792_efa8b8d6",
+      "revId": "31d477888e74848888270d18c4f28fb18c48e6f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ed9a993_bb9a0b0f",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-06T19:23:07Z",
       "side": 1,
       "message": "Should this be on the pf-search-box class?",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 12
+      },
+      "revId": "31d477888e74848888270d18c4f28fb18c48e6f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3955e0d0_d8bbe9e4",
+        "filename": "ui/src/frontend/widgets/multiselect.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-07T06:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ed9a993_bb9a0b0f",
       "range": {
         "startLine": 186,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e679474a_8813f63f",
+        "filename": "ui/src/frontend/widgets/multiselect.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-07T06:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b40c1cdf_8acecbb6",
+      "range": {
+        "startLine": 220,
+        "startChar": 69,
+        "endLine": 220,
+        "endChar": 78
+      },
+      "revId": "31d477888e74848888270d18c4f28fb18c48e6f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89718aee_87954ccd",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-03-06T19:23:07Z",
       "side": 1,
       "message": "nit: can this go with the input below `input.pf-text-input`? I try to put the dynamic classes there if possible. No worries if not",
+      "range": {
+        "startLine": 31,
+        "startChar": 31,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "revId": "31d477888e74848888270d18c4f28fb18c48e6f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f8dcfd4_bb0240c5",
+        "filename": "ui/src/frontend/widgets/text_input.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-07T06:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89718aee_87954ccd",
       "range": {
         "startLine": 31,
         "startChar": 31,
@@ -123,6 +213,30 @@
       "writtenOn": "2023-03-06T19:23:07Z",
       "side": 1,
       "message": "nit: can this go in https://source.corp.google.com/android/external/perfetto/ui/src/frontend/icons.ts;l\u003d1?q\u003dicons\u0026sq\u003dpackage:android$%20f:external%2Fperfetto\nThen it\u0027s easier to update all the icons at once (as I discovered yesterday XD)",
+      "range": {
+        "startLine": 357,
+        "startChar": 26,
+        "endLine": 357,
+        "endChar": 43
+      },
+      "revId": "31d477888e74848888270d18c4f28fb18c48e6f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a244527_c32f7882",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-07T06:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf595036_06f22a0a",
       "range": {
         "startLine": 357,
         "startChar": 26,
