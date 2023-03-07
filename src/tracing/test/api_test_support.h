@@ -28,6 +28,8 @@
 
 #include <stdint.h>
 
+#include <string>
+
 #include "perfetto/tracing.h"
 
 namespace perfetto {
@@ -79,6 +81,18 @@ class TracingMuxerImplInternalsForTest {
  public:
   static bool DoesSystemBackendHaveSMB();
   static void ClearIncrementalState();
+};
+
+class DataSourceInternalForTest {
+ public:
+  template <typename DerivedDataSource>
+  static void ClearTlsState() {
+    internal::DataSourceThreadLocalState*& tls_state =
+        DerivedDataSource::tls_state_;
+    if (tls_state) {
+      tls_state = nullptr;
+    }
+  }
 };
 
 }  // namespace test

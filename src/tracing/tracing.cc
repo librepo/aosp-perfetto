@@ -78,12 +78,12 @@ void Tracing::Shutdown() {
 }
 
 // static
-void Tracing::ResetForTesting() {
+void Tracing::ResetForTesting(std::function<void()> cleanup) {
   std::unique_lock<std::mutex> lock(InitializedMutex());
   if (!g_was_initialized)
     return;
   base::SetLogMessageCallback(nullptr);
-  internal::TracingMuxerImpl::ResetForTesting();
+  internal::TracingMuxerImpl::ResetForTesting(cleanup);
   internal::TrackRegistry::ResetForTesting();
   g_was_initialized = false;
 }
