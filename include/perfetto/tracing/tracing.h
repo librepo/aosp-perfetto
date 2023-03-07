@@ -240,8 +240,9 @@ class PERFETTO_EXPORT_COMPONENT Tracing {
 
   // Uninitialize Perfetto. Only exposed for testing scenarios where it can be
   // guaranteed that no tracing sessions or other operations are happening when
-  // this call is made.
-  static void ResetForTesting();
+  // this call is made. If `cleanup` is not empty, calls it on the current and
+  // the tracing thread.
+  static void ResetForTesting(std::function<void()> cleanup = {});
 
   // Start a new startup tracing session in the current process. Startup tracing
   // can be used in anticipation of a session that will be started by the

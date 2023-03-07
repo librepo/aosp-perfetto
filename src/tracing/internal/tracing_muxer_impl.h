@@ -23,6 +23,7 @@
 #include <array>
 #include <atomic>
 #include <bitset>
+#include <functional>
 #include <list>
 #include <map>
 #include <memory>
@@ -112,7 +113,11 @@ class TracingMuxerImpl : public TracingMuxer {
   };
 
   static void InitializeInstance(const TracingInitArgs&);
-  static void ResetForTesting();
+  // Uninitialize Perfetto. Only exposed for testing scenarios where it can be
+  // guaranteed that no tracing sessions or other operations are happening when
+  // this call is made. If `cleanup` is not empty, calls it on the current and
+  // the muxer thread.
+  static void ResetForTesting(std::function<void()> cleanup);
   static void Shutdown();
 
   // TracingMuxer implementation.
