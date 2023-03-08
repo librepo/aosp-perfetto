@@ -746,12 +746,12 @@ export class TraceController extends Controller<States> {
     this.updateStatus('Creating annotation counter table');
     await engine.query(`
       CREATE TABLE annotation_counter(
-        id BIGINT,
+        id INTEGER PRIMARY KEY,
         track_id INT,
         ts BIGINT,
         value DOUBLE,
-        PRIMARY KEY (track_id, ts)
-      ) WITHOUT ROWID;
+        UNIQUE (track_id, ts)
+      );
     `);
     this.updateStatus('Creating annotation slice table');
     await engine.query(`
@@ -870,9 +870,8 @@ export class TraceController extends Controller<States> {
             WHERE track_type = 'counter'
           `);
           await engine.query(`
-            INSERT INTO annotation_counter(id, track_id, ts, value)
+            INSERT INTO annotation_counter(track_id, ts, value)
             SELECT
-              -1 as id,
               t.id AS track_id,
               ts,
               value
