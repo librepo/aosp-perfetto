@@ -613,3 +613,23 @@
     }
   }
 }
+
+.event-set-tab {
+  user-select: text;
+}
+
+.count-tab {
+  margin: 3rem;
+  font-size: 3rem;
+  font: 'Roboto Mono';
+}
+
+.list-tab-header {
+  margin: 2rem;
+}
+
+.list-tab-cell {
+  margin-right: 1rem;
+  min-width: 200px;
+  display: inline-block;
+}

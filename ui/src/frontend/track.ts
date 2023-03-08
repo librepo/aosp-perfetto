@@ -18,10 +18,12 @@ import {assertExists} from '../base/logging';
 import {Engine} from '../common/engine';
 import {TrackState} from '../common/state';
 import {TrackData} from '../common/track_data';
+import {EmptyEventSet, EventSet} from '../common/event_set';
 
 import {checkerboard} from './checkerboard';
 import {globals} from './globals';
 import {TrackButtonAttrs} from './track_panel';
+import {namespaceTable} from '../controller/track_controller';
 
 // Args passed to the track constructors when creating a new track.
 export interface NewTrackArgs {
@@ -50,6 +52,8 @@ export interface SliceRect {
   visible: boolean;
 }
 
+export const HACKY_TRACKS: Map<string, Track> = new Map();
+
 // The abstract class that needs to be implemented by all tracks.
 export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
   // The UI-generated track ID (not to be confused with the SQL track.id).
@@ -69,11 +73,14 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
     this.trackId = args.trackId;
     this.engine = args.engine;
     this.lastTrackState = assertExists(globals.state.tracks[this.trackId]);
+    HACKY_TRACKS.set(this.trackId, this);
   }
 
   // Last call the track will receive. Called just before the last reference to
   // this object is removed.
-  onDestroy() {}
+  onDestroy() {
+    HACKY_TRACKS.delete(this.trackId);
+  }
 
   protected abstract renderCanvas(ctx: CanvasRenderingContext2D): void;
 
@@ -208,5 +215,13 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
   getSliceRect(_tStart: number, _tEnd: number, _depth: number): SliceRect
       |undefined {
     return undefined;
+  }
+
+  namespaceTable(tableName: string): string {
+    return namespaceTable(this.config, tableName);
+  }
+
+  get events(): EventSet {
+    return EmptyEventSet.get();
   }
 }

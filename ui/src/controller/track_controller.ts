@@ -28,6 +28,18 @@ interface TrackConfig {}
 
 type TrackConfigWithNamespace = TrackConfig&{namespace: string};
 
+function configHasNamespace(config: TrackConfig): config is TrackConfigWithNamespace {
+  return 'namespace' in config;
+}
+
+export function namespaceTable(config: TrackConfig, tableName: string): string {
+  if (configHasNamespace(config)) {
+    return config.namespace + '_' + tableName;
+  } else {
+    return tableName;
+  }
+}
+
 // Allow to override via devtools for testing (note, needs to be done in the
 // controller-thread).
 (self as {} as {quantPx: number}).quantPx = 1;
@@ -80,16 +92,8 @@ export abstract class TrackController<
     return this.trackState.config as Config;
   }
 
-  configHasNamespace(config: TrackConfig): config is TrackConfigWithNamespace {
-    return 'namespace' in config;
-  }
-
   namespaceTable(tableName: string): string {
-    if (this.configHasNamespace(this.config)) {
-      return this.config.namespace + '_' + tableName;
-    } else {
-      return tableName;
-    }
+    return namespaceTable(this.config, tableName);
   }
 
   publish(data: Data): void {

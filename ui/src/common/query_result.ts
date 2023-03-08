@@ -91,6 +91,7 @@ export interface Row {
 export interface RowIteratorBase {
   valid(): boolean;
   next(): void;
+  clone(): Row;
 
   // Reflection support for cases where the column names are not known upfront
   // (e.g. the query result table for user-provided SQL queries).
@@ -608,7 +609,6 @@ class RowIteratorImpl implements RowIteratorBase {
     return this.isValid;
   }
 
-
   get(columnName: string): ColumnType {
     const res = this.rowData[columnName];
     if (res === undefined) {
@@ -617,6 +617,14 @@ class RowIteratorImpl implements RowIteratorBase {
           `Actual columns: [${this.columnNames.join(',')}]`);
     }
     return res;
+  }
+
+  clone(): Row {
+    const row: Row = {};
+    for (const name of this.columnNames) {
+      row[name] = this.rowData[name];
+    }
+    return row;
   }
 
   // Moves the cursor next by one row and updates |isValid|.
@@ -774,6 +782,7 @@ class RowIteratorImplWithRowData implements RowIteratorBase {
 
   next: () => void;
   valid: () => boolean;
+  clone: () => Row;
   get: (columnName: string) => ColumnType;
 
   constructor(querySpec: Row, res: QueryResultImpl) {
@@ -782,6 +791,7 @@ class RowIteratorImplWithRowData implements RowIteratorBase {
     this._impl = new RowIteratorImpl(querySpec, thisAsRow, res);
     this.next = this._impl.next.bind(this._impl);
     this.valid = this._impl.valid.bind(this._impl);
+    this.clone = this._impl.clone.bind(this._impl);
     this.get = this._impl.get.bind(this._impl);
   }
 }

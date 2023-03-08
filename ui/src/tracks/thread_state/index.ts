@@ -26,7 +26,7 @@ import {TrackController} from '../../controller/track_controller';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
 import {NewTrackArgs, Track} from '../../frontend/track';
-
+import {SqlEventSet, EventSet, c, v, eq} from '../../common/event_set';
 
 export const THREAD_STATE_TRACK_KIND = 'ThreadStateTrack';
 
@@ -287,6 +287,12 @@ class ThreadStateTrack extends Track<Config, Data> {
     globals.makeSelection(
         Actions.selectThreadState({id, trackId: this.trackState.id}));
     return true;
+  }
+
+  get events(): EventSet {
+    const proxy = this.engine.getProxy("ThreadStateTrack");
+    const table = this.namespaceTable('thread_state');
+    return SqlEventSet.all(proxy, table).filter(eq(v("utid"), c(this.config.utid)));
   }
 }
 

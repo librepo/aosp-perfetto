@@ -104,12 +104,11 @@ order by total_self_size desc
 limit 100;`;
 
 const SQL_STATS = `
-with first as (select started as ts from sqlstats limit 1)
 select
     round((max(ended - started, 0))/1e6) as runtime_ms,
-    round((started - first.ts)/1e6) as t_start_ms,
+    round((started - (select started as ts from sqlstats limit 1))/1e6) as t_start_ms,
     query
-from sqlstats, first
+from sqlstats
 order by started desc`;
 
 const GITILES_URL =
