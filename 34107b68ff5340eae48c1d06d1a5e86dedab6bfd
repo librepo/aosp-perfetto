@@ -39,6 +39,30 @@
       },
       "revId": "34107b68ff5340eae48c1d06d1a5e86dedab6bfd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4dd99f8_fafc8396",
+        "filename": "src/trace_processor/prelude/functions/pprof_functions.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-08T19:55:15Z",
+      "side": 1,
+      "message": "Even c++ 17 can\u0027t call private constructors 😊",
+      "parentUuid": "ca67110b_ee4f3b26",
+      "range": {
+        "startLine": 77,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 78
+      },
+      "revId": "34107b68ff5340eae48c1d06d1a5e86dedab6bfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
