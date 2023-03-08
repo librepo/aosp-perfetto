@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "356cd920_3c6e61b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-08T21:28:09Z",
+      "side": 1,
+      "message": "ptal, I\u0027ve extracted the core interfaces from the prototype so we can think about any changes that might need to be made.\n\nThe main things missing from the interfaces are:\n1. Making Event/EventSet strongly typed (as we do currently with iter/Row)\n2. The `pivot()` method because I\u0027m not fully sure how it should look yet.\n3. A few more methods that might be useful (set difference/iter()/etc)\n\n2. \u0026 3. I would propose to do later since I think this is enough to be useful and prove out the design. 1. I can do in this CL or a later as people desire.\n\nAll the context (talk, CL, demo, slides, etc) is linked from: go/perfetto-ui-eventset-design.\n\nThanks!",
+      "revId": "7b49a1cce5ba8adef956124b64f060462146f97c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
