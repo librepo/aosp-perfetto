@@ -16,6 +16,167 @@
       "message": "Friendly ping on this 😊",
       "revId": "64b5b334ffb77067849d50484ad951e36943f01a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4d0d373_ef7297eb",
+        "filename": "include/perfetto/ext/base/threading/poll.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-08T18:19:06Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it make sense for this to also handle the IsDone case (and store into var the real value)?\n\nIf I have to write an if branch anyway, I might as well handle the IsPending case\n\n```\nif (res.IsDone() || res.IsPending()) {\n  return res;\n}\n```\n\nI see that in the ConcatStreamImpl we need to do something different for the IsDone case, but I would handle that without a macro.",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 0
+      },
+      "revId": "64b5b334ffb77067849d50484ad951e36943f01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d4d38a_c0ba3a07",
+        "filename": "include/perfetto/ext/base/threading/poll.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-08T18:19:06Z",
+      "side": 1,
+      "message": "Nit: indentation?",
+      "range": {
+        "startLine": 239,
+        "startChar": 2,
+        "endLine": 239,
+        "endChar": 8
+      },
+      "revId": "64b5b334ffb77067849d50484ad951e36943f01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a5c6b2_c16ba834",
+        "filename": "include/perfetto/ext/base/threading/stream.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-08T18:19:06Z",
+      "side": 1,
+      "message": "As discussed offline, I find this interface is kind of confusing.\n\nI would expect `Map` to accept a Function that takes a T and just returns a U. I believe that what\u0027s happening in Rust.\n\n* Can we make this Map like the Rust one? And maybe combine it with something else if we need to?\n* If the only use case of this is writing to channels, can we offer a more specialized primitive for that?\n* Lastly, if you want to keep this as it is, can we rename it?",
+      "range": {
+        "startLine": 64,
+        "startChar": 36,
+        "endLine": 64,
+        "endChar": 39
+      },
+      "revId": "64b5b334ffb77067849d50484ad951e36943f01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db8e6262_5c01f98c",
+        "filename": "include/perfetto/ext/base/threading/stream.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-08T18:19:06Z",
+      "side": 1,
+      "message": "nit: we\u0027re already in base",
+      "range": {
+        "startLine": 100,
+        "startChar": 21,
+        "endLine": 100,
+        "endChar": 27
+      },
+      "revId": "64b5b334ffb77067849d50484ad951e36943f01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d352c28c_a10b4f1e",
+        "filename": "include/perfetto/ext/base/threading/stream.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-08T18:19:06Z",
+      "side": 1,
+      "message": "Stream",
+      "range": {
+        "startLine": 149,
+        "startChar": 16,
+        "endLine": 149,
+        "endChar": 21
+      },
+      "revId": "64b5b334ffb77067849d50484ad951e36943f01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d90bbb18_db6cc54d",
+        "filename": "include/perfetto/ext/base/threading/stream_combinators.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-08T18:19:06Z",
+      "side": 1,
+      "message": "Given that we have to specialize this for so many T and U, we\u0027re going to have to instantiate a lot of of these interfaces.\n\nCan we use a Trait instead instead? We already do some erasure at the StreamPollable\u003cT\u003e level\n\nI don\u0027t feel strongly about this, I was just wondering if you thought about this",
+      "range": {
+        "startLine": 241,
+        "startChar": 6,
+        "endLine": 241,
+        "endChar": 17
+      },
+      "revId": "64b5b334ffb77067849d50484ad951e36943f01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14b4b45f_8e106c72",
+        "filename": "src/base/threading/stream_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-08T18:19:06Z",
+      "side": 1,
+      "message": "ASSERT_THAT(..., ElementsAre(1024, 2048));",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 52
+      },
+      "revId": "64b5b334ffb77067849d50484ad951e36943f01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
