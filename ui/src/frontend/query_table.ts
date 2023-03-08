@@ -112,6 +112,18 @@ interface QueryTableAttrs {
   queryId: string;
 }
 
+
+let nextViewId = 0;
+
+async function convertQueryToEventSet(query: string): Promise<void> {
+  const engine = globals.engines.get(globals.getCurrentEngine()!.id)!;
+  const view = `eventSetView${nextViewId++}`;
+  await engine.query(`CREATE VIEW ${view} AS ${query};`);
+  globals.dispatch(Actions.selectViewAsEventSet({
+    view,
+  }));
+}
+
 export class QueryTable extends Panel<QueryTableAttrs> {
   private previousResponse?: QueryResponse;
 
@@ -146,6 +158,13 @@ export class QueryTable extends Panel<QueryTableAttrs> {
           m('span', `Query result - ${Math.round(resp.durationMs)} ms`),
           m('span.code.text-select', resp.query),
           m('span.spacer'),
+          m('button.query-ctrl',
+            {
+              onclick: () => {
+               convertQueryToEventSet(resp.query);
+              },
+            },
+            'Convert to EventSet'),
           m('button.query-ctrl',
             {
               onclick: () => {

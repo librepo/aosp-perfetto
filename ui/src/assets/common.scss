@@ -914,3 +914,24 @@ button.query-ctrl {
     margin-left: 0;
   }
 }
+
+.list-tab-row {
+  height: 20px;
+}
+
+.list-tab-rows-wrapper {
+  position: absolute;
+  margin: 2rem;
+}
+
+.event-set-tab-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+
+  .pf-button {
+    margin: 0;
+    margin-left: 2rem;
+  }
+}

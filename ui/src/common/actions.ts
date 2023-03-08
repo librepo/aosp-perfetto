@@ -692,6 +692,17 @@ export const StateActions = {
         };
       },
 
+  selectViewAsEventSet(
+      state: StateDraft,
+      args: {view: string}):
+      void {
+        state.currentSelection = {
+          kind: 'VIEW',
+          view: args.view,
+          id: 0,
+        };
+      },
+
   selectHeapProfile(
       state: StateDraft,
       args: {id: number, upid: number, ts: number, type: ProfileType}): void {
