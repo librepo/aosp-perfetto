@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa66351_f3020f4a",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-08T23:31:23Z",
+      "side": 1,
+      "message": "We should try to auto-detect this, I think: the user / creator of the EventSet should explicitly designate a given column as \"utid\" or \"upid\". (e.g. we have `waker_utid` on sched).",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 0
+      },
+      "revId": "d1c7b9a8f9416a884b3a42584ba630cf9927bdab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c99f60b_a8aaa2b8",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-08T23:31:23Z",
+      "side": 1,
+      "message": "One thing that I would really like to have is the explicit named interfaces for Slice / Sched / ThreadState / ..., so we can use things like EventSet\u003cSlice\u003e.\n\nI\u0027m in particularly interested in having functions like `async getThreadState(engine, threadStateId): ThreadState` to make working with details tab much easier.\n\nThat means that it would be much nicer to be able to call EventSet\u003cThreadState\u003e.materialise() and get ThreadState[] (current EventSet design doesn\u0027t quite support that, I think, but hopefully shouldn\u0027t be that much of a delta).\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/frontend/thread_state.ts;l\u003d47?q\u003dThreadState%20f:perfetto%2Fui\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 0
+      },
+      "revId": "d1c7b9a8f9416a884b3a42584ba630cf9927bdab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf8d7511_073aeac2",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-08T23:31:23Z",
+      "side": 1,
+      "message": "nit: Primitive",
+      "range": {
+        "startLine": 321,
+        "startChar": 5,
+        "endLine": 321,
+        "endChar": 14
+      },
+      "revId": "d1c7b9a8f9416a884b3a42584ba630cf9927bdab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
