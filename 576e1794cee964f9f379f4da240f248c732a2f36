@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ed9d82_8bbd27aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1935010
+      },
+      "writtenOn": "2023-03-08T14:02:21Z",
+      "side": 1,
+      "message": "Hey Lalit, two questions about this change.  First is adding Carmen and me as owners to the HSC.sql file something the Perfetto team is okay with?  Two, does the change below actually do what I think it does which adds us as owners in addition to the already existing owners? \nThanks!",
+      "revId": "576e1794cee964f9f379f4da240f248c732a2f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
