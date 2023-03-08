@@ -16,7 +16,7 @@
 # //ui/BUIlD.gn (for the TypeScript/JS proto codegen).
 trace_processor_protos = [
   "cloud_trace_processor",
-  "trace_processor",
   "metatrace_categories",
   "stack",
+  "trace_processor",
 ]
