@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7444911_504488f3",
+        "filename": "src/trace_processor/stdlib/android/android_slices.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-08T11:47:03Z",
+      "side": 1,
+      "message": "Can we have an example of the types of names we standardise here?",
+      "range": {
+        "startLine": 16,
+        "startChar": 41,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "revId": "18d6078008a8073ede6b72f6167ddf0a09268837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a0f7206_1ea852d5",
+        "filename": "test/trace_processor/diff_tests/android/tests.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-08T11:47:03Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 8
+      },
+      "revId": "18d6078008a8073ede6b72f6167ddf0a09268837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
