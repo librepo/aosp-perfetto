@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "src/shared_lib/data_source.h"
 #include "perfetto/public/abi/data_source_abi.h"
 
 #include <bitset>
@@ -69,6 +70,20 @@ struct PerfettoDsImpl {
            perfetto::internal::kMaxDataSources;
   }
 };
+
+namespace perfetto {
+namespace shlib {
+
+void ResetDataSourceTls() {
+  memset(g_tls_cache, 0, sizeof g_tls_cache);
+}
+
+void DsImplDestroy(struct PerfettoDsImpl* ds_impl) {
+  delete ds_impl;
+}
+
+}  // namespace shlib
+}  // namespace perfetto
 
 namespace {
 

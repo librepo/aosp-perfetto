@@ -14,10 +14,23 @@
  * limitations under the License.
  */
 
+#include "src/shared_lib/producer.h"
 #include "perfetto/public/abi/producer_abi.h"
 
 #include "perfetto/tracing/backend_type.h"
 #include "perfetto/tracing/tracing.h"
+#include "src/shared_lib/data_source.h"
+
+namespace perfetto {
+namespace shlib {
+
+void ResetForTesting() {
+  perfetto::Tracing::ResetForTesting(
+      [] { perfetto::shlib::ResetDataSourceTls(); });
+}
+
+}  // namespace shlib
+}  // namespace perfetto
 
 void PerfettoProducerInProcessInit() {
   perfetto::TracingInitArgs args;
