@@ -1639,7 +1639,6 @@ TEST_P(PerfettoApiTest, TrackEventNamespaces) {
                   "B:extra.ExtraNamespaceFromModule",
                   "B:extra.OverrideNamespaceFromModule",
                   "B:extra.DefaultNamespace", "B:cat1.DefaultNamespace"));
-  DataSourceInternalForTest::ClearTlsState<other_ns::TrackEvent>();
 }
 
 TEST_P(PerfettoApiTest, TrackEventDynamicCategories) {
@@ -6045,11 +6044,7 @@ class ConcurrentSessionTest : public ::testing::Test {
     perfetto::test::DisableReconnectLimit();
   }
 
-  void TearDown() override {
-    perfetto::Tracing::ResetForTesting([] {
-      DataSourceInternalForTest::ClearTlsState<perfetto::TrackEvent>();
-    });
-  }
+  void TearDown() override { perfetto::Tracing::ResetForTesting(); }
 
   static std::unique_ptr<perfetto::TracingSession> StartTracing(
       perfetto::BackendType backend_type,
