@@ -280,6 +280,18 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
       uint8_t chunk_idx = chunk.chunk_idx();
       bytes_pending_commit_ += chunk.size();
       size_t page_idx;
+
+      CommitDataRequest::ChunksToMove* ctm =
+          commit_data_req_->add_chunks_to_move();
+      if (send_chunk_data_) {
+        PERFETTO_LOG("Send chunk size=%lu over the socket",
+                     chunk.payload_size());
+        // TODO This may stall the producer. Move this out of the lock scope.
+        // Note that this sends the chunk header over the wire without using the
+        // atomics. This is fine because the chunk is *not* shared with the
+        // service.
+        ctm->set_data(chunk.begin(), chunk.size());
+      }
       // If the chunk needs patching, it should not be marked as complete yet,
       // because this would indicate to the service that the producer will not
       // be writing to it anymore, while the producer might still apply patches
@@ -299,13 +311,14 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
         // immediately. This allows the service to read it in full while
         // scraping, which would not be the case if the chunk was left in a
         // kChunkBeingWritten state.
-        page_idx = shmem_abi_.ReleaseChunkAsComplete(std::move(chunk));
+        if (!send_chunk_data_)
+          page_idx = shmem_abi_.ReleaseChunkAsComplete(std::move(chunk));
+        else
+          page_idx = shmem_abi_.ReleaseChunkAsFree(std::move(chunk));
       }
 
       // DO NOT access |chunk| after this point, it has been std::move()-d
       // above.
-      CommitDataRequest::ChunksToMove* ctm =
-          commit_data_req_->add_chunks_to_move();
       ctm->set_page(static_cast<uint32_t>(page_idx));
       ctm->set_chunk(chunk_idx);
       ctm->set_target_buffer(target_buffer);

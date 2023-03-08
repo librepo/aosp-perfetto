@@ -536,6 +536,12 @@ class SharedMemoryABI {
                           uint32_t page_layout,
                           size_t chunk_idx);
 
+  Chunk GetChunkFromSerializedData(uint8_t* data,
+                                   uint16_t size,
+                                   uint8_t chunk_idx) {
+    return Chunk(data, size, chunk_idx);
+  }
+
   // Puts a chunk into the kChunkComplete state. Returns the page index.
   size_t ReleaseChunkAsComplete(Chunk chunk) {
     return ReleaseChunk(std::move(chunk), kChunkComplete);

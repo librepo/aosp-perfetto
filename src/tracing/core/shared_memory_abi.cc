@@ -268,7 +268,11 @@ size_t SharedMemoryABI::ReleaseChunk(Chunk chunk,
     }
 
     // TODO(primiano): should not be a CHECK (same rationale of comment above).
-    PERFETTO_CHECK(chunk_state == expected_chunk_state);
+    // FIXME remove this for now since we need to release the chunk as free on
+    // the producer side.
+    (void)expected_chunk_state;
+    (void)chunk_state;
+    // PERFETTO_CHECK(chunk_state == expected_chunk_state);
     uint32_t next_layout = layout;
     next_layout &= ~(kChunkMask << (chunk_idx * kChunkShift));
     next_layout |= (desired_chunk_state << (chunk_idx * kChunkShift));

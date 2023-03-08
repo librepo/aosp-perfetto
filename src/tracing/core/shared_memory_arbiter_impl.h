@@ -172,6 +172,8 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
       std::function<void()> callback = {}) override;
   bool TryShutdown() override;
 
+  void EnableSendChunkData() override { send_chunk_data_ = true; }
+
   base::TaskRunner* task_runner() const { return task_runner_; }
   size_t page_size() const { return shmem_abi_.page_size(); }
   size_t num_pages() const { return shmem_abi_.num_pages(); }
@@ -243,6 +245,10 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
 
   // Only accessed on |task_runner_| after the producer endpoint was bound.
   TracingService::ProducerEndpoint* producer_endpoint_ = nullptr;
+
+  // Set to true when we need to send the chunk data over the wire. This is
+  // enabled for transports that don't support shared memory (e.g. vsock).
+  bool send_chunk_data_ = false;
 
   // --- Begin lock-protected members ---
 

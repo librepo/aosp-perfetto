@@ -97,6 +97,7 @@ class TracingServiceImpl : public TracingService {
     ProducerEndpointImpl(ProducerID,
                          uid_t uid,
                          pid_t pid,
+                         base::Optional<uint32_t> cid,
                          TracingServiceImpl*,
                          base::TaskRunner*,
                          Producer*,
@@ -152,6 +153,7 @@ class TracingServiceImpl : public TracingService {
 
     uid_t uid() const { return uid_; }
     pid_t pid() const { return pid_; }
+    base::Optional<uint32_t> cid() const { return cid_; }
 
    private:
     friend class TracingServiceImpl;
@@ -163,6 +165,7 @@ class TracingServiceImpl : public TracingService {
     ProducerID const id_;
     const uid_t uid_;
     const pid_t pid_;
+    const base::Optional<uint32_t> cid_;
     TracingServiceImpl* const service_;
     base::TaskRunner* const task_runner_;
     Producer* producer_;
@@ -275,6 +278,7 @@ class TracingServiceImpl : public TracingService {
   void CopyProducerPageIntoLogBuffer(ProducerID,
                                      uid_t,
                                      pid_t,
+                                     base::Optional<uint32_t>,
                                      WriterID,
                                      ChunkID,
                                      BufferID,
@@ -337,6 +341,7 @@ class TracingServiceImpl : public TracingService {
       Producer*,
       uid_t uid,
       pid_t pid,
+      base::Optional<uint32_t> cid,
       const std::string& producer_name,
       size_t shared_memory_size_hint_bytes = 0,
       bool in_process = false,

@@ -45,6 +45,7 @@ namespace base {
 
 constexpr uid_t kInvalidUid = static_cast<uid_t>(-1);
 constexpr pid_t kInvalidPid = static_cast<pid_t>(-1);
+constexpr uint32_t kInvalidCid = 0;
 
 }  // namespace base
 }  // namespace perfetto

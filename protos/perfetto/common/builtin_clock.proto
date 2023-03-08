@@ -32,5 +32,7 @@ enum BuiltinClock {
 
   // An internal CL (ag/16521245) has taken this for BUILTIN_CLOCK_TSC.
   // That might get upstreamed later on. Avoid diverging on this ID in future.
-  reserved 9;
+  // Just take this since the intenal CL is using this. TODO upstream the
+  // internal CL.
+  BUILTIN_CLOCK_TSC = 9;
 }

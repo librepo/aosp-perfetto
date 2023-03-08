@@ -23,6 +23,8 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include "perfetto/base/compiler.h"
+#include "perfetto/ext/base/optional.h"
+#include "perfetto/ext/base/string_utils.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 // The include order matters on these three Windows header groups.
@@ -55,6 +57,10 @@
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/utils.h"
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX)
+#include <linux/vm_sockets.h>
+#endif
 
 namespace perfetto {
 namespace base {
@@ -103,6 +109,8 @@ inline int GetSockFamily(SockFamily family) {
       return AF_INET;
     case SockFamily::kInet6:
       return AF_INET6;
+    case SockFamily::kVsock:
+      return AF_VSOCK;
   }
   PERFETTO_CHECK(false);  // For GCC.
 }
@@ -187,6 +195,19 @@ SockaddrAny MakeSockAddr(SockFamily family, const std::string& socket_name) {
       SockaddrAny res(addr_info->ai_addr,
                       static_cast<socklen_t>(addr_info->ai_addrlen));
       freeaddrinfo(addr_info);
+      return res;
+    }
+    case SockFamily::kVsock: {
+      PERFETTO_CHECK(StartsWith(socket_name, "vsock://"));
+      auto address_port = StripPrefix(socket_name, "vsock://");
+      auto parts = SplitString(address_port, ":");
+      PERFETTO_CHECK(parts.size() == 2);
+      sockaddr_vm addr;
+      memset(&addr, 0, sizeof(addr));
+      addr.svm_family = AF_VSOCK;
+      addr.svm_cid = *base::StringToUInt32(parts[0]);
+      addr.svm_port = *base::StringToUInt32(parts[1]);
+      SockaddrAny res(&addr, sizeof(addr));
       return res;
     }
   }
@@ -289,6 +310,17 @@ UnixSocketRaw::UnixSocketRaw(ScopedSocketHandle fd,
     setsockopt(*fd_, IPPROTO_TCP, TCP_NODELAY,
                reinterpret_cast<const char*>(&flag), sizeof(flag));
   }
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  if (family == SockFamily::kVsock) {
+    int flag = 1;
+    // The reinterpret_cast<const char*> is needed for Windows, where the 4th
+    // arg is a const char* (on other POSIX system is a const void*).
+    PERFETTO_CHECK(!setsockopt(*fd_, SOL_SOCKET, SO_REUSEADDR,
+                               reinterpret_cast<const char*>(&flag),
+                               sizeof(flag)));
+  }
+#endif
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
   // We use one event handle for all socket events, to stay consistent to what
@@ -633,6 +665,15 @@ bool UnixSocketRaw::SetRxTimeout(uint32_t timeout_ms) {
 // TODO(primiano): Add ThreadChecker to methods of this class.
 
 // static
+base::Optional<SockFamily> UnixSocket::GetSocketFamily(
+    const std::string& socket_name) {
+  if (base::StartsWith(socket_name, "vsock://"))
+    return SockFamily::kVsock;
+  // TODO Other socket address types are unsupported now.
+  return base::nullopt;
+}
+
+// static
 std::unique_ptr<UnixSocket> UnixSocket::Listen(const std::string& socket_name,
                                                EventListener* event_listener,
                                                TaskRunner* task_runner,
@@ -798,6 +839,11 @@ void UnixSocket::DoConnect(const std::string& socket_name) {
 
 #if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 void UnixSocket::ReadPeerCredentialsPosix() {
+  if (sock_raw_.family() == SockFamily::kVsock) {
+    // TODO HACK vsock always gets pid == 0, uid == gid == 0 for vsock.
+    peer_uid_ = peer_pid_ = 0;
+    return;
+  }
   // Peer credentials are supported only on AF_UNIX sockets.
   if (sock_raw_.family() != SockFamily::kUnix)
     return;
@@ -936,13 +982,25 @@ void UnixSocket::OnEvent() {
     // There could be more than one incoming connection behind each FD watch
     // notification. Drain'em all.
     for (;;) {
-      ScopedFile new_fd(
-          PERFETTO_EINTR(accept(sock_raw_.fd(), nullptr, nullptr)));
+      ScopedFile new_fd;
+      if (sock_raw_.family() == SockFamily::kVsock) {
+        // The peer context ID is in sockaddr_vm::svm_cid.
+        sockaddr_vm addr;
+        socklen_t addrlen = sizeof(addr);
+        new_fd.reset(PERFETTO_EINTR(accept(
+            sock_raw_.fd(), reinterpret_cast<sockaddr*>(&addr), &addrlen)));
+        if (new_fd)
+          peer_cid_ = addr.svm_cid;
+      } else {
+        new_fd.reset(PERFETTO_EINTR(accept(sock_raw_.fd(), nullptr, nullptr)));
+      }
+
       if (!new_fd)
         return;
       std::unique_ptr<UnixSocket> new_sock(new UnixSocket(
           event_listener_, task_runner_, std::move(new_fd), State::kConnected,
           sock_raw_.family(), sock_raw_.type(), peer_cred_mode_));
+      new_sock->peer_cid_ = peer_cid_;
       event_listener_->OnNewIncomingConnection(this, std::move(new_sock));
     }
   }
@@ -953,6 +1011,7 @@ bool UnixSocket::Send(const void* msg,
                       size_t len,
                       const int* send_fds,
                       size_t num_fds) {
+  PERFETTO_LOG("Send, msg=%p, size=%lu", msg, len);
   if (state_ != State::kConnected) {
     errno = ENOTCONN;
     return false;
@@ -1022,6 +1081,7 @@ size_t UnixSocket::Receive(void* msg,
     Shutdown(true);
     return 0;
   }
+  PERFETTO_LOG("Receive size=%lu", sz);
   PERFETTO_CHECK(static_cast<size_t>(sz) <= len);
   return static_cast<size_t>(sz);
 }

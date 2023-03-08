@@ -43,7 +43,8 @@ class ServiceIPCHostImpl : public ServiceIPCHost {
              base::ScopedSocketHandle consumer_socket_fd) override;
   bool Start(std::unique_ptr<ipc::Host> producer_host,
              std::unique_ptr<ipc::Host> consumer_host) override;
-
+  bool StartRemoteProducers(
+      std::vector<std::string> extra_producer_sockets) override;
   TracingService* service() const override;
 
  private:
@@ -59,6 +60,8 @@ class ServiceIPCHostImpl : public ServiceIPCHost {
 
   // As above, but for the Consumer port.
   std::unique_ptr<ipc::Host> consumer_ipc_port_;
+
+  std::vector<std::unique_ptr<ipc::Host>> remote_producers_ipc_ports_;
 };
 
 }  // namespace perfetto
