@@ -22,6 +22,7 @@ source_set("threading") {
     "poll.h",
     "stream.h",
     "stream_combinators.h",
+    "task_runner_poller.h",
     "thread_pool.h",
     "util.h",
   ]

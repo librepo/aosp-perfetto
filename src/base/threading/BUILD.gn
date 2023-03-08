@@ -35,6 +35,7 @@ perfetto_unittest_source_set("unittests") {
     "channel_unittest.cc",
     "future_unittest.cc",
     "stream_unittest.cc",
+    "task_runner_poller_unittest.cc",
     "thread_pool_unittest.cc",
     "util_unittest.cc",
   ]
