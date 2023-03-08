@@ -16,6 +16,24 @@
       "message": "Hey Lalit, two questions about this change.  First is adding Carmen and me as owners to the HSC.sql file something the Perfetto team is okay with?  Two, does the change below actually do what I think it does which adds us as owners in addition to the already existing owners? \nThanks!",
       "revId": "576e1794cee964f9f379f4da240f248c732a2f36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e85ddadc_8ba73a01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-08T14:10:22Z",
+      "side": 1,
+      "message": "Yup happy for you to have OWNERS.\n\nI don\u0027t think this syntax is going to work though: see go/android-codereviews#owner-file-format",
+      "parentUuid": "04ed9d82_8bbd27aa",
+      "revId": "576e1794cee964f9f379f4da240f248c732a2f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
