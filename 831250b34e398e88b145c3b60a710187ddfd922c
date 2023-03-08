@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c0d2a40_0f45e142",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-08T21:40:58Z",
+      "side": 1,
+      "message": "Do we also want to support situations where you have delayed materialization (i.e. for args)?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "831250b34e398e88b145c3b60a710187ddfd922c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
