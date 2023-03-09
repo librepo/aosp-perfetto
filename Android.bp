@@ -922,6 +922,12 @@ cc_library_static {
         "com.android.tethering",
     ],
     min_sdk_version: "30",
+    sdk_version: "current",
+    target: {
+        android: {
+            stl: "libc++_static",
+        },
+    },
 }
 
 // GN: //src/perfetto_cmd:perfetto
@@ -1651,6 +1657,9 @@ cc_library_static {
     defaults: [
         "perfetto_defaults",
     ],
+    stl: "libc++_static",
+    min_sdk_version: "31",
+    sdk_version: "current",
 }
 
 // GN: //gn:default_deps

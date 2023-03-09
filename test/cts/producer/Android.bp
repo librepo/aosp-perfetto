@@ -39,5 +39,4 @@ android_test_helper_app {
     jni_libs: [
         "libperfettocts_jni",
     ],
-    jni_uses_platform_apis: true,
 }
