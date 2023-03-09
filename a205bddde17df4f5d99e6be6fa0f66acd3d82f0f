@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "000a1892_9eb35ac2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2023-03-09T12:20:27Z",
+      "side": 1,
+      "message": "optional: I\u0027d consider calculating percentiles instead (e.g. p50, p90)",
+      "revId": "a205bddde17df4f5d99e6be6fa0f66acd3d82f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
