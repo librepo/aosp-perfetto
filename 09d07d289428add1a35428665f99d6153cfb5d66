@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd69c44_ad6e70a9",
+        "filename": "src/shared_lib/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-09T14:36:38Z",
+      "side": 1,
+      "message": "can we have a srC/shared_lib/reset_for_testing.h header instead of these two? just to make codesearch easier to reason about.\nI\u0027d just have one header and then tell in which .cc file the functions are implemented, rather than creating a 2nd header with the same name (ds.h, producer.h) which contains only reset logic",
+      "revId": "09d07d289428add1a35428665f99d6153cfb5d66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "222a1862_0e7ec702",
+        "filename": "src/shared_lib/producer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-09T14:36:38Z",
+      "side": 1,
+      "message": "can you add a comment saying that the file containing the \"public\" functions is abi/producer.h and this is only for tests? otherwise feels weird to come here and go \"wait, where are the other methods?\"\n\nAlso maybe should we wrap",
+      "revId": "09d07d289428add1a35428665f99d6153cfb5d66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
