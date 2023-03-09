@@ -254,9 +254,33 @@ additional_args = {
             '//apex_available:platform', 'com.android.art',
             'com.android.art.debug', 'com.android.tethering'
         }),
+        # This library is *also* used for building apps for CTS tests. Therefore
+        # it needs to be buildable with the SDK. CTS tests that need to run with
+        # ART require a min_sdk_version <= 31.
+        #
+        # The com.android.tethering apex requires a min_sdk_version <= 30.
+        ('sdk_version', 'current'),
         ('min_sdk_version', '30'),
+        # TODO(ddiproietto): This is only required when this is built with the
+        # ndk for apps with CTS tests. Questions:
+        # * Will this affect the library when it's built for platform (not the
+        #   ndk compiler)?
+        # * Why do I need to specify an stl when this is build with the ndk
+        #   (otherwise it will fail), but I don't when this is compiled with
+        #   the platform compiler? What's the value when this is built with the
+        #   platform compiler? Where is it coming from?
+        # * Is there a way to limit this stl setting only to the ndk build, and
+        #   keep the default value for the platform build?
+        ('android', {
+            'stl': 'libc++_static',
+        }),
         ('shared_libs', {'liblog'}),
         ('export_include_dirs', {'include', buildflags_dir}),
+    ],
+    'perfetto_cts_jni_deps': [
+        ('min_sdk_version', '31'),
+        ('sdk_version', 'current'),
+        ('stl', 'libc++_static'),
     ],
     'perfetto_trace_protos': [
         ('apex_available', {
@@ -521,6 +545,7 @@ class Module(object):
     self.data = set()
     self.apex_available = set()
     self.min_sdk_version = None
+    self.sdk_version = None
     self.proto = dict()
     # The genrule_XXX below are properties that must to be propagated back
     # on the module(s) that depend on the genrule.
@@ -565,6 +590,7 @@ class Module(object):
     self._output_field(output, 'stl')
     self._output_field(output, 'apex_available')
     self._output_field(output, 'min_sdk_version')
+    self._output_field(output, 'sdk_version')
     self._output_field(output, 'version_script')
     self._output_field(output, 'test_suites')
     self._output_field(output, 'test_config')
