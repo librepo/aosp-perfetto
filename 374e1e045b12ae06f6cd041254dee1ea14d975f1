@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b3aeed_38c1dd0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-09T11:25:21Z",
+      "side": 1,
+      "message": "LGTM. as discussed offline up to you if it\u0027s worth reusing test_helper now that this statically links the rest",
+      "revId": "374e1e045b12ae06f6cd041254dee1ea14d975f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f415af7_7f8fe60a",
+        "filename": "src/shared_lib/test/utils.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-09T11:25:21Z",
+      "side": 1,
+      "message": "imho in these cases just auto makes things clearer, as the type is just right there on the right.",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 27
+      },
+      "revId": "374e1e045b12ae06f6cd041254dee1ea14d975f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
