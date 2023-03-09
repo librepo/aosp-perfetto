@@ -16,6 +16,24 @@
       "message": "Hey Daniele, still planning to land this? :)",
       "revId": "a92d658bb67263b886b4b94f52703dbceaa02b86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "527ae1aa_1d97ff5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-09T09:33:09Z",
+      "side": 1,
+      "message": "Hi Sami,\n\nyes I just need a +2 on the previous CL in the chain. I\u0027ll add you as a reviewer.\n\nThanks!",
+      "parentUuid": "caf992e3_e7ecc406",
+      "revId": "a92d658bb67263b886b4b94f52703dbceaa02b86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
