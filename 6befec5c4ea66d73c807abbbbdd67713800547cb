@@ -164,6 +164,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a96550e7_c6ee8a11",
+        "filename": "ui/src/frontend/widgets/popup_menu_2.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-09T16:51:56Z",
+      "side": 1,
+      "message": "Ack, thanks! \n\nThen one thing I\u0027d ask here for is a comment, explicitly mentioning the suggested list of components to use, in particular MenuItem / MenuDivider for better discoverability.",
+      "parentUuid": "420e1722_e9d35b67",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 29
+      },
+      "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb1e8d95_f26269c9",
         "filename": "ui/src/frontend/widgets/popup_menu_2.ts",
         "patchSetId": 1
@@ -222,6 +246,30 @@
       "side": 1,
       "message": "I don\u0027t have a strong opinion either way, just that if we call it PopupMenu we have to be doubly aggressive about removing the current PopupMenu to avoid confusion.",
       "parentUuid": "c3be7fc8_abae04a5",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c82d51d6_a95f5d6c",
+        "filename": "ui/src/frontend/widgets/popup_menu_2.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-09T16:51:56Z",
+      "side": 1,
+      "message": "The number of usages of the existing PopupMenu is low (4 references), so it would be quite good and seemingly practical to remove it sooner rather than later.",
+      "parentUuid": "7281a3e0_fa485814",
       "range": {
         "startLine": 28,
         "startChar": 13,
