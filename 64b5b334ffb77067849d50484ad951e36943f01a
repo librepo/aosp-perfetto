@@ -182,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b284de85_609f795c",
+        "filename": "include/perfetto/ext/base/threading/stream.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-09T16:45:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "db8e6262_5c01f98c",
+      "range": {
+        "startLine": 100,
+        "startChar": 21,
+        "endLine": 100,
+        "endChar": 27
+      },
+      "revId": "64b5b334ffb77067849d50484ad951e36943f01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d352c28c_a10b4f1e",
@@ -266,6 +290,30 @@
       "side": 1,
       "message": "Well the problem will be that you will simply move the problem to a different interface right? Also the amount of code here I imagine will be heavily inlined in all the places so I would not imagine it would be such a big problem.",
       "parentUuid": "d90bbb18_db6cc54d",
+      "range": {
+        "startLine": 241,
+        "startChar": 6,
+        "endLine": 241,
+        "endChar": 17
+      },
+      "revId": "64b5b334ffb77067849d50484ad951e36943f01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa1bc17_f224bde4",
+        "filename": "include/perfetto/ext/base/threading/stream_combinators.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-09T16:45:00Z",
+      "side": 1,
+      "message": "I suspect having these virtual functions will prevent inlining. But I\u0027m not sure it\u0027s a problem for now it\u0027s fine as it is, I guess.",
+      "parentUuid": "a69e8bc2_fad7d6ef",
       "range": {
         "startLine": 241,
         "startChar": 6,
