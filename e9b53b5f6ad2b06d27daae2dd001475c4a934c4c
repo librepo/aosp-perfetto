@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "e9b53b5f6ad2b06d27daae2dd001475c4a934c4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a36233f5_c2878a7c",
+        "filename": "ui/src/assets/sidebar.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-09T21:39:03Z",
+      "side": 1,
+      "message": "(this is going to be my code review comment of the year, I think)\n\nWDYT about right: 48px?\n\nI\u0027m suggesting this as the menu box is 48x46px (with the 24x24px icon in the centre of it) and right: 48px will create even spacing around the menu icon.",
+      "range": {
+        "startLine": 61,
+        "startChar": 13,
+        "endLine": 61,
+        "endChar": 17
+      },
+      "revId": "e9b53b5f6ad2b06d27daae2dd001475c4a934c4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
