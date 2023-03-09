@@ -69,6 +69,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86416d44_6e4f1a8d",
+        "filename": "ui/src/frontend/widgets/menu.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-09T20:09:59Z",
+      "side": 1,
+      "message": "Aha, well spotted. This is a bug. I ended up adding `[htmlAttrs: string]: any;` to this interface in the next patchset rather than explicit onclick events. Whether this is a good idea or not runs deeper than just this component, however leaning on `htmlAttrs` is the approach taken everywhere else so I\u0027ll stick with it here for consistency.",
+      "parentUuid": "bf90315d_86d7c00c",
+      "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb7a421d_289c5885",
@@ -92,6 +110,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cadb20b_e899cd6e",
+        "filename": "ui/src/frontend/widgets/menu.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-09T20:09:59Z",
+      "side": 1,
+      "message": "Absolutely no reason, just historical issues. Will update in the next patchset.",
+      "parentUuid": "bb7a421d_289c5885",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 7
+      },
+      "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "471c7999_82ecc0f1",
@@ -105,6 +147,30 @@
       "writtenOn": "2023-03-09T15:17:19Z",
       "side": 1,
       "message": "nit: sp popup?",
+      "range": {
+        "startLine": 82,
+        "startChar": 20,
+        "endLine": 82,
+        "endChar": 22
+      },
+      "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a54f14a0_e9720d1a",
+        "filename": "ui/src/frontend/widgets/popup.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-09T20:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "471c7999_82ecc0f1",
       "range": {
         "startLine": 82,
         "startChar": 20,
@@ -186,6 +252,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "168b50fa_ee07e253",
+        "filename": "ui/src/frontend/widgets/popup_menu_2.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-09T20:09:59Z",
+      "side": 1,
+      "message": "Very well said @hjd@google.com. That\u0027s exactly what I was going for.\n\nTo your point, these items should really be passed in as children. Will update in the next patchset.",
+      "parentUuid": "a96550e7_c6ee8a11",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 29
+      },
+      "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb1e8d95_f26269c9",
@@ -199,6 +289,30 @@
       "writtenOn": "2023-03-07T18:57:46Z",
       "side": 1,
       "message": "Could we document those?\n\nIn particular I have the following questions:\n- What is the trigger?\n- What is the default value for closeOnItemClick?\n- Do we have use cases for closeOnItemClick\u003dfalse? How the user should close the popup then?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "768d85c1_bc3dd2a3",
+        "filename": "ui/src/frontend/widgets/popup_menu_2.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-09T20:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb1e8d95_f26269c9",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -270,6 +384,30 @@
       "side": 1,
       "message": "The number of usages of the existing PopupMenu is low (4 references), so it would be quite good and seemingly practical to remove it sooner rather than later.",
       "parentUuid": "7281a3e0_fa485814",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcaa35ad_7eba1bc5",
+        "filename": "ui/src/frontend/widgets/popup_menu_2.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-09T20:09:59Z",
+      "side": 1,
+      "message": "Sounds good to me. The only issue is that in its current form, PopupMenu2 doesn\u0027t support grouped items/submenus.\nIdeally this would be implemented using multiple sub-popups, but it\u0027s a little tricky. Was hoping to get this CL merged, then add the grouping/submenus later.",
+      "parentUuid": "c82d51d6_a95f5d6c",
       "range": {
         "startLine": 28,
         "startChar": 13,
