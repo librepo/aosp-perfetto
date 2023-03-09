@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7f3cf8_632c1564",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-09T14:30:11Z",
+      "side": 1,
+      "message": "discussed offline. Instead of passing a std::function, how about having a method like\n\n```\nperfetto::Tracing::QueueCleanup\u003cMockDataSource\u003e();\n```\n\nwhere the one implementation of the template does what you have now in ClearTlsState?\n\nTHe nice thing is that you can call this consistently here and in the TEST fixtures, and is only going to have effect in the end.",
+      "range": {
+        "startLine": 725,
+        "startChar": 4,
+        "endLine": 725,
+        "endChar": 38
+      },
+      "revId": "06b54523b8dac55889d5a49e46c5e8e3ffb85855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
