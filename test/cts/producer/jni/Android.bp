@@ -14,8 +14,6 @@ cc_library_shared {
   ],
   header_libs: ["jni_headers"],
   static_libs: [
-    "libgtest",
-    "libprotobuf-cpp-lite",
     "perfetto_cts_jni_deps",
     "libperfetto_client_experimental",
   ],
@@ -28,4 +26,9 @@ cc_library_shared {
   defaults: [
     "perfetto_defaults",
   ],
+  // This library is only used for building apps for CTS tests. Therefore it
+  // needs to be built with the SDK. The minimum version is because CTS tests
+  // need to run with mainline for ART.
+  sdk_version: "current",
+  min_sdk_version: "31",
 }
