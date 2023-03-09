@@ -116,12 +116,17 @@ bool CreateConfigFromOptions(const ConfigOptions& options,
   }
 
   std::vector<std::string> ftrace_events;
+  std::vector<std::string> hyp_events;
   std::vector<std::string> atrace_categories;
   std::vector<std::string> atrace_apps = options.atrace_apps;
 
   for (const auto& category : options.categories) {
     if (base::Contains(category, '/')) {
-      ftrace_events.push_back(category);
+      if (base::StartsWith(category, "hyp/")) {
+        hyp_events.push_back(category);
+      } else {
+        ftrace_events.push_back(category);
+      }
     } else {
       atrace_categories.push_back(category);
     }
@@ -153,17 +158,33 @@ bool CreateConfigFromOptions(const ConfigOptions& options,
   if (max_file_size_kb)
     config->set_write_into_file(true);
   config->add_buffers()->set_size_kb(static_cast<unsigned int>(buffer_size_kb));
-  auto* ds_config = config->add_data_sources()->mutable_config();
-  ds_config->set_name("linux.ftrace");
-  protos::gen::FtraceConfig ftrace_cfg;
-  for (const auto& evt : ftrace_events)
-    ftrace_cfg.add_ftrace_events(evt);
-  for (const auto& cat : atrace_categories)
-    ftrace_cfg.add_atrace_categories(cat);
-  for (const auto& app : atrace_apps)
-    ftrace_cfg.add_atrace_apps(app);
-  ftrace_cfg.set_symbolize_ksyms(true);
-  ds_config->set_ftrace_config_raw(ftrace_cfg.SerializeAsString());
+
+  if (!ftrace_events.empty() || !atrace_apps.empty() ||
+      !atrace_categories.empty()) {
+    auto* ds_config = config->add_data_sources()->mutable_config();
+    ds_config->set_name("linux.ftrace");
+    protos::gen::FtraceConfig ftrace_cfg;
+    for (const auto& evt : ftrace_events)
+      ftrace_cfg.add_ftrace_events(evt);
+    for (const auto& cat : atrace_categories)
+      ftrace_cfg.add_atrace_categories(cat);
+    for (const auto& app : atrace_apps)
+      ftrace_cfg.add_atrace_apps(app);
+    ftrace_cfg.set_symbolize_ksyms(true);
+    ds_config->set_ftrace_config_raw(ftrace_cfg.SerializeAsString());
+  }
+
+  // Hypervisor events are coming from a separate special instance called "hyp".
+  // Create a separate config for it.
+  if (!hyp_events.empty()) {
+    auto* ds_config = config->add_data_sources()->mutable_config();
+    ds_config->set_name("linux.ftrace");
+    protos::gen::FtraceConfig ftrace_cfg;
+    ftrace_cfg.set_instance_name("hyp");
+    for (const auto& evt : hyp_events)
+      ftrace_cfg.add_ftrace_events(evt);
+    ds_config->set_ftrace_config_raw(ftrace_cfg.SerializeAsString());
+  }
 
   auto* ps_config = config->add_data_sources()->mutable_config();
   ps_config->set_name("linux.process_stats");
