@@ -16,6 +16,24 @@
       "message": "optional: I\u0027d consider calculating percentiles instead (e.g. p50, p90)",
       "revId": "a205bddde17df4f5d99e6be6fa0f66acd3d82f0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58fe10d2_02b4ca33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-03-09T13:28:31Z",
+      "side": 1,
+      "message": "Yeah I as about to do it with percentiles, but since most of our cujs are quite fast (\u003c\u003c1s) I wondered if we had enough data inside each cuj to make percentiles useful. I\u0027ll make some tries on field traces and consider to add them!",
+      "parentUuid": "000a1892_9eb35ac2",
+      "revId": "a205bddde17df4f5d99e6be6fa0f66acd3d82f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
