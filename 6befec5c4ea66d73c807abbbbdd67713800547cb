@@ -276,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a9c4a5_4145c24e",
+        "filename": "ui/src/frontend/widgets/popup_menu_2.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-09T23:05:37Z",
+      "side": 1,
+      "message": "Thanks Hector for the detailed explanation! I\u0027ve had three use cases for the input fields / other widgets in context menus by the time I finished reading it :). \n\nLet me do the same (to be clear — I\u0027m happy with the current patch, not asking for changes here, but trying to explain why I have even asked this question in the first place — hopefully it would be useful for the future design discussions).\n\nMy ultimate goal here is to solve the \"this system (Chrome / Android) is super-complex and I don\u0027t know how it works\" by enabling domain experts to create views into the data capturing their expertise and allowing regular developers to learn how a component (e.g. Chrome navigation / rendering / input handling / networking /etc) works by reading a trace (rather than having them to know how a system works to be able to find and interpret the right trace events).\n\nI expect these experts to be very comfortable with annotating their code with `TRACE_EVENT` endpoints, reasonably comfortable with writing SQL and uncomfortable with the JS / HTML / CSS. And I want them to be able to implement custom bottom details panel providing additional insights for \"Component X performed an action Y\", which would a) query the relevant SQL tables and b) display the returned values.\n\nI expect that for 90% of the cases the UI primitives will be quite simple: massaging the data into a dict (and adding a bunch of human-readable text / explanation), passing it to the KeyValueGrid and maybe adding some simple widgets (e.g. [?] button which displays a popup with more detailed explanation on hover / when clicked). \n\nGiven that these folks will be unfamiliar with JS / HTML / CSS, I think that creating a well-lit path for these cases is a key factor in making this possible to achieve the necessary scale by allowing them to do copy-paste-driven development (based on the existing code from other plugins) and essentially use TS is a glorified configuration language rather than a full programming language they have to learn.\n\nSo I\u0027m interested in figuring how to minimise the potential pain points / confusion (and having to debug JS / CSS when something doesn\u0027t work definitely qualifies), and I was thinking that type safety could help with that.",
+      "parentUuid": "168b50fa_ee07e253",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 29
+      },
+      "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb1e8d95_f26269c9",
@@ -408,6 +432,30 @@
       "side": 1,
       "message": "Sounds good to me. The only issue is that in its current form, PopupMenu2 doesn\u0027t support grouped items/submenus.\nIdeally this would be implemented using multiple sub-popups, but it\u0027s a little tricky. Was hoping to get this CL merged, then add the grouping/submenus later.",
       "parentUuid": "c82d51d6_a95f5d6c",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b141d79_c71312fb",
+        "filename": "ui/src/frontend/widgets/popup_menu_2.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-09T23:05:37Z",
+      "side": 1,
+      "message": "SGTM!\n\nBtw, we are currently passing a list of MenuItems for the context menu as generic table attrs [1] – it seems that we would want to use vnodes there (I hear echoes of the KeyValueGrid discussion here).\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/frontend/tables/table.ts;l\u003d53;drc\u003df7c419146890b03cd4302d1775e9fa5fd2d7e871",
+      "parentUuid": "bcaa35ad_7eba1bc5",
       "range": {
         "startLine": 28,
         "startChar": 13,
