@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff89ae98_47623fbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-09T15:17:19Z",
+      "side": 1,
+      "message": "really cool 😊 lgtm with the few comments",
+      "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf90315d_86d7c00c",
@@ -54,6 +71,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb7a421d_289c5885",
+        "filename": "ui/src/frontend/widgets/menu.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-09T15:17:19Z",
+      "side": 1,
+      "message": "out of interest does this have to be an attr or could it be passed as children?",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 7
+      },
+      "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "471c7999_82ecc0f1",
+        "filename": "ui/src/frontend/widgets/popup.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-09T15:17:19Z",
+      "side": 1,
+      "message": "nit: sp popup?",
+      "range": {
+        "startLine": 82,
+        "startChar": 20,
+        "endLine": 82,
+        "endChar": 22
+      },
+      "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "057df4a3_57e793d9",
         "filename": "ui/src/frontend/widgets/popup_menu_2.ts",
         "patchSetId": 1
@@ -65,6 +128,30 @@
       "writtenOn": "2023-03-07T18:57:46Z",
       "side": 1,
       "message": "One thing that I like about the old popup menu is that it\u0027s more strongly typed — it makes it easier to use (autocomplete) and a bit clearer from the readability perspective.\n\nDo you think that there is an option for us to pass a list of MenuItemAttrs here?\n\nI do appreciate the flexibility of vnodes, but I\u0027m worried that using them loses pretty much all type safety and associated benefits and makes it much harder to reason about how the component is actually used here (e.g. figuring out in the future if changing CSS style is safe to do or not is going to be veeeeery hard).",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 29
+      },
+      "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "420e1722_e9d35b67",
+        "filename": "ui/src/frontend/widgets/popup_menu_2.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-09T15:17:19Z",
+      "side": 1,
+      "message": "So I thought this for a long time but actually whenever I\u0027ve done something like this (e.g. the track menu buttons where originally strongly typed) I\u0027ve ended up regretting it. I\u0027ve come to value the ability to compose components - even in situations like this where it seems like you would always want to put the same components inside. Given that I would prefer to take just Vnodes here (and ideally to take them as children unless that causes issues).\n\nEven in this CL for example it\u0027s the case you need to pass two types of element here:              \n```\n   m(MenuItem, {label: \u0027Save\u0027, icon: \u0027save\u0027, disabled: true}),\n   m(MenuDivider),\n```\nand I could easily imagine 2-3 more (a pure label, a different kind of button, a slider/color picker)\n\nNot that we nesaccerily want to go full \u0027Windows forms UI\u0027 on this neaccerily but people stick cool things in menus and that can sometimes be useful:\nhttps://screenshot.googleplex.com/57qpjTAqrPXPg9N\nhttps://screenshot.googleplex.com/7uEPhLyBprbd7CT\nhttps://screenshot.googleplex.com/6q2HwErD7wsBMMa",
+      "parentUuid": "057df4a3_57e793d9",
       "range": {
         "startLine": 21,
         "startChar": 0,
@@ -111,6 +198,30 @@
       "writtenOn": "2023-03-07T18:57:46Z",
       "side": 1,
       "message": "Could we just call it PopupMenu to avoid churn?",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "6befec5c4ea66d73c807abbbbdd67713800547cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7281a3e0_fa485814",
+        "filename": "ui/src/frontend/widgets/popup_menu_2.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-09T15:17:19Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong opinion either way, just that if we call it PopupMenu we have to be doubly aggressive about removing the current PopupMenu to avoid confusion.",
+      "parentUuid": "c3be7fc8_abae04a5",
       "range": {
         "startLine": 28,
         "startChar": 13,
