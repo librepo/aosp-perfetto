@@ -22,6 +22,30 @@
       },
       "revId": "f54de71f2962627a487283130a78bdd2cc28c175",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446df6e4_0a2e97bf",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2023-03-10T21:15:02Z",
+      "side": 1,
+      "message": "\u003e Will this change affect the library when it\u0027s built for platform (not the ndk compiler)?\n\nI believe you\u0027re moving that variant from libc++_shared to libc++_static.\n\n(they are the same compiler, btw)\n\n\u003e Why do I need to specify an stl when this is build with the ndk (otherwise the build fail because it doesn\u0027t find the standard library headers), but I don\u0027t when this is compiled with the platform compiler? What\u0027s the value of this when the library is built with the platform compiler? Where is it coming from?\n\nBecause the sdk variant defaults to the basic bionic stdlib (basic C++ support, not much more than `new` and `delete`). Don\u0027t ask me why, that\u0027s just how it was when I got here and there was never any reason to change it. \"Real\" NDK builds (those done by ndk-build rather than Soong) behave the same. The platform variant defaults to libc++_shared. This is driven by https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/stl.go;l\u003d72-120;drc\u003d4c608f54b0a02cbc9055a222d197f31f86425c3e.",
+      "parentUuid": "a0df9162_be043d83",
+      "range": {
+        "startLine": 925,
+        "startChar": 0,
+        "endLine": 931,
+        "endChar": 0
+      },
+      "revId": "f54de71f2962627a487283130a78bdd2cc28c175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
