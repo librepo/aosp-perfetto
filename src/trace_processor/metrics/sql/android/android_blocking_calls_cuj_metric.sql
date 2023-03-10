@@ -74,6 +74,66 @@ UNION
 SELECT ROW_NUMBER() OVER (ORDER BY ts) AS cuj_id, *
 FROM all_cujs;
 
+-- Creates a table of dummy slices for each "binder transaction" in sysui and
+-- launcher process, where instead of the "binder transaction" slice name is
+-- replaced with the AIDL method name.
+DROP TABLE IF EXISTS sysui_launcher_binder_calls_with_name;
+CREATE TABLE sysui_launcher_binder_calls_with_name AS
+-- Temp table to avoid rejoining process and thread later multiple times.
+WITH slice_with_info AS (
+    SELECT
+        s.name,
+        s.ts,
+        s.track_id,
+        s.dur,
+        s.id,
+        process.name as process_name,
+        thread.utid,
+        process.upid,
+        s.parent_id,
+        thread.is_main_thread
+    FROM slice s
+        JOIN thread_track ON s.track_id = thread_track.id
+        JOIN thread USING (utid)
+        JOIN process USING (upid)
+),
+-- The method name is in a slice with parent "binder reply", with a specific
+-- format.
+binder_reply_with_name AS (
+    SELECT
+        s.parent_id,
+        s.name,
+        s.process_name dest_process
+    FROM slice_with_info s
+        JOIN slice parent ON parent.id = s.parent_id
+    WHERE
+        parent.name = 'binder reply'
+        AND (s.name GLOB 'AIDL::*' OR s.name GLOB 'I*')
+),
+-- Filter source slices only from sysui and launcher main thread, to improve
+-- speed in the next step.
+source_slice AS (
+    SELECT *
+    FROM slice_with_info s
+    WHERE s.is_main_thread
+        AND name = "binder transaction"
+        AND (
+            process_name = 'com.google.android.apps.nexuslauncher'
+            OR process_name = 'com.android.systemui')
+)
+SELECT
+    dest.name AS name, -- name of the binder call method
+    s.ts,
+    s.track_id,
+    s.dur,
+    s.id,
+    s.process_name,
+    s.utid,
+    s.upid
+FROM source_slice s
+    JOIN flow ON flow.slice_out = s.id
+    JOIN binder_reply_with_name dest ON flow.slice_in = dest.parent_id
+ORDER BY s.ts;
 
 DROP TABLE IF EXISTS android_blocking_calls_cuj_calls;
 CREATE TABLE android_blocking_calls_cuj_calls AS
@@ -108,6 +168,17 @@ WITH all_main_thread_relevant_slices AS (
             OR s.name GLOB 'relayoutWindow*'
             OR s.name GLOB 'ImageDecoder#decode*'
         )
+    UNION
+    SELECT
+        name,
+        ts,
+        track_id,
+        dur,
+        id,
+        process_name,
+        utid,
+        upid
+    FROM sysui_launcher_binder_calls_with_name
 ),
 -- Now we have:
 --  (1) a list of slices from the main thread of each process
@@ -183,3 +254,4 @@ SELECT AndroidBlockingCallsCujMetric('cuj', (
     FROM android_cujs cuj
     ORDER BY cuj.cuj_id ASC
 ));
+
