@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "842839a8_df763a0b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-03-10T15:54:44Z",
+      "side": 1,
+      "message": "Not exactly, there\u0027s the umbrella bug for proto annotations b/251447450",
+      "parentUuid": "b6770d16_eccd8140",
+      "revId": "6c80ff4f0a8532db81d04b2c819232d222dc3fab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5294780e_27502389",
