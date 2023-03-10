@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "295aa713_fe08c0db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-03-10T15:47:11Z",
+      "side": 1,
+      "message": "The tools/gen_all script generated diff in metrics.desciptor file. Is it expected?",
+      "revId": "87c16b25b7c4dcb4245514728bea9ea7d70c04cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
