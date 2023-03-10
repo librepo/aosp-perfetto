@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "33430b1f_807f2333",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-10T18:24:48Z",
+      "side": 1,
+      "message": "Could you add an explanation why we need them?\n\nThe need for onDestroy is clear, the need for onCreate — less so: my assumption is that whatever init code a tab needs can run in its constructor.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "a51050ac1f14b7608fe255515b2ce50b2010b9e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1a4edb16_24c32823",
