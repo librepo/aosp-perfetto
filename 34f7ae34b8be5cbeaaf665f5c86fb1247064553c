@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd4ec6d_de4cb23d",
+        "filename": "src/perfetto_cmd/config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-10T12:31:09Z",
+      "side": 1,
+      "message": "Please unnest to\n```\nelse if (category \u003d\u003d \"hyp\") {\n...\n} else {\n...\n}\n```",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 5
+      },
+      "revId": "34f7ae34b8be5cbeaaf665f5c86fb1247064553c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
