@@ -22,6 +22,30 @@
       },
       "revId": "af37d5c68759190b79273f8e76830aac22fe8e2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa80cca_188e5a13",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-10T07:27:28Z",
+      "side": 1,
+      "message": "I think that would be a great idea!",
+      "parentUuid": "4495883f_f7d0f01e",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 430,
+        "endChar": 0
+      },
+      "revId": "af37d5c68759190b79273f8e76830aac22fe8e2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
