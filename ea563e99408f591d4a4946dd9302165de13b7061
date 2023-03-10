@@ -16,6 +16,24 @@
       "message": "Friendly ping!",
       "revId": "ea563e99408f591d4a4946dd9302165de13b7061",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f00afc33_58395999",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-10T15:05:29Z",
+      "side": 1,
+      "message": "Would you mind rebasing this, please?",
+      "parentUuid": "77a68c7f_a68ab7ae",
+      "revId": "ea563e99408f591d4a4946dd9302165de13b7061",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
