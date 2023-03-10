@@ -16,6 +16,161 @@
       "message": "PTAL, thanks!",
       "revId": "c3019774de20b983568a069780d606dbafd5ef50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a0ae86_40513189",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-10T17:39:40Z",
+      "side": 1,
+      "message": "Couple of tiny immediate things, generally it\u0027s really cool! I want to spend some time read over the main classes one more time before I lgtm.\n\n[Sorry tried to send this yesterday but internet issues]",
+      "revId": "c3019774de20b983568a069780d606dbafd5ef50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f441e414_14c71840",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-10T17:39:40Z",
+      "side": 1,
+      "message": "Something like this maybe:\n\nhttps://www.typescriptlang.org/play?#code/AQ4KDAzBXA7BjALgSwPa2AQwM7YKYBOiAqrAXpvABaYBGANngBQAeAXMLHgG6ECUHLrwLAA3mFDBEVAqgDunPAoCiBWQSYAiACLIAJrADkiYHhYAHPEimpgAczwmqhPJr4BuMAF8IMBCnRgSFRUJkoA2GwOAEE1TABPAB5DTD09QwAfQ3IAW1ReTMMc6HoUc0ZDAD4+MQlQYJEmeHRsE0xgVEgsJDRIvjrJEGw5ZERqYDCa8UGZ4HgcPGAUtMM2AdmZ2nJMAGtPDcl5-CXc-LxV9YPQLYo9y9mAegejxaKSsoq1q5An6+2777APR4SCYd5fQGgHD4IikbbUOiMSb7UA+HxQOA9QK0TAacK9KLAWIEBLJVLpLKnApZYqlZDlc7VWqSBoTZqRNodLr4lr9DbDUbjSbM74vJbki6Qv63FFXMXZPB5AoQqU3Xayg7y2kfc4qyFqgHfYGg8H3K7QwgkMgUBEMZiYDzrNFAA\n\nhttps://screenshot.googleplex.com/9ic2orgbhWGMPdP",
+      "range": {
+        "startLine": 845,
+        "startChar": 0,
+        "endLine": 849,
+        "endChar": 65
+      },
+      "revId": "c3019774de20b983568a069780d606dbafd5ef50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640e6122_92370fcb",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-10T17:39:40Z",
+      "side": 1,
+      "message": "nit: `return this._ftraceCounters \u0026\u0026 this._ftraceCounters.length \u003e 0`;",
+      "range": {
+        "startLine": 470,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 5
+      },
+      "revId": "c3019774de20b983568a069780d606dbafd5ef50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d48da573_8dcf6a83",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-10T17:39:40Z",
+      "side": 1,
+      "message": "Normally when this is a problem we\u0027re letting the event bubble when we shouldn\u0027t be, do you know which text box this is coming from?",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 72
+      },
+      "revId": "c3019774de20b983568a069780d606dbafd5ef50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "861c5924_048e7ab5",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-10T17:39:40Z",
+      "side": 1,
+      "message": "nit: \u003d\u003d\u003d here",
+      "range": {
+        "startLine": 247,
+        "startChar": 46,
+        "endLine": 247,
+        "endChar": 48
+      },
+      "revId": "c3019774de20b983568a069780d606dbafd5ef50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86eedb8a_be65adcd",
+        "filename": "ui/src/tracks/ftrace/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-10T17:39:40Z",
+      "side": 1,
+      "message": "nit: ftrace?",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 33,
+        "endChar": 22
+      },
+      "revId": "c3019774de20b983568a069780d606dbafd5ef50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa87270_6455f50b",
+        "filename": "ui/src/tracks/ftrace/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-10T17:39:40Z",
+      "side": 1,
+      "message": "Left over?",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 19
+      },
+      "revId": "c3019774de20b983568a069780d606dbafd5ef50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
