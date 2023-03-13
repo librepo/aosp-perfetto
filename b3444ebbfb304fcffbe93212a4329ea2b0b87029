@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b54cbb5e_350d4727",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-13T18:27:32Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "b3444ebbfb304fcffbe93212a4329ea2b0b87029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a95a5f5_3aa1a3d4",
+        "filename": "src/trace_processor/importers/proto/network_trace_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-13T18:27:32Z",
+      "side": 1,
+      "message": "nit: move this to the bottom as it\u0027s a helper function.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 1
+      },
+      "revId": "b3444ebbfb304fcffbe93212a4329ea2b0b87029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed5611c8_c7c474e2",
+        "filename": "src/trace_processor/importers/proto/network_trace_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-13T18:27:32Z",
+      "side": 1,
+      "message": "Do you want to continue parsing the event in this case? Or just return?",
+      "range": {
+        "startLine": 96,
+        "startChar": 20,
+        "endLine": 97,
+        "endChar": 76
+      },
+      "revId": "b3444ebbfb304fcffbe93212a4329ea2b0b87029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba173cc_114f84d8",
+        "filename": "src/trace_processor/importers/proto/network_trace_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-13T18:27:32Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 117,
+        "startChar": 22,
+        "endLine": 118,
+        "endChar": 75
+      },
+      "revId": "b3444ebbfb304fcffbe93212a4329ea2b0b87029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
