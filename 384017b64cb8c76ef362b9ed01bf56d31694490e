@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "971657db_43fd90e5",
+        "filename": "src/trace_processor/stdlib/android/binder.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-13T15:14:11Z",
+      "side": 1,
+      "message": "Can you please add a comment about what we\u0027re doing here? Also a comment would be good.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 6
+      },
+      "revId": "384017b64cb8c76ef362b9ed01bf56d31694490e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "259148e1_c871dbfb",
+        "filename": "src/trace_processor/stdlib/android/binder.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-13T15:14:11Z",
+      "side": 1,
+      "message": "nit: indentation.",
+      "range": {
+        "startLine": 81,
+        "startChar": 30,
+        "endLine": 82,
+        "endChar": 6
+      },
+      "revId": "384017b64cb8c76ef362b9ed01bf56d31694490e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
