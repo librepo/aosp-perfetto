@@ -22,6 +22,30 @@
       },
       "revId": "4e009562f476ac9296b396e0c35cca8bac08cdcf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86dd4d19_74910604",
+        "filename": "src/trace_processor/importers/ftrace/pkvm_hyp_cpu_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-03-13T22:06:24Z",
+      "side": 1,
+      "message": "I have the following logic:\n\nThe hyp_enter_reason_ is common across all hyp slices, hence it is pre-interned in the c-tor. While all other fields are event-specific, hence they are not pre-interned. You can argue that several different events have \"id\", but I think it still different arguments that happen to share the name.\n\nDoes this make sense?",
+      "parentUuid": "75ca4a32_faed567a",
+      "range": {
+        "startLine": 118,
+        "startChar": 21,
+        "endLine": 118,
+        "endChar": 38
+      },
+      "revId": "4e009562f476ac9296b396e0c35cca8bac08cdcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
