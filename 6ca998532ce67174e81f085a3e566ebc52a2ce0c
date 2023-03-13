@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe01bf84_e95dfd2e",
+        "filename": "src/trace_processor/importers/proto/network_trace_module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-13T11:30:14Z",
+      "side": 1,
+      "message": "Given we call the callback straight away, why are we not just doing this in the caller? I don\u0027t see the reason for the lambda.",
+      "range": {
+        "startLine": 72,
+        "startChar": 59,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "6ca998532ce67174e81f085a3e566ebc52a2ce0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

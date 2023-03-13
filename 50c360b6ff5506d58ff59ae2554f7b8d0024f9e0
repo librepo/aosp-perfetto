@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7dfb688b_a8c68adb",
+        "filename": "src/trace_processor/importers/proto/network_trace_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-13T11:30:14Z",
+      "side": 1,
+      "message": "Please use the IncrementStats function on TraceStorage. You should see a lot of other uses on this in the codebase",
+      "parentUuid": "919b49cf_e16ed961",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 5
+      },
+      "revId": "50c360b6ff5506d58ff59ae2554f7b8d0024f9e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "310a7c29_352d60bd",
         "filename": "src/trace_processor/importers/proto/network_trace_module.cc",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-10T02:07:48Z",
       "side": 1,
       "message": "Is this okay? The method comment cautioned its use but it seemed to be the best way to copy data straight from the decoder.",
+      "range": {
+        "startLine": 109,
+        "startChar": 24,
+        "endLine": 109,
+        "endChar": 43
+      },
+      "revId": "50c360b6ff5506d58ff59ae2554f7b8d0024f9e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce149390_a425cf19",
+        "filename": "src/trace_processor/importers/proto/network_trace_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-13T11:30:14Z",
+      "side": 1,
+      "message": "I think this is a good use of this so fine to keep this.",
+      "parentUuid": "310a7c29_352d60bd",
       "range": {
         "startLine": 109,
         "startChar": 24,
