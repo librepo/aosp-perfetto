@@ -615,20 +615,22 @@ inline ::perfetto::StaticString GetEventNameTypeForLegacyEvents(
 
 // Scoped events.
 #define TRACE_EVENT0(category_group, name) \
-  INTERNAL_TRACE_EVENT_ADD_SCOPED(category_group, name)
+  TRACE_EVENT(category_group, perfetto::StaticString(name))
 #define TRACE_EVENT_WITH_FLOW0(category_group, name, bind_id, flow_flags)  \
   INTERNAL_TRACE_EVENT_ADD_SCOPED_WITH_FLOW(category_group, name, bind_id, \
                                             flow_flags)
 #define TRACE_EVENT1(category_group, name, arg1_name, arg1_val) \
-  INTERNAL_TRACE_EVENT_ADD_SCOPED(category_group, name, arg1_name, arg1_val)
+  TRACE_EVENT(category_group, perfetto::StaticString(name),     \
+              static_cast<const char*>(arg1_name), arg1_val)
 #define TRACE_EVENT_WITH_FLOW1(category_group, name, bind_id, flow_flags,  \
                                arg1_name, arg1_val)                        \
   INTERNAL_TRACE_EVENT_ADD_SCOPED_WITH_FLOW(category_group, name, bind_id, \
                                             flow_flags, arg1_name, arg1_val)
-#define TRACE_EVENT2(category_group, name, arg1_name, arg1_val, arg2_name,   \
-                     arg2_val)                                               \
-  INTERNAL_TRACE_EVENT_ADD_SCOPED(category_group, name, arg1_name, arg1_val, \
-                                  arg2_name, arg2_val)
+#define TRACE_EVENT2(category_group, name, arg1_name, arg1_val, arg2_name, \
+                     arg2_val)                                             \
+  TRACE_EVENT(category_group, perfetto::StaticString(name),                \
+              static_cast<const char*>(arg1_name), arg1_val,               \
+              static_cast<const char*>(arg2_name), arg2_val)
 #define TRACE_EVENT_WITH_FLOW2(category_group, name, bind_id, flow_flags,    \
                                arg1_name, arg1_val, arg2_name, arg2_val)     \
   INTERNAL_TRACE_EVENT_ADD_SCOPED_WITH_FLOW(category_group, name, bind_id,   \
@@ -683,17 +685,16 @@ inline ::perfetto::StaticString GetEventNameTypeForLegacyEvents(
       TRACE_EVENT_FLAG_NONE | scope, arg_name, arg_val)
 
 // Begin events.
-#define TRACE_EVENT_BEGIN0(category_group, name)                          \
-  INTERNAL_TRACE_EVENT_ADD(TRACE_EVENT_PHASE_BEGIN, category_group, name, \
-                           TRACE_EVENT_FLAG_NONE)
-#define TRACE_EVENT_BEGIN1(category_group, name, arg1_name, arg1_val)     \
-  INTERNAL_TRACE_EVENT_ADD(TRACE_EVENT_PHASE_BEGIN, category_group, name, \
-                           TRACE_EVENT_FLAG_NONE, arg1_name, arg1_val)
-#define TRACE_EVENT_BEGIN2(category_group, name, arg1_name, arg1_val,     \
-                           arg2_name, arg2_val)                           \
-  INTERNAL_TRACE_EVENT_ADD(TRACE_EVENT_PHASE_BEGIN, category_group, name, \
-                           TRACE_EVENT_FLAG_NONE, arg1_name, arg1_val,    \
-                           arg2_name, arg2_val)
+#define TRACE_EVENT_BEGIN0(category_group, name) \
+  TRACE_EVENT_BEGIN(category_group, perfetto::StaticString(name))
+#define TRACE_EVENT_BEGIN1(category_group, name, arg1_name, arg1_val) \
+  TRACE_EVENT_BEGIN(category_group, perfetto::StaticString(name),     \
+                    static_cast<const char*>(arg1_name), arg1_val)
+#define TRACE_EVENT_BEGIN2(category_group, name, arg1_name, arg1_val, \
+                           arg2_name, arg2_val)                       \
+  TRACE_EVENT_BEGIN(category_group, perfetto::StaticString(name),     \
+                    static_cast<const char*>(arg1_name), arg1_val,    \
+                    static_cast<const char*>(arg2_name), arg2_val)
 #define TRACE_EVENT_BEGIN_WITH_FLAGS0(category_group, name, flags) \
   INTERNAL_TRACE_EVENT_ADD(TRACE_EVENT_PHASE_BEGIN, category_group, name, flags)
 #define TRACE_EVENT_BEGIN_WITH_FLAGS1(category_group, name, flags, arg1_name, \
@@ -736,17 +737,13 @@ inline ::perfetto::StaticString GetEventNameTypeForLegacyEvents(
       ::perfetto::DynamicString{arg2_name}, arg2_val)
 
 // End events.
-#define TRACE_EVENT_END0(category_group, name)                          \
-  INTERNAL_TRACE_EVENT_ADD(TRACE_EVENT_PHASE_END, category_group, name, \
-                           TRACE_EVENT_FLAG_NONE)
-#define TRACE_EVENT_END1(category_group, name, arg1_name, arg1_val)     \
-  INTERNAL_TRACE_EVENT_ADD(TRACE_EVENT_PHASE_END, category_group, name, \
-                           TRACE_EVENT_FLAG_NONE, arg1_name, arg1_val)
+#define TRACE_EVENT_END0(category_group, name) TRACE_EVENT_END(category_group)
+#define TRACE_EVENT_END1(category_group, name, arg1_name, arg1_val) \
+  TRACE_EVENT_END(category_group, static_cast<const char*>(arg1_name), arg1_val)
 #define TRACE_EVENT_END2(category_group, name, arg1_name, arg1_val, arg2_name, \
                          arg2_val)                                             \
-  INTERNAL_TRACE_EVENT_ADD(TRACE_EVENT_PHASE_END, category_group, name,        \
-                           TRACE_EVENT_FLAG_NONE, arg1_name, arg1_val,         \
-                           arg2_name, arg2_val)
+  TRACE_EVENT_END(category_group, static_cast<const char*>(arg1_name),         \
+                  arg1_val, static_cast<const char*>(arg2_name), arg2_val)
 #define TRACE_EVENT_END_WITH_FLAGS0(category_group, name, flags) \
   INTERNAL_TRACE_EVENT_ADD(TRACE_EVENT_PHASE_END, category_group, name, flags)
 #define TRACE_EVENT_END_WITH_FLAGS1(category_group, name, flags, arg1_name,    \
