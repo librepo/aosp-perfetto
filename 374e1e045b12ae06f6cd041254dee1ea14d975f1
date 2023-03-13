@@ -39,6 +39,30 @@
       },
       "revId": "374e1e045b12ae06f6cd041254dee1ea14d975f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc326b4_abb67c95",
+        "filename": "src/shared_lib/test/utils.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-13T12:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f415af7_7f8fe60a",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 27
+      },
+      "revId": "374e1e045b12ae06f6cd041254dee1ea14d975f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
