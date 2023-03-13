@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a0bf24_fc81b3f8",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-13T10:52:00Z",
+      "side": 1,
+      "message": "Nit: alignment here and below.",
+      "range": {
+        "startLine": 134,
+        "startChar": 27,
+        "endLine": 134,
+        "endChar": 28
+      },
+      "revId": "172bd8090c2215e71b44ffc24b763cdce10074f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
