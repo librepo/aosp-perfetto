@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74e08386_f28bd2d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-13T16:08:47Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "1b68fea7b993bc1aeae341beb4026db43c834807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5423f0ab_83bf5674",
+        "filename": "src/trace_processor/stdlib/android/binder.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-13T16:08:47Z",
+      "side": 1,
+      "message": "nit: indentation.",
+      "range": {
+        "startLine": 69,
+        "startChar": 24,
+        "endLine": 70,
+        "endChar": 6
+      },
+      "revId": "1b68fea7b993bc1aeae341beb4026db43c834807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
