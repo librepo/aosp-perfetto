@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f97503a5_04ab346b",
+        "filename": "src/trace_processor/importers/proto/network_trace_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-03-13T18:06:46Z",
+      "side": 1,
+      "message": "Ah, I see! Should I create a new category or use an existing one (e.g. interned_data_tokenizer_errors)?",
+      "parentUuid": "7dfb688b_a8c68adb",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 5
+      },
+      "revId": "50c360b6ff5506d58ff59ae2554f7b8d0024f9e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "310a7c29_352d60bd",
         "filename": "src/trace_processor/importers/proto/network_trace_module.cc",
         "patchSetId": 1

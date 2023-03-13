@@ -22,6 +22,30 @@
       },
       "revId": "6ca998532ce67174e81f085a3e566ebc52a2ce0c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a51c54_5b971a74",
+        "filename": "src/trace_processor/importers/proto/network_trace_module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-03-13T18:06:46Z",
+      "side": 1,
+      "message": "It was to keep all access to packet_buffer_ in one place. I can remove it though.",
+      "parentUuid": "fe01bf84_e95dfd2e",
+      "range": {
+        "startLine": 72,
+        "startChar": 59,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "6ca998532ce67174e81f085a3e566ebc52a2ce0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
