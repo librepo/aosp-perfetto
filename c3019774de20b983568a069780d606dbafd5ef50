@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d567a2_f16ecaf6",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-13T16:57:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f441e414_14c71840",
+      "range": {
+        "startLine": 845,
+        "startChar": 0,
+        "endLine": 849,
+        "endChar": 65
+      },
+      "revId": "c3019774de20b983568a069780d606dbafd5ef50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "640e6122_92370fcb",
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "Ah I see, in that case you can coerce to boolean with `!!` or with `Boolean`:\n\n- https://www.typescriptlang.org/play?ssl\u003d11\u0026ssc\u003d12\u0026pln\u003d11\u0026pc\u003d19#code/FAMwrgdgxgLglgewgAhAhAKA+iGAnAQygFMBhBSGYvAZwC5kIwBbAI2oG0BdAH0gBNiIOBGL8AlA1boANsQIoA3sGSrkeYjDB4UOfETIUIVWsgBkZ5HsIlylajQB0ciAHMYAC2QA+ZAAYAbmAAX2BQSFhEFFYCPGxcG0N7WgYmNk5eASERMUlkaQQ5BWRlNXVNbRQAQir4-VsjExpzS2sDO2MHZ2I3Tx9-cSDQ8Oh4JHyCAC86xI6m1JZ2PG4+CEFhUQkpWXklFTUNLR1kACEdhRn2xocWqwSr5KcXdy9fP0GQoA\n- https://g3doc.corp.google.com/javascript/typescript/g3doc/dev/readability/styleguide.md?cl\u003dhead",
       "parentUuid": "26de8cca_e14c92fe",
+      "range": {
+        "startLine": 470,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 5
+      },
+      "revId": "c3019774de20b983568a069780d606dbafd5ef50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a3ed48b_e0b6bebf",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-13T16:57:06Z",
+      "side": 1,
+      "message": "Ah nice, Boolean(...) sounds like the most readable option.",
+      "parentUuid": "3fb41d54_0bd30c48",
       "range": {
         "startLine": 470,
         "startChar": 0,
