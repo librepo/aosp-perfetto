@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3622a59c_e513d553",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-13T15:03:21Z",
+      "side": 1,
+      "message": "This is now our second agg function. Maybe time to have a helper like SqlFunction for them.\n\nI did start to write a helper wrapper for this (when I first was implementing the stack functions, I had an aggregate one). Happy to revive that effort and land it for you to build on top.\n\nBut I am still not convinced about this being a window function, so I\u0027ll wait for your test examples. 😊",
+      "revId": "3c282acb62c1a8f0f44c609c178890aa2746444f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b7886f7_102c0a22",
@@ -175,6 +192,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74fc41cf_29fdb1c4",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-13T15:03:21Z",
+      "side": 1,
+      "message": "Yep, see my ppfor patch. \nFianl should call GetContext and step should call GetOrCreateContext",
+      "parentUuid": "a00d8728_4bd367d3",
+      "range": {
+        "startLine": 156,
+        "startChar": 41,
+        "endLine": 157,
+        "endChar": 73
+      },
+      "revId": "3c282acb62c1a8f0f44c609c178890aa2746444f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ad9e8b5_60c174c5",
         "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
         "patchSetId": 1
@@ -237,6 +278,29 @@
         "startChar": 73,
         "endLine": 178,
         "endChar": 11
+      },
+      "revId": "3c282acb62c1a8f0f44c609c178890aa2746444f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "012a1a93_d7c4025e",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-13T15:03:21Z",
+      "side": 1,
+      "message": "kFunctionName",
+      "range": {
+        "startLine": 188,
+        "startChar": 11,
+        "endLine": 188,
+        "endChar": 30
       },
       "revId": "3c282acb62c1a8f0f44c609c178890aa2746444f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
