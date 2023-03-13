@@ -58,6 +58,12 @@ GROUP BY
 -- @column server_dur dur of the server txn
 CREATE VIEW android_sync_binder_metrics_by_txn AS
 WITH
+  broken_binder_txn AS (
+    SELECT ancestor.id FROM slice
+    JOIN slice ancestor ON ancestor.id = slice.parent_id
+    WHERE ancestor.name = 'binder transaction'
+    GROUP BY ancestor.id
+    ),
   -- Adding MATERIALIZED here matters in cases where there are few/no binder
   -- transactions in the trace. Our cost estimation is not good enough to allow
   -- the query planner to see through to this fact. Instead, our cost estimation
@@ -73,7 +79,7 @@ WITH
   --  4) Improve cost estimation algorithm to allow the joins to happen the
   --     right way around.
   binder_txn AS MATERIALIZED (
-    SELECT
+SELECT
       slice.id AS binder_txn_id,
       process.name AS process_name,
       thread.name AS thread_name,
@@ -86,8 +92,9 @@ WITH
     JOIN thread_track ON slice.track_id = thread_track.id
     JOIN thread USING (utid)
     JOIN process USING (upid)
+    LEFT JOIN broken_binder_txn ON broken_binder_txn.id = slice.id
     WHERE slice.name = 'binder transaction'
-      AND NOT EXISTS(SELECT 1 FROM slice child WHERE child.parent_id = slice.id)
+    AND broken_binder_txn.id IS NULL
   ),
   binder_reply AS (
     SELECT
