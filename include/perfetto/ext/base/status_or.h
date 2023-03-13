@@ -62,6 +62,8 @@ class StatusOr {
   T* operator->() { return &value(); }
   const T* operator->() const { return &value(); }
 
+  operator base::Status() const { return status_; }
+
  private:
   StatusOr(base::Status status, base::Optional<T> value)
       : status_(std::move(status)), value_(std::move(value)) {
