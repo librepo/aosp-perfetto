@@ -118,6 +118,23 @@
       "message": "(Filed b/273234171 for the spam)",
       "revId": "5fca0c85035592105629155e6734bbb81189fcb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be5642d2_f7904a88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-13T13:53:22Z",
+      "side": 1,
+      "message": "lgtm, nice!",
+      "revId": "5fca0c85035592105629155e6734bbb81189fcb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
