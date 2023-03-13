@@ -83,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26de8cca_e14c92fe",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-13T13:10:03Z",
+      "side": 1,
+      "message": "Short circuiting `this._ftraceCounters` results in a typescript warning, because this function needs to return a boolean, and if `this._ftraceCounters` is `undefined` it ends up returning `undefined`.\n\nI guess a ternary would be more concise but that doesn\u0027t fit inside 80 chars so it would wrap anyway.\n\nI can\u0027t think of a better way... what do you think?",
+      "parentUuid": "640e6122_92370fcb",
+      "range": {
+        "startLine": 470,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 5
+      },
+      "revId": "c3019774de20b983568a069780d606dbafd5ef50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d48da573_8dcf6a83",
         "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
         "patchSetId": 8
@@ -94,6 +118,30 @@
       "writtenOn": "2023-03-10T17:39:40Z",
       "side": 1,
       "message": "Normally when this is a problem we\u0027re letting the event bubble when we shouldn\u0027t be, do you know which text box this is coming from?",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 72
+      },
+      "revId": "c3019774de20b983568a069780d606dbafd5ef50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e12f7376_d7d4a76d",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-13T13:10:03Z",
+      "side": 1,
+      "message": "It was the search box in the multiselect filter.\n\nTBH I struggled with this one. For a start I couldn\u0027t seem to get the input to keep working when I called event.stopPropagation() within it\u0027s keydown handler. Secondly I couldn\u0027t quite work out whether it was more elegant to stop propagation in the event handler of the text input, or in the hotkey handler like this. What\u0027s certainly true is that, doing it here means less typing, as we only have to do it in one place and can remove the calls to stopPropagation everywhere else. Also, this is how BlueprintJS does it (for better or for worse...) - https://github.com/palantir/blueprint/blob/c3f267f256771295bf21466320c1a20e6ae57ba0/packages/core/src/components/hotkeys/hotkeysEvents.ts#L114\n\nI also encountered other issues with calling stopPropagation() in events related to closing the popup window, because mouseDown events are sometimes blocked from reaching the document. So I think I\u0027m in the school of thought that says we should never stop propagation, and handle the event based on what the event.target is instead. But I\u0027m not sure I\u0027m fully committed to this decision.\n\nWhat do you think?",
+      "parentUuid": "d48da573_8dcf6a83",
       "range": {
         "startLine": 245,
         "startChar": 0,
@@ -127,6 +175,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dd9d3b6_fa3e5077",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-13T13:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "861c5924_048e7ab5",
+      "range": {
+        "startLine": 247,
+        "startChar": 46,
+        "endLine": 247,
+        "endChar": 48
+      },
+      "revId": "c3019774de20b983568a069780d606dbafd5ef50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86eedb8a_be65adcd",
@@ -150,6 +222,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a426b4_79817842",
+        "filename": "ui/src/tracks/ftrace/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-13T13:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86eedb8a_be65adcd",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 33,
+        "endChar": 22
+      },
+      "revId": "c3019774de20b983568a069780d606dbafd5ef50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baa87270_6455f50b",
@@ -163,6 +259,30 @@
       "writtenOn": "2023-03-10T17:39:40Z",
       "side": 1,
       "message": "Left over?",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 19
+      },
+      "revId": "c3019774de20b983568a069780d606dbafd5ef50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625ecbd4_7a29d98d",
+        "filename": "ui/src/tracks/ftrace/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-13T13:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baa87270_6455f50b",
       "range": {
         "startLine": 169,
         "startChar": 0,
