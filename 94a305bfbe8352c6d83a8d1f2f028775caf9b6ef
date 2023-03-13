@@ -16,6 +16,29 @@
       "message": "Thanks, this looks plausible to me but I am no trace processor expert.",
       "revId": "94a305bfbe8352c6d83a8d1f2f028775caf9b6ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47488dec_28d95f38",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2898,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-13T13:13:16Z",
+      "side": 1,
+      "message": "Why timestamp-1? Lying about timestamps is usually a very bad idea in trace processor which should really be avoided (in this case you might be technically fine but still).",
+      "range": {
+        "startLine": 2896,
+        "startChar": 8,
+        "endLine": 2898,
+        "endChar": 65
+      },
+      "revId": "94a305bfbe8352c6d83a8d1f2f028775caf9b6ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
