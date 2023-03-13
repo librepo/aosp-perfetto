@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88c2d830_136a68e6",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2895,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-13T13:14:16Z",
+      "side": 1,
+      "message": "I think it would be cleaner with doing `Variadic::Boolean(true)`",
+      "range": {
+        "startLine": 2892,
+        "startChar": 0,
+        "endLine": 2895,
+        "endChar": 78
+      },
+      "revId": "94a305bfbe8352c6d83a8d1f2f028775caf9b6ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47488dec_28d95f38",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 4
@@ -36,6 +59,52 @@
         "startChar": 8,
         "endLine": 2898,
         "endChar": 65
+      },
+      "revId": "94a305bfbe8352c6d83a8d1f2f028775caf9b6ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "740b5d0f_30ef4c30",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2901,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-13T13:14:16Z",
+      "side": 1,
+      "message": "You don\u0027t need to wrap it in else. There is no/little cost with always doing `map[key] \u003d true` and it would improve readability",
+      "range": {
+        "startLine": 2899,
+        "startChar": 6,
+        "endLine": 2901,
+        "endChar": 5
+      },
+      "revId": "94a305bfbe8352c6d83a8d1f2f028775caf9b6ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c54387da_e89a2e76",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2913,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-13T13:14:16Z",
+      "side": 1,
+      "message": "Can you simplify the if-else by doing `else` first and returning? It would make it easier to read. E.g. \n```\nif (!evt.start()){\n    TrackId end_id \u003d context_-\u003easync_track_set_tracker-\u003eEnd(\n        async_track, static_cast\u003cint64_t\u003e(val));\n    context_-\u003eslice_tracker-\u003eEnd(timestamp, end_id);\n    ongoing_suspend_resume_actions[current_action] \u003d false;\n    return\n}\n// Everything further is for evt.start() \u003d\u003d true\n```\nSame",
+      "range": {
+        "startLine": 2887,
+        "startChar": 0,
+        "endLine": 2913,
+        "endChar": 1
       },
       "revId": "94a305bfbe8352c6d83a8d1f2f028775caf9b6ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
