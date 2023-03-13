@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb29e99d_c7034c16",
+        "filename": "src/trace_processor/importers/proto/network_trace_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-03-13T18:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a95a5f5_3aa1a3d4",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 1
+      },
+      "revId": "b3444ebbfb304fcffbe93212a4329ea2b0b87029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed5611c8_c7c474e2",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f61861b_57ca2fa4",
+        "filename": "src/trace_processor/importers/proto/network_trace_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-03-13T18:38:52Z",
+      "side": 1,
+      "message": "I think continuing is preferred. IIUC, this happens if incremental state is lost. I\u0027d rather output events with no context, than not output anything at all.",
+      "parentUuid": "ed5611c8_c7c474e2",
+      "range": {
+        "startLine": 96,
+        "startChar": 20,
+        "endLine": 97,
+        "endChar": 76
+      },
+      "revId": "b3444ebbfb304fcffbe93212a4329ea2b0b87029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ba173cc_114f84d8",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-03-13T18:27:32Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 117,
+        "startChar": 22,
+        "endLine": 118,
+        "endChar": 75
+      },
+      "revId": "b3444ebbfb304fcffbe93212a4329ea2b0b87029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6120daaa_58984c53",
+        "filename": "src/trace_processor/importers/proto/network_trace_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-03-13T18:38:52Z",
+      "side": 1,
+      "message": "I think the for loop wouldn\u0027t do anything, but I can explicitly return (note: looking at this call stack ModuleResult::Error seems like it would stop parsing the trace altogether so I went with Handled instead).",
+      "parentUuid": "4ba173cc_114f84d8",
       "range": {
         "startLine": 117,
         "startChar": 22,
