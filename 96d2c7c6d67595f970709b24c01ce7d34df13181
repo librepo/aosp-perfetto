@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8504ee09_6dff7a05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1993860
+      },
+      "writtenOn": "2023-03-13T23:12:20Z",
+      "side": 1,
+      "message": "This somehow popped up after I submitted https://r.android.com/2458536\n\nAgain, please submit this on my behalf after approval since I don\u0027t have permissions for this repo.\n\nThanks!",
+      "revId": "96d2c7c6d67595f970709b24c01ce7d34df13181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
