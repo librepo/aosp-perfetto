@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e2d8bb4_a664faeb",
+        "filename": "src/trace_processor/importers/proto/network_trace_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-13T18:10:43Z",
+      "side": 1,
+      "message": "I think a new one makes sense here given this is quite a complex feature: given we have the flexibility to track it separately, no point mixing it in with the default one.",
+      "parentUuid": "f97503a5_04ab346b",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 5
+      },
+      "revId": "50c360b6ff5506d58ff59ae2554f7b8d0024f9e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "310a7c29_352d60bd",
         "filename": "src/trace_processor/importers/proto/network_trace_module.cc",
         "patchSetId": 1
