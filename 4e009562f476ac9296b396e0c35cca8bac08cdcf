@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ca4a32_faed567a",
+        "filename": "src/trace_processor/importers/ftrace/pkvm_hyp_cpu_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-13T22:02:57Z",
+      "side": 1,
+      "message": "optional: it\u0027s a bit odd that some constant strings are pre-interned, while others aren\u0027t. No strong opinion whether to change them one way or another.",
+      "range": {
+        "startLine": 118,
+        "startChar": 21,
+        "endLine": 118,
+        "endChar": 38
+      },
+      "revId": "4e009562f476ac9296b396e0c35cca8bac08cdcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
