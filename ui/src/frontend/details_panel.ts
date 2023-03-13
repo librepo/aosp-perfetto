@@ -25,6 +25,7 @@ import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
 import {CounterDetailsPanel} from './counter_panel';
 import {CpuProfileDetailsPanel} from './cpu_profile_panel';
 import {DEFAULT_DETAILS_CONTENT_HEIGHT} from './css_constants';
+import {DebugSliceDetailsTab} from './debug_track_v2';
 import {DragGestureHandler} from './drag_gesture_handler';
 import {FlamegraphDetailsPanel} from './flamegraph_panel';
 import {
@@ -209,6 +210,16 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
         kind: ThreadStateTab.kind,
         tag: currentSelectionTag,
         config: {
+          id: newSelection.id,
+        },
+      });
+      break;
+    case 'DEBUG_SLICE':
+      bottomTabList.addTab({
+        kind: DebugSliceDetailsTab.kind,
+        tag: currentSelectionTag,
+        config: {
+          sqlTableName: newSelection.sqlTableName,
           id: newSelection.id,
         },
       });
