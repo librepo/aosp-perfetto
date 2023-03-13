@@ -30,6 +30,7 @@ import "protos/perfetto/metrics/chrome/performance_mark_hashes.proto";
 import "protos/perfetto/metrics/chrome/reported_by_page.proto";
 import "protos/perfetto/metrics/chrome/slice_names.proto";
 import "protos/perfetto/metrics/chrome/scroll_jank.proto";
+import "protos/perfetto/metrics/chrome/scroll_jank_v2.proto";
 import "protos/perfetto/metrics/chrome/test_chrome_metric.proto";
 import "protos/perfetto/metrics/chrome/touch_jank.proto";
 import "protos/perfetto/metrics/chrome/user_event_hashes.proto";
@@ -41,6 +42,7 @@ extend TraceMetrics {
   optional FrameTimes frame_times = 1002;
   optional ReportedByPage reported_by_page = 1003;
   optional ScrollJank scroll_jank = 1004;
+  optional ScrollJankV2 scroll_jank_v2 = 1016;
   optional BlinkGcMetric blink_gc_metric = 1005;
   optional MediaMetric media_metric = 1006;
   optional TouchJank touch_jank = 1007;
