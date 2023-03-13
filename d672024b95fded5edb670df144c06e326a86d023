@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec2a69a6_dc7b6cec",
+        "filename": "src/shared_lib/test/BUILD.gn",
+        "patchSetId": 21
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-13T13:17:40Z",
+      "side": 1,
+      "message": "Agreed, done!",
+      "parentUuid": "4d092478_df8978fc",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "d672024b95fded5edb670df144c06e326a86d023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05de6ba3_54d8ef38",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-09T14:46:25Z",
       "side": 1,
       "message": "add (). In this specific case I think that not putting the () causes the struct to not be zero-initialized, see https://godbolt.org/z/Wo63d9beq .\n\nMy general rule is \"always add () after new\", there are veey few cases when you deliberately don\u0027t want to do it (and if that\u0027s the case, I add an explicit comment).",
+      "range": {
+        "startLine": 163,
+        "startChar": 38,
+        "endLine": 163,
+        "endChar": 39
+      },
+      "revId": "d672024b95fded5edb670df144c06e326a86d023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "255abad9_2cafbb33",
+        "filename": "src/shared_lib/test/api_integrationtest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-13T13:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05de6ba3_54d8ef38",
       "range": {
         "startLine": 163,
         "startChar": 38,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "897009a2_38e5e7ae",
+        "filename": "src/shared_lib/test/api_integrationtest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-13T13:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddba460e_1fa764f7",
+      "range": {
+        "startLine": 178,
+        "startChar": 20,
+        "endLine": 178,
+        "endChar": 23
+      },
+      "revId": "d672024b95fded5edb670df144c06e326a86d023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49234581_f76f816c",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-03-09T14:46:25Z",
       "side": 1,
       "message": "usually when I do these things what I do is:\n\n1. Create a local variable\n2. Take the address of it to derive the arbitrary pointer you want\n\ne.g:\n\n```\nbool ignored \u003d false;  // Just for deriving a pointer\nvoid* const kTlsPtr \u003d reinterpret_cast\u003cvoid*\u003e(\u0026ignored);\n```\n\nI\u0027ve seen compilers doing super clever things like \"This is not aligned, can\u0027t possibly be a pointer, I\u0027ll optimize it away since it\u0027s UB anyways\".\n\nUnless you are purely passing the pointer around as a void*, the risk is that if some code in the middle changes this will oddly break.",
+      "range": {
+        "startLine": 400,
+        "startChar": 14,
+        "endLine": 400,
+        "endChar": 21
+      },
+      "revId": "d672024b95fded5edb670df144c06e326a86d023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a64533dc_c1670d1b",
+        "filename": "src/shared_lib/test/api_integrationtest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-13T13:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49234581_f76f816c",
       "range": {
         "startLine": 400,
         "startChar": 14,
