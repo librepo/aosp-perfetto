@@ -88,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a34c0c0_126361ce",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2898,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2023-03-13T17:47:48Z",
+      "side": 1,
+      "message": "The purpose of lying timestamp is to avoid incomplete patterns affects traces visualization \u0026 readability. Using timestamp-1 is a way to make it easier to notice when two slices with the same name are close together, which can help to identify fake slices.\"",
+      "parentUuid": "47488dec_28d95f38",
+      "range": {
+        "startLine": 2896,
+        "startChar": 8,
+        "endLine": 2898,
+        "endChar": 65
+      },
+      "revId": "94a305bfbe8352c6d83a8d1f2f028775caf9b6ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "740b5d0f_30ef4c30",
