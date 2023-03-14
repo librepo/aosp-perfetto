@@ -33,6 +33,24 @@
       "message": "Going to leave to Ryan to look at: please feel free to loop me back in if there are any contentious points.",
       "revId": "87c16b25b7c4dcb4245514728bea9ea7d70c04cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af8f4f1_93696bc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-03-14T09:21:38Z",
+      "side": 1,
+      "message": "Seems to be resolved in the Primiano\u0027s patchset!",
+      "parentUuid": "295aa713_fe08c0db",
+      "revId": "87c16b25b7c4dcb4245514728bea9ea7d70c04cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
