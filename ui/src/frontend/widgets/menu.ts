@@ -13,23 +13,31 @@
 // limitations under the License.
 
 import * as m from 'mithril';
+import {classNames} from '../classnames';
 
 export interface MenuItemAttrs {
   label: string;
   icon?: string;
+  rightIcon?: string;
   disabled?: boolean;
+  active?: boolean;
   [htmlAttrs: string]: any;
 }
 
 // An interactive menu element with an icon.
 export class MenuItem implements m.ClassComponent<MenuItemAttrs> {
   view({attrs}: m.CVnode<MenuItemAttrs>) {
-    const {label, icon, disabled, ...htmlAttrs} = attrs;
+    const {label, icon, rightIcon, disabled, active, ...htmlAttrs} = attrs;
+
+    const classes = classNames(
+        active && 'pf-active',
+    );
 
     return m(
         'button.pf-menu-item' + (disabled ? '[disabled]' : ''),
-        htmlAttrs,
-        icon && m('i.material-icons', icon),
+        {class: classes, ...htmlAttrs},
+        icon && m('i.material-icons.pf-left-icon', icon),
+        rightIcon && m('i.material-icons.pf-right-icon', rightIcon),
         label,
     );
   }

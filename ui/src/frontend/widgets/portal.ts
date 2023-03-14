@@ -16,14 +16,24 @@ import * as m from 'mithril';
 
 type Style = string|Partial<CSSStyleDeclaration>;
 
+export interface MountOptions {
+  // Optional element to mount to.
+  container?: Element;
+}
+
 export interface PortalAttrs {
-  // Inline styles forwarded to our portal container
+  // Space delimited class list assigned to our portal.
+  className?: string;
+  // Inline styles forwarded to our portal.
   style?: Style;
-  // Called after content is mounted in the portal
-  onContentMount?: (rootElement: HTMLElement) => void;
-  // Called after the content is unmounted from the portal
-  onContentUnmount?: (rootElement: HTMLElement) => void;
-  // Called when the content is updated
+  // Called before our portal's content is rendered.
+  // This gives us the opportinuty to customise where to mount our portal.
+  onBeforeContentMount?: (dom: Element) => MountOptions;
+  // Called after our portal is created and its content rendered.
+  onContentMount?: (portalElement: HTMLElement) => void;
+  // Called before our portal is removed, before content is removed.
+  onContentUnmount?: (portalElement: HTMLElement) => void;
+  // Called whenever content is updated inside our portal.
   onContentUpdate?: () => void;
 }
 
@@ -40,69 +50,71 @@ export interface PortalAttrs {
 // z-index might need to be set to be above the others, but at least the
 // stacking contexts are easier to manage.
 export class Portal implements m.ClassComponent<PortalAttrs> {
-  private rootElement?: HTMLElement;
-  private component?: m.Component;
+  private portalElement?: HTMLElement;
+  private containerElement?: Element;
 
-  oncreate({attrs, children}: m.VnodeDOM<PortalAttrs, this>) {
+  oncreate({attrs, children, dom}: m.VnodeDOM<PortalAttrs, this>) {
     const {
-      onContentUpdate = () => {},
-      onContentMount = (_) => {},
+      onContentMount = () => {},
+      onBeforeContentMount = (): MountOptions => ({}),
     } = attrs;
-    // Create a new div, assigning styles from our attrs
-    const rootElement = document.createElement('div');
-    Object.assign(rootElement.style, attrs.style);
 
-    // Attach it to the body of the document
-    document.body.appendChild(rootElement);
+    // Create a new div and attach it to the document body
+    this.portalElement = document.createElement('div');
 
-    this.rootElement = rootElement;
+    const mountOptions = onBeforeContentMount(dom);
+    const {
+      container = document.body,
+    } = mountOptions;
 
-    // Create a proxy component which just returns the children
-    this.component = {
-      view: () => children,
-      onupdate: () => onContentUpdate(),
-    };
+    this.containerElement = container;
 
-    // Mount this component in the root element
-    m.mount(this.rootElement, this.component);
+    container.appendChild(this.portalElement);
+    this.applyPortalProps(attrs);
+
+    // Render our children into the portal element
+    m.render(this.portalElement, children);
 
     // At this point, all children of the portal will have had their
     // oncreate() function calls which the owner of portal has no visibility
-    // into so we can notify it through the callback if one exists
-    onContentMount(this.rootElement);
+    // into so we can notify it through the callback
+    onContentMount(this.portalElement);
   }
 
-  onbeforeupdate({children}: m.Vnode<PortalAttrs>) {
-    // We need to jump in before view is called to replace our pseudo view
-    // component, updating its children to ours...
-    if (!this.component) {
-      return false;
+  onupdate({attrs, children}: m.VnodeDOM<PortalAttrs, this>) {
+    const {onContentUpdate = () => {}} = attrs;
+
+    if (this.portalElement) {
+      // We can now update the styles
+      this.applyPortalProps(attrs);
+      // Re-render out children into the portal element
+      m.render(this.portalElement, children);
+      onContentUpdate();
     }
-    this.component.view = () => children;
-    return true;
-  }
-
-  onupdate({attrs}: m.VnodeDOM<PortalAttrs, this>) {
-    // We can now update the styles
-    Object.assign(this.rootElement!.style, attrs.style);
   }
 
   onremove({attrs}: m.VnodeDOM<PortalAttrs, this>) {
     const {onContentUnmount = () => {}} = attrs;
-    // If the body contains our rootelement, unmount it (mount null?) and
-    // remove the div from the root element
-    if (this.rootElement) {
-      if (document.body.contains(this.rootElement)) {
-        onContentUnmount(this.rootElement);
-        m.mount(this.rootElement!, null);
-        document.body.removeChild(this.rootElement);
+    const container = this.containerElement ?? document.body;
+    if (this.portalElement) {
+      if (container.contains(this.portalElement)) {
+        onContentUnmount(this.portalElement);
+        // Render null to ensure lifecycle elements are called on all previously
+        // rendered vnodes
+        m.render(this.portalElement, null);
+        container.removeChild(this.portalElement);
       }
     }
   }
 
-  view(_: m.Vnode<PortalAttrs, this>): void|m.Children {
-    // We can return nothing here, we just want to get involved with
-    // lifecycle events
-    return null;
+  view() {
+    return m('span', {style: {display: 'none'}});
+  }
+
+  private applyPortalProps(attrs: PortalAttrs) {
+    if (this.portalElement) {
+      this.portalElement.className = attrs.className ?? '';
+      Object.assign(this.portalElement.style, attrs.style);
+    }
   }
 }
