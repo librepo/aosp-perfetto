@@ -16,6 +16,414 @@
       "message": "This is the first draft of the \"Low level\" Tree component, as discussed in our design doc.\n\nI switched to using this Tree component in the ThreadStateTab so I could try it out on a solid example, but I\u0027m happy to put this back before merging - it\u0027s more for demonstration.\n\nPTAL and let me know what you think, thanks!",
       "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac83544d_61e197c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-14T21:49:54Z",
+      "side": 1,
+      "message": "\\o/\n\nLooks really great, minor comments below.",
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a21e34_9fd0482e",
+        "filename": "ui/src/assets/widgets/tree.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-14T21:49:54Z",
+      "side": 1,
+      "message": "nit: extra whitespace?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 2
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a4ee9b3_452968ae",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-14T21:49:54Z",
+      "side": 1,
+      "message": "Process ref is not clickable yet (will need aosp/2443564 for that), so let\u0027s just make this plain text for now?\n\nOn a side note, I would really like to have consistent visual language in the UI for different types of actions: select and shift the viewport (what the \"State\" currently does) and \"open a new tab and switch to it, without affecting the viewport\" (what the process / thread reference links would do). Would be great to settle on a pair of icons to communicate this distinction to the user.\n\n(and maybe even more, as we also have smaller distinction between \"",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 75
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a71972af_d128d882",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-14T21:49:54Z",
+      "side": 1,
+      "message": "The \"key\" and \"value\" columns feel to be too close together when I look at the ThreadState tab. Could we add ~10px gap between them to make it more visually clear?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 13
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "371bf8ae_0b09c2b0",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-14T21:49:54Z",
+      "side": 1,
+      "message": "Could we have a dedicated component for a subtree displaying ThreadState for reusability?",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 10
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57bbdb3e_8aacbb21",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-14T21:49:54Z",
+      "side": 1,
+      "message": "Could we make it the default and remove the need for the users to pass className explicitly?",
+      "range": {
+        "startLine": 94,
+        "startChar": 21,
+        "endLine": 94,
+        "endChar": 37
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "003b2271_110be202",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-14T21:49:54Z",
+      "side": 1,
+      "message": "Is it time to add `m(Timestamp, {ts: state.ts})`?",
+      "range": {
+        "startLine": 96,
+        "startChar": 38,
+        "endLine": 96,
+        "endChar": 74
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36c1ae8f_ae84f4bb",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-14T21:49:54Z",
+      "side": 1,
+      "message": "Would be really nice if we could automatically filter out null values.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c7749b_ec342473",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-14T21:49:54Z",
+      "side": 1,
+      "message": "Could we move this check inside renderWakerThread?",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 29
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac98627f_a4daa102",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-14T21:49:54Z",
+      "side": 1,
+      "message": "I\u0027m a little bit concerned that this looks very similar to the buttons used to collapse / expand subtrees — I wonder if we could add more visual distinction here?",
+      "range": {
+        "startLine": 116,
+        "startChar": 58,
+        "endLine": 116,
+        "endChar": 69
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fece3d99_e915e75f",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-14T21:49:54Z",
+      "side": 1,
+      "message": "Could we turn this into \"Id\" component, taking `tableName` and `id`?",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 127,
+        "endChar": 11
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b906339_c3db4a26",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-14T21:49:54Z",
+      "side": 1,
+      "message": "nit: renderState?",
+      "range": {
+        "startLine": 156,
+        "startChar": 9,
+        "endLine": 156,
+        "endChar": 21
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15af140d_322a0991",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-14T21:49:54Z",
+      "side": 1,
+      "message": "Btw, could we slightly increase the gap between the text and the icon? Currently it feels a bit too close to me.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 24
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7733231_c333c52d",
+        "filename": "ui/src/frontend/widgets/tree.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-14T21:49:54Z",
+      "side": 1,
+      "message": "Could we add brief comments explaining the difference between these two?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d12d0b_7c765e2f",
+        "filename": "ui/src/frontend/widgets/tree.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-14T21:49:54Z",
+      "side": 1,
+      "message": "A couple of thoughts here on the UX:\n\n- When the tree is fully expanded, we should not show anything next for the rows corresponding to the dictionaries: e.g on [this](https://screenshot.googleplex.com/95DrzHnLwRhyTpq) screenshot I don\u0027t think that it\u0027s helpful to have \"foo: bar, baz: qux\" next to \"Args\".\n\n- When the tree is collapsed, we should show a some kind of preview: e.g. [here](https://screenshot.googleplex.com/6jmtnjzsgFgCGNS) I would want to see something like `[corge, grault, ...]` next to \"quux\".\n\n- [This view](https://screenshot.googleplex.com/8p7ek3u2bfg86mh) makes it seem that the \"args\" is a dictionary with two elements. Ideally I would have liked to see something like `{ foo: bar, baz: qux, ... }` or even `{ foo: bar, baz: qux, quux: ... }` as a preview.\n\nBonus points: would be really nice to show the number of elements (e.g. `[... (4 items)]` or `{... (4 items)}`.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 58
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5193371d_8e262ac8",
+        "filename": "ui/src/frontend/widgets/tree.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-14T21:49:54Z",
+      "side": 1,
+      "message": "I wonder if \"key\" and \"value\" would be more semantic here? (and \"key\" is shorter than \"left\" :) ).",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e64281f_d060766e",
+        "filename": "ui/src/frontend/widgets/tree.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-14T21:49:54Z",
+      "side": 1,
+      "message": "I wonder if m.Vnode\u003cAttrs\u003e would work better here?\n\n(with Attrs having \"preview\" property to be used to show collapsed things)",
+      "range": {
+        "startLine": 42,
+        "startChar": 10,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f870f08f_b5f06ec3",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-14T21:49:54Z",
+      "side": 1,
+      "message": "I really like the UX around this element — especially the icon, which makes it clear that there is a context menu.",
+      "range": {
+        "startLine": 489,
+        "startChar": 14,
+        "endLine": 507,
+        "endChar": 22
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
