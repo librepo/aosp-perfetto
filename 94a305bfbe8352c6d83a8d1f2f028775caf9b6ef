@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79e97ebb_d2912980",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2898,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-14T12:56:46Z",
+      "side": 1,
+      "message": "If we need to improve the visualization, we should do that not lie about the timestamps here. Please keep it as timestamp not timestamp - 1.",
+      "parentUuid": "3a34c0c0_126361ce",
+      "range": {
+        "startLine": 2896,
+        "startChar": 8,
+        "endLine": 2898,
+        "endChar": 65
+      },
+      "revId": "94a305bfbe8352c6d83a8d1f2f028775caf9b6ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "740b5d0f_30ef4c30",
