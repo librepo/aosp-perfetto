@@ -14,8 +14,8 @@
 
 import * as m from 'mithril';
 
-import {Menu} from './menu';
-import {Popup, PopupPosition} from './popup';
+import {Menu, MenuItem, MenuItemAttrs} from './menu';
+import {ActivationMode, Popup, PopupPosition} from './popup';
 
 interface PopupMenu2Attrs {
   // The trigger is mithril component which is used to toggle the popup when
@@ -27,12 +27,15 @@ interface PopupMenu2Attrs {
   // Beware this element will have its `onclick`, `ref`, and `active` attributes
   // overwritten.
   trigger: m.Vnode<any, any>;
-  // Close the popup menu when any of the menu items are clicked.
-  // Defaults to false.
-  closeOnItemClick?: boolean;
   // Which side of the trigger to place to popup.
-  // Defaults to "Auto".
+  // Defaults to "bottom".
   popupPosition?: PopupPosition;
+  // How the popup is opened.
+  // Defaults to "click".
+  activationMode?: ActivationMode;
+  // Whether we should show the little arrow pointing to the trigger.
+  // Defaults to true.
+  showArrow?: boolean;
 }
 
 // A combination of a Popup and a Menu component.
@@ -40,19 +43,42 @@ interface PopupMenu2Attrs {
 // MenuDividers, but really they can be any Mithril component.
 export class PopupMenu2 implements m.ClassComponent<PopupMenu2Attrs> {
   view({attrs, children}: m.CVnode<PopupMenu2Attrs>) {
-    const {
-      trigger,
-      popupPosition,
-      closeOnItemClick,
-    } = attrs;
+    const {trigger, popupPosition = PopupPosition.Bottom, ...popupAttrs} =
+        attrs;
 
     return m(
         Popup,
         {
           trigger,
           position: popupPosition,
-          closeOnContentClick: closeOnItemClick,
+          closeOnContentClick: true,
+          ...popupAttrs,
         },
         m(Menu, children));
+  }
+};
+
+// Utility component for a MenuItem contained within a PopupMenu2 component.
+// Unless otherwise specified, the rightIcon will be a right chevron.
+// The PopupMenu2 is configured without an arrow and to activate on hover.
+export class NestedMenuItem implements m.ClassComponent<MenuItemAttrs> {
+  view({attrs, children}: m.CVnode<MenuItemAttrs>) {
+    const {
+      rightIcon = 'chevron_right',
+    } = attrs;
+
+    return m(
+        PopupMenu2,
+        {
+          popupPosition: PopupPosition.RightStart,
+          trigger: m(MenuItem, {
+            rightIcon,
+            ...attrs,
+          }),
+          activationMode: ActivationMode.Hover,
+          showArrow: false,
+        },
+        children,
+    );
   }
 };
