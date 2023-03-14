@@ -16,6 +16,109 @@
       "message": "Hi Stephen: Just fyi, I am currently unable to run Trace Processor diff tests locally due to a Perfetto testing bug -- I\u0027ve asked the Perfetto team for advice on how to resolve this.",
       "revId": "416f962ff49d218a5d47bae68a2067811283156b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4736447_b8c95d38",
+        "filename": "protos/perfetto/metrics/chrome/all_chrome_metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-03-14T10:36:17Z",
+      "side": 1,
+      "message": "nit: Please fix at least the new one.",
+      "range": {
+        "startLine": 39,
+        "startChar": 52,
+        "endLine": 39,
+        "endChar": 59
+      },
+      "revId": "416f962ff49d218a5d47bae68a2067811283156b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51ca2855_3b8a1852",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v2.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-03-14T10:36:17Z",
+      "side": 1,
+      "message": "ChromeScrollJank (see todo in all_chrome_metrics.proto)",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "416f962ff49d218a5d47bae68a2067811283156b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5320073_1e89b4ba",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v2.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-03-14T10:36:17Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to include both, lets just put nonqueuing into janky_scroll_ns",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "416f962ff49d218a5d47bae68a2067811283156b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fad8da6a_37947b4e",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v2.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-03-14T10:36:17Z",
+      "side": 1,
+      "message": "Can we add other fields from the original ScrollJank that makes sense?\n\nI.E. num_event_latencices, num_janky_event_latencies, etc\n\nmost except for jank budget makes sense.",
+      "revId": "416f962ff49d218a5d47bae68a2067811283156b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0880b960_6a04f8d6",
+        "filename": "test/trace_processor/diff_tests/chrome/scroll_jank_v2.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-03-14T10:36:17Z",
+      "side": 1,
+      "message": "Should this not be the expected values from the trace?\n\nIt would be good also to compare to scroll_jank (v1) there is mild changes but I think in a small one off trace we should be able to quickly determine the differences and just track it.",
+      "revId": "416f962ff49d218a5d47bae68a2067811283156b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
