@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eaffa7e_d0b0d93c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-14T18:09:59Z",
+      "side": 1,
+      "message": "This is the first draft of the \"Low level\" Tree component, as discussed in our design doc.\n\nI switched to using this Tree component in the ThreadStateTab so I could try it out on a solid example, but I\u0027m happy to put this back before merging - it\u0027s more for demonstration.\n\nPTAL and let me know what you think, thanks!",
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
