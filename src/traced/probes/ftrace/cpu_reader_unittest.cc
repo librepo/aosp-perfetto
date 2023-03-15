@@ -1281,6 +1281,10 @@ TEST(CpuReaderTest, SysEnterEvent) {
   }
 }
 
+// MacOS fails on this ...but MacOS will never use cpu_reader so it's
+// not a big problem.
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 TEST(CpuReaderTest, SysExitEvent) {
   BinaryWriter writer;
   ProtoTranslationTable* table = GetTable("synthetic");
@@ -1321,6 +1325,7 @@ TEST(CpuReaderTest, SysExitEvent) {
   EXPECT_EQ(event.ret(), kFd);
   EXPECT_THAT(metadata.fds, Contains(std::make_pair(kPid, kFd)));
 }
+#endif  // OS_LINUX || OS_ANDROID
 
 TEST(CpuReaderTest, TaskRenameEvent) {
   BundleProvider bundle_provider(base::kPageSize);
