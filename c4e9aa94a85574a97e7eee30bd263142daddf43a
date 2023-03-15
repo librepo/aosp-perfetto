@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c489dd2_d71922c2",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-15T14:14:05Z",
+      "side": 1,
+      "message": "Why do you need this? it\u0027s bad practice to have unittests depending on private functions.",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 32
+      },
+      "revId": "c4e9aa94a85574a97e7eee30bd263142daddf43a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01424e98_50c978dc",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-15T14:14:05Z",
+      "side": 1,
+      "message": "Please have a helper function for this so all the statics will be a single variable. right now, you could log up to 30 times.",
+      "range": {
+        "startLine": 221,
+        "startChar": 26,
+        "endLine": 224,
+        "endChar": 60
+      },
+      "revId": "c4e9aa94a85574a97e7eee30bd263142daddf43a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "706106a8_644a85dd",
+        "filename": "src/trace_processor/prelude/functions/utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-15T14:14:05Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to dlog here.",
+      "range": {
+        "startLine": 325,
+        "startChar": 22,
+        "endLine": 330,
+        "endChar": 56
+      },
+      "revId": "c4e9aa94a85574a97e7eee30bd263142daddf43a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed25a38_d172df3a",
+        "filename": "src/trace_processor/prelude/functions/utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-15T14:14:05Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 373,
+        "startChar": 24,
+        "endLine": 378,
+        "endChar": 58
+      },
+      "revId": "c4e9aa94a85574a97e7eee30bd263142daddf43a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
