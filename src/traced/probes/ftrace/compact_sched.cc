@@ -191,7 +191,10 @@ CompactSchedEventFormat InvalidCompactSchedEventFormatForTesting() {
 CompactSchedConfig CreateCompactSchedConfig(
     const FtraceConfig& request,
     const CompactSchedEventFormat& compact_format) {
-  if (!request.compact_sched().enabled())
+  const FtraceConfig::CompactSchedConfig& compact = request.compact_sched();
+
+  // Compact sched defaults to on but can be forced off:
+  if (compact.has_enabled() && !compact.enabled())
     return CompactSchedConfig{/*enabled=*/false};
 
   if (!compact_format.format_valid)
