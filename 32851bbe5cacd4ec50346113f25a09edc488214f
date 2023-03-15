@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "def2e77f_6dcefcd4",
+        "filename": "src/trace_processor/stdlib/pkvm/hypervisor.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-03-15T15:56:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "351ab593_d852e3d5",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "32851bbe5cacd4ec50346113f25a09edc488214f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16d72fd7_b3a8077b",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-15T14:16:18Z",
       "side": 1,
       "message": "Two problems:\n1) this is an invalid join. slice.id !\u003d raw.id generally\n2) We disallow depending on the raw table in tests. If you need the CPU column to be exposed, please join on cpu_track instead.",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "32851bbe5cacd4ec50346113f25a09edc488214f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f689d97_80cade4d",
+        "filename": "src/trace_processor/stdlib/pkvm/hypervisor.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-03-15T15:56:07Z",
+      "side": 1,
+      "message": "Done. Per our discussion offline exposed the cpu_track table to SQL. Please let me know if you prefer to have a separate patch for it",
+      "parentUuid": "16d72fd7_b3a8077b",
       "range": {
         "startLine": 31,
         "startChar": 10,
