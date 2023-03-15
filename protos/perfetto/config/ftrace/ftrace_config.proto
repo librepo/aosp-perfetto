@@ -33,6 +33,11 @@ message FtraceConfig {
   message CompactSchedConfig {
     // If true, and sched_switch or sched_waking ftrace events are enabled,
     // record those events in the compact format.
+    // If false force the non-compact format.
+    // Since Android 14 (U) / v34.0:
+    //  - if unset defaults to enabled
+    // Previously:
+    //  - if unset defaults to disabled
     optional bool enabled = 1;
   }
   optional CompactSchedConfig compact_sched = 12;

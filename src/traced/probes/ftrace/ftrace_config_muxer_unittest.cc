@@ -1132,12 +1132,16 @@ TEST_F(FtraceConfigMuxerTest, CompactSchedConfig) {
   table_ = CreateFakeTable(valid_compact_format);
   FtraceConfigMuxer model(&ftrace, table_.get(), GetSyscallTable(), {});
 
-  // First data source - request compact encoding.
+  // First data source - request compact encoding explicitly.
   FtraceConfig config_enabled = CreateFtraceConfig({"sched/sched_switch"});
   config_enabled.mutable_compact_sched()->set_enabled(true);
 
-  // Second data source - no compact encoding (default).
+  // Second data source - default (compact encoding on)
+  FtraceConfig config_default = CreateFtraceConfig({"sched/sched_switch"});
+
+  // Second data source - disable compact encoding explicitly
   FtraceConfig config_disabled = CreateFtraceConfig({"sched/sched_switch"});
+  config_disabled.mutable_compact_sched()->set_enabled(false);
 
   ON_CALL(ftrace, ReadFileIntoString("/root/current_tracer"))
       .WillByDefault(Return("nop"));
@@ -1145,7 +1149,7 @@ TEST_F(FtraceConfigMuxerTest, CompactSchedConfig) {
       .WillByDefault(Return("0"));
 
   {
-    FtraceConfigId id = 73;
+    FtraceConfigId id = 42;
     ASSERT_TRUE(model.SetupConfig(id, config_enabled));
     const FtraceDataSourceConfig* ds_config = model.GetDataSourceConfig(id);
     ASSERT_TRUE(ds_config);
@@ -1154,7 +1158,16 @@ TEST_F(FtraceConfigMuxerTest, CompactSchedConfig) {
     EXPECT_TRUE(ds_config->compact_sched.enabled);
   }
   {
-    FtraceConfigId id = 87;
+    FtraceConfigId id = 43;
+    ASSERT_TRUE(model.SetupConfig(id, config_default));
+    const FtraceDataSourceConfig* ds_config = model.GetDataSourceConfig(id);
+    ASSERT_TRUE(ds_config);
+    EXPECT_THAT(ds_config->event_filter.GetEnabledEvents(),
+                Contains(kFakeSchedSwitchEventId));
+    EXPECT_TRUE(ds_config->compact_sched.enabled);
+  }
+  {
+    FtraceConfigId id = 44;
     ASSERT_TRUE(model.SetupConfig(id, config_disabled));
     const FtraceDataSourceConfig* ds_config = model.GetDataSourceConfig(id);
     ASSERT_TRUE(ds_config);
