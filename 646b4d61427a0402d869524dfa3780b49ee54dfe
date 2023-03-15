@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7586fd_5fd4bce2",
+        "filename": "src/trace_processor/importers/common/clock_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-15T11:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "366c57a9_52153762",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 48
+      },
+      "revId": "646b4d61427a0402d869524dfa3780b49ee54dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8b49ddf_4ea41229",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-14T17:33:58Z",
       "side": 1,
       "message": "If you\u0027re going to errstatus, there\u0027s no point for the dlog to exist. Just make this the only return condition and remove the branch.",
+      "range": {
+        "startLine": 229,
+        "startChar": 28,
+        "endLine": 232,
+        "endChar": 75
+      },
+      "revId": "646b4d61427a0402d869524dfa3780b49ee54dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8ea9b8_16ddb5cb",
+        "filename": "src/trace_processor/importers/common/clock_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-15T11:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8b49ddf_4ea41229",
       "range": {
         "startLine": 229,
         "startChar": 28,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d516583e_1ef98755",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-15T11:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c835b3ff_6109383b",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 16
+      },
+      "revId": "646b4d61427a0402d869524dfa3780b49ee54dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25a52ad7_63d33367",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-03-14T17:33:58Z",
       "side": 1,
       "message": "`IsConvertedSequenceClock` is more accurate.",
+      "range": {
+        "startLine": 157,
+        "startChar": 14,
+        "endLine": 157,
+        "endChar": 36
+      },
+      "revId": "646b4d61427a0402d869524dfa3780b49ee54dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb0c496_9f097ef5",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-15T11:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25a52ad7_63d33367",
       "range": {
         "startLine": 157,
         "startChar": 14,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf2d9aa2_a0ecf7bc",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-15T11:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0541fb1_6a3b7268",
+      "range": {
+        "startLine": 158,
+        "startChar": 24,
+        "endLine": 159,
+        "endChar": 56
+      },
+      "revId": "646b4d61427a0402d869524dfa3780b49ee54dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c44b23a_5f22ec6d",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-03-14T17:33:58Z",
       "side": 1,
       "message": "as above.",
+      "range": {
+        "startLine": 219,
+        "startChar": 26,
+        "endLine": 220,
+        "endChar": 58
+      },
+      "revId": "646b4d61427a0402d869524dfa3780b49ee54dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b298fa0_4015e569",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-15T11:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c44b23a_5f22ec6d",
       "range": {
         "startLine": 219,
         "startChar": 26,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47fdb72e_ed9ccf12",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-15T11:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f2181f1_9d8cab66",
+      "range": {
+        "startLine": 269,
+        "startChar": 26,
+        "endLine": 270,
+        "endChar": 58
+      },
+      "revId": "646b4d61427a0402d869524dfa3780b49ee54dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d50294a_492f6d73",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-03-14T17:33:58Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 311,
+        "startChar": 50,
+        "endLine": 314,
+        "endChar": 0
+      },
+      "revId": "646b4d61427a0402d869524dfa3780b49ee54dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "364512cc_a5156e46",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-15T11:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d50294a_492f6d73",
       "range": {
         "startLine": 311,
         "startChar": 50,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aca0a2d7_c1c35b3b",
+        "filename": "src/trace_processor/prelude/functions/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-15T11:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5354f5a7_4721b116",
+      "range": {
+        "startLine": 325,
+        "startChar": 22,
+        "endLine": 326,
+        "endChar": 28
+      },
+      "revId": "646b4d61427a0402d869524dfa3780b49ee54dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9016599_629534e7",
@@ -221,6 +437,30 @@
       "writtenOn": "2023-03-14T17:33:58Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 368,
+        "startChar": 24,
+        "endLine": 370,
+        "endChar": 28
+      },
+      "revId": "646b4d61427a0402d869524dfa3780b49ee54dfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2a3344_30ea5c5f",
+        "filename": "src/trace_processor/prelude/functions/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-15T11:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9016599_629534e7",
       "range": {
         "startLine": 368,
         "startChar": 24,
