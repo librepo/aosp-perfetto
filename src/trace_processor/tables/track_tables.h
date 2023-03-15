@@ -18,6 +18,7 @@
 #define SRC_TRACE_PROCESSOR_TABLES_TRACK_TABLES_H_
 
 #include "src/trace_processor/tables/macros.h"
+#include "src/trace_processor/tables/track_tables_py.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -32,8 +33,6 @@ namespace tables {
   C(StringPool::Id, name)                            \
   C(base::Optional<TrackTable::Id>, parent_id)       \
   C(base::Optional<uint32_t>, source_arg_set_id)
-
-PERFETTO_TP_TABLE(PERFETTO_TP_TRACK_TABLE_DEF);
 
 // @tablegroup Tracks
 #define PERFETTO_TP_PROCESS_TRACK_TABLE_DEF(NAME, PARENT, C) \
