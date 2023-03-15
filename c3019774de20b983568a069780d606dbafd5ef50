@@ -226,6 +226,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad5b3838_d524a28a",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-15T14:42:42Z",
+      "side": 1,
+      "message": "Discussed offline, lets try doing stopPropagation in the popup after the redraw fix.",
+      "parentUuid": "e12f7376_d7d4a76d",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 72
+      },
+      "revId": "c3019774de20b983568a069780d606dbafd5ef50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "861c5924_048e7ab5",
         "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
         "patchSetId": 8
