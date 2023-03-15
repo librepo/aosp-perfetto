@@ -22,6 +22,30 @@
       },
       "revId": "da0a088bd1753304b1bed863cfd9377c98a54612",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a2a914_c7bffd72",
+        "filename": "test/trace_processor/diff_tests/chrome/chrome_scroll_jank_v2.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-03-15T16:52:40Z",
+      "side": 1,
+      "message": "No, these are placeholder numbers.\n\nPlease see this comment (https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2486276/comment/0880b960_6a04f8d6/) for more context.",
+      "parentUuid": "f0b3a903_95d00b14",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 5
+      },
+      "revId": "da0a088bd1753304b1bed863cfd9377c98a54612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
