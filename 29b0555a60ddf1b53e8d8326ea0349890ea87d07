@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a95812f_bd27de21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-15T21:42:23Z",
+      "side": 1,
+      "message": "Looks good! Again, not too familiar with some parts this CL touches so I would like a second opinion hence the +1.",
+      "revId": "29b0555a60ddf1b53e8d8326ea0349890ea87d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94337a4b_4cd528d1",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-15T21:42:23Z",
+      "side": 1,
+      "message": "Suggest a getter for this?\n```\nget engineId(): string {\n  return this.engine.id;\n}\n```",
+      "revId": "29b0555a60ddf1b53e8d8326ea0349890ea87d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f804ba28_e679e0ef",
+        "filename": "ui/src/frontend/debug_track_v2.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-15T21:42:23Z",
+      "side": 1,
+      "message": "I feel like this component should live in `query_result_tab.ts`?",
+      "revId": "29b0555a60ddf1b53e8d8326ea0349890ea87d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdfd4858_c579b826",
+        "filename": "ui/src/frontend/debug_track_v2.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-15T21:42:23Z",
+      "side": 1,
+      "message": "As discussed, this could use some styling, or perhaps we could use our new Tree component!",
+      "revId": "29b0555a60ddf1b53e8d8326ea0349890ea87d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ddd26c6_6d21f411",
+        "filename": "ui/src/frontend/debug_track_v2.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-15T21:42:23Z",
+      "side": 1,
+      "message": "We should make sure these columns have the correct type before using them to avoid crashing the UI.",
+      "revId": "29b0555a60ddf1b53e8d8326ea0349890ea87d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
