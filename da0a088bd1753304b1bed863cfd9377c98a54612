@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0b3a903_95d00b14",
+        "filename": "test/trace_processor/diff_tests/chrome/chrome_scroll_jank_v2.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-03-15T16:48:12Z",
+      "side": 1,
+      "message": "We are testing on a trace without any scrolling? I think we should have a better test trace for sure.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 5
+      },
+      "revId": "da0a088bd1753304b1bed863cfd9377c98a54612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

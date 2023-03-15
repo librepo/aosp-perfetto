@@ -212,6 +212,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e648322_7bc975d4",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v2.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-03-15T16:48:12Z",
+      "side": 1,
+      "message": "the pixel team uses the counts to make their FPS metric so they might not be unblocked without it. But fair enough.",
+      "parentUuid": "8f9fe576_05fd9402",
+      "revId": "416f962ff49d218a5d47bae68a2067811283156b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0880b960_6a04f8d6",
