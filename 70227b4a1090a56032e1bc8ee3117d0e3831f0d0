@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02f858f3_e714c41a",
+        "filename": "src/trace_processor/stdlib/pkvm/hypervisor.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-15T16:50:43Z",
+      "side": 1,
+      "message": "Do we need the arg_set_id column? Can we just expose the columns you would need here?",
+      "range": {
+        "startLine": 29,
+        "startChar": 62,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "70227b4a1090a56032e1bc8ee3117d0e3831f0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e8b93d4_f859b979",
         "filename": "test/trace_processor/diff_tests/pkvm/pkvm_hypervisor_events.out",
         "patchSetId": 2
