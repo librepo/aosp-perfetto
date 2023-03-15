@@ -16,93 +16,103 @@ import * as m from 'mithril';
 
 type Style = string|Partial<CSSStyleDeclaration>;
 
+export interface MountOptions {
+  // Optional element to mount to.
+  container?: Element;
+}
+
 export interface PortalAttrs {
-  // Inline styles forwarded to our portal container
+  // Space delimited class list assigned to our portal.
+  className?: string;
+  // Inline styles forwarded to our portal.
   style?: Style;
-  // Called after content is mounted in the portal
-  onContentMount?: (rootElement: HTMLElement) => void;
-  // Called after the content is unmounted from the portal
-  onContentUnmount?: (rootElement: HTMLElement) => void;
-  // Called when the content is updated
+  // Called before our portal's content is rendered.
+  // This gives us the opportinuty to customise where to mount our portal.
+  onBeforeContentMount?: (dom: Element) => MountOptions;
+  // Called after our portal is created and its content rendered.
+  onContentMount?: (portalElement: HTMLElement) => void;
+  // Called before our portal is removed, before content is removed.
+  onContentUnmount?: (portalElement: HTMLElement) => void;
+  // Called whenever content is updated inside our portal.
   onContentUpdate?: () => void;
 }
 
 // A portal renders children into a a div outside of the normal hierarchy of the
 // parent component.
-// For now, this implementation adds a new div to the root of the document, and
-// mounts its children into this div.
 // The main reason for doing this is to draw a floating item over the top of the
-// other elements, such as a popover or a menu.
-// If there are no manually set z-indexes the portal would appear over the top
-// of the rest of the elements on the page by virtue of the fact that it's the
-// last element in the document.
+// other elements, such as a popup menu or dropdown.
+// If there are no manually set z-indexes the portal would usually stack on top
+// of all other elements on the page by virtue of the fact that it's the last
+// element in the document.
 // If manual z-indexes have been set on other page elements, then this one's
 // z-index might need to be set to be above the others, but at least the
 // stacking contexts are easier to manage.
 export class Portal implements m.ClassComponent<PortalAttrs> {
-  private rootElement?: HTMLElement;
-  private component?: m.Component;
+  private portalElement?: HTMLElement;
+  private containerElement?: Element;
 
-  oncreate({attrs, children}: m.VnodeDOM<PortalAttrs, this>) {
+  oncreate({attrs, children, dom}: m.VnodeDOM<PortalAttrs, this>) {
     const {
-      onContentUpdate = () => {},
-      onContentMount = (_) => {},
+      onContentMount = () => {},
+      onBeforeContentMount = (): MountOptions => ({}),
     } = attrs;
-    // Create a new div, assigning styles from our attrs
-    const rootElement = document.createElement('div');
-    Object.assign(rootElement.style, attrs.style);
 
-    // Attach it to the body of the document
-    document.body.appendChild(rootElement);
+    // Create a new div into which we shall render our portal contents
+    this.portalElement = document.createElement('div');
 
-    this.rootElement = rootElement;
+    // Call this callback which gives our owner the opportinity to pass in a
+    // custom render target, otherwise we use document.body.
+    const {
+      container = document.body,
+    } = onBeforeContentMount(dom);
 
-    // Create a proxy component which just returns the children
-    this.component = {
-      view: () => children,
-      onupdate: () => onContentUpdate(),
-    };
+    container.appendChild(this.portalElement);
+    this.applyPortalProps(attrs);
+    this.containerElement = container;
 
-    // Mount this component in the root element
-    m.mount(this.rootElement, this.component);
+    // Render our children into the portal element
+    m.render(this.portalElement, children);
 
     // At this point, all children of the portal will have had their
-    // oncreate() function calls which the owner of portal has no visibility
-    // into so we can notify it through the callback if one exists
-    onContentMount(this.rootElement);
+    // oncreate() function calls which our owner has no visibility into so we
+    // can notify it through this callback.
+    onContentMount(this.portalElement);
   }
 
-  onbeforeupdate({children}: m.Vnode<PortalAttrs>) {
-    // We need to jump in before view is called to replace our pseudo view
-    // component, updating its children to ours...
-    if (!this.component) {
-      return false;
+  onupdate({attrs, children}: m.VnodeDOM<PortalAttrs, this>) {
+    const {onContentUpdate = () => {}} = attrs;
+
+    if (this.portalElement) {
+      this.applyPortalProps(attrs);
+      m.render(this.portalElement, children);
+      onContentUpdate();
     }
-    this.component.view = () => children;
-    return true;
-  }
-
-  onupdate({attrs}: m.VnodeDOM<PortalAttrs, this>) {
-    // We can now update the styles
-    Object.assign(this.rootElement!.style, attrs.style);
   }
 
   onremove({attrs}: m.VnodeDOM<PortalAttrs, this>) {
     const {onContentUnmount = () => {}} = attrs;
-    // If the body contains our rootelement, unmount it (mount null?) and
-    // remove the div from the root element
-    if (this.rootElement) {
-      if (document.body.contains(this.rootElement)) {
-        onContentUnmount(this.rootElement);
-        m.mount(this.rootElement!, null);
-        document.body.removeChild(this.rootElement);
+    const container = this.containerElement ?? document.body;
+    if (this.portalElement) {
+      if (container.contains(this.portalElement)) {
+        onContentUnmount(this.portalElement);
+        // Render null to ensure lifecycle elements are called on all previously
+        // rendered vnodes.
+        m.render(this.portalElement, null);
+        container.removeChild(this.portalElement);
       }
     }
   }
 
-  view(_: m.Vnode<PortalAttrs, this>): void|m.Children {
-    // We can return nothing here, we just want to get involved with
-    // lifecycle events
-    return null;
+  view() {
+    // Render a dummy component so that the dom element passed to lifecycle
+    // hooks are defined.
+    return m('', {style: {display: 'none'}});
+  }
+
+  private applyPortalProps(attrs: PortalAttrs) {
+    if (this.portalElement) {
+      this.portalElement.className = attrs.className ?? '';
+      Object.assign(this.portalElement.style, attrs.style);
+    }
   }
 }
