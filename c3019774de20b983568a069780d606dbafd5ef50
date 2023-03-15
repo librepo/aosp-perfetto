@@ -248,6 +248,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69c22ec_40764524",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-15T16:24:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad5b3838_d524a28a",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 72
+      },
+      "revId": "c3019774de20b983568a069780d606dbafd5ef50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "861c5924_048e7ab5",
