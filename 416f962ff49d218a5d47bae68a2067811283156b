@@ -194,6 +194,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f9fe576_05fd9402",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v2.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-03-15T16:40:47Z",
+      "side": 1,
+      "message": "Good idea! I plan to add those fields in a separate, upcoming CL, just to unblock whoever\u0027s depending on this CL a bit faster :-).",
+      "parentUuid": "fad8da6a_37947b4e",
+      "revId": "416f962ff49d218a5d47bae68a2067811283156b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0880b960_6a04f8d6",
