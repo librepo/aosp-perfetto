@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be25a52e_7892d531",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-15T17:17:48Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "77b30ec307cda9112a202bfb6db4c3cd7f7c1de5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada1270c_ab945082",
+        "filename": "docs/design-docs/continuous-integration.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-15T17:17:48Z",
+      "side": 1,
+      "message": "heh I considered this but I was too scared to just go for it XD",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 325,
+        "endChar": 63
+      },
+      "revId": "77b30ec307cda9112a202bfb6db4c3cd7f7c1de5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
