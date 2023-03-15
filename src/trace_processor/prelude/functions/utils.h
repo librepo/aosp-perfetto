@@ -321,8 +321,15 @@ base::Status AbsTimeStr::Run(ClockTracker* tracker,
   }
 
   int64_t ts = sqlite3_value_int64(argv[0]);
-  base::Optional<std::string> iso8601 = tracker->FromTraceTimeAsISO8601(ts);
-  if (!iso8601.has_value()) {
+  base::StatusOr<std::string> iso8601 = tracker->FromTraceTimeAsISO8601(ts);
+  // We are returning an OkStatus, because one bad timestamp shouldn't stop the
+  // query.
+  if (!iso8601.ok()) {
+    // We are returning an OkStatus, because one bad timestamp shouldn't stop
+    // the query.
+    static std::atomic<uint32_t> dlog_count(0);
+    if (dlog_count++ < 10)
+      PERFETTO_DLOG("%s", iso8601.status().c_message());
     return base::OkStatus();
   }
 
@@ -362,11 +369,15 @@ base::Status ToMonotonic::Run(ClockTracker* tracker,
   }
 
   int64_t ts = sqlite3_value_int64(argv[0]);
-  base::Optional<int64_t> monotonic =
+  base::StatusOr<int64_t> monotonic =
       tracker->FromTraceTime(protos::pbzero::BUILTIN_CLOCK_MONOTONIC, ts);
 
-  if (!monotonic.has_value()) {
-    // This means we'll return NULL
+  if (!monotonic.ok()) {
+    // We are returning an OkStatus, because one bad timestamp shouldn't stop
+    // the query.
+    static std::atomic<uint32_t> dlog_count(0);
+    if (dlog_count++ < 10)
+      PERFETTO_DLOG("%s", monotonic.status().c_message());
     return base::OkStatus();
   }
 
