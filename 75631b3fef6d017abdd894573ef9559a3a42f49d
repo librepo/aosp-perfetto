@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3c71db_98412412",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-15T18:15:01Z",
+      "side": 1,
+      "message": "LGTM in general, big fan of the query tab buttons refresh!\nHowever, I\u0027m not too familiar with half the areas this CL touches so I would a second opinion, hence the +1.",
+      "revId": "75631b3fef6d017abdd894573ef9559a3a42f49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fac7d6b_6cb00585",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-15T18:15:01Z",
+      "side": 1,
+      "message": "Suggest a more functional approach: `const i \u003d this.tabs.findIndex((tab) \u003d\u003e tab.uuid \u003d\u003d\u003d uuid)`",
+      "revId": "75631b3fef6d017abdd894573ef9559a3a42f49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d163c546_73b1db08",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-15T18:15:01Z",
+      "side": 1,
+      "message": "I quite liked the more redux-inspired approach of using actions to manipulate the global state. I feel like it provided a nice level of indirection between the action invoker and the result.\n\nFor example, I\u0027m not quite comfortable with the fact that `chrome_slice_panel` has a dependency on `query_result_tab`. I think it would be better if this panel didn\u0027t have any opinion at all about where the query was going to be rendered.",
+      "revId": "75631b3fef6d017abdd894573ef9559a3a42f49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abfda6e1_ac612181",
+        "filename": "ui/src/frontend/query_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-15T18:15:01Z",
+      "side": 1,
+      "message": "I\u0027m a big fan of this update!",
+      "revId": "75631b3fef6d017abdd894573ef9559a3a42f49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
