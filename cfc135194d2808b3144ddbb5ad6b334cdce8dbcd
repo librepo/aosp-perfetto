@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda84095_52c08938",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1052644
+      },
+      "writtenOn": "2023-03-15T13:13:54Z",
+      "side": 1,
+      "message": "Thanks for fixing this, Daniele.\n\nI think we\u0027ll have to cherry-pick this change to the Mainline production branch too.",
+      "revId": "cfc135194d2808b3144ddbb5ad6b334cdce8dbcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
