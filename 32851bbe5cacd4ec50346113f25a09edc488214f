@@ -16,6 +16,52 @@
       "message": "Still working on the diff tests. Sending this draft for the review to check if the approach makes sense",
       "revId": "32851bbe5cacd4ec50346113f25a09edc488214f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "351ab593_d852e3d5",
+        "filename": "src/trace_processor/stdlib/pkvm/hypervisor.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-15T14:16:18Z",
+      "side": 1,
+      "message": "nit: spaces not tabs",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "32851bbe5cacd4ec50346113f25a09edc488214f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d72fd7_b3a8077b",
+        "filename": "src/trace_processor/stdlib/pkvm/hypervisor.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-15T14:16:18Z",
+      "side": 1,
+      "message": "Two problems:\n1) this is an invalid join. slice.id !\u003d raw.id generally\n2) We disallow depending on the raw table in tests. If you need the CPU column to be exposed, please join on cpu_track instead.",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "32851bbe5cacd4ec50346113f25a09edc488214f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
