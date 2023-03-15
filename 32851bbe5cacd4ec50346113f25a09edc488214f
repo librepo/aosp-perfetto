@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92697f7_b6d6a8a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-03-15T00:05:49Z",
+      "side": 1,
+      "message": "Still working on the diff tests. Sending this draft for the review to check if the approach makes sense",
+      "revId": "32851bbe5cacd4ec50346113f25a09edc488214f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
