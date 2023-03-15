@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e27871_c0825d94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-03-15T16:38:48Z",
+      "side": 1,
+      "message": "(marking resolved)",
+      "parentUuid": "a914e137_6b928c4f",
+      "revId": "416f962ff49d218a5d47bae68a2067811283156b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4736447_b8c95d38",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-14T10:36:17Z",
       "side": 1,
       "message": "nit: Please fix at least the new one.",
+      "range": {
+        "startLine": 39,
+        "startChar": 52,
+        "endLine": 39,
+        "endChar": 59
+      },
+      "revId": "416f962ff49d218a5d47bae68a2067811283156b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7765a732_d4d83137",
+        "filename": "protos/perfetto/metrics/chrome/all_chrome_metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-03-15T16:38:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4736447_b8c95d38",
       "range": {
         "startLine": 39,
         "startChar": 52,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c76d2f3_469813d1",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v2.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-03-15T16:38:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51ca2855_3b8a1852",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "416f962ff49d218a5d47bae68a2067811283156b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5320073_1e89b4ba",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-03-14T10:36:17Z",
       "side": 1,
       "message": "I don\u0027t think we want to include both, lets just put nonqueuing into janky_scroll_ns",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "416f962ff49d218a5d47bae68a2067811283156b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c58331ed_74291f6c",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v2.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-03-15T16:38:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5320073_1e89b4ba",
       "range": {
         "startLine": 31,
         "startChar": 18,
@@ -117,6 +207,24 @@
       "writtenOn": "2023-03-14T10:36:17Z",
       "side": 1,
       "message": "Should this not be the expected values from the trace?\n\nIt would be good also to compare to scroll_jank (v1) there is mild changes but I think in a small one off trace we should be able to quickly determine the differences and just track it.",
+      "revId": "416f962ff49d218a5d47bae68a2067811283156b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0364c2_f1f2665b",
+        "filename": "test/trace_processor/diff_tests/chrome/scroll_jank_v2.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-03-15T16:38:48Z",
+      "side": 1,
+      "message": "Yes, it should. However, I was unable to run Trace Processor diff tests locally due to a testing issue (see above comment :-) : https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2486276/comments/a914e137_6b928c4f).\n\nI\u0027ll be trying it out again.",
+      "parentUuid": "0880b960_6a04f8d6",
       "revId": "416f962ff49d218a5d47bae68a2067811283156b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
