@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44680ccf_cac219b3",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-16T15:33:25Z",
+      "side": 1,
+      "message": "In this change we made `Convert` private, as the only conversion allowed in the API is FromTraceTime and ToTraceTime. Unfortunately current design of the unittests is based heavily on the Convert function, and I think for good reason. In my next changes I will remove all of the logic that is no longer needed, but it is needed here (because convert is still available)",
+      "parentUuid": "5c489dd2_d71922c2",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 32
+      },
+      "revId": "c4e9aa94a85574a97e7eee30bd263142daddf43a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01424e98_50c978dc",
         "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-15T14:14:05Z",
       "side": 1,
       "message": "Please have a helper function for this so all the statics will be a single variable. right now, you could log up to 30 times.",
+      "range": {
+        "startLine": 221,
+        "startChar": 26,
+        "endLine": 224,
+        "endChar": 60
+      },
+      "revId": "c4e9aa94a85574a97e7eee30bd263142daddf43a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb97c4d2_c8273e6e",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-16T15:33:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01424e98_50c978dc",
       "range": {
         "startLine": 221,
         "startChar": 26,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc4c9bfa_77803261",
+        "filename": "src/trace_processor/prelude/functions/utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-16T15:33:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "706106a8_644a85dd",
+      "range": {
+        "startLine": 325,
+        "startChar": 22,
+        "endLine": 330,
+        "endChar": 56
+      },
+      "revId": "c4e9aa94a85574a97e7eee30bd263142daddf43a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eed25a38_d172df3a",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-03-15T14:14:05Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 373,
+        "startChar": 24,
+        "endLine": 378,
+        "endChar": 58
+      },
+      "revId": "c4e9aa94a85574a97e7eee30bd263142daddf43a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad82308c_af868b1f",
+        "filename": "src/trace_processor/prelude/functions/utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-16T15:33:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eed25a38_d172df3a",
       "range": {
         "startLine": 373,
         "startChar": 24,
