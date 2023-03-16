@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ef1dc3_98c9a70e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-16T13:09:21Z",
+      "side": 1,
+      "message": "Great! lgtm % nits",
+      "revId": "6e543343733f417c23da3176c09bbb4538de4038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3840f35b_fc695f50",
+        "filename": "ui/src/frontend/widgets/tree.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-16T13:09:21Z",
+      "side": 1,
+      "message": "I think this was also in the popup patch in the utils file so maybe when that lands we can use that here?",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 3
+      },
+      "revId": "6e543343733f417c23da3176c09bbb4538de4038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

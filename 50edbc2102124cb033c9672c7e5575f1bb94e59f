@@ -740,6 +740,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3afbc261_3c6b46e1",
+        "filename": "ui/src/frontend/widgets/tree.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-16T13:09:21Z",
+      "side": 1,
+      "message": "Yeah it\u0027s sad :/ But we can\u0027t use `key` and given that `left` \u0026 `right` seem less cryptic than the single letter names.",
+      "parentUuid": "c9f319d8_d7bc88d7",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e64281f_d060766e",
