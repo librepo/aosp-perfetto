@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7bd56da_3e618032",
+        "filename": "src/trace_processor/stdlib/pkvm/hypervisor.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-03-16T16:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64c25c98_83654e00",
+      "range": {
+        "startLine": 21,
+        "startChar": 68,
+        "endLine": 21,
+        "endChar": 80
+      },
+      "revId": "524e25a4d78391d8f2b481275423882eea00e0e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9648c3fa_c6b1b942",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f447271_3cff9cb9",
+        "filename": "src/trace_processor/stdlib/pkvm/hypervisor.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-03-16T16:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9648c3fa_c6b1b942",
+      "range": {
+        "startLine": 23,
+        "startChar": 26,
+        "endLine": 23,
+        "endChar": 77
+      },
+      "revId": "524e25a4d78391d8f2b481275423882eea00e0e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8223c6c_459e9b45",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-03-16T15:04:13Z",
       "side": 1,
       "message": "Do you still need this string?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 34
+      },
+      "revId": "524e25a4d78391d8f2b481275423882eea00e0e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73f13c2c_803b203f",
+        "filename": "test/trace_processor/diff_tests/pkvm/pkvm_hypervisor_events.out",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-03-16T16:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8223c6c_459e9b45",
       "range": {
         "startLine": 1,
         "startChar": 0,
