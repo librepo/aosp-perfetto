@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0610270f_b6c4b39a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-16T10:15:29Z",
+      "side": 1,
+      "message": "Sorry about the breakage and thanks for fixing!",
+      "revId": "c1a19994f2628fdb6bf0c98825e7dec36125297c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
