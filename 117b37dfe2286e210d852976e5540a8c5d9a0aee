@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "117b37dfe2286e210d852976e5540a8c5d9a0aee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ad2532_b867662b",
+        "filename": "test/trace_processor/diff_tests/android/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-16T10:03:25Z",
+      "side": 1,
+      "message": "It would be a better practice to add a bug, not a ldap.\nTypo. Also, it would be better to disable the test by commenting it out, using x at the beginning is a hack",
+      "range": {
+        "startLine": 223,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 27
+      },
+      "revId": "117b37dfe2286e210d852976e5540a8c5d9a0aee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
