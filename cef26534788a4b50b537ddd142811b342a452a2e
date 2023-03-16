@@ -33,6 +33,24 @@
       "message": "FYI this refactor was transplanted from another CL and contains some updates that aren\u0027t strictly required by this CL.\n\nMore specifically, this refactor addresses two improvements:\n- A bug where portal contents were not always getting re-rendered in sync with the rest of the UI.\n- Addition of the `onBeforeContentMount` callback which enabled nested popups.\n\nOnly the re-rendering bug is required for CL but I considered it simpler to take the whole file than try to pick out the new callback.",
       "revId": "cef26534788a4b50b537ddd142811b342a452a2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d89ab7_8d55c26a",
+        "filename": "ui/src/frontend/widgets/portal.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-16T09:02:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7fe2ce77_fefc0c23",
+      "revId": "cef26534788a4b50b537ddd142811b342a452a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
