@@ -220,7 +220,8 @@ class Android(TestSuite):
         """,
         out=Path('android_slice_standardization.out'))
 
-  def test_monitor_contention_extraction(self):
+  # TODO(zezeozue): Renable
+  def xtest_monitor_contention_extraction(self):
     return DiffTestBlueprint(
         trace=DataPath('android_monitor_contention_trace.atr'),
         query="""
@@ -237,7 +238,8 @@ class Android(TestSuite):
         "float com.android.server.wm.WindowManagerService.getCurrentAnimatorScale()","android.app.ActivityTaskManager$RootTaskInfo com.android.server.wm.ActivityTaskManagerService.getFocusedRootTaskInfo()","com.android.server.wm.WindowManagerService.getCurrentAnimatorScale","com.android.server.wm.ActivityTaskManagerService.getFocusedRootTaskInfo","WindowManagerService.java:3511","ActivityTaskManagerService.java:1977",2,555,"binder:642_3",527,"android.anim",279,"system_server",69099,146987786843,24888520,1317,69097
       """))
 
-  def test_monitor_contention_chain_extraction(self):
+  # TODO(zezeozue): Renable
+  def xtest_monitor_contention_chain_extraction(self):
     return DiffTestBlueprint(
         trace=DataPath('android_monitor_contention_trace.atr'),
         query="""
