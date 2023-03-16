@@ -62,6 +62,29 @@
       },
       "revId": "524e25a4d78391d8f2b481275423882eea00e0e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8223c6c_459e9b45",
+        "filename": "test/trace_processor/diff_tests/pkvm/pkvm_hypervisor_events.out",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-16T15:04:13Z",
+      "side": 1,
+      "message": "Do you still need this string?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 34
+      },
+      "revId": "524e25a4d78391d8f2b481275423882eea00e0e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
