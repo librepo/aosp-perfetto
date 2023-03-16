@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919fbbd4_edffe141",
+        "filename": "include/perfetto/public/abi/thread_utils_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "why is this an ABI call rather than inlining the code that eventually calls into libc (getpid() and the like), give they are already ABIs themselves?\n\nIn essence I\u0027m asking why this is not just an inline function.",
+      "range": {
+        "startLine": 48,
+        "startChar": 37,
+        "endLine": 48,
+        "endChar": 56
+      },
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0016c667_8b2097ba",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "Te is a very odd prefix that nobody will be able to relate to (other than our team).\nHow about Evt? e..g PerfettoEvtCategory?",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 17
+      },
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27aab767_8cf1ae51",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "\"this is to allow an event to be enabled when any of the category in the group is enabled.\"",
+      "range": {
+        "startLine": 48,
+        "startChar": 36,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00aff6e1_0618f1b0",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "shoudln\u0027t this have \"Group\" somewhere in the name?",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "004c56e2_4963b016",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "that new categories have been registered via PerfettoTe...",
+      "range": {
+        "startLine": 76,
+        "startChar": 30,
+        "endLine": 76,
+        "endChar": 67
+      },
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ae14d4_1fd3687c",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "maybe a little bit future-proof if you make this an enum Lifecycle {CREATED, DESTROYED}. Also enums are a little bit nicer to read than bools.",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 16
+      },
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7251f80a_1f4f722c",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "SetCategoryCb",
+      "range": {
+        "startLine": 102,
+        "startChar": 35,
+        "endLine": 102,
+        "endChar": 67
+      },
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a85c367_961e10c7",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "(naming bikeshedding) PerfettoEvtClearCategoryCb ?",
+      "range": {
+        "startLine": 112,
+        "startChar": 35,
+        "endLine": 112,
+        "endChar": 69
+      },
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7032e5b_228e81c0",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "is this an output parameter? how do you know the max size that can be filled?",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 12
+      },
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69cef798_b33745ac",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "just DestroyCategory (or CategoryDestroy)",
+      "range": {
+        "startLine": 123,
+        "startChar": 35,
+        "endLine": 123,
+        "endChar": 64
+      },
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "584433d9_86bcb4a1",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "clarify if this is owned or the caller needs to make sure this is indefinitely lived",
+      "range": {
+        "startLine": 152,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 18
+      },
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1603259_62306b16",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "the process track for the current process",
+      "range": {
+        "startLine": 157,
+        "startChar": 15,
+        "endLine": 157,
+        "endChar": 19
+      },
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14409896_c0cc1794",
+        "filename": "include/perfetto/public/abi/track_event_hl_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "+ \"the event type (Slice being, slice end, ...). See enum PerfettoEvtType",
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

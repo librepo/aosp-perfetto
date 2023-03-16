@@ -1,0 +1,440 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e3ba09d_f2bebac4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "Wow this is... substantial 😄\nI Did an initial pass up to  intern_map.h (excluded)\nlet\u0027s pick a half-day and talk a bit more offline about some of these details?",
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56147d08_645c7cdf",
+        "filename": "examples/shared_lib/example_shlib_track_event.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "questions: do users need to memset the struct to zero-initializE?\nI suppose that the begin_debug_annotation takes care of zero-initialization (does it? if not it should)\nIf it\u0027s the case, add an explicit comment like \"// No need to memset(), the call below takes care\"",
+      "range": {
+        "startLine": 56,
+        "startChar": 59,
+        "endLine": 56,
+        "endChar": 60
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb7f843_b933277a",
+        "filename": "examples/shared_lib/example_shlib_track_event.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "this should have a shorter name. Let\u0027s bikeshed names in a dedicated cl, but imho this should be something like PERFETTO_TRACK or similar. My rule of thumb is \"the things more commonly used should have shorter names. the advanced features should have longer names\"",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 53
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4919731_8c8881e7",
+        "filename": "examples/shared_lib/example_shlib_track_event.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "can we split the dynamic categories in a dedicated function to explain that these are generally not needed, but are supporetd in case the event comes from a non-const string.\nAlso in that case rather than passing \"physics\" invoke a function that returns a const char * from somewhere, so it\u0027s more evident in which case they are needed.",
+      "range": {
+        "startLine": 98,
+        "startChar": 16,
+        "endLine": 98,
+        "endChar": 44
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c14443e_538ed9bb",
+        "filename": "include/perfetto/public/abi/track_event_hl_abi.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "+const ?",
+      "range": {
+        "startLine": 137,
+        "startChar": 3,
+        "endLine": 137,
+        "endChar": 4
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b9fb54_f3a8c0a3",
+        "filename": "include/perfetto/public/abi/track_event_ll_abi.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "but do we intend to expose the timestamp still as part of the abi?\nI mean you can\u0027t possible add anything anymore in future (unless exposing fields that have been added and where not part of the prior ABI if not exposed)",
+      "range": {
+        "startLine": 37,
+        "startChar": 41,
+        "endLine": 37,
+        "endChar": 58
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0715163_b12d0f7c",
+        "filename": "include/perfetto/public/fnv1a.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "2023",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48bdb99a_7f348123",
+        "filename": "include/perfetto/public/te_category_macros.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "2023",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8bdd3f2_135c069e",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "2023",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1c0abf_2487acbe",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "add a comment to explain why we do this.\nis it to silence warnings? Seems a bit od to see this in a library. Is there precednet in other libs?",
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b1c2dd_ad291683",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "where does this expand? won\u0027t the name collide? Or to these expand always in `do{...}(while 0)` blocks?",
+      "range": {
+        "startLine": 79,
+        "startChar": 34,
+        "endLine": 79,
+        "endChar": 52
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9deb779c_3cee3542",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "out of curiosity why this is not an inline function?, can\u0027t tell why this one specifically needs to be a macro",
+      "range": {
+        "startLine": 313,
+        "startChar": 8,
+        "endLine": 313,
+        "endChar": 52
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f85b383b_f394d8e3",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "ditto here. also doesn\u0027t seem to make any use of T or IDX ?",
+      "range": {
+        "startLine": 349,
+        "startChar": 8,
+        "endLine": 349,
+        "endChar": 57
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eea5166_baf80c5a",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "okay maybe let\u0027s chat a bit offline to understand a bit the spirit of all these macros. I got lost while trying to follow everything XD (i\u0027m not objecting, probably this is the right way to do this, I jus tneed to understand a bit more)",
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "690eb657_147b8283",
+        "filename": "include/perfetto/public/track_event.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "2023",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b581d6_a8cab2d7",
+        "filename": "include/perfetto/public/track_event.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "Wht\u0027s this? mind adding a comment on why it\u0027s \u003e1? I guess this is one id per entry in the group?\nI\u0027m wondering if this could be a static storage rather than being based on heap.\nCan we raelistically assume a group has at most 8 categories and avoid churn?",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 43,
+        "endChar": 20
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c98bee7_96ea2444",
+        "filename": "include/perfetto/public/track_event.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "just RegisteredCategory? Can you register a non-registered category?",
+      "range": {
+        "startLine": 48,
+        "startChar": 29,
+        "endLine": 48,
+        "endChar": 55
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4381fca6_4f82eac3",
+        "filename": "include/perfetto/public/track_event.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "why the nesting? I mean why we have a struct that just wraps an opaque struct (as opposed to just using the opaque thing in the first place?). Is it for future proofness?",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 8
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "584155fb_765d7d40",
+        "filename": "include/perfetto/public/track_event.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "what is this used for?",
+      "range": {
+        "startLine": 435,
+        "startChar": 10,
+        "endLine": 435,
+        "endChar": 24
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ca87945_a02cd722",
+        "filename": "src/shared_lib/intern_map.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T19:32:18Z",
+      "side": 1,
+      "message": "I stopped reviewing here for now",
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
