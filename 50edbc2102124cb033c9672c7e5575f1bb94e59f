@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b0e000_8ea32e19",
+        "filename": "ui/src/assets/widgets/tree.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T12:00:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69a21e34_9fd0482e",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 2
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a4ee9b3_452968ae",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-03-14T21:49:54Z",
       "side": 1,
       "message": "Process ref is not clickable yet (will need aosp/2443564 for that), so let\u0027s just make this plain text for now?\n\nOn a side note, I would really like to have consistent visual language in the UI for different types of actions: select and shift the viewport (what the \"State\" currently does) and \"open a new tab and switch to it, without affecting the viewport\" (what the process / thread reference links would do). Would be great to settle on a pair of icons to communicate this distinction to the user.\n\n(and maybe even more, as we also have smaller distinction between \"",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 75
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f717aa2_f13dc650",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T12:00:56Z",
+      "side": 1,
+      "message": "Agree with plain text process name and visual distinction using icons. We should add semantically named icons to `icons.ts`.\n\nE.g.\n```\nconst ICON_SELECT_AND_REVEAL_VP \u003d \u0027...some_icon_name...\u0027;\nconst ICON_OPEN_IN_NEW_TAB \u003d \u0027open_in_new\u0027;\n```",
+      "parentUuid": "5a4ee9b3_452968ae",
       "range": {
         "startLine": 52,
         "startChar": 0,
@@ -127,6 +175,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "105eda56_ca7e3bb6",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T12:00:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a71972af_d128d882",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 13
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48dcb05_03eea8b3",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T12:00:56Z",
+      "side": 1,
+      "message": "Yeah I think that would make sense. In which tab would it be reused?",
+      "parentUuid": "371bf8ae_0b09c2b0",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 10
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57bbdb3e_8aacbb21",
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e57e7fd_adef3a0c",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T12:00:56Z",
+      "side": 1,
+      "message": "This class is an additional class used to add a bit of margin around the table which looks nicer in the bottom tab. In general I try not to bake in margins to \"generic\" components so the user can decide what margin they should have depending on their use case.\n\nThe alternative is putting this tree inside another div and applying putting the margins on that but I\u0027m trying to avoid divitis.",
+      "parentUuid": "57bbdb3e_8aacbb21",
+      "range": {
+        "startLine": 94,
+        "startChar": 21,
+        "endLine": 94,
+        "endChar": 37
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "003b2271_110be202",
@@ -163,6 +283,30 @@
       "writtenOn": "2023-03-14T21:49:54Z",
       "side": 1,
       "message": "Is it time to add `m(Timestamp, {ts: state.ts})`?",
+      "range": {
+        "startLine": 96,
+        "startChar": 38,
+        "endLine": 96,
+        "endChar": 74
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b91bb6e4_3a9b7e14",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T12:00:56Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "003b2271_110be202",
       "range": {
         "startLine": 96,
         "startChar": 38,
@@ -198,6 +342,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "992cb525_1a268009",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T12:00:56Z",
+      "side": 1,
+      "message": "TBH I think that would violate the principle of least astonishment for this API. If value is nullish it should just show nothing for that value. Maybe if both left and right are nullish then it should omit the row, but I still think this would be surprising.",
+      "parentUuid": "36c1ae8f_ae84f4bb",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8c7749b_ec342473",
         "filename": "ui/src/frontend/thread_state_tab.ts",
         "patchSetId": 3
@@ -209,6 +377,30 @@
       "writtenOn": "2023-03-14T21:49:54Z",
       "side": 1,
       "message": "Could we move this check inside renderWakerThread?",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 29
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a401a694_60d78f4a",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T12:00:56Z",
+      "side": 1,
+      "message": "IMO I feel like it\u0027s better placed here. `renderWakerThread()` should be concerned with rendering waker threads, rather than whether they exist or not.",
+      "parentUuid": "c8c7749b_ec342473",
       "range": {
         "startLine": 112,
         "startChar": 8,
@@ -242,6 +434,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "146ab7e8_fe8bf451",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T12:00:56Z",
+      "side": 1,
+      "message": "Makes sense, perhaps something like unfold_more? - https://fonts.google.com/icons?selected\u003dMaterial+Symbols+Outlined:unfold_more:FILL@0;wght@400;GRAD@0;opsz@48\u0026icon.query\u003dunfold",
+      "parentUuid": "ac98627f_a4daa102",
+      "range": {
+        "startLine": 116,
+        "startChar": 58,
+        "endLine": 116,
+        "endChar": 69
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fece3d99_e915e75f",
@@ -255,6 +471,30 @@
       "writtenOn": "2023-03-14T21:49:54Z",
       "side": 1,
       "message": "Could we turn this into \"Id\" component, taking `tableName` and `id`?",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 127,
+        "endChar": 11
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40963379_838766c7",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T12:00:56Z",
+      "side": 1,
+      "message": "Yeah, good idea!\n\nAh, one problem, we have distinct types for `SchedSqlId` and `ThreadStateSqlId` now, we ideally need a common `SqlId` type which can be used for stuff like this, but I\u0027m not quite sure how well inheritance will work with branded types.",
+      "parentUuid": "fece3d99_e915e75f",
       "range": {
         "startLine": 113,
         "startChar": 8,
@@ -288,6 +528,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17edbd77_c955e8d4",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T12:00:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b906339_c3db4a26",
+      "range": {
+        "startLine": 156,
+        "startChar": 9,
+        "endLine": 156,
+        "endChar": 21
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15af140d_322a0991",
@@ -311,6 +575,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef4fd341_35c0d045",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T12:00:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15af140d_322a0991",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 24
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7733231_c333c52d",
@@ -324,6 +612,30 @@
       "writtenOn": "2023-03-14T21:49:54Z",
       "side": 1,
       "message": "Could we add brief comments explaining the difference between these two?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4491f17_25d3dc98",
+        "filename": "ui/src/frontend/widgets/tree.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T12:00:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7733231_c333c52d",
       "range": {
         "startLine": 7,
         "startChar": 0,
@@ -359,6 +671,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "279c9861_229bdbff",
+        "filename": "ui/src/frontend/widgets/tree.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T12:00:56Z",
+      "side": 1,
+      "message": "Parent nodes don\u0027t automatically show anything on their right hand side. In fact they care nothing for their children as they should, which is one of the principles of Mithril. I just added the `\"foo: bar, baz: qux\"` one in manually as an example (and duly forgot to update it when adding more fields).\n\nI don\u0027t think showing any kind of preview fits into this level of the API. It would be the job of a higher level API which knows more about its children.\n\nThe reason I don\u0027t want to infer any knowledge about children at this API level is:\na) To preserve the parent-child relationship in the API \u0026 allow children to be anything. The parent shouldn\u0027t enforce that children have some \u0027preview\u0027 property for example, and in fact there would be no way to enforce this type on children with the current Mithril API.\nb) So that custom tree node components can put whatever they like there. Imagine a tree node that loads children only when clicked - it probably shouldn\u0027t show \"0 children\" on its right hand side before they\u0027re loaded, and it might need to show something like \"expand to load...\".\n\nTLDR: This functionality should go into a higher level API.",
+      "parentUuid": "51d12d0b_7c765e2f",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 58
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5193371d_8e262ac8",
         "filename": "ui/src/frontend/widgets/tree.ts",
         "patchSetId": 3
@@ -370,6 +706,30 @@
       "writtenOn": "2023-03-14T21:49:54Z",
       "side": 1,
       "message": "I wonder if \"key\" and \"value\" would be more semantic here? (and \"key\" is shorter than \"left\" :) ).",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9f319d8_d7bc88d7",
+        "filename": "ui/src/frontend/widgets/tree.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T12:00:56Z",
+      "side": 1,
+      "message": "The problem is `key` is a magic attribute as far as Mithril is concerned, and it needs to be a string or number so it wouldn\u0027t work for vnodes.\n\nRe. length, I was considering single letter attribute names like `[l, r]` or `[k, v]` but I think that might be confusing.",
+      "parentUuid": "5193371d_8e262ac8",
       "range": {
         "startLine": 37,
         "startChar": 0,
@@ -403,6 +763,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ed660a_8fa7c1b8",
+        "filename": "ui/src/frontend/widgets/tree.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T12:00:56Z",
+      "side": 1,
+      "message": "Not sure if this belongs at this level of the API. I think it would be better off going into a higher level wrapper. See comment above about API levels.\nI also really like that these values can be primitives.",
+      "parentUuid": "1e64281f_d060766e",
+      "range": {
+        "startLine": 42,
+        "startChar": 10,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f870f08f_b5f06ec3",
@@ -416,6 +800,30 @@
       "writtenOn": "2023-03-14T21:49:54Z",
       "side": 1,
       "message": "I really like the UX around this element — especially the icon, which makes it clear that there is a context menu.",
+      "range": {
+        "startLine": 489,
+        "startChar": 14,
+        "endLine": 507,
+        "endChar": 22
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ae2b2aa_1f02a558",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T12:00:56Z",
+      "side": 1,
+      "message": "Thanks. I like it too",
+      "parentUuid": "f870f08f_b5f06ec3",
       "range": {
         "startLine": 489,
         "startChar": 14,
