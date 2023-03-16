@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70cfdbf0_f19c0966",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-16T14:57:05Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "524e25a4d78391d8f2b481275423882eea00e0e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c25c98_83654e00",
+        "filename": "src/trace_processor/stdlib/pkvm/hypervisor.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-16T14:57:05Z",
+      "side": 1,
+      "message": "nanoseconds.",
+      "range": {
+        "startLine": 21,
+        "startChar": 68,
+        "endLine": 21,
+        "endChar": 80
+      },
+      "revId": "524e25a4d78391d8f2b481275423882eea00e0e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9648c3fa_c6b1b942",
+        "filename": "src/trace_processor/stdlib/pkvm/hypervisor.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-16T14:57:05Z",
+      "side": 1,
+      "message": "Maybe give an example of what a \"reason\" might look like?",
+      "range": {
+        "startLine": 23,
+        "startChar": 26,
+        "endLine": 23,
+        "endChar": 77
+      },
+      "revId": "524e25a4d78391d8f2b481275423882eea00e0e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
