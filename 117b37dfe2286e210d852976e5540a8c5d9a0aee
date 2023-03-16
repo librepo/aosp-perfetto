@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c0394a_9c7163a8",
+        "filename": "test/trace_processor/diff_tests/android/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-16T10:27:25Z",
+      "side": 1,
+      "message": "- xtest -\u003e Yeah it\u0027s an rspec-ism: https://til.hashrocket.com/posts/0573e96a47-mark-test-pending-with-xit I have replaced with comments\n- s/ldap/bug -\u003e done",
+      "parentUuid": "e0ad2532_b867662b",
+      "range": {
+        "startLine": 223,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 27
+      },
+      "revId": "117b37dfe2286e210d852976e5540a8c5d9a0aee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4d3c6ef_3181a843",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-16T10:04:07Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 54
+      },
+      "revId": "117b37dfe2286e210d852976e5540a8c5d9a0aee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc07eee2_6b04e8c4",
+        "filename": "test/trace_processor/diff_tests/android/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-16T10:27:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4d3c6ef_3181a843",
       "range": {
         "startLine": 241,
         "startChar": 0,
