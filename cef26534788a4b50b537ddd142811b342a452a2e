@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b56ed91b_b76c140b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T08:50:24Z",
+      "side": 1,
+      "message": "PTAL - the key down propagation from text fields issue should now be fixed.",
+      "revId": "cef26534788a4b50b537ddd142811b342a452a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fe2ce77_fefc0c23",
+        "filename": "ui/src/frontend/widgets/portal.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T08:50:24Z",
+      "side": 1,
+      "message": "FYI this refactor was transplanted from another CL and contains some updates that aren\u0027t strictly required by this CL.\n\nMore specifically, this refactor addresses two improvements:\n- A bug where portal contents were not always getting re-rendered in sync with the rest of the UI.\n- Addition of the `onBeforeContentMount` callback which enabled nested popups.\n\nOnly the re-rendering bug is required for CL but I considered it simpler to take the whole file than try to pick out the new callback.",
+      "revId": "cef26534788a4b50b537ddd142811b342a452a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
