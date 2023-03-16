@@ -40,6 +40,7 @@
 #include "src/profiling/common/producer_support.h"
 #include "src/profiling/common/profiler_guardrails.h"
 #include "src/profiling/common/unwind_support.h"
+#include "src/profiling/common/CpuStatInfo.h"
 #include "src/profiling/perf/common_types.h"
 #include "src/profiling/perf/event_reader.h"
 
@@ -395,10 +396,21 @@ void PerfProducer::StartDataSource(DataSourceInstanceID ds_id,
   }
 
   size_t num_cpus = NumberOfCpus();
+  CpuStatInfo reader;
+  if (reader.IsBad()) {
+    PERFETTO_ELOG("Failed to get cpu sysfs");
+    return;
+  }
+  std::vector<uint32_t> online_cpus = reader.getCpusOnline();
+  if(online_cpus.empty()){
+    PERFETTO_ELOG("Failed to get online cpus");
+    return;
+  }
+
   std::vector<EventReader> per_cpu_readers;
   for (uint32_t cpu = 0; cpu < num_cpus; cpu++) {
     base::Optional<EventReader> event_reader =
-        EventReader::ConfigureEvents(cpu, event_config.value());
+        EventReader::ConfigureEvents(online_cpus[cpu], event_config.value());
     if (!event_reader.has_value()) {
       PERFETTO_ELOG("Failed to set up perf events for cpu%" PRIu32
                     ", discarding data source.",
