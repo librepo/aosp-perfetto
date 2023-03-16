@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "6963c99bfcb7d0a0fc80ef9049ba901ec8344acb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b92926_6616936f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-16T10:42:21Z",
+      "side": 1,
+      "message": "Thanks!\n\nWhat\u0027s the failure? (I\u0027m just curious)\n\nIf it\u0027s an assertion or expectation failure I would just skip or disable the test on mac, so that we at least compile it.\n\nBut probably not worth spending more time on this so LGTM",
+      "revId": "6963c99bfcb7d0a0fc80ef9049ba901ec8344acb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
