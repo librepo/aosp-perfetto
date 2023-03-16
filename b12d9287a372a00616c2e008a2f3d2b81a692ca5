@@ -33,6 +33,24 @@
       "message": "Nice! API looks nice, haven\u0027t looked at popup impl, two UX requests from my side:\n\n- The first item in the nested submenu doesn\u0027t seem to be aligned with the menu item which was used to open the submenu. I have a feeling that it would look much cleaner if we were to align them — is it something we could do?\nhttps://screenshot.googleplex.com/AFMBSWBhcvYnnpG\n\n- Opening and closing submenus on hover seems fickle (too easy to accidentally close by moving the mouse around, especially in light of things like potentially putting interactive input elements inside the menus).\n\nNot quite sure what is the best solution here, but I would want something more \"permanent\", similar how PopupMenu itself doesn\u0027t go anywhere until the next click.\n\nI can think of two options: \n- Require a user click to expand the nested submenu,\n- Keep the nested submenu showing even after when the user moves the cursor away and only hide it when the user hovers over another item in the parent menu list.\n\nThe latter feels like a better option and that\u0027s what MacOS seems to be doing.",
       "revId": "b12d9287a372a00616c2e008a2f3d2b81a692ca5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40104fc9_2f2f1db0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T16:01:22Z",
+      "side": 1,
+      "message": "Agreed! Talking to each point below:\n\n\nAligning the trigger item with the first item in the submenu:\n\nThis is relatively trivial, (see screenshot https://screenshot.googleplex.com/3udD5Px796DHnmr.png) but I\u0027m struggling to do it in such a way that doesn\u0027t feel a little fragile, because if breaks the moment someone adjusts the styling.\n\nI\u0027ll have a think about how to make this less fragile after this CL, as I think it would look better but isn\u0027t essential for the functionality.\n\n\nClicking/hovering behaviour:\n\nI was struggling to figure out a way to implement either of your suggestions without either changing the API or doing something nasty, but I now think I\u0027ve found a nice solution to both.\n\n- Require a user click to expand the nested submenu.\n\nI found a super elegant way to get this working, and TBH this would be my preferred option vs the hovering. It would also enable much more stable handling of custom elements in menus as well.\n\n- Keep the nested submenu showing even after when the user moves the cursor away and only hide it when the user hovers over another item in the parent menu list.\n\nI also figured out a slightly less elegant way to get this working, but I think I would still prefer the approach where you have to click to expand the sub menu.\n\nI\u0027ll submit these in another CL or two.",
+      "parentUuid": "6f677ade_ad672d06",
+      "revId": "b12d9287a372a00616c2e008a2f3d2b81a692ca5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "193f2a15_7391f997",
+        "filename": "ui/src/assets/widgets/multiselect.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T16:01:22Z",
+      "side": 1,
+      "message": "Note: This change is only here because I removed the default padding from Popups, so that MenuItems can be aligned to the edge of Popups.",
+      "revId": "03c45f042352253d520711bca068176844c13a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dc76c9b_45b7f6b0",
@@ -41,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a1db38a_e072d9f5",
+        "filename": "ui/src/frontend/widgets/popup.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T16:01:22Z",
+      "side": 1,
+      "message": "Super useful tip, thanks!",
+      "parentUuid": "5dc76c9b_45b7f6b0",
+      "range": {
+        "startLine": 100,
+        "startChar": 24,
+        "endLine": 100,
+        "endChar": 27
+      },
+      "revId": "03c45f042352253d520711bca068176844c13a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0842e11b_1add8980",
@@ -54,6 +95,24 @@
       "writtenOn": "2023-03-16T12:20:27Z",
       "side": 1,
       "message": "nit: needs the\n\n```\n// Copyright (C) 2023 The Android Open Source Project\n...\n```\n\ncopyright boilerplate",
+      "revId": "03c45f042352253d520711bca068176844c13a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f1ba578_b7359058",
+        "filename": "ui/src/frontend/widgets/utils_unittest.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-16T16:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0842e11b_1add8980",
       "revId": "03c45f042352253d520711bca068176844c13a6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
