@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fd03060_a7571e73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-16T12:20:27Z",
+      "side": 1,
+      "message": "lgtm % small things, thanks!",
+      "revId": "03c45f042352253d520711bca068176844c13a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dc76c9b_45b7f6b0",
+        "filename": "ui/src/frontend/widgets/popup.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-16T12:20:27Z",
+      "side": 1,
+      "message": "I assume this is because the node version has a weird type?\nI think you can do: `ReturnType\u003ctypeof setTimeout\u003e` to avoid the `any`\n\nhttps://www.typescriptlang.org/play?#code/MYewdgzgLgBAZiEAuGAlAplArgJzAFQE8AHdAHihPRDhgk3wEsBbarKAPhgF46GW2UABRCAlDy4BvAFAw5MUJBAAbdADplIAOZCARGoPh0fRQBMYygIZR0OAIS7RAbmkBfADQwAjAAY-z6SA",
+      "range": {
+        "startLine": 100,
+        "startChar": 24,
+        "endLine": 100,
+        "endChar": 27
+      },
+      "revId": "03c45f042352253d520711bca068176844c13a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0842e11b_1add8980",
+        "filename": "ui/src/frontend/widgets/utils_unittest.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-16T12:20:27Z",
+      "side": 1,
+      "message": "nit: needs the\n\n```\n// Copyright (C) 2023 The Android Open Source Project\n...\n```\n\ncopyright boilerplate",
+      "revId": "03c45f042352253d520711bca068176844c13a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
