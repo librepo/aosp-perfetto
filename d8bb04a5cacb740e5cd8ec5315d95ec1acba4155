@@ -52,6 +52,24 @@
       "parentUuid": "e51c7c88_9c28ff37",
       "revId": "d8bb04a5cacb740e5cd8ec5315d95ec1acba4155",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbf0f7bf_6db34957",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-16T14:55:57Z",
+      "side": 1,
+      "message": "The UI CI failure looks like a real failure unfortunately.",
+      "parentUuid": "c34704cc_dbbcbf4e",
+      "revId": "d8bb04a5cacb740e5cd8ec5315d95ec1acba4155",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
