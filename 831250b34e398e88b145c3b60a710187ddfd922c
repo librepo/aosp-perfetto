@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "060fc021_a3820027",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-16T14:59:43Z",
+      "side": 1,
+      "message": "delayed materialisation -\u003e yes for sure. Both for args but also for general columns/keys so we avoid having to extract all the data. If you mean as a method on Event, maybe, API wise it would be great for the user, threading a reference to the originating EventSet though all the layers might be exciting. I\u0027ll would like to start without it then see how we go. \n\nI\u0027ve changed the code to introduce `KeySet`, I didn\u0027t sort out the Args get but we have a plan for that so I would like to do it in a follow up after the core bits are implemented.",
+      "parentUuid": "b117376b_aac00035",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "831250b34e398e88b145c3b60a710187ddfd922c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "252232cf_755e3449",
@@ -78,6 +102,30 @@
       "writtenOn": "2023-03-08T22:21:54Z",
       "side": 1,
       "message": "I wonder if we could apply \"type safety\" here as well:\n\n```\nclass Column {\n  gt(value): Filter { ... }\n  ls(value): Filter { ... }\n  ne(value): Filter { ... }\n}\n\nclass ArgSetColumn extends Column {\n}\n```\n\n\nThen we should be able to do things like:\n```\nsliceSet.filter([set.keys.name.ne(\"RunTask\")]);\nsliceSet.sort(set.keys.thread.name);\n```\n\n\n(current mood: definitely not copying stuff from pandas)",
+      "range": {
+        "startLine": 44,
+        "startChar": 12,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "831250b34e398e88b145c3b60a710187ddfd922c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "238914e1_7020c58f",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-16T14:59:43Z",
+      "side": 1,
+      "message": "Yes this would be super nice, I think of these as being optional helpers for constructing Expr without so much boiler plate, so I will do them after the rest has settled.",
+      "parentUuid": "252232cf_755e3449",
       "range": {
         "startLine": 44,
         "startChar": 12,
@@ -111,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a15a6aa7_a7550d24",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-16T14:59:43Z",
+      "side": 1,
+      "message": "We discussed a bit offline but in short for others:\n- it\u0027s needed for the \u0027OptimisingEventSet\u0027 as well as for JS only tracks\n- OptimisingEventSet is a key part to make it possible for people to implement this interface easily\n- it really sucks JS doesn\u0027t have operator overloading but what can we do",
+      "parentUuid": "5572b1b5_03cfe1bb",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 0
+      },
+      "revId": "831250b34e398e88b145c3b60a710187ddfd922c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5f1e780_092e0589",
@@ -124,6 +196,30 @@
       "writtenOn": "2023-03-08T22:21:54Z",
       "side": 1,
       "message": "We already have SortDirection: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/common/state.ts;l\u003d432;drc\u003d1d37d31e3e1433245657219f260c1488999d213d",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "831250b34e398e88b145c3b60a710187ddfd922c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "199ac567_cad9fa9a",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-16T14:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5f1e780_092e0589",
       "range": {
         "startLine": 84,
         "startChar": 0,
