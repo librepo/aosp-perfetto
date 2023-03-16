@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f68315_e7dd73d8",
+        "filename": "test/trace_processor/diff_tests/android/tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-16T10:31:45Z",
+      "side": 1,
+      "message": "I think it should be b/{bug numer} and it should be treated as a link then, but IDK how it works in aosp",
+      "range": {
+        "startLine": 223,
+        "startChar": 9,
+        "endLine": 223,
+        "endChar": 18
+      },
+      "revId": "df9fae5a07ed6941f3d38f0a5776d6637ec5172a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
