@@ -837,10 +837,12 @@ export const StateActions = {
     for (const [addRemove, name] of excludedNames) {
       switch (addRemove) {
         case 'add':
-          state.ftraceFilter.excludedNames.add(name);
+          state.ftraceFilter.excludedNames.push(name);
           break;
         case 'remove':
-          state.ftraceFilter.excludedNames.delete(name);
+          state.ftraceFilter.excludedNames =
+              state.ftraceFilter.excludedNames.filter(
+                  (excluded: string) => excluded !== name);
           break;
         default:
           assertUnreachable(addRemove);
