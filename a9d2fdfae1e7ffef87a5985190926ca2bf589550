@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "459d56b3_b558dac2",
+        "filename": "src/shared_lib/data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-16T15:50:31Z",
+      "side": 1,
+      "message": "just a minor cosmetic thing, but in the rest of the codebase (and also in other google codebases) I think I\u0027ve always seen this as sizeof(x) rather than sizeof x",
+      "range": {
+        "startLine": 80,
+        "startChar": 25,
+        "endLine": 80,
+        "endChar": 31
+      },
+      "revId": "a9d2fdfae1e7ffef87a5985190926ca2bf589550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
