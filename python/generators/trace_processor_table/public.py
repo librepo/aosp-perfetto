@@ -40,6 +40,8 @@ class ColumnFlag(enum_Flag):
   """
   NONE = 0
   SORTED = auto()
+  HIDDEN = auto()
+  DENSE = auto()
   SET_ID = auto()
 
 

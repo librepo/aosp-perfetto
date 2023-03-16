@@ -15,8 +15,6 @@
 from typing import List
 from typing import Optional
 
-from python.generators.trace_processor_table.public import Alias
-from python.generators.trace_processor_table.public import Column
 from python.generators.trace_processor_table.public import ColumnFlag
 from python.generators.trace_processor_table.public import Table
 from python.generators.trace_processor_table.util import parse_type

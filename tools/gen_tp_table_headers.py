@@ -89,8 +89,8 @@ def main():
     # generating the header file below so ensure we remove ourself.
     header_relout_deps: Set[str] = set()
     for table in sorted_tables:
-      header_relout_deps.union(
-          table_class_name_to_relout[c] for c in find_table_deps(table))
+      header_relout_deps = header_relout_deps.union(
+          [table_class_name_to_relout[c] for c in find_table_deps(table)])
     header_relout_deps.discard(header.relout_path)
 
     with open(header.out_path, 'w', encoding='utf8') as out:
