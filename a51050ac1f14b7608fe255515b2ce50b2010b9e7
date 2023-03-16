@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b4d05c8_f1190acf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-16T11:43:14Z",
+      "side": 1,
+      "message": "Thinking more about this this change kind of conflates two separate concepts: the lifecycle of the dom element and the lifecycle of the tab - which is probably not ideal. abandoning for now",
+      "parentUuid": "33430b1f_807f2333",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "a51050ac1f14b7608fe255515b2ce50b2010b9e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1a4edb16_24c32823",
