@@ -19,7 +19,7 @@
 #include "src/trace_processor/tables/flow_tables.h"
 #include "src/trace_processor/tables/memory_tables.h"
 #include "src/trace_processor/tables/metadata_tables.h"
-#include "src/trace_processor/tables/profiler_tables.h"
+#include "src/trace_processor/tables/profiler_tables_py.h"
 #include "src/trace_processor/tables/slice_tables.h"
 #include "src/trace_processor/tables/trace_proto_tables.h"
 #include "src/trace_processor/tables/track_tables_py.h"

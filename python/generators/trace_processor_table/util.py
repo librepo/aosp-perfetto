@@ -25,6 +25,7 @@ from python.generators.trace_processor_table.public import Column
 from python.generators.trace_processor_table.public import ColumnDoc
 from python.generators.trace_processor_table.public import ColumnFlag
 from python.generators.trace_processor_table.public import CppColumnType
+from python.generators.trace_processor_table.public import CppDouble
 from python.generators.trace_processor_table.public import CppInt32
 from python.generators.trace_processor_table.public import CppInt64
 from python.generators.trace_processor_table.public import CppOptional
@@ -82,6 +83,8 @@ def parse_type(table: Table, col_type: CppColumnType) -> ParsedType:
     return ParsedType('uint32_t')
   if isinstance(col_type, CppString):
     return ParsedType('StringPool::Id')
+  if isinstance(col_type, CppDouble):
+    return ParsedType('double')
 
   if isinstance(col_type, Alias):
     col = next(c for c in table.columns if c.name == col_type.underlying_column)
@@ -194,6 +197,10 @@ def to_cpp_flags(raw_flag: ColumnFlag) -> str:
   flags = []
   if ColumnFlag.SORTED in raw_flag:
     flags.append('Column::Flag::kSorted')
+  if ColumnFlag.HIDDEN in raw_flag:
+    flags.append('Column::Flag::kHidden')
+  if ColumnFlag.DENSE in raw_flag:
+    flags.append('Column::Flag::kDense')
   if ColumnFlag.SET_ID in raw_flag:
     flags.append('Column::Flag::kSetId')
   return ' | '.join(flags)
