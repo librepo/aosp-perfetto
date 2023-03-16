@@ -33,6 +33,24 @@
       "message": "Thanks!\n\nWhat\u0027s the failure? (I\u0027m just curious)\n\nIf it\u0027s an assertion or expectation failure I would just skip or disable the test on mac, so that we at least compile it.\n\nBut probably not worth spending more time on this so LGTM",
       "revId": "6963c99bfcb7d0a0fc80ef9049ba901ec8344acb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec1989ac_22799eac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-16T11:41:12Z",
+      "side": 1,
+      "message": "No it was a runtime issue (I think the root cause is something like we\u0027re missing the syscall table for ARM Macs). Changed it to still compile the test thanks!",
+      "parentUuid": "e5b92926_6616936f",
+      "revId": "6963c99bfcb7d0a0fc80ef9049ba901ec8344acb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
