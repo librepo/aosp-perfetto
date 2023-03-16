@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "564bcb2e_c15b8796",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-16T16:50:52Z",
+      "side": 1,
+      "message": "nit: Remove?",
+      "range": {
+        "startLine": 96,
+        "startChar": 30,
+        "endLine": 98,
+        "endChar": 37
+      },
+      "revId": "cdce67e847cbdacf5465edac9fff7ab173d7433d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
