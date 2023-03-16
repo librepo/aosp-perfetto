@@ -263,6 +263,24 @@
       "parentUuid": "0880b960_6a04f8d6",
       "revId": "416f962ff49d218a5d47bae68a2067811283156b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ef8e2f_70e4d406",
+        "filename": "test/trace_processor/diff_tests/chrome/scroll_jank_v2.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-03-16T10:24:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2f0364c2_f1f2665b",
+      "revId": "416f962ff49d218a5d47bae68a2067811283156b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

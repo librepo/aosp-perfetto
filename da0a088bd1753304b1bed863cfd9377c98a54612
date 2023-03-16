@@ -46,6 +46,30 @@
       },
       "revId": "da0a088bd1753304b1bed863cfd9377c98a54612",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef4c16e3_f3cd0034",
+        "filename": "test/trace_processor/diff_tests/chrome/chrome_scroll_jank_v2.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-03-16T10:24:28Z",
+      "side": 1,
+      "message": "I\u0027m not so sure about submitting a metric without tests but fair enough.\n\nAlso won\u0027t this fail on the CI?",
+      "parentUuid": "79a2a914_c7bffd72",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 5
+      },
+      "revId": "da0a088bd1753304b1bed863cfd9377c98a54612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
