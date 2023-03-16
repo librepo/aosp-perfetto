@@ -28,7 +28,7 @@ interface PopupMenu2Attrs {
   // overwritten.
   trigger: m.Vnode<any, any>;
   // Close the popup menu when any of the menu items are clicked.
-  // Defaults to false.
+  // Defaults to true.
   closeOnItemClick?: boolean;
   // Which side of the trigger to place to popup.
   // Defaults to "Auto".
@@ -43,7 +43,7 @@ export class PopupMenu2 implements m.ClassComponent<PopupMenu2Attrs> {
     const {
       trigger,
       popupPosition,
-      closeOnItemClick,
+      closeOnItemClick = true,
     } = attrs;
 
     return m(
