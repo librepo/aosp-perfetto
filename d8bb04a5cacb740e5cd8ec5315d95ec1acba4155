@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9d799aa_61508e37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2023-03-16T14:05:29Z",
+      "side": 1,
+      "message": "Run the failing tests locally and they are passing. Is there a way to re-trigger Perfetto CI?",
+      "revId": "d8bb04a5cacb740e5cd8ec5315d95ec1acba4155",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
