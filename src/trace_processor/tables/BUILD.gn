@@ -37,7 +37,6 @@ source_set("tables") {
     "slice_tables.h",
     "table_destructors.cc",
     "trace_proto_tables.h",
-    "track_tables.h",
   ]
   deps = [
     ":tables_python",
