@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "803f5f8e_b18be3f7",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-17T15:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fac7d6b_6cb00585",
+      "revId": "75631b3fef6d017abdd894573ef9559a3a42f49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d163c546_73b1db08",
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d793e3c_122612aa",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-17T15:23:23Z",
+      "side": 1,
+      "message": "Thanks, this got me thinking. tl;dr: my preference is to land this as-is and keep thinking / iterating about this in the future.\n\nI like the concept of actions, but I don\u0027t like the concept of current global state (due to its requirement to be serialisable, which causes a lot of pain and makes all of the APIs much uglier).\n\nI consider the key action here to be `addTab`: it\u0027s not defined in the Actions, but instead is a standalone function (because all Actions are currently tied to manipulating the serialisable State, and storing tab configs in State instead of tabs themselves in a tab list will add a lot of complexity without any tangible benefit — for example, it would make the follow-up (aosp/2484182) much harder). \n\nAlso we would need to figure out a distributed way to register actions, so every plugin could register one — so my take here is \"let\u0027s keep this as is for now, and turn into registering an action when we have a good API for actions.",
+      "parentUuid": "d163c546_73b1db08",
+      "revId": "75631b3fef6d017abdd894573ef9559a3a42f49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4cbc9f6_a99935e7",
         "filename": "ui/src/frontend/chrome_slice_panel.ts",
         "patchSetId": 1
@@ -82,6 +118,30 @@
       "writtenOn": "2023-03-16T13:03:34Z",
       "side": 1,
       "message": "nit: ws",
+      "range": {
+        "startLine": 48,
+        "startChar": 41,
+        "endLine": 48,
+        "endChar": 42
+      },
+      "revId": "75631b3fef6d017abdd894573ef9559a3a42f49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a78b1f34_91251d84",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-17T15:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4cbc9f6_a99935e7",
       "range": {
         "startLine": 48,
         "startChar": 41,
@@ -122,6 +182,30 @@
       "writtenOn": "2023-03-16T13:03:34Z",
       "side": 1,
       "message": "Given you can return undefined here seems like we should do that if `globals.getCurrentEngine()` doesn\u0027t exist.",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 63
+      },
+      "revId": "75631b3fef6d017abdd894573ef9559a3a42f49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b795fb_cf224bc5",
+        "filename": "ui/src/frontend/trace_info_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-17T15:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a54c1a37_470b79f6",
       "range": {
         "startLine": 35,
         "startChar": 19,
