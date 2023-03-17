@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cff685f_31a3d80c",
+        "filename": "include/perfetto/tracing/platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-17T11:53:53Z",
+      "side": 1,
+      "message": "I don\u0027t care strongly -- but there\u0027s also the \"follow the surrounding code\" part to the style guide (see e.g. Shutdown()).\n\nFor context on Chromium\u0027s guidance: https://groups.google.com/a/chromium.org/g/chromium-dev/c/rdF1mT3V_PM",
+      "parentUuid": "a4490cb7_64d27387",
+      "revId": "7ad6ca3f3313827d99c38def8c10ad7b5cf34ea0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e5b87ad5_4089eba5",
