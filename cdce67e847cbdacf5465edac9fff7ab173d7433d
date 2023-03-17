@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b79d13b_6cdaab5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-17T11:52:48Z",
+      "side": 1,
+      "message": "\\o/",
+      "revId": "cdce67e847cbdacf5465edac9fff7ab173d7433d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "564bcb2e_c15b8796",
@@ -19,6 +36,29 @@
         "startChar": 30,
         "endLine": 98,
         "endChar": 37
+      },
+      "revId": "cdce67e847cbdacf5465edac9fff7ab173d7433d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1886d7fa_1d96cb94",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-17T11:52:48Z",
+      "side": 1,
+      "message": "I wonder if we could use EventSet\u003cP \u003d KeySet extends KeySet\u003e instead of having a separate UntypedEventSet?",
+      "range": {
+        "startLine": 103,
+        "startChar": 26,
+        "endLine": 103,
+        "endChar": 42
       },
       "revId": "cdce67e847cbdacf5465edac9fff7ab173d7433d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
