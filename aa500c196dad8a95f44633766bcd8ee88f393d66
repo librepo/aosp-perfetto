@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c12e02a_c5039e18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-17T16:16:05Z",
+      "side": 1,
+      "message": "Daniele, not sure if you\u0027d like to take a look too? 😊",
+      "revId": "aa500c196dad8a95f44633766bcd8ee88f393d66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d73c638a_74d2380d",
