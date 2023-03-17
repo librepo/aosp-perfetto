@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2fe3a0_78e90e77",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-03-17T17:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d73c638a_74d2380d",
+      "revId": "aa500c196dad8a95f44633766bcd8ee88f393d66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49c80a37_56061199",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-03-17T16:15:34Z",
       "side": 1,
       "message": "// Required for TRACE_EVENT_WITH_FLOW legacy macros, which pass the bind_id as id.",
+      "revId": "aa500c196dad8a95f44633766bcd8ee88f393d66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6814472c_a23dca6b",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-03-17T17:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49c80a37_56061199",
       "revId": "aa500c196dad8a95f44633766bcd8ee88f393d66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -92,6 +128,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0abfabf2_21a1d2ef",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-03-17T17:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82880909_5daacd65",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 17
+      },
+      "revId": "aa500c196dad8a95f44633766bcd8ee88f393d66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a27a8dea_0cc061cc",
@@ -105,6 +165,24 @@
       "writtenOn": "2023-03-17T16:15:34Z",
       "side": 1,
       "message": "Nice, thanks!\n\nCan we move these into track_event_internal.h or track_event_data_source.h? I think they might fit in well close to ValidateEventNameType() and the like.",
+      "revId": "aa500c196dad8a95f44633766bcd8ee88f393d66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e9d66c_0c359fb2",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-03-17T17:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a27a8dea_0cc061cc",
       "revId": "aa500c196dad8a95f44633766bcd8ee88f393d66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -126,6 +204,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6e797db_c914ea65",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-03-17T17:06:19Z",
+      "side": 1,
+      "message": "It\u0027s still used in Chrome:\nhttps://source.chromium.org/chromium/chromium/src/+/main:base/trace_event/trace_log.cc;l\u003d301?q\u003dPERFETTO_INTERNAL_LEGACY_EVENT_ON_TRACK\u0026sq\u003d\n\nIt would be nice to refactor that code to avoid using internal macros, I\u0027ll take a look into this. But for now, we have to keep this macros.",
+      "parentUuid": "0e1ae741_052580e5",
+      "revId": "aa500c196dad8a95f44633766bcd8ee88f393d66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd4ff3da_909d2050",
@@ -139,6 +235,30 @@
       "writtenOn": "2023-03-17T16:15:34Z",
       "side": 1,
       "message": "I\u0027m not sure what these GetStaticString comments refer to. Maybe we can remove them? (here and 6 lines above)\n\n(If they have a need, we should update this reference to PERFETTO_INTERNAL_SCOPED_TRACK_EVENT.)",
+      "range": {
+        "startLine": 192,
+        "startChar": 3,
+        "endLine": 192,
+        "endChar": 39
+      },
+      "revId": "aa500c196dad8a95f44633766bcd8ee88f393d66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ba02cd9_e6502fec",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-03-17T17:06:19Z",
+      "side": 1,
+      "message": "Agree, I also don\u0027t know what it is about. No macros calls GetStaticString right now AFAICT. Removed the comment.",
+      "parentUuid": "bd4ff3da_909d2050",
       "range": {
         "startLine": 192,
         "startChar": 3,
