@@ -16,6 +16,120 @@
       "message": "PTAL!",
       "revId": "aa500c196dad8a95f44633766bcd8ee88f393d66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d73c638a_74d2380d",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-17T16:15:34Z",
+      "side": 1,
+      "message": "Should we `#if PERFETTO_ENABLE_LEGACY_TRACE_EVENTS` here \u0026 below too?",
+      "revId": "aa500c196dad8a95f44633766bcd8ee88f393d66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c80a37_56061199",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-17T16:15:34Z",
+      "side": 1,
+      "message": "// Required for TRACE_EVENT_WITH_FLOW legacy macros, which pass the bind_id as id.",
+      "revId": "aa500c196dad8a95f44633766bcd8ee88f393d66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82880909_5daacd65",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-17T16:15:34Z",
+      "side": 1,
+      "message": "would it make sense to pull out the EventFinalizer part into another macro, given it\u0027s ~20 duplicate LOC? `PERFETTO_INTERNAL_SCOPED_EVENT_FINALIZER(category)` or similar?",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 17
+      },
+      "revId": "aa500c196dad8a95f44633766bcd8ee88f393d66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a27a8dea_0cc061cc",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-17T16:15:34Z",
+      "side": 1,
+      "message": "Nice, thanks!\n\nCan we move these into track_event_internal.h or track_event_data_source.h? I think they might fit in well close to ValidateEventNameType() and the like.",
+      "revId": "aa500c196dad8a95f44633766bcd8ee88f393d66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e1ae741_052580e5",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-17T16:15:34Z",
+      "side": 1,
+      "message": "Do we still need this? I can\u0027t find a reference here -- maybe we don\u0027t (I\u0027d expect everything now to pass a \"flags\" param).",
+      "revId": "aa500c196dad8a95f44633766bcd8ee88f393d66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd4ff3da_909d2050",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-17T16:15:34Z",
+      "side": 1,
+      "message": "I\u0027m not sure what these GetStaticString comments refer to. Maybe we can remove them? (here and 6 lines above)\n\n(If they have a need, we should update this reference to PERFETTO_INTERNAL_SCOPED_TRACK_EVENT.)",
+      "range": {
+        "startLine": 192,
+        "startChar": 3,
+        "endLine": 192,
+        "endChar": 39
+      },
+      "revId": "aa500c196dad8a95f44633766bcd8ee88f393d66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
