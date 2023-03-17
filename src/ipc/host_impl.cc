@@ -279,8 +279,9 @@ void HostImpl::OnInvokeMethod(ClientConnection* client,
 
   auto peer_uid = GetPosixPeerUid(client->sock.get());
   auto scoped_key = g_crash_key_uid.SetScoped(static_cast<int64_t>(peer_uid));
-  service->client_info_ =
-      ClientInfo(client->id, peer_uid, GetLinuxPeerPid(client->sock.get()));
+  auto cid = client->sock->peer_cid_linux();
+  service->client_info_ = ClientInfo(client->id, peer_uid,
+                                     GetLinuxPeerPid(client->sock.get()), cid);
   service->received_fd_ = &client->received_fd;
   method.invoker(service, *decoded_req_args, std::move(deferred_reply));
   service->received_fd_ = nullptr;
@@ -349,7 +350,7 @@ void HostImpl::OnDisconnect(base::UnixSocket* sock) {
   ClientID client_id = it->second->id;
 
   ClientInfo client_info(client_id, GetPosixPeerUid(sock),
-                         GetLinuxPeerPid(sock));
+                         GetLinuxPeerPid(sock), sock->peer_cid_linux());
   clients_by_socket_.erase(it);
   PERFETTO_DCHECK(clients_.count(client_id));
   clients_.erase(client_id);

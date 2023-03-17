@@ -17,6 +17,7 @@
 #ifndef INCLUDE_PERFETTO_EXT_IPC_CLIENT_INFO_H_
 #define INCLUDE_PERFETTO_EXT_IPC_CLIENT_INFO_H_
 
+#include <optional>
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/ipc/basic_types.h"
@@ -28,8 +29,11 @@ namespace ipc {
 class ClientInfo {
  public:
   ClientInfo() = default;
-  ClientInfo(ClientID client_id, uid_t uid, pid_t pid)
-      : client_id_(client_id), uid_(uid), pid_(pid) {}
+  ClientInfo(ClientID client_id,
+             uid_t uid,
+             pid_t pid,
+             std::optional<uint32_t> cid)
+      : client_id_(client_id), uid_(uid), pid_(pid), cid_(cid) {}
 
   bool operator==(const ClientInfo& other) const {
     return (client_id_ == other.client_id_ && uid_ == other.uid_);
@@ -53,10 +57,13 @@ class ClientInfo {
   // Posix process ID. Comes from the kernel and can be trusted.
   int32_t pid() const { return pid_; }
 
+  std::optional<uint32_t> cid() const { return cid_; }
+
  private:
   ClientID client_id_ = 0;
   uid_t uid_ = kInvalidUid;
   pid_t pid_ = base::kInvalidPid;
+  std::optional<uint32_t> cid_;
 };
 
 }  // namespace ipc

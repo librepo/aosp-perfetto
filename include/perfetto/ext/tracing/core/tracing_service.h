@@ -21,6 +21,7 @@
 
 #include <functional>
 #include <memory>
+#include <optional>
 #include <vector>
 
 #include "perfetto/base/export.h"
@@ -337,6 +338,7 @@ class PERFETTO_EXPORT_COMPONENT TracingService {
       Producer*,
       uid_t uid,
       pid_t pid,
+      std::optional<uint32_t> cid,
       const std::string& name,
       size_t shared_memory_size_hint_bytes = 0,
       bool in_process = false,

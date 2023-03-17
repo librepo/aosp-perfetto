@@ -41,6 +41,8 @@ class SystemInfoDataSource : public ProbesDataSource {
   virtual std::string ReadFile(std::string path);
 
  private:
+  void MaybeWriteGuestClockSync();
+
   std::unique_ptr<TraceWriter> writer_;
   std::unique_ptr<CpuFreqInfo> cpu_freq_info_;
 };

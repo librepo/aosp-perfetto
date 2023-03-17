@@ -21,6 +21,8 @@
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
 
+#include "perfetto/ext/tracing/ipc/default_socket.h"
+#include "protos/perfetto/trace/clock_sync.pbzero.h"
 #include "protos/perfetto/trace/system_info/cpu_info.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
@@ -99,6 +101,8 @@ void SystemInfoDataSource::Start() {
 
   packet->Finalize();
   writer_->Flush();
+
+  MaybeWriteGuestClockSync();
 }
 
 void SystemInfoDataSource::Flush(FlushRequestID,
@@ -111,6 +115,46 @@ std::string SystemInfoDataSource::ReadFile(std::string path) {
   if (!base::ReadFile(path, &contents))
     return "";
   return contents;
+}
+
+void SystemInfoDataSource::MaybeWriteGuestClockSync() {
+  // Heuristic: if we are a vsock client, emit a clock sync packet.
+  const auto* producer_sock = GetProducerSocket();
+  if (!base::StartsWith(producer_sock, "vsock://"))
+    return;
+
+  // TODO More validity checks to ensure this is method runs in
+  // 1. X86 guest
+  // 2. kvm-clock is used as the clock source.
+  uint32_t tsc_khz = 0;
+  auto lines = base::SplitString(ReadFile("/proc/cpuinfo"), "\n");
+  for (const auto& line : lines) {
+    auto tokens = base::SplitString(line, ":");
+    if (tokens.size() != 2)
+      continue;
+
+    if (base::TrimWhitespace(tokens[0]) != "cpu MHz") {
+      continue;
+    }
+
+    // Parse the floating point value in MHz.
+    auto cpu_mhz = base::StringToDouble(base::TrimWhitespace(tokens[1]));
+    PERFETTO_DCHECK(cpu_mhz && *cpu_mhz > 0);
+    tsc_khz = static_cast<uint32_t>(*cpu_mhz * 1000);
+    // All CPU cores have the same value. Skip after seeing the first one.
+    break;
+  }
+
+  auto packet = writer_->NewTracePacket();
+  auto tsc_counter = __rdtsc();
+  auto boottime_ns = base::GetBootTimeNs().count();
+  packet->set_timestamp(static_cast<uint64_t>(boottime_ns));
+  auto* clock_sync = packet->set_clock_sync();
+  clock_sync->set_tsc_khz(tsc_khz);
+  clock_sync->set_tsc_counter(tsc_counter);
+
+  packet->Finalize();
+  writer_->Flush();
 }
 
 }  // namespace perfetto
