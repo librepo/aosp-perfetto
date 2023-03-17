@@ -33,6 +33,24 @@
       "message": "I\u0027m happy to try this, but it\u0027s possible this will fail (nullptr) if we hit some tracing code during early startup before the muxer gets created. Not entirely sure how to work around this.\n\nThis shouldn\u0027t frequently happen (given we usually only need to create tracks if tracing is on, which is only after the muxer is created), but I\u0027m not entirely sure. Also given we have those two chromium builds right now and I don\u0027t know if the muxer is really always there when tracing is on...\n\nI guess we can always revert if things break. Just be warned 😊",
       "revId": "7ad6ca3f3313827d99c38def8c10ad7b5cf34ea0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d27f14d_b5117e64",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-03-17T11:14:39Z",
+      "side": 1,
+      "message": "Another potential problem is in test code when we reset tracing data structures between tests. You can capture some of those problems locally if you run services_unittests built with use_perfetto_client_library\u003dtrue.",
+      "parentUuid": "e5b87ad5_4089eba5",
+      "revId": "7ad6ca3f3313827d99c38def8c10ad7b5cf34ea0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
