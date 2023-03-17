@@ -282,6 +282,7 @@ perfetto_cc_library(
         ":src_tracing_core_service",
         ":src_tracing_ipc_common",
         ":src_tracing_ipc_default_socket",
+        ":src_tracing_ipc_kvm_kvm",
         ":src_tracing_ipc_producer_producer",
         ":src_tracing_ipc_service_service",
     ],
@@ -2571,6 +2572,15 @@ perfetto_filegroup(
     ],
 )
 
+# GN target: //src/tracing/ipc/kvm:kvm
+perfetto_filegroup(
+    name = "src_tracing_ipc_kvm_kvm",
+    srcs = [
+        "src/tracing/ipc/kvm/kvm_utils.cc",
+        "src/tracing/ipc/kvm/kvm_utils.h",
+    ],
+)
+
 # GN target: //src/tracing/ipc/producer:producer
 perfetto_filegroup(
     name = "src_tracing_ipc_producer_producer",
@@ -3942,6 +3952,7 @@ perfetto_cc_protozero_library(
 perfetto_proto_library(
     name = "protos_perfetto_trace_non_minimal_protos",
     srcs = [
+        "protos/perfetto/trace/clock_sync.proto",
         "protos/perfetto/trace/extension_descriptor.proto",
         "protos/perfetto/trace/memory_graph.proto",
         "protos/perfetto/trace/test_event.proto",
@@ -4430,6 +4441,7 @@ perfetto_cc_library(
         ":src_tracing_ipc_common",
         ":src_tracing_ipc_consumer_consumer",
         ":src_tracing_ipc_default_socket",
+        ":src_tracing_ipc_kvm_kvm",
         ":src_tracing_ipc_producer_producer",
         ":src_tracing_ipc_service_service",
         ":src_tracing_platform_impl",

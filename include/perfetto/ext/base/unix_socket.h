@@ -392,6 +392,8 @@ class PERFETTO_EXPORT_COMPONENT UnixSocket {
                     skip_check_for_testing);
     return peer_pid_;
   }
+
+  base::Optional<uint32_t> peer_cid_linux() const { return peer_cid_; }
 #endif
 
   // This makes the UnixSocket unusable.
@@ -432,6 +434,7 @@ class PERFETTO_EXPORT_COMPONENT UnixSocket {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   pid_t peer_pid_ = kInvalidPid;
+  base::Optional<uint32_t> peer_cid_;
 #endif
   EventListener* const event_listener_;
   TaskRunner* const task_runner_;
