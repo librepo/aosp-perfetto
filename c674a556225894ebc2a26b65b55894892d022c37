@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d970d6ba_afdd7197",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-17T18:18:57Z",
+      "side": 1,
+      "message": "As far as UI fix is concerned, lgtm.\n\nAs far as representation of this in trace processor is concerned, I\u0027d defer to Lalit. Overall I really don\u0027t like these exclude lists as they are very brittle (it\u0027s not clear to me what\u0027s the probability of someone else adding more non-ftrace stuff to the raw table) and I would prefer to have more explicit `ftrace` table with stronger guarantees.",
+      "revId": "c674a556225894ebc2a26b65b55894892d022c37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
