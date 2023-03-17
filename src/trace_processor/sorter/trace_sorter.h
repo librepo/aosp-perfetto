@@ -26,10 +26,12 @@
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
+#include "protos/perfetto/trace/trace_packet.pbzero.h"
 #include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/importers/common/trace_parser.h"
 #include "src/trace_processor/importers/fuchsia/fuchsia_record.h"
 #include "src/trace_processor/importers/systrace/systrace_line.h"
+#include "src/trace_processor/kvm/kvm_guest_tracker.h"
 #include "src/trace_processor/sorter/trace_token_buffer.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/util/bump_allocator.h"
@@ -98,9 +100,11 @@ class TraceSorter {
   inline void PushTracePacket(int64_t timestamp,
                               RefPtr<PacketSequenceStateGeneration> state,
                               TraceBlobView tbv) {
+    auto offset = context_->kvm_guest_tracker->GetClockOffsetForCurrentPacket();
     TraceTokenBuffer::Id id =
         token_buffer_.Append(TracePacketData{std::move(tbv), std::move(state)});
-    AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kTracePacket, id);
+    AppendNonFtraceEvent(timestamp - offset,
+                         TimestampedEvent::Type::kTracePacket, id);
   }
 
   inline void PushJsonValue(int64_t timestamp, std::string json_value) {
@@ -123,24 +127,31 @@ class TraceSorter {
 
   inline void PushTrackEventPacket(int64_t timestamp,
                                    TrackEventData track_event) {
+    auto offset = context_->kvm_guest_tracker->GetClockOffsetForCurrentPacket();
     TraceTokenBuffer::Id id = token_buffer_.Append(std::move(track_event));
-    AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kTrackEvent, id);
+    AppendNonFtraceEvent(timestamp - offset,
+                         TimestampedEvent::Type::kTrackEvent, id);
   }
 
   inline void PushFtraceEvent(uint32_t cpu,
                               int64_t timestamp,
                               TraceBlobView tbv,
                               RefPtr<PacketSequenceStateGeneration> state) {
+    auto offset = context_->kvm_guest_tracker->GetClockOffsetForCurrentPacket();
+    auto cpu_offset =
+        context_->kvm_guest_tracker->GetCpuOffsetForCurrentPacket();
+    cpu += cpu_offset;
     TraceTokenBuffer::Id id =
         token_buffer_.Append(TracePacketData{std::move(tbv), std::move(state)});
     auto* queue = GetQueue(cpu + 1);
-    queue->Append(timestamp, TimestampedEvent::Type::kFtraceEvent, id);
+    queue->Append(timestamp - offset, TimestampedEvent::Type::kFtraceEvent, id);
     UpdateAppendMaxTs(queue);
   }
 
   inline void PushInlineFtraceEvent(uint32_t cpu,
                                     int64_t timestamp,
                                     InlineSchedSwitch inline_sched_switch) {
+    // TODO Check if this can happen for guest traces.
     // TODO(rsavitski): if a trace has a mix of normal & "compact" events
     // (being pushed through this function), the ftrace batches will no longer
     // be fully sorted by timestamp. In such situations, we will have to sort
@@ -158,6 +169,7 @@ class TraceSorter {
   inline void PushInlineFtraceEvent(uint32_t cpu,
                                     int64_t timestamp,
                                     InlineSchedWaking inline_sched_waking) {
+    // TODO Check if this can happen for guest traces.
     TraceTokenBuffer::Id id =
         token_buffer_.Append(std::move(inline_sched_waking));
     auto* queue = GetQueue(cpu + 1);
