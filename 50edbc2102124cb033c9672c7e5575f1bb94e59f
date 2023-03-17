@@ -695,6 +695,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17b0bc19_2c5a4e34",
+        "filename": "ui/src/frontend/widgets/tree.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-17T15:31:25Z",
+      "side": 1,
+      "message": "Yeah, moving most of this to a higher-level API makes sense.\n\nHere I am mostly thinking about the UX bit of showing the right value in cases when the node has children: I believe that we should not show anything when the node is expanded and show the value when the node is collapsed. Given that it\u0027s closely related to collapsing and uncollapsing, it probably makes sense to support this in this API?\n\nIf we want to make it more generic, we might want to support passing two right values: one to use when collapsed and one to use when expanded (empty by default).",
+      "parentUuid": "279c9861_229bdbff",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 58
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5193371d_8e262ac8",
         "filename": "ui/src/frontend/widgets/tree.ts",
         "patchSetId": 3
@@ -754,6 +778,30 @@
       "side": 1,
       "message": "Yeah it\u0027s sad :/ But we can\u0027t use `key` and given that `left` \u0026 `right` seem less cryptic than the single letter names.",
       "parentUuid": "c9f319d8_d7bc88d7",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f16d180_66188127",
+        "filename": "ui/src/frontend/widgets/tree.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-17T15:31:25Z",
+      "side": 1,
+      "message": "Ah, good point. I could also suggest \"name\" and \"value\" as alternatives, but then \"left\" and \"right\" are probably better given the potential confusion with \"key\" and \"value\".",
+      "parentUuid": "3afbc261_3c6b46e1",
       "range": {
         "startLine": 37,
         "startChar": 0,
