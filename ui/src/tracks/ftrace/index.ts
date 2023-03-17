@@ -71,8 +71,11 @@ class FtraceRawTrackController extends TrackController<Config, Data> {
         count(type) as numEvents,
         name
       from raw
-      where name not in (${excludeListSql}) and ts >= ${startNs} and ts <= ${
-        endNs} ${cpuFilter}
+      where
+        name not like 'chrome_event.%' and
+        name not like 'track_event.%' and
+        name not in (${excludeListSql}) and
+        ts >= ${startNs} and ts <= ${endNs} ${cpuFilter}
       group by tsQuant
       order by tsQuant limit ${LIMIT};`);
 
