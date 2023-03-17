@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2a148aa_dce88018",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-03-17T12:06:25Z",
+      "side": 1,
+      "message": "Lost OWNERs and LGTM, PTAL!",
+      "revId": "c1d15974f558ba58cd3d4e0a41761aecad2cfc72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

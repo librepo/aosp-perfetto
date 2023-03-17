@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b4173a7c_17f06f92",
+        "filename": "include/perfetto/tracing/platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-03-17T12:06:25Z",
+      "side": 1,
+      "message": "Ah, found the existing .cc file. Then it\u0027s smaller/simpler change - I\u0027ve moved the method definition there.\n\nFWIW, there\u0027re some virtual inline methods in Perfetto overall, for instance in perfetto/ext/ipc/service_proxy.h. So not sure if there\u0027s a general pattern in this repo.",
+      "parentUuid": "4cff685f_31a3d80c",
+      "revId": "7ad6ca3f3313827d99c38def8c10ad7b5cf34ea0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e5b87ad5_4089eba5",
         "filename": "include/perfetto/tracing/track.h",
         "patchSetId": 3
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "Yep, let me try recording a local trace in Chrome + run service_unittests use_perfetto_client_library\u003dtrue.\n\nI\u0027ve checked the former with use_perfetto_client_library\u003dfalse, nothing crashed.",
       "parentUuid": "2d27f14d_b5117e64",
+      "revId": "7ad6ca3f3313827d99c38def8c10ad7b5cf34ea0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aba6a71_f24cbcb0",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-03-17T12:06:25Z",
+      "side": 1,
+      "message": "Checked locally on Linux with use_perfetto_client_library\u003dtrue:\n- services_unittests are green\n- Local traces don\u0027t crash Chrome and look reasonable\n\nSo let\u0027s try to proceed with this change.",
+      "parentUuid": "0301b6dd_641b7da1",
       "revId": "7ad6ca3f3313827d99c38def8c10ad7b5cf34ea0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
