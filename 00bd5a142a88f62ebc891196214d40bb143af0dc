@@ -33,6 +33,40 @@
       "message": "ptal, thanks!",
       "revId": "00bd5a142a88f62ebc891196214d40bb143af0dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7511ac5d_761d7503",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-17T11:45:41Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "00bd5a142a88f62ebc891196214d40bb143af0dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02705fe3_be2ced3a",
+        "filename": "ui/src/frontend/debug.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-17T11:45:41Z",
+      "side": 1,
+      "message": "Copyright header please!",
+      "revId": "00bd5a142a88f62ebc891196214d40bb143af0dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
