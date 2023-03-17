@@ -222,6 +222,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f98c1c9_4f760720",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-17T17:19:18Z",
+      "side": 1,
+      "message": "Ah I see. Yeah I think this layer exists for macros in third party libs that don\u0027t use the SDK yet. Forgot about that one 😊",
+      "parentUuid": "c6e797db_c914ea65",
+      "revId": "aa500c196dad8a95f44633766bcd8ee88f393d66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd4ff3da_909d2050",
