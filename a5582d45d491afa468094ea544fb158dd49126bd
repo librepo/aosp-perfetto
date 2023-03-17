@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "a5582d45d491afa468094ea544fb158dd49126bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f50d38f8_8deb8d26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-17T12:58:44Z",
+      "side": 1,
+      "message": "Instead of this, can we make this a view in trace processor instead?",
+      "revId": "a5582d45d491afa468094ea544fb158dd49126bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
