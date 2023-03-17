@@ -105,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de9505f9_eec2f2a3",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-17T18:28:10Z",
+      "side": 1,
+      "message": "OK, it seems we\u0027re quite a ways off solving the serialisation issue, and how to pluginify the global state. I think there are some really nice ways we could do this, but debug tracks V2 feature is too useful not to get plumbed in now, and we can always back port the backend state fairly easily to whichever state mechanism we choose in the future.",
+      "parentUuid": "8d793e3c_122612aa",
+      "revId": "75631b3fef6d017abdd894573ef9559a3a42f49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4cbc9f6_a99935e7",
