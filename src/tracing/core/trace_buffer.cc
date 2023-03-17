@@ -19,6 +19,7 @@
 #include <limits>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/tracing/core/shared_memory_abi.h"
 #include "perfetto/ext/tracing/core/trace_packet.h"
@@ -90,16 +91,18 @@ bool TraceBuffer::Initialize(size_t size) {
 // Note: |src| points to a shmem region that is shared with the producer. Assume
 // that the producer is malicious and will change the content of |src|
 // while we execute here. Don't do any processing on it other than memcpy().
-void TraceBuffer::CopyChunkUntrusted(ProducerID producer_id_trusted,
-                                     uid_t producer_uid_trusted,
-                                     pid_t producer_pid_trusted,
-                                     WriterID writer_id,
-                                     ChunkID chunk_id,
-                                     uint16_t num_fragments,
-                                     uint8_t chunk_flags,
-                                     bool chunk_complete,
-                                     const uint8_t* src,
-                                     size_t size) {
+void TraceBuffer::CopyChunkUntrusted(
+    ProducerID producer_id_trusted,
+    uid_t producer_uid_trusted,
+    pid_t producer_pid_trusted,
+    base::Optional<uint32_t> producer_cid_trusted,
+    WriterID writer_id,
+    ChunkID chunk_id,
+    uint16_t num_fragments,
+    uint8_t chunk_flags,
+    bool chunk_complete,
+    const uint8_t* src,
+    size_t size) {
   PERFETTO_CHECK(!read_only_);
 
   // |record_size| = |size| + sizeof(ChunkRecord), rounded up to avoid to end
@@ -266,7 +269,8 @@ void TraceBuffer::CopyChunkUntrusted(ProducerID producer_id_trusted,
   uint32_t chunk_off = GetOffset(GetChunkRecordAt(wptr_));
   auto it_and_inserted = index_.emplace(
       key, ChunkMeta(chunk_off, num_fragments, chunk_complete, chunk_flags,
-                     producer_uid_trusted, producer_pid_trusted));
+                     producer_uid_trusted, producer_pid_trusted,
+                     producer_cid_trusted));
   PERFETTO_DCHECK(it_and_inserted.second);
   TRACE_BUFFER_DLOG("  copying @ [%lu - %lu] %zu", wptr_ - begin(),
                     uintptr_t(wptr_ - begin()) + record_size, record_size);
@@ -545,7 +549,7 @@ bool TraceBuffer::ReadNextTracePacket(
   TRACE_BUFFER_DLOG("ReadNextTracePacket()");
 
   // Just in case we forget to initialize these below.
-  *sequence_properties = {0, kInvalidUid, base::kInvalidPid, 0};
+  *sequence_properties = {0, kInvalidUid, base::kInvalidPid, base::nullopt, 0};
   *previous_packet_on_sequence_dropped = false;
 
   // At the start of each sequence iteration, we consider the last read packet
@@ -586,7 +590,7 @@ bool TraceBuffer::ReadNextTracePacket(
     const WriterID writer_id = read_iter_.writer_id();
     const uid_t trusted_uid = chunk_meta->trusted_uid;
     const pid_t trusted_pid = chunk_meta->trusted_pid;
-
+    const base::Optional<uint32_t> trusted_cid = chunk_meta->trusted_cid;
     // At this point we have a chunk in |chunk_meta| that has not been fully
     // read. We don't know yet whether we have enough data to read the full
     // packet (in the case it's fragmented over several chunks) and we are about
@@ -660,7 +664,7 @@ bool TraceBuffer::ReadNextTracePacket(
 
         if (PERFETTO_LIKELY(result == ReadPacketResult::kSucceeded)) {
           *sequence_properties = {trusted_producer_id, trusted_uid, trusted_pid,
-                                  writer_id};
+                                  trusted_cid, writer_id};
           *previous_packet_on_sequence_dropped = previous_packet_dropped;
           return true;
         } else if (result == ReadPacketResult::kFailedEmptyPacket) {
@@ -686,7 +690,7 @@ bool TraceBuffer::ReadNextTracePacket(
       if (ra_res == ReadAheadResult::kSucceededReturnSlices) {
         stats_.set_readaheads_succeeded(stats_.readaheads_succeeded() + 1);
         *sequence_properties = {trusted_producer_id, trusted_uid, trusted_pid,
-                                writer_id};
+                                trusted_cid, writer_id};
         *previous_packet_on_sequence_dropped = previous_packet_dropped;
         return true;
       }

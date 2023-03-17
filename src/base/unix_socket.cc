@@ -982,13 +982,25 @@ void UnixSocket::OnEvent() {
     // There could be more than one incoming connection behind each FD watch
     // notification. Drain'em all.
     for (;;) {
-      ScopedFile new_fd(
-          PERFETTO_EINTR(accept(sock_raw_.fd(), nullptr, nullptr)));
+      ScopedFile new_fd;
+      if (sock_raw_.family() == SockFamily::kVsock) {
+        // The peer context ID is in sockaddr_vm::svm_cid.
+        sockaddr_vm addr;
+        socklen_t addrlen = sizeof(addr);
+        new_fd.reset(PERFETTO_EINTR(accept(
+            sock_raw_.fd(), reinterpret_cast<sockaddr*>(&addr), &addrlen)));
+        if (new_fd)
+          peer_cid_ = addr.svm_cid;
+      } else {
+        new_fd.reset(PERFETTO_EINTR(accept(sock_raw_.fd(), nullptr, nullptr)));
+      }
+
       if (!new_fd)
         return;
       std::unique_ptr<UnixSocket> new_sock(new UnixSocket(
           event_listener_, task_runner_, std::move(new_fd), State::kConnected,
           sock_raw_.family(), sock_raw_.type(), peer_cred_mode_));
+      new_sock->peer_cid_ = peer_cid_;
       event_listener_->OnNewIncomingConnection(this, std::move(new_sock));
     }
   }
