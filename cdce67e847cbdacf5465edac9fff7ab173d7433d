@@ -103,6 +103,30 @@
       },
       "revId": "cdce67e847cbdacf5465edac9fff7ab173d7433d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f806a36_5225730e",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-17T15:45:15Z",
+      "side": 1,
+      "message": "It\u0027s the same as with query iteration, I believe: KeySet is a dict itself, so EventSet\u003c{}\u003e can be used as a untyped dictionary with keys specified at runtime, similar to how `query.iter({})` can be used to work with whatever columns SQL actually returns.",
+      "parentUuid": "9ec4d05f_2c346135",
+      "range": {
+        "startLine": 103,
+        "startChar": 26,
+        "endLine": 103,
+        "endChar": 42
+      },
+      "revId": "cdce67e847cbdacf5465edac9fff7ab173d7433d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
