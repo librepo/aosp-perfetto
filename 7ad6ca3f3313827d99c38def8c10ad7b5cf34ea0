@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4490cb7_64d27387",
+        "filename": "include/perfetto/tracing/platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-03-17T11:34:05Z",
+      "side": 1,
+      "message": "I don\u0027t think it follows the Chromium styleguide.\n\nhttps://perfetto.dev/docs/contributing/getting-started#repository points to https://google.github.io/styleguide/cppguide.html, which doesn\u0027t have this clause. It says: \"The main reason for making a virtual function inline is to place its definition in the class, either for convenience or to document its behavior ...\", so it sounds the Perfetto styleguide allows this. In which case I\u0027d rather not create a new .cc just for a one-liner method.",
+      "parentUuid": "04aaf4cf_c2d8a8ef",
+      "revId": "7ad6ca3f3313827d99c38def8c10ad7b5cf34ea0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e5b87ad5_4089eba5",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "Another potential problem is in test code when we reset tracing data structures between tests. You can capture some of those problems locally if you run services_unittests built with use_perfetto_client_library\u003dtrue.",
       "parentUuid": "e5b87ad5_4089eba5",
+      "revId": "7ad6ca3f3313827d99c38def8c10ad7b5cf34ea0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0301b6dd_641b7da1",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-03-17T11:34:05Z",
+      "side": 1,
+      "message": "Yep, let me try recording a local trace in Chrome + run service_unittests use_perfetto_client_library\u003dtrue.\n\nI\u0027ve checked the former with use_perfetto_client_library\u003dfalse, nothing crashed.",
+      "parentUuid": "2d27f14d_b5117e64",
       "revId": "7ad6ca3f3313827d99c38def8c10ad7b5cf34ea0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
