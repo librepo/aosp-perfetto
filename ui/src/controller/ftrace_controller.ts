@@ -123,8 +123,12 @@ export class FtraceController extends Controller<'main'> {
     let queryRes = await this.engine.query(`
       select count(id) as numEvents
       from raw
-      where name not in (${excludeListSql}) and ts >= ${startNs} and ts <= ${
-        endNs};`);
+      where
+        raw.name not like 'chrome_event.%' and
+        raw.name not like 'track_event.%' and
+        raw.name not in (${excludeListSql}) and
+        ts >= ${startNs} and ts <= ${endNs}
+      `);
     const {numEvents} = queryRes.firstRow({numEvents: NUM});
 
     queryRes = await this.engine.query(`
@@ -141,8 +145,11 @@ export class FtraceController extends Controller<'main'> {
       on raw.utid = thread.utid
       join process
       on thread.upid = process.upid
-      where raw.name not in (${excludeListSql}) and ts >= ${
-        startNs} and ts <= ${endNs}
+      where
+        raw.name not like 'chrome_event.%' and
+        raw.name not like 'track_event.%' and
+        raw.name not in (${excludeListSql}) and
+        ts >= ${startNs} and ts <= ${endNs}
       order by id
       limit ${count} offset ${offset};`);
     const events: FtraceEvent[] = [];

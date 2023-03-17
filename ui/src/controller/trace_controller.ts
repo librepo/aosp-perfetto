@@ -500,6 +500,9 @@ export class TraceController extends Controller<States> {
     {
       // Pull out the counts ftrace events by name
       const query = `select name, count(*) as cnt from raw
+          where
+            raw.name not like 'chrome_event.%' and
+            raw.name not like 'track_event.%'
           group by name
           order by cnt desc`;
       const result = await assertExists(this.engine).query(query);
