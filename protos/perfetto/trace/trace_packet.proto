@@ -95,7 +95,7 @@ package perfetto.protos;
 // See the [Buffers and Dataflow](/docs/concepts/buffers.md) doc for details.
 //
 // Next reserved id: 14 (up to 15).
-// Next id: 94.
+// Next id: 95.
 message TracePacket {
   // The timestamp of the TracePacket.
   // By default this timestamps refers to the trace clock (CLOCK_BOOTTIME on
@@ -211,7 +211,7 @@ message TracePacket {
     // comments for more details.
     TrackEventRangeOfInterest track_event_range_of_interest = 90;
 
-    ClockSync clock_sync = 93;
+    ClockSync clock_sync = 94;
 
     // This field is only used for testing.
     // In previous versions of this proto this field had the id 268435455
@@ -318,5 +318,5 @@ message TracePacket {
   optional bool first_packet_on_sequence = 87;
 
   // Emitted for trace packets from a remote host (e.g. VM guest).
-  optional uint32 machine_id = 92;
+  optional uint32 machine_id = 93;
 }
