@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afceead3_56a5ff21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-17T13:01:07Z",
+      "side": 1,
+      "message": "Very exciting :)",
+      "revId": "cdce67e847cbdacf5465edac9fff7ab173d7433d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "564bcb2e_c15b8796",
@@ -54,6 +71,30 @@
       "writtenOn": "2023-03-17T11:52:48Z",
       "side": 1,
       "message": "I wonder if we could use EventSet\u003cP \u003d KeySet extends KeySet\u003e instead of having a separate UntypedEventSet?",
+      "range": {
+        "startLine": 103,
+        "startChar": 26,
+        "endLine": 103,
+        "endChar": 42
+      },
+      "revId": "cdce67e847cbdacf5465edac9fff7ab173d7433d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ec4d05f_2c346135",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-17T13:01:07Z",
+      "side": 1,
+      "message": "hard to tell from here but I suppose there are function in some other CLs that require the type-erased class to operate generically without knowing the P?",
+      "parentUuid": "1886d7fa_1d96cb94",
       "range": {
         "startLine": 103,
         "startChar": 26,
