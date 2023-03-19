@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "src/traced/probes/statsd_client/statsd_data_source.h"
+#include "src/traced/probes/statsd_client/statsd_exec_data_source.h"
 
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/tracing/core/data_source_config.h"
@@ -37,54 +37,31 @@ using ::testing::Mock;
 namespace perfetto {
 namespace {
 
-class TestStatsdDataSource : public StatsdDataSource {
+class TestStatsdExecDataSource : public StatsdExecDataSource {
  public:
-  TestStatsdDataSource(base::TaskRunner* task_runner,
+  TestStatsdExecDataSource(base::TaskRunner* task_runner,
                        TracingSessionID id,
                        std::unique_ptr<TraceWriter> writer,
                        const DataSourceConfig& config)
-      : StatsdDataSource(task_runner, id, std::move(writer), config) {}
+      : StatsdExecDataSource(task_runner, id, std::move(writer), config) {}
 };
 
-class StatsdDataSourceTest : public ::testing::Test {
+class StatsdExecDataSourceTest : public ::testing::Test {
  protected:
-  StatsdDataSourceTest() {}
+  StatsdExecDataSourceTest() {}
 
-  std::unique_ptr<TestStatsdDataSource> GetStatsdDataSource(
+  std::unique_ptr<TestStatsdExecDataSource> GetStatsdExecDataSource(
       const DataSourceConfig& cfg) {
     auto writer =
         std::unique_ptr<TraceWriterForTesting>(new TraceWriterForTesting());
     writer_raw_ = writer.get();
-    return std::unique_ptr<TestStatsdDataSource>(
-        new TestStatsdDataSource(&task_runner_, 0, std::move(writer), cfg));
+    return std::unique_ptr<TestStatsdExecDataSource>(
+        new TestStatsdExecDataSource(&task_runner_, 0, std::move(writer), cfg));
   }
 
   base::TestTaskRunner task_runner_;
   TraceWriterForTesting* writer_raw_;
 };
-
-TEST_F(StatsdDataSourceTest, EmptyTest) {}
-
-TEST(StatsdDataSourceStaticTest, EmptyConfig) {
-  DataSourceConfig cfg{};
-  std::string s = StatsdDataSource::GenerateShellConfig(cfg);
-  EXPECT_EQ(s, "");
-}
-
-TEST(StatsdDataSourceStaticTest, PushOneAtom) {
-  StatsdTracingConfig cfg;
-  cfg.add_raw_push_atom_id(42);
-
-  DataSourceConfig ds_cfg;
-  ds_cfg.set_statsd_tracing_config_raw(cfg.SerializeAsString());
-
-  std::string s = StatsdDataSource::GenerateShellConfig(ds_cfg);
-  StatsdShellSubscription::Decoder subscription(s);
-
-  EXPECT_TRUE(subscription.has_pushed());
-  EXPECT_EQ(StatsdSimpleAtomMatcher::Decoder(*subscription.pushed()).atom_id(),
-            42);
-}
 
 }  // namespace
 }  // namespace perfetto
