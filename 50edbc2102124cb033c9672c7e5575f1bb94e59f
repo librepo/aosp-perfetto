@@ -719,6 +719,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c00b0427_5047fef8",
+        "filename": "ui/src/frontend/widgets/tree.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-19T09:30:11Z",
+      "side": 1,
+      "message": "Ah yeah I see your point. I\u0027ve designed TreeNodes so that their collapsed state can be controlled externally which is how I had imagined higher level components would work, but it\u0027s quite nice keeping that state internal, so I quite like the idea of having two parameters to pass in.",
+      "parentUuid": "17b0bc19_2c5a4e34",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 58
+      },
+      "revId": "50edbc2102124cb033c9672c7e5575f1bb94e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5193371d_8e262ac8",
         "filename": "ui/src/frontend/widgets/tree.ts",
         "patchSetId": 3
