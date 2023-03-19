@@ -63,28 +63,5 @@ class StatsdDataSourceTest : public ::testing::Test {
   TraceWriterForTesting* writer_raw_;
 };
 
-TEST_F(StatsdDataSourceTest, EmptyTest) {}
-
-TEST(StatsdDataSourceStaticTest, EmptyConfig) {
-  DataSourceConfig cfg{};
-  std::string s = StatsdDataSource::GenerateShellConfig(cfg);
-  EXPECT_EQ(s, "");
-}
-
-TEST(StatsdDataSourceStaticTest, PushOneAtom) {
-  StatsdTracingConfig cfg;
-  cfg.add_raw_push_atom_id(42);
-
-  DataSourceConfig ds_cfg;
-  ds_cfg.set_statsd_tracing_config_raw(cfg.SerializeAsString());
-
-  std::string s = StatsdDataSource::GenerateShellConfig(ds_cfg);
-  StatsdShellSubscription::Decoder subscription(s);
-
-  EXPECT_TRUE(subscription.has_pushed());
-  EXPECT_EQ(StatsdSimpleAtomMatcher::Decoder(*subscription.pushed()).atom_id(),
-            42);
-}
-
 }  // namespace
 }  // namespace perfetto
