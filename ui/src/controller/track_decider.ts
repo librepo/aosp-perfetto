@@ -299,7 +299,10 @@ class TrackDecider {
           count(1) cnt
         from track
         join slice on slice.track_id = track.id
-        where track.type = "track" or track.type = "gpu_track"
+        where
+          track.type = "track"
+          or track.type = "gpu_track"
+          or track.type = "cpu_track"
         group by 1
         having cnt > 0
       ),
@@ -697,7 +700,7 @@ class TrackDecider {
   }
 
   async addFtraceTrack(engine: EngineProxy): Promise<void> {
-    const query = `select cpu, count(*) as cnt from raw
+    const query = `select cpu, count(*) as cnt from ftrace
           where cpu + 1 > 1 or utid + 1 > 1
           group by cpu`;
 

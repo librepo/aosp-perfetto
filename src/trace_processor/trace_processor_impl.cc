@@ -333,6 +333,15 @@ void CreateBuiltinViews(sqlite3* db) {
                "WHERE thread_dur is NOT NULL",
                nullptr, nullptr, &error);
   MaybeRegisterError(error);
+
+  sqlite3_exec(db,
+               "CREATE VIEW ftrace AS "
+               "SELECT * FROM raw "
+               "WHERE "
+               "  name NOT LIKE 'chrome_event.%' AND"
+               "  name NOT LIKE 'track_event.%'",
+               nullptr, nullptr, &error);
+  MaybeRegisterError(error);
 }
 
 struct ValueAtMaxTsContext {
@@ -847,6 +856,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   RegisterDbTable(storage->track_table());
   RegisterDbTable(storage->thread_track_table());
   RegisterDbTable(storage->process_track_table());
+  RegisterDbTable(storage->cpu_track_table());
   RegisterDbTable(storage->gpu_track_table());
 
   RegisterDbTable(storage->counter_table());
