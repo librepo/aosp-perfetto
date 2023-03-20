@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83063bac_6dd92e91",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T14:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94337a4b_4cd528d1",
+      "revId": "29b0555a60ddf1b53e8d8326ea0349890ea87d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f804ba28_e679e0ef",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-03-15T21:42:23Z",
       "side": 1,
       "message": "I feel like this component should live in `query_result_tab.ts`?",
+      "revId": "29b0555a60ddf1b53e8d8326ea0349890ea87d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cb2db5c_e24bf04a",
+        "filename": "ui/src/frontend/debug_track_v2.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T14:30:40Z",
+      "side": 1,
+      "message": "Split this file into three in `ui/src/tracks/debug` — the menu has quite a bit of logic and deserves its own file / component, IMO.",
+      "parentUuid": "f804ba28_e679e0ef",
       "revId": "29b0555a60ddf1b53e8d8326ea0349890ea87d07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -69,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab7086dc_69f6ebc3",
+        "filename": "ui/src/frontend/debug_track_v2.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T14:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdfd4858_c579b826",
+      "revId": "29b0555a60ddf1b53e8d8326ea0349890ea87d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ddd26c6_6d21f411",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-03-15T21:42:23Z",
       "side": 1,
       "message": "We should make sure these columns have the correct type before using them to avoid crashing the UI.",
+      "revId": "29b0555a60ddf1b53e8d8326ea0349890ea87d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2135b2c2_85f16f8c",
+        "filename": "ui/src/frontend/debug_track_v2.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T14:30:40Z",
+      "side": 1,
+      "message": "Fixed this for `name`, where the fix is straightforward.\nFixed it somewhat for `dur` (cast to zero).\n\nFor timestamp it\u0027s significantly harder — this is something that I\u0027ll look into later, probably (we probably want to filter out incorrect values and show a some kind of warning).",
+      "parentUuid": "5ddd26c6_6d21f411",
       "revId": "29b0555a60ddf1b53e8d8326ea0349890ea87d07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
