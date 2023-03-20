@@ -22,6 +22,30 @@
       },
       "revId": "5abbad67bccb902080601d2acf2a075015b6e927",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "414fe0bc_f4820557",
+        "filename": "src/trace_processor/prelude/table_functions/view.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-20T13:45:18Z",
+      "side": 1,
+      "message": "Not sure that\u0027s necessary. That\u0027s implicit in how TableFunctions work in general.",
+      "parentUuid": "2cfdfda3_685e3623",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 1
+      },
+      "revId": "5abbad67bccb902080601d2acf2a075015b6e927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
