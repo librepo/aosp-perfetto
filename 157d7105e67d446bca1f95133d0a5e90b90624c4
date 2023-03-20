@@ -22,6 +22,30 @@
       },
       "revId": "157d7105e67d446bca1f95133d0a5e90b90624c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd841f9_8fb02ca6",
+        "filename": "tools/gen_tp_table_headers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-20T13:32:14Z",
+      "side": 1,
+      "message": "The sorting type is important because this is a graph. Sorting a graph needs some extra clarification because there\u0027s no \"one true way\" to sort unlike lists.",
+      "parentUuid": "9c8a3f0a_ca43874c",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 19
+      },
+      "revId": "157d7105e67d446bca1f95133d0a5e90b90624c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
