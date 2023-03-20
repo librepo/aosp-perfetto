@@ -33,6 +33,29 @@
       "message": "Added an ftrace view to trace processor \u0026 updated pixeltests, PTAL, thanks!",
       "revId": "378d34a0f810db8f27eaf7da02b6bec4124d9d0b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e07625_dd830723",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-20T13:30:27Z",
+      "side": 1,
+      "message": "Please call this `ftrace_event` for consistency.",
+      "range": {
+        "startLine": 338,
+        "startChar": 28,
+        "endLine": 338,
+        "endChar": 34
+      },
+      "revId": "378d34a0f810db8f27eaf7da02b6bec4124d9d0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
