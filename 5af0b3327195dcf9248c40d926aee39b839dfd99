@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9e7b221_a0522ee9",
+        "filename": "include/perfetto/ext/base/status_or.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T15:28:56Z",
+      "side": 1,
+      "message": "I don\u0027t know about Perfettos coding guidelines, Lalit might be the expert there, but in g3 implicit conversions are forbidden by the style guide.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "5af0b3327195dcf9248c40d926aee39b839dfd99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5bc40cb_5a65086b",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T15:28:56Z",
+      "side": 1,
+      "message": "Nit: \nbool is_busy \u003d dur !\u003d 0;\nSelectAndSetFirstAvailableDepth(is_busy);",
+      "range": {
+        "startLine": 57,
+        "startChar": 19,
+        "endLine": 57,
+        "endChar": 39
+      },
+      "revId": "5af0b3327195dcf9248c40d926aee39b839dfd99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bdaf041_5f0d9fcc",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T15:28:56Z",
+      "side": 1,
+      "message": "Nit: SliceEndGreater",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 24
+      },
+      "revId": "5af0b3327195dcf9248c40d926aee39b839dfd99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c64f8d25_fdcc6085",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T15:28:56Z",
+      "side": 1,
+      "message": "maybe leave a comment that the priority queue is a min queue",
+      "revId": "5af0b3327195dcf9248c40d926aee39b839dfd99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f6e37ce_1a62b506",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T15:28:56Z",
+      "side": 1,
+      "message": "I wonder, can we not just always fail if this is called?",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 45
+      },
+      "revId": "5af0b3327195dcf9248c40d926aee39b839dfd99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e4bad7_2a757362",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T15:28:56Z",
+      "side": 1,
+      "message": "maybe worth adding that we want to minimize height.",
+      "range": {
+        "startLine": 28,
+        "startChar": 78,
+        "endLine": 28,
+        "endChar": 79
+      },
+      "revId": "5af0b3327195dcf9248c40d926aee39b839dfd99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

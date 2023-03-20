@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf8ab2d1_94c88df0",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T15:28:56Z",
+      "side": 1,
+      "message": "Can we add a check to prevent consecutive Step calls?",
+      "parentUuid": "83d4073b_f4b144e6",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 25
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3af8d940_c381a561",
         "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
         "patchSetId": 2
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "We can\u0027t return the error in the case, right?",
       "parentUuid": "b307bed4_ae2e1531",
+      "range": {
+        "startLine": 118,
+        "startChar": 46,
+        "endLine": 118,
+        "endChar": 67
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8a69653_5b1ec245",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T15:28:56Z",
+      "side": 1,
+      "message": "I meant replace  the SlicePacker* bit in StatusOr\u003cSlicePacker*\u003e so keep the StatusOr. Sorry, should have been more explicit.",
+      "parentUuid": "a274994f_c16a9804",
       "range": {
         "startLine": 118,
         "startChar": 46,
@@ -424,6 +472,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa866f67_413bd870",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T15:28:56Z",
+      "side": 1,
+      "message": "After offline discussion I know understand why we want to call this layout.",
+      "parentUuid": "83ef517a_c8d97ff5",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a458987_57068ec1",
@@ -508,6 +580,30 @@
       "side": 1,
       "message": "WDYM by \"wrong\" here? In general, we are assigning each slice to the first available track.",
       "parentUuid": "628a8ca0_0e9cd603",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 415,
+        "endChar": 11
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc7db3f4_39e8bd7c",
+        "filename": "test/trace_processor/diff_tests/functions/tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T15:28:56Z",
+      "side": 1,
+      "message": "As discussed offline. This function tries to fit slices so that there are no overlaps and depth is minimal.",
+      "parentUuid": "ff8e799c_e4d8cfb7",
       "range": {
         "startLine": 413,
         "startChar": 0,
