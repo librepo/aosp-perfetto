@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ec3ad32_add56e49",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T12:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6c39456_5ea5a3f2",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5f3f03b_95fe37cd",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-20T09:42:57Z",
       "side": 1,
       "message": "Nit: \u003d default",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13fdb5b4_5e1ca526",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T12:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5f3f03b_95fe37cd",
       "range": {
         "startLine": 32,
         "startChar": 16,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83d4073b_f4b144e6",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T12:40:53Z",
+      "side": 1,
+      "message": "Overall this is the easiest way to solve a specific problem we have in the UI and it\u0027s not a generic window function.\n\nRenamed it to `INTERNAL_...` to reflect that.",
+      "parentUuid": "9afbfc86_b945c6c1",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 25
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3af8d940_c381a561",
         "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
         "patchSetId": 2
@@ -83,6 +155,30 @@
       "writtenOn": "2023-03-20T09:42:57Z",
       "side": 1,
       "message": "GetOrCreate",
+      "range": {
+        "startLine": 103,
+        "startChar": 29,
+        "endLine": 103,
+        "endChar": 50
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5efcd93b_fb969752",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T12:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3af8d940_c381a561",
       "range": {
         "startLine": 103,
         "startChar": 29,
@@ -106,6 +202,30 @@
       "writtenOn": "2023-03-20T09:42:57Z",
       "side": 1,
       "message": "*packer \u003d new SlicePacker();",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 32
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b07151e_dfa61195",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T12:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c8e2301_325146fb",
       "range": {
         "startLine": 111,
         "startChar": 0,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a274994f_c16a9804",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T12:40:53Z",
+      "side": 1,
+      "message": "We can\u0027t return the error in the case, right?",
+      "parentUuid": "b307bed4_ae2e1531",
+      "range": {
+        "startLine": 118,
+        "startChar": 46,
+        "endLine": 118,
+        "endChar": 67
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68e6664f_4990d070",
         "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
         "patchSetId": 2
@@ -152,6 +296,30 @@
       "writtenOn": "2023-03-20T09:42:57Z",
       "side": 1,
       "message": "Nit: ts-\u003eAsLong();\n\nActually ts-\u003elong_value would be ok too as you already checked the type further up.",
+      "range": {
+        "startLine": 129,
+        "startChar": 35,
+        "endLine": 129,
+        "endChar": 44
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e3d9b8a_c75518dc",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T12:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68e6664f_4990d070",
       "range": {
         "startLine": 129,
         "startChar": 35,
@@ -175,6 +343,30 @@
       "writtenOn": "2023-03-20T09:42:57Z",
       "side": 1,
       "message": "return the status returned by AddSlice",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 26
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56d19110_7a17a5ac",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T12:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d9ea031_6844fe55",
       "range": {
         "startLine": 131,
         "startChar": 2,
@@ -210,6 +402,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83ef517a_c8d97ff5",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T12:40:53Z",
+      "side": 1,
+      "message": "IMO, \"layout\" bit (that we are arranging the slices into non-intersecting manner) is more important than just talking about \"depths\" (which can be more abstract).\n\nRenamed to `INTERNAL_SLICE_LAYOUT`.",
+      "parentUuid": "0b5c7cec_a14c226e",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a458987_57068ec1",
         "filename": "src/trace_processor/prelude/functions/layout_functions.h",
         "patchSetId": 2
@@ -221,6 +437,30 @@
       "writtenOn": "2023-03-20T09:42:57Z",
       "side": 1,
       "message": "I don\u0027t think we need this. You should be able to use a PARTITION BY clause in the window definition to do this.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 71
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7af4336_344071e6",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T12:40:53Z",
+      "side": 1,
+      "message": "Partition by won\u0027t do the trick here – the challenge is that we would want to group the slices with the same track_id \"together\" in the new track, which is difficult to achieve.",
+      "parentUuid": "2a458987_57068ec1",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -244,6 +484,30 @@
       "writtenOn": "2023-03-20T09:42:57Z",
       "side": 1,
       "message": "We are dealing here with the case where the end ts are \"wrong\".\nWhy did we choose this approach over depths of 3,4,5? Feels like this should be mentioned somewhere.",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 415,
+        "endChar": 11
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8e799c_e4d8cfb7",
+        "filename": "test/trace_processor/diff_tests/functions/tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T12:40:53Z",
+      "side": 1,
+      "message": "WDYM by \"wrong\" here? In general, we are assigning each slice to the first available track.",
+      "parentUuid": "628a8ca0_0e9cd603",
       "range": {
         "startLine": 413,
         "startChar": 0,
