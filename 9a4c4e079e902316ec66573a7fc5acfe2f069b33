@@ -39,6 +39,30 @@
       },
       "revId": "9a4c4e079e902316ec66573a7fc5acfe2f069b33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "125e1a0b_4f50779f",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-20T15:44:26Z",
+      "side": 1,
+      "message": "To reduce how horrible the wrapping is.",
+      "parentUuid": "8212be22_e8d5641c",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 64
+      },
+      "revId": "9a4c4e079e902316ec66573a7fc5acfe2f069b33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
