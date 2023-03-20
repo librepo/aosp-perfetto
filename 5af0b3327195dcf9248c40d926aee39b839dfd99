@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b4e8fa_a2fb833d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-20T15:43:39Z",
+      "side": 1,
+      "message": "Generally LGTM",
+      "revId": "5af0b3327195dcf9248c40d926aee39b839dfd99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9e7b221_a0522ee9",
@@ -14,6 +31,30 @@
       "writtenOn": "2023-03-20T15:28:56Z",
       "side": 1,
       "message": "I don\u0027t know about Perfettos coding guidelines, Lalit might be the expert there, but in g3 implicit conversions are forbidden by the style guide.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "5af0b3327195dcf9248c40d926aee39b839dfd99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6d1b8b4_0f55b1d3",
+        "filename": "include/perfetto/ext/base/status_or.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-20T15:43:39Z",
+      "side": 1,
+      "message": "+1 do we really need this?",
+      "parentUuid": "b9e7b221_a0522ee9",
       "range": {
         "startLine": 64,
         "startChar": 0,
@@ -100,6 +141,30 @@
       "writtenOn": "2023-03-20T15:28:56Z",
       "side": 1,
       "message": "I wonder, can we not just always fail if this is called?",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 45
+      },
+      "revId": "5af0b3327195dcf9248c40d926aee39b839dfd99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "234cd9d4_8ceaca1f",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-20T15:43:39Z",
+      "side": 1,
+      "message": "+1 no point having this more complex logic",
+      "parentUuid": "1f6e37ce_1a62b506",
       "range": {
         "startLine": 172,
         "startChar": 0,
