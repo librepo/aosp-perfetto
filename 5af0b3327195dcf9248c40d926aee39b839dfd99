@@ -22,6 +22,30 @@
       },
       "revId": "5af0b3327195dcf9248c40d926aee39b839dfd99",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "132dbc69_9c306b6e",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T22:59:53Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "54e3aa03_ae830827",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 8
+      },
+      "revId": "5af0b3327195dcf9248c40d926aee39b839dfd99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

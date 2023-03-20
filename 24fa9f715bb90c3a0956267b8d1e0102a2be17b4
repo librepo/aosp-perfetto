@@ -69,6 +69,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b72c4fe8_17cd02f8",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T22:59:53Z",
+      "side": 1,
+      "message": "Actually, let me roll back this change — it was mostly accidental.",
+      "parentUuid": "a2109588_9d7adc75",
+      "revId": "24fa9f715bb90c3a0956267b8d1e0102a2be17b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f71c1f76_ae32f934",
@@ -115,6 +133,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ead1e1_bb2cefdf",
+        "filename": "ui/src/tracks/debug/add_debug_track_menu.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T22:59:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34a300ad_95536cab",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 25
+      },
+      "revId": "24fa9f715bb90c3a0956267b8d1e0102a2be17b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0183187a_20c05444",
@@ -138,6 +180,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0aeb588_82cfb79b",
+        "filename": "ui/src/tracks/debug/details_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T22:59:53Z",
+      "side": 1,
+      "message": "Yep, it\u0027s guaranteed to be a number at this point (otherwise it would have blown up earlier).\n\nI have a follow-up patch improving the type safety here, so I\u0027ll leave this as-is for now to minimise churn.",
+      "parentUuid": "0183187a_20c05444",
+      "range": {
+        "startLine": 84,
+        "startChar": 36,
+        "endLine": 84,
+        "endChar": 62
+      },
+      "revId": "24fa9f715bb90c3a0956267b8d1e0102a2be17b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f28fb09_94782284",
@@ -151,6 +217,30 @@
       "writtenOn": "2023-03-20T17:49:18Z",
       "side": 1,
       "message": "nit:",
+      "range": {
+        "startLine": 111,
+        "startChar": 22,
+        "endLine": 111,
+        "endChar": 23
+      },
+      "revId": "24fa9f715bb90c3a0956267b8d1e0102a2be17b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff266414_097c5add",
+        "filename": "ui/src/tracks/debug/slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T22:59:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f28fb09_94782284",
       "range": {
         "startLine": 111,
         "startChar": 22,
