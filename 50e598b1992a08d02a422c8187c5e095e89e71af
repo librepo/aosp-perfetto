@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77810e68_b0f4ddb2",
+        "filename": "src/traced/probes/statsd_client/common.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-20T13:55:23Z",
+      "side": 1,
+      "message": "Can we rename this to include the word \"statsd\" in the name or namespace?\n\nRight now this is just `::perfetto::CreateShellConfig(const DataSourceConfig\u0026)`",
+      "range": {
+        "startLine": 26,
+        "startChar": 12,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "50e598b1992a08d02a422c8187c5e095e89e71af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83dc8603_dfe3fc09",
+        "filename": "src/traced/probes/statsd_client/common_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-20T13:55:23Z",
+      "side": 1,
+      "message": "Nit: unused",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "50e598b1992a08d02a422c8187c5e095e89e71af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d103767_0c9ccb95",
+        "filename": "src/traced/probes/statsd_client/statsd_data_source_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-20T13:55:23Z",
+      "side": 1,
+      "message": "Nit: It looks like we could remove this file (there are no useful tests in it). Unless you have other uses for it later?",
+      "revId": "50e598b1992a08d02a422c8187c5e095e89e71af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
