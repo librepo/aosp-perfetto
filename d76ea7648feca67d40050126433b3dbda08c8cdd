@@ -355,6 +355,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2ae21c_7ef4ff34",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-20T22:37:56Z",
+      "side": 1,
+      "message": "Unfortunately, StatusOr\u003cT\u0026\u003e doesn\u0027t work (as well as base::Optional\u003cT\u0026\u003e), as T\u0026 is not assignable and default-constructible, so we are stuck with StatusOr\u003cT*\u003e here.",
+      "parentUuid": "d8a69653_5b1ec245",
+      "range": {
+        "startLine": 118,
+        "startChar": 46,
+        "endLine": 118,
+        "endChar": 67
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68e6664f_4990d070",
