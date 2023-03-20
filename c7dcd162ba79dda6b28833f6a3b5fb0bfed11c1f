@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16065415_ddce7e96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-20T20:46:29Z",
+      "side": 1,
+      "message": "PTAL, noting:\n* 50ms chosen arbitrarily\n* not sure if there\u0027s a useful automated test for this that won\u0027t be overly tied to timing",
+      "revId": "c7dcd162ba79dda6b28833f6a3b5fb0bfed11c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
