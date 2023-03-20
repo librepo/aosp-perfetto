@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c8a3f0a_ca43874c",
+        "filename": "tools/gen_tp_table_headers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-20T11:43:17Z",
+      "side": 1,
+      "message": "Why is sort type important? If there is only one sorting method I would rename it to \"tables_sort\" or \"sort_tables\" to improve clarity and simplicity.",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 19
+      },
+      "revId": "157d7105e67d446bca1f95133d0a5e90b90624c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
