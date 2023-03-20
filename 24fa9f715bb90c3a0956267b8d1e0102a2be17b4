@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b2ff52_bbb63a7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950445
+      },
+      "writtenOn": "2023-03-20T19:46:12Z",
+      "side": 1,
+      "message": "apk",
+      "revId": "24fa9f715bb90c3a0956267b8d1e0102a2be17b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2109588_9d7adc75",
