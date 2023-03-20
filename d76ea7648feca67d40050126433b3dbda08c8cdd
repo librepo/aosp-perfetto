@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c39456_5ea5a3f2",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T09:42:57Z",
+      "side": 1,
+      "message": "Can you add a comment about this class. In particular how it deals with all the special cases for \"wrong\" slice end ts.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f3f03b_95fe37cd",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T09:42:57Z",
+      "side": 1,
+      "message": "Nit: \u003d default",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9afbfc86_b945c6c1",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T09:42:57Z",
+      "side": 1,
+      "message": "We are limiting a lot how this window function can be used, to the point that it makes me wonder whether a window function is the right approach here. \n\nIn any case I would add another check to make sure we that we end the window at the current row.\n\nthat is there can not be two consecutive Step calls.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 25
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3af8d940_c381a561",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T09:42:57Z",
+      "side": 1,
+      "message": "GetOrCreate",
+      "range": {
+        "startLine": 103,
+        "startChar": 29,
+        "endLine": 103,
+        "endChar": 50
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c8e2301_325146fb",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T09:42:57Z",
+      "side": 1,
+      "message": "*packer \u003d new SlicePacker();",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 32
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b307bed4_ae2e1531",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T09:42:57Z",
+      "side": 1,
+      "message": "Recommended: Make this return a SlicePacker\u0026 so you can just do\n\nslice_packer-\u003eAddSlice()",
+      "range": {
+        "startLine": 118,
+        "startChar": 46,
+        "endLine": 118,
+        "endChar": 67
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68e6664f_4990d070",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T09:42:57Z",
+      "side": 1,
+      "message": "Nit: ts-\u003eAsLong();\n\nActually ts-\u003elong_value would be ok too as you already checked the type further up.",
+      "range": {
+        "startLine": 129,
+        "startChar": 35,
+        "endLine": 129,
+        "endChar": 44
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d9ea031_6844fe55",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T09:42:57Z",
+      "side": 1,
+      "message": "return the status returned by AddSlice",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 26
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5c7cec_a14c226e",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T09:42:57Z",
+      "side": 1,
+      "message": "If this is about computing depths, why not have depth in the function name? \n\nSLICE_STACK_DEPTH\nTRACK_DEPTH\nCOMPUTE_DEPTH",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a458987_57068ec1",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T09:42:57Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this. You should be able to use a PARTITION BY clause in the window definition to do this.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 71
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "628a8ca0_0e9cd603",
+        "filename": "test/trace_processor/diff_tests/functions/tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-20T09:42:57Z",
+      "side": 1,
+      "message": "We are dealing here with the case where the end ts are \"wrong\".\nWhy did we choose this approach over depths of 3,4,5? Feels like this should be mentioned somewhere.",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 415,
+        "endChar": 11
+      },
+      "revId": "d76ea7648feca67d40050126433b3dbda08c8cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
