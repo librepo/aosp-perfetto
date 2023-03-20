@@ -483,7 +483,7 @@ export class TraceController extends Controller<States> {
 
     {
       // Pull out the counts ftrace events by name
-      const query = `select name, count(*) as cnt from raw
+      const query = `select name, count(*) as cnt from ftrace
           group by name
           order by cnt desc`;
       const result = await assertExists(this.engine).query(query);
