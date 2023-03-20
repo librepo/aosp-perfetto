@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c3c2045_74d07f32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-20T14:14:22Z",
+      "side": 1,
+      "message": "lgtm % the rename Lalit mentioned (`ftrace` -\u003e `ftrace_event` for the view)",
+      "revId": "378d34a0f810db8f27eaf7da02b6bec4124d9d0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4e07625_dd830723",
