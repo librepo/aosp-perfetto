@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "src/traced/probes/statsd_client/statsd_data_source.h"
+#include "src/traced/probes/statsd_client/statsd_exec_data_source.h"
 
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/tracing/core/data_source_config.h"
@@ -37,26 +37,26 @@ using ::testing::Mock;
 namespace perfetto {
 namespace {
 
-class TestStatsdDataSource : public StatsdDataSource {
+class TestStatsdExecDataSource : public StatsdExecDataSource {
  public:
-  TestStatsdDataSource(base::TaskRunner* task_runner,
-                       TracingSessionID id,
-                       std::unique_ptr<TraceWriter> writer,
-                       const DataSourceConfig& config)
-      : StatsdDataSource(task_runner, id, std::move(writer), config) {}
+  TestStatsdExecDataSource(base::TaskRunner* task_runner,
+                           TracingSessionID id,
+                           std::unique_ptr<TraceWriter> writer,
+                           const DataSourceConfig& config)
+      : StatsdExecDataSource(task_runner, id, std::move(writer), config) {}
 };
 
-class StatsdDataSourceTest : public ::testing::Test {
+class StatsdExecDataSourceTest : public ::testing::Test {
  protected:
-  StatsdDataSourceTest() {}
+  StatsdExecDataSourceTest() {}
 
-  std::unique_ptr<TestStatsdDataSource> GetStatsdDataSource(
+  std::unique_ptr<TestStatsdExecDataSource> GetStatsdExecDataSource(
       const DataSourceConfig& cfg) {
     auto writer =
         std::unique_ptr<TraceWriterForTesting>(new TraceWriterForTesting());
     writer_raw_ = writer.get();
-    return std::unique_ptr<TestStatsdDataSource>(
-        new TestStatsdDataSource(&task_runner_, 0, std::move(writer), cfg));
+    return std::unique_ptr<TestStatsdExecDataSource>(
+        new TestStatsdExecDataSource(&task_runner_, 0, std::move(writer), cfg));
   }
 
   base::TestTaskRunner task_runner_;
