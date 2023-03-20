@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "14c5f8a8886d4fb3064f9e24880e5b72c18b795a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f38bc8bd_ce398526",
+        "filename": "ui/src/controller/ftrace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-20T19:34:22Z",
+      "side": 1,
+      "message": "FYI: this is not necessary. This join should *always* be around. For process, yup makes sense.",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 22
+      },
+      "revId": "14c5f8a8886d4fb3064f9e24880e5b72c18b795a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
