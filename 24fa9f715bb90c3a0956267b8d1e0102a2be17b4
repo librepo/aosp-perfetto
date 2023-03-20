@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20bb7550_8b1c5da1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-20T17:49:18Z",
+      "side": 1,
+      "message": "Awesome, thanks for doing this.\nlgtm % a few comments",
+      "revId": "24fa9f715bb90c3a0956267b8d1e0102a2be17b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2109588_9d7adc75",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-20T17:49:18Z",
+      "side": 1,
+      "message": "Think we might want to bump the state version if we are changing this:\n https://source.corp.google.com/android/external/perfetto/ui/src/common/state.ts;l\u003d102?q\u003dstate.\u0026sq\u003dpackage:android$%20f:external%2Fperfetto",
+      "revId": "24fa9f715bb90c3a0956267b8d1e0102a2be17b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f71c1f76_ae32f934",
+        "filename": "ui/src/tracks/debug/add_debug_track_menu.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-20T17:49:18Z",
+      "side": 1,
+      "message": "As with comment below, would be nice to avoid `document.getElementById` if possible.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 77
+      },
+      "revId": "24fa9f715bb90c3a0956267b8d1e0102a2be17b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34a300ad_95536cab",
+        "filename": "ui/src/tracks/debug/add_debug_track_menu.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-20T17:49:18Z",
+      "side": 1,
+      "message": "I would prefer to avoid stuff like this if possible. Instead you can do\n\n```\nm(TextInput, {\n  onkeydown: (e: KeyboardEvent) \u003d\u003e {\n    // Allow Esc to close popup.\n    if (e.key \u003d\u003d\u003d \u0027Escape\u0027) return;\n    e.stopPropagation();\n  },\n  oninput: (e) \u003d\u003e {\n    this.name \u003d e.target.value;\n  },\n}),\n```\n\nThen below:\n\n```\naddDebugTrack(\n  vnode.attrs.engine,\n  vnode.attrs.sqlViewName,\n  this.name,\n  ...\n```",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 25
+      },
+      "revId": "24fa9f715bb90c3a0956267b8d1e0102a2be17b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0183187a_20c05444",
+        "filename": "ui/src/tracks/debug/details_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-20T17:49:18Z",
+      "side": 1,
+      "message": "Here do you want to coerce rather than assert the type?\n\n(`as number` is like \"I\u0027m sure this is a number\" whereas `Number(this.data[\u0027dur\u0027])` is \"if it\u0027s not a number - it is now\")",
+      "range": {
+        "startLine": 84,
+        "startChar": 36,
+        "endLine": 84,
+        "endChar": 62
+      },
+      "revId": "24fa9f715bb90c3a0956267b8d1e0102a2be17b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f28fb09_94782284",
+        "filename": "ui/src/tracks/debug/slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-20T17:49:18Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 111,
+        "startChar": 22,
+        "endLine": 111,
+        "endChar": 23
+      },
+      "revId": "24fa9f715bb90c3a0956267b8d1e0102a2be17b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

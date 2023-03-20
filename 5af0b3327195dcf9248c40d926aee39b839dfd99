@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54e3aa03_ae830827",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-20T17:49:18Z",
+      "side": 0,
+      "message": "Lets amend (or at least delete) the current docs: https://perfetto.dev/docs/visualization/perfetto-ui#debug-slices",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 8
+      },
+      "revId": "5af0b3327195dcf9248c40d926aee39b839dfd99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
