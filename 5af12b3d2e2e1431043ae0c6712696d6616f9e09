@@ -16,6 +16,23 @@
       "message": "Daniele and Ioannis are best placed to understand if this is the right thing to do.",
       "revId": "5af12b3d2e2e1431043ae0c6712696d6616f9e09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "897acd75_3a71760e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-21T14:58:42Z",
+      "side": 1,
+      "message": "This appears to be a noop change for local_symbolizer, so LGTM there. For breakpad_symbolizer, maybe @ssid@google.com can double check that this doesn\u0027t break their original use case?",
+      "revId": "5af12b3d2e2e1431043ae0c6712696d6616f9e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
