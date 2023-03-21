@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a0cb7ef_05044520",
+        "filename": "docs/visualization/perfetto-ui.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-21T14:46:26Z",
+      "side": 0,
+      "message": "Are we going to have replacement documentation for this?",
+      "range": {
+        "startLine": 7,
+        "startChar": 21,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "b66d0eb7dbf0a90a1e9b71a94c011f85b7a632bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e6fab0a_f78c0a02",
         "filename": "ui/src/controller/trace_controller.ts",
         "patchSetId": 3
