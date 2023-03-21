@@ -282,6 +282,7 @@ perfetto_cc_library(
         ":src_tracing_core_service",
         ":src_tracing_ipc_common",
         ":src_tracing_ipc_default_socket",
+        ":src_tracing_ipc_kvm_kvm",
         ":src_tracing_ipc_producer_producer",
         ":src_tracing_ipc_service_service",
     ],
@@ -1533,6 +1534,15 @@ perfetto_filegroup(
     ],
 )
 
+# GN target: //src/trace_processor/kvm:kvm
+perfetto_filegroup(
+    name = "src_trace_processor_kvm_kvm",
+    srcs = [
+        "src/trace_processor/kvm/kvm_guest_tracker.cc",
+        "src/trace_processor/kvm/kvm_guest_tracker.h",
+    ],
+)
+
 # GN target: //src/trace_processor/metrics/sql/android:android
 perfetto_filegroup(
     name = "src_trace_processor_metrics_sql_android_android",
@@ -2558,6 +2568,15 @@ perfetto_filegroup(
     srcs = [
         "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
         "src/tracing/ipc/consumer/consumer_ipc_client_impl.h",
+    ],
+)
+
+# GN target: //src/tracing/ipc/kvm:kvm
+perfetto_filegroup(
+    name = "src_tracing_ipc_kvm_kvm",
+    srcs = [
+        "src/tracing/ipc/kvm/kvm_utils.cc",
+        "src/tracing/ipc/kvm/kvm_utils.h",
     ],
 )
 
@@ -3931,6 +3950,7 @@ perfetto_cc_protozero_library(
 perfetto_proto_library(
     name = "protos_perfetto_trace_non_minimal_protos",
     srcs = [
+        "protos/perfetto/trace/clock_sync.proto",
         "protos/perfetto/trace/extension_descriptor.proto",
         "protos/perfetto/trace/memory_graph.proto",
         "protos/perfetto/trace/test_event.proto",
@@ -4418,6 +4438,7 @@ perfetto_cc_library(
         ":src_tracing_ipc_common",
         ":src_tracing_ipc_consumer_consumer",
         ":src_tracing_ipc_default_socket",
+        ":src_tracing_ipc_kvm_kvm",
         ":src_tracing_ipc_producer_producer",
         ":src_tracing_ipc_service_service",
         ":src_tracing_platform_impl",
@@ -4620,6 +4641,7 @@ perfetto_cc_library(
         ":src_trace_processor_importers_systrace_full",
         ":src_trace_processor_importers_systrace_systrace_line",
         ":src_trace_processor_importers_systrace_systrace_parser",
+        ":src_trace_processor_kvm_kvm",
         ":src_trace_processor_lib",
         ":src_trace_processor_metatrace",
         ":src_trace_processor_metrics_metrics",
@@ -4771,6 +4793,7 @@ perfetto_cc_binary(
         ":src_trace_processor_importers_systrace_full",
         ":src_trace_processor_importers_systrace_systrace_line",
         ":src_trace_processor_importers_systrace_systrace_parser",
+        ":src_trace_processor_kvm_kvm",
         ":src_trace_processor_lib",
         ":src_trace_processor_metatrace",
         ":src_trace_processor_metrics_metrics",
@@ -4981,6 +5004,7 @@ perfetto_cc_binary(
         ":src_trace_processor_importers_systrace_full",
         ":src_trace_processor_importers_systrace_systrace_line",
         ":src_trace_processor_importers_systrace_systrace_parser",
+        ":src_trace_processor_kvm_kvm",
         ":src_trace_processor_lib",
         ":src_trace_processor_metatrace",
         ":src_trace_processor_metrics_metrics",

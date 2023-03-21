@@ -28,6 +28,7 @@
 #include "perfetto/ext/base/string_writer.h"
 #include "perfetto/ext/base/uuid.h"
 
+#include "protos/perfetto/trace/clock_sync.pbzero.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/parser_types.h"
@@ -38,6 +39,7 @@
 #include "src/trace_processor/importers/proto/metadata_tracker.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/importers/proto/track_event_module.h"
+#include "src/trace_processor/kvm/kvm_guest_tracker.h"
 #include "src/trace_processor/storage/metadata.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -70,6 +72,11 @@ ProtoTraceParser::~ProtoTraceParser() = default;
 void ProtoTraceParser::ParseTracePacket(int64_t ts, TracePacketData data) {
   const TraceBlobView& blob = data.packet;
   protos::pbzero::TracePacket::Decoder packet(blob.data(), blob.length());
+
+  // FIXME hacky: this is used to pass guest_id to inner functions without
+  // changing the intermediate methods.
+  context_->kvm_guest_tracker->ScopedSetCuurentCurrentPacketData(&packet);
+
   // TODO(eseckler): Propagate statuses from modules.
   auto& modules = context_->modules_by_field;
   for (uint32_t field_id = 1; field_id < modules.size(); ++field_id) {
