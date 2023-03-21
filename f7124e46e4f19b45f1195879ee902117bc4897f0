@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f83356f5_eb295014",
+        "filename": "src/trace_processor/metrics/sql/webview/webview_jank_approximation.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-21T15:54:38Z",
+      "side": 1,
+      "message": "-- Select all slices from WebView renderer processes\nCREATE TABLE webview_renderer_slices AS\nSELECT sched_slice.id as renderer_id, sched_slice.ts, sched_slice.dur\nFROM sched_slice\nJOIN process\n  ON thread.upid \u003d process.upid\nJOIN thread\n  ON sched_slice.utid \u003d thread.utid\nWHERE process.name GLOB \u0027*webview*Sand*\u0027;",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 41
+      },
+      "revId": "f7124e46e4f19b45f1195879ee902117bc4897f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
