@@ -422,7 +422,7 @@ class TrackEvent(TestSuite):
         "track","process","thread","thread_process","ts","dur","category","name"
         "[NULL]","[NULL]","t1","[NULL]",10000,1000,"cat","event1"
         "[NULL]","[NULL]","t1","[NULL]",20000,8000,"cat","event2"
-        "[NULL]","[NULL]","t1","[NULL]",21000,7000,"[NULL]","atrace"
+        "[NULL]","[NULL]","t1","[NULL]",21000,8000,"[NULL]","atrace"
         """))
 
   # Debug annotations
