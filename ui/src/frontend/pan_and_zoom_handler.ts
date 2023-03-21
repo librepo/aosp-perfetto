@@ -46,15 +46,22 @@ const EDITING_RANGE_CURSOR = 'ew-resize';
 const DRAG_CURSOR = 'default';
 const PAN_CURSOR = 'move';
 
+export enum KeyMapping {
+  KEY_PAN_LEFT = 'KeyA',
+  KEY_PAN_RIGHT = 'KeyD',
+  KEY_ZOOM_IN = 'KeyW',
+  KEY_ZOOM_OUT = 'KeyS',
+}
+
 enum Pan {
   None = 0,
   Left = -1,
   Right = 1
 }
 function keyToPan(e: KeyboardEvent): Pan {
-  const key = e.key.toLowerCase();
-  if (['a'].includes(key)) return Pan.Left;
-  if (['d', 'e'].includes(key)) return Pan.Right;
+  const key = e.code;
+  if (key === KeyMapping.KEY_PAN_LEFT) return Pan.Left;
+  if (key === KeyMapping.KEY_PAN_RIGHT) return Pan.Right;
   return Pan.None;
 }
 
@@ -64,9 +71,9 @@ enum Zoom {
   Out = -1
 }
 function keyToZoom(e: KeyboardEvent): Zoom {
-  const key = e.key.toLowerCase();
-  if (['w', ','].includes(key)) return Zoom.In;
-  if (['s', 'o'].includes(key)) return Zoom.Out;
+  const key = e.code;
+  if (key === KeyMapping.KEY_ZOOM_IN) return Zoom.In;
+  if (key === KeyMapping.KEY_ZOOM_OUT) return Zoom.Out;
   return Zoom.None;
 }
 
@@ -246,6 +253,8 @@ export class PanAndZoomHandler {
 
     // Handle key events that are not pan or zoom.
     if (handleKey(e, true)) return;
+
+    console.log(e.code);
 
     if (keyToPan(e) !== Pan.None) {
       if (this.panning !== keyToPan(e)) {

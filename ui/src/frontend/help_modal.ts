@@ -16,49 +16,53 @@
 import * as m from 'mithril';
 
 import {globals} from './globals';
+import {getKeyboardLayoutMap, KeyboardLayoutMap} from './keymap';
 import {showModal} from './modal';
+import {KeyMapping} from './pan_and_zoom_handler';
+import {Spinner} from './widgets/spinner';
 
 export function toggleHelp() {
   globals.logging.logEvent('User Actions', 'Show help');
   showHelp();
 }
 
-function keycap(key: string) {
-  return m('.keycap', key);
+function keycap(glyph: m.Children): m.Children {
+  return m('.keycap', glyph);
 }
 
-function showHelp() {
-  const ctrlOrCmd =
-      window.navigator.platform.indexOf('Mac') !== -1 ? 'Cmd' : 'Ctrl';
-  showModal({
-    title: 'Perfetto Help',
-    content: m(
+class KeyMappingsHelp implements m.ClassComponent {
+  private keyMap?: KeyboardLayoutMap;
+
+  oninit() {
+    getKeyboardLayoutMap().then((keyMap: KeyboardLayoutMap) => {
+      this.keyMap = keyMap;
+      globals.rafScheduler.scheduleFullRedraw();
+    });
+  }
+
+  view(_: m.Vnode): m.Children {
+    const ctrlOrCmd =
+        window.navigator.platform.indexOf('Mac') !== -1 ? 'Cmd' : 'Ctrl';
+
+    return m(
         '.help',
         m('h2', 'Navigation'),
         m(
             'table',
             m(
                 'tr',
-                m('td', keycap('w'), '/', keycap('s')),
+                m('td',
+                  this.keycapCode(KeyMapping.KEY_ZOOM_IN),
+                  '/',
+                  this.keycapCode(KeyMapping.KEY_ZOOM_OUT)),
                 m('td', 'Zoom in/out'),
                 ),
             m(
                 'tr',
-                m('td', keycap('a'), '/', keycap('d')),
-                m('td', 'Pan left/right'),
-                ),
-            ),
-        m('h2', 'Navigation (Dvorak)'),
-        m(
-            'table',
-            m(
-                'tr',
-                m('td', keycap(','), '/', keycap('o')),
-                m('td', 'Zoom in/out'),
-                ),
-            m(
-                'tr',
-                m('td', keycap('a'), '/', keycap('e')),
+                m('td',
+                  this.keycapCode(KeyMapping.KEY_PAN_LEFT),
+                  '/',
+                  this.keycapCode(KeyMapping.KEY_PAN_RIGHT)),
                 m('td', 'Pan left/right'),
                 ),
             ),
@@ -130,7 +134,22 @@ function showHelp() {
               m('td', keycap(ctrlOrCmd), ' + ', keycap('b')),
               m('td', 'Toggle display of sidebar')),
             m('tr', m('td', keycap('?')), m('td', 'Show help')),
-            )),
+            ));
+  }
+
+  private keycapCode(keyCode: string): m.Children {
+    if (this.keyMap) {
+      return keycap(this.keyMap.get(keyCode));
+    } else {
+      return keycap(m(Spinner));
+    }
+  }
+}
+
+function showHelp() {
+  showModal({
+    title: 'Perfetto Help',
+    content: () => m(KeyMappingsHelp),
     buttons: [],
   });
 }
