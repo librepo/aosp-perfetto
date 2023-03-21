@@ -125,6 +125,12 @@ class TrackEventTracker {
   // GetDescriptorTrack is moved back.
   TrackId GetOrCreateDefaultDescriptorTrack();
 
+  // We want to keep thread tracks separate for track events and atrace events,
+  // otherwise events for the same thread end up being nested incorrectly.
+  // TrackEventTracker and TrackEventParser need to use this method, not the
+  // one from TrackTracker.
+  TrackId InternThreadTrack(UniqueTid utid);
+
   // Called by ProtoTraceReader whenever incremental state is cleared on a
   // packet sequence. Resets counter values for any incremental counters of
   // the sequence identified by |packet_sequence_id|.
@@ -219,6 +225,7 @@ class TrackEventTracker {
       uint64_t uuid,
       const DescriptorTrackReservation&,
       std::vector<uint64_t>* descendent_uuids);
+  TrackId InsertThreadTrack(UniqueTid utid);
 
   static constexpr uint64_t kDefaultDescriptorTrackUuid = 0u;
 
