@@ -125,6 +125,8 @@ class TrackEventTracker {
   // GetDescriptorTrack is moved back.
   TrackId GetOrCreateDefaultDescriptorTrack();
 
+  TrackId InternThreadTrack(UniqueTid utid);
+
   // Called by ProtoTraceReader whenever incremental state is cleared on a
   // packet sequence. Resets counter values for any incremental counters of
   // the sequence identified by |packet_sequence_id|.
