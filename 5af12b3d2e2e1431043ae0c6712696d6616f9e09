@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcec92c6_bb2240c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-21T13:07:44Z",
+      "side": 1,
+      "message": "Daniele and Ioannis are best placed to understand if this is the right thing to do.",
+      "revId": "5af12b3d2e2e1431043ae0c6712696d6616f9e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
