@@ -50,10 +50,10 @@ export class Tree implements m.ClassComponent<TreeAttrs> {
 interface TreeNodeAttrs {
   // Content to display on the left hand column.
   // If omitted, this side will be blank.
-  left?: m.Child;
+  left?: m.Children;
   // Content to display on the right hand column.
   // If omitted, this side will be left blank.
-  right?: m.Child;
+  right?: m.Children;
   // Whether this node is collapsed or not.
   // If omitted, collapsed state 'uncontrolled' - i.e. controlled internally.
   collapsed?: boolean;

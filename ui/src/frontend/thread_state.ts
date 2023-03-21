@@ -12,11 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import * as m from 'mithril';
+
 import {Actions} from '../common/actions';
 import {EngineProxy} from '../common/engine';
 import {NUM, NUM_NULL, STR_NULL} from '../common/query_result';
 import {translateState} from '../common/thread_state';
 import {fromNs, timeToCode} from '../common/time';
+import {Anchor} from './anchor';
 
 import {copyToClipboard} from './clipboard';
 import {globals} from './globals';
@@ -203,4 +206,43 @@ export function threadStateToDict(state: ThreadState): Dict {
   });
 
   return dict(result);
+}
+
+interface ThreadStateReferenceAttrs {
+  readonly threadState: ThreadState;
+  readonly text?: string;
+}
+
+export class ThreadStateReference implements
+    m.ClassComponent<ThreadStateReferenceAttrs> {
+  view(vnode: m.Vnode<ThreadStateReferenceAttrs>) {
+    return m(
+        Anchor,
+        {
+          icon: 'open_in_new',
+          onclick: () => {
+            const state = vnode.attrs.threadState;
+            let trackId: string|number|undefined;
+            for (const track of Object.values(globals.state.tracks)) {
+              if (track.kind === 'ThreadStateTrack' &&
+                  (track.config as {utid: number}).utid ===
+                      state.thread?.utid) {
+                trackId = track.id;
+              }
+            }
+
+            if (trackId) {
+              globals.makeSelection(Actions.selectThreadState({
+                id: state.threadStateSqlId,
+                trackId: trackId.toString(),
+              }));
+
+              scrollToTrackAndTs(trackId, state.ts, true);
+            }
+          },
+        },
+        vnode.attrs.text ??
+            `Thread State ${vnode.attrs.threadState.threadStateSqlId}`,
+    );
+  }
 }
