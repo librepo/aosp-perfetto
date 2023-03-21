@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f90448_2d311ccc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-21T14:44:45Z",
+      "side": 1,
+      "message": "Owners LGTM - once Carlos is happy, good to go.",
+      "revId": "b66d0eb7dbf0a90a1e9b71a94c011f85b7a632bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e186a3d_106b943c",
