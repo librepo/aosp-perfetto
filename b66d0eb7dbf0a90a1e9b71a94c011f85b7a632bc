@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e6fab0a_f78c0a02",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-21T12:32:22Z",
+      "side": 0,
+      "message": "Just double checking that this doesn\u0027t need to exist any more",
+      "revId": "b66d0eb7dbf0a90a1e9b71a94c011f85b7a632bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "750e6c2d_ed9cf0b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-21T12:32:22Z",
+      "side": 1,
+      "message": "Nice, looks good to me!",
+      "revId": "0b6effe868a69d7c8ff9676ec7c23e349a5bfb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7e09666_e7ca3284",
+        "filename": "ui/src/frontend/query_result_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-21T12:32:22Z",
+      "side": 1,
+      "message": "Do the views get cleared up anywhere (and do they even need to?)",
+      "revId": "0b6effe868a69d7c8ff9676ec7c23e349a5bfb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "846c480c_aa458fe5",
+        "filename": "ui/src/frontend/query_table.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-21T12:32:22Z",
+      "side": 1,
+      "message": "Nit: Suggest using `rows.map()` here",
+      "revId": "0b6effe868a69d7c8ff9676ec7c23e349a5bfb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41b8cf8f_2c551b40",
+        "filename": "ui/src/frontend/query_table.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-21T12:32:22Z",
+      "side": 1,
+      "message": "I think nested lists are silently unpacked by mithril \u0026 undefined is ignored. Would `vnode.attrs.contextButtons` standalone not work here?",
+      "revId": "0b6effe868a69d7c8ff9676ec7c23e349a5bfb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
