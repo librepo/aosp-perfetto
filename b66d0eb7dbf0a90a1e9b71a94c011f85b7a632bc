@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45713be9_8b6ef8c0",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-21T15:34:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e186a3d_106b943c",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 12
+      },
+      "revId": "b66d0eb7dbf0a90a1e9b71a94c011f85b7a632bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0bcb33e_75923c80",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-21T00:46:19Z",
       "side": 1,
       "message": "if (last_call_ \u003d\u003d LastCall::kQuery) {\n  return base::ErrStatus(\"Errpr\");\n}\nlast_call_ \u003d LastCall::kQuery;\n\nOtherwise \nrows between unbounded preceding and 1 preceding\n\nwould work",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 34
+      },
+      "revId": "b66d0eb7dbf0a90a1e9b71a94c011f85b7a632bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8847a721_ce7c2d63",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-21T15:34:30Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s worth plumbing base::StatusOr here, given that it\u0027s really unlikely.\n\n(Given that this query is only going to be only used by the UI, the goal is to add some helpful guardrails rather than to clamp down on every potentially incorrect usage).",
+      "parentUuid": "a0bcb33e_75923c80",
       "range": {
         "startLine": 69,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99f887fe_7e13bde0",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-21T15:34:30Z",
+      "side": 1,
+      "message": "Hm, not sure — depends on whether sqlite will end up calling this. I prefer to leave it here just in case, given that the sqlite calling guarantees are non-obvious, the mitigation cost is trivial and potential crashes are going to be hard to debug.",
+      "parentUuid": "db360bc0_205d80e7",
+      "range": {
+        "startLine": 163,
+        "startChar": 23,
+        "endLine": 163,
+        "endChar": 37
+      },
+      "revId": "b66d0eb7dbf0a90a1e9b71a94c011f85b7a632bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d97bd3d_953fe49b",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-03-21T00:46:19Z",
       "side": 1,
       "message": "Nit: Extra space",
+      "range": {
+        "startLine": 184,
+        "startChar": 62,
+        "endLine": 184,
+        "endChar": 63
+      },
+      "revId": "b66d0eb7dbf0a90a1e9b71a94c011f85b7a632bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3191236a_ab80fbc6",
+        "filename": "src/trace_processor/prelude/functions/layout_functions.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-21T15:34:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d97bd3d_953fe49b",
       "range": {
         "startLine": 184,
         "startChar": 62,
