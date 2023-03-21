@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b42b9824_a5615d63",
+        "filename": "ui/src/frontend/query_result_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-21T17:22:15Z",
+      "side": 1,
+      "message": "Not currently. Ideally they should, but given that it\u0027s user-driven, I\u0027m thinking that it\u0027s okay to delegate to the future.",
+      "parentUuid": "d7e09666_e7ca3284",
+      "revId": "0b6effe868a69d7c8ff9676ec7c23e349a5bfb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "846c480c_aa458fe5",
@@ -69,6 +87,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0679fc_c9a0666a",
+        "filename": "ui/src/frontend/query_table.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-21T17:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "846c480c_aa458fe5",
+      "revId": "0b6effe868a69d7c8ff9676ec7c23e349a5bfb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41b8cf8f_2c551b40",
@@ -82,6 +118,24 @@
       "writtenOn": "2023-03-21T12:32:22Z",
       "side": 1,
       "message": "I think nested lists are silently unpacked by mithril \u0026 undefined is ignored. Would `vnode.attrs.contextButtons` standalone not work here?",
+      "revId": "0b6effe868a69d7c8ff9676ec7c23e349a5bfb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c42137e8_c924e1b9",
+        "filename": "ui/src/frontend/query_table.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-21T17:22:15Z",
+      "side": 1,
+      "message": "Nope, \"Child[] is not assignable to type \"Child\"\".",
+      "parentUuid": "41b8cf8f_2c551b40",
       "revId": "0b6effe868a69d7c8ff9676ec7c23e349a5bfb99",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

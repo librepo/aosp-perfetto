@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3eafd2_45d5a547",
+        "filename": "docs/visualization/perfetto-ui.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-21T17:22:15Z",
+      "side": 0,
+      "message": "I\u0027m not planning to have anything major and rather have the necessary documentation inline (most of this documentation addresses discoverability concerns which are no longer there, IMO).\n\nI might write a discovery guide here later once the UI surface stabilises and some of the more advanced features will be added.",
+      "parentUuid": "4a0cb7ef_05044520",
+      "range": {
+        "startLine": 7,
+        "startChar": 21,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "b66d0eb7dbf0a90a1e9b71a94c011f85b7a632bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e6fab0a_f78c0a02",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-03-21T12:32:22Z",
       "side": 0,
       "message": "Just double checking that this doesn\u0027t need to exist any more",
+      "revId": "b66d0eb7dbf0a90a1e9b71a94c011f85b7a632bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a2e4f7_3a2a72ec",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-21T17:22:15Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "5e6fab0a_f78c0a02",
       "revId": "b66d0eb7dbf0a90a1e9b71a94c011f85b7a632bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
