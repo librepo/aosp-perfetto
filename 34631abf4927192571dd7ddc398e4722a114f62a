@@ -16,6 +16,92 @@
       "message": "Addressed review comments and fixed pixel diff tests",
       "revId": "34631abf4927192571dd7ddc398e4722a114f62a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a6f052_0b8296c6",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-21T19:14:03Z",
+      "side": 1,
+      "message": "this is always going to be non-null right?",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "34631abf4927192571dd7ddc398e4722a114f62a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c90f4859_f878cb03",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-21T19:14:03Z",
+      "side": 1,
+      "message": "when does this happen? Seems a bit redundant to me to have an else path here but also the fallback on the other file where we return a Qwerty map by default.\nCan we just use that?",
+      "range": {
+        "startLine": 143,
+        "startChar": 6,
+        "endLine": 143,
+        "endChar": 10
+      },
+      "revId": "34631abf4927192571dd7ddc398e4722a114f62a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6eb2d60_76dba5b9",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-21T19:14:03Z",
+      "side": 1,
+      "message": "why this out of curiosity? isn\u0027t this going to cache vnodes out of the component lifecycle?",
+      "range": {
+        "startLine": 63,
+        "startChar": 11,
+        "endLine": 63,
+        "endChar": 41
+      },
+      "revId": "34631abf4927192571dd7ddc398e4722a114f62a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e9b2ec_08132f46",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-21T19:14:03Z",
+      "side": 1,
+      "message": "add a comment that explains that this is based on the physical key layout, not the qwerty/dvorak layout. Link and refer to the picture in https://www.w3.org/TR/uievents-code/#key-alphanumeric-writing-system",
+      "revId": "34631abf4927192571dd7ddc398e4722a114f62a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
