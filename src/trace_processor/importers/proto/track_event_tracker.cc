@@ -163,6 +163,21 @@ void TrackEventTracker::ReserveDescriptorChildTrack(uint64_t uuid,
   context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
 }
 
+TrackId TrackEventTracker::InsertThreadTrack(UniqueTid utid) {
+  tables::ThreadTrackTable::Row row;
+  row.utid = utid;
+  auto* thread_tracks = context_->storage->mutable_thread_track_table();
+  return thread_tracks->Insert(row).id;
+}
+
+TrackId TrackEventTracker::InternThreadTrack(UniqueTid utid) {
+  auto it = thread_tracks_.find(utid);
+  if (it != thread_tracks_.end()) {
+    return it->second;
+  }
+  return thread_tracks_[utid] = InsertThreadTrack(utid);
+}
+
 base::Optional<TrackId> TrackEventTracker::GetDescriptorTrack(
     uint64_t uuid,
     StringId event_name,
@@ -253,7 +268,7 @@ TrackId TrackEventTracker::CreateTrackFromResolved(
   if (track.is_root_in_scope()) {
     switch (track.scope()) {
       case ResolvedDescriptorTrack::Scope::kThread:
-        return context_->track_tracker->InternThreadTrack(track.utid());
+        return InternThreadTrack(track.utid());
       case ResolvedDescriptorTrack::Scope::kProcess:
         return context_->track_tracker->InternProcessTrack(track.upid());
       case ResolvedDescriptorTrack::Scope::kGlobal:
@@ -272,12 +287,7 @@ TrackId TrackEventTracker::CreateTrackFromResolved(
             context_->storage->mutable_thread_counter_track_table();
         return thread_counter_tracks->Insert(row).id;
       }
-
-      tables::ThreadTrackTable::Row row;
-      row.utid = track.utid();
-
-      auto* thread_tracks = context_->storage->mutable_thread_track_table();
-      return thread_tracks->Insert(row).id;
+      return InsertThreadTrack(track.utid());
     }
     case ResolvedDescriptorTrack::Scope::kProcess: {
       if (track.is_counter()) {

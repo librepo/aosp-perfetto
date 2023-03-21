@@ -407,7 +407,6 @@ class TrackEventParser::EventImporter {
   }
 
   util::Status ParseTrackAssociation() {
-    TrackTracker* track_tracker = context_->track_tracker.get();
     ProcessTracker* procs = context_->process_tracker.get();
 
     // Consider track_uuid from the packet and TrackEventDefaults, fall back to
@@ -506,7 +505,7 @@ class TrackEventParser::EventImporter {
 
         utid_ = procs->UpdateThread(tid, pid);
         upid_ = storage_->thread_table().upid()[*utid_];
-        track_id_ = track_tracker->InternThreadTrack(*utid_);
+        track_id_ = track_event_tracker_->InternThreadTrack(*utid_);
       } else {
         track_id_ = track_event_tracker_->GetOrCreateDefaultDescriptorTrack();
       }
