@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c55650b_52d06572",
+        "filename": "ui/src/frontend/keymap.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-21T18:05:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c166894c_f2a53bca",
+      "range": {
+        "startLine": 39,
+        "startChar": 30,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "f3de8a434ed39880236b94cabf31ae97b4b5a958",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "757ab362_1a5074ae",
@@ -71,6 +95,24 @@
       "writtenOn": "2023-03-21T17:01:13Z",
       "side": 1,
       "message": "nit: left over?",
+      "revId": "f3de8a434ed39880236b94cabf31ae97b4b5a958",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46f6b32f_838e42bb",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-21T18:05:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "757ab362_1a5074ae",
       "revId": "f3de8a434ed39880236b94cabf31ae97b4b5a958",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
