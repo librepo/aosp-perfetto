@@ -67,6 +67,24 @@
       "message": "Copyright header please!",
       "revId": "00bd5a142a88f62ebc891196214d40bb143af0dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "021f35a5_0585fee4",
+        "filename": "ui/src/frontend/debug.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-21T16:57:23Z",
+      "side": 1,
+      "message": "oops, thanks!",
+      "parentUuid": "02705fe3_be2ced3a",
+      "revId": "00bd5a142a88f62ebc891196214d40bb143af0dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
