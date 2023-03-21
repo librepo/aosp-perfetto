@@ -173,7 +173,9 @@ SELECT
   slice.ts,
   slice.dur,
   slice.track_id,
-  binder_reply.id AS binder_reply_id
+  binder_reply.id AS binder_reply_id,
+  thread.is_main_thread AS is_blocked_thread_main,
+  blocking_thread.is_main_thread AS is_blocking_thread_main
 FROM slice
 JOIN thread_track
   ON thread_track.id = slice.track_id
