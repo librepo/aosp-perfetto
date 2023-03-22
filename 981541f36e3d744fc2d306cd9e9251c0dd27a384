@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30885be4_f5bb0795",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-22T14:50:49Z",
+      "side": 1,
+      "message": "+Anna: the presubmit check does not appear to be failing here re documentation. Is this expected?",
+      "revId": "981541f36e3d744fc2d306cd9e9251c0dd27a384",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37410ac3_036ad08d",
+        "filename": "src/trace_processor/stdlib/android/monitor_contention.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-22T14:50:49Z",
+      "side": 1,
+      "message": "These need to be documented above.",
+      "range": {
+        "startLine": 176,
+        "startChar": 37,
+        "endLine": 178,
+        "endChar": 59
+      },
+      "revId": "981541f36e3d744fc2d306cd9e9251c0dd27a384",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
