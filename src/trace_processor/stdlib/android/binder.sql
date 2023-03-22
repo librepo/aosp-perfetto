@@ -88,6 +88,7 @@ WITH
       process.name AS process_name,
       thread.name AS thread_name,
       thread.utid AS utid,
+      thread.tid AS tid,
       process.upid AS upid,
       slice.ts,
       slice.dur,
@@ -109,6 +110,7 @@ WITH
       reply_thread.name AS server_thread,
       reply_process.name AS server_process,
       reply_thread.utid AS server_utid,
+      reply_thread.tid AS server_tid,
       reply_process.upid AS server_upid,
       aidl.name AS aidl_name
     FROM binder_txn
@@ -128,6 +130,7 @@ SELECT
   thread_name AS client_thread,
   upid AS client_upid,
   utid AS client_utid,
+  tid AS client_tid,
   is_main_thread,
   ts AS client_ts,
   dur AS client_dur,
@@ -136,6 +139,7 @@ SELECT
   server_thread,
   server_upid,
   server_utid,
+  server_tid,
   server_ts,
   server_dur
 FROM binder_reply
@@ -176,7 +180,11 @@ CREATE VIEW android_sync_binder_thread_state_by_txn
 AS
 SELECT
   binder_txn_id,
+  client_ts,
+  client_tid,
   binder_reply_id,
+  server_ts,
+  server_tid,
   'binder_txn' AS thread_state_type,
   state AS thread_state,
   SUM(dur) AS thread_state_dur,
@@ -186,7 +194,11 @@ GROUP BY binder_txn_id, binder_reply_id, thread_state_type, thread_state
 UNION ALL
 SELECT
   binder_txn_id,
+  client_ts,
+  client_tid,
   binder_reply_id,
+  server_ts,
+  server_tid,
   'binder_reply' AS thread_state_type,
   state AS thread_state,
   SUM(dur) AS thread_state_dur,
@@ -206,7 +218,11 @@ CREATE VIEW android_sync_binder_blocked_functions_by_txn
 AS
 SELECT
   binder_txn_id,
+  client_ts,
+  client_tid,
   binder_reply_id,
+  server_ts,
+  server_tid,
   'binder_txn' AS thread_state_type,
   blocked_function,
   SUM(dur) AS blocked_function_dur,
@@ -217,7 +233,11 @@ GROUP BY binder_txn_id, binder_reply_id, blocked_function
 UNION ALL
 SELECT
   binder_txn_id,
+  client_ts,
+  client_tid,
   binder_reply_id,
+  server_ts,
+  server_tid,
   'binder_reply' AS thread_state_type,
   blocked_function,
   SUM(dur) AS blocked_function_dur,
