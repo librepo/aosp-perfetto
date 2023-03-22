@@ -372,6 +372,24 @@ TEST_F(TaskRunnerTest, FileDescriptorWatchFairness) {
   }
 }
 
+TEST_F(TaskRunnerTest, PassUniquePtrIntoTask) {
+  auto& task_runner = this->task_runner;
+  std::unique_ptr<int64_t> ptr(std::make_unique<int64_t>(42));
+
+  task_runner.PostTask([ptr = std::move(ptr), task_runner] () mutable {
+    ptr.reset();
+    task_runner.Quit();
+  });
+
+  // No mutable?
+  //task_runner.PostTask([ptr = std::move(ptr), task_runner] () {
+  //  ptr.reset();
+  //  task_runner.Quit();
+  //});
+
+  task_runner.Run();
+}
+
 #if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 
 // This tests UNIX-specific behavior on pipe closure.
