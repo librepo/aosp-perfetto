@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6267b215_15020917",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-22T19:18:56Z",
+      "side": 1,
+      "message": "ptal, thansks!\n\nMore or less the same as the internal CL I\n- fixed some issues with the BUILD.gn file\n- removed statsd.cc\n- Tweaked the shared_ptr constructor so it compiled against the NDK\n- Made the destructor of SubscriptionTracker virtual to avoid an unused method error in gcc",
+      "revId": "9f0b00c878a108abcdff7abe23c3d3432a336213",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
