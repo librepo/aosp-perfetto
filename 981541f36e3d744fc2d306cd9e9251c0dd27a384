@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f561e45e_e87f174a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-22T15:12:36Z",
+      "side": 1,
+      "message": "Yes. We don\u0027t do SQL parsing, so we are not checking the raw SQL. Only the functions creation.",
+      "parentUuid": "30885be4_f5bb0795",
+      "revId": "981541f36e3d744fc2d306cd9e9251c0dd27a384",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37410ac3_036ad08d",
