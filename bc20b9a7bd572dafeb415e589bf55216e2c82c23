@@ -33,6 +33,23 @@
       "message": "Cool, let\u0027s see if anything breaks :P",
       "revId": "bc20b9a7bd572dafeb415e589bf55216e2c82c23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5875b173_36134219",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-22T19:06:00Z",
+      "side": 1,
+      "message": "Discussed offline with Igor. A few concerns:\n1) I worry this will break the UI because I think this is a hidden assumption that there is only one thread track per thread. +Hector for thoughts\n2) Metrics might implicitly assume there is one thread_track per thread as well (e.g. startup, memory, binder etc) which might break as well. There are no tests here for this today but I can imagine this breaking in the future.\n3) In the future, I could imagine track_event being emitted at the same time as atrace in Android as  part of an incremental migration and this would cause both sets of events to be separate. Not sure if that\u0027s a good thing.",
+      "revId": "bc20b9a7bd572dafeb415e589bf55216e2c82c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
