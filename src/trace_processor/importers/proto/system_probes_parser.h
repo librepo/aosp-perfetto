@@ -19,6 +19,7 @@
 
 #include <array>
 #include <set>
+#include <unordered_map>
 #include <vector>
 
 #include "perfetto/protozero/field.h"

@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/importers/proto/proto_trace_reader.h"
 
+#include <algorithm>
 #include <string>
 
 #include "perfetto/base/build_config.h"
@@ -26,6 +27,7 @@
 #include "perfetto/protozero/proto_decoder.h"
 #include "perfetto/protozero/proto_utils.h"
 #include "perfetto/trace_processor/status.h"
+#include "protos/perfetto/trace/clock_sync.pbzero.h"
 #include "src/trace_processor/importers/common/clock_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
@@ -211,9 +213,29 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
   }
   latest_timestamp_ = std::max(timestamp, latest_timestamp_);
 
+  // Handle clock conversion for guest trace data during the tokenization phase.
+  // It'll be used in guest-to-host timestamp conversion.
+  if (decoder.has_machine_id() && decoder.has_clock_sync()) {
+    auto machine_id = decoder.machine_id();
+    protos::pbzero::ClockSync::Decoder clock_sync(decoder.clock_sync());
+    auto& tracker = context_->kvm_guest_tracker;
+    if (clock_sync.has_tsc_khz())  // Emitted from the guest.
+      tracker->UpdateGuestTscKhz(machine_id, clock_sync.tsc_khz());
+    if (clock_sync.has_tsc_offset())
+      tracker->UpdateGuestTscOffset(machine_id, clock_sync.tsc_offset());
+    if (clock_sync.has_tsc_counter()) {
+      tracker->UpdateGuestTscSnapshot(
+          machine_id, static_cast<int64_t>(clock_sync.tsc_counter()),
+          static_cast<int64_t>(decoder.timestamp()));
+    }
+  }
+
   if (context_->content_analyzer && !decoder.has_track_event()) {
     PacketAnalyzer::Get(context_)->ProcessPacket(packet, {});
   }
+
+  // HACK: make TraceSorter see through the layers and apply timestamp offsets.
+  context_->kvm_guest_tracker->current_packet_data = &decoder;
 
   auto& modules = context_->modules_by_field;
   for (uint32_t field_id = 1; field_id < modules.size(); ++field_id) {
@@ -242,6 +264,8 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
   // later to get the exact type of the packet.
   context_->sorter->PushTracePacket(timestamp, state->current_generation(),
                                     std::move(packet));
+  // HACK: restore the current trace packet data.
+  context_->kvm_guest_tracker->current_packet_data = nullptr;
 
   return util::OkStatus();
 }
@@ -363,6 +387,18 @@ util::Status ProtoTraceReader::ParseClockSnapshot(ConstBytes blob,
     clocks.emplace_back(clock_id, clk.timestamp(), unit_multiplier_ns,
                         clk.is_incremental());
   }
+  const auto clock_tsc = std::find_if(
+      clocks.cbegin(), clocks.cend(), [](const ClockTracker::ClockValue& cv) {
+        return cv.clock_id == protos::pbzero::BuiltinClock::BUILTIN_CLOCK_TSC;
+      });
+  const auto clock_boottime = std::find_if(
+      clocks.cbegin(), clocks.cend(), [](const ClockTracker::ClockValue& cv) {
+        return cv.clock_id ==
+               protos::pbzero::BuiltinClock::BUILTIN_CLOCK_BOOTTIME;
+      });
+  if (clock_tsc != clocks.cend() && clock_boottime != clocks.cend())
+    context_->kvm_guest_tracker->UpdateHostTscSnapshot(
+        clock_tsc->absolute_timestamp, clock_boottime->absolute_timestamp);
 
   uint32_t snapshot_id = context_->clock_tracker->AddSnapshot(clocks);
 

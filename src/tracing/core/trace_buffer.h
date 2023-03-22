@@ -26,6 +26,7 @@
 #include <tuple>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/paged_memory.h"
 #include "perfetto/ext/base/thread_annotations.h"
 #include "perfetto/ext/base/utils.h"
@@ -159,6 +160,7 @@ class TraceBuffer {
     ProducerID producer_id_trusted;
     uid_t producer_uid_trusted;
     pid_t producer_pid_trusted;
+    base::Optional<uint32_t> producer_cid_trusted;
     WriterID writer_id;
   };
 
@@ -192,6 +194,7 @@ class TraceBuffer {
   void CopyChunkUntrusted(ProducerID producer_id_trusted,
                           uid_t producer_uid_trusted,
                           pid_t producer_pid_trusted,
+                          base::Optional<uint32_t> producer_cid_trusted,
                           WriterID writer_id,
                           ChunkID chunk_id,
                           uint16_t num_fragments,
@@ -393,10 +396,12 @@ class TraceBuffer {
               bool complete,
               uint8_t _flags,
               uid_t _trusted_uid,
-              pid_t _trusted_pid)
+              pid_t _trusted_pid,
+              base::Optional<uint32_t> _trusted_cid)
         : record_off{_record_off},
           trusted_uid{_trusted_uid},
           trusted_pid(_trusted_pid),
+          trusted_cid(_trusted_cid),
           flags{_flags},
           num_fragments{_num_fragments} {
       if (complete)
@@ -430,6 +435,7 @@ class TraceBuffer {
     const uint32_t record_off;  // Offset of ChunkRecord within |data_|.
     const uid_t trusted_uid;    // uid of the producer.
     const pid_t trusted_pid;    // pid of the producer.
+    const base::Optional<uint32_t> trusted_cid;  // cid of the producer.
 
     // Flags set by TraceBuffer to track the state of the chunk in the index.
     uint8_t index_flags = 0;

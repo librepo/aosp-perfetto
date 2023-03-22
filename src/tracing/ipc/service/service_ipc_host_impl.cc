@@ -82,6 +82,19 @@ bool ServiceIPCHostImpl::Start(std::unique_ptr<ipc::Host> producer_host,
   return DoStart();
 }
 
+bool ServiceIPCHostImpl::StartRemoteProducers(
+    std::vector<std::string> remote_producer_sockets) {
+  for (const auto& socket : remote_producer_sockets) {
+    remote_producers_ipc_ports_.emplace_back(
+        ipc::Host::CreateInstance(socket.c_str(), task_runner_));
+    bool exposed = remote_producers_ipc_ports_.back()->ExposeService(
+        std::unique_ptr<ipc::Service>(new ProducerIPCService(svc_.get())));
+    if (!exposed)
+      return exposed;
+  }
+  return true;
+}
+
 bool ServiceIPCHostImpl::DoStart() {
   // Create and initialize the platform-independent tracing business logic.
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
