@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c53b9032_b5b8e22f",
+        "filename": "protos/perfetto/metrics/android/monitor_contention_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-22T14:51:47Z",
+      "side": 1,
+      "message": "Please do not expose ids/utid/upid here. None of those fields will be stable.",
+      "range": {
+        "startLine": 22,
+        "startChar": 40,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "revId": "8f90b699b7d669bba11e90e5f7b40bfd0de4e55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
