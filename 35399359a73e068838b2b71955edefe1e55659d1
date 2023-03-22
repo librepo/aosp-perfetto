@@ -33,6 +33,24 @@
       "message": "Question regarding diff tests (from https://perfetto.dev/docs/contributing/common-tasks#new-metric): would it be better to generate a trace programmatically like in the test for the android_frame_timeline_metric [1] (which also queries actual_frame_timeline_slice) or add a pre-recorded trace like some other tests use [2] (or add a proto trace definition)?\n\n[1] https://cs.android.com/android/platform/superproject/+/master:/external/perfetto/test/trace_processor/diff_tests/performance/frame_timeline_metric.py;bpv\u003d1\n\n[2] https://cs.android.com/android/platform/superproject/+/master:external/perfetto/test/trace_processor/diff_tests/chrome/tests.py;drc\u003d63029511fde8a5c5aafd908fda720bf006250960;l\u003d201",
       "revId": "35399359a73e068838b2b71955edefe1e55659d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf7be6e2_d8b9c5f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-03-22T18:05:12Z",
+      "side": 1,
+      "message": "Marking as unresolved.",
+      "parentUuid": "71efc899_460c8696",
+      "revId": "35399359a73e068838b2b71955edefe1e55659d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
