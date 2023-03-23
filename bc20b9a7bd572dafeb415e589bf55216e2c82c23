@@ -50,6 +50,24 @@
       "message": "Discussed offline with Igor. A few concerns:\n1) I worry this will break the UI because I think this is a hidden assumption that there is only one thread track per thread. +Hector for thoughts\n2) Metrics might implicitly assume there is one thread_track per thread as well (e.g. startup, memory, binder etc) which might break as well. There are no tests here for this today but I can imagine this breaking in the future.\n3) In the future, I could imagine track_event being emitted at the same time as atrace in Android as  part of an incremental migration and this would cause both sets of events to be separate. Not sure if that\u0027s a good thing.",
       "revId": "bc20b9a7bd572dafeb415e589bf55216e2c82c23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3af98ae_131f93e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-23T10:07:17Z",
+      "side": 1,
+      "message": "Even today, we already have traces where there are multiple thread slice tracks for the same thread, because track event allows you to create child tracks (async tracks) below a thread track, which themselves also become thread tracks. Chrome does this a lot already today 😊. So 1+2 I think is a lost battle.\n\nRe 3:\n\nFor Chrome, the main reason we want this change is because the nesting of atrace \u0026 chrome slices doesn\u0027t work. That\u0027s because we use microsecond resolution timestamps for Chrome\u0027s track events, and those thus don\u0027t line up with the atrace timestamps (which are nanosecond).\n\nWe could probably limit this to Chrome only to de-risk it a bit. Specifically, we could consider:\na) Adding an explicit flag in the TrackDescriptor proto (\"disallow_merging_with_system_tracks\" or similar), which would force the track event track onto a different track -- and set this in Chrome\u0027s TrackDescriptors.\nb) Making chrome emit even sync events onto a new child track of the respective ThreadTrack (similar to what we do for thread-scoped async events), i.e. instead of emitting to ThreadTrack::ForThread(current_thread), we could emit onto Track(kSomeConstUuidValue, ThreadTrack::ForThread(current_thread)). Seems confusing and surprising for instrumentation though, so would lean towards not doing this.\nc) Forcing separate tracks only when the time resolution of a track event track differs from nanoseconds. It might have to be a global thing (if there\u0027s any track event sequence that indicates a different time resolution, force all track event tracks to behave in non-merging mode).",
+      "parentUuid": "5875b173_36134219",
+      "revId": "bc20b9a7bd572dafeb415e589bf55216e2c82c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
