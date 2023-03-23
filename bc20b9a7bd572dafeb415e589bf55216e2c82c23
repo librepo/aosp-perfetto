@@ -122,6 +122,24 @@
       "parentUuid": "7748218f_cc055bac",
       "revId": "bc20b9a7bd572dafeb415e589bf55216e2c82c23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf02523_6dd9aab7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-23T14:18:31Z",
+      "side": 1,
+      "message": "\u003e For Chrome, the main reason we want this change is because the nesting of atrace \u0026 chrome slices doesn\u0027t work. That\u0027s because we use microsecond resolution timestamps for Chrome\u0027s track events, and those thus don\u0027t line up with the atrace timestamps (which are nanosecond).\n\nAhhhhhh right I understand now: this is the root cause of all the issues.\n\n\u003e a) Adding an explicit flag in the TrackDescriptor proto (\"disallow_merging_with_system_tracks\" or similar), which would force the track event track onto a different track -- and set this in Chrome\u0027s TrackDescriptors.\n\nWould be good if we could do something like this. I\u0027d imagine that in most usage of track_event, we will have nanosecond precision and it\u0027s *really* nice to have both atrace and track_event inline.",
+      "parentUuid": "ca48108d_3537d9da",
+      "revId": "bc20b9a7bd572dafeb415e589bf55216e2c82c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
