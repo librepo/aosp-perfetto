@@ -68,6 +68,24 @@
       "parentUuid": "5875b173_36134219",
       "revId": "bc20b9a7bd572dafeb415e589bf55216e2c82c23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7748218f_cc055bac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-23T10:10:12Z",
+      "side": 1,
+      "message": "(I\u0027m excluding an alternative where we artificially truncate the atrace timestamps to microsecond resolution, because we\u0027d then run into \"stable sort\" problems -- atrace events and track events with the same microsecond timestamp may nest incorrectly.)",
+      "parentUuid": "b3af98ae_131f93e1",
+      "revId": "bc20b9a7bd572dafeb415e589bf55216e2c82c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
