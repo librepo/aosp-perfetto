@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "820d2ff1_20fc65a5",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-23T20:08:18Z",
+      "side": 1,
+      "message": "This doesn\u0027t really have an effect in this case because `track.is_root_in_scope` will be false, right? So it\u0027s going to be a separate track either way (it\u0027s fine, just checking).\n\nNot sure if passing a `true` here would document this better.",
+      "range": {
+        "startLine": 480,
+        "startChar": 32,
+        "endLine": 480,
+        "endChar": 75
+      },
+      "revId": "9875d6e0d0f2ce3a6550b4d32f7c7e54a691c835",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
