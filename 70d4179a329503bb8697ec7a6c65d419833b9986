@@ -16,6 +16,63 @@
       "message": "Hello Anna and Carlos,\n\nCould you please take a look?\n\nThanks!",
       "revId": "70d4179a329503bb8697ec7a6c65d419833b9986",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a78fcc_5032dcf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-23T20:15:02Z",
+      "side": 1,
+      "message": "Generally makes sense to me. Carlos, WDYT?",
+      "revId": "70d4179a329503bb8697ec7a6c65d419833b9986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4d69f2e_7cea0e86",
+        "filename": "src/trace_processor/metrics/sql/webview/webview_jank_approximation.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-23T20:15:02Z",
+      "side": 1,
+      "message": "This comment seems to relate to the power metric rather than the jank one 😊",
+      "revId": "70d4179a329503bb8697ec7a6c65d419833b9986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "483cc366_ed5e0c73",
+        "filename": "src/trace_processor/metrics/sql/webview/webview_jank_approximation.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-23T20:15:02Z",
+      "side": 1,
+      "message": "Would it make sense to create an intermediate view for this (e.g. webview_jank_stats with those two columns and a single row), so that this can also be queried via SQL easily? I\u0027ll defer to TP experts whether that\u0027s a good idea 😊",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "70d4179a329503bb8697ec7a6c65d419833b9986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
