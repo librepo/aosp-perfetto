@@ -16,6 +16,24 @@
       "message": "Can we also add the parsing for this given this is a tiny proto change?",
       "revId": "ca33bd854d45a8abc21f7e8d79f00934b5650960",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a727b9_fc20d605",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-03-23T17:29:53Z",
+      "side": 1,
+      "message": "Done, PTAL!",
+      "parentUuid": "b85882ea_923928d1",
+      "revId": "ca33bd854d45a8abc21f7e8d79f00934b5650960",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
