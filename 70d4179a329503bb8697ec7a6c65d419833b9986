@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d651cc_ff8ac2a3",
+        "filename": "src/trace_processor/metrics/sql/webview/webview_jank_approximation.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-03-23T20:42:51Z",
+      "side": 1,
+      "message": "Oops, copy-paste artifact! Updated the comment.",
+      "parentUuid": "d4d69f2e_7cea0e86",
+      "revId": "70d4179a329503bb8697ec7a6c65d419833b9986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "483cc366_ed5e0c73",
@@ -65,6 +83,30 @@
       "writtenOn": "2023-03-23T20:15:02Z",
       "side": 1,
       "message": "Would it make sense to create an intermediate view for this (e.g. webview_jank_stats with those two columns and a single row), so that this can also be queried via SQL easily? I\u0027ll defer to TP experts whether that\u0027s a good idea 😊",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "70d4179a329503bb8697ec7a6c65d419833b9986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3915c8b_4533cb4b",
+        "filename": "src/trace_processor/metrics/sql/webview/webview_jank_approximation.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-03-23T20:42:51Z",
+      "side": 1,
+      "message": "Sounds reasonable, will address in the next round when other reviewers reply.",
+      "parentUuid": "483cc366_ed5e0c73",
       "range": {
         "startLine": 64,
         "startChar": 0,
