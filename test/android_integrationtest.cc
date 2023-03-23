@@ -30,6 +30,7 @@
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "src/base/test/test_task_runner.h"
 #include "src/base/test/utils.h"
+#include "src/perfetto_cmd/perfetto_cmd.h"
 #include "test/gtest_and_gmock.h"
 #include "test/test_helper.h"
 
@@ -80,7 +81,7 @@ static void VerifyBugreportTraceContents() {
   // Read the trace written in the fixed location (/data/misc/perfetto-traces/
   // on Android, /tmp/ on Linux/Mac) and make sure it has the right contents.
   std::string trace_str;
-  base::ReadFile(GetBugreportPath(), &trace_str);
+  base::ReadFile(PerfettoCmd::GetBugreportTracePath(), &trace_str);
   ASSERT_FALSE(trace_str.empty());
   protos::gen::Trace trace;
   ASSERT_TRUE(trace.ParseFromString(trace_str));
