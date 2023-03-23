@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4e82d5a6_56b0c122",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-03-23T10:48:48Z",
+      "side": 1,
+      "message": "No, I don\u0027t why it was broken exactly. Yes, I\u0027d imagine that it was related to incorrect nesting.",
+      "parentUuid": "dd629944_b3ca4dd7",
+      "revId": "bc20b9a7bd572dafeb415e589bf55216e2c82c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d803807b_c7f5386a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "(I\u0027m excluding an alternative where we artificially truncate the atrace timestamps to microsecond resolution, because we\u0027d then run into \"stable sort\" problems -- atrace events and track events with the same microsecond timestamp may nest incorrectly.)",
       "parentUuid": "b3af98ae_131f93e1",
+      "revId": "bc20b9a7bd572dafeb415e589bf55216e2c82c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca48108d_3537d9da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-03-23T10:48:48Z",
+      "side": 1,
+      "message": "For 1 and 2 - I\u0027ve checked the UI and SQL metrics from android/ directory on a trace with track events + atrace events.\n\nBoth look OK:\n- No diff between the old and the new trace for the metrics\n- Two separate tracks in the UI with the same thread name, and nothing looks broken visually",
+      "parentUuid": "7748218f_cc055bac",
       "revId": "bc20b9a7bd572dafeb415e589bf55216e2c82c23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
