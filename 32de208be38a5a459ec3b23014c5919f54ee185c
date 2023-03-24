@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a4623c5_85f1d97d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-24T18:34:23Z",
+      "side": 1,
+      "message": "Daniele, PTANL to tests. I moved to cmdline tests as you suggested",
+      "revId": "32de208be38a5a459ec3b23014c5919f54ee185c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
