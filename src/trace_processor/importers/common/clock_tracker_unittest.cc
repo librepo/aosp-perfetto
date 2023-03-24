@@ -31,9 +31,11 @@ namespace trace_processor {
 
 class ClockTrackerTest : public ::testing::Test {
  public:
+  ClockTrackerTest() { context_.storage.reset(new TraceStorage()); }
   // using ClockId = uint64_t;
-  TraceStorage storage_;
-  ClockTracker ct_{&storage_};
+  TraceProcessorContext context_;
+
+  ClockTracker ct_{&context_};
   base::StatusOr<int64_t> Convert(ClockTracker::ClockId src_clock_id,
                                   int64_t src_timestamp,
                                   ClockTracker::ClockId target_clock_id) {

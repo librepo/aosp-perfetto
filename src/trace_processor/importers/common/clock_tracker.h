@@ -118,7 +118,7 @@ class ClockTracker {
  public:
   using ClockId = uint64_t;
 
-  explicit ClockTracker(TraceStorage*);
+  explicit ClockTracker(TraceProcessorContext*);
   virtual ~ClockTracker();
 
   // Clock description.
@@ -328,7 +328,7 @@ class ClockTracker {
     return &it->second;
   }
 
-  TraceStorage* const storage_;
+  TraceProcessorContext* const context_;
   ClockId trace_time_clock_id_ = 0;
   std::map<ClockId, ClockDomain> clocks_;
   std::set<ClockGraphEdge> graph_;
