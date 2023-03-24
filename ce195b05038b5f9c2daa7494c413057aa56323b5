@@ -63,6 +63,30 @@
       },
       "revId": "ce195b05038b5f9c2daa7494c413057aa56323b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "424f77d7_d63b3b7f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-24T13:26:21Z",
+      "side": 1,
+      "message": "Also sent out aosp/2507520 for atoms.proto change",
+      "parentUuid": "b5d146fc_fe3d6bb3",
+      "range": {
+        "startLine": 631,
+        "startChar": 28,
+        "endLine": 631,
+        "endChar": 69
+      },
+      "revId": "ce195b05038b5f9c2daa7494c413057aa56323b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
