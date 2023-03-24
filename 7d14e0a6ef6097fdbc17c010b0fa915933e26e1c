@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d092f62_cea33db5",
+        "filename": "src/trace_processor/storage/trace_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-24T13:17:39Z",
+      "side": 1,
+      "message": "Please store this as an int64 in the metadata table instead.",
+      "range": {
+        "startLine": 837,
+        "startChar": 75,
+        "endLine": 839,
+        "endChar": 0
+      },
+      "revId": "7d14e0a6ef6097fdbc17c010b0fa915933e26e1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
