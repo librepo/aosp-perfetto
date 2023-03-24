@@ -72,6 +72,9 @@ class PerfettoCmd : public Consumer {
 
   void SignalCtrlC() { ctrl_c_evt_.Notify(); }
 
+  // Exposed for testing.
+  static std::string GetBugreportTracePath();
+
  private:
   bool OpenOutputFile();
   void SetupCtrlCSignalHandler();
