@@ -245,9 +245,12 @@ export class TrackGroupPanel extends Panel<Attrs> {
           size.height,
           `#344596`);
     }
-    if (globals.state.currentSelection !== null) {
-      if (globals.state.currentSelection.kind === 'NOTE') {
-        const note = globals.state.notes[globals.state.currentSelection.id];
+
+    // Draw lines for all notes
+    const notes = globals.state.notes;
+    for (const key in notes) {
+      if (Object.prototype.hasOwnProperty.call(notes, key)) {
+        const note = globals.state.notes[key];
         if (note.noteType === 'DEFAULT') {
           drawVerticalLineAtTime(
               ctx,
@@ -257,6 +260,9 @@ export class TrackGroupPanel extends Panel<Attrs> {
               note.color);
         }
       }
+    }
+
+    if (globals.state.currentSelection !== null) {
       if (globals.state.currentSelection.kind === 'SLICE' &&
           globals.sliceDetails.wakeupTs !== undefined) {
         drawVerticalLineAtTime(
