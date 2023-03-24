@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "565a769c_8a1e2c34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-24T18:18:48Z",
+      "side": 1,
+      "message": "Nit: could you update the commit message, please?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 9
+      },
+      "revId": "0946f4d03a4aafab251ba020bea9218b5a0b6de4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc69fff_02776a46",
+        "filename": "include/perfetto/ext/base/threading/spawn.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-24T18:18:48Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 50,
+        "startChar": 23,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "0946f4d03a4aafab251ba020bea9218b5a0b6de4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4de1ea28_a9b8420d",
+        "filename": "include/perfetto/ext/base/threading/spawn.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-24T18:18:48Z",
+      "side": 1,
+      "message": "different",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "0946f4d03a4aafab251ba020bea9218b5a0b6de4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd38e98b_482badf8",
+        "filename": "include/perfetto/ext/base/threading/spawn.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-24T18:18:48Z",
+      "side": 1,
+      "message": "The C++ style guidelines says that composition is more appropriate than inheritance, and in this case I think I agree. We\u0027re not exposing any of the methods of SpawnHandle, so I would just make SpawnHandle a private member.\n\nOtherwise, if we have to use inheritance (because you\u0027re planning to store ResultSpawnHandle\u003cT\u003e in unique_ptr\u003cSpawnHandle\u003e), we should make the destructor virtual, but that has a non-zero cost.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 44
+      },
+      "revId": "0946f4d03a4aafab251ba020bea9218b5a0b6de4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc46277b_25e4c9b8",
+        "filename": "src/base/threading/spawn.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-24T18:18:48Z",
+      "side": 1,
+      "message": "Nit: update?",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "0946f4d03a4aafab251ba020bea9218b5a0b6de4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
