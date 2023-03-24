@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dffbfe55_08104467",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-03-24T23:49:55Z",
+      "side": 1,
+      "message": "Forgot to regen Android.bp, sorry!",
+      "revId": "e4c36bd2a4729465ee6df2c6d3a042f67454c47a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
