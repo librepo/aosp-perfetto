@@ -24,6 +24,7 @@
 #include "perfetto/base/task_runner.h"
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/crash_keys.h"
+#include "perfetto/ext/base/unix_socket.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/ipc/service.h"
 #include "perfetto/ext/ipc/service_descriptor.h"
@@ -94,6 +95,7 @@ HostImpl::HostImpl(base::ScopedSocketHandle socket_fd,
                    base::TaskRunner* task_runner)
     : task_runner_(task_runner), weak_ptr_factory_(this) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  // TODO This doesn't support vsock.
   sock_ = base::UnixSocket::Listen(std::move(socket_fd), this, task_runner_,
                                    kHostSockFamily, base::SockType::kStream);
 }
@@ -101,8 +103,12 @@ HostImpl::HostImpl(base::ScopedSocketHandle socket_fd,
 HostImpl::HostImpl(const char* socket_name, base::TaskRunner* task_runner)
     : task_runner_(task_runner), weak_ptr_factory_(this) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  // Check if we can infer socket family from socket name first. This is
+  // supported for vsock now.
+  auto sock_family = base::UnixSocket::GetSocketFamily(socket_name);
   sock_ = base::UnixSocket::Listen(socket_name, this, task_runner_,
-                                   kHostSockFamily, base::SockType::kStream);
+                                   sock_family ? *sock_family : kHostSockFamily,
+                                   base::SockType::kStream);
   if (!sock_) {
     PERFETTO_PLOG("Failed to create %s", socket_name);
   }
@@ -273,8 +279,9 @@ void HostImpl::OnInvokeMethod(ClientConnection* client,
 
   auto peer_uid = GetPosixPeerUid(client->sock.get());
   auto scoped_key = g_crash_key_uid.SetScoped(static_cast<int64_t>(peer_uid));
-  service->client_info_ =
-      ClientInfo(client->id, peer_uid, GetLinuxPeerPid(client->sock.get()));
+  auto cid = client->sock->peer_cid_linux();
+  service->client_info_ = ClientInfo(client->id, peer_uid,
+                                     GetLinuxPeerPid(client->sock.get()), cid);
   service->received_fd_ = &client->received_fd;
   method.invoker(service, *decoded_req_args, std::move(deferred_reply));
   service->received_fd_ = nullptr;
@@ -343,7 +350,7 @@ void HostImpl::OnDisconnect(base::UnixSocket* sock) {
   ClientID client_id = it->second->id;
 
   ClientInfo client_info(client_id, GetPosixPeerUid(sock),
-                         GetLinuxPeerPid(sock));
+                         GetLinuxPeerPid(sock), sock->peer_cid_linux());
   clients_by_socket_.erase(it);
   PERFETTO_DCHECK(clients_.count(client_id));
   clients_.erase(client_id);

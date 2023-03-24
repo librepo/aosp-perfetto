@@ -24,6 +24,7 @@
 #include <string.h>
 
 #include <cinttypes>
+#include <limits>
 #include <regex>
 #include <unordered_set>
 
@@ -79,12 +80,14 @@
 #include "src/tracing/core/packet_stream_validator.h"
 #include "src/tracing/core/shared_memory_arbiter_impl.h"
 #include "src/tracing/core/trace_buffer.h"
+#include "src/tracing/ipc/kvm/kvm_utils.h"
 
 #include "protos/perfetto/common/builtin_clock.gen.h"
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
 #include "protos/perfetto/common/trace_stats.pbzero.h"
 #include "protos/perfetto/config/trace_config.pbzero.h"
 #include "protos/perfetto/trace/clock_snapshot.pbzero.h"
+#include "protos/perfetto/trace/clock_sync.pbzero.h"
 #include "protos/perfetto/trace/perfetto/tracing_service_event.pbzero.h"
 #include "protos/perfetto/trace/system_info.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
@@ -359,6 +362,7 @@ std::unique_ptr<TracingService::ProducerEndpoint>
 TracingServiceImpl::ConnectProducer(Producer* producer,
                                     uid_t uid,
                                     pid_t pid,
+                                    base::Optional<uint32_t> cid,
                                     const std::string& producer_name,
                                     size_t shared_memory_size_hint_bytes,
                                     bool in_process,
@@ -394,8 +398,8 @@ TracingServiceImpl::ConnectProducer(Producer* producer,
   }
 
   std::unique_ptr<ProducerEndpointImpl> endpoint(new ProducerEndpointImpl(
-      id, uid, pid, this, task_runner_, producer, producer_name, sdk_version,
-      in_process, smb_scraping_enabled));
+      id, uid, pid, cid, this, task_runner_, producer, producer_name,
+      sdk_version, in_process, smb_scraping_enabled));
   auto it_and_inserted = producers_.emplace(id, endpoint.get());
   PERFETTO_DCHECK(it_and_inserted.second);
   endpoint->shmem_size_hint_bytes_ = shared_memory_size_hint_bytes;
@@ -1237,6 +1241,10 @@ base::Status TracingServiceImpl::StartTracing(TracingSessionID tsid) {
     StartDataSourceInstance(producer, tracing_session, &data_source);
   }
 
+  // FIXME: hack! reset cached tsc offset mappings so the service can reread and
+  // emit the packet.
+  KvmDebugDir::GetInstance().Clear();
+
   MaybeNotifyAllDataSourcesStarted(tracing_session);
   return base::OkStatus();
 }
@@ -1936,9 +1944,9 @@ void TracingServiceImpl::ScrapeSharedMemoryBuffers(
           chunk.header()->chunk_id.load(std::memory_order_relaxed);
 
       CopyProducerPageIntoLogBuffer(
-          producer->id_, producer->uid_, producer->pid_, writer_id, chunk_id,
-          *target_buffer_id, packet_count, flags, chunk_complete,
-          chunk.payload_begin(), chunk.payload_size());
+          producer->id_, producer->uid_, producer->pid_, producer->cid_,
+          writer_id, chunk_id, *target_buffer_id, packet_count, flags,
+          chunk_complete, chunk.payload_begin(), chunk.payload_size());
     }
   }
 }
@@ -2294,6 +2302,39 @@ std::vector<TracePacket> TracingServiceImpl::ReadBuffers(
         // Not supported on all platforms.
         trusted_packet->set_trusted_pid(
             static_cast<int32_t>(sequence_properties.producer_pid_trusted));
+      }
+      if (sequence_properties.producer_cid_trusted) {
+        auto cid = *sequence_properties.producer_cid_trusted;
+        trusted_packet->set_machine_id(cid);
+        // TODO emit a new packet to associate the cid with tsc-offset.
+        // Together with a packet from the producer that contains tsc-khz,
+        // the trace processor can infer the guest time offset for all trace
+        // packets with the same cid.
+        auto& kvm_debug_dir = KvmDebugDir::GetInstance();
+        if (!kvm_debug_dir.has_tsc_offset_for_context(cid)) {
+          auto tsc_offset = kvm_debug_dir.GetTscOffset(cid);
+          if (tsc_offset.ok()) {
+            protozero::HeapBuffered<protos::pbzero::TracePacket>
+                tsc_offset_packet;
+            tsc_offset_packet->set_machine_id(cid);
+            auto* clock_sync = tsc_offset_packet->set_clock_sync();
+            clock_sync->set_tsc_offset(tsc_offset.value());
+            tsc_offset_packet->Finalize();
+
+            auto buf = tsc_offset_packet.SerializeAsArray();
+            Slice tsc_slice = Slice::Allocate(buf.size());
+            memcpy(tsc_slice.own_data(), buf.data(), buf.size());
+            perfetto::TracePacket tsc_packet;
+            tsc_packet.AddSlice(std::move(tsc_slice));
+
+            packets.emplace_back(std::move(tsc_packet));
+
+          } else {
+            PERFETTO_LOG(
+                "Failed to get TSC offset for guest cid %u. Nested error: %s",
+                cid, tsc_offset.status().c_message());
+          }
+        }
       }
       if (previous_packet_dropped)
         trusted_packet->set_previous_packet_dropped(previous_packet_dropped);
@@ -2826,6 +2867,7 @@ void TracingServiceImpl::CopyProducerPageIntoLogBuffer(
     ProducerID producer_id_trusted,
     uid_t producer_uid_trusted,
     pid_t producer_pid_trusted,
+    base::Optional<uint32_t> producer_cid_trusted,
     WriterID writer_id,
     ChunkID chunk_id,
     BufferID buffer_id,
@@ -2881,9 +2923,9 @@ void TracingServiceImpl::CopyProducerPageIntoLogBuffer(
   }
 
   buf->CopyChunkUntrusted(producer_id_trusted, producer_uid_trusted,
-                          producer_pid_trusted, writer_id, chunk_id,
-                          num_fragments, chunk_flags, chunk_complete, src,
-                          size);
+                          producer_pid_trusted, producer_cid_trusted, writer_id,
+                          chunk_id, num_fragments, chunk_flags, chunk_complete,
+                          src, size);
 }
 
 void TracingServiceImpl::ApplyChunkPatches(
@@ -3141,6 +3183,10 @@ bool TracingServiceImpl::SnapshotClocks(
        protos::pbzero::BUILTIN_CLOCK_MONOTONIC_RAW,
        {0, 0}},
   };
+  // Snapshot TSC before BLOCK_BOOTTIME to make them as close as possible.
+#if defined(__x86_64__)
+  auto tsc_value = __rdtsc();
+#endif
   // First snapshot all the clocks as atomically as we can.
   for (auto& clock : clocks) {
     if (clock_gettime(clock.id, &clock.ts) == -1)
@@ -3161,7 +3207,11 @@ bool TracingServiceImpl::SnapshotClocks(
   new_snapshot_data.push_back(
       std::make_pair(protos::pbzero::BUILTIN_CLOCK_MONOTONIC, wall_time_ns));
 #endif
-
+#if defined(__x86_64__)
+  // X86-specific but OS-independent TSC clocksource
+  new_snapshot_data.push_back(
+      std::make_pair(protos::pbzero::BUILTIN_CLOCK_TSC, tsc_value));
+#endif
   // If we're about to update a session's latest clock snapshot that hasn't been
   // emitted into the trace yet, check whether the clocks have drifted enough to
   // warrant overriding the current snapshot values. The older snapshot would be
@@ -3903,6 +3953,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::QueryServiceState(
     producer->set_sdk_version(kv.second->sdk_version_);
     producer->set_uid(static_cast<int32_t>(kv.second->uid()));
     producer->set_pid(static_cast<int32_t>(kv.second->pid()));
+    // TODO should we expose cid?
   }
 
   for (const auto& kv : service_->data_sources_) {
@@ -4002,6 +4053,7 @@ TracingServiceImpl::ProducerEndpointImpl::ProducerEndpointImpl(
     ProducerID id,
     uid_t uid,
     pid_t pid,
+    base::Optional<uint32_t> cid,
     TracingServiceImpl* service,
     base::TaskRunner* task_runner,
     Producer* producer,
@@ -4012,6 +4064,7 @@ TracingServiceImpl::ProducerEndpointImpl::ProducerEndpointImpl(
     : id_(id),
       uid_(uid),
       pid_(pid),
+      cid_(cid),
       service_(service),
       task_runner_(task_runner),
       producer_(producer),
@@ -4085,8 +4138,17 @@ void TracingServiceImpl::ProducerEndpointImpl::CommitData(
     if (page_idx >= shmem_abi_.num_pages())
       continue;  // A buggy or malicious producer.
 
-    SharedMemoryABI::Chunk chunk =
-        shmem_abi_.TryAcquireChunkForReading(page_idx, entry.chunk());
+    SharedMemoryABI::Chunk chunk;
+    if (entry.has_data()) {
+      // Chunk data is passed over the wire.
+      std::string& data = const_cast<std::string&>(entry.data());
+      PERFETTO_CHECK(data.size() <= std::numeric_limits<uint16_t>::max());
+      chunk = shmem_abi_.GetChunkFromSerializedData(
+          reinterpret_cast<uint8_t*>(data.data()),
+          static_cast<uint16_t>(entry.data().size()),
+          static_cast<uint8_t>(entry.chunk()));
+    } else
+      chunk = shmem_abi_.TryAcquireChunkForReading(page_idx, entry.chunk());
     if (!chunk.is_valid()) {
       PERFETTO_DLOG("Asked to move chunk %d:%d, but it's not complete",
                     entry.page(), entry.chunk());
@@ -4106,13 +4168,26 @@ void TracingServiceImpl::ProducerEndpointImpl::CommitData(
     uint16_t num_fragments = packets.count;
     uint8_t chunk_flags = packets.flags;
 
+    // if (entry.has_data()) {
+    //   PERFETTO_LOG("Received chunk size=%lu over the wire",
+    //   entry.data().size());
+    //   // Producer sends chunk data over the wire (slow path).
+    //   service_->CopyProducerPageIntoLogBuffer(
+    //       id_, uid_, pid_, writer_id, chunk_id, buffer_id, num_fragments,
+    //       chunk_flags,
+    //       /*chunk_complete=*/true,
+    //       reinterpret_cast<const uint8_t*>(entry.data().data()),
+    //       entry.data().size());
+    // } else
     service_->CopyProducerPageIntoLogBuffer(
-        id_, uid_, pid_, writer_id, chunk_id, buffer_id, num_fragments,
+        id_, uid_, pid_, cid_, writer_id, chunk_id, buffer_id, num_fragments,
         chunk_flags,
         /*chunk_complete=*/true, chunk.payload_begin(), chunk.payload_size());
 
     // This one has release-store semantics.
-    shmem_abi_.ReleaseChunkAsFree(std::move(chunk));
+    if (!entry.has_data())  // Don't release the chunk if chunk data is passed
+                            // over the wire.
+      shmem_abi_.ReleaseChunkAsFree(std::move(chunk));
   }  // for(chunks_to_move)
 
   service_->ApplyChunkPatches(id_, req_untrusted.chunks_to_patch());

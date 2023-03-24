@@ -324,7 +324,9 @@ enum BuiltinClock {
 
   // An internal CL (ag/16521245) has taken this for BUILTIN_CLOCK_TSC.
   // That might get upstreamed later on. Avoid diverging on this ID in future.
-  reserved 9;
+  // Just take this since the intenal CL is using this. TODO upstream the
+  // internal CL.
+  BUILTIN_CLOCK_TSC = 9;
 }
 
 // End of protos/perfetto/common/builtin_clock.proto
@@ -4098,6 +4100,32 @@ message ClockSnapshot {
 }
 
 // End of protos/perfetto/trace/clock_snapshot.proto
+
+// Begin of protos/perfetto/trace/clock_sync.proto
+
+// A message for synchronizing clocks between host and the guest.
+message ClockSync {
+  // For hosts that has a constant offset, write the offset between the host and
+  // the guest.
+  // Guest timestamp can be converted to the host by:
+  //   host timestamp = guest timestamp - clock offset (in ns).
+  //   clock offset in ns can be calculated by tsc_offset / tsc_khz * 1000000.
+  // Emitted from the guest.
+  optional uint32 tsc_khz = 1;
+  // Guest tsc counter value.
+  optional uint64 tsc_counter = 3;
+
+  // Emitted by the tracing service by reading
+  // /sys/kernel/debug/kvm/[pid]/vcpu*/tsc-offset. Is typically negative as
+  // guest is started after the host.
+  // Note that we don't care about TSC scaling since the offset is applied
+  // *after* multiplication after scaling. That is, for calculating the offset
+  // in ns, we only need the tsc frequency in the guest and the tsc offset from
+  // the host.
+  optional int64 tsc_offset = 2;
+}
+
+// End of protos/perfetto/trace/clock_sync.proto
 
 // Begin of protos/perfetto/common/descriptor.proto
 
@@ -11884,7 +11912,7 @@ message UiState {
 // See the [Buffers and Dataflow](/docs/concepts/buffers.md) doc for details.
 //
 // Next reserved id: 14 (up to 15).
-// Next id: 93.
+// Next id: 95.
 message TracePacket {
   // The timestamp of the TracePacket.
   // By default this timestamps refers to the trace clock (CLOCK_BOOTTIME on
@@ -12000,6 +12028,8 @@ message TracePacket {
     // comments for more details.
     TrackEventRangeOfInterest track_event_range_of_interest = 90;
 
+    ClockSync clock_sync = 94;
+
     // This field is only used for testing.
     // In previous versions of this proto this field had the id 268435455
     // This caused many problems:
@@ -12103,6 +12133,9 @@ message TracePacket {
   // being present for a particular sequence does not necessarily imply data
   // loss.
   optional bool first_packet_on_sequence = 87;
+
+  // Emitted for trace packets from a remote host (e.g. VM guest).
+  optional uint32 machine_id = 93;
 }
 
 // End of protos/perfetto/trace/trace_packet.proto
