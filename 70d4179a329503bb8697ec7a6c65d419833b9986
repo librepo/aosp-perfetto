@@ -115,6 +115,30 @@
       },
       "revId": "70d4179a329503bb8697ec7a6c65d419833b9986",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c30bb087_4af2d5e0",
+        "filename": "src/trace_processor/metrics/sql/webview/webview_jank_approximation.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1562839
+      },
+      "writtenOn": "2023-03-24T00:14:10Z",
+      "side": 1,
+      "message": "I agree with Eric, it would be good to split this into a separate table with (jank_id, ts, dur) that way we will be able on the perfetto UI to visualize them on a debug track.",
+      "parentUuid": "d3915c8b_4533cb4b",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "70d4179a329503bb8697ec7a6c65d419833b9986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
