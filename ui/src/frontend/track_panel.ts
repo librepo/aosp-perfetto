@@ -399,9 +399,11 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
           size.height,
           `#344596`);
     }
-    if (globals.state.currentSelection !== null) {
-      if (globals.state.currentSelection.kind === 'NOTE') {
-        const note = globals.state.notes[globals.state.currentSelection.id];
+
+    const notes = globals.state.notes;
+    for (const key in notes) {
+      if (Object.prototype.hasOwnProperty.call(notes, key)) {
+        const note = globals.state.notes[key];
         if (note.noteType === 'DEFAULT') {
           drawVerticalLineAtTime(
               ctx,
@@ -411,7 +413,9 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
               note.color);
         }
       }
+    }
 
+    if (globals.state.currentSelection !== null) {
       if (globals.state.currentSelection.kind === 'SLICE' &&
           globals.sliceDetails.wakeupTs !== undefined) {
         drawVerticalLineAtTime(
