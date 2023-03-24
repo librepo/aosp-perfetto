@@ -399,7 +399,7 @@ util::Status ProtoTraceReader::ParseClockSnapshot(ConstBytes blob,
 }
 
 base::Optional<StringId> ProtoTraceReader::GetBuiltinClockNameOrNull(
-    uint64_t clock_id) {
+    int64_t clock_id) {
   switch (clock_id) {
     case protos::pbzero::ClockSnapshot::Clock::REALTIME:
       return context_->storage->InternString("REALTIME");
