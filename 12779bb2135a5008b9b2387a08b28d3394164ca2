@@ -22,6 +22,30 @@
       },
       "revId": "12779bb2135a5008b9b2387a08b28d3394164ca2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f1b35a_e82938c1",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-24T13:23:01Z",
+      "side": 1,
+      "message": "At this point it\u0027s too late. Too many people depend on this alias so this can never be removed.",
+      "parentUuid": "fb08eb10_6a2c0e13",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 39
+      },
+      "revId": "12779bb2135a5008b9b2387a08b28d3394164ca2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
