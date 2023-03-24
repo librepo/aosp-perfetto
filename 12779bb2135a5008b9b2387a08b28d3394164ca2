@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb08eb10_6a2c0e13",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-24T08:25:49Z",
+      "side": 1,
+      "message": "Can you add a comment with explanation why this table exists? Might be useful in the future when somebody will want to deprecate it again",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 39
+      },
+      "revId": "12779bb2135a5008b9b2387a08b28d3394164ca2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
