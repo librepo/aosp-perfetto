@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597f4d76_3fdce37c",
+        "filename": "src/trace_processor/stdlib/common/thread_states.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-24T00:00:06Z",
+      "side": 1,
+      "message": "We should definitely not do this. We should handle this at the trace processor level: sched and thread state are too expensive to deal with at the stdlib level.",
+      "range": {
+        "startLine": 43,
+        "startChar": 50,
+        "endLine": 45,
+        "endChar": 67
+      },
+      "revId": "5afc34b733f04c61e3b1138f04a7d20d673f33a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
