@@ -22,6 +22,30 @@
       },
       "revId": "5afc34b733f04c61e3b1138f04a7d20d673f33a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d7ecab7_aa2a6e43",
+        "filename": "src/trace_processor/stdlib/common/thread_states.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-03-24T00:52:52Z",
+      "side": 1,
+      "message": "Ack. Thanks for responding early and saving my time with tests",
+      "parentUuid": "597f4d76_3fdce37c",
+      "range": {
+        "startLine": 43,
+        "startChar": 50,
+        "endLine": 45,
+        "endChar": 67
+      },
+      "revId": "5afc34b733f04c61e3b1138f04a7d20d673f33a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
