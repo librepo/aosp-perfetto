@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e45954_407a19ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-24T10:06:20Z",
+      "side": 1,
+      "message": "You should create a table if the result is big and is used as a source table. View is only going to be materialized as needed, so should be used for example if needed for a new function that might never be called. In here, every used who queries the macro needs this data, so I would keep it a table.",
+      "parentUuid": "c7c29e7a_fceb492c",
+      "revId": "f46fa03fcef4a5a55f4e8c3445767c4dd754b577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8709a847_3d7f594d",
