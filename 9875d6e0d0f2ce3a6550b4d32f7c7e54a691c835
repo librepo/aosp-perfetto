@@ -22,6 +22,30 @@
       },
       "revId": "9875d6e0d0f2ce3a6550b4d32f7c7e54a691c835",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2086503c_53341cd7",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-03-24T09:31:00Z",
+      "side": 1,
+      "message": "Good catch, but yeah, the behavior is the same, and it\u0027s not clear which of two options is less confusing. So I think I\u0027ll keep it the way it is.",
+      "parentUuid": "820d2ff1_20fc65a5",
+      "range": {
+        "startLine": 480,
+        "startChar": 32,
+        "endLine": 480,
+        "endChar": 75
+      },
+      "revId": "9875d6e0d0f2ce3a6550b4d32f7c7e54a691c835",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
