@@ -38,7 +38,9 @@ using Clock = protos::pbzero::ClockSnapshot::Clock;
 
 ClockTracker::ClockTracker(TraceStorage* storage)
     : storage_(storage),
-      trace_time_clock_id_(protos::pbzero::BUILTIN_CLOCK_BOOTTIME) {}
+      trace_time_clock_id_(protos::pbzero::BUILTIN_CLOCK_BOOTTIME) {
+  storage_->trace_time_clock_id_setter(trace_time_clock_id_);
+}
 
 ClockTracker::~ClockTracker() = default;
 

@@ -189,6 +189,7 @@ class ClockTracker {
       return;
     }
     trace_time_clock_id_ = clock_id;
+    storage_->trace_time_clock_id_setter(trace_time_clock_id_);
   }
 
   void set_cache_lookups_disabled_for_testing(bool v) {

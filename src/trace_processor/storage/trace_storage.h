@@ -506,6 +506,10 @@ class TraceStorage {
   tables::ClockSnapshotTable* mutable_clock_snapshot_table() {
     return &clock_snapshot_table_;
   }
+  uint64_t trace_time_clock_id() const { return trace_time_clock_id_; }
+  void trace_time_clock_id_setter(uint64_t clock_id) {
+    trace_time_clock_id_ = clock_id;
+  }
 
   const tables::ArgTable& arg_table() const { return arg_table_; }
   tables::ArgTable* mutable_arg_table() { return &arg_table_; }
@@ -831,6 +835,7 @@ class TraceStorage {
 
   // Contains data from all the clock snapshots in the trace.
   tables::ClockSnapshotTable clock_snapshot_table_{&string_pool_, nullptr};
+  uint64_t trace_time_clock_id_;
 
   // Metadata for tracks.
   tables::TrackTable track_table_{&string_pool_};
