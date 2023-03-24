@@ -16,6 +16,29 @@
       "message": "PTAL thanks!",
       "revId": "977f7af8f09b641d3ecebbe9be725b499228523b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caac8b87_3d9aed6a",
+        "filename": "python/generators/trace_processor_table/util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-24T08:41:34Z",
+      "side": 1,
+      "message": "Why not \"is_id\"? Could you please add comments to `is_implicit_id` and `is_implicit_type`?",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 16
+      },
+      "revId": "977f7af8f09b641d3ecebbe9be725b499228523b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
