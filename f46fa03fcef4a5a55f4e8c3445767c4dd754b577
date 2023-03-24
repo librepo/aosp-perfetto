@@ -16,6 +16,23 @@
       "message": "Thank you Eric!",
       "revId": "f46fa03fcef4a5a55f4e8c3445767c4dd754b577",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8709a847_3d7f594d",
+        "filename": "src/trace_processor/metrics/sql/webview/webview_jank_approximation.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1562839
+      },
+      "writtenOn": "2023-03-24T00:24:21Z",
+      "side": 1,
+      "message": "Given it may be necessary for analysis to include other processes, would it be possible to make it conditioned creating the table only if the table does not already exist, if it exists, it skip the step. This way, running the script once will create the table, then you can live insert values into the table from the Perfetto UI/BTP to include new processes you want to analyze",
+      "revId": "f46fa03fcef4a5a55f4e8c3445767c4dd754b577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
