@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af94adbc_1c8d2a9e",
+        "filename": "include/perfetto/ext/base/threading/task_runner_poller.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-24T14:57:56Z",
+      "side": 1,
+      "message": "As discussed offline, can we update this? (and mention somewhere that is is for multiple threads, for a single thread, a simpler abstraction might be more efficient)?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "c0cdbd90eee3d152aeb367bc07ee0ec1bf2e1901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8358474d_f0ae93c7",
+        "filename": "include/perfetto/ext/base/threading/task_runner_poller.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-24T14:57:56Z",
+      "side": 1,
+      "message": "Why do we need this class at all? Why can\u0027t we just have a global method that constructs `SpawnHandle`s?",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "c0cdbd90eee3d152aeb367bc07ee0ec1bf2e1901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6fd31ff_5fdec9ed",
+        "filename": "include/perfetto/ext/base/threading/task_runner_poller.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-24T14:57:56Z",
+      "side": 1,
+      "message": "Just tracks?",
+      "range": {
+        "startLine": 72,
+        "startChar": 25,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "revId": "c0cdbd90eee3d152aeb367bc07ee0ec1bf2e1901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ababcb12_63ab4a2d",
+        "filename": "include/perfetto/ext/base/threading/task_runner_poller.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-24T14:57:56Z",
+      "side": 1,
+      "message": "const, I think",
+      "range": {
+        "startLine": 151,
+        "startChar": 19,
+        "endLine": 151,
+        "endChar": 20
+      },
+      "revId": "c0cdbd90eee3d152aeb367bc07ee0ec1bf2e1901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d372f0a9_bf0cf7ed",
+        "filename": "src/base/threading/task_runner_poller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-24T14:57:56Z",
+      "side": 1,
+      "message": "const?",
+      "range": {
+        "startLine": 100,
+        "startChar": 19,
+        "endLine": 100,
+        "endChar": 20
+      },
+      "revId": "c0cdbd90eee3d152aeb367bc07ee0ec1bf2e1901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f4222ff_e16f504d",
+        "filename": "src/base/threading/task_runner_poller_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-24T14:57:56Z",
+      "side": 1,
+      "message": "[Optional] To make the test more realistic, it might be nice to expect that the file descriptor is ready/notready at the beginning of these WillOnce calls (also for the stream test)",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 36
+      },
+      "revId": "c0cdbd90eee3d152aeb367bc07ee0ec1bf2e1901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4929f8c_176f153c",
+        "filename": "src/base/threading/task_runner_poller_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-24T14:57:56Z",
+      "side": 1,
+      "message": "[Optional] What do you think about adding a test that mocks TaskRunner and expects the call on TaskRunner?",
+      "revId": "c0cdbd90eee3d152aeb367bc07ee0ec1bf2e1901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
