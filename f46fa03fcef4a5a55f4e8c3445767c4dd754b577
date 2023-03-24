@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c29e7a_fceb492c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-24T10:01:30Z",
+      "side": 1,
+      "message": "Looks good!\nQuestion to the TP experts, are there any rules or is there any recommendation as when to create views vs creating tables?",
+      "revId": "f46fa03fcef4a5a55f4e8c3445767c4dd754b577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8709a847_3d7f594d",
@@ -31,6 +48,116 @@
       "writtenOn": "2023-03-24T00:24:21Z",
       "side": 1,
       "message": "Given it may be necessary for analysis to include other processes, would it be possible to make it conditioned creating the table only if the table does not already exist, if it exists, it skip the step. This way, running the script once will create the table, then you can live insert values into the table from the Perfetto UI/BTP to include new processes you want to analyze",
+      "revId": "f46fa03fcef4a5a55f4e8c3445767c4dd754b577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20577c8d_f0360d13",
+        "filename": "src/trace_processor/metrics/sql/webview/webview_jank_approximation.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-24T10:01:30Z",
+      "side": 1,
+      "message": "I wonder if it would make sense to have a view on the process table instead.\n\nCREATE VIEW webview_process AS\n  SELECT *\n  FROM process\n  WHERE name IN (....)\n  \nActually there already is chrome_processes.sql that does something similar and it seems to me that you should be able to use that view here",
+      "parentUuid": "8709a847_3d7f594d",
+      "revId": "f46fa03fcef4a5a55f4e8c3445767c4dd754b577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b065d60f_dfb58d7d",
+        "filename": "src/trace_processor/metrics/sql/webview/webview_jank_approximation.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-24T10:01:30Z",
+      "side": 1,
+      "message": "Nit: USING(upid)",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 52
+      },
+      "revId": "f46fa03fcef4a5a55f4e8c3445767c4dd754b577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b6be4b8_5ee8b691",
+        "filename": "src/trace_processor/metrics/sql/webview/webview_jank_approximation.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-24T10:01:30Z",
+      "side": 1,
+      "message": "Nit: jank_type NOT IN (\u0027None\u0027, \u0027Buffer Stuffing\u0027)",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "f46fa03fcef4a5a55f4e8c3445767c4dd754b577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27cdc40a_3762f384",
+        "filename": "src/trace_processor/metrics/sql/webview/webview_jank_approximation.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-24T10:01:30Z",
+      "side": 1,
+      "message": "Nit: scheduler slices",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "f46fa03fcef4a5a55f4e8c3445767c4dd754b577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d53dea7_107c52f4",
+        "filename": "src/trace_processor/metrics/sql/webview/webview_jank_approximation.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-03-24T10:01:30Z",
+      "side": 1,
+      "message": "Nit: USING (upid)",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 33
+      },
       "revId": "f46fa03fcef4a5a55f4e8c3445767c4dd754b577",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
