@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "5496b87c613c25d169f49ee298f39ff39d9f8bf2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46151724_699fb60b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-27T14:54:09Z",
+      "side": 1,
+      "message": "Farewell, Raleway!",
+      "revId": "5496b87c613c25d169f49ee298f39ff39d9f8bf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
