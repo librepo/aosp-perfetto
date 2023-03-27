@@ -16,6 +16,7 @@
 
 import * as m from 'mithril';
 
+import {SortDirection} from '../base/comparison_utils';
 import {sqliteString} from '../base/string_utils';
 import {Actions} from '../common/actions';
 import {DropDirection} from '../common/dragndrop_logic';
@@ -25,7 +26,6 @@ import {
   Area,
   PivotTableAreaState,
   PivotTableResult,
-  SortDirection,
 } from '../common/state';
 import {fromNs, timeToCode} from '../common/time';
 

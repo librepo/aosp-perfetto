@@ -25,6 +25,7 @@ import {PopupMenuButton, PopupMenuItem} from './popup_menu';
 import {runQueryInNewTab} from './query_result_tab';
 import {verticalScrollToTrack} from './scroll_helper';
 import {SlicePanel} from './slice_panel';
+import {SliceFavoriteButton} from './tables/favorite_slice_button';
 
 interface ContextMenuItem {
   name: string;
@@ -251,7 +252,11 @@ export class ChromeSliceDetailsPanel extends SlicePanel {
       }
       return m(
           '.details-panel',
-          m('.details-panel-heading', m('h2', `Slice Details`)),
+          m('.details-panel-heading',
+            sliceInfo.id === undefined ?
+                null :
+                m(SliceFavoriteButton, {id: sliceInfo.id}),
+            m('h2', `Slice Details`)),
           m('.details-table-multicolumn', [
             this.renderTable(defaultBuilder, '.half-width-panel'),
             this.renderRhs(sliceInfo),

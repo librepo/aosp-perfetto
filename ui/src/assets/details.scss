@@ -289,6 +289,13 @@
       height: 300px;
     }
   }
+
+  button.favorite {
+    background: transparent;
+    padding: 0;
+    margin: 0 0.5rem;
+    color: #262f3c;
+  }
 }
 
 .details-table-multicolumn {

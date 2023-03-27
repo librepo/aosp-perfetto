@@ -205,6 +205,10 @@ $table-border-color: rgba(60, 76, 92, 0.4);
 
 $bottom-tab-padding: 10px;
 
+.favorite-slices {
+  padding: $bottom-tab-padding;
+}
+
 @mixin table-component {
   @include bottom-panel-font;
   @include table-font-size;
