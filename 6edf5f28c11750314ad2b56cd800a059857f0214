@@ -22,6 +22,30 @@
       },
       "revId": "6edf5f28c11750314ad2b56cd800a059857f0214",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daff8cf7_9bb30238",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-27T16:41:13Z",
+      "side": 1,
+      "message": "Yes and yes. I expect to have only one ConcreteEventSet class. In terms of EventSet impls there will a handful, see http://go/perfetto-ui-eventset-code.",
+      "parentUuid": "c15f226b_e8650fdc",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 26
+      },
+      "revId": "6edf5f28c11750314ad2b56cd800a059857f0214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
