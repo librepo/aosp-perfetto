@@ -17,9 +17,11 @@ import * as m from 'mithril';
 import {EngineProxy} from '../../common/engine';
 import {globals} from '../../frontend/globals';
 import {Button} from '../../frontend/widgets/button';
+import {MenuItem, PopupMenu2} from '../../frontend/widgets/menu';
 import {Select} from '../../frontend/widgets/select';
 import {TextInput} from '../../frontend/widgets/text_input';
 import {Tree, TreeNode} from '../../frontend/widgets/tree';
+
 import {addDebugTrack, SliceColumns} from './slice_track';
 
 export const ARG_PREFIX = 'arg_';
@@ -108,6 +110,7 @@ export class AddDebugTrackMenu implements
     type: 'thread'|'process',
     column: string,
   };
+  groupBy?: string[];
 
   constructor(vnode: m.Vnode<AddDebugTrackMenuAttrs>) {
     this.columns = [...vnode.attrs.columns];
@@ -129,43 +132,93 @@ export class AddDebugTrackMenu implements
     };
   }
 
-  private renderArrangeByConfig(): m.Children {
+  private renderArrangeByConfig(): m.Child {
+    if (this.groupBy !== undefined) {
+      return null;
+    }
     if (this.arrangeBy === undefined) {
-      return m(Button, {
-        icon: 'add',
-        onclick: () => {
-          this.arrangeBy = selectDefaultArrangeByConfig(this.columns);
-          globals.rafScheduler.scheduleFullRedraw();
-        },
+      return m(TreeNode, {
+        left: 'Arrange by',
+        right: m(Button, {
+          icon: 'add',
+          onclick: () => {
+            this.arrangeBy = selectDefaultArrangeByConfig(this.columns);
+            globals.rafScheduler.scheduleFullRedraw();
+          },
+        }),
       });
     }
     const arrangeBy = this.arrangeBy;
-    return [
-      renderSelect(
-          this.arrangeBy.type,
-          [
-            'thread',
-            'process',
-          ],
-          (value: string) => {
-            arrangeBy.type = value as 'thread' | 'process';
-            globals.rafScheduler.scheduleFullRedraw();
+    return m(TreeNode, {
+      left: 'Arrange by',
+      right: m(
+          'div',
+          {
+            style: {
+              'width': 'max-content',
+            },
+          },
+          renderSelect(
+              this.arrangeBy.type,
+              [
+                'thread',
+                'process',
+              ],
+              (value: string) => {
+                arrangeBy.type = value as 'thread' | 'process';
+                globals.rafScheduler.scheduleFullRedraw();
+              }),
+          renderSelect(
+              this.arrangeBy.column,
+              this.columns,
+              (value: string) => {
+                arrangeBy.column = value;
+                globals.rafScheduler.scheduleFullRedraw();
+              }),
+          m(Button, {
+            icon: 'close',
+            onclick: () => {
+              this.arrangeBy = undefined;
+              globals.rafScheduler.scheduleFullRedraw();
+            },
           }),
-      renderSelect(
-          this.arrangeBy.column,
-          this.columns,
-          (value: string) => {
-            arrangeBy.column = value;
-            globals.rafScheduler.scheduleFullRedraw();
+          ),
+    });
+  }
+
+  private renderGroupByConfig(): m.Child {
+    if (this.arrangeBy !== undefined) return null;
+    const selectedColumns: string[] = this.groupBy ?? [];
+    const columnsToSelect: string[] =
+        this.columns.filter((column) => !selectedColumns.includes(column));
+    return m(TreeNode, {
+      left: 'Group by',
+      right: m(
+          'div',
+          {
+            style: {
+              'width': 'max-content',
+            },
+          },
+          ...selectedColumns.map((column) => m(Button, {
+                                   label: column,
+                                   icon: 'close',
+                                   onclick: () => {
+                                     this.groupBy = this.groupBy?.filter(
+                                         (c) => c !== column);
+                                     globals.rafScheduler.scheduleFullRedraw();
+                                   },
+                                 })),
+          m(PopupMenu2, {
+            trigger: m(Button, {
+              icon: 'add',
+            }),
+            ...columnsToSelect.map((column) => m(MenuItem, {
+                                     label: column,
+                                   })),
           }),
-      m(Button, {
-        icon: 'close',
-        onclick: () => {
-          this.arrangeBy = undefined;
-          globals.rafScheduler.scheduleFullRedraw();
-        },
-      }),
-    ];
+          ),
+    });
   }
 
   view(vnode: m.Vnode<AddDebugTrackMenuAttrs>) {
@@ -181,30 +234,26 @@ export class AddDebugTrackMenu implements
       });
     };
     return [
-      m(
-          Tree,
-          m(TreeNode, {
-            left: 'Name',
-            right: m(TextInput, {
-              onkeydown: (e: KeyboardEvent) => {
-                // Allow Esc to close popup.
-                if (e.key === 'Escape') return;
-                e.stopPropagation();
-              },
-              oninput: (e: KeyboardEvent) => {
-                if (!e.target) return;
-                this.name = (e.target as HTMLInputElement).value;
-              },
-            }),
+      m(Tree,
+        m(TreeNode, {
+          left: 'Name',
+          right: m(TextInput, {
+            onkeydown: (e: KeyboardEvent) => {
+              // Allow Esc to close popup.
+              if (e.key === 'Escape') return;
+              e.stopPropagation();
+            },
+            oninput: (e: KeyboardEvent) => {
+              if (!e.target) return;
+              this.name = (e.target as HTMLInputElement).value;
+            },
           }),
-          renderSelectImpl('ts'),
-          renderSelectImpl('dur'),
-          renderSelectImpl('name'),
-          m(TreeNode, {
-            left: 'Arrange by',
-            right: this.renderArrangeByConfig(),
-          }),
-          ),
+        }),
+        renderSelectImpl('ts'),
+        renderSelectImpl('dur'),
+        renderSelectImpl('name'),
+        this.renderArrangeByConfig(),
+        this.renderGroupByConfig()),
       m(Button, {
         label: 'Show',
         onclick: () => {
