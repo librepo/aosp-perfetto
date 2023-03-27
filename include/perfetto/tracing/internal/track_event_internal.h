@@ -104,6 +104,7 @@ struct TrackEventTlsState {
   bool filter_dynamic_event_names = false;
   uint64_t timestamp_unit_multiplier = 1;
   uint32_t default_clock;
+  bool disallow_merging_with_system_tracks = false;
 };
 
 struct TrackEventIncrementalState {
@@ -320,6 +321,8 @@ TrackEventTlsState::TrackEventTlsState(const TraceContext& trace_context) {
     if (config.has_timestamp_unit_multiplier()) {
       timestamp_unit_multiplier = config.timestamp_unit_multiplier();
     }
+    disallow_merging_with_system_tracks =
+        config.disallow_merging_with_system_tracks();
   }
   if (disable_incremental_timestamps) {
     if (timestamp_unit_multiplier == 1) {
