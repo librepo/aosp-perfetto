@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c15f226b_e8650fdc",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2023-03-27T16:38:13Z",
+      "side": 1,
+      "message": "Is it an interface instead of concrete implementation because this CL contains only the API? As in, do you expect this interface to have multiple implementations?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 26
+      },
+      "revId": "6edf5f28c11750314ad2b56cd800a059857f0214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
