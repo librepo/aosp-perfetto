@@ -392,6 +392,9 @@ void TrackEventInternal::ResetIncrementalState(
 
   incr_state->last_timestamp_ns = sequence_timestamp.value;
   auto default_track = ThreadTrack::Current();
+  if (tls_state.disallow_merging_with_system_tracks) {
+    default_track.disallow_merging_with_system_tracks = true;
+  }
   auto ts_unit_multiplier = tls_state.timestamp_unit_multiplier;
   auto thread_time_counter_track =
       CounterTrack("thread_time", default_track)

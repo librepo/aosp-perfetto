@@ -83,6 +83,8 @@ class TerminatingFlow;
 struct PERFETTO_EXPORT_COMPONENT Track {
   const uint64_t uuid;
   const uint64_t parent_uuid;
+  bool disallow_merging_with_system_tracks = false;
+
   constexpr Track() : uuid(0), parent_uuid(0) {}
 
   // Construct a track with identifier |id|, optionally parented under |parent|.

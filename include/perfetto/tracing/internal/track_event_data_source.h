@@ -685,8 +685,12 @@ class TrackEventDataSource
 
     // Write the track descriptor before any event on the track.
     if (track) {
+      TrackType track_copy = track;
+      if (tls_state.disallow_merging_with_system_tracks) {
+        track_copy.disallow_merging_with_system_tracks = true;
+      }
       TrackEventInternal::WriteTrackDescriptorIfNeeded(
-          track, trace_writer, incr_state, tls_state, trace_timestamp);
+          track_copy, trace_writer, incr_state, tls_state, trace_timestamp);
     }
 
     // Write the event itself.
