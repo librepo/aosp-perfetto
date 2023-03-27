@@ -95,4 +95,11 @@ message TrackEventConfig {
   // When true, event_names wrapped in perfetto::DynamicString will be filtered
   // out.
   optional bool filter_dynamic_event_names = 9;
+
+  // Default: false (i.e. track event and system event tracks for the same
+  // thread can be merged).
+  // When true, sets disallow_merging_with_system_tracks in TrackDescriptor,
+  // making sure that Trace Processor doesn't merge track event and system
+  // event tracks for the same thread.
+  optional bool disallow_merging_with_system_tracks = 10;
 }
