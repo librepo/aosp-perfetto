@@ -31,6 +31,7 @@ function defBundle(bundle, distDir) {
       file: `${OUT_SYMLINK}/${distDir}/${bundle}_bundle.js`,
       sourcemap: true,
     },
+    cache: false,
     plugins: [
       nodeResolve({
         mainFields: ['browser'],
@@ -39,7 +40,7 @@ function defBundle(bundle, distDir) {
       }),
 
       commonjs({
-        strictRequires: false,
+        strictRequires: true,
       }),
 
       replace({
