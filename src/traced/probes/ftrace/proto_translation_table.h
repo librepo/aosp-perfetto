@@ -27,6 +27,7 @@
 #include <string>
 #include <vector>
 
+#include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "src/traced/probes/ftrace/compact_sched.h"
 #include "src/traced/probes/ftrace/event_info.h"
@@ -106,6 +107,13 @@ class ProtoTranslationTable {
   size_t largest_id() const { return largest_id_; }
 
   const std::vector<Field>& common_fields() const { return common_fields_; }
+
+  const Field* common_pid() const {
+    // corner case: pKVM hypervisor pseudo-tracefs lacks common_pid
+    if (!common_pid_.has_value())
+      return nullptr;
+    return &common_pid_.value();
+  }
 
   // Virtual for testing.
   virtual const Event* GetEvent(const GroupAndName& group_and_name) const {
@@ -187,6 +195,7 @@ class ProtoTranslationTable {
   std::map<std::string, std::vector<const Event*>> name_to_events_;
   std::map<std::string, std::vector<const Event*>> group_to_events_;
   std::vector<Field> common_fields_;
+  base::Optional<Field> common_pid_;  // copy of entry in common_fields_
   FtracePageHeaderSpec ftrace_page_header_spec_{};
   std::set<std::string> interned_strings_;
   CompactSchedEventFormat compact_sched_format_;
