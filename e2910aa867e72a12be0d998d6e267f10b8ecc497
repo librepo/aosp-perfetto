@@ -33,6 +33,24 @@
       "message": "Instead of plumbing this from the config into the data source, could we make this a TracingMuxer init param instead?\n\nI think this could possibly avoid some plumbing, and also logically makes a bit more sense maybe (the producer should know whether it\u0027s compatible with system tracks or not?).\n\nOTOH, I could see how the compatibility may depend on the timestamp_unit_multiplier or similar.",
       "revId": "e2910aa867e72a12be0d998d6e267f10b8ecc497",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec9714e_4bae760d",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 2424,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-03-28T16:53:44Z",
+      "side": 1,
+      "message": "I\u0027ve changed it to go through TracingInitArgs -\u003e TracingMuxer (+ updated and retested the corresponding Chromium CL). It indeed looks cleaner now. PTAL!",
+      "parentUuid": "6a199e47_6921b11e",
+      "revId": "e2910aa867e72a12be0d998d6e267f10b8ecc497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
