@@ -1,0 +1,93 @@
+/*
+ * Copyright (C) 2023 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "src/trace_processor/importers/common/clock_converter.h"
+#include "src/trace_processor/importers/common/clock_tracker.h"
+
+#include <random>
+
+#include "perfetto/ext/base/optional.h"
+#include "src/trace_processor/importers/common/metadata_tracker.h"
+#include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/types/trace_processor_context.h"
+#include "test/gtest_and_gmock.h"
+
+#include "protos/perfetto/common/builtin_clock.pbzero.h"
+#include "protos/perfetto/trace/clock_snapshot.pbzero.h"
+
+namespace perfetto {
+namespace trace_processor {
+
+class ClockConverterTest : public ::testing::Test {
+ public:
+  ClockConverterTest() { context_.storage.reset(new TraceStorage()); }
+
+  TraceProcessorContext context_;
+  ClockConverter cc_{&context_};
+};
+
+namespace {
+
+using ::testing::NiceMock;
+using Clock = protos::pbzero::ClockSnapshot::Clock;
+
+TEST_F(ClockConverterTest, EmptyTable) {
+  EXPECT_FALSE(cc_.ToAbsTimeStr(10).ok());
+  EXPECT_FALSE(cc_.ToMonotonic(10).ok());
+}
+
+TEST_F(ClockConverterTest, TrivialMonotonic) {
+  tables::ClockSnapshotTable::Row row;
+  row.ts = 10;
+  row.clock_id = protos::pbzero::BuiltinClock::BUILTIN_CLOCK_MONOTONIC;
+  row.clock_value = 20;
+  context_.storage->mutable_clock_snapshot_table()->Insert(row);
+
+  EXPECT_TRUE(cc_.ToMonotonic(10).ok());
+  EXPECT_EQ(cc_.ToMonotonic(10).value(), 20);
+}
+
+TEST_F(ClockConverterTest, TrivialToAbsTime) {
+  tables::ClockSnapshotTable::Row row;
+  row.ts = 10;
+  row.clock_id = protos::pbzero::ClockSnapshot::Clock::REALTIME;
+  row.clock_value = 20;
+  context_.storage->mutable_clock_snapshot_table()->Insert(row);
+
+  EXPECT_TRUE(cc_.ToAbsTimeStr(10).ok());
+  EXPECT_EQ(cc_.ToAbsTimeStr(10).value(), "1970-01-01T00:00:00.000000020");
+}
+
+TEST_F(ClockConverterTest, Monotonic) {
+  tables::ClockSnapshotTable::Row prev_row;
+  prev_row.ts = 10;
+  prev_row.clock_id = protos::pbzero::BuiltinClock::BUILTIN_CLOCK_MONOTONIC;
+  prev_row.clock_value = 20;
+  context_.storage->mutable_clock_snapshot_table()->Insert(prev_row);
+
+  tables::ClockSnapshotTable::Row next_row;
+  next_row.ts = 100;
+  next_row.clock_id = protos::pbzero::BuiltinClock::BUILTIN_CLOCK_MONOTONIC;
+  next_row.clock_value = 50;
+  context_.storage->mutable_clock_snapshot_table()->Insert(next_row);
+
+  EXPECT_TRUE(cc_.ToMonotonic(20).ok());
+  EXPECT_EQ(cc_.ToMonotonic(20).value(), 30);
+}
+
+}  // namespace
+}  // namespace trace_processor
+}  // namespace perfetto
