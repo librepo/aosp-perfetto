@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12d3e0cb_f54f8eef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-03-28T18:25:46Z",
+      "side": 1,
+      "message": "Hm, the fact that you need to click on a query to enable scrollbar doesn\u0027t seem to be quite intuitive. Given that we don\u0027t have a \"copy query\" button, this is likely to confuse some users.\n\nOverall I wonder if we really need to fiddle with the scrollbars and if we could just implement collapse / expand for long queries instead.",
+      "revId": "51b51ef7282631d095c095bd22d5e7358664b5ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
