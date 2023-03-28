@@ -16,6 +16,23 @@
       "message": "The bool plumbing looks somewhat ugly - let me know if you have better ideas.",
       "revId": "e2910aa867e72a12be0d998d6e267f10b8ecc497",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a199e47_6921b11e",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 2424,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-28T15:55:55Z",
+      "side": 1,
+      "message": "Instead of plumbing this from the config into the data source, could we make this a TracingMuxer init param instead?\n\nI think this could possibly avoid some plumbing, and also logically makes a bit more sense maybe (the producer should know whether it\u0027s compatible with system tracks or not?).\n\nOTOH, I could see how the compatibility may depend on the timestamp_unit_multiplier or similar.",
+      "revId": "e2910aa867e72a12be0d998d6e267f10b8ecc497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
