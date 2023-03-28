@@ -86,17 +86,33 @@ class CpuReader {
       if (packet_) {
         FinalizePacket();
       }
+      if (lost_events_) {
+        StartNewPacket();
+        FinalizePacket();
+      }
     }
 
-    protos::pbzero::FtraceEventBundle* StartNewPacket(bool lost_events);
+    void set_lost_events(bool lost_events) { lost_events_ = lost_events; }
+
+    protos::pbzero::FtraceEventBundle* bundle() {
+      if (!bundle_) {
+        StartNewPacket();
+      }
+      return bundle_;
+    }
+
+    // This function is called after the contents of a FtraceBundle are written.
+    void FinalizePacket();
 
     CompactSchedBuffer* mutable_compact_sched_buffer() {
+      if (!bundle_) {
+        StartNewPacket();
+      }
       return &compact_sched_buffer_;
     }
 
    private:
-    // This function is called after the contents of a FtraceBundle are written.
-    void FinalizePacket();
+    void StartNewPacket();
 
     TraceWriter& trace_writer_;
     FtraceMetadata& metadata_;
@@ -106,6 +122,7 @@ class CpuReader {
     protos::pbzero::FtraceClock const ftrace_clock_;
     const bool compact_sched_enabled_;
 
+    bool lost_events_ = false;
     TraceWriter::TracePacketHandle packet_;
     protos::pbzero::FtraceEventBundle* bundle_ = nullptr;
     // Allocate the buffer for compact scheduler events (which will be unused if
@@ -243,8 +260,7 @@ class CpuReader {
                                  const PageHeader* page_header,
                                  const ProtoTranslationTable* table,
                                  const FtraceDataSourceConfig* ds_config,
-                                 CompactSchedBuffer* compact_sched_buffer,
-                                 FtraceEventBundle* bundle,
+                                 Bundler* bundler,
                                  FtraceMetadata* metadata);
 
   // Parse a single raw ftrace event beginning at |start| and ending at |end|
