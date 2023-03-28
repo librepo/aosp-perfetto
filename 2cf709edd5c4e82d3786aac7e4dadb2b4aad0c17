@@ -16,6 +16,24 @@
       "message": "Seems like an unrelated change?",
       "revId": "2cf709edd5c4e82d3786aac7e4dadb2b4aad0c17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02170f6f_9f19d6b5",
+        "filename": "ui/src/common/query_result.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-28T09:40:06Z",
+      "side": 0,
+      "message": "oops, thanks!",
+      "parentUuid": "a743f24b_a5725395",
+      "revId": "2cf709edd5c4e82d3786aac7e4dadb2b4aad0c17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
