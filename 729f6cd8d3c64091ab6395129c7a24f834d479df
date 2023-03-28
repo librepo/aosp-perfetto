@@ -16,6 +16,24 @@
       "message": "It looks like we had an integration test on android that fails now (it uses the RPC directly). Maybe we can move that to `test/cmdline_integrationtest.cc`?",
       "revId": "729f6cd8d3c64091ab6395129c7a24f834d479df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7589f692_2d3e6534",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-28T10:53:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6744807d_ba14723c",
+      "revId": "729f6cd8d3c64091ab6395129c7a24f834d479df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
