@@ -107,11 +107,22 @@ class PERFETTO_EXPORT_COMPONENT TracingMuxer {
     return platform_->GetCurrentThreadId();
   }
 
+  // If true, thread tracks for the TracingBackend should not be merged with
+  // system events tracks.
+  bool DisallowMergingWithSystemTracks() {
+    return disallow_merging_with_system_tracks_;
+  }
+
  protected:
-  explicit TracingMuxer(Platform* platform) : platform_(platform) {}
+  explicit TracingMuxer(Platform* platform,
+                        bool disallow_merging_with_system_tracks)
+      : platform_(platform),
+        disallow_merging_with_system_tracks_(
+            disallow_merging_with_system_tracks) {}
 
   static TracingMuxer* instance_;
   Platform* const platform_ = nullptr;
+  const bool disallow_merging_with_system_tracks_ = false;
 
   // Incremented every time a data source is destroyed. See tracing_tls.h.
   std::atomic<uint32_t> generation_{};

@@ -173,24 +173,31 @@ struct PERFETTO_EXPORT_COMPONENT ProcessTrack : public Track {
 struct PERFETTO_EXPORT_COMPONENT ThreadTrack : public Track {
   const base::PlatformProcessId pid;
   const base::PlatformThreadId tid;
+  bool disallow_merging_with_system_tracks = false;
 
   static ThreadTrack Current() {
-    return ThreadTrack(internal::TracingMuxer::Get()->GetCurrentThreadId());
+    auto* muxer = internal::TracingMuxer::Get();
+    return ThreadTrack(muxer->GetCurrentThreadId(),
+                       muxer->DisallowMergingWithSystemTracks());
   }
 
   // Represents a thread in the current process.
   static ThreadTrack ForThread(base::PlatformThreadId tid_) {
-    return ThreadTrack(tid_);
+    return ThreadTrack(
+        tid_, internal::TracingMuxer::Get()->DisallowMergingWithSystemTracks());
   }
 
   void Serialize(protos::pbzero::TrackDescriptor*) const;
   protos::gen::TrackDescriptor Serialize() const;
 
  private:
-  explicit ThreadTrack(base::PlatformThreadId tid_)
+  explicit ThreadTrack(base::PlatformThreadId tid_,
+                       bool disallow_merging_with_system_tracks_)
       : Track(MakeThreadTrack(tid_)),
         pid(ProcessTrack::Current().pid),
-        tid(tid_) {}
+        tid(tid_),
+        disallow_merging_with_system_tracks(
+            disallow_merging_with_system_tracks_) {}
 };
 
 // A track for recording counter values with the TRACE_COUNTER macro. Counter
