@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a743f24b_a5725395",
+        "filename": "ui/src/common/query_result.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-03-28T06:39:55Z",
+      "side": 0,
+      "message": "Seems like an unrelated change?",
+      "revId": "2cf709edd5c4e82d3786aac7e4dadb2b4aad0c17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
