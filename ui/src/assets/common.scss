@@ -878,7 +878,11 @@ button.query-ctrl {
   border-bottom: 1px solid hsl(213, 22%, 75%);
   padding: 0.25em 0.5em;
   max-height: 150px;
-  overflow-y: auto;
+  overflow: hidden;
+
+  &.active {
+    overflow-y: auto;
+  }
 
   pre {
     font-size: 10pt;

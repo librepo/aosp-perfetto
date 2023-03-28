@@ -28,6 +28,7 @@ import {
 import {assertTrue} from '../base/logging';
 import {Icon} from './widgets/icon';
 import {runAnalyzeQuery} from './analyze_page';
+import {classNames} from './classnames';
 
 const QUERY_HISTORY_KEY = 'queryHistory';
 
@@ -56,10 +57,23 @@ export interface HistoryItemComponentAttrs {
 
 export class HistoryItemComponent implements
     m.ClassComponent<HistoryItemComponentAttrs> {
+  id: number;
+
+  constructor() {
+    this.id = ID_STORE.next();
+  }
+
   view(vnode: m.Vnode<HistoryItemComponentAttrs>): m.Child {
     const query = vnode.attrs.entry.query;
     return m(
-        '.history-item',
+        classNames(
+            '.history-item', ID_STORE.currentActive === this.id && '.active'),
+        {
+          onclick: () => {
+            ID_STORE.currentActive = this.id;
+            globals.rafScheduler.scheduleFullRedraw();
+          },
+        },
         m('.history-item-buttons',
           m(
               'button',
@@ -88,6 +102,19 @@ export class HistoryItemComponent implements
         m('pre', query));
   }
 }
+
+// Helper object used to assign unique IDs to HistoryItemComponent instances
+// in order to be able to make at most one of those active at a time.
+//
+// Active history item has a scroll bar visible on the query item; this is made
+// to prevent having a lot of nested scrollbars on the page at the same time.
+const ID_STORE = {
+  _id: 0,
+  currentActive: -1,
+  next() {
+    return this._id++;
+  },
+};
 
 class HistoryStorage {
   data: QueryHistory;
