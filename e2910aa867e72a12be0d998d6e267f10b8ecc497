@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5360c08d_c8de579f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-03-28T14:19:57Z",
+      "side": 1,
+      "message": "The bool plumbing looks somewhat ugly - let me know if you have better ideas.",
+      "revId": "e2910aa867e72a12be0d998d6e267f10b8ecc497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
