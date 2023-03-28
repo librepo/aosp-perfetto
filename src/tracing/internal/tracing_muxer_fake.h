@@ -40,7 +40,7 @@ class TracingMuxerFake : public TracingMuxer {
   };
 
  public:
-  TracingMuxerFake() : TracingMuxer(&FakePlatform::instance) {}
+  TracingMuxerFake() : TracingMuxer(&FakePlatform::instance, false) {}
   ~TracingMuxerFake() override;
 
   static constexpr TracingMuxerFake* Get() {
