@@ -118,6 +118,14 @@ on property:ro.persistent_properties.ready=true
 
 service perfetto_trace_on_boot /system/bin/perfetto -c /data/misc/perfetto-configs/boottrace.pbtxt --txt -o /data/misc/perfetto-traces/boottrace.perfetto-trace
     disabled
+    gentle_kill
     oneshot
     user shell
     group nobody
+
+# Stops the perfetto tracing when the boot completes, if perfetto_trace_on_boot
+# is running and ro.boot.fastboot.boottrace was enabled. This will only run
+# when both persist.debug.perfetto.boottrace is set to 1 prior to reboot and
+# when "fastboot oem boottrace enable" is run in bootloader
+on property:sys.boot_completed=1 && property:ro.boot.fastboot.boottrace=enabled
+    stop perfetto_trace_on_boot
