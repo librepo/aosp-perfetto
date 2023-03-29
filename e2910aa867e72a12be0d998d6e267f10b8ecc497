@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e0a106_85c9d6c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-03-29T22:22:21Z",
+      "side": 1,
+      "message": "Marking as resolved - this no longer applies to the latest (i.e. TracingMuxer) version.",
+      "parentUuid": "5360c08d_c8de579f",
+      "revId": "e2910aa867e72a12be0d998d6e267f10b8ecc497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a199e47_6921b11e",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "I\u0027ve changed it to go through TracingInitArgs -\u003e TracingMuxer (+ updated and retested the corresponding Chromium CL). It indeed looks cleaner now. PTAL!",
       "parentUuid": "6a199e47_6921b11e",
+      "revId": "e2910aa867e72a12be0d998d6e267f10b8ecc497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b0a1451_7b60ff51",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 2424,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-03-29T22:22:21Z",
+      "side": 1,
+      "message": "Marking as resolved.",
+      "parentUuid": "fec9714e_4bae760d",
       "revId": "e2910aa867e72a12be0d998d6e267f10b8ecc497",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

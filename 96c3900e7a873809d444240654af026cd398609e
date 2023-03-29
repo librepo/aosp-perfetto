@@ -16,6 +16,24 @@
       "message": "+Daniele for a look as well",
       "revId": "96c3900e7a873809d444240654af026cd398609e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0919ed35_6b37b968",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-03-29T22:22:21Z",
+      "side": 1,
+      "message": "Did you mean to add Daniel to reviewers?",
+      "parentUuid": "a0deefc5_3667597a",
+      "revId": "96c3900e7a873809d444240654af026cd398609e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
