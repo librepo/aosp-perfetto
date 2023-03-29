@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8742506b_ca7a6506",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-29T16:26:52Z",
+      "side": 1,
+      "message": "Just a quick first pass. I\u0027d pass this onto Hector/Primiano for a second pass.",
+      "revId": "ae5f58907624ab2d4152fab260e440a8608c6337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f5b7a7_bcd737c0",
+        "filename": "src/trace_processor/importers/common/clock_converter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-29T16:26:52Z",
+      "side": 1,
+      "message": "Not necessary.",
+      "range": {
+        "startLine": 38,
+        "startChar": 25,
+        "endLine": 39,
+        "endChar": 34
+      },
+      "revId": "ae5f58907624ab2d4152fab260e440a8608c6337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f863d477_519f1895",
+        "filename": "src/trace_processor/importers/common/clock_converter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-29T16:26:52Z",
+      "side": 1,
+      "message": "Why not inline this instead and call it \"MaybeInitialize\"?",
+      "range": {
+        "startLine": 58,
+        "startChar": 19,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "ae5f58907624ab2d4152fab260e440a8608c6337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb442555_31a77ac5",
+        "filename": "src/trace_processor/importers/common/clock_converter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-29T16:26:52Z",
+      "side": 1,
+      "message": "```auto prev_snapshot \u003d next_snapshot - 1;```",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 18
+      },
+      "revId": "ae5f58907624ab2d4152fab260e440a8608c6337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c2856d3_7c12a2d0",
+        "filename": "src/trace_processor/importers/common/clock_converter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-29T16:26:52Z",
+      "side": 1,
+      "message": "virtual is only useful if you\u0027re overriding. You\u0027re not doing that here so I\u0027d just remove the destructor entirely.",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 9
+      },
+      "revId": "ae5f58907624ab2d4152fab260e440a8608c6337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c678a229_0101333a",
+        "filename": "src/trace_processor/importers/common/clock_converter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-29T16:26:52Z",
+      "side": 1,
+      "message": "Is the fact that it\u0027s a map important for sorting purposes? If so please add a comment about that.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 50
+      },
+      "revId": "ae5f58907624ab2d4152fab260e440a8608c6337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fcea77f_b9bc23b7",
+        "filename": "src/trace_processor/importers/common/clock_converter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-29T16:26:52Z",
+      "side": 1,
+      "message": "Simple thought: why do we need to treat these as special? Why not have base::FlatHashMap\u003cClockId, Timeline\u003e instead?",
+      "range": {
+        "startLine": 77,
+        "startChar": 35,
+        "endLine": 86,
+        "endChar": 37
+      },
+      "revId": "ae5f58907624ab2d4152fab260e440a8608c6337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67be3521_25f5f9b2",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-29T16:26:52Z",
+      "side": 1,
+      "message": "Can we remove this now?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 3
+      },
+      "revId": "ae5f58907624ab2d4152fab260e440a8608c6337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1cc2fca_0d8e3038",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-29T16:26:52Z",
+      "side": 1,
+      "message": "Why do we need this?",
+      "range": {
+        "startLine": 352,
+        "startChar": 42,
+        "endLine": 354,
+        "endChar": 47
+      },
+      "revId": "ae5f58907624ab2d4152fab260e440a8608c6337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcdcbc08_71cbe981",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-29T16:26:52Z",
+      "side": 1,
+      "message": "This should be ELOGed not returned. Returning the error will fail parsing of the trace entirely.",
+      "range": {
+        "startLine": 366,
+        "startChar": 61,
+        "endLine": 369,
+        "endChar": 0
+      },
+      "revId": "ae5f58907624ab2d4152fab260e440a8608c6337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7449042f_af697ed3",
+        "filename": "src/trace_processor/prelude/functions/clock_functions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-03-29T16:26:52Z",
+      "side": 1,
+      "message": "Please add correct spacing here.",
+      "range": {
+        "startLine": 18,
+        "startChar": 64,
+        "endLine": 27,
+        "endChar": 68
+      },
+      "revId": "ae5f58907624ab2d4152fab260e440a8608c6337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
