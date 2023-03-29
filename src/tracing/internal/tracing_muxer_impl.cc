@@ -859,8 +859,9 @@ TracingMuxer* TracingMuxer::instance_ = TracingMuxerFake::Get();
 // Can be called on any thread. Typically, but not necessarily, that will be
 // the embedder's main thread.
 TracingMuxerImpl::TracingMuxerImpl(const TracingInitArgs& args)
-    : TracingMuxer(args.platform ? args.platform
-                                 : Platform::GetDefaultPlatform()) {
+    : TracingMuxer(
+          args.platform ? args.platform : Platform::GetDefaultPlatform(),
+          args.disallow_merging_with_system_tracks) {
   PERFETTO_DETACH_FROM_THREAD(thread_checker_);
   instance_ = this;
 
