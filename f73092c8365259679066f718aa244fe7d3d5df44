@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdac4702_dc37dfa9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-29T09:39:11Z",
+      "side": 1,
+      "message": "Could you explain why compact_reencode/main.cc has been removed?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "f73092c8365259679066f718aa244fe7d3d5df44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81139041_ea76da1a",
+        "filename": "src/traced/probes/ftrace/event_info_constants.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-29T09:39:11Z",
+      "side": 1,
+      "message": "Nit: can we use the protozero constant for this field (k*FieldNumber)? And maybe even above?",
+      "range": {
+        "startLine": 39,
+        "startChar": 47,
+        "endLine": 39,
+        "endChar": 48
+      },
+      "revId": "f73092c8365259679066f718aa244fe7d3d5df44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
