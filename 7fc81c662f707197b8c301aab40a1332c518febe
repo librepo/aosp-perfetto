@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b376e364_a8184cd9",
+        "filename": "include/perfetto/tracing/internal/tracing_muxer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-03-29T17:53:55Z",
+      "side": 1,
+      "message": "nit: either lower case accessor or Get../Should.. prefix 😊",
+      "range": {
+        "startLine": 112,
+        "startChar": 7,
+        "endLine": 112,
+        "endChar": 38
+      },
+      "revId": "7fc81c662f707197b8c301aab40a1332c518febe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
