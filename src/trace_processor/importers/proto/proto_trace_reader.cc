@@ -362,7 +362,10 @@ util::Status ProtoTraceReader::ParseClockSnapshot(ConstBytes blob,
                                   clk.is_incremental());
   }
 
-  uint32_t snapshot_id = context_->clock_tracker->AddSnapshot(clock_timestamps);
+  base::StatusOr<uint32_t> snapshot_id =
+      context_->clock_tracker->AddSnapshot(clock_timestamps);
+  if (!snapshot_id.ok())
+    return snapshot_id.status();
 
   // Add the all the clock snapshots to the clock snapshot table.
   base::Optional<int64_t> trace_ts_for_check;
@@ -391,7 +394,7 @@ util::Status ProtoTraceReader::ParseClockSnapshot(ConstBytes blob,
     row.clock_id = static_cast<int64_t>(clock_timestamp.clock.id);
     row.clock_value = clock_timestamp.timestamp;
     row.clock_name = GetBuiltinClockNameOrNull(clock_timestamp.clock.id);
-    row.snapshot_id = snapshot_id;
+    row.snapshot_id = *snapshot_id;
 
     context_->storage->mutable_clock_snapshot_table()->Insert(row);
   }
