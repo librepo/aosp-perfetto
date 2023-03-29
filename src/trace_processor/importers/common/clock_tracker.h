@@ -56,6 +56,8 @@ class TraceProcessorContext;
 // - Snapshot hash:
 //   As new snapshots are pushed via AddSnapshot() we compute a snapshot hash.
 //   Such hash is the hash(clock_ids) (only IDs, not their timestamps) and is
+
+
 //   used to find other snapshots that involve the same clock domains.
 //   Two clock snapshots have the same hash iff they snapshot the same set of
 //   clocks (the order of clocks is irrelevant).
