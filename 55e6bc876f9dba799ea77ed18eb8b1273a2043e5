@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "55e6bc876f9dba799ea77ed18eb8b1273a2043e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5947f403_2ca8fe41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-29T14:08:45Z",
+      "side": 1,
+      "message": "Nit: I\u0027d appreciate it if you kept the original author :-) in the cherry-pick",
+      "revId": "55e6bc876f9dba799ea77ed18eb8b1273a2043e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
