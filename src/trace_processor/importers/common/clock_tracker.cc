@@ -42,7 +42,7 @@ ClockTracker::ClockTracker(TraceProcessorContext* context)
 
 ClockTracker::~ClockTracker() = default;
 
-uint32_t ClockTracker::AddSnapshot(
+base::StatusOr<uint32_t> ClockTracker::AddSnapshot(
     const std::vector<ClockTimestamp>& clock_timestamps) {
   const auto snapshot_id = cur_snapshot_id_++;
 
@@ -56,19 +56,27 @@ uint32_t ClockTracker::AddSnapshot(
     hasher.Update(clock_ts.clock.id);
   const auto snapshot_hash = static_cast<SnapshotHash>(hasher.digest());
 
+  // Used for caching values for non monotonic clocks.
+  int64_t tt_clock_val = -1;
+  std::vector<std::pair<ClockId, int64_t>> non_monotonic_clocks_snapshot;
+
   // Add a new entry in each clock's snapshot vector.
   for (const auto& clock_ts : clock_timestamps) {
     ClockId clock_id = clock_ts.clock.id;
     ClockDomain& domain = clocks_[clock_id];
+
+    if (clock_id == trace_time_clock_id_)
+      tt_clock_val = clock_ts.timestamp;
+
     if (domain.snapshots.empty()) {
       if (clock_ts.clock.is_incremental &&
           !IsConvertedSequenceClock(clock_id)) {
-        PERFETTO_ELOG("Clock sync error: the global clock with id=%" PRIu64
-                      " cannot use incremental encoding; this is only "
-                      "supported for sequence-scoped clocks.",
-                      clock_id);
         context_->storage->IncrementStats(stats::invalid_clock_snapshots);
-        return snapshot_id;
+        return base::ErrStatus(
+            "Clock sync error: the global clock with id=%" PRIu64
+            " cannot use incremental encoding; this is only "
+            "supported for sequence-scoped clocks.",
+            clock_id);
       }
       domain.unit_multiplier_ns = clock_ts.clock.unit_multiplier_ns;
       domain.is_incremental = clock_ts.clock.is_incremental;
@@ -76,15 +84,15 @@ uint32_t ClockTracker::AddSnapshot(
                                      clock_ts.clock.unit_multiplier_ns ||
                                  domain.is_incremental !=
                                      clock_ts.clock.is_incremental)) {
-      PERFETTO_ELOG("Clock sync error: the clock domain with id=%" PRIu64
-                    " (unit=%" PRIu64
-                    ", incremental=%d), was previously registered with "
-                    "different properties (unit=%" PRIu64 ", incremental=%d).",
-                    clock_id, clock_ts.clock.unit_multiplier_ns,
-                    clock_ts.clock.is_incremental, domain.unit_multiplier_ns,
-                    domain.is_incremental);
       context_->storage->IncrementStats(stats::invalid_clock_snapshots);
-      return snapshot_id;
+      return base::ErrStatus(
+          "Clock sync error: the clock domain with id=%" PRIu64
+          " (unit=%" PRIu64
+          ", incremental=%d), was previously registered with "
+          "different properties (unit=%" PRIu64 ", incremental=%d).",
+          clock_id, clock_ts.clock.unit_multiplier_ns,
+          clock_ts.clock.is_incremental, domain.unit_multiplier_ns,
+          domain.is_incremental);
     }
     const int64_t timestamp_ns = clock_ts.timestamp * domain.unit_multiplier_ns;
     domain.last_timestamp_ns = timestamp_ns;
@@ -92,11 +100,11 @@ uint32_t ClockTracker::AddSnapshot(
     ClockSnapshots& vect = domain.snapshots[snapshot_hash];
     if (!vect.snapshot_ids.empty() &&
         PERFETTO_UNLIKELY(vect.snapshot_ids.back() == snapshot_id)) {
-      PERFETTO_ELOG("Clock sync error: duplicate clock domain with id=%" PRIu64
-                    " at snapshot %" PRIu32 ".",
-                    clock_id, snapshot_id);
       context_->storage->IncrementStats(stats::invalid_clock_snapshots);
-      return snapshot_id;
+      return base::ErrStatus(
+          "Clock sync error: duplicate clock domain with id=%" PRIu64
+          " at snapshot %" PRIu32 ".",
+          clock_id, snapshot_id);
     }
 
     // Clock ids in the range [64, 128) are sequence-scoped and must be
@@ -113,17 +121,17 @@ uint32_t ClockTracker::AddSnapshot(
       // Clock is not monotonic.
 
       if (clock_id == trace_time_clock_id_) {
-        // The trace clock cannot be non-monotonic.
-        PERFETTO_ELOG("Clock sync error: the trace clock (id=%" PRIu64
-                      ") is not monotonic at snapshot %" PRIu32 ". %" PRId64
-                      " not >= %" PRId64 ".",
-                      clock_id, snapshot_id, timestamp_ns,
-                      vect.timestamps_ns.back());
         context_->storage->IncrementStats(stats::invalid_clock_snapshots);
-        return snapshot_id;
+        // The trace clock cannot be non-monotonic.
+        return base::ErrStatus("Clock sync error: the trace clock (id=%" PRIu64
+                               ") is not monotonic at snapshot %" PRIu32
+                               ". %" PRId64 " not >= %" PRId64 ".",
+                               clock_id, snapshot_id, timestamp_ns,
+                               vect.timestamps_ns.back());
       }
 
       PERFETTO_DLOG("Detected non-monotonic clock with ID %" PRIu64, clock_id);
+      non_monotonic_clocks_snapshot.push_back({clock_id, clock_ts.timestamp});
 
       // For the other clocks the best thing we can do is mark it as
       // non-monotonic and refuse to use it as a source clock in the resolution
@@ -164,6 +172,14 @@ uint32_t ClockTracker::AddSnapshot(
         graph_.emplace(it2->clock.id, it1->clock.id, snapshot_hash);
     }
   }
+
+  if (tt_clock_val != -1) {
+    for (size_t i = 0; i < non_monotonic_clocks_snapshot.size(); ++i) {
+      non_monotonic_clocks_to_tracetime_cache_
+          [non_monotonic_clocks_snapshot[i]] = tt_clock_val;
+    }
+  }
+
   return snapshot_id;
 }
 
@@ -214,6 +230,18 @@ ClockTracker::ClockPath ClockTracker::FindPath(ClockId src, ClockId target) {
   return ClockPath();  // invalid path.
 }
 
+base::StatusOr<int64_t> ClockTracker::ToTraceTimeForNonMonotonic(
+    ClockId src_clock_id,
+    int64_t src_timestamp) {
+  PERFETTO_DCHECK(non_monotonic_clocks_.find(src_clock_id) !=
+                  non_monotonic_clocks_.end());
+  std::pair<ClockId, int64_t> cache_key{src_clock_id, src_timestamp};
+  auto maybe_found = non_monotonic_clocks_to_tracetime_cache_.find(cache_key);
+  if (maybe_found != non_monotonic_clocks_to_tracetime_cache_.end())
+    return maybe_found->second;
+  return base::ErrStatus("ToTraceTime not cached for this timestamp.");
+}
+
 base::StatusOr<int64_t> ClockTracker::ConvertSlowpath(ClockId src_clock_id,
                                                       int64_t src_timestamp,
                                                       ClockId target_clock_id) {
@@ -223,6 +251,11 @@ base::StatusOr<int64_t> ClockTracker::ConvertSlowpath(ClockId src_clock_id,
   context_->storage->IncrementStats(stats::clock_sync_cache_miss);
 
   ClockPath path = FindPath(src_clock_id, target_clock_id);
+
+  if (!path.valid() &&
+      non_monotonic_clocks_.find(src_clock_id) != non_monotonic_clocks_.end())
+    return ToTraceTimeForNonMonotonic(src_clock_id, src_timestamp);
+
   if (!path.valid()) {
     // Too many logs maybe emitted when path is invalid.
     context_->storage->IncrementStats(stats::clock_sync_failure);

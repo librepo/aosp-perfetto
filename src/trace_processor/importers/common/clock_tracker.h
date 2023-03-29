@@ -34,6 +34,9 @@
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
+#include "protos/perfetto/common/builtin_clock.pbzero.h"
+#include "protos/perfetto/trace/clock_snapshot.pbzero.h"
+
 namespace perfetto {
 namespace trace_processor {
 
@@ -161,7 +164,7 @@ class ClockTracker {
   // Appends a new snapshot for the given clock domains.
   // This is typically called by the code that reads the ClockSnapshot packet.
   // Returns the internal snapshot id of this set of clocks.
-  uint32_t AddSnapshot(const std::vector<ClockTimestamp>&);
+  base::StatusOr<uint32_t> AddSnapshot(const std::vector<ClockTimestamp>&);
 
   base::StatusOr<int64_t> ToTraceTime(ClockId clock_id, int64_t timestamp) {
     if (PERFETTO_UNLIKELY(!trace_time_clock_id_used_for_conversion_)) {
@@ -298,6 +301,9 @@ class ClockTracker {
   ClockTracker(const ClockTracker&) = delete;
   ClockTracker& operator=(const ClockTracker&) = delete;
 
+  base::StatusOr<int64_t> ToTraceTimeForNonMonotonic(ClockId src_clock_id,
+                                                     int64_t src_timestamp);
+
   base::StatusOr<int64_t> ConvertSlowpath(ClockId src_clock_id,
                                           int64_t src_timestamp,
                                           ClockId target_clock_id);
@@ -344,6 +350,8 @@ class ClockTracker {
   std::set<ClockGraphEdge> graph_;
   std::set<ClockId> non_monotonic_clocks_;
   std::array<CachedClockPath, 2> cache_{};
+  std::map<std::pair<ClockId, int64_t>, int64_t>
+      non_monotonic_clocks_to_tracetime_cache_;
   bool cache_lookups_disabled_for_testing_ = false;
   std::minstd_rand rnd_;  // For cache eviction.
   uint32_t cur_snapshot_id_ = 0;
