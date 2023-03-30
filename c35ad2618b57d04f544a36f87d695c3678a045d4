@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f715db6_215e270e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-30T14:46:30Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "c35ad2618b57d04f544a36f87d695c3678a045d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e10428f5_4923d286",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-30T14:46:30Z",
+      "side": 1,
+      "message": "dito here (see other file)",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 61
+      },
+      "revId": "c35ad2618b57d04f544a36f87d695c3678a045d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d39c5d71_1e21461e",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-03-30T14:46:30Z",
+      "side": 1,
+      "message": "Could this be:\n\n```\nfor (const note of globals.state.notes) {\n  // ...\n}\n```\n?",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 46
+      },
+      "revId": "c35ad2618b57d04f544a36f87d695c3678a045d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
