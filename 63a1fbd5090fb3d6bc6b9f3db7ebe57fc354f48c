@@ -16,6 +16,24 @@
       "message": "I\u0027m happy to review this. Also I read Hector\u0027s writeup and I understand the problem and the proposed solution.\nWhat\u0027s I\u0027d like to see though is some commentary on how we are solving the problem in the code now, before I look into it.\nCan be a writeup on a doc, or in person on a whiteboard. but I\u0027d lke to understand how we move from \"looking at the graph of snapshots at runtime\" vs \"some new solution\"\n\nThe CL description here just says \"deconstructions\" and \"simplification\"which is very vague :)",
       "revId": "63a1fbd5090fb3d6bc6b9f3db7ebe57fc354f48c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "875d38ca_e1ec0e18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-03-30T14:15:59Z",
+      "side": 1,
+      "message": "I have updated the doc. I don\u0027t think the above fix is doc worthy. It will be after I overhaul the ClockTracker algorithm, but this is unrelated to this CL.",
+      "parentUuid": "244ed1b1_5b55ba56",
+      "revId": "63a1fbd5090fb3d6bc6b9f3db7ebe57fc354f48c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
