@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "241d6693_c9cf8606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T10:40:05Z",
+      "side": 1,
+      "message": "Very neat, I like this new design. Few comments but overall lg",
+      "revId": "58c4bc41bfee27ffb826aa9bc5598d6fb8f89a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5744ce_3d0d5295",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T10:40:05Z",
+      "side": 1,
+      "message": "Since we do this check in two palces now (here and in the dtor), maybe it\u0027s easier / more readable if we move the if () check into `FinalizePacket` (And early out there) rather than having to remember in two places.",
+      "range": {
+        "startLine": 316,
+        "startChar": 2,
+        "endLine": 316,
+        "endChar": 16
+      },
+      "revId": "58c4bc41bfee27ffb826aa9bc5598d6fb8f89a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aff8dbd3_923c1a5b",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T10:40:05Z",
+      "side": 1,
+      "message": "since we are here maybe these days we should call this method FinalizeAndRunSymbolizer()",
+      "range": {
+        "startLine": 340,
+        "startChar": 25,
+        "endLine": 340,
+        "endChar": 39
+      },
+      "revId": "58c4bc41bfee27ffb826aa9bc5598d6fb8f89a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92538032_5943e161",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T10:40:05Z",
+      "side": 1,
+      "message": "this was me trying to minimize a bit binary size.\nIf you hoist the compact_sched_enabled outside of the for, that will avoid a useless pointer chasing. I doubt the compiler will be able to do const unrolling as we pass `ds_config` all over the place so it will realistically assume it keeps changing.\nNot a big deal, but this is a case where it\u0027s easy to save few bytes of moves 😊",
+      "range": {
+        "startLine": 446,
+        "startChar": 8,
+        "endLine": 446,
+        "endChar": 41
+      },
+      "revId": "58c4bc41bfee27ffb826aa9bc5598d6fb8f89a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "220fb52d_d7f686e0",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T10:40:05Z",
+      "side": 1,
+      "message": "can this be a class in the anonymous namespce of the .cc file?\nIt improves the readability of the header and reduces the #include pollution on the header.\n\nI try, when I can, to avoid including generated headers (pbzero.h, gen.h) in other headers, because that makes build rules more complicated. Technically speaking, when you have a header depending on a gen header, the corresponding target should have a public_deps dependency on the gen rule. if you don\u0027t the build might non-deterministically fail dependin on whether some other rule generates those .pbzero.h headers first or not. (i\u0027ve seen that happening in the past)",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "58c4bc41bfee27ffb826aa9bc5598d6fb8f89a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30686888_e681f932",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T10:40:05Z",
+      "side": 1,
+      "message": "Can these be all pointers? (i.e. TraceWriter*, FtraceMetadata*).\n\nThis is my rationale:\n- Having references as member fields is a bit of an odd pattern (i\u0027ve never seen before).\n- I don\u0027t like much the fact that we take a reference here, because when you read the call-site it looks like a copy, and it\u0027s not obvious you are (Effectively) taking a pointer.\n- In any case we are doing it inconsistently here, as symbolizer and ftrace_clock_snapshot are taken by pointer, and there doesn\u0027t seem to be a good reason for mixing them.",
+      "range": {
+        "startLine": 70,
+        "startChar": 21,
+        "endLine": 70,
+        "endChar": 34
+      },
+      "revId": "58c4bc41bfee27ffb826aa9bc5598d6fb8f89a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4baed726_2c65618f",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T10:40:05Z",
+      "side": 1,
+      "message": "explicit seems unnecessary here given you have \u003e1 arg",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "58c4bc41bfee27ffb826aa9bc5598d6fb8f89a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39a38f96_2f4491d2",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T10:40:05Z",
+      "side": 1,
+      "message": "just compact_sched_buffer? IIRC mutable_ is something that we use only in protozero/gen to be api-compatible with libprotobuf",
+      "range": {
+        "startLine": 93,
+        "startChar": 24,
+        "endLine": 93,
+        "endChar": 32
+      },
+      "revId": "58c4bc41bfee27ffb826aa9bc5598d6fb8f89a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
