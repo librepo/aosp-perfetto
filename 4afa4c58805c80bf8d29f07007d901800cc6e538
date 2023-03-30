@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a38cd61a_840c5541",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-30T13:03:11Z",
+      "side": 1,
+      "message": "You\u0027re right, turns out I made this more complicated than it needed to be.\n\nMy rationale was:\n1. We cannot start a packet immediately, we start packets lazily now.\n2. Therefore we shouldn\u0027t start a packet immediately even if lost_events is true.\n3. Then I realized that in the destructor, if lost_events_ was true, I had to emit an empty packet, otherwise the lost_events_ information was going to be lost.\n\nNow I realize that 2 and 3 are in contrast and can be simplified together.",
+      "parentUuid": "4224ebb4_d7c60752",
+      "range": {
+        "startLine": 454,
+        "startChar": 14,
+        "endLine": 454,
+        "endChar": 28
+      },
+      "revId": "4afa4c58805c80bf8d29f07007d901800cc6e538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fda1fcb_f87c5694",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-30T12:15:28Z",
       "side": 1,
       "message": "this is the bit where I got a bit lost. Seems the whole lost_event logic got more complex and hard to follow in this cl.\nNow you have 2 levels of set_lost_events (both in the new bundler class and in the proto bundle) also can\u0027t quite follow the change in the .cc file (See other comment)",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 7
+      },
+      "revId": "4afa4c58805c80bf8d29f07007d901800cc6e538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f49d1b7_76e95615",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-30T13:03:11Z",
+      "side": 1,
+      "message": "I simplified that, hopefully it\u0027s easier to understand now.",
+      "parentUuid": "9fda1fcb_f87c5694",
       "range": {
         "startLine": 89,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e80eefc1_df20e18d",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-30T13:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "418d0374_cfa1b2be",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 45
+      },
+      "revId": "4afa4c58805c80bf8d29f07007d901800cc6e538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c64fac6_d56f1de0",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "524d4995_5256138c",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-30T13:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c64fac6_d56f1de0",
+      "range": {
+        "startLine": 108,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 7
+      },
+      "revId": "4afa4c58805c80bf8d29f07007d901800cc6e538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47617e74_fae3beec",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-03-30T12:15:28Z",
       "side": 1,
       "message": "out of curiosity why the renaming here? No big deal but it\u0027s quite nice to have the name of the test class matching the source file name, so when a test fails you just open the lower_with:under equivalent",
+      "range": {
+        "startLine": 385,
+        "startChar": 6,
+        "endLine": 385,
+        "endChar": 35
+      },
+      "revId": "4afa4c58805c80bf8d29f07007d901800cc6e538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a3eb7bc_15f4e59a",
+        "filename": "src/traced/probes/ftrace/cpu_reader_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-30T13:03:11Z",
+      "side": 1,
+      "message": "I introduced a new type of test in this file now, that uses a fixture:\n\n```\nclass CpuReaderParsePagePayloadTest : public testing::Test {\n//...\n};\n\nTEST_F(CpuReaderParsePagePayloadTest,)\n```\n\nBut there are still the old non-fixture-using tests:\n\n```\nTEST(CpuReaderTest)\n```\n\nThey need to have different names.",
+      "parentUuid": "47617e74_fae3beec",
       "range": {
         "startLine": 385,
         "startChar": 6,
