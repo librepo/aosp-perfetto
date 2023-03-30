@@ -181,8 +181,17 @@ base::Status MergeField(const ProtoFile::Field& input,
         input.packageless_type.c_str(), upstream.packageless_type.c_str());
   }
 
-  // If the packageless type matches, the type should also match.
-  PERFETTO_CHECK(input.type == upstream.type);
+  // If the packageless type name is the same but the type is different show a
+  // note - but allow it - this allows downstream to 'alias' an upstream type
+  // 'Foo' to an existing internal type in another package 'my.private.Foo'.
+  if (input.type != upstream.type) {
+    PERFETTO_ILOG(
+        "Note: Upstream field with id %d and name '%s' "
+        "(source of truth name: '%s') uses the type '%s' but we "
+        "will use the existing downstream type '%s'",
+        input.number, input.name.c_str(), upstream.name.c_str(),
+        upstream.type.c_str(), input.type.c_str());
+  }
 
   // Get the comments, label and the name from the source of truth.
   out.leading_comments = upstream.leading_comments;
