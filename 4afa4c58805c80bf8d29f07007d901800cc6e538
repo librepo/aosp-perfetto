@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4224ebb4_d7c60752",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T12:15:28Z",
+      "side": 1,
+      "message": "can you elaborate on this change? this seems to be harer to follow now.\nBefore the code was clearly showing that if we lose something, we start a new packet which is flagged as \"lost events\". Now you set_lost_events, and then finalize the packet, but then Finalize internally creates a brand new packet.\nWhy this change?",
+      "range": {
+        "startLine": 454,
+        "startChar": 14,
+        "endLine": 454,
+        "endChar": 28
+      },
+      "revId": "4afa4c58805c80bf8d29f07007d901800cc6e538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fda1fcb_f87c5694",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T12:15:28Z",
+      "side": 1,
+      "message": "this is the bit where I got a bit lost. Seems the whole lost_event logic got more complex and hard to follow in this cl.\nNow you have 2 levels of set_lost_events (both in the new bundler class and in the proto bundle) also can\u0027t quite follow the change in the .cc file (See other comment)",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 7
+      },
+      "revId": "4afa4c58805c80bf8d29f07007d901800cc6e538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "418d0374_cfa1b2be",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T12:15:28Z",
+      "side": 1,
+      "message": "A bit more readable if you call this GetOrCreateBundle() or EnsureBundle().\nbundle() makes it look like a trivial accessor, which is not.",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 45
+      },
+      "revId": "4afa4c58805c80bf8d29f07007d901800cc6e538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c64fac6_d56f1de0",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T12:15:28Z",
+      "side": 1,
+      "message": "just call GetOrCreateBundle() here?",
+      "range": {
+        "startLine": 108,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 7
+      },
+      "revId": "4afa4c58805c80bf8d29f07007d901800cc6e538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47617e74_fae3beec",
+        "filename": "src/traced/probes/ftrace/cpu_reader_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T12:15:28Z",
+      "side": 1,
+      "message": "out of curiosity why the renaming here? No big deal but it\u0027s quite nice to have the name of the test class matching the source file name, so when a test fails you just open the lower_with:under equivalent",
+      "range": {
+        "startLine": 385,
+        "startChar": 6,
+        "endLine": 385,
+        "endChar": 35
+      },
+      "revId": "4afa4c58805c80bf8d29f07007d901800cc6e538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
