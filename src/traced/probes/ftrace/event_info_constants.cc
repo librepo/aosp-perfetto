@@ -33,9 +33,10 @@ Field StaticField(const char* ftrace_name,
 
 std::vector<Field> GetStaticCommonFieldsInfo() {
   std::vector<Field> fields;
-
   fields.push_back(StaticField("common_pid", 2, ProtoSchemaType::kInt32));
-
+  // note: we won't be serialising the flags, this is only for the
+  // proto_translation_table to be aware of the field.
+  fields.push_back(StaticField("common_flags", 5, ProtoSchemaType::kUint32));
   return fields;
 }
 
