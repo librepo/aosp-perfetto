@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60b0869b_6f8aaba4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-30T16:51:53Z",
+      "side": 1,
+      "message": "This was a tool to prove that compact_sched encoding/tricks are valid (take trace, re-encode, check trcae_processor queries return the same data), but we haven\u0027t needed it since afaik. Instead of trying to update it with sched_waking common_flags support, I decided to remove the tool entirely. We can always reintroduce it later if needed.",
+      "parentUuid": "cdac4702_dc37dfa9",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "f73092c8365259679066f718aa244fe7d3d5df44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81139041_ea76da1a",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-29T09:39:11Z",
       "side": 1,
       "message": "Nit: can we use the protozero constant for this field (k*FieldNumber)? And maybe even above?",
+      "range": {
+        "startLine": 39,
+        "startChar": 47,
+        "endLine": 39,
+        "endChar": 48
+      },
+      "revId": "f73092c8365259679066f718aa244fe7d3d5df44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ce4346_9ca051ea",
+        "filename": "src/traced/probes/ftrace/event_info_constants.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-30T16:51:53Z",
+      "side": 1,
+      "message": "Done, can\u0027t tell if there were concerns with depending on generated protos from this code, but looks to be fine without build rule changes.",
+      "parentUuid": "81139041_ea76da1a",
       "range": {
         "startLine": 39,
         "startChar": 47,
