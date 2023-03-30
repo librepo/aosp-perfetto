@@ -16,6 +16,46 @@
       "message": "ptal, thanks!",
       "revId": "6f53e9a43009c90aa56787bbf4373f8f6201b4ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d17ae1a_8098711a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T17:16:45Z",
+      "side": 1,
+      "message": "LGTM with one comment",
+      "revId": "6f53e9a43009c90aa56787bbf4373f8f6201b4ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d1daee1_e339e6cc",
+        "filename": "src/tools/proto_merger/proto_merger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T17:16:45Z",
+      "side": 1,
+      "message": "can you special-case this for AToms.\nLike do something like:\nif the type is Atom (or EndsWith \"Atom\") be silent\nIf not make a PERFETTO_FATAL",
+      "range": {
+        "startLine": 187,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 33
+      },
+      "revId": "6f53e9a43009c90aa56787bbf4373f8f6201b4ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
