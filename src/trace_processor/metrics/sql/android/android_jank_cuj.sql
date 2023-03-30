@@ -92,6 +92,7 @@ SELECT
           'id', cuj_id,
           'name', cuj_name,
           'process', process_metadata,
+          'layer_id', layer_id,
           'ts', COALESCE(boundary.ts, cuj.ts),
           'dur', COALESCE(boundary.dur, cuj.dur),
           'counter_metrics', (

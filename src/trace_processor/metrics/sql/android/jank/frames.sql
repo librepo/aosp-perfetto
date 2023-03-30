@@ -49,6 +49,10 @@ JOIN actual_timeline_with_vsync timeline
     AND vsync <= vsync_max
 LEFT JOIN expected_frame_timeline_slice expected
   ON expected.upid = timeline.upid AND expected.name = timeline.name
+WHERE (
+    boundary.layer_id = CAST(SUBSTR(timeline.layer_name, INSTR(timeline.layer_name, '#') + 1 ) AS INTEGER)
+    OR boundary.layer_id IS NULL
+    )
 GROUP BY cuj_id, vsync;
 
 
