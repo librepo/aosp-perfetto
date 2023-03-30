@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b156b4d4_906493d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-30T13:26:32Z",
+      "side": 1,
+      "message": "(LGTM but still looking at the followup change)",
+      "revId": "a537b661fbf304a47cb51a6587c37b3e0b0cc2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7a0ca62_27788904",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-30T13:26:32Z",
+      "side": 1,
+      "message": "Not blocking for this CL since it\u0027s nothing new, but we need to double-check if this comment is stale, since ftrace_clock_ stuff might precede the cpu field.",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 330,
+        "endChar": 55
+      },
+      "revId": "a537b661fbf304a47cb51a6587c37b3e0b0cc2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdafc539_49060973",
