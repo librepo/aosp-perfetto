@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdafc539_49060973",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T13:05:20Z",
+      "side": 1,
+      "message": "Maybe in the next CL add a comment that reminds that // bundler.FinalizeAndSymbolize() runs here as part of RAII destruction.\n\nRAII is nice but makes that code magically disappear from a readability viewpoint.\n\nI wouldn\u0027t be opposed of having an explicit call to that (Which will cause a 2nd empty call that earlies out in if (!packet), but up to you. I\u0027d add at least a comment as it helps reasoning about the code.",
+      "revId": "a537b661fbf304a47cb51a6587c37b3e0b0cc2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a7f5224_2538e90a",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T13:05:20Z",
+      "side": 1,
+      "message": "not a big deal but why is this null-initialized?\nI agree thtat these fields can be not-initialized because the (right-hand-side) const forces them to be constructor-initialized.\n\nNot a big deal though so not worth respinning a new patchset just for this. Mostly curious if there is a rationale",
+      "range": {
+        "startLine": 102,
+        "startChar": 62,
+        "endLine": 102,
+        "endChar": 69
+      },
+      "revId": "a537b661fbf304a47cb51a6587c37b3e0b0cc2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
