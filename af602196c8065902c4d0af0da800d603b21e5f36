@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ea49b9_cd2825db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-30T18:29:49Z",
+      "side": 1,
+      "message": "Think the automerger outage is causing the presubmit failures, will wait until that settles before I can submit.",
+      "revId": "af602196c8065902c4d0af0da800d603b21e5f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
