@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39562819_a18a80e1",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T16:27:27Z",
+      "side": 1,
+      "message": "$0.02 comment I realized now:  given that the only use we made of bundler is add_event, maybe you can just expose an AddEvent directly from bundler, and hide the GetOrCreateBundle(). Up to you it\u0027s really just cosmetic at this point.",
+      "range": {
+        "startLine": 650,
+        "startChar": 27,
+        "endLine": 650,
+        "endChar": 59
+      },
+      "revId": "74bf1e2f95cab99be4a40bbb5336512532814a3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d16737ef_f7a3c15e",
         "filename": "src/traced/probes/ftrace/cpu_reader.h",
         "patchSetId": 7
