@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09272295_b564851f",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-30T12:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd5744ce_3d0d5295",
+      "range": {
+        "startLine": 316,
+        "startChar": 2,
+        "endLine": 316,
+        "endChar": 16
+      },
+      "revId": "58c4bc41bfee27ffb826aa9bc5598d6fb8f89a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aff8dbd3_923c1a5b",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-30T10:40:05Z",
       "side": 1,
       "message": "since we are here maybe these days we should call this method FinalizeAndRunSymbolizer()",
+      "range": {
+        "startLine": 340,
+        "startChar": 25,
+        "endLine": 340,
+        "endChar": 39
+      },
+      "revId": "58c4bc41bfee27ffb826aa9bc5598d6fb8f89a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baedd643_d03133ef",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-30T12:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aff8dbd3_923c1a5b",
       "range": {
         "startLine": 340,
         "startChar": 25,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7f849e_fa0cf81b",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-30T12:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92538032_5943e161",
+      "range": {
+        "startLine": 446,
+        "startChar": 8,
+        "endLine": 446,
+        "endChar": 41
+      },
+      "revId": "58c4bc41bfee27ffb826aa9bc5598d6fb8f89a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "220fb52d_d7f686e0",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-03-30T10:40:05Z",
       "side": 1,
       "message": "can this be a class in the anonymous namespce of the .cc file?\nIt improves the readability of the header and reduces the #include pollution on the header.\n\nI try, when I can, to avoid including generated headers (pbzero.h, gen.h) in other headers, because that makes build rules more complicated. Technically speaking, when you have a header depending on a gen header, the corresponding target should have a public_deps dependency on the gen rule. if you don\u0027t the build might non-deterministically fail dependin on whether some other rule generates those .pbzero.h headers first or not. (i\u0027ve seen that happening in the past)",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "58c4bc41bfee27ffb826aa9bc5598d6fb8f89a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01f1397d_f59017aa",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-30T12:22:03Z",
+      "side": 1,
+      "message": "I agree with the principle, but in this case the class is required do be public because we have a lot of tests/benchmarks that call directly `ParsePagePayload()`. In the next CL, ParsePagePayload() needs a Bundler.\n\nI added a comment saying that this needs to be public just for testing.",
+      "parentUuid": "220fb52d_d7f686e0",
       "range": {
         "startLine": 68,
         "startChar": 8,
@@ -156,6 +252,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3317e1b8_718f55d2",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-30T12:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4baed726_2c65618f",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "58c4bc41bfee27ffb826aa9bc5598d6fb8f89a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af565722_9cf0fbc8",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-30T12:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30686888_e681f932",
+      "range": {
+        "startLine": 70,
+        "startChar": 21,
+        "endLine": 70,
+        "endChar": 34
+      },
+      "revId": "58c4bc41bfee27ffb826aa9bc5598d6fb8f89a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39a38f96_2f4491d2",
@@ -169,6 +313,30 @@
       "writtenOn": "2023-03-30T10:40:05Z",
       "side": 1,
       "message": "just compact_sched_buffer? IIRC mutable_ is something that we use only in protozero/gen to be api-compatible with libprotobuf",
+      "range": {
+        "startLine": 93,
+        "startChar": 24,
+        "endLine": 93,
+        "endChar": 32
+      },
+      "revId": "58c4bc41bfee27ffb826aa9bc5598d6fb8f89a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "949d227f_f59a4feb",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-30T12:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39a38f96_2f4491d2",
       "range": {
         "startLine": 93,
         "startChar": 24,
