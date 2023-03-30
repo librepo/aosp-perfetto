@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8b5a40d_67238b7d",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-03-30T14:06:27Z",
+      "side": 1,
+      "message": "I\u0027d argue we should fold everything back into one `if (page_header-\u003elost_events || interner_past_threshold) StartNewPacket(page_header-\u003elost_events);`.\n\nThe reason we\u0027re trying to create packets lazily is to avoid empty packets for data sources that are uninterested (or print-filter-out) in all of the events from a batch of tracing pages. However to be over the compact sched string interner threshold, it means you\u0027re recording scheduling events (and you\u0027re already going to be writing at least one packet). And I\u0027m willing to say that it\u0027s highly likely that the next chunk of pages will contain at least one scheduling event given the relative event frequency in ftrace.\n\nAs-is, I think the code is too hard to reason about and would require clarifying comments. As a reader, it\u0027s weird that one codepath calls finalize while the other doesn\u0027t. It only makes sense once you realise that StartNewPacket calls Finalize as well, and then reason about what the difference between StartNewPacket and a direct Finalize call is (not creating an immediate new trace packet).",
+      "parentUuid": "a38cd61a_840c5541",
+      "range": {
+        "startLine": 454,
+        "startChar": 14,
+        "endLine": 454,
+        "endChar": 28
+      },
+      "revId": "4afa4c58805c80bf8d29f07007d901800cc6e538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fda1fcb_f87c5694",
         "filename": "src/traced/probes/ftrace/cpu_reader.h",
         "patchSetId": 2
