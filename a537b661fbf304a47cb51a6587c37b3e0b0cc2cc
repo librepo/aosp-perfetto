@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e49f43_557bfa73",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-30T14:42:13Z",
+      "side": 1,
+      "message": "Yes, I\u0027m not sure this is current and I don\u0027t understand well enough the trace processor parsing code. Feel free to send a cl if this comment is really out of date.",
+      "parentUuid": "b7a0ca62_27788904",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 330,
+        "endChar": 55
+      },
+      "revId": "a537b661fbf304a47cb51a6587c37b3e0b0cc2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdafc539_49060973",
@@ -58,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51245276_d9eee752",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-30T14:42:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdafc539_49060973",
+      "revId": "a537b661fbf304a47cb51a6587c37b3e0b0cc2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a7f5224_2538e90a",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-03-30T13:05:20Z",
       "side": 1,
       "message": "not a big deal but why is this null-initialized?\nI agree thtat these fields can be not-initialized because the (right-hand-side) const forces them to be constructor-initialized.\n\nNot a big deal though so not worth respinning a new patchset just for this. Mostly curious if there is a rationale",
+      "range": {
+        "startLine": 102,
+        "startChar": 62,
+        "endLine": 102,
+        "endChar": 69
+      },
+      "revId": "a537b661fbf304a47cb51a6587c37b3e0b0cc2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a23e3bec_7bb4887b",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-30T14:42:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a7f5224_2538e90a",
       "range": {
         "startLine": 102,
         "startChar": 62,
