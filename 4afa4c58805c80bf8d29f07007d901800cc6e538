@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55eae48b_6fb5c6f4",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-03-30T14:42:26Z",
+      "side": 1,
+      "message": "\u003e I\u0027d argue we should fold everything back into one `if (page_header-\u003elost_events || interner_past_threshold) StartNewPacket(page_header-\u003elost_events);`\n\nDone, thanks!",
+      "parentUuid": "a8b5a40d_67238b7d",
+      "range": {
+        "startLine": 454,
+        "startChar": 14,
+        "endLine": 454,
+        "endChar": 28
+      },
+      "revId": "4afa4c58805c80bf8d29f07007d901800cc6e538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fda1fcb_f87c5694",
         "filename": "src/traced/probes/ftrace/cpu_reader.h",
         "patchSetId": 2
