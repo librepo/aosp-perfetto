@@ -64,7 +64,6 @@ function filterVisibleSlices<S extends Slice>(
   // We do not need to handle non-ending slices (where dur = -1
   // but the slice is drawn as 'infinite' length) as this is handled
   // by a special code path.
-  // TODO(hjd): Implement special code path.
 
   // While the slices are guaranteed to be ordered by timestamp we must
   // consider async slices (which are not perfectly nested). This is to
@@ -181,6 +180,9 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
   private cache: TrackCache<Array<CastInternal<T['slice']>>> =
       new TrackCache(5);
 
+  // Unfinished slices (dur = -1)
+  private unfinished = new Array<CastInternal<T['slice']>>();
+
   private readonly tableName: string;
   private maxDurNs = 0;
   private sqlState: 'UNINITIALIZED'|'INITIALIZING'|'QUERY_PENDING'|
@@ -257,6 +259,7 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
   onFullRedraw(): void {
     // Give a chance to the embedder to change colors and other stuff.
     this.onUpdatedSlices(this.slices);
+    this.onUpdatedSlices(this.unfinished);
   }
 
   protected isSelectionHandled(selection: Selection): boolean {
@@ -480,6 +483,36 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
           from ${this.tableName}`);
       const row = queryRes.firstRow({maxDur: NUM, rowCount: NUM});
       this.maxDurNs = row.maxDur;
+
+      // One off materialise the unfinished slices. There are at maximum
+      // depth of these so it's fine to keep them around always.
+      if (this.isDestroyed) {
+        return;
+      }
+      {
+        const extraCols = this.extraSqlColumns.join(',');
+        const queryRes = await this.engine.query(`
+          select
+            ts as tsq,
+            ts as tsqEnd,
+            ts,
+            -1 as dur,
+            id,
+            ${this.depthColumn()}
+            ${extraCols ? ',' + extraCols : ''}
+          from ${this.tableName}
+          where dur = -1;
+        `);
+        const unfinished = new Array<CastInternal<T['slice']>>(queryRes.numRows());
+        const it = queryRes.iter(this.getRowSpec());
+        for (let i = 0; it.valid(); it.next(), ++i) {
+          unfinished[i] = this.rowToSliceInternal(it);
+        }
+        this.onUpdatedSlices(unfinished);
+        this.unfinished = unfinished;
+        console.log(this.unfinished);
+      }
+
       this.sqlState = 'QUERY_DONE';
     } else if (
         this.sqlState === 'INITIALIZING' || this.sqlState === 'QUERY_PENDING') {
@@ -521,24 +554,16 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
     }
 
     const extraCols = this.extraSqlColumns.join(',');
-    let depthCol = 'depth';
     let maybeGroupByDepth = 'depth, ';
-    const layout = this.sliceLayout;
-    const isFlat = (layout.maxDepth - layout.minDepth) <= 1;
     // maxDepth === minDepth only makes sense if track is empty which on the
     // one hand isn't very useful (and so maybe should be an error) on the
     // other hand I can see it happening if someone does:
     // minDepth = min(slices.depth); maxDepth = max(slices.depth);
     // and slices is empty, so we treat that as flat.
-    if (isFlat) {
-      depthCol = `${this.sliceLayout.minDepth} as depth`;
+    if (this.isFlat()) {
       maybeGroupByDepth = '';
     }
 
-    // TODO(hjd): Re-reason and improve this query:
-    // - Materialize the unfinished slices one off.
-    // - Avoid the union if we know we don't have any -1 slices.
-    // - Maybe we don't need the union at all and can deal in TS?
     if (this.isDestroyed) {
       this.sqlState = 'QUERY_DONE';
       return;
@@ -546,38 +571,21 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
     // TODO(hjd): Count and expose the number of slices summarized in
     // each bucket?
     const queryRes = await this.engine.query(`
-    with q1 as (
       select
         ${queryTsq} as tsq,
         ${queryTsqEnd} as tsqEnd,
         ts,
         max(dur) as dur,
         id,
-        ${depthCol}
+        ${this.depthColumn()}
         ${extraCols ? ',' + extraCols : ''}
       from ${this.tableName}
       where
         ts >= ${slicesKey.startNs - this.maxDurNs /* - durNs */} and
-        ts <= ${slicesKey.endNs /* + durNs */}
+        ts <= ${slicesKey.endNs /* + durNs */} and
+        dur >= 0
       group by ${maybeGroupByDepth} tsq
-      order by tsq),
-    q2 as (
-      select
-        ${queryTsq} as tsq,
-        ${queryTsqEnd} as tsqEnd,
-        ts,
-        -1 as dur,
-        id,
-        ${depthCol}
-        ${extraCols ? ',' + extraCols : ''}
-      from ${this.tableName}
-      where dur = -1
-      group by ${maybeGroupByDepth} tsq
-      )
-      select min(dur) as _unused, * from
-      (select * from q1 union all select * from q2)
-      group by ${maybeGroupByDepth} tsq
-      order by tsq
+      order by tsq;
     `);
 
     // Here convert each row to a Slice. We do what we can do
@@ -661,6 +669,19 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
     return undefined;
   }
 
+  private isFlat(): boolean {
+    // maxDepth === minDepth only makes sense if track is empty which on the
+    // one hand isn't very useful (and so maybe should be an error) on the
+    // other hand I can see it happening if someone does:
+    // minDepth = min(slices.depth); maxDepth = max(slices.depth);
+    // and slices is empty, so we treat that as flat.
+    return (this.sliceLayout.maxDepth - this.sliceLayout.minDepth) <= 1;
+  }
+
+  private depthColumn(): string {
+    return this.isFlat() ? `${this.sliceLayout.minDepth} as depth` : 'depth';
+  }
+
   onMouseMove(position: {x: number, y: number}): void {
     this.hoverPos = position;
     this.updateHoveredSlice(this.findSlice(position));
@@ -703,8 +724,8 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
 
   private getVisibleSlicesInternal(startS: number, endS: number):
       Array<CastInternal<T['slice']>> {
-    return filterVisibleSlices<CastInternal<T['slice']>>(
-        this.slices, startS, endS);
+    const slices = filterVisibleSlices<CastInternal<T['slice']>>(this.slices, startS, endS);
+    return slices.concat(this.unfinished);
   }
 
   private updateSliceAndTrackHeight() {
