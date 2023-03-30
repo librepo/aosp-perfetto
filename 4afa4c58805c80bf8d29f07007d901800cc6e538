@@ -282,6 +282,30 @@
       },
       "revId": "4afa4c58805c80bf8d29f07007d901800cc6e538",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebc05c5_959b500c",
+        "filename": "src/traced/probes/ftrace/cpu_reader_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T16:25:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6a3eb7bc_15f4e59a",
+      "range": {
+        "startLine": 385,
+        "startChar": 6,
+        "endLine": 385,
+        "endChar": 35
+      },
+      "revId": "4afa4c58805c80bf8d29f07007d901800cc6e538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

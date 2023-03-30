@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5649fa94_0d2b87c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T16:25:52Z",
+      "side": 1,
+      "message": "Thanks this looks way more readable now. LGTM with a tiny comment",
+      "revId": "74bf1e2f95cab99be4a40bbb5336512532814a3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d16737ef_f7a3c15e",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-03-30T16:25:52Z",
+      "side": 1,
+      "message": "this \"if (...)\" seems redundant as GetOrCreate does the same. given both methods are inline, I expect the compiler to do the right thing (inline the GetOrcreateBundle).\nSo I\u0027d jus twrite this as\n```\nGetOrCreateBundle();\nreturn \u0026compact_sched_buffer_;\n```",
+      "range": {
+        "startLine": 102,
+        "startChar": 11,
+        "endLine": 102,
+        "endChar": 18
+      },
+      "revId": "74bf1e2f95cab99be4a40bbb5336512532814a3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
