@@ -28,6 +28,7 @@ import {
   ThreadStateSqlId,
   toTraceTime,
   TPTimestamp,
+  Utid,
 } from './sql_types';
 import {
   constraintsToQueryFragment,
@@ -60,7 +61,13 @@ export interface ThreadState {
   blockedFunction?: string;
 
   thread?: ThreadInfo;
-  wakerThread?: ThreadInfo;
+  wakerThreadInfo?: WakerThreadInfo;
+}
+
+interface WakerThreadInfo {
+  wakerThreadStateSqlId: ThreadStateSqlId,
+  wakerThreadStateTs: TPTimestamp,
+  wakerThread: ThreadInfo,
 }
 
 // Gets a list of thread state objects from Trace Processor with given
@@ -69,21 +76,33 @@ export async function getThreadStateFromConstraints(
     engine: EngineProxy, constraints: SQLConstraints): Promise<ThreadState[]> {
   const query = await engine.query(`
     SELECT
-      thread_state.id as threadStateSqlId,
+    out_thread_state.id as threadStateSqlId,
       (select sched.id
         from sched
-        where sched.ts=thread_state.ts and sched.utid=thread_state.utid
+        where sched.ts=out_thread_state.ts and sched.utid=out_thread_state.utid
         limit 1
        ) as schedSqlId,
       ts,
-      thread_state.dur as dur,
-      thread_state.cpu as cpu,
+      out_thread_state.dur as dur,
+      out_thread_state.cpu as cpu,
       state,
-      thread_state.blocked_function as blockedFunction,
+      out_thread_state.blocked_function as blockedFunction,
       io_wait as ioWait,
-      thread_state.utid as utid,
-      waker_utid as wakerUtid
-    FROM thread_state
+      out_thread_state.utid as utid,
+      waker_utid as wakerUtid,
+      iif(waker_utid = null, null, (
+        select id
+          from thread_state
+          where utid = out_thread_state.waker_utid
+            and ts <= out_thread_state.ts order by ts DESC limit 1)
+      ) as wakerThreadStateId,
+      iif(waker_utid = null, null, (
+        select ts
+          from thread_state
+          where utid = out_thread_state.waker_utid
+            and ts <= out_thread_state.ts order by ts DESC limit 1)
+      ) as wakerThreadThreadTs
+    FROM thread_state as out_thread_state
     ${constraintsToQueryFragment(constraints)}`);
   const it = query.iter({
     threadStateSqlId: NUM,
@@ -96,6 +115,8 @@ export async function getThreadStateFromConstraints(
     ioWait: NUM_NULL,
     utid: NUM,
     wakerUtid: NUM_NULL,
+    wakerThreadStateId: NUM_NULL,
+    wakerThreadThreadTs: NUM_NULL,
   });
 
   const result: ThreadState[] = [];
@@ -103,6 +124,15 @@ export async function getThreadStateFromConstraints(
   for (; it.valid(); it.next()) {
     const ioWait = it.ioWait === null ? undefined : it.ioWait > 0;
     const wakerUtid = asUtid(it.wakerUtid || undefined);
+
+    let wakerThreadInfo = undefined
+    if (wakerUtid) {
+      wakerThreadInfo = {
+        wakerThreadStateSqlId: it.wakerThreadStateId,
+        wakerThreadStateTs: it.wakerThreadThreadTs,
+        wakerThread: await getThreadInfo(engine, wakerUtid)
+      } as WakerThreadInfo
+    }
 
     // TODO(altimin): Consider fetcing thread / process info using a single
     // query instead of one per row.
@@ -115,8 +145,7 @@ export async function getThreadStateFromConstraints(
       state: translateState(it.state || undefined, ioWait),
       blockedFunction: it.blockedFunction || undefined,
       thread: await getThreadInfo(engine, asUtid(it.utid)),
-      wakerThread: wakerUtid ? await getThreadInfo(engine, wakerUtid) :
-                               undefined,
+      wakerThreadInfo: wakerThreadInfo,
     });
   }
   return result;
@@ -149,6 +178,32 @@ export function goToSchedSlice(cpu: number, id: SchedSqlId, ts: TPTimestamp) {
   }
   globals.makeSelection(Actions.selectSlice({id, trackId}));
   scrollToTrackAndTs(trackId, ts);
+}
+
+export function goToThreadStateSlice(
+    id: ThreadStateSqlId, utid: Utid, ts: TPTimestamp) {
+  if (id === undefined || utid === undefined
+      || ts === undefined) {
+    return;
+  }
+
+  let trackId: string|number|undefined;
+  for (const track of Object.values(globals.state.tracks)) {
+    if (track.kind === 'ThreadStateTrack' &&
+        (track.config as {utid: number}).utid === utid) {
+      trackId = track.id;
+    }
+  }
+
+  if (trackId && id) {
+    globals.makeSelection(Actions.selectThreadState({
+      id,
+      trackId: trackId.toString(),
+    }));
+
+    scrollToTrackAndTs(
+        trackId, ts, true);
+  }
 }
 
 function stateToValue(
@@ -184,11 +239,22 @@ export function threadStateToDict(state: ThreadState): Dict {
   result['Process'] = maybeValue(process ? getProcessName(process) : undefined);
   const thread = state?.thread;
   result['Thread'] = maybeValue(thread ? getThreadName(thread) : undefined);
-  if (state.wakerThread) {
-    const process = state.wakerThread.process;
+  const wakeThreadStateInfo = state.wakerThreadInfo;
+  if (wakeThreadStateInfo) {
+    const process = wakeThreadStateInfo.wakerThread.process;
     result['Waker'] = dict({
       'Process': maybeValue(process ? getProcessName(process) : undefined),
-      'Thread': maybeValue(getThreadName(state.wakerThread)),
+      'Thread': maybeValue(`${wakeThreadStateInfo.wakerThread.name}
+                                [${wakeThreadStateInfo.wakerThread.tid}]`, {
+        rightButton: {
+          action: () => {
+            goToThreadStateSlice(wakeThreadStateInfo.wakerThreadStateSqlId,
+                  wakeThreadStateInfo.wakerThread.utid,
+                  wakeThreadStateInfo.wakerThreadStateTs)
+          },
+          hoverText: 'Go to Thread State Slice',
+        },
+      })
     });
   }
   result['SQL id'] = value(`thread_state[${state.threadStateSqlId}]`, {
