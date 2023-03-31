@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8cccedf_45081b19",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2023-03-31T15:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff2d5a9a_87c727c1",
+      "range": {
+        "startLine": 880,
+        "startChar": 0,
+        "endLine": 880,
+        "endChar": 33
+      },
+      "revId": "20f709feacaac854a26c01efc4198cd3dfca3e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f46d10b4_405b8dc2",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-30T15:38:31Z",
       "side": 1,
       "message": "I think we don\u0027t need the CASE WHEN and can just SELECT directly and if the marker is missing then we\u0027ll get a NULL",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 12
+      },
+      "revId": "20f709feacaac854a26c01efc4198cd3dfca3e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d40b4c47_af9b16ed",
+        "filename": "src/trace_processor/metrics/sql/android/jank/cujs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2023-03-31T15:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f46d10b4_405b8dc2",
       "range": {
         "startLine": 86,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77ce19f2_fe9de627",
+        "filename": "src/trace_processor/metrics/sql/android/jank/cujs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2023-03-31T15:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27a14e06_0b179964",
+      "range": {
+        "startLine": 93,
+        "startChar": 80,
+        "endLine": 93,
+        "endChar": 81
+      },
+      "revId": "20f709feacaac854a26c01efc4198cd3dfca3e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f55a5bc_afb906b1",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-03-30T15:38:31Z",
       "side": 1,
       "message": "maybe let\u0027s also add the layer_id marker to one of the CUJs in here to have test coverage for that?\n\nAnd a frame timeline frame with the same vsync but a different layer name so we see it\u0027s discarded in the script",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "20f709feacaac854a26c01efc4198cd3dfca3e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "872ca61d_d6012d97",
+        "filename": "test/trace_processor/diff_tests/graphics/android_jank_cuj.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2023-03-31T15:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f55a5bc_afb906b1",
       "range": {
         "startLine": 27,
         "startChar": 0,
