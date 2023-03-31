@@ -28,6 +28,11 @@ import {globals} from './globals';
 export type TPTimestamp = number&{
   __type: 'TPTimestamp'
 }
+export function asTPTimestamp(v: number): TPTimestamp;
+export function asTPTimestamp(v?: number): TPTimestamp|undefined;
+export function asTPTimestamp(v?: number): TPTimestamp|undefined {
+  return v as (TPTimestamp | undefined);
+}
 
 // TODO: unify this with common/time.ts.
 export function toTraceTime(ts: TPTimestamp): number {
@@ -64,4 +69,10 @@ export type SchedSqlId = number&{
 // Id into |thread_state| SQL table.
 export type ThreadStateSqlId = number&{
   __type: 'ThreadStateSqlId'
+}
+
+export function asThreadStateSqlId(v: number): ThreadStateSqlId;
+export function asThreadStateSqlId(v?: number): ThreadStateSqlId|undefined;
+export function asThreadStateSqlId(v?: number): ThreadStateSqlId|undefined {
+  return v as (ThreadStateSqlId | undefined);
 }

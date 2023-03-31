@@ -14,12 +14,16 @@
 
 import * as m from 'mithril';
 
-import {Actions} from '../common/actions';
 import {translateState} from '../common/thread_state';
 import {timeToCode, toNs} from '../common/time';
 import {globals, SliceDetails, ThreadDesc} from './globals';
-import {scrollToTrackAndTs} from './scroll_helper';
 import {SlicePanel} from './slice_panel';
+import {goToThreadStateSlice} from './thread_state'
+import {
+  asUtid,
+  asTPTimestamp,
+  asThreadStateSqlId
+} from './sql_types';
 
 export class SliceDetailsPanel extends SlicePanel {
   view() {
@@ -154,27 +158,15 @@ export class SliceDetailsPanel extends SlicePanel {
 
     if (sliceInfo.id === undefined || sliceInfo.ts === undefined ||
         sliceInfo.dur === undefined || sliceInfo.cpu === undefined ||
-        threadInfo === undefined) {
+        sliceInfo.threadStateId === undefined || threadInfo === undefined) {
       return;
     }
 
-    let trackId: string|number|undefined;
-    for (const track of Object.values(globals.state.tracks)) {
-      if (track.kind === 'ThreadStateTrack' &&
-          (track.config as {utid: number}).utid === threadInfo.utid) {
-        trackId = track.id;
-      }
-    }
-
-    if (trackId && sliceInfo.threadStateId) {
-      globals.makeSelection(Actions.selectThreadState({
-        id: sliceInfo.threadStateId,
-        trackId: trackId.toString(),
-      }));
-
-      scrollToTrackAndTs(
-          trackId, toNs(sliceInfo.ts + globals.state.traceTime.startSec), true);
-    }
+    goToThreadStateSlice(
+      asThreadStateSqlId(sliceInfo.threadStateId),
+      asUtid(threadInfo.utid),
+      asTPTimestamp(toNs(sliceInfo.ts + globals.state.traceTime.startSec))
+    );
   }
 
   renderCanvas() {}
