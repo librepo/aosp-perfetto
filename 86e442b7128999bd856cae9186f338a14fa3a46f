@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ba3047_7943e007",
+        "filename": "protos/perfetto/metrics/android/jank_cuj_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2023-03-31T15:41:27Z",
+      "side": 1,
+      "message": "nit: let\u0027s drop \"Initial\"? I think layer name will be constant during the CUJ",
+      "range": {
+        "startLine": 60,
+        "startChar": 7,
+        "endLine": 60,
+        "endChar": 14
+      },
+      "revId": "86e442b7128999bd856cae9186f338a14fa3a46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
