@@ -16,6 +16,23 @@
       "message": "Apologies for the spam, just trying to get the CI running",
       "revId": "d133b270694caca3bc36500b30d23187606a7ea2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a560a5b8_fd1c2a01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-03T12:08:15Z",
+      "side": 1,
+      "message": "lgtm! but think we have to update the screenshots",
+      "revId": "d133b270694caca3bc36500b30d23187606a7ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
