@@ -13,33 +13,35 @@
 // limitations under the License.
 
 import {
-  BoolType,
+  Bool,
   Event,
-  IdType,
+  Id,
   KeySet,
-  NullType,
-  NumType,
-  StrType,
+  Null,
+  Num,
+  Str,
 } from './event_set';
 
+// XXX
 export function keySetMustHaveId(): KeySet {
-  // @ts-expect-error
+  // @xts-expect-error
   const ks: KeySet = {};
   return ks;
 }
 
+// XXX
 export function keySetMustHaveCorrectIdType(): KeySet {
   const ks: KeySet = {
-    // @ts-expect-error
-    id: StrType,
+    // @xts-expect-error
+    id: Str,
   };
   return ks;
 }
 
 export function eventMustHaveAllKeys(): Event<KeySet> {
   const ks = {
-    id: IdType,
-    foo: StrType,
+    id: Id,
+    foo: Str,
   };
 
   // @ts-expect-error
@@ -52,11 +54,31 @@ export function eventMustHaveAllKeys(): Event<KeySet> {
 
 export function eventMayHaveNonKeyTypeValues(): Event<KeySet> {
   const ks = {
-    id: IdType,
-    foo: StrType,
-    bar: NumType,
-    baz: BoolType,
-    xyzzy: NullType,
+    id: Id,
+    foo: Str,
+    bar: Num,
+    baz: Bool,
+    xyzzy: Null,
+  };
+
+  const event: Event<typeof ks> = {
+    id: 'myid',
+    foo: 'foo',
+    bar: 32,
+    baz: false,
+    xyzzy: null,
+  };
+
+  return event;
+}
+
+export function foo(): Event<KeySet> {
+  const ks = {
+    id: Id,
+    foo: Str,
+    bar: Num,
+    baz: Bool,
+    xyzzy: Null,
   };
 
   const event: Event<typeof ks> = {
