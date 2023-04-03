@@ -163,6 +163,30 @@
       },
       "revId": "70d4179a329503bb8697ec7a6c65d419833b9986",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "711c6b86_eb9feaf4",
+        "filename": "src/trace_processor/metrics/sql/webview/webview_jank_approximation.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-03T21:16:40Z",
+      "side": 1,
+      "message": "Moved the queries that produce an intermediate view to src/trace_processor/stdlib/webview. Regarding debug track visualization: we should be able to do this with all *jank_slices tables since they already have the jank_id, ts and dur fields (added an example in http://b/273555049#comment35). Is this what you meant or am I missing something?",
+      "parentUuid": "c8e1cd1c_53a55dcd",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "70d4179a329503bb8697ec7a6c65d419833b9986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
