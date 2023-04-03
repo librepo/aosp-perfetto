@@ -229,3 +229,57 @@ AS
 SELECT parent.id AS parent_id, child.* FROM android_monitor_contention child
 LEFT JOIN android_monitor_contention parent ON child.blocked_utid = parent.blocking_utid
     AND parent.ts BETWEEN child.ts AND child.ts + child.dur;
+
+CREATE VIEW internal_blocking_thread_state
+AS
+SELECT utid AS blocking_utid, ts, dur, state, blocked_function
+FROM thread_state;
+
+CREATE VIRTUAL TABLE internal_sp_monitor_contention_chain_thread_state
+USING
+  SPAN_JOIN(android_monitor_contention_chain PARTITIONED blocking_utid,
+            internal_blocking_thread_state PARTITIONED blocking_utid);
+
+-- Aggregated blocked_functions on the 'blocking thread', the thread holding the lock.
+-- This builds on the data from |android_monitor_contention_chain| and
+-- for each contention slice, it returns the aggregated sum of all the thread states on the
+-- blocking thread
+--
+-- @column id slice id of the monitor contention
+-- @column thread_state a thread_state that occurred in the blocking thread during the contention
+-- @column thread_state_dur aggregated dur of the |thread_state| in the blocking thread during the
+-- contention
+-- @column thread_state_count aggregated count of the |thread_state| in the blocking thread during
+-- the contention
+CREATE VIEW android_monitor_contention_chain_thread_state_by_txn
+AS
+SELECT
+  id,
+  state AS thread_state,
+  SUM(dur) AS thread_state_dur,
+  COUNT(dur) AS thread_state_count
+FROM internal_sp_monitor_contention_chain_thread_state
+GROUP BY id, thread_state;
+
+-- Aggregated blocked_functions on the 'blocking thread', the thread holding the lock
+-- This builds on the data from |android_monitor_contention_chain| and
+-- for each contention, it returns the aggregated sum of all the kernel
+-- blocked function durations on the blocking htread
+--
+-- @column id slice id of the monitor contention
+-- @column blocked_function blocked kernel function in a thread state in the blocking thread during
+-- the contention
+-- @column blocked_function_dur aggregated dur of the |blocked_function| in the blocking thread
+-- during the contention
+-- @column blocked_function_count aggregated count of the |blocked_function| in the blocking thread
+-- during the contention
+CREATE VIEW android_monitor_contention_chain_blocked_functions_by_txn
+AS
+SELECT
+  id,
+  blocked_function,
+  SUM(dur) AS blocked_function_dur,
+  COUNT(dur) AS blocked_function_count
+FROM internal_sp_monitor_contention_chain_thread_state
+WHERE blocked_function IS NOT NULL
+GROUP BY id, blocked_function;
