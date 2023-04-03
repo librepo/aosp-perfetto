@@ -21,6 +21,7 @@
 
 #include <list>
 #include <map>
+#include <optional>
 #include <string>
 
 // We include this intentionally instead of forward declaring to allow
@@ -60,11 +61,14 @@ class FilterUtil {
   // perfetto.protos.ProtoFilter (see proto_filter.proto).
   std::string GenerateFilterBytecode();
 
-  // Prints the list of messages and fields onto stdout in a diff-friendly text
+  // Prints the list of messages and fields onto `out` in a diff-friendly text
   // format. Example:
   // PowerRails                 2 message  energy_data     PowerRails.EnergyData
   // PowerRails.RailDescriptor  1 uint32   index
-  void PrintAsText();
+  // If the optional bytecode filter is given, only the fields allowed by the
+  // bytecode are printed.
+  void PrintAsText(FILE* out = stdout,
+                   std::optional<std::string> filter_bytecode = {});
 
   // Resolves an array of field ids into a dot-concatenated field names.
   // E.g., [2,5,1] -> ".trace.packet.timestamp".
