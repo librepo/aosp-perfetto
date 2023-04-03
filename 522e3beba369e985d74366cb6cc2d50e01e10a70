@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc7ab2d_b37dd4e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-03T10:22:36Z",
+      "side": 1,
+      "message": "Oh cool. Small comments but otherwise lgtm",
+      "revId": "522e3beba369e985d74366cb6cc2d50e01e10a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3812fc1d_83880647",
+        "filename": "src/protozero/filtering/filter_util.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-03T10:22:36Z",
+      "side": 1,
+      "message": "// \u003cFilter msg_index, Message\u003e",
+      "range": {
+        "startLine": 234,
+        "startChar": 55,
+        "endLine": 234,
+        "endChar": 56
+      },
+      "revId": "522e3beba369e985d74366cb6cc2d50e01e10a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6188cfc_46b0e0b2",
+        "filename": "src/protozero/filtering/filter_util.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-03T10:22:36Z",
+      "side": 1,
+      "message": "imho this was a bit nicer to read if you inverted the order, putting outside the\n\"if this is a nested type\" and the \"if(filter)\" inside.\nThe walking order doesn\u0027t change if you have the filter, right?",
+      "range": {
+        "startLine": 259,
+        "startChar": 7,
+        "endLine": 260,
+        "endChar": 64
+      },
+      "revId": "522e3beba369e985d74366cb6cc2d50e01e10a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "466c5562_08a2f05a",
+        "filename": "src/protozero/filtering/filter_util.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-03T10:22:36Z",
+      "side": 1,
+      "message": "out of curiosity, is there any case when we do NOT want to print to stdout?\nOr are you going to usi this in some other CL?",
+      "range": {
+        "startLine": 70,
+        "startChar": 19,
+        "endLine": 70,
+        "endChar": 37
+      },
+      "revId": "522e3beba369e985d74366cb6cc2d50e01e10a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3283ac89_08f4379a",
+        "filename": "src/protozero/filtering/filter_util_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-03T10:22:36Z",
+      "side": 1,
+      "message": "nit: stray spaces in this blob of text",
+      "range": {
+        "startLine": 224,
+        "startChar": 17,
+        "endLine": 224,
+        "endChar": 18
+      },
+      "revId": "522e3beba369e985d74366cb6cc2d50e01e10a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dcf3437_47c0ec02",
+        "filename": "src/protozero/filtering/filter_util_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-03T10:22:36Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 294,
+        "startChar": 17,
+        "endLine": 294,
+        "endChar": 18
+      },
+      "revId": "522e3beba369e985d74366cb6cc2d50e01e10a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
