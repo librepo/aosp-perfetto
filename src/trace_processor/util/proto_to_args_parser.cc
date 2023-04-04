@@ -296,6 +296,9 @@ base::Status ProtoToArgsParser::ParseSimpleField(
     const FieldDescriptor& descriptor,
     const protozero::Field& field,
     Delegate& delegate) {
+  //PERFETTO_DLOG("ProtoToArgsParser::ParseSimpleField descriptor name=%s, number=%d, type=%d", descriptor.name().c_str(), descriptor.number(), descriptor.type());
+  //PERFETTO_DLOG("ProtoToArgsParser::ParseSimpleField field id=%d, type=%d", field.id(), static_cast<std::uint32_t>(field.type()));
+
   using FieldDescriptorProto = protos::pbzero::FieldDescriptorProto;
   switch (descriptor.type()) {
     case FieldDescriptorProto::TYPE_INT32:
