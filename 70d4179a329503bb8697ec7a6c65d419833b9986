@@ -187,6 +187,30 @@
       },
       "revId": "70d4179a329503bb8697ec7a6c65d419833b9986",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e14e63e_faa0627e",
+        "filename": "src/trace_processor/metrics/sql/webview/webview_jank_approximation.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1562839
+      },
+      "writtenOn": "2023-04-04T16:08:58Z",
+      "side": 1,
+      "message": "yes, I think that should be fine",
+      "parentUuid": "711c6b86_eb9feaf4",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "70d4179a329503bb8697ec7a6c65d419833b9986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
