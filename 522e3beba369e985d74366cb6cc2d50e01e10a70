@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a4e2324_f877e269",
+        "filename": "src/protozero/filtering/filter_util.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-04-04T07:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3812fc1d_83880647",
+      "range": {
+        "startLine": 234,
+        "startChar": 55,
+        "endLine": 234,
+        "endChar": 56
+      },
+      "revId": "522e3beba369e985d74366cb6cc2d50e01e10a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6188cfc_46b0e0b2",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-03T10:22:36Z",
       "side": 1,
       "message": "imho this was a bit nicer to read if you inverted the order, putting outside the\n\"if this is a nested type\" and the \"if(filter)\" inside.\nThe walking order doesn\u0027t change if you have the filter, right?",
+      "range": {
+        "startLine": 259,
+        "startChar": 7,
+        "endLine": 260,
+        "endChar": 64
+      },
+      "revId": "522e3beba369e985d74366cb6cc2d50e01e10a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45af6352_b73ee000",
+        "filename": "src/protozero/filtering/filter_util.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-04-04T07:52:14Z",
+      "side": 1,
+      "message": "Yeah, agreed that this could be a little easier to parse. Simplified it a bit. The order is the same with and without a filter.",
+      "parentUuid": "d6188cfc_46b0e0b2",
       "range": {
         "startLine": 259,
         "startChar": 7,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d63d5729_51d604e1",
+        "filename": "src/protozero/filtering/filter_util.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-04-04T07:52:14Z",
+      "side": 1,
+      "message": "Nah, stdout is all we need. I just had this here for testing. Moved it to a test-only method instead.",
+      "parentUuid": "466c5562_08a2f05a",
+      "range": {
+        "startLine": 70,
+        "startChar": 19,
+        "endLine": 70,
+        "endChar": 37
+      },
+      "revId": "522e3beba369e985d74366cb6cc2d50e01e10a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3283ac89_08f4379a",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2fa834_eb3b955e",
+        "filename": "src/protozero/filtering/filter_util_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-04-04T07:52:14Z",
+      "side": 1,
+      "message": "Fixed -- turns out there were extra spaces in the output.",
+      "parentUuid": "3283ac89_08f4379a",
+      "range": {
+        "startLine": 224,
+        "startChar": 17,
+        "endLine": 224,
+        "endChar": 18
+      },
+      "revId": "522e3beba369e985d74366cb6cc2d50e01e10a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dcf3437_47c0ec02",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-04-03T10:22:36Z",
       "side": 1,
       "message": "and here",
+      "range": {
+        "startLine": 294,
+        "startChar": 17,
+        "endLine": 294,
+        "endChar": 18
+      },
+      "revId": "522e3beba369e985d74366cb6cc2d50e01e10a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d98de2c_3b10b9aa",
+        "filename": "src/protozero/filtering/filter_util_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-04-04T07:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dcf3437_47c0ec02",
       "range": {
         "startLine": 294,
         "startChar": 17,
