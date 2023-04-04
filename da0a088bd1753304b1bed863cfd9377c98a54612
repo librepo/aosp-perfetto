@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef76fce_48daa1b4",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v2.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-04-04T16:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9693cfd_5ba7eb31",
+      "range": {
+        "startLine": 24,
+        "startChar": 22,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "da0a088bd1753304b1bed863cfd9377c98a54612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "644efbf1_63c795a5",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-16T18:08:00Z",
       "side": 1,
       "message": "This should be scroll_processing_ms to match what it means in ScrollJank proto.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/protos/perfetto/metrics/chrome/scroll_jank.proto;l\u003d28;drc\u003d8ddab3a6a3df80e95c72e1b70158d6949eb93c05",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "da0a088bd1753304b1bed863cfd9377c98a54612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3afa7d0e_1e9cdd70",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v2.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-04-04T16:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "644efbf1_63c795a5",
       "range": {
         "startLine": 25,
         "startChar": 18,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb85ced4_f0cc5ad7",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v2.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-04-04T16:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e6502f9_9817ccfb",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "da0a088bd1753304b1bed863cfd9377c98a54612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de37fbc3_6fc0561a",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a91646ca_24880fb4",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v2.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-04-04T16:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de37fbc3_6fc0561a",
+      "range": {
+        "startLine": 29,
+        "startChar": 18,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "da0a088bd1753304b1bed863cfd9377c98a54612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37e1c730_94cac2df",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-03-16T18:08:00Z",
       "side": 1,
       "message": "Also you should add a comment from ScrollJank that explains its computation.\n\nThis should be scroll_jank_percentage to match ScrollJank proto\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/protos/perfetto/metrics/chrome/scroll_jank.proto;l\u003d26;drc\u003d8ddab3a6a3df80e95c72e1b70158d6949eb93c05",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "da0a088bd1753304b1bed863cfd9377c98a54612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c35c234_46483740",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v2.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-04-04T16:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37e1c730_94cac2df",
       "range": {
         "startLine": 30,
         "startChar": 18,
@@ -177,6 +297,30 @@
       "side": 1,
       "message": "I\u0027m not so sure about submitting a metric without tests but fair enough.\n\nAlso won\u0027t this fail on the CI?",
       "parentUuid": "79a2a914_c7bffd72",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 5
+      },
+      "revId": "da0a088bd1753304b1bed863cfd9377c98a54612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dba5efe_3396f967",
+        "filename": "test/trace_processor/diff_tests/chrome/chrome_scroll_jank_v2.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-04-04T16:00:59Z",
+      "side": 1,
+      "message": "Updated with correct output.",
+      "parentUuid": "ef4c16e3_f3cd0034",
       "range": {
         "startLine": 3,
         "startChar": 0,
