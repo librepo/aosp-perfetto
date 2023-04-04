@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "420c8305_f7953631",
+        "filename": "perfetto.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-04-04T11:47:04Z",
+      "side": 1,
+      "message": "alternative to consider: this could execute `trigger_perfetto boottrace_boot_completed` (arg is any string, see below) so that your trace config can be written to stop the trace on that trigger explicitly, reserving the option for tracing to continue if it\u0027s more relevant to a particular investigation.\n\nSee \"stop triggers\" at https://perfetto.dev/docs/concepts/config#triggers.",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 31
+      },
+      "revId": "a858f1e00184ab0b04381c26d0902905d9638714",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
