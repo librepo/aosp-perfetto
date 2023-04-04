@@ -34,6 +34,24 @@
       "parentUuid": "be267db0_25835dbd",
       "revId": "cd7eb7b644748c5147ab5c1cc8638710b0e91862",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaece947_62c29903",
+        "filename": "protos/perfetto/metrics/webview/webview_jank_approximation.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-04T20:55:57Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "8c059f32_96ea9f60",
+      "revId": "cd7eb7b644748c5147ab5c1cc8638710b0e91862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
