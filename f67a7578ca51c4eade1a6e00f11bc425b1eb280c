@@ -34,6 +34,24 @@
       "parentUuid": "44e809c7_6c9501ea",
       "revId": "f67a7578ca51c4eade1a6e00f11bc425b1eb280c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cebcc6a2_a2762096",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-04T12:23:45Z",
+      "side": 1,
+      "message": "Thanks! I suppose aosp/2521935 looks slightly better to me, but if, for any reason this is required, that\u0027s fine as well.",
+      "parentUuid": "daa05a24_0003e454",
+      "revId": "f67a7578ca51c4eade1a6e00f11bc425b1eb280c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
