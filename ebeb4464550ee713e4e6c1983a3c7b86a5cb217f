@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46edd08c_55455d38",
+        "filename": "src/trace_processor/metrics/sql/android/android_frame_timeline_metric.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2023-04-04T09:46:22Z",
+      "side": 1,
+      "message": "Should the table pick the worst layer by aggregating using MAX() ?",
+      "revId": "ebeb4464550ee713e4e6c1983a3c7b86a5cb217f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
