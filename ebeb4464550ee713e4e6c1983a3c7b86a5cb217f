@@ -34,6 +34,24 @@
       "parentUuid": "46edd08c_55455d38",
       "revId": "ebeb4464550ee713e4e6c1983a3c7b86a5cb217f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d41eb14_e4c007ab",
+        "filename": "src/trace_processor/metrics/sql/android/android_frame_timeline_metric.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2023-04-04T11:25:32Z",
+      "side": 1,
+      "message": "Oh good catch, I think I actually shouldn\u0027t have groupedby in this query - although depends how we want to compute percentiles of dur",
+      "parentUuid": "46edd08c_55455d38",
+      "revId": "ebeb4464550ee713e4e6c1983a3c7b86a5cb217f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
