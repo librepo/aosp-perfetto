@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae1d40d_c1688288",
+        "filename": "src/trace_processor/metrics/sql/android/jank/cujs.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2023-04-04T12:32:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29ba7332_45594916",
+      "range": {
+        "startLine": 86,
+        "startChar": 16,
+        "endLine": 86,
+        "endChar": 78
+      },
+      "revId": "eab71161422d0c4dcb80cd8de83cec921d409e55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5a0d29e_6cda943a",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-04T11:30:25Z",
       "side": 1,
       "message": "As above, maybe STR_SPLIT",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 76
+      },
+      "revId": "eab71161422d0c4dcb80cd8de83cec921d409e55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11bbcf8d_522b6504",
+        "filename": "src/trace_processor/metrics/sql/android/jank/frames.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2023-04-04T12:32:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5a0d29e_6cda943a",
       "range": {
         "startLine": 60,
         "startChar": 12,
