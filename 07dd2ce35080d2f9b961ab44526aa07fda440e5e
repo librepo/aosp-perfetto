@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e04a42d3_4f2edc55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-04-04T12:56:31Z",
+      "side": 1,
+      "message": "Just a couple of nits",
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89c1e447_b769f974",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-04-04T12:56:31Z",
+      "side": 1,
+      "message": "I would do a \nSELECT *\n\nso that you can use this table in any place you would use the process table",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a87794b_1c366292",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-04-04T12:56:31Z",
+      "side": 1,
+      "message": "Select *\n\nsee above",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 11
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ca0305_eb9a58bb",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-04-04T12:56:31Z",
+      "side": 1,
+      "message": "not needed you have upid to filter on later.",
+      "range": {
+        "startLine": 75,
+        "startChar": 7,
+        "endLine": 75,
+        "endChar": 36
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b616915_25261345",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-04-04T12:56:31Z",
+      "side": 1,
+      "message": "AFAIK this table does not only contain data for webview. So I think the view name webview_... might be misleading.",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 32
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da3bdfc_7a477d47",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-04-04T12:56:31Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 13
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f136d8_30e21e80",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-04-04T12:56:31Z",
+      "side": 1,
+      "message": "WHERE upid IN (SELECT upid FROM webview_processes);",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 67
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd69424_55e73782",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-04-04T12:56:31Z",
+      "side": 1,
+      "message": "WHERE upid NOT IN (SELECT upid FROM webview_system_processes);",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 78
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c810ae77_24a13c17",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-04-04T12:56:31Z",
+      "side": 1,
+      "message": "You could simplify this a bit by just having one temp table\n\nWITH\n  v AS (\n    SELECT\n      (SELECT COUNT(DISTINCT jank_id) FROM webview_jank_slices)\n        AS webview_janks,\n      (SELECT COUNT(DISTINCT jank_id) FROM webview_janks_slices_without_startup)\n        AS webview_janks_without_startup,\n      (SELECT COUNT(DISTINCT jank_id) FROM webview_app_jank_slices)\n        AS webview_app_janks,\n      (SELECT COUNT(DISTINCT jank_id) FROM webview_total_jank_slices)\n        AS webview_total_janks,\n      (SELECT COUNT(DISTINCT jank_id) FROM webview_all_app_jank_slices)\n        AS total_janks\n  ),\n  \nAnd I believe this would give you the same results as the case statements with a lot less code:\n  \n  dummy AS (\n    SELECT 1 AS dummy\n  )\nSELECT v.* FROM v FULL OUTER JOIN dummy ON (webview_app_janks \u003e 0)\n\nNot quite sure if this is more readable though. Up to you",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 50
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e54c51_275407a9",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-04-04T12:56:31Z",
+      "side": 1,
+      "message": "Out of curiosity, why do we need to set this to null if it is zero?",
+      "range": {
+        "startLine": 166,
+        "startChar": 7,
+        "endLine": 166,
+        "endChar": 76
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
