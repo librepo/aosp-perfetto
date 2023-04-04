@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "becd638e_e00bf046",
+        "filename": "src/trace_processor/stdlib/android/monitor_contention.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-04-04T16:47:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "298958ff_d84beab7",
+      "range": {
+        "startLine": 248,
+        "startChar": 14,
+        "endLine": 248,
+        "endChar": 48
+      },
+      "revId": "3b6c9e01b92b8e651068f531812410e5d149ceda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77a70220_c3964f67",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-04T15:44:32Z",
       "side": 1,
       "message": "NIT: |thread_state|",
+      "range": {
+        "startLine": 249,
+        "startChar": 26,
+        "endLine": 249,
+        "endChar": 38
+      },
+      "revId": "3b6c9e01b92b8e651068f531812410e5d149ceda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "425b65d5_7d3dc213",
+        "filename": "src/trace_processor/stdlib/android/monitor_contention.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-04-04T16:47:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77a70220_c3964f67",
       "range": {
         "startLine": 249,
         "startChar": 26,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c41bb678_b7c4488c",
+        "filename": "src/trace_processor/stdlib/android/monitor_contention.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-04-04T16:47:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77ec1800_f0e32ed9",
+      "range": {
+        "startLine": 250,
+        "startChar": 39,
+        "endLine": 250,
+        "endChar": 42
+      },
+      "revId": "3b6c9e01b92b8e651068f531812410e5d149ceda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76f6b4c9_ffc46eda",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-04-04T15:44:32Z",
       "side": 1,
       "message": "Maybe \"Total time this thread spent in a |thread_state| during contention.\"",
+      "range": {
+        "startLine": 250,
+        "startChar": 28,
+        "endLine": 251,
+        "endChar": 13
+      },
+      "revId": "3b6c9e01b92b8e651068f531812410e5d149ceda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46f117c5_3a546fd9",
+        "filename": "src/trace_processor/stdlib/android/monitor_contention.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-04-04T16:47:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76f6b4c9_ffc46eda",
       "range": {
         "startLine": 250,
         "startChar": 28,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa5b322_ca9c6a01",
+        "filename": "src/trace_processor/stdlib/android/monitor_contention.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-04-04T16:47:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e48caa7f_30d79ca2",
+      "range": {
+        "startLine": 252,
+        "startChar": 30,
+        "endLine": 253,
+        "endChar": 17
+      },
+      "revId": "3b6c9e01b92b8e651068f531812410e5d149ceda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfe5b020_cd816168",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-04-04T15:44:32Z",
       "side": 1,
       "message": "Could you please make it not internal. We should focus on displaying full tables with proper comments, so that people can use them as intermediate tables for their own purposes. Exporting only aggregates defeats the purpose. Same with the next table.",
+      "range": {
+        "startLine": 261,
+        "startChar": 5,
+        "endLine": 261,
+        "endChar": 54
+      },
+      "revId": "3b6c9e01b92b8e651068f531812410e5d149ceda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "615aa416_a2e21f44",
+        "filename": "src/trace_processor/stdlib/android/monitor_contention.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-04-04T16:47:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfe5b020_cd816168",
       "range": {
         "startLine": 261,
         "startChar": 5,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f44e45e_8b509a7c",
+        "filename": "src/trace_processor/stdlib/android/monitor_contention.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-04-04T16:47:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67585f29_881792f0",
+      "range": {
+        "startLine": 264,
+        "startChar": 81,
+        "endLine": 264,
+        "endChar": 85
+      },
+      "revId": "3b6c9e01b92b8e651068f531812410e5d149ceda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f7f0496_285f9622",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-04-04T15:44:32Z",
       "side": 1,
       "message": "Same as previously",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 24
+      },
+      "revId": "3b6c9e01b92b8e651068f531812410e5d149ceda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9ae7938_44416816",
+        "filename": "src/trace_processor/stdlib/android/monitor_contention.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-04-04T16:47:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f7f0496_285f9622",
       "range": {
         "startLine": 272,
         "startChar": 0,
