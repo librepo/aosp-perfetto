@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e87d250_c2634e07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-04-05T14:40:53Z",
+      "side": 1,
+      "message": "LGTM. Couple of things that came to mind:\n* I wonder if PERFETTO_UNLIKELY has any effect on the generated code here, didn\u0027t check.\n* Do we need to move to a more general reentrancy check in the heapprofd client? Not sure how much of a whackamole we foresee reentrancy to be going forward, existing code seems to work well enough on bionic at least.",
+      "revId": "8a626a242620caf7509412f8d0057e9be8a28009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f275ac_66a06ce5",
+        "filename": "src/profiling/memory/malloc_interceptor_glibc_preload.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-04-05T14:40:53Z",
+      "side": 1,
+      "message": "PERFETTO_THREAD_LOCAL?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 8
+      },
+      "revId": "8a626a242620caf7509412f8d0057e9be8a28009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
