@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d666245a_94bcad3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-05T11:57:31Z",
+      "side": 1,
+      "message": "Cool! 😊 lgtm assuming ci.perfetto.dev agrees",
+      "revId": "c4d55ac515d234f6b6abfda4a8b7a3113c38f1ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
