@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "334c445f61a41b98a10a2acdca6216b73b852eee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b4eece_34e066f7",
+        "filename": "protos/perfetto/trace/statsd/statsd_atom.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-05T09:26:38Z",
+      "side": 1,
+      "message": "add a comment saying these two arrays have the same cardinality",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 2
+      },
+      "revId": "334c445f61a41b98a10a2acdca6216b73b852eee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
