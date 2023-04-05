@@ -23,6 +23,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cstddef>
 #include <vector>
 
 #include "perfetto/base/logging.h"
@@ -41,9 +42,99 @@ class SetBitsIterator;
 // A bitvector which compactly stores a vector of bools using a single bit
 // for each bool.
 class BitVector {
+ private:
+  class Block;
+  class ConstBlock;
+  class BitWord;
+
  public:
   using AllBitsIterator = internal::AllBitsIterator;
   using SetBitsIterator = internal::SetBitsIterator;
+
+  // Builder class which allows efficiently creating a BitVector by appending
+  // words. Using this class is generally far more efficient than trying to set
+  // bits directly in a BitVector or even appending one bit at a time.
+  class Builder {
+   public:
+    // Creates a Builder for building a BitVector of |size| bits.
+    explicit Builder(uint32_t size) : words(WordCeil(size - 1)), size_(size) {
+      word_ptr_ = reinterpret_cast<uint64_t*>(words.data());
+    }
+
+    // Skips forward |n| bits leaving them as zeroed.
+    void Skip(uint32_t n) {
+      PERFETTO_DCHECK(global_bit_offset_ + n <= size_);
+
+      uint32_t before_word_offset = global_bit_offset_ / BitWord::kBits;
+      uint32_t after_word_offset = (global_bit_offset_ + n) / BitWord::kBits;
+      global_bit_offset_ += n;
+      word_ptr_ +=
+          static_cast<intptr_t>(after_word_offset - before_word_offset);
+    }
+
+    // Appends a single bit to the builder.
+    // Note: |AppendWord| is far more efficient than this method so should be
+    // preferred.
+    void Append(bool value) {
+      PERFETTO_DCHECK(global_bit_offset_ < size_);
+
+      uint32_t bit_offset = global_bit_offset_ % BitWord::kBits;
+      *word_ptr_ |= static_cast<uint64_t>(value) << bit_offset;
+      word_ptr_ += bit_offset == BitWord::kBits - 1;
+      global_bit_offset_++;
+    }
+
+    // Appends a whole word to the Builder.
+    void AppendWord(uint64_t word) {
+      PERFETTO_DCHECK(global_bit_offset_ % BitWord::kBits == 0);
+      PERFETTO_DCHECK(global_bit_offset_ + BitWord::kBits <= size_);
+      *word_ptr_++ = word;
+      global_bit_offset_ += BitWord::kBits;
+    }
+
+    // Creates a BitVector from this Builder.
+    BitVector Build() && {
+      uint32_t no_blocks = BlockCeil(size_);
+      std::vector<uint32_t> counts(no_blocks);
+      for (uint32_t i = 1; i < no_blocks; ++i) {
+        counts[i] += counts[i - 1] +
+                     ConstBlock(&words[static_cast<uint32_t>(8u * i - 1)])
+                         .CountSetBits();
+      }
+      return BitVector{std::move(words), std::move(counts), size_};
+    }
+
+    // Returns the number of bits which are in complete words which can be
+    // appended to this builder before having to fallback to |Append| due to
+    // being close to the end.
+    uint32_t BitsInCompleteWordsUntilFull() {
+      uint32_t next_word = WordCeil(global_bit_offset_);
+      uint32_t end_word = WordFloor(size_);
+      uint32_t complete_words = next_word < end_word ? end_word - next_word : 0;
+      return complete_words * BitWord::kBits;
+    }
+
+    // Returns the number of bits which should be appended using |Append| either
+    // hitting a word boundary (and thus able to use |AppendWord|) or until the
+    // bitvector is full (i.e. no more Appends should happen), whichever would
+    // happen first.
+    uint32_t BitsUntilWordBoundaryOrFull() {
+      uint8_t word_bit_offset = global_bit_offset_ % BitWord::kBits;
+      return std::min(BitsUntilFull(),
+                      (BitWord::kBits - word_bit_offset) % BitWord::kBits);
+    }
+
+    // Returns the number of bits which should be appended using |Append| before
+    // hitting a word boundary (and thus able to use |AppendWord|) or until the
+    // bitvector is full (i.e. no more Appends should happen).
+    uint32_t BitsUntilFull() { return size_ - global_bit_offset_; }
+
+   private:
+    std::vector<BitWord> words;
+    uint32_t global_bit_offset_ = 0;
+    uint64_t* word_ptr_ = nullptr;
+    uint32_t size_ = 0;
+  };
 
   // Creates an empty bitvector.
   BitVector();
@@ -60,15 +151,69 @@ class BitVector {
   // Create a copy of the bitvector.
   BitVector Copy() const;
 
+  // Create a bitwise Not copy of the bitvector.
+  // BitVector Not() const {
+  //   Builder builder(size());
+
+  //   // Append all words from all blocks except the last one.
+  //   for (uint32_t i = 0; i < blocks_.size() - 1; ++i) {
+  //     const auto& words = blocks_[i].words();
+  //     for (uint32_t k = 0; k < words.size(); ++k) {
+  //       builder.AppendWord(words[k].Not());
+  //     }
+  //   }
+
+  //   // Append full words from the last block
+  //   const auto& last_words = blocks_.back().words();
+  //   uint32_t full_words =
+  //       builder.BitsInCompleteWordsUntilFull() / BitWord::kBits;
+  //   for (uint32_t i = 0; i < full_words; ++i) {
+  //     builder.AppendWord(last_words[i].Not());
+  //   }
+
+  //   // Append bits from the last word.
+  //   BitWord last_word = last_words[full_words];
+  //   uint32_t bits_until_full = builder.BitsUntilFull();
+  //   for (uint32_t i = 0; i < bits_until_full; ++i) {
+  //     builder.Append(!last_word.IsSet(i));
+  //   }
+
+  //   return std::move(builder).Build();
+  // }
+
   // Returns the size of the bitvector.
   uint32_t size() const { return static_cast<uint32_t>(size_); }
+
+  // Returns the number of 8 elements blocks in the bitvector.
+  constexpr uint32_t BlockCount() {
+    return static_cast<uint32_t>(words_.size()) / Block::kWords;
+  }
+
+  // Returns the start of the bitvector.
+  BitWord* start() { return &words_[0]; }
+
+  static constexpr uint32_t WordsInBlockIdx(uint32_t idx) {
+    return 8lu * (idx + 1);
+  }
+
+  Block BlockIdxToBlock(uint32_t idx) {
+    PERFETTO_DCHECK(WordsInBlockIdx(idx) <= words_.size());
+
+    BitWord& start_word = words_[static_cast<size_t>(8 * idx)];
+    return Block(&start_word);
+  }
+
+  ConstBlock BlockIdxToConstBlock(uint32_t idx) const {
+    PERFETTO_DCHECK(WordsInBlockIdx(idx) <= words_.size());
+    return ConstBlock(&words_[static_cast<uint32_t>(8u * idx)]);
+  }
 
   // Returns whether the bit at |idx| is set.
   bool IsSet(uint32_t idx) const {
     PERFETTO_DCHECK(idx < size());
 
-    Address a = IndexToAddress(idx);
-    return blocks_[a.block_idx].IsSet(a.block_offset);
+    Address addr = IndexToAddress(idx);
+    return BlockIdxToConstBlock(addr.block_idx).IsSet(addr.block_offset);
   }
 
   // Returns the number of set bits in the bitvector.
@@ -85,11 +230,11 @@ class BitVector {
     // because we get block rollovers on exclusive ends which means we need
     // to have if checks to ensure we don't overflow the number of blocks).
     Address addr = IndexToAddress(end - 1);
-    uint32_t idx = addr.block_idx;
 
     // Add the number of set bits until the start of the block to the number
     // of set bits until the end address inside the block.
-    return counts_[idx] + blocks_[idx].CountSetBits(addr.block_offset);
+    return counts_[addr.block_idx] + ConstBlock(&words_[8 * addr.block_idx])
+                                         .CountSetBits(addr.block_offset);
   }
 
   // Returns the index of the |n|th set bit. Should only be called with |n| <
@@ -116,7 +261,8 @@ class BitVector {
 
     // Compute the address of the bit in the block then convert the full
     // address back to an index.
-    BlockOffset block_offset = blocks_[block_idx].IndexOfNthSet(set_in_block);
+    BlockOffset block_offset =
+        BlockIdxToConstBlock(block_idx).IndexOfNthSet(set_in_block);
     return AddressToIndex(Address{block_idx, block_offset});
   }
 
@@ -125,11 +271,12 @@ class BitVector {
     // Set the bit to the correct value inside the block but store the old
     // bit to help fix the counts.
     auto addr = IndexToAddress(idx);
-    bool old_value = blocks_[addr.block_idx].IsSet(addr.block_offset);
+    bool old_value =
+        BlockIdxToConstBlock(addr.block_idx).IsSet(addr.block_offset);
 
     // If the old value was unset, set the bit and add one to the count.
     if (PERFETTO_LIKELY(!old_value)) {
-      blocks_[addr.block_idx].Set(addr.block_offset);
+      BlockIdxToBlock(addr.block_idx).Set(addr.block_offset);
 
       uint32_t size = static_cast<uint32_t>(counts_.size());
       for (uint32_t i = addr.block_idx + 1; i < size; ++i) {
@@ -144,12 +291,13 @@ class BitVector {
     // Set the bit to the correct value inside the block but store the old
     // bit to help fix the counts.
     auto addr = IndexToAddress(idx);
-    bool old_value = blocks_[addr.block_idx].IsSet(addr.block_offset);
+    bool old_value =
+        BlockIdxToConstBlock(addr.block_idx).IsSet(addr.block_offset);
 
     // If the old value was set, clear the bit and subtract one from all the
     // counts.
     if (PERFETTO_LIKELY(old_value)) {
-      blocks_[addr.block_idx].Clear(addr.block_offset);
+      BlockIdxToBlock(addr.block_idx).Clear(addr.block_offset);
 
       uint32_t size = static_cast<uint32_t>(counts_.size());
       for (uint32_t i = addr.block_idx + 1; i < size; ++i) {
@@ -161,28 +309,28 @@ class BitVector {
   // Appends true to the bitvector.
   void AppendTrue() {
     Address addr = IndexToAddress(size_);
-    uint32_t old_blocks_size = static_cast<uint32_t>(blocks_.size());
+    uint32_t old_blocks_size = BlockCount();
     uint32_t new_blocks_size = addr.block_idx + 1;
 
     if (PERFETTO_UNLIKELY(new_blocks_size > old_blocks_size)) {
       uint32_t t = CountSetBits();
-      blocks_.emplace_back();
+      words_.resize(words_.size() + 8);
       counts_.emplace_back(t);
     }
 
     size_++;
-    blocks_[addr.block_idx].Set(addr.block_offset);
+    BlockIdxToBlock(addr.block_idx).Set(addr.block_offset);
   }
 
   // Appends false to the bitvector.
   void AppendFalse() {
     Address addr = IndexToAddress(size_);
-    uint32_t old_blocks_size = static_cast<uint32_t>(blocks_.size());
+    uint32_t old_blocks_size = BlockCount();
     uint32_t new_blocks_size = addr.block_idx + 1;
 
     if (PERFETTO_UNLIKELY(new_blocks_size > old_blocks_size)) {
       uint32_t t = CountSetBits();
-      blocks_.emplace_back();
+      words_.resize(words_.size() + 8);
       counts_.emplace_back(t);
     }
 
@@ -195,33 +343,34 @@ class BitVector {
   // Truncates the BitVector if |size| < |size()| or fills the new space with
   // |value| if |size| > |size()|. Calling this method is a noop if |size| ==
   // |size()|.
-  void Resize(uint32_t size, bool value = false) {
+  void Resize(uint32_t new_size, bool fill_with_ones = false) {
     uint32_t old_size = size_;
-    if (size == old_size)
+    if (new_size == old_size)
       return;
 
     // Empty bitvectors should be memory efficient so we don't keep any data
     // around in the bitvector.
-    if (size == 0) {
-      blocks_.clear();
+    if (new_size == 0) {
+      words_.clear();
       counts_.clear();
       size_ = 0;
       return;
     }
 
     // Compute the address of the new last bit in the bitvector.
-    Address last_addr = IndexToAddress(size - 1);
+    Address last_addr = IndexToAddress(new_size - 1);
     uint32_t old_blocks_size = static_cast<uint32_t>(counts_.size());
     uint32_t new_blocks_size = last_addr.block_idx + 1;
 
-    // Then, resize the block and count vectors to have the correct
-    // number of entries.
-    blocks_.resize(new_blocks_size);
+    // Resize the block and count vectors to have the correct number of entries.
+    words_.resize(8lu * new_blocks_size);
     counts_.resize(new_blocks_size);
 
-    if (size > old_size) {
-      if (value) {
-        // If the new space should be filled with true, then set all the bits
+    PERFETTO_DCHECK(WordsInBlockIdx(last_addr.block_idx) <= words_.size());
+
+    if (new_size > old_size) {
+      if (fill_with_ones) {
+        // If the new space should be filled with ones, then set all the bits
         // between the address of the old size and the new last address.
         const Address& start = IndexToAddress(old_size);
         Set(start, last_addr);
@@ -259,11 +408,11 @@ class BitVector {
       // Throw away all the bits after the new last bit. We do this to make
       // future lookup, append and resize operations not have to worrying about
       // trailing garbage bits in the last block.
-      blocks_[last_addr.block_idx].ClearAfter(last_addr.block_offset);
+      BlockIdxToBlock(last_addr.block_idx).ClearAfter(last_addr.block_offset);
     }
 
     // Actually update the size.
-    size_ = size;
+    size_ = new_size;
   }
 
   // Creates a BitVector of size |end| with the bits between |start| and |end|
@@ -271,41 +420,52 @@ class BitVector {
   //
   // As an example, suppose Range(3, 7, [](x) { return x < 5 }). This would
   // result in the following bitvector:
-  // [0 0 0 1 1 0 0 0]
+  // [0 0 0 1 1 0 0]
   template <typename Filler = bool(uint32_t)>
   static BitVector Range(uint32_t start, uint32_t end, Filler f) {
     // Compute the block index and bitvector index where we start and end
     // working one block at a time.
     uint32_t start_fast_block = BlockCeil(start);
     uint32_t start_fast_idx = BlockToIndex(start_fast_block);
+    BitVector bv(start, false);
+
+    if (start_fast_idx > end) {
+      for (uint32_t i = start; i < end; ++i)
+        bv.Append(f(i));
+      bv.counts_.emplace_back(bv.CountSetBits());
+      bv.size_ = end;
+      return bv;
+    }
+
     uint32_t end_fast_block = BlockFloor(end);
     uint32_t end_fast_idx = BlockToIndex(end_fast_block);
 
-    // First, create the BitVector up to |start| then fill up to
-    // |start_fast_index| with values from the filler.
-    BitVector bv(start, false);
-    for (uint32_t i = start; i < start_fast_idx; ++i) {
+    // Fill up to |start_fast_index| with values from the filler.
+    for (uint32_t i = start; i < start_fast_idx; ++i)
       bv.Append(f(i));
-    }
 
     // At this point we can work one block at a time.
     for (uint32_t i = start_fast_block; i < end_fast_block; ++i) {
+      bv.words_.resize(bv.words_.size() + 8);
+      PERFETTO_DCHECK(bv.words_.size() % 8 == 0);
+      BitWord* block_start_word = &bv.words_[bv.words_.size() - 8];
+      Block(block_start_word).FromFiller(bv.size_, f);
       bv.counts_.emplace_back(bv.CountSetBits());
-      bv.blocks_.emplace_back(Block::FromFiller(bv.size_, f));
+
       bv.size_ += Block::kBits;
     }
 
     // Add the last few elements to finish up to |end|.
-    for (uint32_t i = end_fast_idx; i < end; ++i) {
+    for (uint32_t i = end_fast_idx; i < end; ++i)
       bv.Append(f(i));
-    }
+
     return bv;
   }
 
   // Requests the removal of unused capacity.
   // Matches the semantics of std::vector::shrink_to_fit.
   void ShrinkToFit() {
-    blocks_.shrink_to_fit();
+    words_.shrink_to_fit();
     counts_.shrink_to_fit();
   }
 
@@ -382,6 +542,9 @@ class BitVector {
       PERFETTO_DCHECK(idx < kBits);
       return (word_ >> idx) & 1ull;
     }
+
+    // Bitwise not.
+    uint64_t Not() const { return ~word_; }
 
     // Bitwise ors the given |mask| to the current value.
     void Or(uint64_t mask) { word_ |= mask; }
@@ -539,25 +702,101 @@ class BitVector {
     static constexpr uint16_t kWords = 8;
     static constexpr uint32_t kBits = kWords * BitWord::kBits;
 
-    // Returns whether the bit at the given address is set.
-    bool IsSet(const BlockOffset& addr) const {
-      PERFETTO_DCHECK(addr.word_idx < kWords);
-
-      return words_[addr.word_idx].IsSet(addr.bit_idx);
-    }
+    explicit Block(BitWord* start_word) : start_word_(start_word) {}
 
     // Sets the bit at the given address to true.
     void Set(const BlockOffset& addr) {
       PERFETTO_DCHECK(addr.word_idx < kWords);
-
-      words_[addr.word_idx].Set(addr.bit_idx);
+      start_word_[addr.word_idx].Set(addr.bit_idx);
     }
 
     // Sets the bit at the given address to false.
     void Clear(const BlockOffset& addr) {
       PERFETTO_DCHECK(addr.word_idx < kWords);
 
-      words_[addr.word_idx].Clear(addr.bit_idx);
+      start_word_[addr.word_idx].Clear(addr.bit_idx);
+    }
+
+    // Retains all bits up to and including the bit at |addr| and clears
+    // all bits after this point.
+    void ClearAfter(const BlockOffset& offset) {
+      PERFETTO_DCHECK(offset.word_idx < kWords);
+
+      // In the first atom, keep the bits until the address specified.
+      start_word_[offset.word_idx].ClearAfter(offset.bit_idx);
+
+      // For all subsequent atoms, we just clear the whole atom.
+      for (uint32_t i = offset.word_idx + 1; i < kWords; ++i) {
+        start_word_[i].ClearAll();
+      }
+    }
+
+    // Set all the bits between the offsets given by |start| and |end|
+    // (inclusive).
+    void Set(const BlockOffset& start, const BlockOffset& end) {
+      if (start.word_idx == end.word_idx) {
+        // If there is only one word we will change, just set the range within
+        // the word.
+        start_word_[start.word_idx].Set(start.bit_idx, end.bit_idx);
+        return;
+      }
+
+      // Otherwise, we have more than one word to set. To do this, we will
+      // do this in three steps.
+
+      // First, we set the first word from the start to the end of the word.
+      start_word_[start.word_idx].Set(start.bit_idx, BitWord::kBits - 1);
+
+      // Next, we set all words (except the last).
+      for (uint32_t i = start.word_idx + 1; i < end.word_idx; ++i) {
+        start_word_[i].Set(0, BitWord::kBits - 1);
+      }
+
+      // Finally, we set the word block from the start to the end offset.
+      start_word_[end.word_idx].Set(0, end.bit_idx);
+    }
+
+    template <typename Filler>
+    void FromFiller(uint32_t offset, Filler f) {
+      // We choose to iterate the bits as the outer loop as this allows us
+      // to reuse the mask and the bit offset between iterations of the loop.
+      // This makes a small (but noticable) impact in the performance of this
+      // function.
+      for (uint32_t i = 0; i < BitWord::kBits; ++i) {
+        uint64_t mask = 1ull << i;
+        uint32_t offset_with_bit = offset + i;
+        for (uint32_t j = 0; j < Block::kWords; ++j) {
+          bool res = f(offset_with_bit + j * BitWord::kBits);
+          start_word_[j].Or(res ? mask : 0);
+        }
+      }
+    }
+
+    void ReplaceWith(Block block) {
+      for (uint32_t i = 0; i < BitWord::kBits; ++i) {
+        start_word_[i] = block.start_word()[i];
+      }
+    }
+
+    BitWord* start_word() { return start_word_; }
+
+   private:
+    BitWord* start_word_;
+  };
+
+  class ConstBlock {
+   public:
+    // See class documentation for how these constants are chosen.
+    static constexpr uint16_t kWords = 8;
+    static constexpr uint32_t kBits = kWords * BitWord::kBits;
+
+    explicit ConstBlock(const BitWord* start_word) : start_word_(start_word) {}
+    explicit ConstBlock(Block block) : start_word_(block.start_word()) {}
+
+    // Returns whether the bit at the given address is set.
+    bool IsSet(const BlockOffset& addr) const {
+      PERFETTO_DCHECK(addr.word_idx < kWords);
+      return (start_word_ + addr.word_idx)->IsSet(addr.bit_idx);
     }
 
     // Gets the offset of the nth set bit in this block.
@@ -565,21 +804,22 @@ class BitVector {
       uint32_t count = 0;
       for (uint16_t i = 0; i < kWords; ++i) {
         // Keep a running count of all the set bits in the atom.
-        uint32_t value = count + words_[i].CountSetBits();
+        uint32_t value = count + (start_word_ + i)->CountSetBits();
         if (value <= n) {
           count = value;
           continue;
         }
 
-        // The running count of set bits is more than |n|. That means this atom
-        // contains the bit we are looking for.
+        // The running count of set bits is more than |n|. That means this
+        // atom contains the bit we are looking for.
 
-        // Take away the number of set bits to the start of this atom from |n|.
+        // Take away the number of set bits to the start of this atom from
+        // |n|.
         uint32_t set_in_atom = n - count;
 
         // Figure out the index of the set bit inside the atom and create the
         // address of this bit from that.
-        uint16_t bit_idx = words_[i].IndexOfNthSet(set_in_atom);
+        uint16_t bit_idx = (start_word_ + i)->IndexOfNthSet(set_in_atom);
         PERFETTO_DCHECK(bit_idx < 64);
         return BlockOffset{i, bit_idx};
       }
@@ -595,85 +835,28 @@ class BitVector {
       // index.
       uint32_t count = 0;
       for (uint32_t i = 0; i < addr.word_idx; ++i) {
-        count += words_[i].CountSetBits();
+        count += start_word_[i].CountSetBits();
       }
 
       // For the last atom, only count the bits upto and including the bit
       // index.
-      return count + words_[addr.word_idx].CountSetBits(addr.bit_idx);
+      return count + start_word_[addr.word_idx].CountSetBits(addr.bit_idx);
     }
 
     // Gets the number of set bits within a block up.
     uint32_t CountSetBits() const {
       uint32_t count = 0;
       for (uint32_t i = 0; i < kWords; ++i) {
-        count += words_[i].CountSetBits();
+        count += start_word_[i].CountSetBits();
       }
       return count;
     }
 
-    // Retains all bits up to and including the bit at |addr| and clears
-    // all bits after this point.
-    void ClearAfter(const BlockOffset& offset) {
-      PERFETTO_DCHECK(offset.word_idx < kWords);
-
-      // In the first atom, keep the bits until the address specified.
-      words_[offset.word_idx].ClearAfter(offset.bit_idx);
-
-      // For all subsequent atoms, we just clear the whole atom.
-      for (uint32_t i = offset.word_idx + 1; i < kWords; ++i) {
-        words_[i].ClearAll();
-      }
-    }
-
-    // Set all the bits between the offsets given by |start| and |end|
-    // (inclusive).
-    void Set(const BlockOffset& start, const BlockOffset& end) {
-      if (start.word_idx == end.word_idx) {
-        // If there is only one word we will change, just set the range within
-        // the word.
-        words_[start.word_idx].Set(start.bit_idx, end.bit_idx);
-        return;
-      }
-
-      // Otherwise, we have more than one word to set. To do this, we will
-      // do this in three steps.
-
-      // First, we set the first word from the start to the end of the word.
-      words_[start.word_idx].Set(start.bit_idx, BitWord::kBits - 1);
-
-      // Next, we set all words (except the last).
-      for (uint32_t i = start.word_idx + 1; i < end.word_idx; ++i) {
-        words_[i].Set(0, BitWord::kBits - 1);
-      }
-
-      // Finally, we set the word block from the start to the end offset.
-      words_[end.word_idx].Set(0, end.bit_idx);
-    }
-
-    template <typename Filler>
-    static Block FromFiller(uint32_t offset, Filler f) {
-      // We choose to iterate the bits as the outer loop as this allows us
-      // to reuse the mask and the bit offset between iterations of the loop.
-      // This makes a small (but noticable) impact in the performance of this
-      // function.
-      Block b;
-      for (uint32_t i = 0; i < BitWord::kBits; ++i) {
-        uint64_t mask = 1ull << i;
-        uint32_t offset_with_bit = offset + i;
-        for (uint32_t j = 0; j < Block::kWords; ++j) {
-          bool res = f(offset_with_bit + j * BitWord::kBits);
-          b.words_[j].Or(res ? mask : 0);
-        }
-      }
-      return b;
-    }
-
    private:
-    std::array<BitWord, kWords> words_{};
+    const BitWord* start_word_;
   };
 
-  BitVector(std::vector<Block> blocks,
+  BitVector(std::vector<BitWord> words,
             std::vector<uint32_t> counts,
             uint32_t size);
 
@@ -683,7 +866,7 @@ class BitVector {
   // Set all the bits between the addresses given by |start| and |end|
   // (inclusive).
   // Note: this method does not update the counts vector - that is the
-  // responibility of the caller.
+  // responsibility of the caller.
   void Set(const Address& start, const Address& end) {
     static constexpr BlockOffset kFirstBlockOffset = BlockOffset{0, 0};
     static constexpr BlockOffset kLastBlockOffset =
@@ -692,7 +875,8 @@ class BitVector {
     if (start.block_idx == end.block_idx) {
       // If there is only one block we will change, just set the range within
       // the block.
-      blocks_[start.block_idx].Set(start.block_offset, end.block_offset);
+      BlockIdxToBlock(start.block_idx)
+          .Set(start.block_offset, end.block_offset);
       return;
     }
 
@@ -700,15 +884,16 @@ class BitVector {
     // do this in three steps.
 
     // First, we set the first block from the start to the end of the block.
-    blocks_[start.block_idx].Set(start.block_offset, kLastBlockOffset);
+    BlockIdxToBlock(start.block_idx).Set(start.block_offset, kLastBlockOffset);
 
     // Next, we set all blocks (except the last).
-    for (uint32_t i = start.block_idx + 1; i < end.block_idx; ++i) {
-      blocks_[i].Set(kFirstBlockOffset, kLastBlockOffset);
+    for (uint32_t cur_block_idx = start.block_idx + 1;
+         cur_block_idx < end.block_idx; ++cur_block_idx) {
+      BlockIdxToBlock(cur_block_idx).Set(kFirstBlockOffset, kLastBlockOffset);
     }
 
     // Finally, we set the last block from the start to the end offset.
-    blocks_[end.block_idx].Set(kFirstBlockOffset, end.block_offset);
+    BlockIdxToBlock(end.block_idx).Set(kFirstBlockOffset, end.block_offset);
   }
 
   // Helper function to append a bit. Generally, prefer to call AppendTrue
@@ -720,6 +905,11 @@ class BitVector {
     } else {
       AppendFalse();
     }
+  }
+
+  // Returns the index of the word which would store |idx|.
+  static constexpr uint32_t WordFloor(uint32_t idx) {
+    return idx / BitWord::kBits;
   }
 
   // Returns the number of words which would be required to store a bit at
@@ -749,8 +939,8 @@ class BitVector {
   // index. If |idx| is already on a block boundary, the current block is
   // returned.
   //
-  // This is useful to be able to find indices where "fast" algorithms can start
-  // which work on entire blocks.
+  // This is useful to be able to find indices where "fast" algorithms can
+  // start which work on entire blocks.
   static constexpr uint32_t BlockCeil(uint32_t idx) {
     // Adding |Block::kBits - 1| gives us a quick way to get the ceil. We
     // do this instead of adding 1 at the end because that gives incorrect
@@ -764,13 +954,16 @@ class BitVector {
   }
 
   // Converts a block index to a index in the BitVector.
-  static constexpr uint32_t BlockToIndex(uint32_t block) {
-    return block * Block::kBits;
+  static constexpr uint32_t BlockToIndex(uint32_t block_idx) {
+    return block_idx * Block::kBits;
   }
 
   uint32_t size_ = 0;
+  // See class documentation for how these constants are chosen.
+  static constexpr uint16_t kWordsInBlock = Block::kWords;
+  static constexpr uint32_t kBitsInBlock = kWordsInBlock * BitWord::kBits;
   std::vector<uint32_t> counts_;
-  std::vector<Block> blocks_;
+  std::vector<BitWord> words_;
 };
 
 }  // namespace trace_processor
