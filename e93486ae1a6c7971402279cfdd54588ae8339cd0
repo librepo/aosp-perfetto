@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "e93486ae1a6c7971402279cfdd54588ae8339cd0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4bb6ca5_36432620",
+        "filename": "ui/src/tracks/debug/add_debug_track_menu.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-05T09:59:15Z",
+      "side": 1,
+      "message": "Could we make it more generic / provide a sensible default for all components using TreeNode rather than having a specific \"debug-track-menu\" CSS which we won\u0027t be able to reuse?\n\nFor me, this is still pretty \"standard\" example of putting a bunch of off-the-shelves together into a context menu and it would be great if the next person who wants to add a context menu to configure something could avoid having to deal with CSS.",
+      "range": {
+        "startLine": 86,
+        "startChar": 14,
+        "endLine": 86,
+        "endChar": 33
+      },
+      "revId": "e93486ae1a6c7971402279cfdd54588ae8339cd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
