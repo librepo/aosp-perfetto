@@ -39,6 +39,30 @@
       },
       "revId": "334c445f61a41b98a10a2acdca6216b73b852eee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30552346_15aa53de",
+        "filename": "protos/perfetto/trace/statsd/statsd_atom.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-06T11:48:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98b4eece_34e066f7",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 2
+      },
+      "revId": "334c445f61a41b98a10a2acdca6216b73b852eee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
