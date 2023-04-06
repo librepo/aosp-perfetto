@@ -80,6 +80,30 @@
       },
       "revId": "2eab193b9c945d65a3c0d426bb8270ea2fbec394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "affe5edd_b0e407e4",
+        "filename": "ui/src/common/canvas_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2023-04-06T19:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "814e6a7c_e09fc299",
+      "range": {
+        "startLine": 91,
+        "startChar": 27,
+        "endLine": 91,
+        "endChar": 38
+      },
+      "revId": "2eab193b9c945d65a3c0d426bb8270ea2fbec394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
