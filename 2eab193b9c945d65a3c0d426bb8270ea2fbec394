@@ -56,6 +56,30 @@
       },
       "revId": "2eab193b9c945d65a3c0d426bb8270ea2fbec394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "814e6a7c_e09fc299",
+        "filename": "ui/src/common/canvas_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-06T13:02:38Z",
+      "side": 1,
+      "message": "+1: this bit looks a bit weird to me https://screenshot.googleplex.com/5iVQhDfxBGFfbee.",
+      "parentUuid": "916194b7_d94d9f31",
+      "range": {
+        "startLine": 91,
+        "startChar": 27,
+        "endLine": 91,
+        "endChar": 38
+      },
+      "revId": "2eab193b9c945d65a3c0d426bb8270ea2fbec394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
