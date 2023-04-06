@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "60d2aee4faafab9cadd262ae487da839556c93bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95249714_6e15f396",
+        "filename": "ui/src/common/query_result.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-06T17:56:47Z",
+      "side": 1,
+      "message": "tbh I wonder if it isn\u0027t just fast to create only one BigInt and multiply and shift it as we go, e.g. the TS equivalent of https://cs.android.com/android/platform/superproject/+/refs/heads/master:external/perfetto/include/perfetto/public/pb_utils.h;drc\u003d7346c436e5a11ce08f6a80dcfeb8ef941ca30176;l\u003d69\n\nWorth giving it a quick try/benchmark.\nMostly noting how many paths here end up creating N BigInts, which seems, in your benchmarks, a (relatively) slow operation.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 1
+      },
+      "revId": "60d2aee4faafab9cadd262ae487da839556c93bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
