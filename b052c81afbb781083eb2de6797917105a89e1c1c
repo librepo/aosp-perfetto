@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e009d0ee_c9ccfa3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-06T20:17:57Z",
+      "side": 1,
+      "message": "awesome, thanks! lgtm 😊",
+      "revId": "b052c81afbb781083eb2de6797917105a89e1c1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07e89c72_f40f8ede",
+        "filename": "ui/src/controller/aggregation/aggregation_controller.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-06T20:17:57Z",
+      "side": 1,
+      "message": "nit: do you need the brackets here? they aren\u0027t above in the other cases",
+      "range": {
+        "startLine": 151,
+        "startChar": 26,
+        "endLine": 151,
+        "endChar": 27
+      },
+      "revId": "b052c81afbb781083eb2de6797917105a89e1c1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d1f91a8_3d1e1f17",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-06T20:17:57Z",
+      "side": 1,
+      "message": "nit: do you need the brackets? above does not have them",
+      "range": {
+        "startLine": 86,
+        "startChar": 20,
+        "endLine": 86,
+        "endChar": 21
+      },
+      "revId": "b052c81afbb781083eb2de6797917105a89e1c1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d1af14_a55fc11b",
+        "filename": "ui/src/frontend/query_table.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-06T20:17:57Z",
+      "side": 1,
+      "message": "nit: same here",
+      "range": {
+        "startLine": 94,
+        "startChar": 24,
+        "endLine": 94,
+        "endChar": 25
+      },
+      "revId": "b052c81afbb781083eb2de6797917105a89e1c1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

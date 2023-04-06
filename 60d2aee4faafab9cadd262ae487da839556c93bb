@@ -63,6 +63,30 @@
       },
       "revId": "60d2aee4faafab9cadd262ae487da839556c93bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6c2dcb8_1c05c834",
+        "filename": "ui/src/common/query_result.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-06T20:17:57Z",
+      "side": 1,
+      "message": "If you want to really get into the weeds try commenting out the `throws` :P \n\nhttps://screenshot.googleplex.com/8JNRCaVpK3E2juK\n\n(To be clear I think this is fine as it is)",
+      "parentUuid": "96d21bd2_7281f907",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 1
+      },
+      "revId": "60d2aee4faafab9cadd262ae487da839556c93bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
