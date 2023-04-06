@@ -39,6 +39,30 @@
       },
       "revId": "60d2aee4faafab9cadd262ae487da839556c93bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d21bd2_7281f907",
+        "filename": "ui/src/common/query_result.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-04-06T19:41:00Z",
+      "side": 1,
+      "message": "I actually started off with an implementation which worked along those lines, but it was slower than protobufjs\u0027 Long implementation by about 1.5x.\n\nIt looked like this:\n```javascript\nconst ZERO \u003d BigInt(0);\nconst MASK_VALUE \u003d BigInt(0x7F);\nconst MASK_CONT_BIT \u003d BigInt(0x80);\nconst BITS_PER_BYTE \u003d BigInt(7);\n\nexport function decodeInt64Varint(bytes: Uint8Array, offset: number): bigint {\n  let value \u003d ZERO;\n  let shift \u003d ZERO;\n  for (let i \u003d offset; i \u003c bytes.length; i++) {\n    const byte \u003d BigInt(bytes[i]);\n    value |\u003d (byte \u0026 MASK_VALUE) \u003c\u003c shift;\n    if (byte \u0026 MASK_CONT_BIT) {\n      shift +\u003d BITS_PER_BYTE;\n    } else {\n      return value;\n    }\n  }\n  throw new Error(\u0027Invalid Varint\u0027);\n}\n```\n\nStill trying to figure out exactly why this was the case, but I think keeping the two parts (hi and lo) as numbers for a long as possible, only combining them into a bigint at the end is quite efficient.",
+      "parentUuid": "95249714_6e15f396",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 1
+      },
+      "revId": "60d2aee4faafab9cadd262ae487da839556c93bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
