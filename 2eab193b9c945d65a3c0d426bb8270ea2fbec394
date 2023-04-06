@@ -16,6 +16,46 @@
       "message": "Please take a look at my change",
       "revId": "2eab193b9c945d65a3c0d426bb8270ea2fbec394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01812e98_ae48f8aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-06T12:31:48Z",
+      "side": 1,
+      "message": "neat! One comment, see below, you\u0027ll need to update the screenshots, ping me if are not sure how to do that.\n\n(In short:\n- https://screenshot.googleplex.com/6oRxNj3MVXxyLks\n- https://screenshot.googleplex.com/AVQgSStdFPVXqmM\n)",
+      "revId": "2eab193b9c945d65a3c0d426bb8270ea2fbec394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916194b7_d94d9f31",
+        "filename": "ui/src/common/canvas_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-06T12:31:48Z",
+      "side": 1,
+      "message": "Could we color the slice like the underlying slice color rather than making it always grey to transparent?\n\ni.e. either putting `gradient.addColorStop(0, ctx.fillStyle);` as the first stop or taking an extra argument on `drawIncompleteSlice`\n\nIt could avoid issues like this: https://screenshot.googleplex.com/5Rk4cFcXxEVetVH",
+      "range": {
+        "startLine": 91,
+        "startChar": 27,
+        "endLine": 91,
+        "endChar": 38
+      },
+      "revId": "2eab193b9c945d65a3c0d426bb8270ea2fbec394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
