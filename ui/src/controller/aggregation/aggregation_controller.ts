@@ -148,6 +148,8 @@ export abstract class AggregationController extends Controller<'main'> {
           column.data[i] = internString(item);
         } else if (item instanceof Uint8Array) {
           column.data[i] = internString('<Binary blob>');
+        } else if (typeof (item) === 'bigint') {
+          column.data[i] = Number(item);
         } else {
           column.data[i] = item;
         }
