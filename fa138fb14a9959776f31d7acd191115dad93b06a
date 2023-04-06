@@ -938,6 +938,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22ba4739_914b0352",
+        "filename": "src/trace_processor/tables/numeric_comparators.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-06T12:57:11Z",
+      "side": 1,
+      "message": "I thought we want to minimise templating",
+      "parentUuid": "0ca5eda8_df576a85",
+      "range": {
+        "startLine": 213,
+        "startChar": 64,
+        "endLine": 223,
+        "endChar": 11
+      },
+      "revId": "fa138fb14a9959776f31d7acd191115dad93b06a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72b11d38_63d0ba1b",
         "filename": "src/trace_processor/tables/numeric_comparators.h",
         "patchSetId": 19
