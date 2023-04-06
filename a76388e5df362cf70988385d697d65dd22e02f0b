@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd77f052_315ff098",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-06T19:58:33Z",
+      "side": 1,
+      "message": "neat! 😊 lgtm",
+      "revId": "a76388e5df362cf70988385d697d65dd22e02f0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d031a35f_1840c978",
+        "filename": "src/tracing/core/histogram.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-06T19:58:33Z",
+      "side": 1,
+      "message": "nit: just `x \u003c\u003d 10` I think since HistValue is signed",
+      "range": {
+        "startLine": 34,
+        "startChar": 45,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "a76388e5df362cf70988385d697d65dd22e02f0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dbd09fd_3533071d",
+        "filename": "src/tracing/core/histogram.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-06T19:58:33Z",
+      "side": 1,
+      "message": "Maybe we should saturate rather than overflowing ...but on the other hand I can\u0027t find a nice way to saturate with out branching and it\u0027s hard to overflow an int64_t so up to you.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "a76388e5df362cf70988385d697d65dd22e02f0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
