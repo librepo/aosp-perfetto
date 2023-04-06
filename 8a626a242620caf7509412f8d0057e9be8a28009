@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8215b950_f21cbced",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-06T10:00:21Z",
+      "side": 1,
+      "message": "\u003e I wonder if PERFETTO_UNLIKELY has any effect on the generated code here, didn\u0027t check.\n\nIt appears to have a small effect: the unlikely path is moved later in the code. I don\u0027t have any benchmarks but I decided to add the UNLIKELY. Thanks!\n\n\u003e Do we need to move to a more general reentrancy check in the heapprofd client? Not sure how much of a whackamole we foresee reentrancy to be going forward, existing code seems to work well enough on bionic at least.\n\nThe code in `client` is carefully written to avoid memory allocations in bionic. It\u0027s not an easy game to play, but it has worked for the past few years. Until I see an explicit reason to avoid that assumption I\u0027d rather keep the code as it is (but I don\u0027t feel so strongly about this).\n\nThanks for the review!",
+      "parentUuid": "5e87d250_c2634e07",
+      "revId": "8a626a242620caf7509412f8d0057e9be8a28009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76f275ac_66a06ce5",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-04-05T14:40:53Z",
       "side": 1,
       "message": "PERFETTO_THREAD_LOCAL?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 8
+      },
+      "revId": "8a626a242620caf7509412f8d0057e9be8a28009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3808de5_1305c399",
+        "filename": "src/profiling/memory/malloc_interceptor_glibc_preload.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-06T10:00:21Z",
+      "side": 1,
+      "message": "Oh yeah, I forgot this is C++11 already and I can use standard keywords.\n\nI decided to use thread_local because PERFETTO_THREAD_LOCAL is a weak abstraction for iOS, and this needs to build only on linux with glibc.",
+      "parentUuid": "76f275ac_66a06ce5",
       "range": {
         "startLine": 44,
         "startChar": 0,
