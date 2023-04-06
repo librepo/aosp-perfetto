@@ -1986,10 +1986,17 @@ perfetto_filegroup(
 perfetto_filegroup(
     name = "src_trace_processor_tables_tables",
     srcs = [
+        "src/trace_processor/tables/comparators.cc",
+        "src/trace_processor/tables/comparators.h",
         "src/trace_processor/tables/counter_tables.h",
+        "src/trace_processor/tables/filtering_v2.h",
+        "src/trace_processor/tables/filters.cc",
+        "src/trace_processor/tables/filters.h",
         "src/trace_processor/tables/flow_tables.h",
         "src/trace_processor/tables/macros.h",
         "src/trace_processor/tables/macros_internal.h",
+        "src/trace_processor/tables/numeric_comparators.cc",
+        "src/trace_processor/tables/numeric_comparators.h",
         "src/trace_processor/tables/profiler_tables.h",
         "src/trace_processor/tables/slice_tables.h",
         "src/trace_processor/tables/table_destructors.cc",
