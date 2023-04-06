@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+import Long from 'long';
 import m from 'mithril';
 
 import {sqliteString} from '../base/string_utils';
@@ -83,6 +84,8 @@ function renderDrillFilter(filter: DrillFilter): string {
     return `${column} = ${filter.value}`;
   } else if (filter.value instanceof Uint8Array) {
     throw new Error(`BLOB as DrillFilter not implemented`);
+  } else if (Long.isLong(filter.value)) {
+    return `${column} = ${filter.value.toString()}`;
   }
   return `${column} = ${sqliteString(filter.value)}`;
 }

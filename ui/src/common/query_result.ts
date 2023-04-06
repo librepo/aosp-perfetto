@@ -47,6 +47,7 @@
 // the next batch (if any) within the QueryResultImpl.
 // This object is part of the API exposed to tracks / controllers.
 
+import Long from 'long';
 import protobuf from 'protobufjs/minimal';
 
 // Disable Long.js support in protobuf. This seems to be enabled only in tests
@@ -54,7 +55,7 @@ import protobuf from 'protobufjs/minimal';
 // accepting the 2**53 limitation. This is consistent with passing
 // --force-number in the protobuf.js codegen invocation in //ui/BUILD.gn .
 // See also https://github.com/protobufjs/protobuf.js/issues/1253 .
-protobuf.util.Long = undefined as any;
+protobuf.util.Long = Long;
 protobuf.configure();
 
 import {defer, Deferred} from '../base/deferred';
@@ -67,8 +68,10 @@ export const NUM_NULL: number|null = 1;
 export const STR_NULL: string|null = 'str_null';
 export const BLOB: Uint8Array = new Uint8Array();
 export const BLOB_NULL: Uint8Array|null = new Uint8Array();
+export const LONG: Long = new Long(0);
+export const LONG_NULL: Long|null = new Long(0);
 
-export type ColumnType = string|number|null|Uint8Array;
+export type ColumnType = string|number|Long|null|Uint8Array;
 
 // Info that could help debug a query error. For example the query
 // in question, the stack where the query was issued, the active
@@ -133,6 +136,10 @@ function columnTypeToString(t: ColumnType): string {
       return 'BLOB';
     case BLOB_NULL:
       return 'BLOB_NULL';
+    case LONG:
+      return 'LONG';
+    case LONG_NULL:
+      return 'LONG_NULL';
     default:
       return `INVALID(${t})`;
   }
@@ -144,6 +151,8 @@ function isCompatible(actual: CellType, expected: ColumnType): boolean {
       return expected === NUM_NULL || expected === STR_NULL ||
           expected === BLOB_NULL;
     case CellType.CELL_VARINT:
+      return expected === NUM || expected === NUM_NULL || expected === LONG ||
+          expected === LONG_NULL;
     case CellType.CELL_FLOAT64:
       return expected === NUM || expected === NUM_NULL;
     case CellType.CELL_STRING:
@@ -650,6 +659,7 @@ class RowIteratorImpl implements RowIteratorBase {
     for (let i = 0; i < numColumns; i++) {
       const cellType = this.batchBytes[this.nextCellTypeOff++];
       const colName = this.columnNames[i];
+      const expType = this.rowSpec[colName];
 
       switch (cellType) {
         case CellType.CELL_NULL:
@@ -657,12 +667,14 @@ class RowIteratorImpl implements RowIteratorBase {
           break;
 
         case CellType.CELL_VARINT:
-          const val = this.varIntReader.int64();
-          // This is very subtle. The return type of int64 can be either a
-          // number or a Long.js {high:number, low:number} if Long.js support is
-          // enabled. The default state seems different in node and browser.
-          // We force-disable Long.js support in the top of this source file.
-          rowData[colName] = val as {} as number;
+          // protobuf.Long !== Long, but we know it secretly is
+          const val = this.varIntReader.int64() as Long;
+          // If user specified NUM, convert to number
+          if (expType === NUM || expType === NUM_NULL) {
+            rowData[colName] = val.toNumber();
+          } else {
+            rowData[colName] = val;
+          }
           break;
 
         case CellType.CELL_FLOAT64:

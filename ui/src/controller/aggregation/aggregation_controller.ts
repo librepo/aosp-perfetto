@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import Long from 'long';
 import {
   AggregateData,
   Column,
@@ -148,6 +149,9 @@ export abstract class AggregationController extends Controller<'main'> {
           column.data[i] = internString(item);
         } else if (item instanceof Uint8Array) {
           column.data[i] = internString('<Binary blob>');
+        } else if (Long.isLong(item)) {
+          // TODO stevegolton - Confirm this conversion makes sense.
+          column.data[i] = item.toNumber();
         } else {
           column.data[i] = item;
         }

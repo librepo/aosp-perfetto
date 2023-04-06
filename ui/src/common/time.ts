@@ -12,9 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import Long from 'long';
 import {assertTrue} from '../base/logging';
-
-const EPSILON = 0.0000000001;
 
 // TODO(hjd): Combine with timeToCode.
 export function timeToString(sec: number) {
@@ -43,6 +42,14 @@ export function toNsCeil(seconds: number) {
 
 export function toNs(seconds: number) {
   return Math.round(seconds * 1e9);
+}
+
+export function quantize(timeNs: Long, intervalNs: number): Long {
+  return timeNs.div(intervalNs).mul(intervalNs);
+}
+
+export function max(a: Long, b: Long): Long {
+  return a.greaterThanOrEqual(b)? a : b;
 }
 
 // 1000000023ns -> "1.000 000 023"
@@ -84,26 +91,41 @@ export function currentDateHourAndMinute(): string {
 }
 
 export class TimeSpan {
+  readonly startRaw: Long;
   readonly start: number;
+  readonly endRaw: Long;
   readonly end: number;
 
-  constructor(start: number, end: number) {
-    assertTrue(start <= end);
-    this.start = start;
-    this.end = end;
+  constructor(start: number|Long, end: number|Long) {
+    if (Long.isLong(start)) {
+      this.startRaw = start;
+      this.start = fromNs(start.toNumber());
+    } else {
+      this.startRaw = Long.fromNumber(toNs(start));
+      this.start = start;
+    }
+
+    if (Long.isLong(end)) {
+      this.endRaw = end;
+      this.end = fromNs(end.toNumber());
+    } else {
+      this.endRaw = Long.fromNumber(toNs(end));
+      this.end = end;
+    }
+
+    assertTrue(this.startRaw.lessThanOrEqual(this.endRaw));
   }
 
   clone() {
-    return new TimeSpan(this.start, this.end);
+    return new TimeSpan(this.startRaw, this.endRaw);
   }
 
   equals(other: TimeSpan): boolean {
-    return Math.abs(this.start - other.start) < EPSILON &&
-        Math.abs(this.end - other.end) < EPSILON;
+    return this.startRaw.eq(other.startRaw) && this.endRaw.eq(other.endRaw);
   }
 
-  get duration() {
-    return this.end - this.start;
+  get duration(): number {
+    return fromNs(this.endRaw.sub(this.startRaw).toNumber());
   }
 
   isInBounds(sec: number) {
@@ -111,10 +133,17 @@ export class TimeSpan {
   }
 
   add(sec: number): TimeSpan {
-    return new TimeSpan(this.start + sec, this.end + sec);
+    const add = Long.fromNumber(toNs(sec));
+    return new TimeSpan(this.startRaw.add(add), this.endRaw.add(add));
   }
 
   contains(other: TimeSpan) {
-    return this.start <= other.start && other.end <= this.end;
+    const a = this.startRaw.lessThanOrEqual(other.startRaw);
+    const b = other.endRaw.lessThanOrEqual(this.endRaw);
+    return a && b;
+  }
+
+  timeFromStart(timestamp: Long): Long {
+    return timestamp.sub(this.startRaw);
   }
 }

@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import Long from 'long';
+
 import {PerfettoMetatrace, Trace, TracePacket} from '../common/protos';
 import {perfetto} from '../gen/protos';
 
@@ -74,12 +76,12 @@ const traceEvents: TraceEvent[] = [];
 function readMetatrace(): Uint8Array {
   const eventToPacket = (e: TraceEvent): TracePacket => {
     return TracePacket.create({
-      timestamp: e.startNs,
+      timestamp: Long.fromNumber(e.startNs),
       timestampClockId: 1,
       perfettoMetatrace: PerfettoMetatrace.create({
         eventName: e.eventName,
         threadId: JS_THREAD_ID,
-        eventDurationNs: e.durNs,
+        eventDurationNs: Long.fromNumber(e.durNs),
       }),
     });
   };

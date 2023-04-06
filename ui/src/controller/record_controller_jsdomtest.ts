@@ -12,8 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import Long from 'long';
+
 import {assertExists} from '../base/logging';
-import {TraceConfig} from '../common/protos';
+import {ITraceConfig, TraceConfig} from '../common/protos';
 
 import {createEmptyRecordConfig} from './record_config_types';
 import {genConfigProto, toPbtxt} from './record_controller';
@@ -94,9 +96,9 @@ test('kSyms can be disabled individually', () => {
 });
 
 test('toPbtxt', () => {
-  const config = {
+  const config: ITraceConfig = {
     durationMs: 1000,
-    maxFileSizeBytes: 43,
+    maxFileSizeBytes: Long.fromNumber(43),
     buffers: [
       {
         sizeKb: 42,

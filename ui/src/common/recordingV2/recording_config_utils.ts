@@ -13,6 +13,8 @@
 // limitations under the License.
 
 
+import Long from 'long';
+
 import {base64Encode} from '../../base/string_utils';
 import {RecordConfig} from '../../controller/record_config_types';
 import {
@@ -109,7 +111,7 @@ export function genTraceConfig(
     if (uiCfg.mode === 'LONG_TRACE') {
       protoCfg.writeIntoFile = true;
       protoCfg.fileWritePeriodMs = uiCfg.fileWritePeriodMs;
-      protoCfg.maxFileSizeBytes = uiCfg.maxFileSizeMb * 1e6;
+      protoCfg.maxFileSizeBytes = Long.fromNumber(uiCfg.maxFileSizeMb * 1e6);
     }
 
     // Clear incremental state every 5 seconds when tracing into a ring
@@ -270,10 +272,10 @@ export function genTraceConfig(
   if (uiCfg.heapProfiling) {
     // TODO(hjd): Check or inform user if buffer size are too small.
     const cfg = new HeapprofdConfig();
-    cfg.samplingIntervalBytes = uiCfg.hpSamplingIntervalBytes;
+    cfg.samplingIntervalBytes = Long.fromNumber(uiCfg.hpSamplingIntervalBytes);
     if (uiCfg.hpSharedMemoryBuffer >= 8192 &&
         uiCfg.hpSharedMemoryBuffer % 4096 === 0) {
-      cfg.shmemSizeBytes = uiCfg.hpSharedMemoryBuffer;
+      cfg.shmemSizeBytes = Long.fromNumber(uiCfg.hpSharedMemoryBuffer);
     }
     for (const value of uiCfg.hpProcesses.split('\n')) {
       if (value === '') {
@@ -281,7 +283,7 @@ export function genTraceConfig(
       } else if (isNaN(+value)) {
         cfg.processCmdline.push(value);
       } else {
-        cfg.pid.push(+value);
+        cfg.pid.push(Long.fromNumber(+value));
       }
     }
     if (uiCfg.hpContinuousDumpsInterval > 0) {
@@ -307,7 +309,7 @@ export function genTraceConfig(
       } else if (isNaN(+value)) {
         cfg.processCmdline.push(value);
       } else {
-        cfg.pid.push(+value);
+        cfg.pid.push(Long.fromNumber(+value));
       }
     }
     if (uiCfg.jpContinuousDumpsInterval > 0) {
@@ -489,7 +491,8 @@ export function genTraceConfig(
     trackEventDs.config.trackEventConfig.enabledCategories =
         [...chromeCategories.values(), '__metadata'];
     trackEventDs.config.trackEventConfig.enableThreadTimeSampling = true;
-    trackEventDs.config.trackEventConfig.timestampUnitMultiplier = 1000;
+    trackEventDs.config.trackEventConfig.timestampUnitMultiplier =
+        Long.fromNumber(1000);
     trackEventDs.config.trackEventConfig.filterDynamicEventNames =
         uiCfg.chromePrivacyFiltering;
     trackEventDs.config.trackEventConfig.filterDebugAnnotations =

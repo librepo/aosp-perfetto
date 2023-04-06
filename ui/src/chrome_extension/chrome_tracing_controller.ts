@@ -14,6 +14,7 @@
 
 import {Protocol} from 'devtools-protocol';
 import {ProtocolProxyApi} from 'devtools-protocol/types/protocol-proxy-api';
+import Long from 'long';
 import rpc from 'noice-json-rpc';
 
 import {base64Encode} from '../base/string_utils';
@@ -202,8 +203,10 @@ export class ChromeTracingController extends RpcConsumerPort {
       percentFull = this.lastBufferUsageEvent.percentFull;
     }
     const stats: perfetto.protos.ITraceStats = {
-      bufferStats:
-          [{bufferSize: 1000, bytesWritten: Math.round(percentFull * 1000)}],
+      bufferStats: [{
+        bufferSize: Long.fromNumber(1000),
+        bytesWritten: Long.fromNumber(Math.round(percentFull * 1000)),
+      }],
     };
     const response: GetTraceStatsResponse = {
       type: 'GetTraceStatsResponse',

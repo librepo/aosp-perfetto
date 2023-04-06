@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import Long from 'long';
 import protobuf from 'protobufjs/minimal';
 
 import {perfetto} from '../gen/protos';
@@ -56,7 +57,7 @@ export class AdbSocketConsumerPort extends AdbBaseConsumerPort {
   private socket?: AdbStream;
   // Wire protocol request ID. After each request it is increased. It is needed
   // to keep track of the type of request, and parse the response correctly.
-  private requestId = 1;
+  private requestId = Long.ONE;
 
   // Buffers received wire protocol data.
   private incomingBuffer = new Uint8Array(MAX_IPC_BUFFER_SIZE);
@@ -107,7 +108,7 @@ export class AdbSocketConsumerPort extends AdbBaseConsumerPort {
   private invokeInternal(method: string, argsProto: Uint8Array) {
     // Socket is bound in invoke().
     console.assert(this.socketState === SocketState.BOUND);
-    const requestId = this.requestId++;
+    this.requestId = this.requestId.add(Long.ONE);
     const methodId = this.findMethodId(method);
     if (methodId === undefined) {
       // This can happen with 'GetTraceStats': it seems that not all the Android
@@ -116,11 +117,11 @@ export class AdbSocketConsumerPort extends AdbBaseConsumerPort {
       return;
     }
     const frame = new perfetto.protos.IPCFrame({
-      requestId,
+      requestId: this.requestId,
       msgInvokeMethod: new perfetto.protos.IPCFrame.InvokeMethod(
           {serviceId: this.serviceId, methodId, argsProto}),
     });
-    this.requestMethods.set(requestId, method);
+    this.requestMethods.set(this.requestId.toNumber(), method);
     this.sendFrame(frame);
 
     if (method === 'EnableTracing') this.setDurationStatus(argsProto);
@@ -233,9 +234,8 @@ export class AdbSocketConsumerPort extends AdbBaseConsumerPort {
     this.appendToIncomingBuffer(newData);
   }
 
-  decodeResponse(
-      requestId: number, responseProto: Uint8Array, hasMore = false) {
-    const method = this.requestMethods.get(requestId);
+  decodeResponse(requestId: Long, responseProto: Uint8Array, hasMore = false) {
+    const method = this.requestMethods.get(requestId.toNumber());
     if (!method) {
       console.error(`Unknown request id: ${requestId}`);
       this.sendErrorMessage(`Wire protocol error.`);
@@ -296,9 +296,9 @@ export class AdbSocketConsumerPort extends AdbBaseConsumerPort {
 
   bind() {
     console.assert(this.socket !== undefined);
-    const requestId = this.requestId++;
+    this.requestId = this.requestId.add(Long.ONE);
     const frame = new perfetto.protos.IPCFrame({
-      requestId,
+      requestId: this.requestId,
       msgBindService: new perfetto.protos.IPCFrame.BindService(
           {serviceName: 'ConsumerPort'}),
     });
@@ -349,7 +349,7 @@ export class AdbSocketConsumerPort extends AdbBaseConsumerPort {
             return;
           }
           this.decodeResponse(
-              requestId,
+              requestId as Long,
               msgInvokeMethodReply.replyProto,
               msgInvokeMethodReply.hasMore === true);
         }

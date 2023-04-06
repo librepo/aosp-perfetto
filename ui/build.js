@@ -369,7 +369,7 @@ function compileProtos() {
   // the pbts invocation which follows.
   const pbjsArgs = [
     '--no-beautify',
-    '--force-number',
+    '--force-long',
     '--no-delimited',
     '--no-verify',
     '-t',

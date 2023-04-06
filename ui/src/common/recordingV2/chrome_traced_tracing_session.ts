@@ -122,8 +122,9 @@ export class ChromeTracedTracingSession implements TracingSession {
     for (const buffer of bufferStats) {
       const used = assertExists(buffer.bytesWritten);
       const total = assertExists(buffer.bufferSize);
-      if (total >= 0) {
-        percentageUsed = Math.max(percentageUsed, used / total);
+      const totalNum = total.toNumber();
+      if (totalNum >= 0) {
+        percentageUsed = Math.max(percentageUsed, used.low / totalNum);
       }
     }
 

@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import Long from 'long';
+
 import protoNamespace from '../gen/protos';
 
 import {createQueryResult, NUM, NUM_NULL, STR, STR_NULL} from './query_result';
@@ -22,7 +24,7 @@ const QueryResultProto = protoNamespace.perfetto.protos.QueryResult;
 test('QueryResult.SimpleOneRow', () => {
   const batch = QueryResultProto.CellsBatch.create({
     cells: [T.CELL_STRING, T.CELL_VARINT, T.CELL_STRING, T.CELL_FLOAT64],
-    varintCells: [42],
+    varintCells: [Long.fromNumber(42)],
     stringCells: ['the foo', 'the bar'].join('\0'),
     float64Cells: [42.42],
     isLastBatch: true,
@@ -73,7 +75,7 @@ test('QueryResult.BigNumbers', () => {
   ];
   const batch = QueryResultProto.CellsBatch.create({
     cells: new Array<number>(numAndExpectedStr.length).fill(T.CELL_VARINT),
-    varintCells: numAndExpectedStr.map((x) => x[0]) as number[],
+    varintCells: numAndExpectedStr.map((x) => Long.fromNumber(x[0] as number)),
     isLastBatch: true,
   });
   const resProto = QueryResultProto.create({
@@ -156,7 +158,7 @@ test('QueryResult.NullChecks', () => {
   cells.push(T.CELL_VARINT, T.CELL_STRING);
   const batch = QueryResultProto.CellsBatch.create({
     cells,
-    varintCells: [1, 2],
+    varintCells: [Long.ONE, Long.fromNumber(2)],
     stringCells: ['a', 'b'].join('\0'),
     isLastBatch: true,
   });
@@ -206,11 +208,11 @@ test('QueryResult.LateError', () => {
     batch: [
       {
         cells: [T.CELL_VARINT],
-        varintCells: [1],
+        varintCells: [Long.ONE],
       },
       {
         cells: [T.CELL_VARINT],
-        varintCells: [2],
+        varintCells: [Long.fromNumber(2)],
         isLastBatch: true,
       },
     ],
@@ -223,7 +225,7 @@ test('QueryResult.LateError', () => {
   for (const iter = qr.iter({n: NUM}); iter.valid(); iter.next()) {
     rows.push(iter.n);
   }
-  expect(rows).toEqual([1, 2]);
+  expect(rows).toEqual([Long.ONE, Long.fromNumber(2)]);
   expect(qr.isComplete()).toBe(true);
 });
 
@@ -233,14 +235,14 @@ test('QueryResult.MultipleBatches', async () => {
     columnNames: ['n'],
     batch: [{
       cells: [T.CELL_VARINT],
-      varintCells: [1],
+      varintCells: [Long.ONE],
       isLastBatch: false,
     }],
   });
   const batch2 = QueryResultProto.create({
     batch: [{
       cells: [T.CELL_VARINT],
-      varintCells: [2],
+      varintCells: [Long.fromNumber(2)],
       isLastBatch: true,
     }],
   });
@@ -271,7 +273,7 @@ test('QueryResult.DuplicateColumnNames', () => {
       T.CELL_STRING,
       T.CELL_STRING,
     ],
-    varintCells: [42],
+    varintCells: [Long.fromNumber(42)],
     stringCells: ['a', 'b', 'c'].join('\0'),
     float64Cells: [4.2],
     isLastBatch: true,
@@ -305,7 +307,7 @@ test('QueryResult.DuplicateColumnNames', () => {
 test('QueryResult.WaitMoreRows', async () => {
   const batchA = QueryResultProto.CellsBatch.create({
     cells: [T.CELL_VARINT],
-    varintCells: [42],
+    varintCells: [Long.fromNumber(42)],
     isLastBatch: false,
   });
   const resProtoA = QueryResultProto.create({
@@ -318,7 +320,7 @@ test('QueryResult.WaitMoreRows', async () => {
 
   const batchB = QueryResultProto.CellsBatch.create({
     cells: [T.CELL_VARINT],
-    varintCells: [43],
+    varintCells: [Long.fromNumber(43)],
     isLastBatch: true,
   });
   const resProtoB = QueryResultProto.create({

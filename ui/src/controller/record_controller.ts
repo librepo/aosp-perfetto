@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {Message, Method, rpc, RPCImplCallback} from 'protobufjs';
+import {assertExists} from '../base/logging';
 
 import {base64Encode} from '../base/string_utils';
 import {Actions} from '../common/actions';
@@ -334,8 +335,8 @@ export class RecordController extends Controller<'main'> implements Consumer {
     if (!data.traceStats || !data.traceStats.bufferStats) return 0.0;
     let maximumUsage = 0;
     for (const buffer of data.traceStats.bufferStats) {
-      const used = buffer.bytesWritten as number;
-      const total = buffer.bufferSize as number;
+      const used = assertExists(buffer.bytesWritten).toNumber();
+      const total = assertExists(buffer.bufferSize).toNumber();
       maximumUsage = Math.max(maximumUsage, used / total);
     }
     return maximumUsage;

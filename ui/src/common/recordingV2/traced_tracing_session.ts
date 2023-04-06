@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import Long from 'long';
 import protobuf from 'protobufjs/minimal';
 
 import {defer, Deferred} from '../../base/deferred';
@@ -165,8 +166,9 @@ export class TracedTracingSession implements TracingSession {
       }
       const used = assertExists(buffer.bytesWritten);
       const total = assertExists(buffer.bufferSize);
-      if (total >= 0) {
-        percentageUsed = Math.max(percentageUsed, used / total);
+      const totalNum = total.toNumber();
+      if (totalNum >= 0) {
+        percentageUsed = Math.max(percentageUsed, used.low / totalNum);
       }
     }
 
@@ -180,7 +182,7 @@ export class TracedTracingSession implements TracingSession {
     // bind IPC methods
     const requestId = this.requestId++;
     const frame = new IPCFrame({
-      requestId,
+      requestId: Long.fromNumber(requestId),
       msgBindService: new IPCFrame.BindService({serviceName: 'ConsumerPort'}),
     });
     this.writeFrame(frame);
@@ -235,7 +237,7 @@ export class TracedTracingSession implements TracingSession {
     }
     const requestId = this.requestId++;
     const frame = new IPCFrame({
-      requestId,
+      requestId: Long.fromNumber(requestId),
       msgInvokeMethod: new IPCFrame.InvokeMethod(
           {serviceId: this.serviceId, methodId: method.id, argsProto}),
     });
@@ -324,7 +326,7 @@ export class TracedTracingSession implements TracingSession {
         return;
       }
 
-      const method = this.requestMethods.get(frame.requestId);
+      const method = this.requestMethods.get(frame.requestId.low);
       if (!method) {
         this.raiseError(`${PARSING_UNKNWON_REQUEST_ID}: ${frame.requestId}`);
         return;

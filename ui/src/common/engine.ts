@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import Long from 'long';
+
 import {defer, Deferred} from '../base/deferred';
 import {assertExists, assertTrue} from '../base/logging';
 import {perfetto} from '../gen/protos';
@@ -76,8 +78,8 @@ export abstract class Engine {
   private _cpus?: number[];
   private _numGpus?: number;
   private loadingTracker: LoadingTracker;
-  private txSeqId = 0;
-  private rxSeqId = 0;
+  private txSeqId = Long.ZERO;
+  private rxSeqId = Long.ZERO;
   private rxBuf = new ProtoRingBuffer();
   private pendingParses = new Array<Deferred<void>>();
   private pendingEOFs = new Array<Deferred<void>>();
@@ -154,14 +156,15 @@ export abstract class Engine {
     }
 
     // Allow restarting sequences from zero (when reloading the browser).
-    if (rpc.seq !== this.rxSeqId + 1 && this.rxSeqId !== 0 && rpc.seq !== 0) {
+    if (rpc.seq.notEquals(this.rxSeqId.add(Long.ONE)) &&
+        this.rxSeqId.notEquals(Long.ZERO) && rpc.seq.notEquals(Long.ZERO)) {
       // "(ERR:rpc_seq)" is intercepted by error_dialog.ts to show a more
       // graceful and actionable error.
       throw new Error(`RPC sequence id mismatch cur=${rpc.seq} last=${
           this.rxSeqId} (ERR:rpc_seq)`);
     }
 
-    this.rxSeqId = rpc.seq;
+    this.rxSeqId = rpc.seq as Long;
 
     let isFinalResponse = true;
 
@@ -367,7 +370,8 @@ export abstract class Engine {
   // Marshals the TraceProcessorRpc request arguments and sends the request
   // to the concrete Engine (Wasm or HTTP).
   private rpcSendRequest(rpc: TraceProcessorRpc) {
-    rpc.seq = this.txSeqId++;
+    this.txSeqId = this.txSeqId.add(Long.ONE);
+    rpc.seq = this.txSeqId;
     // Each message is wrapped in a TraceProcessorRpcStream to add the varint
     // preamble with the size, which allows tokenization on the other end.
     const outerProto = TraceProcessorRpcStream.create();

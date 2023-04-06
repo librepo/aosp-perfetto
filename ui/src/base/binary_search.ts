@@ -100,3 +100,30 @@ export function searchSegment(haystack: Numbers, needle: number): Range {
     return [left, left + 1];
   }
 }
+
+// Find index of first element in sorted list that satisfies the predicate
+// Or -1 if none of the elements do
+type Pred<T> = (t: T) => boolean;
+export function searchWithPred<T>(
+    haystack: T[], predicate: Pred<T>): [number, number] {
+  if (haystack.length === 0) {
+    return [-1, -1];
+  }
+
+  let left = 0;
+  let right = haystack.length - 1;
+  while (left <= right) {
+    const mid = Math.floor((left + right) / 2);
+    if (predicate(haystack[mid])) {
+      right = mid - 1;
+    } else {
+      left = mid + 1;
+    }
+  }
+  if (left >= haystack.length) return [haystack.length - 1, -1];
+  if (left === 0) {
+    return [-1, left];
+  } else {
+    return [left - 1, left];
+  }
+}

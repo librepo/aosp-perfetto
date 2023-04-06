@@ -13,6 +13,7 @@
 // limitations under the License.
 
 
+import Long from 'long';
 import m from 'mithril';
 
 import {Actions} from '../common/actions';
@@ -91,6 +92,8 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
                   onclick: () => downloadData(`${col}.blob`, value),
                 },
                 `Blob (${value.length} bytes)`)));
+      } else if (Long.isLong(value)) {
+        cells.push(m('td', value.toString()));
       } else {
         cells.push(m('td', value));
       }

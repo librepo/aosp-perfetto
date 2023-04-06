@@ -13,7 +13,8 @@
 // limitations under the License.
 
 import {assertFalse, assertTrue} from '../base/logging';
-import {TimeSpan} from '../common/time';
+import {TimeSpan, fromNs, toNs} from '../common/time';
+import Long from 'long';
 
 const MAX_ZOOM_SPAN_SEC = 1e-8;  // 10 ns.
 
@@ -43,12 +44,24 @@ export class TimeScale {
     return Math.round(time / this.secPerPx);
   }
 
+  timestampToPx(ts: Long): number {
+    const timeFromStart = this.timeBounds.timeFromStart(ts);
+    const offsetPx = fromNs(timeFromStart.toNumber()) / this.secPerPx;
+    return this._startPx + offsetPx;
+  }
+
   timeToPx(time: number): number {
     return this._startPx + (time - this.timeBounds.start) / this.secPerPx;
   }
 
   pxToTime(px: number): number {
     return this.timeBounds.start + (px - this._startPx) * this.secPerPx;
+  }
+
+  pxToTimestamp(px: number): Long {
+    const timeFromStart = (px - this._startPx) * this.secPerPx;
+    const timeFromStartTs = Long.fromNumber(toNs(timeFromStart));
+    return this.timeBounds.startRaw.add(timeFromStartTs);
   }
 
   deltaPxToDuration(px: number): number {

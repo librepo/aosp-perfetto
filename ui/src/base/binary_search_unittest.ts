@@ -12,7 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {search, searchEq, searchRange, searchSegment} from './binary_search';
+import {
+  search,
+  searchEq,
+  searchRange,
+  searchSegment,
+  searchWithPred,
+} from './binary_search';
 
 test('binarySearch', () => {
   expect(search(Float64Array.of(), 100)).toEqual(-1);
@@ -62,4 +68,36 @@ test('searchSegment', () => {
   expect(searchSegment(Float64Array.of(42), 42)).toEqual([0, -1]);
   expect(searchSegment(Float64Array.of(42), 43)).toEqual([0, -1]);
   expect(searchSegment(Float64Array.of(42, 44), 42)).toEqual([0, 1]);
+});
+
+describe('searchWithPred()', () => {
+  const even = [1, 2, 3, 6, 9, 10];
+  const odd = [1, 2, 3, 6, 9, 10, 11];
+  it('returns first element when pred matches all', () => {
+    expect(searchWithPred(even, (_x) => true)).toStrictEqual([-1, 0]);
+    expect(searchWithPred(odd, (_x) => true)).toStrictEqual([-1, 0]);
+  });
+  it('returns various elements', () => {
+    expect(searchWithPred(even, (x) => x >= 1)).toStrictEqual([-1, 0]);
+    expect(searchWithPred(even, (x) => x >= 2)).toStrictEqual([0, 1]);
+    expect(searchWithPred(even, (x) => x >= 3)).toStrictEqual([1, 2]);
+    expect(searchWithPred(even, (x) => x >= 6)).toStrictEqual([2, 3]);
+    expect(searchWithPred(even, (x) => x >= 9)).toStrictEqual([3, 4]);
+    expect(searchWithPred(even, (x) => x >= 10)).toStrictEqual([4, 5]);
+
+    expect(searchWithPred(odd, (x) => x >= 1)).toStrictEqual([-1, 0]);
+    expect(searchWithPred(odd, (x) => x >= 2)).toStrictEqual([0, 1]);
+    expect(searchWithPred(odd, (x) => x >= 3)).toStrictEqual([1, 2]);
+    expect(searchWithPred(odd, (x) => x >= 6)).toStrictEqual([2, 3]);
+    expect(searchWithPred(odd, (x) => x >= 9)).toStrictEqual([3, 4]);
+    expect(searchWithPred(odd, (x) => x >= 10)).toStrictEqual([4, 5]);
+    expect(searchWithPred(odd, (x) => x >= 11)).toStrictEqual([5, 6]);
+  });
+  it('returns -1 when no elements match', () => {
+    expect(searchWithPred(even, (_x) => false)).toStrictEqual([5, -1]);
+    expect(searchWithPred(odd, (_x) => false)).toStrictEqual([6, -1]);
+  });
+  it('returns -1 when array is empty', () => {
+    expect(searchWithPred([], (_x) => true)).toStrictEqual([-1, -1]);
+  });
 });
