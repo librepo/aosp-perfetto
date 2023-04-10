@@ -45,11 +45,11 @@ if (enable_perfetto_ipc) {
 if (enable_perfetto_platform_services) {
   perfetto_unittests_targets += [
     "src/perfetto_cmd:unittests",
-    "src/traced/service:unittests",
+    "src/traced:unittests",
   ]
   if (enable_perfetto_traced_probes) {
     perfetto_unittests_targets += [
-      "src/traced/probes:unittests",
+      "src/traced_probes:unittests",
       "src/kallsyms:unittests",
     ]
   }

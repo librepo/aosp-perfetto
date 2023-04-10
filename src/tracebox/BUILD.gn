@@ -22,8 +22,8 @@ executable("tracebox") {
     "../base",
     "../perfetto_cmd",
     "../perfetto_cmd:trigger_perfetto_cmd",
-    "../traced/probes",
-    "../traced/service",
+    "../traced_probes:probes",
+    "../traced:service",
     "../websocket_bridge:lib",
   ]
   if (enable_perfetto_traced_perf) {

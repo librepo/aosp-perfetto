@@ -117,7 +117,7 @@ def get_output_directory(prefix=None, serial=None):
   if prefix:
     parts = [prefix] + parts
   dir_name = '_'.join(parts)
-  return os.path.join(ROOT_DIR, 'src/traced/probes/ftrace/test/data', dir_name)
+  return os.path.join(ROOT_DIR, 'src/traced_probes/ftrace/test/data', dir_name)
 
 
 def main():
