@@ -34,8 +34,8 @@
 #include "perfetto/tracing/core/tracing_service_state.h"
 #include "src/base/test/test_task_runner.h"
 #include "src/base/test/utils.h"
-#include "src/traced/probes/ftrace/ftrace_controller.h"
-#include "src/traced/probes/ftrace/ftrace_procfs.h"
+#include "src/traced_probes/ftrace/ftrace_controller.h"
+#include "src/traced_probes/ftrace/ftrace_procfs.h"
 #include "test/gtest_and_gmock.h"
 #include "test/test_helper.h"
 
@@ -73,7 +73,7 @@ class PerfettoFtraceIntegrationTest : public ::testing::Test {
     ftrace_procfs_ = FtraceProcfs::CreateGuessingMountPoint();
 
 // On android we do expect that tracefs is accessible, both in the case of
-// running as part of traced/probes system daemons and shell. On Linux this is
+// running as part of traced_probes system daemons and shell. On Linux this is
 // up to the system admin, don't hard fail.
 #if !PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
     if (!ftrace_procfs_) {

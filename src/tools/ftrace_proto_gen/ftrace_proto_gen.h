@@ -25,7 +25,7 @@
 #include <vector>
 
 #include "src/tools/ftrace_proto_gen/proto_gen_utils.h"
-#include "src/traced/probes/ftrace/format_parser/format_parser.h"
+#include "src/traced_probes/ftrace/format_parser/format_parser.h"
 
 namespace perfetto {
 

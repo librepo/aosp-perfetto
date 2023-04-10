@@ -1,4 +1,4 @@
-# Copyright (C) 2017 The Android Open Source Project
+# Copyright (C) 2018 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -34,10 +34,10 @@ if (enable_perfetto_platform_services) {
   all_targets += [
     "src/perfetto_cmd:perfetto",
     "src/perfetto_cmd:trigger_perfetto",
-    "src/traced/service:traced",
+    "src/traced",
   ]
   if (enable_perfetto_traced_probes) {
-    all_targets += [ "src/traced/probes:traced_probes" ]
+    all_targets += [ "src/traced_probes:traced_probes" ]
   }
 }
 
@@ -239,10 +239,10 @@ if (enable_perfetto_platform_services) {
     }
     deps = [
       "gn:default_deps",
-      "src/traced/service",
+      "src/traced:service",
     ]
     if (enable_perfetto_traced_probes) {
-      deps += [ "src/traced/probes" ]
+      deps += [ "src/traced_probes:probes" ]
     }
   }
 }

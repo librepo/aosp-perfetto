@@ -275,7 +275,7 @@ perfetto_cc_library(
         ":src_traced_probes_statsd_client_statsd_client",
         ":src_traced_probes_sys_stats_sys_stats",
         ":src_traced_probes_system_info_system_info",
-        ":src_traced_service_service",
+        ":src_traced_service",
         ":src_tracing_common",
         ":src_tracing_core_core",
         ":src_tracing_core_service",
@@ -2305,239 +2305,239 @@ perfetto_filegroup(
     ],
 )
 
-# GN target: //src/traced/probes/android_game_intervention_list:android_game_intervention_list
+# GN target: //src/traced:service
+perfetto_filegroup(
+    name = "src_traced_service",
+    srcs = [
+        "src/traced/builtin_producer.cc",
+        "src/traced/builtin_producer.h",
+        "src/traced/service.cc",
+    ],
+)
+
+# GN target: //src/traced_probes/android_game_intervention_list:android_game_intervention_list
 perfetto_filegroup(
     name = "src_traced_probes_android_game_intervention_list_android_game_intervention_list",
     srcs = [
-        "src/traced/probes/android_game_intervention_list/android_game_intervention_list_data_source.cc",
-        "src/traced/probes/android_game_intervention_list/android_game_intervention_list_data_source.h",
+        "src/traced_probes/android_game_intervention_list/android_game_intervention_list_data_source.cc",
+        "src/traced_probes/android_game_intervention_list/android_game_intervention_list_data_source.h",
     ],
 )
 
-# GN target: //src/traced/probes/android_log:android_log
+# GN target: //src/traced_probes/android_log:android_log
 perfetto_filegroup(
     name = "src_traced_probes_android_log_android_log",
     srcs = [
-        "src/traced/probes/android_log/android_log_data_source.cc",
-        "src/traced/probes/android_log/android_log_data_source.h",
+        "src/traced_probes/android_log/android_log_data_source.cc",
+        "src/traced_probes/android_log/android_log_data_source.h",
     ],
 )
 
-# GN target: //src/traced/probes/android_system_property:android_system_property
+# GN target: //src/traced_probes/android_system_property:android_system_property
 perfetto_filegroup(
     name = "src_traced_probes_android_system_property_android_system_property",
     srcs = [
-        "src/traced/probes/android_system_property/android_system_property_data_source.cc",
-        "src/traced/probes/android_system_property/android_system_property_data_source.h",
+        "src/traced_probes/android_system_property/android_system_property_data_source.cc",
+        "src/traced_probes/android_system_property/android_system_property_data_source.h",
     ],
 )
 
-# GN target: //src/traced/probes/common:common
+# GN target: //src/traced_probes/common:common
 perfetto_filegroup(
     name = "src_traced_probes_common_common",
     srcs = [
-        "src/traced/probes/common/cpu_freq_info.cc",
-        "src/traced/probes/common/cpu_freq_info.h",
+        "src/traced_probes/common/cpu_freq_info.cc",
+        "src/traced_probes/common/cpu_freq_info.h",
     ],
 )
 
-# GN target: //src/traced/probes/filesystem:filesystem
+# GN target: //src/traced_probes/filesystem:filesystem
 perfetto_filegroup(
     name = "src_traced_probes_filesystem_filesystem",
     srcs = [
-        "src/traced/probes/filesystem/file_scanner.cc",
-        "src/traced/probes/filesystem/file_scanner.h",
-        "src/traced/probes/filesystem/fs_mount.cc",
-        "src/traced/probes/filesystem/fs_mount.h",
-        "src/traced/probes/filesystem/inode_file_data_source.cc",
-        "src/traced/probes/filesystem/inode_file_data_source.h",
-        "src/traced/probes/filesystem/lru_inode_cache.cc",
-        "src/traced/probes/filesystem/lru_inode_cache.h",
-        "src/traced/probes/filesystem/prefix_finder.cc",
-        "src/traced/probes/filesystem/prefix_finder.h",
-        "src/traced/probes/filesystem/range_tree.cc",
-        "src/traced/probes/filesystem/range_tree.h",
+        "src/traced_probes/filesystem/file_scanner.cc",
+        "src/traced_probes/filesystem/file_scanner.h",
+        "src/traced_probes/filesystem/fs_mount.cc",
+        "src/traced_probes/filesystem/fs_mount.h",
+        "src/traced_probes/filesystem/inode_file_data_source.cc",
+        "src/traced_probes/filesystem/inode_file_data_source.h",
+        "src/traced_probes/filesystem/lru_inode_cache.cc",
+        "src/traced_probes/filesystem/lru_inode_cache.h",
+        "src/traced_probes/filesystem/prefix_finder.cc",
+        "src/traced_probes/filesystem/prefix_finder.h",
+        "src/traced_probes/filesystem/range_tree.cc",
+        "src/traced_probes/filesystem/range_tree.h",
     ],
 )
 
-# GN target: //src/traced/probes/ftrace/format_parser:format_parser
+# GN target: //src/traced_probes/ftrace/format_parser:format_parser
 perfetto_filegroup(
     name = "src_traced_probes_ftrace_format_parser_format_parser",
     srcs = [
-        "src/traced/probes/ftrace/format_parser/format_parser.cc",
-        "src/traced/probes/ftrace/format_parser/format_parser.h",
+        "src/traced_probes/ftrace/format_parser/format_parser.cc",
+        "src/traced_probes/ftrace/format_parser/format_parser.h",
     ],
 )
 
-# GN target: //src/traced/probes/ftrace:ftrace
+# GN target: //src/traced_probes/ftrace:ftrace
 perfetto_filegroup(
     name = "src_traced_probes_ftrace_ftrace",
     srcs = [
-        "src/traced/probes/ftrace/atrace_hal_wrapper.cc",
-        "src/traced/probes/ftrace/atrace_hal_wrapper.h",
-        "src/traced/probes/ftrace/atrace_wrapper.cc",
-        "src/traced/probes/ftrace/atrace_wrapper.h",
-        "src/traced/probes/ftrace/compact_sched.cc",
-        "src/traced/probes/ftrace/compact_sched.h",
-        "src/traced/probes/ftrace/cpu_reader.cc",
-        "src/traced/probes/ftrace/cpu_reader.h",
-        "src/traced/probes/ftrace/cpu_stats_parser.cc",
-        "src/traced/probes/ftrace/cpu_stats_parser.h",
-        "src/traced/probes/ftrace/event_info.cc",
-        "src/traced/probes/ftrace/event_info.h",
-        "src/traced/probes/ftrace/event_info_constants.cc",
-        "src/traced/probes/ftrace/event_info_constants.h",
-        "src/traced/probes/ftrace/ftrace_config_muxer.cc",
-        "src/traced/probes/ftrace/ftrace_config_muxer.h",
-        "src/traced/probes/ftrace/ftrace_config_utils.cc",
-        "src/traced/probes/ftrace/ftrace_config_utils.h",
-        "src/traced/probes/ftrace/ftrace_controller.cc",
-        "src/traced/probes/ftrace/ftrace_controller.h",
-        "src/traced/probes/ftrace/ftrace_data_source.cc",
-        "src/traced/probes/ftrace/ftrace_data_source.h",
-        "src/traced/probes/ftrace/ftrace_metadata.h",
-        "src/traced/probes/ftrace/ftrace_print_filter.cc",
-        "src/traced/probes/ftrace/ftrace_print_filter.h",
-        "src/traced/probes/ftrace/ftrace_stats.cc",
-        "src/traced/probes/ftrace/ftrace_stats.h",
-        "src/traced/probes/ftrace/printk_formats_parser.cc",
-        "src/traced/probes/ftrace/printk_formats_parser.h",
-        "src/traced/probes/ftrace/proto_translation_table.cc",
-        "src/traced/probes/ftrace/proto_translation_table.h",
-        "src/traced/probes/ftrace/vendor_tracepoints.cc",
-        "src/traced/probes/ftrace/vendor_tracepoints.h",
+        "src/traced_probes/ftrace/atrace_hal_wrapper.cc",
+        "src/traced_probes/ftrace/atrace_hal_wrapper.h",
+        "src/traced_probes/ftrace/atrace_wrapper.cc",
+        "src/traced_probes/ftrace/atrace_wrapper.h",
+        "src/traced_probes/ftrace/compact_sched.cc",
+        "src/traced_probes/ftrace/compact_sched.h",
+        "src/traced_probes/ftrace/cpu_reader.cc",
+        "src/traced_probes/ftrace/cpu_reader.h",
+        "src/traced_probes/ftrace/cpu_stats_parser.cc",
+        "src/traced_probes/ftrace/cpu_stats_parser.h",
+        "src/traced_probes/ftrace/event_info.cc",
+        "src/traced_probes/ftrace/event_info.h",
+        "src/traced_probes/ftrace/event_info_constants.cc",
+        "src/traced_probes/ftrace/event_info_constants.h",
+        "src/traced_probes/ftrace/ftrace_config_muxer.cc",
+        "src/traced_probes/ftrace/ftrace_config_muxer.h",
+        "src/traced_probes/ftrace/ftrace_config_utils.cc",
+        "src/traced_probes/ftrace/ftrace_config_utils.h",
+        "src/traced_probes/ftrace/ftrace_controller.cc",
+        "src/traced_probes/ftrace/ftrace_controller.h",
+        "src/traced_probes/ftrace/ftrace_data_source.cc",
+        "src/traced_probes/ftrace/ftrace_data_source.h",
+        "src/traced_probes/ftrace/ftrace_metadata.h",
+        "src/traced_probes/ftrace/ftrace_print_filter.cc",
+        "src/traced_probes/ftrace/ftrace_print_filter.h",
+        "src/traced_probes/ftrace/ftrace_stats.cc",
+        "src/traced_probes/ftrace/ftrace_stats.h",
+        "src/traced_probes/ftrace/printk_formats_parser.cc",
+        "src/traced_probes/ftrace/printk_formats_parser.h",
+        "src/traced_probes/ftrace/proto_translation_table.cc",
+        "src/traced_probes/ftrace/proto_translation_table.h",
+        "src/traced_probes/ftrace/vendor_tracepoints.cc",
+        "src/traced_probes/ftrace/vendor_tracepoints.h",
     ],
 )
 
-# GN target: //src/traced/probes/ftrace:ftrace_procfs
+# GN target: //src/traced_probes/ftrace:ftrace_procfs
 perfetto_filegroup(
     name = "src_traced_probes_ftrace_ftrace_procfs",
     srcs = [
-        "src/traced/probes/ftrace/ftrace_procfs.cc",
-        "src/traced/probes/ftrace/ftrace_procfs.h",
+        "src/traced_probes/ftrace/ftrace_procfs.cc",
+        "src/traced_probes/ftrace/ftrace_procfs.h",
     ],
 )
 
-# GN target: //src/traced/probes/initial_display_state:initial_display_state
+# GN target: //src/traced_probes/initial_display_state:initial_display_state
 perfetto_filegroup(
     name = "src_traced_probes_initial_display_state_initial_display_state",
     srcs = [
-        "src/traced/probes/initial_display_state/initial_display_state_data_source.cc",
-        "src/traced/probes/initial_display_state/initial_display_state_data_source.h",
+        "src/traced_probes/initial_display_state/initial_display_state_data_source.cc",
+        "src/traced_probes/initial_display_state/initial_display_state_data_source.h",
     ],
 )
 
-# GN target: //src/traced/probes/metatrace:metatrace
+# GN target: //src/traced_probes/metatrace:metatrace
 perfetto_filegroup(
     name = "src_traced_probes_metatrace_metatrace",
     srcs = [
-        "src/traced/probes/metatrace/metatrace_data_source.cc",
-        "src/traced/probes/metatrace/metatrace_data_source.h",
+        "src/traced_probes/metatrace/metatrace_data_source.cc",
+        "src/traced_probes/metatrace/metatrace_data_source.h",
     ],
 )
 
-# GN target: //src/traced/probes/packages_list:packages_list
+# GN target: //src/traced_probes/packages_list:packages_list
 perfetto_filegroup(
     name = "src_traced_probes_packages_list_packages_list",
     srcs = [
-        "src/traced/probes/packages_list/packages_list_data_source.cc",
-        "src/traced/probes/packages_list/packages_list_data_source.h",
+        "src/traced_probes/packages_list/packages_list_data_source.cc",
+        "src/traced_probes/packages_list/packages_list_data_source.h",
     ],
 )
 
-# GN target: //src/traced/probes/packages_list:packages_list_parser
+# GN target: //src/traced_probes/packages_list:packages_list_parser
 perfetto_filegroup(
     name = "src_traced_probes_packages_list_packages_list_parser",
     srcs = [
-        "src/traced/probes/packages_list/packages_list_parser.cc",
-        "src/traced/probes/packages_list/packages_list_parser.h",
+        "src/traced_probes/packages_list/packages_list_parser.cc",
+        "src/traced_probes/packages_list/packages_list_parser.h",
     ],
 )
 
-# GN target: //src/traced/probes/power:power
+# GN target: //src/traced_probes/power:power
 perfetto_filegroup(
     name = "src_traced_probes_power_power",
     srcs = [
-        "src/traced/probes/power/android_power_data_source.cc",
-        "src/traced/probes/power/android_power_data_source.h",
-        "src/traced/probes/power/linux_power_sysfs_data_source.cc",
-        "src/traced/probes/power/linux_power_sysfs_data_source.h",
+        "src/traced_probes/power/android_power_data_source.cc",
+        "src/traced_probes/power/android_power_data_source.h",
+        "src/traced_probes/power/linux_power_sysfs_data_source.cc",
+        "src/traced_probes/power/linux_power_sysfs_data_source.h",
     ],
 )
 
-# GN target: //src/traced/probes/ps:ps
+# GN target: //src/traced_probes/ps:ps
 perfetto_filegroup(
     name = "src_traced_probes_ps_ps",
     srcs = [
-        "src/traced/probes/ps/process_stats_data_source.cc",
-        "src/traced/probes/ps/process_stats_data_source.h",
+        "src/traced_probes/ps/process_stats_data_source.cc",
+        "src/traced_probes/ps/process_stats_data_source.h",
     ],
 )
 
-# GN target: //src/traced/probes/statsd_client:statsd_client
+# GN target: //src/traced_probes/statsd_client:statsd_client
 perfetto_filegroup(
     name = "src_traced_probes_statsd_client_statsd_client",
     srcs = [
-        "src/traced/probes/statsd_client/common.cc",
-        "src/traced/probes/statsd_client/common.h",
-        "src/traced/probes/statsd_client/statsd_binder_data_source.cc",
-        "src/traced/probes/statsd_client/statsd_binder_data_source.h",
+        "src/traced_probes/statsd_client/common.cc",
+        "src/traced_probes/statsd_client/common.h",
+        "src/traced_probes/statsd_client/statsd_binder_data_source.cc",
+        "src/traced_probes/statsd_client/statsd_binder_data_source.h",
     ],
 )
 
-# GN target: //src/traced/probes/sys_stats:sys_stats
+# GN target: //src/traced_probes/sys_stats:sys_stats
 perfetto_filegroup(
     name = "src_traced_probes_sys_stats_sys_stats",
     srcs = [
-        "src/traced/probes/sys_stats/sys_stats_data_source.cc",
-        "src/traced/probes/sys_stats/sys_stats_data_source.h",
+        "src/traced_probes/sys_stats/sys_stats_data_source.cc",
+        "src/traced_probes/sys_stats/sys_stats_data_source.h",
     ],
 )
 
-# GN target: //src/traced/probes/system_info:system_info
+# GN target: //src/traced_probes/system_info:system_info
 perfetto_filegroup(
     name = "src_traced_probes_system_info_system_info",
     srcs = [
-        "src/traced/probes/system_info/system_info_data_source.cc",
-        "src/traced/probes/system_info/system_info_data_source.h",
+        "src/traced_probes/system_info/system_info_data_source.cc",
+        "src/traced_probes/system_info/system_info_data_source.h",
     ],
 )
 
-# GN target: //src/traced/probes:data_source
+# GN target: //src/traced_probes:data_source
 perfetto_filegroup(
     name = "src_traced_probes_data_source",
     srcs = [
-        "src/traced/probes/probes_data_source.cc",
-        "src/traced/probes/probes_data_source.h",
+        "src/traced_probes/probes_data_source.cc",
+        "src/traced_probes/probes_data_source.h",
     ],
 )
 
-# GN target: //src/traced/probes:probes
+# GN target: //src/traced_probes:probes
 perfetto_filegroup(
     name = "src_traced_probes_probes",
     srcs = [
-        "src/traced/probes/probes.cc",
+        "src/traced_probes/probes.cc",
     ],
 )
 
-# GN target: //src/traced/probes:probes_src
+# GN target: //src/traced_probes:probes_src
 perfetto_filegroup(
     name = "src_traced_probes_probes_src",
     srcs = [
-        "src/traced/probes/kmem_activity_trigger.cc",
-        "src/traced/probes/kmem_activity_trigger.h",
-        "src/traced/probes/probes_producer.cc",
-        "src/traced/probes/probes_producer.h",
-    ],
-)
-
-# GN target: //src/traced/service:service
-perfetto_filegroup(
-    name = "src_traced_service_service",
-    srcs = [
-        "src/traced/service/builtin_producer.cc",
-        "src/traced/service/builtin_producer.h",
-        "src/traced/service/service.cc",
+        "src/traced_probes/kmem_activity_trigger.cc",
+        "src/traced_probes/kmem_activity_trigger.h",
+        "src/traced_probes/probes_producer.cc",
+        "src/traced_probes/probes_producer.h",
     ],
 )
 
@@ -5100,12 +5100,12 @@ perfetto_cc_binary(
            PERFETTO_CONFIG.deps.demangle_wrapper,
 )
 
-# GN target: //src/traced/probes:traced_probes
+# GN target: //src/traced:traced
 perfetto_cc_binary(
-    name = "traced_probes",
+    name = "traced",
     srcs = [
         ":include_perfetto_ext_traced_traced",
-        "src/traced/probes/main.cc",
+        "src/traced/main.cc",
     ],
     visibility = [
         "//visibility:public",
@@ -5115,12 +5115,12 @@ perfetto_cc_binary(
     ],
 )
 
-# GN target: //src/traced/service:traced
+# GN target: //src/traced_probes:traced_probes
 perfetto_cc_binary(
-    name = "traced",
+    name = "traced_probes",
     srcs = [
         ":include_perfetto_ext_traced_traced",
-        "src/traced/service/main.cc",
+        "src/traced_probes/main.cc",
     ],
     visibility = [
         "//visibility:public",

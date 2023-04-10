@@ -91,7 +91,7 @@ source_set("producer_support") {
   deps = [
     "../../../gn:default_deps",
     "../../base",
-    "../../traced/probes/packages_list:packages_list_parser",
+    "../../traced_probes/packages_list:packages_list_parser",
     "../../tracing/core",
   ]
   sources = [

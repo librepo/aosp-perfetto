@@ -30,7 +30,7 @@ if (enable_perfetto_ipc && enable_perfetto_system_consumer) {
 if (enable_perfetto_traced_probes) {
   # enable_perfetto_traced_probes implies enable_perfetto_platform_services.
   perfetto_integrationtests_targets += [
-    "src/traced/probes/ftrace:integrationtests",
+    "src/traced_probes/ftrace:integrationtests",
     "test:integrationtests",
   ]
 }

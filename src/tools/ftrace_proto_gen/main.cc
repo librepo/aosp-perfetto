@@ -31,7 +31,7 @@
 #include "perfetto/ext/base/getopt.h"
 #include "src/tools/ftrace_proto_gen/ftrace_descriptor_gen.h"
 #include "src/tools/ftrace_proto_gen/ftrace_proto_gen.h"
-#include "src/traced/probes/ftrace/format_parser/format_parser.h"
+#include "src/traced_probes/ftrace/format_parser/format_parser.h"
 
 namespace {
 inline std::unique_ptr<std::ostream> MakeOFStream(const std::string& filename) {
@@ -222,7 +222,7 @@ int main(int argc, char** argv) {
 
   {
     std::unique_ptr<std::ostream> out =
-        ostream_factory("src/traced/probes/ftrace/event_info.cc");
+        ostream_factory("src/traced_probes/ftrace/event_info.cc");
     perfetto::GenerateEventInfo(events_info, out.get());
     PERFETTO_CHECK(!out->fail());
   }

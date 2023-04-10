@@ -24,7 +24,7 @@ static_library("perfetto_vts_deps") {
     "../../gn:gtest_and_gmock",
     "../../src/base",
     "../../src/base:test_support",
-    "../../src/traced/probes/ftrace",
+    "../../src/traced_probes/ftrace",
     "../../test:test_helper",
   ]
 }

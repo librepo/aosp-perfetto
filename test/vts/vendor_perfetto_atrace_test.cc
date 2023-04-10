@@ -17,7 +17,7 @@
 #include <string>
 
 #include "perfetto/ext/base/file_utils.h"
-#include "src/traced/probes/ftrace/vendor_tracepoints.h"
+#include "src/traced_probes/ftrace/vendor_tracepoints.h"
 #include "test/gtest_and_gmock.h"
 
 namespace perfetto {

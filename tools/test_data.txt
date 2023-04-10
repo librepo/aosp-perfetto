@@ -4,8 +4,8 @@
 # directory when pushing a 2nd-time. adb push has a slightly different behavior
 # than `cp` on directoriesm, trailing slash is not enough.
 src/profiling/memory/test/data/.
-src/traced/probes/filesystem/testdata/.
-src/traced/probes/ftrace/test/data/.
+src/traced_probes/filesystem/testdata/.
+src/traced_probes/ftrace/test/data/.
 test/data/android_log_ring_buffer_mode.pb
 test/data/example_android_trace_30s.pb
 test/data/full_trace_filter.bytecode
