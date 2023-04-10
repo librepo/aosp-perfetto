@@ -43,7 +43,7 @@
 #include "src/profiling/perf/unwinding.h"
 #include "src/tracing/core/metatrace_writer.h"
 // TODO(rsavitski): move to e.g. src/tracefs/.
-#include "src/traced/probes/ftrace/ftrace_procfs.h"
+#include "src/traced_probes/ftrace/ftrace_procfs.h"
 
 namespace perfetto {
 namespace profiling {

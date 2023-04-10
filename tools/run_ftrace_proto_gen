@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # This script generates .proto files for ftrace events from the /format files
-# in src/traced/probes/ftrace/test/data/*/events/.
+# in src/traced_probes/ftrace/test/data/*/events/.
 # Only the events in the event_list are translated.
 
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
@@ -28,4 +28,4 @@ cd "$DIR/.."
   --proto_descriptor "$BUILDDIR/$DESCRIPTOR" \
   --update_build_files \
   "$@" \
-  "$DIR"/../src/traced/probes/ftrace/test/data/*/events/
+  "$DIR"/../src/traced_probes/ftrace/test/data/*/events/

@@ -589,7 +589,7 @@ cc_library_shared {
         ":perfetto_src_traced_probes_statsd_client_statsd_client",
         ":perfetto_src_traced_probes_sys_stats_sys_stats",
         ":perfetto_src_traced_probes_system_info_system_info",
-        ":perfetto_src_traced_service_service",
+        ":perfetto_src_traced_service",
         ":perfetto_src_tracing_common",
         ":perfetto_src_tracing_core_core",
         ":perfetto_src_tracing_core_service",
@@ -10452,172 +10452,172 @@ filegroup {
     ],
 }
 
-// GN: //src/traced/probes/android_game_intervention_list:android_game_intervention_list
+// GN: //src/traced_probes/android_game_intervention_list:android_game_intervention_list
 filegroup {
     name: "perfetto_src_traced_probes_android_game_intervention_list_android_game_intervention_list",
     srcs: [
-        "src/traced/probes/android_game_intervention_list/android_game_intervention_list_data_source.cc",
+        "src/traced_probes/android_game_intervention_list/android_game_intervention_list_data_source.cc",
     ],
 }
 
-// GN: //src/traced/probes/android_game_intervention_list:unittests
+// GN: //src/traced_probes/android_game_intervention_list:unittests
 filegroup {
     name: "perfetto_src_traced_probes_android_game_intervention_list_unittests",
     srcs: [
-        "src/traced/probes/android_game_intervention_list/android_game_intervention_list_unittest.cc",
+        "src/traced_probes/android_game_intervention_list/android_game_intervention_list_unittest.cc",
     ],
 }
 
-// GN: //src/traced/probes/android_log:android_log
+// GN: //src/traced_probes/android_log:android_log
 filegroup {
     name: "perfetto_src_traced_probes_android_log_android_log",
     srcs: [
-        "src/traced/probes/android_log/android_log_data_source.cc",
+        "src/traced_probes/android_log/android_log_data_source.cc",
     ],
 }
 
-// GN: //src/traced/probes/android_log:unittests
+// GN: //src/traced_probes/android_log:unittests
 filegroup {
     name: "perfetto_src_traced_probes_android_log_unittests",
     srcs: [
-        "src/traced/probes/android_log/android_log_data_source_unittest.cc",
+        "src/traced_probes/android_log/android_log_data_source_unittest.cc",
     ],
 }
 
-// GN: //src/traced/probes/android_system_property:android_system_property
+// GN: //src/traced_probes/android_system_property:android_system_property
 filegroup {
     name: "perfetto_src_traced_probes_android_system_property_android_system_property",
     srcs: [
-        "src/traced/probes/android_system_property/android_system_property_data_source.cc",
+        "src/traced_probes/android_system_property/android_system_property_data_source.cc",
     ],
 }
 
-// GN: //src/traced/probes/android_system_property:unittests
+// GN: //src/traced_probes/android_system_property:unittests
 filegroup {
     name: "perfetto_src_traced_probes_android_system_property_unittests",
     srcs: [
-        "src/traced/probes/android_system_property/android_system_property_data_source_unittest.cc",
+        "src/traced_probes/android_system_property/android_system_property_data_source_unittest.cc",
     ],
 }
 
-// GN: //src/traced/probes/common:common
+// GN: //src/traced_probes/common:common
 filegroup {
     name: "perfetto_src_traced_probes_common_common",
     srcs: [
-        "src/traced/probes/common/cpu_freq_info.cc",
+        "src/traced_probes/common/cpu_freq_info.cc",
     ],
 }
 
-// GN: //src/traced/probes/common:test_support
+// GN: //src/traced_probes/common:test_support
 filegroup {
     name: "perfetto_src_traced_probes_common_test_support",
     srcs: [
-        "src/traced/probes/common/cpu_freq_info_for_testing.cc",
+        "src/traced_probes/common/cpu_freq_info_for_testing.cc",
     ],
 }
 
-// GN: //src/traced/probes/common:unittests
+// GN: //src/traced_probes/common:unittests
 filegroup {
     name: "perfetto_src_traced_probes_common_unittests",
     srcs: [
-        "src/traced/probes/common/cpu_freq_info_unittest.cc",
+        "src/traced_probes/common/cpu_freq_info_unittest.cc",
     ],
 }
 
-// GN: //src/traced/probes:data_source
+// GN: //src/traced_probes:data_source
 filegroup {
     name: "perfetto_src_traced_probes_data_source",
     srcs: [
-        "src/traced/probes/probes_data_source.cc",
+        "src/traced_probes/probes_data_source.cc",
     ],
 }
 
-// GN: //src/traced/probes/filesystem:filesystem
+// GN: //src/traced_probes/filesystem:filesystem
 filegroup {
     name: "perfetto_src_traced_probes_filesystem_filesystem",
     srcs: [
-        "src/traced/probes/filesystem/file_scanner.cc",
-        "src/traced/probes/filesystem/fs_mount.cc",
-        "src/traced/probes/filesystem/inode_file_data_source.cc",
-        "src/traced/probes/filesystem/lru_inode_cache.cc",
-        "src/traced/probes/filesystem/prefix_finder.cc",
-        "src/traced/probes/filesystem/range_tree.cc",
+        "src/traced_probes/filesystem/file_scanner.cc",
+        "src/traced_probes/filesystem/fs_mount.cc",
+        "src/traced_probes/filesystem/inode_file_data_source.cc",
+        "src/traced_probes/filesystem/lru_inode_cache.cc",
+        "src/traced_probes/filesystem/prefix_finder.cc",
+        "src/traced_probes/filesystem/range_tree.cc",
     ],
 }
 
-// GN: //src/traced/probes/filesystem:unittests
+// GN: //src/traced_probes/filesystem:unittests
 filegroup {
     name: "perfetto_src_traced_probes_filesystem_unittests",
     srcs: [
-        "src/traced/probes/filesystem/file_scanner_unittest.cc",
-        "src/traced/probes/filesystem/fs_mount_unittest.cc",
-        "src/traced/probes/filesystem/inode_file_data_source_unittest.cc",
-        "src/traced/probes/filesystem/lru_inode_cache_unittest.cc",
-        "src/traced/probes/filesystem/prefix_finder_unittest.cc",
-        "src/traced/probes/filesystem/range_tree_unittest.cc",
+        "src/traced_probes/filesystem/file_scanner_unittest.cc",
+        "src/traced_probes/filesystem/fs_mount_unittest.cc",
+        "src/traced_probes/filesystem/inode_file_data_source_unittest.cc",
+        "src/traced_probes/filesystem/lru_inode_cache_unittest.cc",
+        "src/traced_probes/filesystem/prefix_finder_unittest.cc",
+        "src/traced_probes/filesystem/range_tree_unittest.cc",
     ],
 }
 
-// GN: //src/traced/probes/ftrace/format_parser:format_parser
+// GN: //src/traced_probes/ftrace/format_parser:format_parser
 filegroup {
     name: "perfetto_src_traced_probes_ftrace_format_parser_format_parser",
     srcs: [
-        "src/traced/probes/ftrace/format_parser/format_parser.cc",
+        "src/traced_probes/ftrace/format_parser/format_parser.cc",
     ],
 }
 
-// GN: //src/traced/probes/ftrace/format_parser:unittests
+// GN: //src/traced_probes/ftrace/format_parser:unittests
 filegroup {
     name: "perfetto_src_traced_probes_ftrace_format_parser_unittests",
     srcs: [
-        "src/traced/probes/ftrace/format_parser/format_parser_unittest.cc",
+        "src/traced_probes/ftrace/format_parser/format_parser_unittest.cc",
     ],
 }
 
-// GN: //src/traced/probes/ftrace:ftrace
+// GN: //src/traced_probes/ftrace:ftrace
 filegroup {
     name: "perfetto_src_traced_probes_ftrace_ftrace",
     srcs: [
-        "src/traced/probes/ftrace/atrace_hal_wrapper.cc",
-        "src/traced/probes/ftrace/atrace_wrapper.cc",
-        "src/traced/probes/ftrace/compact_sched.cc",
-        "src/traced/probes/ftrace/cpu_reader.cc",
-        "src/traced/probes/ftrace/cpu_stats_parser.cc",
-        "src/traced/probes/ftrace/event_info.cc",
-        "src/traced/probes/ftrace/event_info_constants.cc",
-        "src/traced/probes/ftrace/ftrace_config_muxer.cc",
-        "src/traced/probes/ftrace/ftrace_config_utils.cc",
-        "src/traced/probes/ftrace/ftrace_controller.cc",
-        "src/traced/probes/ftrace/ftrace_data_source.cc",
-        "src/traced/probes/ftrace/ftrace_print_filter.cc",
-        "src/traced/probes/ftrace/ftrace_stats.cc",
-        "src/traced/probes/ftrace/printk_formats_parser.cc",
-        "src/traced/probes/ftrace/proto_translation_table.cc",
-        "src/traced/probes/ftrace/vendor_tracepoints.cc",
+        "src/traced_probes/ftrace/atrace_hal_wrapper.cc",
+        "src/traced_probes/ftrace/atrace_wrapper.cc",
+        "src/traced_probes/ftrace/compact_sched.cc",
+        "src/traced_probes/ftrace/cpu_reader.cc",
+        "src/traced_probes/ftrace/cpu_stats_parser.cc",
+        "src/traced_probes/ftrace/event_info.cc",
+        "src/traced_probes/ftrace/event_info_constants.cc",
+        "src/traced_probes/ftrace/ftrace_config_muxer.cc",
+        "src/traced_probes/ftrace/ftrace_config_utils.cc",
+        "src/traced_probes/ftrace/ftrace_controller.cc",
+        "src/traced_probes/ftrace/ftrace_data_source.cc",
+        "src/traced_probes/ftrace/ftrace_print_filter.cc",
+        "src/traced_probes/ftrace/ftrace_stats.cc",
+        "src/traced_probes/ftrace/printk_formats_parser.cc",
+        "src/traced_probes/ftrace/proto_translation_table.cc",
+        "src/traced_probes/ftrace/vendor_tracepoints.cc",
     ],
 }
 
-// GN: //src/traced/probes/ftrace:ftrace_procfs
+// GN: //src/traced_probes/ftrace:ftrace_procfs
 filegroup {
     name: "perfetto_src_traced_probes_ftrace_ftrace_procfs",
     srcs: [
-        "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "src/traced_probes/ftrace/ftrace_procfs.cc",
     ],
 }
 
-// GN: //src/traced/probes/ftrace:integrationtests
+// GN: //src/traced_probes/ftrace:integrationtests
 filegroup {
     name: "perfetto_src_traced_probes_ftrace_integrationtests",
     srcs: [
-        "src/traced/probes/ftrace/ftrace_procfs_integrationtest.cc",
+        "src/traced_probes/ftrace/ftrace_procfs_integrationtest.cc",
     ],
 }
 
-// GN: //src/traced/probes/ftrace:test_messages_cpp
+// GN: //src/traced_probes/ftrace:test_messages_cpp
 genrule {
     name: "perfetto_src_traced_probes_ftrace_test_messages_cpp_gen",
     srcs: [
-        "src/traced/probes/ftrace/test/test_messages.proto",
+        "src/traced_probes/ftrace/test/test_messages.proto",
     ],
     tools: [
         "aprotoc",
@@ -10625,15 +10625,15 @@ genrule {
     ],
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location perfetto_src_protozero_protoc_plugin_cppgen_plugin) --plugin_out=wrapper_namespace=gen:$(genDir)/external/perfetto/ $(in)",
     out: [
-        "external/perfetto/src/traced/probes/ftrace/test/test_messages.gen.cc",
+        "external/perfetto/src/traced_probes/ftrace/test/test_messages.gen.cc",
     ],
 }
 
-// GN: //src/traced/probes/ftrace:test_messages_cpp
+// GN: //src/traced_probes/ftrace:test_messages_cpp
 genrule {
     name: "perfetto_src_traced_probes_ftrace_test_messages_cpp_gen_headers",
     srcs: [
-        "src/traced/probes/ftrace/test/test_messages.proto",
+        "src/traced_probes/ftrace/test/test_messages.proto",
     ],
     tools: [
         "aprotoc",
@@ -10641,7 +10641,7 @@ genrule {
     ],
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location perfetto_src_protozero_protoc_plugin_cppgen_plugin) --plugin_out=wrapper_namespace=gen:$(genDir)/external/perfetto/ $(in)",
     out: [
-        "external/perfetto/src/traced/probes/ftrace/test/test_messages.gen.h",
+        "external/perfetto/src/traced_probes/ftrace/test/test_messages.gen.h",
     ],
     export_include_dirs: [
         ".",
@@ -10649,33 +10649,33 @@ genrule {
     ],
 }
 
-// GN: //src/traced/probes/ftrace:test_messages_lite
+// GN: //src/traced_probes/ftrace:test_messages_lite
 genrule {
     name: "perfetto_src_traced_probes_ftrace_test_messages_lite_gen",
     srcs: [
-        "src/traced/probes/ftrace/test/test_messages.proto",
+        "src/traced_probes/ftrace/test/test_messages.proto",
     ],
     tools: [
         "aprotoc",
     ],
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
     out: [
-        "external/perfetto/src/traced/probes/ftrace/test/test_messages.pb.cc",
+        "external/perfetto/src/traced_probes/ftrace/test/test_messages.pb.cc",
     ],
 }
 
-// GN: //src/traced/probes/ftrace:test_messages_lite
+// GN: //src/traced_probes/ftrace:test_messages_lite
 genrule {
     name: "perfetto_src_traced_probes_ftrace_test_messages_lite_gen_headers",
     srcs: [
-        "src/traced/probes/ftrace/test/test_messages.proto",
+        "src/traced_probes/ftrace/test/test_messages.proto",
     ],
     tools: [
         "aprotoc",
     ],
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
     out: [
-        "external/perfetto/src/traced/probes/ftrace/test/test_messages.pb.h",
+        "external/perfetto/src/traced_probes/ftrace/test/test_messages.pb.h",
     ],
     export_include_dirs: [
         ".",
@@ -10683,11 +10683,11 @@ genrule {
     ],
 }
 
-// GN: //src/traced/probes/ftrace:test_messages_zero
+// GN: //src/traced_probes/ftrace:test_messages_zero
 genrule {
     name: "perfetto_src_traced_probes_ftrace_test_messages_zero_gen",
     srcs: [
-        "src/traced/probes/ftrace/test/test_messages.proto",
+        "src/traced_probes/ftrace/test/test_messages.proto",
     ],
     tools: [
         "aprotoc",
@@ -10695,15 +10695,15 @@ genrule {
     ],
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
     out: [
-        "external/perfetto/src/traced/probes/ftrace/test/test_messages.pbzero.cc",
+        "external/perfetto/src/traced_probes/ftrace/test/test_messages.pbzero.cc",
     ],
 }
 
-// GN: //src/traced/probes/ftrace:test_messages_zero
+// GN: //src/traced_probes/ftrace:test_messages_zero
 genrule {
     name: "perfetto_src_traced_probes_ftrace_test_messages_zero_gen_headers",
     srcs: [
-        "src/traced/probes/ftrace/test/test_messages.proto",
+        "src/traced_probes/ftrace/test/test_messages.proto",
     ],
     tools: [
         "aprotoc",
@@ -10711,7 +10711,7 @@ genrule {
     ],
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
     out: [
-        "external/perfetto/src/traced/probes/ftrace/test/test_messages.pbzero.h",
+        "external/perfetto/src/traced_probes/ftrace/test/test_messages.pbzero.h",
     ],
     export_include_dirs: [
         ".",
@@ -10719,198 +10719,198 @@ genrule {
     ],
 }
 
-// GN: //src/traced/probes/ftrace:test_support
+// GN: //src/traced_probes/ftrace:test_support
 filegroup {
     name: "perfetto_src_traced_probes_ftrace_test_support",
     srcs: [
-        "src/traced/probes/ftrace/test/cpu_reader_support.cc",
+        "src/traced_probes/ftrace/test/cpu_reader_support.cc",
     ],
 }
 
-// GN: //src/traced/probes/ftrace:unittests
+// GN: //src/traced_probes/ftrace:unittests
 filegroup {
     name: "perfetto_src_traced_probes_ftrace_unittests",
     srcs: [
-        "src/traced/probes/ftrace/cpu_reader_unittest.cc",
-        "src/traced/probes/ftrace/cpu_stats_parser_unittest.cc",
-        "src/traced/probes/ftrace/event_info_unittest.cc",
-        "src/traced/probes/ftrace/ftrace_config_muxer_unittest.cc",
-        "src/traced/probes/ftrace/ftrace_config_unittest.cc",
-        "src/traced/probes/ftrace/ftrace_controller_unittest.cc",
-        "src/traced/probes/ftrace/ftrace_print_filter_unittest.cc",
-        "src/traced/probes/ftrace/ftrace_procfs_unittest.cc",
-        "src/traced/probes/ftrace/printk_formats_parser_unittest.cc",
-        "src/traced/probes/ftrace/proto_translation_table_unittest.cc",
-        "src/traced/probes/ftrace/vendor_tracepoints_unittest.cc",
+        "src/traced_probes/ftrace/cpu_reader_unittest.cc",
+        "src/traced_probes/ftrace/cpu_stats_parser_unittest.cc",
+        "src/traced_probes/ftrace/event_info_unittest.cc",
+        "src/traced_probes/ftrace/ftrace_config_muxer_unittest.cc",
+        "src/traced_probes/ftrace/ftrace_config_unittest.cc",
+        "src/traced_probes/ftrace/ftrace_controller_unittest.cc",
+        "src/traced_probes/ftrace/ftrace_print_filter_unittest.cc",
+        "src/traced_probes/ftrace/ftrace_procfs_unittest.cc",
+        "src/traced_probes/ftrace/printk_formats_parser_unittest.cc",
+        "src/traced_probes/ftrace/proto_translation_table_unittest.cc",
+        "src/traced_probes/ftrace/vendor_tracepoints_unittest.cc",
     ],
 }
 
-// GN: //src/traced/probes/initial_display_state:initial_display_state
+// GN: //src/traced_probes/initial_display_state:initial_display_state
 filegroup {
     name: "perfetto_src_traced_probes_initial_display_state_initial_display_state",
     srcs: [
-        "src/traced/probes/initial_display_state/initial_display_state_data_source.cc",
+        "src/traced_probes/initial_display_state/initial_display_state_data_source.cc",
     ],
 }
 
-// GN: //src/traced/probes/initial_display_state:unittests
+// GN: //src/traced_probes/initial_display_state:unittests
 filegroup {
     name: "perfetto_src_traced_probes_initial_display_state_unittests",
     srcs: [
-        "src/traced/probes/initial_display_state/initial_display_state_data_source_unittest.cc",
+        "src/traced_probes/initial_display_state/initial_display_state_data_source_unittest.cc",
     ],
 }
 
-// GN: //src/traced/probes/metatrace:metatrace
+// GN: //src/traced_probes/metatrace:metatrace
 filegroup {
     name: "perfetto_src_traced_probes_metatrace_metatrace",
     srcs: [
-        "src/traced/probes/metatrace/metatrace_data_source.cc",
+        "src/traced_probes/metatrace/metatrace_data_source.cc",
     ],
 }
 
-// GN: //src/traced/probes/packages_list:packages_list
+// GN: //src/traced_probes/packages_list:packages_list
 filegroup {
     name: "perfetto_src_traced_probes_packages_list_packages_list",
     srcs: [
-        "src/traced/probes/packages_list/packages_list_data_source.cc",
+        "src/traced_probes/packages_list/packages_list_data_source.cc",
     ],
 }
 
-// GN: //src/traced/probes/packages_list:packages_list_parser
+// GN: //src/traced_probes/packages_list:packages_list_parser
 filegroup {
     name: "perfetto_src_traced_probes_packages_list_packages_list_parser",
     srcs: [
-        "src/traced/probes/packages_list/packages_list_parser.cc",
+        "src/traced_probes/packages_list/packages_list_parser.cc",
     ],
 }
 
-// GN: //src/traced/probes/packages_list:unittests
+// GN: //src/traced_probes/packages_list:unittests
 filegroup {
     name: "perfetto_src_traced_probes_packages_list_unittests",
     srcs: [
-        "src/traced/probes/packages_list/packages_list_unittest.cc",
+        "src/traced_probes/packages_list/packages_list_unittest.cc",
     ],
 }
 
-// GN: //src/traced/probes/power:power
+// GN: //src/traced_probes/power:power
 filegroup {
     name: "perfetto_src_traced_probes_power_power",
     srcs: [
-        "src/traced/probes/power/android_power_data_source.cc",
-        "src/traced/probes/power/linux_power_sysfs_data_source.cc",
+        "src/traced_probes/power/android_power_data_source.cc",
+        "src/traced_probes/power/linux_power_sysfs_data_source.cc",
     ],
 }
 
-// GN: //src/traced/probes/power:unittests
+// GN: //src/traced_probes/power:unittests
 filegroup {
     name: "perfetto_src_traced_probes_power_unittests",
     srcs: [
-        "src/traced/probes/power/linux_power_sysfs_data_source_unittest.cc",
+        "src/traced_probes/power/linux_power_sysfs_data_source_unittest.cc",
     ],
 }
 
-// GN: //src/traced/probes:probes
+// GN: //src/traced_probes:probes
 filegroup {
     name: "perfetto_src_traced_probes_probes",
     srcs: [
-        "src/traced/probes/probes.cc",
+        "src/traced_probes/probes.cc",
     ],
 }
 
-// GN: //src/traced/probes:probes_src
+// GN: //src/traced_probes:probes_src
 filegroup {
     name: "perfetto_src_traced_probes_probes_src",
     srcs: [
-        "src/traced/probes/kmem_activity_trigger.cc",
-        "src/traced/probes/probes_producer.cc",
+        "src/traced_probes/kmem_activity_trigger.cc",
+        "src/traced_probes/probes_producer.cc",
     ],
 }
 
-// GN: //src/traced/probes/ps:ps
+// GN: //src/traced_probes/ps:ps
 filegroup {
     name: "perfetto_src_traced_probes_ps_ps",
     srcs: [
-        "src/traced/probes/ps/process_stats_data_source.cc",
+        "src/traced_probes/ps/process_stats_data_source.cc",
     ],
 }
 
-// GN: //src/traced/probes/ps:unittests
+// GN: //src/traced_probes/ps:unittests
 filegroup {
     name: "perfetto_src_traced_probes_ps_unittests",
     srcs: [
-        "src/traced/probes/ps/process_stats_data_source_unittest.cc",
+        "src/traced_probes/ps/process_stats_data_source_unittest.cc",
     ],
 }
 
-// GN: //src/traced/probes/statsd_client:statsd_client
+// GN: //src/traced_probes/statsd_client:statsd_client
 filegroup {
     name: "perfetto_src_traced_probes_statsd_client_statsd_client",
     srcs: [
-        "src/traced/probes/statsd_client/common.cc",
-        "src/traced/probes/statsd_client/statsd_binder_data_source.cc",
+        "src/traced_probes/statsd_client/common.cc",
+        "src/traced_probes/statsd_client/statsd_binder_data_source.cc",
     ],
 }
 
-// GN: //src/traced/probes/statsd_client:unittests
+// GN: //src/traced_probes/statsd_client:unittests
 filegroup {
     name: "perfetto_src_traced_probes_statsd_client_unittests",
     srcs: [
-        "src/traced/probes/statsd_client/common_unittest.cc",
+        "src/traced_probes/statsd_client/common_unittest.cc",
     ],
 }
 
-// GN: //src/traced/probes/sys_stats:sys_stats
+// GN: //src/traced_probes/sys_stats:sys_stats
 filegroup {
     name: "perfetto_src_traced_probes_sys_stats_sys_stats",
     srcs: [
-        "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "src/traced_probes/sys_stats/sys_stats_data_source.cc",
     ],
 }
 
-// GN: //src/traced/probes/sys_stats:unittests
+// GN: //src/traced_probes/sys_stats:unittests
 filegroup {
     name: "perfetto_src_traced_probes_sys_stats_unittests",
     srcs: [
-        "src/traced/probes/sys_stats/sys_stats_data_source_unittest.cc",
+        "src/traced_probes/sys_stats/sys_stats_data_source_unittest.cc",
     ],
 }
 
-// GN: //src/traced/probes/system_info:system_info
+// GN: //src/traced_probes/system_info:system_info
 filegroup {
     name: "perfetto_src_traced_probes_system_info_system_info",
     srcs: [
-        "src/traced/probes/system_info/system_info_data_source.cc",
+        "src/traced_probes/system_info/system_info_data_source.cc",
     ],
 }
 
-// GN: //src/traced/probes/system_info:unittests
+// GN: //src/traced_probes/system_info:unittests
 filegroup {
     name: "perfetto_src_traced_probes_system_info_unittests",
     srcs: [
-        "src/traced/probes/system_info/system_info_data_source_unittest.cc",
+        "src/traced_probes/system_info/system_info_data_source_unittest.cc",
     ],
 }
 
-// GN: //src/traced/probes:unittests
+// GN: //src/traced_probes:unittests
 filegroup {
     name: "perfetto_src_traced_probes_unittests",
 }
 
-// GN: //src/traced/service:service
+// GN: //src/traced:service
 filegroup {
-    name: "perfetto_src_traced_service_service",
+    name: "perfetto_src_traced_service",
     srcs: [
-        "src/traced/service/builtin_producer.cc",
-        "src/traced/service/service.cc",
+        "src/traced/builtin_producer.cc",
+        "src/traced/service.cc",
     ],
 }
 
-// GN: //src/traced/service:unittests
+// GN: //src/traced:unittests
 filegroup {
-    name: "perfetto_src_traced_service_unittests",
+    name: "perfetto_src_traced_unittests",
     srcs: [
-        "src/traced/service/builtin_producer_unittest.cc",
+        "src/traced/builtin_producer_unittest.cc",
     ],
 }
 
@@ -11794,8 +11794,8 @@ cc_test {
         ":perfetto_src_traced_probes_system_info_system_info",
         ":perfetto_src_traced_probes_system_info_unittests",
         ":perfetto_src_traced_probes_unittests",
-        ":perfetto_src_traced_service_service",
-        ":perfetto_src_traced_service_unittests",
+        ":perfetto_src_traced_service",
+        ":perfetto_src_traced_unittests",
         ":perfetto_src_tracing_client_api_without_backends",
         ":perfetto_src_tracing_common",
         ":perfetto_src_tracing_core_core",
@@ -11975,8 +11975,8 @@ cc_test {
     ],
     data: [
         "src/profiling/memory/test/data/**/*",
-        "src/traced/probes/filesystem/testdata/**/*",
-        "src/traced/probes/ftrace/test/data/**/*",
+        "src/traced_probes/filesystem/testdata/**/*",
+        "src/traced_probes/ftrace/test/data/**/*",
     ],
     target: {
         musl: {
@@ -12708,19 +12708,16 @@ cc_binary_host {
     },
 }
 
-// GN: //src/traced/service:traced
+// GN: //src/traced:traced
 cc_binary {
     name: "traced",
     srcs: [
         ":perfetto_include_perfetto_ext_traced_traced",
-        "src/traced/service/main.cc",
+        "src/traced/main.cc",
     ],
     shared_libs: [
         "liblog",
         "libperfetto",
-    ],
-    init_rc: [
-        "perfetto.rc",
     ],
     defaults: [
         "perfetto_defaults",
@@ -12901,12 +12898,12 @@ cc_binary {
     ],
 }
 
-// GN: //src/traced/probes:traced_probes
+// GN: //src/traced_probes:traced_probes
 cc_binary {
     name: "traced_probes",
     srcs: [
         ":perfetto_include_perfetto_ext_traced_traced",
-        "src/traced/probes/main.cc",
+        "src/traced_probes/main.cc",
     ],
     shared_libs: [
         "liblog",

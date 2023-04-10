@@ -42,7 +42,7 @@
 #else
 #include <signal.h>
 
-#include "src/traced/probes/probes_producer.h"
+#include "src/traced_probes/probes_producer.h"
 #include "src/tracing/ipc/posix_shared_memory.h"
 #endif
 

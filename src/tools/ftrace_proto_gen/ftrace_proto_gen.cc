@@ -219,7 +219,7 @@ void GenerateEventInfo(const std::vector<std::string>& events_info,
   s += "// Do not edit.\n";
   s += R"(
 #include "perfetto/protozero/proto_utils.h"
-#include "src/traced/probes/ftrace/event_info.h"
+#include "src/traced_probes/ftrace/event_info.h"
 
 namespace perfetto {
 

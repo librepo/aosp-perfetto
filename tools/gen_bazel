@@ -59,8 +59,8 @@ gn_args = ' '.join([
 public_targets = [
     '//:libperfetto_client_experimental',
     '//src/perfetto_cmd:perfetto',
-    '//src/traced/probes:traced_probes',
-    '//src/traced/service:traced',
+    '//src/traced_probes:traced_probes',
+    '//src/traced:traced',
     '//src/trace_processor:trace_processor_shell',
     '//src/trace_processor:trace_processor',
     '//src/traceconv:traceconv',

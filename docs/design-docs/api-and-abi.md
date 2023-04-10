@@ -199,7 +199,7 @@ platforms it is overridable via the `PERFETTO_PRODUCER_SOCK_NAME` env var.
 On Android all apps and most system processes can connect to it
 (see [`perfetto_producer` in SELinux policies][selinux_producer]).
 
-In the Perfetto codebase, the [`traced_probes`](/src/traced/probes/) and
+In the Perfetto codebase, the [`traced_probes`](/src/traced_probes/) and
 [`heapprofd`](/src/profiling/memory) processes use the producer socket for
 injecting system-wide tracing / profiling data.
 

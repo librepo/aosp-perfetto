@@ -22,7 +22,7 @@
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/tracing/core/data_source_config.h"
-#include "src/traced/probes/packages_list/packages_list_parser.h"
+#include "src/traced_probes/packages_list/packages_list_parser.h"
 
 namespace perfetto {
 namespace profiling {

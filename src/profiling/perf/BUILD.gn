@@ -59,7 +59,7 @@ source_set("producer") {
     "../../../protos/perfetto/trace/profiling:zero",
     "../../../src/base",
     "../../../src/base:unix_socket",
-    "../../../src/traced/probes/ftrace:ftrace_procfs",
+    "../../../src/traced_probes/ftrace:ftrace_procfs",
     "../../../src/tracing/ipc/producer",
     "../common:callstack_trie",
     "../common:interner",
