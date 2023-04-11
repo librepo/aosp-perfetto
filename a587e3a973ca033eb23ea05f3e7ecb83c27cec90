@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b23c2a6_a86bfa9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T12:03:13Z",
+      "side": 1,
+      "message": "Overall looks reasonable but there is just a lot of churn in this CL which makes it very hard to tell what\u0027s changed and what is new. I\u0027d spend some time figuring out what parts really *must* be in this CL and what parts can be split out.",
+      "revId": "a587e3a973ca033eb23ea05f3e7ecb83c27cec90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6643479e_fc7439e9",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T12:03:13Z",
+      "side": 1,
+      "message": "Please separate this into its own CL. Non-trivial refactoring CLs should not really be mixed with new code to make it easy to review.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 4
+      },
+      "revId": "a587e3a973ca033eb23ea05f3e7ecb83c27cec90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e89763c_1b4bde97",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T12:03:13Z",
+      "side": 1,
+      "message": "We don\u0027t remove braces in for loops.",
+      "range": {
+        "startLine": 155,
+        "startChar": 48,
+        "endLine": 157,
+        "endChar": 42
+      },
+      "revId": "a587e3a973ca033eb23ea05f3e7ecb83c27cec90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5986428e_0560f54b",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T12:03:13Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 142,
+        "startChar": 25,
+        "endLine": 161,
+        "endChar": 0
+      },
+      "revId": "a587e3a973ca033eb23ea05f3e7ecb83c27cec90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a4193ef_e64c0f9f",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T12:03:13Z",
+      "side": 1,
+      "message": "Why do these need to be public?",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 0
+      },
+      "revId": "a587e3a973ca033eb23ea05f3e7ecb83c27cec90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b52d3495_582f8b8b",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T12:03:13Z",
+      "side": 1,
+      "message": "nit: rename all to match new variable name.",
+      "range": {
+        "startLine": 307,
+        "startChar": 6,
+        "endLine": 307,
+        "endChar": 11
+      },
+      "revId": "a587e3a973ca033eb23ea05f3e7ecb83c27cec90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c94aa6bc_659de070",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T12:03:13Z",
+      "side": 1,
+      "message": "Not sure I understand the need for this. Isn\u0027t this covered by the below code? Reducing the number of branches to reason about is always a good idea.",
+      "range": {
+        "startLine": 393,
+        "startChar": 31,
+        "endLine": 402,
+        "endChar": 0
+      },
+      "revId": "a587e3a973ca033eb23ea05f3e7ecb83c27cec90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c510db70_9a4cbf43",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T12:03:13Z",
+      "side": 1,
+      "message": "You don\u0027t need to resize every time. You know upfront what the final answer is going to be so just resize to that.",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 45
+      },
+      "revId": "a587e3a973ca033eb23ea05f3e7ecb83c27cec90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7cdc4e7_7ba09a2e",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T12:03:13Z",
+      "side": 1,
+      "message": "Does this need to be public?",
+      "range": {
+        "startLine": 476,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 0
+      },
+      "revId": "a587e3a973ca033eb23ea05f3e7ecb83c27cec90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409137e3_af0781c8",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T12:03:13Z",
+      "side": 1,
+      "message": "This is adding a lot of churn for very little benefit. I\u0027d really prefer to keep just one BitWord class if at all possible. If",
+      "range": {
+        "startLine": 583,
+        "startChar": 0,
+        "endLine": 584,
+        "endChar": 22
+      },
+      "revId": "a587e3a973ca033eb23ea05f3e7ecb83c27cec90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa338eba_b65919f5",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T12:03:13Z",
+      "side": 1,
+      "message": "Do you even need addresses anymore really? Can we not just go to the word directly? Maybe we don\u0027t do this in this CL but maybe in a followup?",
+      "range": {
+        "startLine": 922,
+        "startChar": 0,
+        "endLine": 931,
+        "endChar": 0
+      },
+      "revId": "a587e3a973ca033eb23ea05f3e7ecb83c27cec90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
