@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2bd9ef_a42f81bb",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T16:59:23Z",
+      "side": 0,
+      "message": "Please move this back to minimize the diff.",
+      "range": {
+        "startLine": 159,
+        "startChar": 3,
+        "endLine": 175,
+        "endChar": 3
+      },
+      "revId": "f1935b90de3a693ad47d2637b571d677e2ffed25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

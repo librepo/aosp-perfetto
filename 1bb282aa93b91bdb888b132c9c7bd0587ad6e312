@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60903399_0b5648d8",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T16:59:23Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be needed anymore.",
+      "range": {
+        "startLine": 43,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 14
+      },
+      "revId": "1bb282aa93b91bdb888b132c9c7bd0587ad6e312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90fcdf10_5a798a40",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T16:59:23Z",
+      "side": 1,
+      "message": "This should not be public. Blocks are a concept which are an implementation detail of BitVector. No need to allow external readers to depend on it.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "1bb282aa93b91bdb888b132c9c7bd0587ad6e312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d216290_512f3ef6",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T16:59:23Z",
+      "side": 1,
+      "message": "This dcheck isn\u0027t useful since your resize above is literally ensuring that `8lu * (last_addr.block_idx + 1) \u003d\u003d words_.size()`",
+      "range": {
+        "startLine": 223,
+        "startChar": 36,
+        "endLine": 225,
+        "endChar": 70
+      },
+      "revId": "1bb282aa93b91bdb888b132c9c7bd0587ad6e312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257caeb5_ddb5ae26",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T16:59:23Z",
+      "side": 1,
+      "message": "nit: braces.",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 22
+      },
+      "revId": "1bb282aa93b91bdb888b132c9c7bd0587ad6e312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7db3bf3_4557cb5e",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T16:59:23Z",
+      "side": 1,
+      "message": "Block::kWords.",
+      "range": {
+        "startLine": 304,
+        "startChar": 39,
+        "endLine": 304,
+        "endChar": 40
+      },
+      "revId": "1bb282aa93b91bdb888b132c9c7bd0587ad6e312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080057a1_2d86f7b0",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T16:59:23Z",
+      "side": 1,
+      "message": "Please move these dchecks *above* the comment and add a comment indicating what they are actually ensuring.",
+      "range": {
+        "startLine": 303,
+        "startChar": 53,
+        "endLine": 306,
+        "endChar": 0
+      },
+      "revId": "1bb282aa93b91bdb888b132c9c7bd0587ad6e312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eddade9_19b09d13",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T16:59:23Z",
+      "side": 1,
+      "message": "Block::kWords",
+      "range": {
+        "startLine": 308,
+        "startChar": 21,
+        "endLine": 308,
+        "endChar": 24
+      },
+      "revId": "1bb282aa93b91bdb888b132c9c7bd0587ad6e312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9bef8de_ac5db963",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T16:59:23Z",
+      "side": 1,
+      "message": "This is just `i * Block::kWords` I think. No point maintaining |cur_word_idx|",
+      "range": {
+        "startLine": 310,
+        "startChar": 46,
+        "endLine": 310,
+        "endChar": 58
+      },
+      "revId": "1bb282aa93b91bdb888b132c9c7bd0587ad6e312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed9f8b22_1a173be7",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T16:59:23Z",
+      "side": 1,
+      "message": "Block::kWords here and below. Any use of 8 should be changed to this.",
+      "range": {
+        "startLine": 762,
+        "startChar": 20,
+        "endLine": 762,
+        "endChar": 23
+      },
+      "revId": "1bb282aa93b91bdb888b132c9c7bd0587ad6e312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5f4ef31_043820f2",
+        "filename": "src/trace_processor/containers/bit_vector_unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T16:59:23Z",
+      "side": 1,
+      "message": "nit: Remove?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 0
+      },
+      "revId": "1bb282aa93b91bdb888b132c9c7bd0587ad6e312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
