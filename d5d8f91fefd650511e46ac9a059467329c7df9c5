@@ -33,6 +33,24 @@
       "message": "The fade out is a little unfortunate with white text:\nhttps://screenshot.googleplex.com/9fzPX9pRu5z57ne\nI didn\u0027t think of that :/\n\nProbably still an overall improvement though, lgtm. Please update screenshot tests as we talked about before landing though, thanks!",
       "revId": "d5d8f91fefd650511e46ac9a059467329c7df9c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e893f8f9_a204a37e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-11T19:12:07Z",
+      "side": 1,
+      "message": "I was thinking about similar questions w.r.t. when we have nested events under the unfinished event: it finishes",
+      "parentUuid": "ff780665_8fd1ff95",
+      "revId": "d5d8f91fefd650511e46ac9a059467329c7df9c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
