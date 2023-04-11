@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b19f1d78_229a03a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-11T09:52:26Z",
+      "side": 1,
+      "message": "Blast from the past (somewhat similar, crbug.com/776475).\nYes glibc is full of calls to malloc when you less expect it :D\n\nNote: I never remember how thread_local is implemented, maybe check with godbolt it doesn\u0027t end up calling pthread_key_create because that allocates as well :D",
+      "revId": "721ceec419e914f53ba3408e929294994c3226db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
