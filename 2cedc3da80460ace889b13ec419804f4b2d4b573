@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd2a183_935d2305",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2023-04-11T21:03:40Z",
+      "side": 1,
+      "message": "PTAL. Updated the ui screenshots",
+      "revId": "2cedc3da80460ace889b13ec419804f4b2d4b573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
