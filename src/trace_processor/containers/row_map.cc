@@ -168,25 +168,22 @@ RowMap SelectIvWithIv(const std::vector<uint32_t>& iv,
 RowMap::RowMap() : RowMap(0, 0) {}
 
 RowMap::RowMap(uint32_t start, uint32_t end, OptimizeFor optimize_for)
-    : mode_(Mode::kRange),
-      start_index_(start),
-      end_index_(end),
-      optimize_for_(optimize_for) {}
+    : mode_(Mode::kRange), data_({start, end}), optimize_for_(optimize_for) {}
 
 RowMap::RowMap(BitVector bit_vector)
-    : mode_(Mode::kBitVector), bit_vector_(std::move(bit_vector)) {}
+    : mode_(Mode::kBitVector), data_(std::move(bit_vector)) {}
 
-RowMap::RowMap(std::vector<uint32_t> vec)
-    : mode_(Mode::kIndexVector), index_vector_(std::move(vec)) {}
+RowMap::RowMap(std::vector<OutputIndex> vec)
+    : mode_(Mode::kIndexVector), data_(std::move(vec)) {}
 
 RowMap RowMap::Copy() const {
   switch (mode_) {
     case Mode::kRange:
-      return RowMap(start_index_, end_index_);
+      return RowMap(data_.range.start, data_.range.end);
     case Mode::kBitVector:
-      return RowMap(bit_vector_.Copy());
+      return RowMap(data_.bit_vector.Copy());
     case Mode::kIndexVector:
-      return RowMap(index_vector_);
+      return RowMap(data_.index_vector);
   }
   PERFETTO_FATAL("For GCC");
 }
@@ -199,37 +196,39 @@ RowMap RowMap::SelectRowsSlow(const RowMap& selector) const {
     case Mode::kRange:
       switch (mode_) {
         case Mode::kRange:
-          return SelectRangeWithRange(start_index_, end_index_,
-                                      selector.start_index_,
-                                      selector.end_index_);
+          return SelectRangeWithRange(data_.range.start, data_.range.end,
+                                      selector.data_.range.start,
+                                      selector.data_.range.end);
         case Mode::kBitVector:
-          return SelectBvWithRange(bit_vector_, selector.start_index_,
-                                   selector.end_index_);
+          return SelectBvWithRange(data_.bit_vector, selector.data_.range.start,
+                                   selector.data_.range.end);
         case Mode::kIndexVector:
-          return SelectIvWithRange(index_vector_, selector.start_index_,
-                                   selector.end_index_);
+          return SelectIvWithRange(data_.index_vector,
+                                   selector.data_.range.start,
+                                   selector.data_.range.end);
       }
       break;
     case Mode::kBitVector:
       switch (mode_) {
         case Mode::kRange:
-          return SelectRangeWithBv(start_index_, end_index_,
-                                   selector.bit_vector_);
+          return SelectRangeWithBv(data_.range.start, data_.range.end,
+                                   selector.data_.bit_vector);
         case Mode::kBitVector:
-          return SelectBvWithBv(bit_vector_, selector.bit_vector_);
+          return SelectBvWithBv(data_.bit_vector, selector.data_.bit_vector);
         case Mode::kIndexVector:
-          return SelectIvWithBv(index_vector_, selector.bit_vector_);
+          return SelectIvWithBv(data_.index_vector, selector.data_.bit_vector);
       }
       break;
     case Mode::kIndexVector:
       switch (mode_) {
         case Mode::kRange:
-          return SelectRangeWithIv(start_index_, end_index_,
-                                   selector.index_vector_);
+          return SelectRangeWithIv(data_.range.start, data_.range.end,
+                                   selector.data_.index_vector);
         case Mode::kBitVector:
-          return SelectBvWithIv(bit_vector_, selector.index_vector_);
+          return SelectBvWithIv(data_.bit_vector, selector.data_.index_vector);
         case Mode::kIndexVector:
-          return SelectIvWithIv(index_vector_, selector.index_vector_);
+          return SelectIvWithIv(data_.index_vector,
+                                selector.data_.index_vector);
       }
       break;
   }

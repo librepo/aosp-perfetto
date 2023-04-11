@@ -21,6 +21,7 @@
 
 #include <memory>
 #include <optional>
+#include <variant>
 #include <vector>
 
 #include "perfetto/base/logging.h"
@@ -83,15 +84,16 @@ class RowMap {
   // BitVector::SetBitsIterator.
   class RangeIterator {
    public:
-    RangeIterator(const RowMap* rm) : rm_(rm), index_(rm->start_index_) {}
+    RangeIterator(const RowMap* rm)
+        : rm_(rm), index_(rm->definition_.range.start) {}
 
     void Next() { ++index_; }
 
-    operator bool() const { return index_ < rm_->end_index_; }
+    operator bool() const { return index_ < rm_->definition_.range.end; }
 
     uint32_t index() const { return index_; }
 
-    uint32_t ordinal() const { return index_ - rm_->start_index_; }
+    uint32_t ordinal() const { return index_ - rm_->definition_.range.start; }
 
    private:
     const RowMap* rm_ = nullptr;
@@ -107,9 +109,11 @@ class RowMap {
 
     void Next() { ++ordinal_; }
 
-    operator bool() const { return ordinal_ < rm_->index_vector_.size(); }
+    operator bool() const {
+      return ordinal_ < rm_->definition_.index_vector.size();
+    }
 
-    uint32_t index() const { return rm_->index_vector_[ordinal_]; }
+    uint32_t index() const { return rm_->definition_.index_vector[ordinal_]; }
 
     uint32_t ordinal() const { return ordinal_; }
 
@@ -136,8 +140,8 @@ class RowMap {
           range_it_.reset(new RangeIterator(rm));
           break;
         case Mode::kBitVector:
-          set_bits_it_.reset(
-              new BitVector::SetBitsIterator(rm->bit_vector_.IterateSetBits()));
+          set_bits_it_.reset(new BitVector::SetBitsIterator(
+              rm->definition_.bit_vector.IterateSetBits()));
           break;
         case Mode::kIndexVector:
           iv_it_.reset(new IndexVectorIterator(rm));
@@ -261,11 +265,11 @@ class RowMap {
   uint32_t size() const {
     switch (mode_) {
       case Mode::kRange:
-        return end_index_ - start_index_;
+        return definition_.range.end - definition_.range.start;
       case Mode::kBitVector:
-        return bit_vector_.CountSetBits();
+        return definition_.bit_vector.CountSetBits();
       case Mode::kIndexVector:
-        return static_cast<uint32_t>(index_vector_.size());
+        return static_cast<uint32_t>(definition_.index_vector.size());
     }
     PERFETTO_FATAL("For GCC");
   }
@@ -291,14 +295,17 @@ class RowMap {
   bool Contains(OutputIndex index) const {
     switch (mode_) {
       case Mode::kRange: {
-        return index >= start_index_ && index < end_index_;
+        return index >= definition_.range.start &&
+               index < definition_.range.end;
       }
       case Mode::kBitVector: {
-        return index < bit_vector_.size() && bit_vector_.IsSet(index);
+        return index < definition_.bit_vector.size() &&
+               definition_.bit_vector.IsSet(index);
       }
       case Mode::kIndexVector: {
-        auto it = std::find(index_vector_.begin(), index_vector_.end(), index);
-        return it != index_vector_.end();
+        auto it = std::find(definition_.index_vector.begin(),
+                            definition_.index_vector.end(), index);
+        return it != definition_.index_vector.end();
       }
     }
     PERFETTO_FATAL("For GCC");
@@ -308,20 +315,23 @@ class RowMap {
   std::optional<InputRow> RowOf(OutputIndex index) const {
     switch (mode_) {
       case Mode::kRange: {
-        if (index < start_index_ || index >= end_index_)
+        if (index < definition_.range.start || index >= definition_.range.end)
           return std::nullopt;
-        return index - start_index_;
+        return index - definition_.range.start;
       }
       case Mode::kBitVector: {
-        return index < bit_vector_.size() && bit_vector_.IsSet(index)
-                   ? std::make_optional(bit_vector_.CountSetBits(index))
+        return index < definition_.bit_vector.size() &&
+                       definition_.bit_vector.IsSet(index)
+                   ? std::make_optional(
+                         definition_.bit_vector.CountSetBits(index))
                    : std::nullopt;
       }
       case Mode::kIndexVector: {
-        auto it = std::find(index_vector_.begin(), index_vector_.end(), index);
-        return it != index_vector_.end()
+        auto it = std::find(definition_.index_vector.begin(),
+                            definition_.index_vector.end(), index);
+        return it != definition_.index_vector.end()
                    ? std::make_optional(static_cast<InputRow>(
-                         std::distance(index_vector_.begin(), it)))
+                         std::distance(definition_.index_vector.begin(), it)))
                    : std::nullopt;
       }
     }
@@ -345,16 +355,16 @@ class RowMap {
   void Insert(OutputIndex index) {
     switch (mode_) {
       case Mode::kRange:
-        if (index == end_index_) {
+        if (index == definition_.range.end) {
           // Fast path: if we're just appending to the end of the range, we can
           // stay in range mode and just bump the end index.
-          end_index_++;
+          definition_.range.end++;
         } else {
           // Slow path: the insert is somewhere else other than the end. This
           // means we need to switch to using a BitVector instead.
-          bit_vector_.Resize(start_index_, false);
-          bit_vector_.Resize(end_index_, true);
-          *this = RowMap(std::move(bit_vector_));
+          definition_.bit_vector.Resize(definition_.range.start, false);
+          definition_.bit_vector.Resize(definition_.range.end, true);
+          *this = RowMap(std::move(definition_.bit_vector));
 
           InsertIntoBitVector(index);
         }
@@ -363,11 +373,11 @@ class RowMap {
         InsertIntoBitVector(index);
         break;
       case Mode::kIndexVector: {
-        PERFETTO_DCHECK(
-            std::is_sorted(index_vector_.begin(), index_vector_.end()));
-        auto it =
-            std::upper_bound(index_vector_.begin(), index_vector_.end(), index);
-        index_vector_.insert(it, index);
+        PERFETTO_DCHECK(std::is_sorted(definition_.index_vector.begin(),
+                                       definition_.index_vector.end()));
+        auto it = std::upper_bound(definition_.index_vector.begin(),
+                                   definition_.index_vector.end(), index);
+        definition_.index_vector.insert(it, index);
         break;
       }
     }
@@ -413,14 +423,15 @@ class RowMap {
   //   if (start_index <= idx && idx < end_index)
   //     continue;
   //   Remove(idx)
-  void Intersect(uint32_t start_index, uint32_t end_index) {
+  void IntersectRange(uint32_t start_index, uint32_t end_index) {
     if (mode_ == Mode::kRange) {
       // If both RowMaps have ranges, we can just take the smallest intersection
       // of them as the new RowMap.
       // We have this as an explicit fast path as this is very common for
       // constraints on id and sorted columns to satisfy this condition.
-      start_index_ = std::max(start_index_, start_index);
-      end_index_ = std::max(start_index_, std::min(end_index_, end_index));
+      definition_.range.start = std::max(definition_.range.start, start_index);
+      definition_.range.end = std::max(
+          definition_.range.start, std::min(definition_.range.end, end_index));
       return;
     }
 
@@ -428,6 +439,68 @@ class RowMap {
     Filter([start_index, end_index](OutputIndex index) {
       return index >= start_index && index < end_index;
     });
+  }
+
+  void ReplaceBy(const RowMap& rm) {
+    mode_ = rm.mode_;
+    optimize_for_ = rm.optimize_for_;
+
+    if (rm.mode_ == Mode::kRange) {
+      definition_.range.start = rm.definition_.range.start;
+      definition_.range.end = rm.definition_.range.end;
+      return;
+    }
+    if (rm.mode_ == Mode::kBitVector) {
+      definition_.bit_vector = BitVector(std::move(rm.definition_.bit_vector));
+      return;
+    }
+    if (rm.mode_ == Mode::kIndexVector) {
+      definition_.index_vector = std::move(rm.definition_.index_vector);
+      return;
+    }
+  }
+
+  // Intersect RowMap with BitVector. Doesn't work for range RowMaps.
+  void IntersectBitVector(const BitVector& bv) {
+    if (mode_ == Mode::kBitVector) {
+      PERFETTO_DCHECK(bv.size() == definition_.bit_vector.size());
+      // For two bit vectors, we just have to clear each set bit, that is not
+      // set in the other bit vector.
+      for (auto it = definition_.bit_vector.IterateSetBits(); it; it.Next()) {
+        if (!bv.IsSet(it.index()))
+          it.Clear();
+      }
+      return;
+    }
+
+    if (mode_ == Mode::kIndexVector) {
+      std::vector<uint32_t> new_index_vector;
+      for (uint32_t i = 0; i < definition_.index_vector.size(); ++i) {
+        if (bv.IsSet(definition_.index_vector[i]))
+          new_index_vector.push_back(definition_.index_vector[i]);
+      }
+      definition_.index_vector = new_index_vector;
+      return;
+    }
+
+    PERFETTO_DCHECK(mode_ != Mode::kRange);
+  }
+
+  void Intersect(RowMap rm) {
+    if (rm.mode_ == Mode::kRange) {
+      IntersectRange(rm.definition_.range.start, rm.definition_.range.end);
+      return;
+    }
+
+    if (mode_ == Mode::kRange) {
+      rm.IntersectRange(definition_.range.start, definition_.range.end);
+      ReplaceBy(rm);
+    }
+
+    if (rm.mode_ == Mode::kBitVector) {
+      IntersectBitVector(rm.definition_.bit_vector);
+      return;
+    }
   }
 
   // Intersects this RowMap with |index|. If this RowMap contained |index|, then
@@ -475,16 +548,17 @@ class RowMap {
         FilterRange(p);
         break;
       case Mode::kBitVector: {
-        for (auto it = bit_vector_.IterateSetBits(); it; it.Next()) {
+        for (auto it = definition_.bit_vector.IterateSetBits(); it; it.Next()) {
           if (!p(it.index()))
             it.Clear();
         }
         break;
       }
       case Mode::kIndexVector: {
-        auto ret = std::remove_if(index_vector_.begin(), index_vector_.end(),
+        auto ret = std::remove_if(definition_.index_vector.begin(),
+                                  definition_.index_vector.end(),
                                   [p](uint32_t i) { return !p(i); });
-        index_vector_.erase(ret, index_vector_.end());
+        definition_.index_vector.erase(ret, definition_.index_vector.end());
         break;
       }
     }
@@ -497,6 +571,11 @@ class RowMap {
   bool IsRange() const { return mode_ == Mode::kRange; }
 
  private:
+  struct Range {
+    OutputIndex start;
+    OutputIndex end;
+  };
+
   enum class Mode {
     kRange,
     kBitVector,
@@ -508,7 +587,7 @@ class RowMap {
 
   template <typename Predicate>
   void FilterRange(Predicate p) {
-    uint32_t count = end_index_ - start_index_;
+    uint32_t count = definition_.range.end - definition_.range.start;
 
     // Optimization: if we are only going to scan a few indices, it's not
     // worth the haslle of working with a BitVector.
@@ -517,7 +596,8 @@ class RowMap {
 
     // Optimization: weif the cost of a BitVector is more than the highest
     // possible cost an index vector could have, use the index vector.
-    uint32_t bit_vector_cost = BitVector::ApproxBytesCost(end_index_);
+    uint32_t bit_vector_cost =
+        BitVector::ApproxBytesCost(definition_.range.end);
     uint32_t index_vector_cost_ub = sizeof(uint32_t) * count;
 
     // If either of the conditions hold which make it better to use an
@@ -537,8 +617,8 @@ class RowMap {
 
         // We keep this branch free by always writing the index but only
         // incrementing the out index if the return value is true.
-        bool value = p(i + start_index_);
-        iv[out_i] = i + start_index_;
+        bool value = p(i + definition_.range.start);
+        iv[out_i] = i + definition_.range.start;
         out_i += value;
       }
 
@@ -552,7 +632,8 @@ class RowMap {
 
     // Otherwise, create a bitvector which spans the full range using
     // |p| as the filler for the bits between start and end.
-    *this = RowMap(BitVector::Range(start_index_, end_index_, p));
+    *this = RowMap(
+        BitVector::Range(definition_.range.start, definition_.range.end, p));
   }
 
   void InsertIntoBitVector(uint32_t row) {
@@ -560,43 +641,119 @@ class RowMap {
 
     // If we're adding a row to precisely the end of the BitVector, just append
     // true instead of resizing and then setting.
-    if (row == bit_vector_.size()) {
-      bit_vector_.AppendTrue();
+    if (row == definition_.bit_vector.size()) {
+      definition_.bit_vector.AppendTrue();
       return;
     }
 
-    if (row > bit_vector_.size()) {
-      bit_vector_.Resize(row + 1, false);
+    if (row > definition_.bit_vector.size()) {
+      definition_.bit_vector.Resize(row + 1, false);
     }
-    bit_vector_.Set(row);
+    definition_.bit_vector.Set(row);
   }
 
   PERFETTO_ALWAYS_INLINE OutputIndex GetRange(InputRow row) const {
     PERFETTO_DCHECK(mode_ == Mode::kRange);
-    return start_index_ + row;
+    return definition_.range.start + row;
   }
   PERFETTO_ALWAYS_INLINE OutputIndex GetBitVector(uint32_t row) const {
     PERFETTO_DCHECK(mode_ == Mode::kBitVector);
-    return bit_vector_.IndexOfNthSet(row);
+    return definition_.bit_vector.IndexOfNthSet(row);
   }
   PERFETTO_ALWAYS_INLINE OutputIndex GetIndexVector(uint32_t row) const {
     PERFETTO_DCHECK(mode_ == Mode::kIndexVector);
-    return index_vector_[row];
+    return definition_.index_vector[row];
   }
 
   RowMap SelectRowsSlow(const RowMap& selector) const;
 
+  RowMap Intersect(BitVector& first, BitVector& second) {
+    if (first.CountSetBits() > second.CountSetBits())
+      std::swap(first, second);
+    for (auto set_bit = first.IterateSetBits(); set_bit; set_bit.Next()) {
+      if (!second.IsSet(set_bit.index()))
+        set_bit.Clear();
+    }
+    return RowMap(std::move(first));
+  }
+
+  RowMap Intersect(Range first, Range second) {
+    // If both RowMaps have ranges, we can just take the smallest intersection
+    // of them as the new RowMap.
+    // We have this as an explicit fast path as this is very common for
+    // constraints on id and sorted columns to satisfy this condition.
+    OutputIndex start = std::max(first.start, second.start);
+    OutputIndex end = std::max(start, std::min(first.end, second.end));
+    return RowMap(start, end);
+  }
+
+  RowMap Intersect(std::vector<OutputIndex>& first,
+                   std::vector<OutputIndex>& second) {
+    if (first.size() > second.size())
+      std::swap(first, second);
+    std::vector<OutputIndex> new_vec;
+    for (OutputIndex i : first) {
+      if (std::find(second.begin(), second.end(), i) != second.end())
+        new_vec.push_back(i);
+    }
+    return RowMap(new_vec);
+  }
+
+  RowMap Intersect(Range range, BitVector& bv) {
+    // First we have to clear set bits that are before range start
+    for (auto it = bv.IterateSetBits(); it.index() < range.start; it.Next())
+      it.Clear();
+
+    // Then we clear the end of the bit vector using resize
+    uint32_t size = bv.size();
+    bv.Resize(range.end);
+    bv.Resize(size);
+    return RowMap(bv);
+  }
+
+  RowMap Intersect(BitVector& bv, Range range) { return Intersect(range, bv); }
+
+  RowMap Intersect(const std::vector<OutputIndex>& index_vec,
+                   const BitVector& bv) {
+    std::vector<OutputIndex> new_vec;
+    for (OutputIndex i : index_vec) {
+      if (bv.IsSet(i))
+        new_vec.push_back(i);
+    }
+    return RowMap(new_vec);
+  }
+
+  RowMap Intersect(const BitVector& bv,
+                   const std::vector<OutputIndex>& index_vec) {
+    return Intersect(index_vec, bv);
+  }
+
+  RowMap Intersect(Range range, const std::vector<OutputIndex>& index_vec) {
+    std::vector<OutputIndex> new_vec;
+    for (OutputIndex i : index_vec) {
+      if (i >= range.start && i < range.end)
+        new_vec.push_back(i);
+    }
+    return RowMap(new_vec);
+  }
+
+  RowMap Intersect(const std::vector<OutputIndex>& index_vec, Range range) {
+    return Intersect(range, index_vec);
+  }
+
   Mode mode_ = Mode::kRange;
 
-  // Only valid when |mode_| == Mode::kRange.
-  OutputIndex start_index_ = 0;  // This is an inclusive index.
-  OutputIndex end_index_ = 0;    // This is an exclusive index.
+  using RowMapDefinition =
+      std::variant<Range, BitVector, std::vector<OutputIndex>>;
+  // union RowMapData {
+  //   // Only valid when |mode_| == Mode::kRange. Start is an inclusive index
+  //   // where end is exclusive.
+  //   Range range{0, 0};
+  //   BitVector bit_vector;
+  //   std::vector<OutputIndex> index_vector;
+  // };
 
-  // Only valid when |mode_| == Mode::kBitVector.
-  BitVector bit_vector_;
-
-  // Only valid when |mode_| == Mode::kIndexVector.
-  std::vector<OutputIndex> index_vector_;
+  RowMapDefinition definition_;
 
   OptimizeFor optimize_for_ = OptimizeFor::kMemory;
 };

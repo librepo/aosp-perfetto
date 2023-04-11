@@ -224,12 +224,12 @@ class ColumnStorageOverlay {
       case RowMap::Mode::kRange: {
         // TODO(lalitm): investigate whether we can reuse the data inside
         // out->bit_vector_ at some point.
-        BitVector bv(out->end_index_, false);
+        BitVector bv(out->data_.range.end, false);
         for (auto out_it = bv.IterateAllBits(); it; it.Next(), out_it.Next()) {
           uint32_t ordinal = it.ordinal();
-          if (ordinal < out->start_index_)
+          if (ordinal < out->data_.range.start)
             continue;
-          if (ordinal >= out->end_index_)
+          if (ordinal >= out->data_.range.end)
             break;
 
           if (p(it.index())) {
@@ -240,7 +240,7 @@ class ColumnStorageOverlay {
         break;
       }
       case RowMap::Mode::kBitVector: {
-        auto out_it = out->bit_vector_.IterateAllBits();
+        auto out_it = out->data_.bit_vector.IterateAllBits();
         for (; out_it; it.Next(), out_it.Next()) {
           PERFETTO_DCHECK(it);
           if (out_it.IsSet() && !p(it.index()))
@@ -249,8 +249,8 @@ class ColumnStorageOverlay {
         break;
       }
       case RowMap::Mode::kIndexVector: {
-        PERFETTO_DCHECK(std::is_sorted(out->index_vector_.begin(),
-                                       out->index_vector_.end()));
+        PERFETTO_DCHECK(std::is_sorted(out->data_.index_vector.begin(),
+                                       out->data_.index_vector.end()));
         auto fn = [&p, &it](uint32_t i) {
           while (it.ordinal() < i) {
             it.Next();
@@ -259,9 +259,9 @@ class ColumnStorageOverlay {
           PERFETTO_DCHECK(it.ordinal() == i);
           return !p(it.index());
         };
-        auto iv_it = std::remove_if(out->index_vector_.begin(),
-                                    out->index_vector_.end(), fn);
-        out->index_vector_.erase(iv_it, out->index_vector_.end());
+        auto iv_it = std::remove_if(out->data_.index_vector.begin(),
+                                    out->data_.index_vector.end(), fn);
+        out->data_.index_vector.erase(iv_it, out->data_.index_vector.end());
         break;
       }
     }

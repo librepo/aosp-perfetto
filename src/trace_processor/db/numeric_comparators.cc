@@ -98,27 +98,27 @@ void NumericComparator::SortedSeriesComparison(const void* start,
     case FilterOp::kEq: {
       uint32_t beg = LowerBoundIndex(start, num_elements);
       uint32_t end = UpperBoundIndex(start, num_elements);
-      rm.Intersect(beg, end);
+      rm.IntersectRange(beg, end);
       return;
     }
     case FilterOp::kLe: {
       uint32_t end = UpperBoundIndex(start, num_elements);
-      rm.Intersect(0, end);
+      rm.IntersectRange(0, end);
       return;
     }
     case FilterOp::kLt: {
       uint32_t end = LowerBoundIndex(start, num_elements);
-      rm.Intersect(0, end);
+      rm.IntersectRange(0, end);
       return;
     }
     case FilterOp::kGe: {
       uint32_t beg = LowerBoundIndex(start, num_elements);
-      rm.Intersect(beg, num_elements);
+      rm.IntersectRange(beg, num_elements);
       return;
     }
     case FilterOp::kGt: {
       uint32_t beg = UpperBoundIndex(start, num_elements);
-      rm.Intersect(beg, num_elements);
+      rm.IntersectRange(beg, num_elements);
       return;
     }
     case FilterOp::kNe:

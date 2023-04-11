@@ -131,6 +131,12 @@ class BitVector {
 
   explicit BitVector(std::initializer_list<bool> init);
 
+  BitVector(const BitVector& bv) {
+    words_ = bv.words_;
+    counts_ = bv.counts_;
+    size_ = bv.size_;
+  }
+
   // Creates a bitvector of |count| size filled with |value|.
   explicit BitVector(uint32_t count, bool value = false);
 
@@ -849,7 +855,6 @@ class BitVector {
             std::vector<uint32_t> counts,
             uint32_t size);
 
-  BitVector(const BitVector&) = delete;
   BitVector& operator=(const BitVector&) = delete;
 
   Block BlockFromIndex(uint32_t idx) {

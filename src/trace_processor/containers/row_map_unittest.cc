@@ -329,7 +329,7 @@ TEST(RowMapUnittest, IntersectSingleAbsent) {
 
 TEST(RowMapUnittest, IntersectManyRange) {
   RowMap rm(3, 7);
-  rm.Intersect(2, 4);
+  rm.IntersectRange(2, 4);
 
   ASSERT_EQ(rm.size(), 1u);
   ASSERT_EQ(rm.Get(0u), 3u);
@@ -337,7 +337,7 @@ TEST(RowMapUnittest, IntersectManyRange) {
 
 TEST(RowMapUnittest, IntersectManyIv) {
   RowMap rm(std::vector<uint32_t>{3u, 2u, 0u, 1u, 1u, 3u});
-  rm.Intersect(2, 4);
+  rm.IntersectRange(2, 4);
 
   ASSERT_EQ(rm.size(), 3u);
   ASSERT_EQ(rm.Get(0u), 3u);
