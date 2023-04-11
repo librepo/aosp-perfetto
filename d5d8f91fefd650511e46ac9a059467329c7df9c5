@@ -51,6 +51,24 @@
       "parentUuid": "ff780665_8fd1ff95",
       "revId": "d5d8f91fefd650511e46ac9a059467329c7df9c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670b68bb_bd2ed09a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-11T19:22:51Z",
+      "side": 1,
+      "message": "(sorry, meant to +2 the rebase, didn\u0027t notice that I had a draft)\n\nI was thinking about similar questions w.r.t. when we have nested finished events under the unfinished event: it seems a bit strange when the gradient covers the entire range of the event, even the range where there are solid events under the unfinished one.\n\nI wonder if we could address this by rendering an unfinished event as a combination of a solid rectangle and then the gradient?\n\nSomething like that:\n```\n[5555555543210]\n   [555]\n```\n(numbers are colour intensity)\n\nIn the longer term, we could compute the boundary dynamically, but I wonder if something like 2/3 solid, 1/3 gradient would work well here for the text issues that Hector mentioned?",
+      "parentUuid": "e893f8f9_a204a37e",
+      "revId": "d5d8f91fefd650511e46ac9a059467329c7df9c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
