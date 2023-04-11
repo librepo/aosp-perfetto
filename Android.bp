@@ -9220,6 +9220,9 @@ filegroup {
     srcs: [
         "src/trace_processor/db/column.cc",
         "src/trace_processor/db/column_storage.cc",
+        "src/trace_processor/db/comparators.cc",
+        "src/trace_processor/db/filters.cc",
+        "src/trace_processor/db/numeric_comparators.cc",
         "src/trace_processor/db/table.cc",
         "src/trace_processor/db/view.cc",
     ],
@@ -9231,6 +9234,7 @@ filegroup {
     srcs: [
         "src/trace_processor/db/column_storage_overlay_unittest.cc",
         "src/trace_processor/db/compare_unittest.cc",
+        "src/trace_processor/db/filtering_unittest.cc",
         "src/trace_processor/db/table_unittest.cc",
         "src/trace_processor/db/view_unittest.cc",
     ],
