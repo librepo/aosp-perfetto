@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "311cf063_2f0b60c9",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-11T10:57:02Z",
+      "side": 1,
+      "message": "Great, thanks!",
+      "parentUuid": "fedfe681_4a614ac2",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c77e3c51_b0f45d40",
         "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
         "patchSetId": 11
@@ -338,6 +362,30 @@
       "side": 1,
       "message": "I haven\u0027t found a select * from process anywhere:\n\nhttps://cs.android.com/search?q\u003d%22from%20process%22%20perfetto%20stdlib%20f:.sql\u0026ss\u003dandroid%2Fplatform%2Fsuperproject\n\nShould I copy (maybe shortened?) descriptions from https://perfetto.dev/docs/analysis/sql-tables#process?",
       "parentUuid": "9f47b59d_49200c6a",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54df7b9_4a1a9ea0",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-11T10:57:02Z",
+      "side": 1,
+      "message": "You need to take a look at table definition in the docs (https://perfetto.dev/docs/analysis/sql-tables) and get sensible columns from there",
+      "parentUuid": "9952106e_f7517f24",
       "range": {
         "startLine": 24,
         "startChar": 7,
@@ -689,6 +737,30 @@
       "side": 1,
       "message": "I had to add \u0027webview\u0027 to all tables to pass a presubmit (look like a requirement for the directory). Please let me know if you have a suggestion for a better name.",
       "parentUuid": "4b616915_25261345",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 32
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "049a7747_f1ebbff2",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-11T10:57:02Z",
+      "side": 1,
+      "message": "You can add it to common module, or add a new androd/jank module and add it there if you think it is usable anywhere apart from webview. If not and if it is not filtered and not used directly, you can rename it to `internal_`",
+      "parentUuid": "0b45ee91_4abf92ce",
       "range": {
         "startLine": 78,
         "startChar": 5,
