@@ -69,6 +69,24 @@
       "parentUuid": "e893f8f9_a204a37e",
       "revId": "d5d8f91fefd650511e46ac9a059467329c7df9c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6280a4aa_e31d1023",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2023-04-11T21:05:35Z",
+      "side": 1,
+      "message": "Would you like me to try with a 2/3 solid \u0026 1/3 gradient vs 100% gradient?",
+      "parentUuid": "670b68bb_bd2ed09a",
+      "revId": "d5d8f91fefd650511e46ac9a059467329c7df9c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
