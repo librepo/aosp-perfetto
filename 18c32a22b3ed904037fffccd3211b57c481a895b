@@ -16,6 +16,23 @@
       "message": "+simon fyi",
       "revId": "18c32a22b3ed904037fffccd3211b57c481a895b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2a2c04e_141b1c3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-11T16:54:55Z",
+      "side": 1,
+      "message": "Thanks, LGTM. The only concern I have is binary size, given that this code is deployed a lot.\n\nHave you checked how big of a difference this makes on a stripped release build \nof libperfetto.so (Otherwise I can check tomorrow)?",
+      "revId": "18c32a22b3ed904037fffccd3211b57c481a895b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
