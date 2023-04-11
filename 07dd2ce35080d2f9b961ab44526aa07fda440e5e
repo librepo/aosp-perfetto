@@ -1597,6 +1597,30 @@
       },
       "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "087a248b_16bae4b2",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-04-11T18:52:29Z",
+      "side": 1,
+      "message": "I don\u0027t know how the metrics conversion to proto works, but you could also have a where clause in this query so it basically returns no row for the 0 case. But AS said, I don0t know how the proto bit will handle that.",
+      "parentUuid": "e38d160b_e2d16110",
+      "range": {
+        "startLine": 166,
+        "startChar": 7,
+        "endLine": 166,
+        "endChar": 76
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
