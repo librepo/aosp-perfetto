@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6daa7a25_fd745b88",
+        "filename": "src/trace_processor/importers/common/clock_converter.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T12:37:44Z",
+      "side": 1,
+      "message": "nit: move these below above all the private functions.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 34
+      },
+      "revId": "ba3f7ec5f61effe4299267a5456524c047d4e08e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7428df31_590acb71",
+        "filename": "src/trace_processor/importers/common/clock_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T12:37:44Z",
+      "side": 1,
+      "message": "Does this need to be a statusor? Feels like this is a good candidate for a std::optional.",
+      "range": {
+        "startLine": 226,
+        "startChar": 53,
+        "endLine": 227,
+        "endChar": 70
+      },
+      "revId": "ba3f7ec5f61effe4299267a5456524c047d4e08e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f56187_79d2ac29",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T12:37:44Z",
+      "side": 1,
+      "message": "This needs unittests.",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 41
+      },
+      "revId": "ba3f7ec5f61effe4299267a5456524c047d4e08e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "861ab4c0_b588e919",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T12:37:44Z",
+      "side": 1,
+      "message": "No one should use this anymore. Can we delete?",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 0
+      },
+      "revId": "ba3f7ec5f61effe4299267a5456524c047d4e08e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

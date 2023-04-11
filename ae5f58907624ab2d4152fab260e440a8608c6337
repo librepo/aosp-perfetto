@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bd26917_3199fa46",
+        "filename": "src/trace_processor/importers/common/clock_converter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-11T12:37:44Z",
+      "side": 1,
+      "message": "The main reason is that you have to remember to add these checks every place you call initialize, otherwise initialize will crash. It\u0027s much easier to always call MaybeInitlaize and let it do it\u0027s job.",
+      "parentUuid": "49cb7067_6b59968b",
+      "range": {
+        "startLine": 58,
+        "startChar": 19,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "ae5f58907624ab2d4152fab260e440a8608c6337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb442555_31a77ac5",
         "filename": "src/trace_processor/importers/common/clock_converter.cc",
         "patchSetId": 6
