@@ -2255,10 +2255,10 @@ std::vector<TracePacket> TracingServiceImpl::ReadBuffers(
           slice.own_data(), slice.size);
       trusted_packet->set_trusted_uid(
           static_cast<int32_t>(sequence_properties.producer_uid_trusted));
-      trusted_packet->set_trusted_packet_sequence_id(
-          tracing_session->GetPacketSequenceID(
-              sequence_properties.producer_id_trusted,
-              sequence_properties.writer_id));
+      PacketSequenceID psid = tracing_session->GetPacketSequenceID(
+          sequence_properties.producer_id_trusted,
+          sequence_properties.writer_id);
+      trusted_packet->set_trusted_packet_sequence_id(psid);
       if (sequence_properties.producer_pid_trusted != base::kInvalidPid) {
         // Not supported on all platforms.
         trusted_packet->set_trusted_pid(
@@ -3276,6 +3276,52 @@ TraceStats TracingServiceImpl::GetTraceStats(TracingSession* tracing_session) {
     }
     *trace_stats.add_buffer_stats() = buf->stats();
   }  // for (buf in session).
+
+  // Emit per-trace-writer stats.
+  // Writer stats are maintained by each TraceBuffer object, and there can be >1
+  // buffer per session. However, we want to report only a histogram per writer
+  // id to keep the trace stats size contained. A trace writer almost never
+  // writes to more than a buffer (it's technically allowed but should never
+  // happen given the way the tracing SDK works) so breaking down per buffer
+  // would be conpletely useless.
+
+  TraceBuffer::WriterStatsMap merged_stats;
+
+  // First merge all the per-buffer histograms into one-per-writer.
+  for (const BufferID buf_id : tracing_session->buffers_index) {
+    const TraceBuffer* buf = GetBufferByID(buf_id);
+    if (!buf)
+      continue;
+    for (auto it = buf->writer_stats().GetIterator(); it; ++it) {
+      auto& hist = merged_stats.Insert(it.key(), {}).first->hist;
+      hist.Merge(it.value().hist);
+    }
+  }
+
+  // Serialize the merged per-writer histogram into the stats proto.
+  bool has_written_bucket_definition = false;
+  for (auto it = merged_stats.GetIterator(); it; ++it) {
+    const auto& hist = it.value().hist;
+    ProducerID p;
+    WriterID w;
+    GetProducerAndWriterID(it.key(), &p, &w);
+    if (!has_written_bucket_definition) {
+      // Serialize one-off the histogram bucket definition, which is constant
+      // for all writers.
+      has_written_bucket_definition = true;
+      // The -1 in the for loop below is to skip the implicit overflow bucket.
+      for (size_t i = 0; i < hist.num_buckets() - 1; ++i) {
+        trace_stats.add_chunk_payload_histogram_def(hist.GetBucketThres(i));
+      }
+    }
+    auto* wri_stats = trace_stats.add_writer_stats();
+    wri_stats->set_sequence_id(tracing_session->GetPacketSequenceID(p, w));
+    for (size_t i = 0; i < hist.num_buckets(); ++i) {
+      wri_stats->add_chunk_payload_histogram_counts(hist.GetBucketCount(i));
+      wri_stats->add_chunk_payload_histogram_sum(hist.GetBucketSum(i));
+    }
+  }  // for (writer in merged_stats.GetIterator()).
+
   return trace_stats;
 }
 
