@@ -30,6 +30,7 @@ SURFACE_FLINGER_LAYERS_SNAPSHOT_TABLE = Table(
     columns=[
         C('timestamp', CppInt64()),
         C('vsyncid', CppInt64()),
+        C('arg_set_id', CppUint32()),
     ],
     #TODO: complete doc
     tabledoc=TableDoc(
@@ -37,8 +38,8 @@ SURFACE_FLINGER_LAYERS_SNAPSHOT_TABLE = Table(
         group='SurfaceFlinger layers snapshot',
         columns={
             'timestamp': '''''',
-            'track_id': '''''',
-            'detail_level': ''''''
+            'vsyncid': '''''',
+            'arg_set_id': '''''',
         }))
 
 # Keep this list sorted.

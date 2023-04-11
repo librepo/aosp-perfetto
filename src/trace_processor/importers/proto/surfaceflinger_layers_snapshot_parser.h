@@ -25,6 +25,7 @@
 #include "src/trace_processor/importers/common/async_track_set_tracker.h"
 #include "src/trace_processor/importers/proto/proto_incremental_state.h"
 #include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/util/proto_to_args_parser.h"
 
 #include <map>
 #include <unordered_map>
@@ -43,6 +44,7 @@ class SurfaceFlingerLayersSnapshotParser {
 
  private:
   TraceProcessorContext* const context_;
+  util::ProtoToArgsParser args_parser_;
 };
 }  // namespace trace_processor
 }  // namespace perfetto
