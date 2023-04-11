@@ -1261,6 +1261,30 @@
       },
       "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdcd383_353de5d3",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-04-11T11:17:24Z",
+      "side": 1,
+      "message": "webview_app_janks is one of the columns. So you could filter the returned rows in batch trace processor and do not use those rows for your total counts.",
+      "parentUuid": "7f4f3b57_a50d8449",
+      "range": {
+        "startLine": 166,
+        "startChar": 7,
+        "endLine": 166,
+        "endChar": 76
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
