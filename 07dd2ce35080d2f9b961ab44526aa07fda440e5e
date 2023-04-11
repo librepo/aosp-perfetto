@@ -160,6 +160,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d85e1a_5efff4d2",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-11T18:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "311cf063_2f0b60c9",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c77e3c51_b0f45d40",
@@ -197,6 +221,30 @@
       "side": 1,
       "message": "Added a diff test that uses a manually recorded trace with the \u0027android.surfaceflinger.frametimeline\u0027 and \u0027linux.ftrace\u0027 (for sched slices) data sources. I uploaded the trace using `tools/test_data upload`. If this is acceptable, I will add the checksum to test/data.",
       "parentUuid": "c77e3c51_b0f45d40",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 2
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f46241_b0adb482",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-11T18:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5721ec27_6844e835",
       "range": {
         "startLine": 2,
         "startChar": 0,
@@ -398,6 +446,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0a987b8_6bb00bb7",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-11T18:50:10Z",
+      "side": 1,
+      "message": "Since this table is now internal, comments are not required. For the non-internal `slice`-based tables, copied all columns with descriptions from https://perfetto.dev/docs/analysis/sql-tables#slice (the \"The change in value from\" for `thread_instruction_delta` is a bit confusing to me, so I can remove it).",
+      "parentUuid": "e54df7b9_4a1a9ea0",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d2b5688_3b5274d9",
         "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
         "patchSetId": 11
@@ -456,6 +528,30 @@
       "writtenOn": "2023-04-04T12:56:31Z",
       "side": 1,
       "message": "Select *\n\nsee above",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 11
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7db844e_d5a346de",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-11T18:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a87794b_1c366292",
       "range": {
         "startLine": 36,
         "startChar": 7,
@@ -562,6 +658,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3832c341_de88ec9f",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-11T18:50:10Z",
+      "side": 1,
+      "message": "I tried to do SELECT * here and later with `actual_frame_timeline_slice`, but got an error about duplicate column when using SPAN_JOIN. In the other metrics where SPAN_JOIN is used, only specific columns are selected from slice. Since `webview_browser_startup_slices` was renamed to `internal_webview_browser_startup_slices` and is not intended to be used outside of the metric, I selected only id, ts and dur from it and * from `actual_frame_timeline_slice`. Please let me know if you have any concerns with this and what the approach to SPAN_JOIN would be in that case.",
+      "parentUuid": "e9123c61_9cf1827f",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e33e1be_467c71f5",
         "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
         "patchSetId": 11
@@ -632,6 +752,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19315b81_7f692797",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-11T18:50:10Z",
+      "side": 1,
+      "message": "Same comment as above with `internal_webview_browser_startup_slices`.",
+      "parentUuid": "9d7ae88c_11a944bc",
+      "range": {
+        "startLine": 60,
+        "startChar": 7,
+        "endLine": 60,
+        "endChar": 69
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df3ebf2c_5bb5ccf3",
         "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
         "patchSetId": 11
@@ -690,6 +834,30 @@
       "writtenOn": "2023-04-04T12:56:31Z",
       "side": 1,
       "message": "not needed you have upid to filter on later.",
+      "range": {
+        "startLine": 75,
+        "startChar": 7,
+        "endLine": 75,
+        "endChar": 36
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "070bd3dc_efc4e1a0",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-11T18:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2ca0305_eb9a58bb",
       "range": {
         "startLine": 75,
         "startChar": 7,
@@ -771,6 +939,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddba17ce_dae6cf16",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-11T18:50:10Z",
+      "side": 1,
+      "message": "Renamed to internal_ since I\u0027m not sure how useful this one simple view could be outside of this metric. We can revisit if there is interest in having it in common.",
+      "parentUuid": "049a7747_f1ebbff2",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 32
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9da3bdfc_7a477d47",
@@ -784,6 +976,30 @@
       "writtenOn": "2023-04-04T12:56:31Z",
       "side": 1,
       "message": "not needed",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 13
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "160e2bb2_cd96b58d",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-11T18:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9da3bdfc_7a477d47",
       "range": {
         "startLine": 79,
         "startChar": 0,
@@ -864,6 +1080,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e1935a_a048c580",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-11T18:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82f136d8_30e21e80",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 67
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41ceef30_6549096a",
@@ -924,6 +1164,30 @@
       "writtenOn": "2023-04-04T12:56:31Z",
       "side": 1,
       "message": "WHERE upid NOT IN (SELECT upid FROM webview_system_processes);",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 78
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2558d8c9_203cb886",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-11T18:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cd69424_55e73782",
       "range": {
         "startLine": 102,
         "startChar": 0,
@@ -1192,6 +1456,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51945f51_ef47e255",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-11T18:50:10Z",
+      "side": 1,
+      "message": "Since I removed the case statement, leaving this query as is.",
+      "parentUuid": "c810ae77_24a13c17",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 50
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38e54c51_275407a9",
@@ -1277,6 +1565,30 @@
       "side": 1,
       "message": "webview_app_janks is one of the columns. So you could filter the returned rows in batch trace processor and do not use those rows for your total counts.",
       "parentUuid": "7f4f3b57_a50d8449",
+      "range": {
+        "startLine": 166,
+        "startChar": 7,
+        "endLine": 166,
+        "endChar": 76
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38d160b_e2d16110",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-11T18:50:10Z",
+      "side": 1,
+      "message": "Removed the conditions for simplicity. I had the filtering logic in my Batch Trace processor script but removed it over several iterations of the query and the script. I agree we can output all the data in the metric and filter later.",
+      "parentUuid": "fbdcd383_353de5d3",
       "range": {
         "startLine": 166,
         "startChar": 7,
