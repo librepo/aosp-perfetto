@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e412606_87a90817",
+        "filename": "ui/src/frontend/query_result_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-04-12T12:16:21Z",
+      "side": 1,
+      "message": "side note: Is this why the \"visualize\" button doesn\u0027t appear immediately because we wait for the query to succeed?\n\nThis seems like terrible UX though, couldn\u0027t we make the button appear but wait on the result of the query if the user clicks it (ideally with a spinner)",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 146,
+        "endChar": 5
+      },
+      "revId": "efcd864872f41578a5b10269a06251bbf3ebf941",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
