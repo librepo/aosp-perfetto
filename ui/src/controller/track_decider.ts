@@ -191,14 +191,59 @@ class TrackDecider {
     return 'Unknown';
   }
 
+  async guessCpuSizes(): Promise<Map<number, string>> {
+    const cpuToSize = new Map<number, string>();
+    const result = await this.engine.query(`
+      select
+        maxfreq,
+        group_concat(cpu) as cpus
+      from (
+        select
+          track.cpu as cpu,
+          max(counter.value) as maxfreq
+        from counter
+        join cpu_counter_track as track
+        on (counter.track_id = track.id)
+        where track.name = 'cpufreq' group by track.cpu
+      )
+      group by maxfreq
+      order by maxfreq asc
+    `);
+
+    const it = result.iter({
+      cpus: STR,
+    });
+
+    const groupCount = result.numRows();
+
+    const names = ['micro', 'tiny', 'little', 'big', 'large', 'huge'];
+    let sizeIndex = Math.floor(names.length / 2) - 1;
+    sizeIndex += Math.min(0, names.length - sizeIndex + groupCount);
+    for (; it.valid(); it.next()) {
+      for (const cpu of it.cpus.split(',')) {
+        const name = names[sizeIndex];
+        if (name !== undefined) {
+          cpuToSize.set(Number(cpu), name);
+        }
+      }
+      sizeIndex += 1;
+    }
+
+    return cpuToSize;
+  }
+
   async addCpuSchedulingTracks(): Promise<void> {
     const cpus = await this.engine.getCpus();
+    const cpuToSize = await this.guessCpuSizes();
+
     for (const cpu of cpus) {
+      const size = cpuToSize.get(cpu);
+      const name = size === undefined ? `Cpu ${cpu}` : `Cpu ${cpu} (${size})`;
       this.tracksToAdd.push({
         engineId: this.engineId,
         kind: CPU_SLICE_TRACK_KIND,
         trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
-        name: `Cpu ${cpu}`,
+        name,
         trackGroup: SCROLLING_TRACK_GROUP,
         config: {
           cpu,
