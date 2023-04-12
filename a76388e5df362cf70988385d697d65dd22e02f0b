@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47600a64_d051b4bd",
+        "filename": "src/tracing/core/histogram.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-12T15:27:57Z",
+      "side": 1,
+      "message": "Will fix in the next cL (need to merge this to handle a rebase). Ack.",
+      "parentUuid": "d031a35f_1840c978",
+      "range": {
+        "startLine": 34,
+        "startChar": 45,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "a76388e5df362cf70988385d697d65dd22e02f0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dbd09fd_3533071d",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-06T19:58:33Z",
       "side": 1,
       "message": "Maybe we should saturate rather than overflowing ...but on the other hand I can\u0027t find a nice way to saturate with out branching and it\u0027s hard to overflow an int64_t so up to you.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "a76388e5df362cf70988385d697d65dd22e02f0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fd83cec_1ff2563d",
+        "filename": "src/tracing/core/histogram.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-12T15:27:57Z",
+      "side": 1,
+      "message": "Yeah I\u0027d probably not bother. TBH if anything we should invalidate (or keeping it stuck at 0xFFFFFF as a signal), because saturating just distorts things more subtly.\nThe branch is not a big deal, this is not super hot code.\nLet me send a dedicated CL for that.",
+      "parentUuid": "5dbd09fd_3533071d",
       "range": {
         "startLine": 47,
         "startChar": 4,
