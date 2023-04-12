@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c23021_88a9d55c",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-12T14:52:54Z",
+      "side": 1,
+      "message": "Putting just the slice name here is probably not very meaningful. Should we parse the contents of the name to their components to make it easier to filter on in dashboards?",
+      "range": {
+        "startLine": 284,
+        "startChar": 16,
+        "endLine": 284,
+        "endChar": 26
+      },
+      "revId": "cdfaf8ed431b73a7c3e87c70cd2be716c3653e8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
