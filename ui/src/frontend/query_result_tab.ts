@@ -70,6 +70,9 @@ export class QueryResultTab extends BottomTab<QueryResultTabConfig> {
 
     if (this.config.prefetchedResponse !== undefined) {
       this.queryResponse = this.config.prefetchedResponse;
+      if (args.uuid !== undefined) {
+        this.createViewForDebugTrack(args.uuid);
+      }
     } else {
       runQuery(this.config.query, this.engine)
           .then(async (result: QueryResponse) => {
@@ -81,26 +84,7 @@ export class QueryResultTab extends BottomTab<QueryResultTabConfig> {
             }
 
             const uuid = uuidv4();
-            const viewId = uuidToViewName(uuid);
-            // Assuming that it was a SELECT query, try creating a view to allow
-            // us to reuse it for further queries.
-            // TODO(altimin): This should get the actual query that was used to
-            // generate the results from the SQL query iterator.
-            try {
-              const createViewResult = await this.engine.query(
-                  `create view ${viewId} as ${this.config.query}`);
-              if (createViewResult.error()) {
-                // If it failed, do nothing.
-                return;
-              }
-            } catch (e) {
-              if (e instanceof QueryError) {
-                // If it failed, do nothing.
-                return;
-              }
-              throw e;
-            }
-            this.sqlViewName = viewId;
+            await this.createViewForDebugTrack(uuid);
             globals.rafScheduler.scheduleFullRedraw();
           });
     }
@@ -139,6 +123,29 @@ export class QueryResultTab extends BottomTab<QueryResultTabConfig> {
   }
 
   renderTabCanvas() {}
+
+  createViewForDebugTrack(uuid: string) {
+    const viewId = uuidToViewName(uuid);
+    // Assuming that the query results come from a SELECT query, try creating a
+    // view to allow us to reuse it for further queries.
+    // TODO(altimin): This should get the actual query that was used to
+    // generate the results from the SQL query iterator.
+    try {
+      const createViewResult =
+          this.engine.query(`create view ${viewId} as ${this.config.query}`);
+      if (createViewResult.error()) {
+        // If it failed, do nothing.
+        return;
+      }
+    } catch (e) {
+      if (e instanceof QueryError) {
+        // If it failed, do nothing.
+        return;
+      }
+      throw e;
+    }
+    this.sqlViewName = viewId;
+  }
 }
 
 bottomTabRegistry.register(QueryResultTab);
