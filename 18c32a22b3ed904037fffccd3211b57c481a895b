@@ -33,6 +33,24 @@
       "message": "Thanks, LGTM. The only concern I have is binary size, given that this code is deployed a lot.\n\nHave you checked how big of a difference this makes on a stripped release build \nof libperfetto.so (Otherwise I can check tomorrow)?",
       "revId": "18c32a22b3ed904037fffccd3211b57c481a895b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a4fd41f_a62740ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-12T12:55:24Z",
+      "side": 1,
+      "message": "I checked. Before:\n\n```\nls -l out/opt/stripped/libperfetto.so \n1457744\nls -l out/opt/stripped/sdk_example \n802240\n```\n\nAfter:\n\n```\nls -l out/opt/stripped/libperfetto.so  \n1469056\nls -l out/opt/stripped/sdk_example \n812224\n```\n\nSo basically 10Kb increase (out of 1.5Mb for libperfetto.so, out of 800Kb for an SDK user with the in process backend).\n\nWDYT?",
+      "parentUuid": "c2a2c04e_141b1c3f",
+      "revId": "18c32a22b3ed904037fffccd3211b57c481a895b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
