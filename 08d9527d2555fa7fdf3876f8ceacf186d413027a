@@ -16,6 +16,46 @@
       "message": "I feel like we all talked about this a couple years ago but possibly I\u0027m misremembering it at this point.",
       "revId": "08d9527d2555fa7fdf3876f8ceacf186d413027a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "696edced_34538a3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-12T10:12:12Z",
+      "side": 1,
+      "message": "LG % small comments. mostly worried by the initrc change in android.bp \nAlso plz check the unittests (i.e. check that the number is the same before and after)",
+      "revId": "08d9527d2555fa7fdf3876f8ceacf186d413027a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2378b0e_9463e559",
+        "filename": "src/traced_probes/android_log/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-12T10:12:12Z",
+      "side": 1,
+      "message": "did you check that these targets are still referenced? (not claiming it\u0027s wrong, but it\u0027s easy to lose track of this stuff in these changes)\nI\u0027d probably check that the --gtest_list diff before and after is 0",
+      "range": {
+        "startLine": 35,
+        "startChar": 30,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "08d9527d2555fa7fdf3876f8ceacf186d413027a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6182fac1_624d6c82",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 12724,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-12T10:12:12Z",
+      "side": 0,
+      "message": "how come this disappeared? shouldn\u0027t be the case, right?",
+      "range": {
+        "startLine": 12722,
+        "startChar": 0,
+        "endLine": 12724,
+        "endChar": 6
+      },
+      "revId": "5bdb054e9b4f5db82fe204c57086e6d57b11183f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
