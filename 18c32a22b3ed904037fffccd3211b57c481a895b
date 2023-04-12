@@ -51,6 +51,24 @@
       "parentUuid": "c2a2c04e_141b1c3f",
       "revId": "18c32a22b3ed904037fffccd3211b57c481a895b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e7a6ea0_19efe56c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-12T13:47:54Z",
+      "side": 1,
+      "message": "As discussed offline, the delta is +12K, which is not amazing. it\u0027s mostly .gen.cc stuff in tracestats.\nWill take for now and figure out something systematically better later on",
+      "parentUuid": "c2a2c04e_141b1c3f",
+      "revId": "18c32a22b3ed904037fffccd3211b57c481a895b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
