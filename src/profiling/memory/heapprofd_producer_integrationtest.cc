@@ -16,12 +16,15 @@
 
 #include "src/profiling/memory/heapprofd_producer.h"
 
+#include <chrono>
+
 #include "perfetto/base/proc_utils.h"
 #include "perfetto/ext/base/thread_task_runner.h"
 #include "perfetto/ext/tracing/ipc/consumer_ipc_client.h"
 #include "perfetto/ext/tracing/ipc/service_ipc_host.h"
 #include "protos/perfetto/common/data_source_descriptor.gen.h"
 #include "protos/perfetto/config/trace_config.gen.h"
+#include "protos/perfetto/trace/profiling/profile_packet.gen.h"
 #include "src/base/test/test_task_runner.h"
 #include "src/base/test/tmp_dir_tree.h"
 #include "src/profiling/memory/client.h"
@@ -127,7 +130,7 @@ class TraceConsumer {
   NiceMock<MockConsumer> consumer_;
 };
 
-TraceConfig MakeTraceConfig() {
+TraceConfig MakeTraceConfig(bool continuous_dump = false) {
   TraceConfig trace_config;
   trace_config.add_buffers()->set_size_kb(10 * 1024);
 
@@ -141,6 +144,10 @@ TraceConfig MakeTraceConfig() {
   heapprofd_config.set_all_heaps(true);
   heapprofd_config.set_no_startup(true);
   heapprofd_config.set_no_running(true);
+  if (continuous_dump) {
+    heapprofd_config.mutable_continuous_dump_config()->set_dump_interval_ms(
+        100);
+  }
   ds_config->set_heapprofd_config_raw(heapprofd_config.SerializeAsString());
   return trace_config;
 }
@@ -262,6 +269,67 @@ TEST_F(HeapprofdProducerIntegrationTest, Restart) {
 
   consumer = StartHeapprofdTrace(MakeTraceConfig());
   ASSERT_THAT(consumer, NotNull());
+
+  consumer->consumer().ForceDisconnect();
+  consumer.reset();
+}
+
+TEST_F(HeapprofdProducerIntegrationTest, ContinuousDumpFree) {
+  std::unique_ptr<TraceConsumer> consumer =
+      StartHeapprofdTrace(MakeTraceConfig(/*continuous_dump=*/true));
+  ASSERT_THAT(consumer, NotNull());
+
+  std::shared_ptr<Client> client = CreateHeapprofdClient();
+  ASSERT_THAT(client, NotNull());
+
+  constexpr uint32_t kHeap1 = 1;
+  constexpr uint64_t kAddr = 0x42;
+
+  // Wait for the socket to be connected by checking if heapprofd sees
+  // allocations on "heap1"
+  bool found_pid = false;
+  while (!found_pid) {
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    ASSERT_TRUE(client->RecordHeapInfo(kHeap1, "heap1", 1));
+    ASSERT_TRUE(client->RecordMalloc(kHeap1, 1, 1, kAddr));
+
+    consumer->consumer().Flush().WaitForReply();
+    std::vector<protos::gen::TracePacket> packets =
+        consumer->consumer().ReadBuffers();
+    for (const protos::gen::TracePacket& packet : packets) {
+      for (const auto& process : packet.profile_packet().process_dumps()) {
+        if (process.heap_name() == "heap1") {
+          found_pid = true;
+        }
+      }
+    }
+  }
+
+  constexpr uint32_t kHeap2 = 2;
+  ASSERT_TRUE(client->RecordHeapInfo(kHeap2, "heap2", 1));
+  ASSERT_TRUE(client->RecordMalloc(kHeap2, 1, 1, kAddr));
+  ASSERT_TRUE(client->RecordFree(kHeap2, kAddr));
+
+  // Test that a continuous dump sees the free immediately.
+  bool found_free = false;
+  while (!found_free) {
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    consumer->consumer().Flush().WaitForReply();
+    std::vector<protos::gen::TracePacket> packets =
+        consumer->consumer().ReadBuffers();
+    for (const protos::gen::TracePacket& packet : packets) {
+      for (const auto& process : packet.profile_packet().process_dumps()) {
+        if (process.heap_name() != "heap2") {
+          continue;
+        }
+        for (const auto& sample : process.samples()) {
+          if (sample.free_count() != 0) {
+            found_free = true;
+          }
+        }
+      }
+    }
+  }
 
   consumer->consumer().ForceDisconnect();
   consumer.reset();
