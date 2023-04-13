@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "728fd647_eca031f7",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-13T13:40:07Z",
+      "side": 1,
+      "message": "All of this code should be moved to the tokenizer not here.",
+      "range": {
+        "startLine": 350,
+        "startChar": 71,
+        "endLine": 382,
+        "endChar": 47
+      },
+      "revId": "0f26a97aefa5cbc5e87fda38769e6c6b40364af6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccce6126_2924c4ae",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-13T13:40:07Z",
+      "side": 1,
+      "message": "There\u0027s no reason at all to push this information through the sorter. If this data is not timestamped, it should be added to the table straight away.",
+      "range": {
+        "startLine": 580,
+        "startChar": 5,
+        "endLine": 581,
+        "endChar": 68
+      },
+      "revId": "0f26a97aefa5cbc5e87fda38769e6c6b40364af6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30680dd0_c473d9c3",
+        "filename": "src/trace_processor/sorter/trace_sorter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-13T13:40:07Z",
+      "side": 1,
+      "message": "All changes to the sorter should be reverted. There\u0027s no reason to make any changes here.",
+      "range": {
+        "startLine": 166,
+        "startChar": 3,
+        "endLine": 168,
+        "endChar": 50
+      },
+      "revId": "0f26a97aefa5cbc5e87fda38769e6c6b40364af6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec8a4da2_aa081923",
+        "filename": "src/trace_processor/tables/metadata_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-13T13:40:07Z",
+      "side": 1,
+      "message": "This data is just not important enough to put in a table by itself. I would add an entry to the kIndexed property to the metadata table.",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 11
+      },
+      "revId": "0f26a97aefa5cbc5e87fda38769e6c6b40364af6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
