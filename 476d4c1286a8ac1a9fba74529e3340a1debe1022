@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f1249d_8d18ebbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2002610
+      },
+      "writtenOn": "2023-04-13T22:54:19Z",
+      "side": 1,
+      "message": "Build is successful with this revert https://android-build.googleplex.com/builds/abtd/run/L11800000959913925.",
+      "revId": "476d4c1286a8ac1a9fba74529e3340a1debe1022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
