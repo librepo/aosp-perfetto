@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6641255_9f61f00f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-13T15:10:52Z",
+      "side": 1,
+      "message": "Hi, here\u0027s an implementation of a data source flush callback for the SDK.\n\nWDYT?\n\nThanks!",
+      "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
