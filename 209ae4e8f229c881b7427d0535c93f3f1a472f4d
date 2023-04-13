@@ -16,6 +16,98 @@
       "message": "ptal, thanks!",
       "revId": "209ae4e8f229c881b7427d0535c93f3f1a472f4d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e07611cd_46c7997a",
+        "filename": "python/generators/stdlib_docs/parse.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-13T19:09:08Z",
+      "side": 1,
+      "message": "nit: not m",
+      "range": {
+        "startLine": 44,
+        "startChar": 42,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "209ae4e8f229c881b7427d0535c93f3f1a472f4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb6f121_b4fa8656",
+        "filename": "python/generators/stdlib_docs/parse.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-13T19:09:08Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 83,
+        "startChar": 45,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "209ae4e8f229c881b7427d0535c93f3f1a472f4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dccea664_7ce1ca05",
+        "filename": "src/trace_processor/stdlib/common/cpus.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-13T19:09:08Z",
+      "side": 1,
+      "message": "I think this should just be\n```\nCREATE TABLE cpu_sizes AS\nSELECT 0 as n, \u0027little AS size\nUNION\nSELECT 1, \u0027big\u0027\nUNION\nSELECT 2, \u0027huge\u0027\n```\n\nAlso this should probably be an internal-only table so the name should be prefixed with internal_ (you can remove the documentation once you do that).",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "209ae4e8f229c881b7427d0535c93f3f1a472f4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d817f80_551ed26e",
+        "filename": "src/trace_processor/stdlib/common/cpus.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-13T19:09:08Z",
+      "side": 1,
+      "message": "Can we make this part of the table above so we don\u0027t need to recalculate this every time we run this function?",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 3
+      },
+      "revId": "209ae4e8f229c881b7427d0535c93f3f1a472f4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
