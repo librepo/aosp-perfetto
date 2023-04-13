@@ -43,6 +43,7 @@ CounterTable::~CounterTable() = default;
 // metadata_tables_py.h
 RawTable::~RawTable() = default;
 ArgTable::~ArgTable() = default;
+DevicePropertyTable::~DevicePropertyTable() = default;
 ExpMissingChromeProcTable::~ExpMissingChromeProcTable() = default;
 MetadataTable::~MetadataTable() = default;
 CpuTable::~CpuTable() = default;

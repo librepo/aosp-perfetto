@@ -45,6 +45,7 @@ class JsonTraceParser : public TraceParser {
   // TraceParser implementation.
   void ParseJsonPacket(int64_t timestamp, std::string string_value) override;
   void ParseSystraceLine(int64_t timestamp, SystraceLine line) override;
+  void ParseDeviceProperties(std::string string_value) override;
 
  private:
   TraceProcessorContext* const context_;

@@ -129,6 +129,9 @@ class JsonTraceTokenizer : public ChunkedTraceReader {
     // This indicates where are inside the traceEvents array.
     kInsideTraceEventsArray,
 
+    // This indicates where are inside the DeviceProperties array.
+    kInsideDevicePropertyArray,
+
     // This indicates we cannot parse any more data in the trace.
     kEof,
   };
@@ -146,6 +149,10 @@ class JsonTraceTokenizer : public ChunkedTraceReader {
                                    const char** out);
 
   base::Status HandleSystemTraceEvent(const char* start,
+                                      const char* end,
+                                      const char** out);
+
+  base::Status HandleDeviceProperties(const char* start,
                                       const char* end,
                                       const char** out);
 

@@ -165,6 +165,8 @@ class TraceSorter {
     UpdateAppendMaxTs(queue);
   }
 
+  void ParseDeviceProperties(std::string unparse);
+
   void ExtractEventsForced() {
     BumpAllocator::AllocId end_id = token_buffer_.PastTheEndAllocId();
     SortAndExtractEventsUntilAllocId(end_id);

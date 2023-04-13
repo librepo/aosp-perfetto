@@ -342,9 +342,26 @@ otherwise.''',
                 '''the index of this snapshot (only useful for debugging)'''
         }))
 
+DEVICE_PROPERTY_TABLE = Table(
+    class_name='DevicePropertyTable',
+    sql_name='device_property',
+    columns=[
+        C('name', CppString()),
+        C('arg_set_id', CppUint32()),
+    ],
+    tabledoc=TableDoc(
+        doc='''''',
+        group='Misc',
+        columns={
+            'name': '''''',
+            'arg_set_id':
+                ColumnDoc(
+                    'field value.', joinable='args.arg_set_id'),
+        }))
+
 # Keep this list sorted.
 ALL_TABLES = [
-    ARG_TABLE, CLOCK_SNAPSHOT_TABLE, CPU_FREQ_TABLE, CPU_TABLE,
+    ARG_TABLE, CLOCK_SNAPSHOT_TABLE, CPU_FREQ_TABLE, CPU_TABLE, DEVICE_PROPERTY_TABLE,
     EXP_MISSING_CHROME_PROC_TABLE, FILEDESCRIPTOR_TABLE, METADATA_TABLE,
     PROCESS_TABLE, RAW_TABLE, THREAD_TABLE
 ]

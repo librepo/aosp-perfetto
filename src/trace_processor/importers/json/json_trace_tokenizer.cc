@@ -496,6 +496,8 @@ base::Status JsonTraceTokenizer::ParseInternal(const char* start,
       return HandleSystemTraceEvent(start, end, out);
     case TracePosition::kInsideTraceEventsArray:
       return HandleTraceEvent(start, end, out);
+    case TracePosition::kInsideDevicePropertyArray:
+      return HandleDeviceProperties(start, end, out);
     case TracePosition::kEof: {
       return start == end
                  ? base::OkStatus()
@@ -548,6 +550,35 @@ base::Status JsonTraceTokenizer::HandleTraceEvent(const char* start,
       }
     }
     context_->sorter->PushJsonValue(ts, unparsed.ToStdString());
+  }
+  return SetOutAndReturn(next, out);
+}
+
+base::Status JsonTraceTokenizer::HandleDeviceProperties(const char* start,
+                                                        const char* end,
+                                                        const char** out) {
+  const char* next = start;
+  while (next < end) {
+    base::StringView unparsed;
+    switch (ReadOneJsonDict(next, end, &unparsed, &next)) {
+      case ReadDictRes::kEndOfArray: {
+        if (format_ == TraceFormat::kOnlyTraceEvents) {
+          position_ = TracePosition::kEof;
+          return SetOutAndReturn(next, out);
+        }
+
+        position_ = TracePosition::kDictionaryKey;
+        return ParseInternal(next, end, out);
+      }
+      case ReadDictRes::kEndOfTrace:
+        position_ = TracePosition::kEof;
+        return SetOutAndReturn(next, out);
+      case ReadDictRes::kNeedsMoreData:
+        return SetOutAndReturn(next, out);
+      case ReadDictRes::kFoundDict:
+        break;
+    }
+    context_->sorter->ParseDeviceProperties(unparsed.ToStdString());
   }
   return SetOutAndReturn(next, out);
 }
@@ -609,6 +640,18 @@ base::Status JsonTraceTokenizer::HandleDictionaryKey(const char* start,
     if (result == ReadStringRes::kFatalError)
       return base::ErrStatus("Could not parse displayTimeUnit");
     context_->storage->IncrementStats(stats::json_display_time_unit);
+    return ParseInternal(next, end, out);
+  }
+
+  if (key == "deviceProperties") {
+    // Skip the [ character opening the array.
+    if (*next != '[') {
+      return base::ErrStatus(
+          "Failure parsing JSON: deviceProperties is not an array.");
+    }
+    next++;
+
+    position_ = TracePosition::kInsideDevicePropertyArray;
     return ParseInternal(next, end, out);
   }
 
