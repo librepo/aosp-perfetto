@@ -44,6 +44,8 @@ class TraceParser {
   virtual void ParseFtraceEvent(uint32_t, int64_t, TracePacketData);
   virtual void ParseInlineSchedSwitch(uint32_t, int64_t, InlineSchedSwitch);
   virtual void ParseInlineSchedWaking(uint32_t, int64_t, InlineSchedWaking);
+
+  virtual void ParseDeviceProperties(std::string);
 };
 
 }  // namespace trace_processor

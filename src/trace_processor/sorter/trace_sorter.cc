@@ -287,5 +287,9 @@ void TraceSorter::MaybeExtractEvent(size_t queue_idx,
   }
 }
 
+void TraceSorter::ParseDeviceProperties(std::string unparse) {
+  parser_->ParseDeviceProperties(unparse);
+}
+
 }  // namespace trace_processor
 }  // namespace perfetto

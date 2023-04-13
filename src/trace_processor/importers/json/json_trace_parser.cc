@@ -347,6 +347,41 @@ void JsonTraceParser::ParseJsonPacket(int64_t timestamp,
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
 }
 
+void JsonTraceParser::ParseDeviceProperties(std::string string_value) {
+  PERFETTO_DCHECK(json::IsJsonSupported());
+
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
+  auto opt_value = json::ParseJsonString(base::StringView(string_value));
+  if (!opt_value) {
+    context_->storage->IncrementStats(stats::json_parser_failure);
+    return;
+  }
+  TraceStorage* storage = context_->storage.get();
+  const Json::Value& value = *opt_value;
+  if (!value.isObject()) {
+    context_->storage->IncrementStats(stats::json_parser_failure);
+    return;
+  }
+  // save device property
+  tables::DevicePropertyTable::Row device_row;
+  base::StringView name = value.isMember("name")
+                              ? base::StringView(value["name"].asCString())
+                              : base::StringView();
+  device_row.name = storage->InternString(name);
+  auto id =
+      context_->storage->mutable_device_property_table()->Insert(device_row).id;
+  // save args
+  auto inserter = context_->args_tracker->AddArgsTo(id);
+  json::AddJsonValueToArgs(value, "device_property" /* flat_key = */,
+                           "device_property" /* key = */,
+                           context_->storage.get(), &inserter);
+#else
+  perfetto::base::ignore_result(context_);
+  perfetto::base::ignore_result(string_value);
+  PERFETTO_ELOG("Cannot parse JSON trace due to missing JSON support");
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
+}
+
 void JsonTraceParser::MaybeAddFlow(TrackId track_id, const Json::Value& event) {
   PERFETTO_DCHECK(json::IsJsonSupported());
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
