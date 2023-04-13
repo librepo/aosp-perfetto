@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d543cd66_56387030",
+        "filename": "BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 2925,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-13T12:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4e11ddc_751a4409",
+      "range": {
+        "startLine": 2925,
+        "startChar": 26,
+        "endLine": 2925,
+        "endChar": 27
+      },
+      "revId": "3289daf727f80e829975e8954d3b329a8878a28f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8280a4b_63f79d57",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-13T12:33:31Z",
       "side": 1,
       "message": "ah from here I guess",
+      "range": {
+        "startLine": 110,
+        "startChar": 19,
+        "endLine": 110,
+        "endChar": 20
+      },
+      "revId": "3289daf727f80e829975e8954d3b329a8878a28f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f6e1efd_dd087a67",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-13T12:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8280a4b_63f79d57",
       "range": {
         "startLine": 110,
         "startChar": 19,
