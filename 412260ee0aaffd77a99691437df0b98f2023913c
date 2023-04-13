@@ -16,6 +16,166 @@
       "message": "Hi, here\u0027s an implementation of a data source flush callback for the SDK.\n\nWDYT?\n\nThanks!",
       "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce3ab74_0c285ddc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-04-13T19:15:27Z",
+      "side": 1,
+      "message": "neat, thanks! generally lgtm with a couple comments 😊",
+      "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "558371be_de356f79",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-04-13T19:15:27Z",
+      "side": 1,
+      "message": "nit: doesn\u0027t match method name",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 27
+      },
+      "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86b7696_84b925b1",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-04-13T19:15:27Z",
+      "side": 1,
+      "message": "Do we need an `all_handled \u003d false;` or similar here ?",
+      "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b11dc41e_2238ecfa",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-04-13T19:15:27Z",
+      "side": 1,
+      "message": "nit: For better documentation I\u0027d suggest something along this:\n\n```\n// |async_flush_closure| is moved out of |flush_args| if the producer requested to handle the flush asynchronously.\nbool handled \u003d static_cast\u003cbool\u003e(flush_args.async_flush_closure);\nreturn handled;\n```",
+      "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac530eed_d84fb2b4",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1718,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-04-13T19:15:27Z",
+      "side": 1,
+      "message": "nit: flushed",
+      "range": {
+        "startLine": 1718,
+        "startChar": 24,
+        "endLine": 1718,
+        "endChar": 31
+      },
+      "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9efdbcb4_809585f5",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1718,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-04-13T19:15:27Z",
+      "side": 1,
+      "message": "nit: flushed",
+      "range": {
+        "startLine": 1718,
+        "startChar": 24,
+        "endLine": 1718,
+        "endChar": 31
+      },
+      "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b2c279_95fbcb71",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-04-13T19:15:27Z",
+      "side": 1,
+      "message": "Would this really result in this scenario? This made sense for StopDataSource_AsyncEnd, but for flushing, calling the callback twice is more likely to result in calling NotifyFlushForDataSourceDone() again, and that not finding any pending_flush to erase.\n\nMaybe this should be \"This might be due to the data source being stopped in the meantime.\"",
+      "range": {
+        "startLine": 1725,
+        "startChar": 39,
+        "endLine": 1725,
+        "endChar": 76
+      },
+      "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a8aa8be_b25c3ab8",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4187,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-04-13T19:15:27Z",
+      "side": 1,
+      "message": "Probably also worth testing the async handling path, wdyt? 😊",
+      "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
