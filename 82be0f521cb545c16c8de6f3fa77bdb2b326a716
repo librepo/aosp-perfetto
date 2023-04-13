@@ -67,6 +67,29 @@
       "message": "I was initially quite confused about how this function worked. Not super important but perhaps it could do with a short comment explaining how it works?",
       "revId": "82be0f521cb545c16c8de6f3fa77bdb2b326a716",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea281725_ca6bc5f1",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-13T12:50:29Z",
+      "side": 1,
+      "message": "Drive-by: this feels like the sort of thing which should really live in trace processor stdlib as a function (i.e. given a CPU number, guesses the type).",
+      "range": {
+        "startLine": 194,
+        "startChar": 8,
+        "endLine": 194,
+        "endChar": 21
+      },
+      "revId": "82be0f521cb545c16c8de6f3fa77bdb2b326a716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
