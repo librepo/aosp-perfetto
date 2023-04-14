@@ -496,6 +496,8 @@ base::Status JsonTraceTokenizer::ParseInternal(const char* start,
       return HandleSystemTraceEvent(start, end, out);
     case TracePosition::kInsideTraceEventsArray:
       return HandleTraceEvent(start, end, out);
+    case TracePosition::kInsideDevicePropertyArray:
+      return HandleDeviceProperties(start, end, out);
     case TracePosition::kEof: {
       return start == end
                  ? base::OkStatus()
@@ -550,6 +552,69 @@ base::Status JsonTraceTokenizer::HandleTraceEvent(const char* start,
     context_->sorter->PushJsonValue(ts, unparsed.ToStdString());
   }
   return SetOutAndReturn(next, out);
+}
+
+base::Status JsonTraceTokenizer::HandleDeviceProperties(const char* start,
+                                                        const char* end,
+                                                        const char** out) {
+  const char* next = start;
+  while (next < end) {
+    base::StringView unparsed;
+    switch (ReadOneJsonDict(next, end, &unparsed, &next)) {
+      case ReadDictRes::kEndOfArray: {
+        if (format_ == TraceFormat::kOnlyTraceEvents) {
+          position_ = TracePosition::kEof;
+          return SetOutAndReturn(next, out);
+        }
+
+        position_ = TracePosition::kDictionaryKey;
+        return ParseInternal(next, end, out);
+      }
+      case ReadDictRes::kEndOfTrace:
+        position_ = TracePosition::kEof;
+        return SetOutAndReturn(next, out);
+      case ReadDictRes::kNeedsMoreData:
+        return SetOutAndReturn(next, out);
+      case ReadDictRes::kFoundDict:
+        break;
+    }
+    ParseDeviceProperties(unparsed.ToStdString());
+  }
+  return SetOutAndReturn(next, out);
+}
+
+void JsonTraceTokenizer::ParseDeviceProperties(std::string string_value) {
+  PERFETTO_DCHECK(json::IsJsonSupported());
+
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
+  auto opt_value = json::ParseJsonString(base::StringView(string_value));
+  auto storage = context_->storage.get();
+  if (!opt_value) {
+    storage->IncrementStats(stats::json_parser_failure);
+    return;
+  }
+
+  const Json::Value& value = *opt_value;
+  if (!value.isObject()) {
+    storage->IncrementStats(stats::json_parser_failure);
+    return;
+  }
+  // save device property
+  tables::DevicePropertyTable::Row device_row;
+  base::StringView name = value.isMember("name")
+                              ? base::StringView(value["name"].asCString())
+                              : base::StringView();
+  device_row.name = storage->InternString(name);
+  auto id = storage->mutable_device_property_table()->Insert(device_row).id;
+  // save args
+  auto inserter = context_->args_tracker->AddArgsTo(id);
+  json::AddJsonValueToArgs(value, "device_property" /* flat_key = */,
+                           "device_property" /* key = */, storage, &inserter);
+#else
+  perfetto::base::ignore_result(context_);
+  perfetto::base::ignore_result(string_value);
+  PERFETTO_ELOG("Cannot parse JSON trace due to missing JSON support");
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
 }
 
 base::Status JsonTraceTokenizer::HandleDictionaryKey(const char* start,
@@ -609,6 +674,18 @@ base::Status JsonTraceTokenizer::HandleDictionaryKey(const char* start,
     if (result == ReadStringRes::kFatalError)
       return base::ErrStatus("Could not parse displayTimeUnit");
     context_->storage->IncrementStats(stats::json_display_time_unit);
+    return ParseInternal(next, end, out);
+  }
+
+  if (key == "deviceProperties") {
+    // Skip the [ character opening the array.
+    if (*next != '[') {
+      return base::ErrStatus(
+          "Failure parsing JSON: deviceProperties is not an array.");
+    }
+    next++;
+
+    position_ = TracePosition::kInsideDevicePropertyArray;
     return ParseInternal(next, end, out);
   }
 
