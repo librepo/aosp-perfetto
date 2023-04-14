@@ -494,6 +494,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e9ec0d4_b71222ac",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-14T21:30:28Z",
+      "side": 1,
+      "message": "Would you recommend having something like this:\n\n```\n-- Select all jank slices from WebView processes\n-- @column id WebView process jank slice id\n-- @column ts timestamp of the start of the WebView process jank slice (in nanoseconds)\n-- @column dur duration of the the WebView process jank slice (in nanoseconds)\nCREATE VIEW webview_app_jank_slices AS\nSELECT * FROM internal_all_self_jank_slices\nWHERE upid IN (SELECT upid FROM internal_webview_processes);\n```\n\nThis seems to match the pattern of comments in https://perfetto.dev/docs/analysis/stdlib-docs, where the id/ts/dur fields are described differently for different views (for example, `Timestamp of startup start` for `ts` in `android_startups`).",
+      "parentUuid": "3d809161_0afe87e8",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d2b5688_3b5274d9",
         "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
         "patchSetId": 11

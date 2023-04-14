@@ -22,6 +22,30 @@
       },
       "revId": "16f7c7f0c7e2a52739455560913c421066d46104",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59d38634_5807c995",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-14T21:30:28Z",
+      "side": 1,
+      "message": "Taking a step back, in my understanding, we are trying to have something similar to Chrome\u0027s metrics [1][2] (more of a final calculation and less of a set of building blocks AFAIU). Would that mean that the queries would need to look differently or placed in a different location (like `src/trace_processor/metrics/sql/` from the initial patchset)?\n\nI have no experience with this type of metrics and no intuition on how the different views might be used, so if there is any documentation with guidance, I would appreciate being pointed to it.\n\ncarlscab@ and edgararriaga@ please let me know if you have any input on the usage of the views outside of this metric.\n\n[1] https://cs.android.com/android/platform/superproject/+/master:/external/perfetto/src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v2.sql\n[2] https://cs.android.com/android/platform/superproject/+/master:/external/perfetto/src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_caused_by_scheduling.sql",
+      "parentUuid": "45d3729c_1a192e4c",
+      "range": {
+        "startLine": 20,
+        "startChar": 12,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "16f7c7f0c7e2a52739455560913c421066d46104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
