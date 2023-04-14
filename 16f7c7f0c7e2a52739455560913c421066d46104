@@ -46,6 +46,30 @@
       },
       "revId": "16f7c7f0c7e2a52739455560913c421066d46104",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7201c512_122bb45a",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1562839
+      },
+      "writtenOn": "2023-04-14T22:22:39Z",
+      "side": 1,
+      "message": "My vote is towards just keeping it as a metric for now that gives the end result (using src/trace_processor/metrics/sql) and keeps the tables in between when ran. In practice, I would copy the SQL and slightly modify the processes used if I want more processes included.\n\nI haven\u0027t personally used perfetto\u0027s stdlib yet so my insights on this front will be limited, from what I can recollect, the goal of that lib is to add reusable tables that allow custom queries, but I do not know how I would take a lot of advantage from it currently.\n\nWhat I think should be the most efficient path here is, landing a regular metric (using src/trace_processor/metrics/sql) then if after landing and using it as a metric if it proves to actually requires some bits to be moved to the stdlib handle it on a separate CL but only once its proven to be needed. Those are my 2 cents.",
+      "parentUuid": "59d38634_5807c995",
+      "range": {
+        "startLine": 20,
+        "startChar": 12,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "16f7c7f0c7e2a52739455560913c421066d46104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
