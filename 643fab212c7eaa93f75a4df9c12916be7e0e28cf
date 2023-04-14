@@ -16,6 +16,121 @@
       "message": "PTAL thanks!",
       "revId": "643fab212c7eaa93f75a4df9c12916be7e0e28cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46b610d2_0ddf1d87",
+        "filename": "python/generators/trace_processor_table/util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-14T07:55:43Z",
+      "side": 1,
+      "message": "Sorting is generally putting stuff in order, or did you want to specify what exact ordering you have in mind?",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 242,
+        "endChar": 38
+      },
+      "revId": "643fab212c7eaa93f75a4df9c12916be7e0e28cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32e9eb68_dd8183a1",
+        "filename": "python/generators/trace_processor_table/util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-14T07:55:43Z",
+      "side": 1,
+      "message": "Typo",
+      "range": {
+        "startLine": 243,
+        "startChar": 48,
+        "endLine": 243,
+        "endChar": 61
+      },
+      "revId": "643fab212c7eaa93f75a4df9c12916be7e0e28cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb4b4e60_8a9accb8",
+        "filename": "python/generators/trace_processor_table/util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-14T07:55:43Z",
+      "side": 1,
+      "message": "live",
+      "range": {
+        "startLine": 244,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 9
+      },
+      "revId": "643fab212c7eaa93f75a4df9c12916be7e0e28cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64a1c9f8_ce9a83f3",
+        "filename": "python/generators/trace_processor_table/util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-14T07:55:43Z",
+      "side": 1,
+      "message": "NIT: remove",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 249,
+        "endChar": 29
+      },
+      "revId": "643fab212c7eaa93f75a4df9c12916be7e0e28cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f8fdf5_5f8ead44",
+        "filename": "src/trace_processor/prelude/table_functions/table_function_tables.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-14T07:55:43Z",
+      "side": 1,
+      "message": "I don\u0027t get the file name. Maybe just tables as we are already in table_functions",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "643fab212c7eaa93f75a4df9c12916be7e0e28cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
