@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ade29f0b_e7ca8ee9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-14T11:34:04Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "1fc675e1b5a07ebd1dcbc5d996deb63fb34566c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13de0451_39ac7287",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-14T11:34:04Z",
+      "side": 1,
+      "message": "nit: BitWord::kBits",
+      "range": {
+        "startLine": 88,
+        "startChar": 62,
+        "endLine": 88,
+        "endChar": 74
+      },
+      "revId": "1fc675e1b5a07ebd1dcbc5d996deb63fb34566c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
