@@ -277,6 +277,7 @@ perfetto_cc_library(
         ":src_traced_probes_system_info_system_info",
         ":src_traced_service_service",
         ":src_tracing_common",
+        ":src_tracing_core_compressor",
         ":src_tracing_core_core",
         ":src_tracing_core_service",
         ":src_tracing_ipc_common",
@@ -355,7 +356,7 @@ perfetto_cc_library(
         ":protozero",
         ":src_base_base",
         ":src_base_version",
-    ],
+    ] + PERFETTO_CONFIG.deps.zlib,
     linkstatic = True,
 )
 
@@ -2556,6 +2557,15 @@ perfetto_filegroup(
     ],
 )
 
+# GN target: //src/tracing/core:compressor
+perfetto_filegroup(
+    name = "src_tracing_core_compressor",
+    srcs = [
+        "src/tracing/core/compressor.cc",
+        "src/tracing/core/compressor.h",
+    ],
+)
+
 # GN target: //src/tracing/core:core
 perfetto_filegroup(
     name = "src_tracing_core_core",
@@ -4675,7 +4685,7 @@ perfetto_cc_binary(
         ":src_base_version",
         ":src_perfetto_cmd_gen_cc_config_descriptor",
         ":src_perfetto_cmd_protos_cpp",
-    ] + PERFETTO_CONFIG.deps.zlib,
+    ],
 )
 
 # GN target: //src/trace_processor:trace_processor
