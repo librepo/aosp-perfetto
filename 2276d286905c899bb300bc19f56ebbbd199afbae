@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aa4d339_36851562",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-14T10:56:15Z",
+      "side": 1,
+      "message": "Daniele, see delta between PS1 and PS2, which contains the fix.\nPS1 is just the reland.\n\nIronically I think the new trace is just on the border of 1KB. my theory on why it didn\u0027t fail on AOSP and ci is that the build fingerprint (which makes it into the trace) is longer on internal master and made the test fail.",
+      "revId": "2276d286905c899bb300bc19f56ebbbd199afbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
