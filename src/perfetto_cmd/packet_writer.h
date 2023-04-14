@@ -42,8 +42,6 @@ class PacketWriter {
 };
 
 std::unique_ptr<PacketWriter> CreateFilePacketWriter(FILE*);
-std::unique_ptr<PacketWriter> CreateZipPacketWriter(
-    std::unique_ptr<PacketWriter>);
 
 }  // namespace perfetto
 

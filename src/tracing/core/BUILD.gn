@@ -65,6 +65,9 @@ source_set("service") {
     "../../base:version",
     "../../protozero/filtering:message_filter",
   ]
+  if (enable_perfetto_zlib) {
+    deps += [ "../../../gn:zlib" ]
+  }
   sources = [
     "metatrace_writer.cc",
     "metatrace_writer.h",
@@ -75,6 +78,12 @@ source_set("service") {
     "tracing_service_impl.cc",
     "tracing_service_impl.h",
   ]
+  if (enable_perfetto_zlib) {
+    sources += [
+      "compressor.cc",
+      "compressor.h",
+    ]
+  }
   if (is_android && perfetto_build_with_android) {
     deps += [
       "../../android_internal:headers",
@@ -99,6 +108,11 @@ perfetto_unittest_source_set("unittests") {
     "../../base:test_support",
     "../test:test_support",
   ]
+
+  if (enable_perfetto_zlib) {
+    deps += [ "../../../gn:zlib" ]
+  }
+
   sources = [
     "histogram_unittest.cc",
     "id_allocator_unittest.cc",
@@ -109,6 +123,10 @@ perfetto_unittest_source_set("unittests") {
     "trace_buffer_unittest.cc",
     "trace_packet_unittest.cc",
   ]
+
+  if (enable_perfetto_zlib) {
+    sources += [ "compressor_unittest.cc" ]
+  }
 
   # These tests rely on test_task_runner.h which
   # has no Windows implementation.
