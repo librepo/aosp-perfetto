@@ -876,6 +876,8 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   RegisterDbTable(storage->experimental_proto_content_table());
 
   RegisterDbTable(storage->experimental_missing_chrome_processes_table());
+
+  RegisterDbTable(storage->device_property_table());
 }
 
 TraceProcessorImpl::~TraceProcessorImpl() = default;

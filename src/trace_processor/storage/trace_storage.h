@@ -95,6 +95,8 @@ using ProcessMemorySnapshotId = tables::ProcessMemorySnapshotTable::Id;
 
 using SnapshotNodeId = tables::MemorySnapshotNodeTable::Id;
 
+using DevicePropertyId = tables::DevicePropertyTable::Id;
+
 static const TrackId kInvalidTrackId =
     TrackId(std::numeric_limits<uint32_t>::max());
 
@@ -322,6 +324,7 @@ class TraceStorage {
     sched_slice_table_.ShrinkToFit();
     thread_state_table_.ShrinkToFit();
     arg_table_.ShrinkToFit();
+    device_property_table_.ShrinkToFit();
   }
 
   const tables::ThreadTable& thread_table() const { return thread_table_; }
@@ -509,6 +512,13 @@ class TraceStorage {
 
   const tables::ArgTable& arg_table() const { return arg_table_; }
   tables::ArgTable* mutable_arg_table() { return &arg_table_; }
+
+  const tables::DevicePropertyTable& device_property_table() const {
+    return device_property_table_;
+  }
+  tables::DevicePropertyTable* mutable_device_property_table() {
+    return &device_property_table_;
+  }
 
   const tables::RawTable& raw_table() const { return raw_table_; }
   tables::RawTable* mutable_raw_table() { return &raw_table_; }
@@ -892,6 +902,10 @@ class TraceStorage {
   // The values from the Counter events from the trace. This includes CPU
   // frequency events as well systrace trace_marker counter events.
   tables::CounterTable counter_table_{&string_pool_};
+
+  // The values from deviceProperties field. It contains some original
+  // information about the device.
+  tables::DevicePropertyTable device_property_table_{&string_pool_};
 
   SqlStats sql_stats_;
 
