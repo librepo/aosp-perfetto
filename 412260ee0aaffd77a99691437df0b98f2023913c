@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05609079_8250d859",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-14T10:42:01Z",
+      "side": 1,
+      "message": "Thanks a lot for all the useful comments!",
+      "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "558371be_de356f79",
@@ -48,6 +65,30 @@
       "writtenOn": "2023-04-13T19:15:27Z",
       "side": 1,
       "message": "nit: doesn\u0027t match method name",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 27
+      },
+      "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4b0394f_1c08c5a1",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-14T10:42:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "558371be_de356f79",
       "range": {
         "startLine": 148,
         "startChar": 7,
@@ -75,6 +116,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "177736a2_c8636003",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-14T10:42:01Z",
+      "side": 1,
+      "message": "Yes, thank you so much.",
+      "parentUuid": "b86b7696_84b925b1",
+      "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b11dc41e_2238ecfa",
@@ -88,6 +147,24 @@
       "writtenOn": "2023-04-13T19:15:27Z",
       "side": 1,
       "message": "nit: For better documentation I\u0027d suggest something along this:\n\n```\n// |async_flush_closure| is moved out of |flush_args| if the producer requested to handle the flush asynchronously.\nbool handled \u003d static_cast\u003cbool\u003e(flush_args.async_flush_closure);\nreturn handled;\n```",
+      "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ab5a7e_26070f39",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-14T10:42:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b11dc41e_2238ecfa",
       "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -138,6 +215,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f80089c_7eeab09d",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1718,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-14T10:42:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac530eed_d84fb2b4",
+      "range": {
+        "startLine": 1718,
+        "startChar": 24,
+        "endLine": 1718,
+        "endChar": 31
+      },
+      "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d41eefff_bbcd6fa4",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1718,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-14T10:42:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9efdbcb4_809585f5",
+      "range": {
+        "startLine": 1718,
+        "startChar": 24,
+        "endLine": 1718,
+        "endChar": 31
+      },
+      "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2b2c279_95fbcb71",
@@ -161,6 +286,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f94095_a793b2bf",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-14T10:42:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b2c279_95fbcb71",
+      "range": {
+        "startLine": 1725,
+        "startChar": 39,
+        "endLine": 1725,
+        "endChar": 76
+      },
+      "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a8aa8be_b25c3ab8",
@@ -174,6 +323,24 @@
       "writtenOn": "2023-04-13T19:15:27Z",
       "side": 1,
       "message": "Probably also worth testing the async handling path, wdyt? 😊",
+      "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "518d6c1e_e30fcd1a",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4187,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-14T10:42:01Z",
+      "side": 1,
+      "message": "Given that you found a bug with its implementation definitely!",
+      "parentUuid": "4a8aa8be_b25c3ab8",
       "revId": "412260ee0aaffd77a99691437df0b98f2023913c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
