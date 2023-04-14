@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d3729c_1a192e4c",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-14T07:17:06Z",
+      "side": 1,
+      "message": "I think you should be doing it the other way around. For somebody working on webview having quick access to all unfiltered webview_processes would be beneficial, as it can be used for their queries. On the other hand aggregations and summaries are beneficial only in very few situations, so they might be important only sometimes. In general, think about - creation of which table/function will make it simpler for people in the future to create queries. If it is aggregation, then great, but most likely for most instances those are going to be tables like this.\n\nPlease, having this in mind, can you think about what should be internal and what shouldn\u0027t? As I said, I don\u0027t have enough info about webview to know.",
+      "range": {
+        "startLine": 20,
+        "startChar": 12,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "16f7c7f0c7e2a52739455560913c421066d46104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

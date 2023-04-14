@@ -470,6 +470,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d809161_0afe87e8",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-14T07:17:06Z",
+      "side": 1,
+      "message": "This is not the way. After filtering your columns started to have specific meaning - e.g. `thread_id` is `Id of a thread with junk slices.` The fact that it is joinable with thread table is meaningless.",
+      "parentUuid": "f0a987b8_6bb00bb7",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d2b5688_3b5274d9",
         "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
         "patchSetId": 11
