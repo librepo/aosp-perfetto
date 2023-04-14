@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b053708a_1866fcea",
+        "filename": "src/trace_processor/importers/common/clock_converter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-14T08:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd535ee6_dea1cd2c",
+      "range": {
+        "startLine": 59,
+        "startChar": 49,
+        "endLine": 63,
+        "endChar": 19
+      },
+      "revId": "cfb130a1b849f45b7e573df45d22cafd5d3f70a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b8c7059_6fb3e64d",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d62e78a_ae571739",
+        "filename": "src/trace_processor/importers/common/clock_converter.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-14T08:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b8c7059_6fb3e64d",
+      "range": {
+        "startLine": 67,
+        "startChar": 80,
+        "endLine": 69,
+        "endChar": 50
+      },
+      "revId": "cfb130a1b849f45b7e573df45d22cafd5d3f70a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aef122b9_e64d778c",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-04-11T17:06:20Z",
       "side": 1,
       "message": "nit: remove. It\u0027s good practice to only include proto headers in cc files.",
+      "range": {
+        "startLine": 35,
+        "startChar": 62,
+        "endLine": 38,
+        "endChar": 56
+      },
+      "revId": "cfb130a1b849f45b7e573df45d22cafd5d3f70a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d0b799_0b0d6955",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-14T08:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aef122b9_e64d778c",
       "range": {
         "startLine": 35,
         "startChar": 62,
