@@ -660,10 +660,19 @@ cc_library_shared {
     defaults: [
         "perfetto_defaults",
     ],
+    cflags: [
+        "-DZLIB_IMPLEMENTATION",
+    ],
     target: {
         android: {
             shared_libs: [
                 "liblog",
+                "libz",
+            ],
+        },
+        host: {
+            static_libs: [
+                "libz",
             ],
         },
     },
@@ -919,6 +928,9 @@ cc_library_static {
     defaults: [
         "perfetto_defaults",
     ],
+    cflags: [
+        "-DZLIB_IMPLEMENTATION",
+    ],
     apex_available: [
         "//apex_available:platform",
         "com.android.art",
@@ -926,6 +938,18 @@ cc_library_static {
         "com.android.tethering",
     ],
     min_sdk_version: "30",
+    target: {
+        android: {
+            shared_libs: [
+                "libz",
+            ],
+        },
+        host: {
+            static_libs: [
+                "libz",
+            ],
+        },
+    },
 }
 
 // GN: //src/perfetto_cmd:perfetto
@@ -1020,7 +1044,6 @@ cc_binary {
     ],
     shared_libs: [
         "liblog",
-        "libz",
     ],
     generated_headers: [
         "perfetto_protos_perfetto_common_cpp_gen_headers",
@@ -1078,9 +1101,6 @@ cc_binary {
     ],
     defaults: [
         "perfetto_defaults",
-    ],
-    cflags: [
-        "-DZLIB_IMPLEMENTATION",
     ],
 }
 
@@ -1234,6 +1254,9 @@ cc_library_static {
         "test/cts/heapprofd_test_cts.cc",
         "test/cts/traced_perf_test_cts.cc",
     ],
+    shared_libs: [
+        "libz",
+    ],
     static_libs: [
         "libgmock",
         "libgtest",
@@ -1383,6 +1406,9 @@ cc_library_static {
     defaults: [
         "perfetto_defaults",
     ],
+    cflags: [
+        "-DZLIB_IMPLEMENTATION",
+    ],
 }
 
 // GN: //test/cts:perfetto_cts_jni_deps
@@ -1518,6 +1544,9 @@ cc_library_static {
         ":perfetto_src_tracing_ipc_producer_producer",
         ":perfetto_src_tracing_ipc_service_service",
         ":perfetto_test_test_helper",
+    ],
+    shared_libs: [
+        "libz",
     ],
     generated_headers: [
         "perfetto_protos_perfetto_common_cpp_gen_headers",
@@ -1659,6 +1688,9 @@ cc_library_static {
     ],
     defaults: [
         "perfetto_defaults",
+    ],
+    cflags: [
+        "-DZLIB_IMPLEMENTATION",
     ],
 }
 
@@ -10970,6 +11002,7 @@ filegroup {
 filegroup {
     name: "perfetto_src_tracing_core_service",
     srcs: [
+        "src/tracing/core/compressor.cc",
         "src/tracing/core/metatrace_writer.cc",
         "src/tracing/core/packet_stream_validator.cc",
         "src/tracing/core/trace_buffer.cc",
@@ -10989,6 +11022,7 @@ filegroup {
 filegroup {
     name: "perfetto_src_tracing_core_unittests",
     srcs: [
+        "src/tracing/core/compressor_unittest.cc",
         "src/tracing/core/histogram_unittest.cc",
         "src/tracing/core/id_allocator_unittest.cc",
         "src/tracing/core/null_trace_writer_unittest.cc",
@@ -12124,6 +12158,9 @@ cc_library_static {
         ":perfetto_src_tracing_ipc_service_service",
         ":perfetto_test_test_helper",
     ],
+    shared_libs: [
+        "libz",
+    ],
     static_libs: [
         "libgmock",
         "libgtest",
@@ -12271,6 +12308,9 @@ cc_library_static {
     ],
     defaults: [
         "perfetto_defaults",
+    ],
+    cflags: [
+        "-DZLIB_IMPLEMENTATION",
     ],
 }
 
@@ -12840,6 +12880,7 @@ cc_binary {
         "liblog",
         "libprocinfo",
         "libunwindstack",
+        "libz",
     ],
     init_rc: [
         "traced_perf.rc",
@@ -12898,6 +12939,9 @@ cc_binary {
     ],
     defaults: [
         "perfetto_defaults",
+    ],
+    cflags: [
+        "-DZLIB_IMPLEMENTATION",
     ],
     include_dirs: [
         "bionic/libc/kernel",
