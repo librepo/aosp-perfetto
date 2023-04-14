@@ -2,6 +2,8 @@ Unreleased:
   Tracing service and probes:
     * --continuous-dump in tools/java_heap_dump now keeps recording until it
       receives CTRL+C.
+    * Compression has been moved from perfetto_cmd to traced. Now compression is
+      supported even with write_into_file.
   Trace Processor:
     *
   UI:
