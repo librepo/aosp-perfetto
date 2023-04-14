@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e719caa_f82ceee2",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-14T09:11:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6479485c_d8b5deb5",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 43
+      },
+      "revId": "ade275f8b2dd9ab98cd1ae0ba8526f21eac66662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f35ef5a_208ecd53",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-11T17:02:45Z",
       "side": 1,
       "message": "Does this need to be public?",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 122,
+        "endChar": 0
+      },
+      "revId": "ade275f8b2dd9ab98cd1ae0ba8526f21eac66662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d03242c0_b67cd6a2",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-14T09:11:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f35ef5a_208ecd53",
       "range": {
         "startLine": 116,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea5f798_1839a97f",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-14T09:11:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72a9d953_ea87564f",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 42
+      },
+      "revId": "ade275f8b2dd9ab98cd1ae0ba8526f21eac66662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c176c44_fb791e7d",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-04-11T17:02:45Z",
       "side": 1,
       "message": "We need a bit more substantial test than this 😊",
+      "range": {
+        "startLine": 509,
+        "startChar": 1,
+        "endLine": 525,
+        "endChar": 0
+      },
+      "revId": "ade275f8b2dd9ab98cd1ae0ba8526f21eac66662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20500be_ea4bd300",
+        "filename": "src/trace_processor/containers/bit_vector_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-14T09:11:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c176c44_fb791e7d",
       "range": {
         "startLine": 509,
         "startChar": 1,
