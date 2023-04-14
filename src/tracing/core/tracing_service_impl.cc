@@ -16,9 +16,6 @@
 
 #include "src/tracing/core/tracing_service_impl.h"
 
-#include "perfetto/base/build_config.h"
-#include "perfetto/tracing/core/forward_decls.h"
-
 #include <errno.h>
 #include <limits.h>
 #include <string.h>
@@ -90,6 +87,10 @@
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 #include "protos/perfetto/trace/trace_uuid.pbzero.h"
 #include "protos/perfetto/trace/trigger.pbzero.h"
+
+#if PERFETTO_BUILDFLAG(PERFETTO_ZLIB)
+#include "src/tracing/core/compressor.h"
+#endif
 
 // General note: this class must assume that Producers are malicious and will
 // try to crash / exploit this class. We can trust pointers because they come
@@ -852,6 +853,12 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
     tracing_session->max_file_size_bytes = cfg.max_file_size_bytes();
     tracing_session->bytes_written_into_file = 0;
   }
+
+#if PERFETTO_BUILDFLAG(PERFETTO_ZLIB)
+  if (cfg.compression_type() == TraceConfig::COMPRESSION_TYPE_DEFLATE) {
+    tracing_session->compress_deflate = true;
+  }
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_ZLIB)
 
   // Initialize the log buffers.
   bool did_allocate_all_buffers = true;
@@ -2306,6 +2313,8 @@ std::vector<TracePacket> TracingServiceImpl::ReadBuffers(
 
   MaybeFilterPackets(tracing_session, &packets);
 
+  MaybeCompressPackets(tracing_session, &packets);
+
   if (!*has_more) {
     // We've observed some extremely high memory usage by scudo after
     // MaybeFilterPackets in the past. The original bug (b/195145848) is fixed
@@ -2357,6 +2366,30 @@ void TracingServiceImpl::MaybeFilterPackets(TracingSession* tracing_session,
                               &packet);
   }
 }
+
+#if PERFETTO_BUILDFLAG(PERFETTO_ZLIB)
+void TracingServiceImpl::MaybeCompressPackets(
+    TracingSession* tracing_session,
+    std::vector<TracePacket>* packets) {
+  if (!tracing_session->compress_deflate) {
+    return;
+  }
+
+  Compressor stream;
+
+  for (const TracePacket& packet : *packets) {
+    stream.PushPacket(packet);
+  }
+
+  TracePacket packet = stream.Finish();
+
+  packets->clear();
+  packets->push_back(std::move(packet));
+}
+#else   // PERFETTO_BUILDFLAG(PERFETTO_ZLIB)
+void TracingServiceImpl::MaybeCompressPackets(TracingSession*,
+                                              std::vector<TracePacket>*) {}
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_ZLIB)
 
 bool TracingServiceImpl::WriteIntoFile(TracingSession* tracing_session,
                                        std::vector<TracePacket> packets) {

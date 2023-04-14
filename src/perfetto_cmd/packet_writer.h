@@ -30,7 +30,7 @@ class PacketWriter {
  public:
   PacketWriter();
   virtual ~PacketWriter();
-  virtual bool WritePackets(const std::vector<TracePacket>& packets) {
+  bool WritePackets(const std::vector<TracePacket>& packets) {
     for (const TracePacket& packet : packets) {
       if (!WritePacket(packet)) {
         return false;
@@ -42,8 +42,6 @@ class PacketWriter {
 };
 
 std::unique_ptr<PacketWriter> CreateFilePacketWriter(FILE*);
-std::unique_ptr<PacketWriter> CreateZipPacketWriter(
-    std::unique_ptr<PacketWriter>);
 
 }  // namespace perfetto
 

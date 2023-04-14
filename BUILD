@@ -355,7 +355,7 @@ perfetto_cc_library(
         ":protozero",
         ":src_base_base",
         ":src_base_version",
-    ],
+    ] + PERFETTO_CONFIG.deps.zlib,
     linkstatic = True,
 )
 
@@ -2568,6 +2568,8 @@ perfetto_filegroup(
 perfetto_filegroup(
     name = "src_tracing_core_service",
     srcs = [
+        "src/tracing/core/compressor.cc",
+        "src/tracing/core/compressor.h",
         "src/tracing/core/metatrace_writer.cc",
         "src/tracing/core/metatrace_writer.h",
         "src/tracing/core/packet_stream_validator.cc",
@@ -4544,7 +4546,7 @@ perfetto_cc_library(
         ":protozero",
         ":src_base_base",
         ":src_base_version",
-    ],
+    ] + PERFETTO_CONFIG.deps.zlib,
     linkstatic = True,
 )
 
@@ -4636,7 +4638,7 @@ perfetto_cc_binary(
         ":src_base_version",
         ":src_perfetto_cmd_gen_cc_config_descriptor",
         ":src_perfetto_cmd_protos_cpp",
-    ] + PERFETTO_CONFIG.deps.zlib,
+    ],
 )
 
 # GN target: //src/trace_processor:trace_processor
