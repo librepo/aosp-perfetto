@@ -591,6 +591,7 @@ cc_library_shared {
         ":perfetto_src_traced_probes_system_info_system_info",
         ":perfetto_src_traced_service_service",
         ":perfetto_src_tracing_common",
+        ":perfetto_src_tracing_core_compressor",
         ":perfetto_src_tracing_core_core",
         ":perfetto_src_tracing_core_service",
         ":perfetto_src_tracing_ipc_common",
@@ -660,10 +661,19 @@ cc_library_shared {
     defaults: [
         "perfetto_defaults",
     ],
+    cflags: [
+        "-DZLIB_IMPLEMENTATION",
+    ],
     target: {
         android: {
             shared_libs: [
                 "liblog",
+                "libz",
+            ],
+        },
+        host: {
+            static_libs: [
+                "libz",
             ],
         },
     },
@@ -1020,7 +1030,6 @@ cc_binary {
     ],
     shared_libs: [
         "liblog",
-        "libz",
     ],
     generated_headers: [
         "perfetto_protos_perfetto_common_cpp_gen_headers",
@@ -1078,9 +1087,6 @@ cc_binary {
     ],
     defaults: [
         "perfetto_defaults",
-    ],
-    cflags: [
-        "-DZLIB_IMPLEMENTATION",
     ],
 }
 
@@ -11027,6 +11033,14 @@ filegroup {
     ],
 }
 
+// GN: //src/tracing/core:compressor
+filegroup {
+    name: "perfetto_src_tracing_core_compressor",
+    srcs: [
+        "src/tracing/core/compressor.cc",
+    ],
+}
+
 // GN: //src/tracing/core:core
 filegroup {
     name: "perfetto_src_tracing_core_core",
@@ -11064,6 +11078,7 @@ filegroup {
 filegroup {
     name: "perfetto_src_tracing_core_unittests",
     srcs: [
+        "src/tracing/core/compressor_unittest.cc",
         "src/tracing/core/histogram_unittest.cc",
         "src/tracing/core/id_allocator_unittest.cc",
         "src/tracing/core/null_trace_writer_unittest.cc",
@@ -11876,6 +11891,7 @@ cc_test {
         ":perfetto_src_traced_service_unittests",
         ":perfetto_src_tracing_client_api_without_backends",
         ":perfetto_src_tracing_common",
+        ":perfetto_src_tracing_core_compressor",
         ":perfetto_src_tracing_core_core",
         ":perfetto_src_tracing_core_service",
         ":perfetto_src_tracing_core_test_support",
