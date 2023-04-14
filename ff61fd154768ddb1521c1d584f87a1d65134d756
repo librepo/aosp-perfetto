@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3833d9_0580481f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-14T11:38:36Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "ff61fd154768ddb1521c1d584f87a1d65134d756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c1ed223_d8a00f39",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-14T11:38:36Z",
+      "side": 1,
+      "message": "kBits",
+      "range": {
+        "startLine": 87,
+        "startChar": 19,
+        "endLine": 87,
+        "endChar": 20
+      },
+      "revId": "ff61fd154768ddb1521c1d584f87a1d65134d756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "212b31fd_cf4c0ab3",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-14T11:38:36Z",
+      "side": 1,
+      "message": "Can you add a comment about why this is necessary?",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 31
+      },
+      "revId": "ff61fd154768ddb1521c1d584f87a1d65134d756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a186388b_54428146",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-14T11:38:36Z",
+      "side": 1,
+      "message": "nit: braces",
+      "range": {
+        "startLine": 277,
+        "startChar": 44,
+        "endLine": 278,
+        "endChar": 24
+      },
+      "revId": "ff61fd154768ddb1521c1d584f87a1d65134d756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc841e0b_7de1a96e",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-14T11:38:36Z",
+      "side": 1,
+      "message": "nit: for braces",
+      "range": {
+        "startLine": 306,
+        "startChar": 55,
+        "endLine": 309,
+        "endChar": 0
+      },
+      "revId": "ff61fd154768ddb1521c1d584f87a1d65134d756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fd98a36_758f6aef",
+        "filename": "src/trace_processor/containers/bit_vector_iterators.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-14T11:38:36Z",
+      "side": 1,
+      "message": "This should be moved to the constructor. This is scarily close to UB as it stands.",
+      "range": {
+        "startLine": 121,
+        "startChar": 17,
+        "endLine": 122,
+        "endChar": 46
+      },
+      "revId": "ff61fd154768ddb1521c1d584f87a1d65134d756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
