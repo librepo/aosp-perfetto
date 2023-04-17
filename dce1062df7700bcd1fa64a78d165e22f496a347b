@@ -16,6 +16,24 @@
       "message": "MSAN failure looks real.",
       "revId": "dce1062df7700bcd1fa64a78d165e22f496a347b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcd7160b_0ed6696e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-17T14:07:44Z",
+      "side": 1,
+      "message": "You\u0027re right, it does look real.\n\nI don\u0027t want to submit the test as it is. It\u0027s very heavy (takes 500ms). Writing the test was more of a way for me to prove that the fix works.\n\nI\u0027d still like to submit the fix without the test because:\n* It fixes a bug\n* The MSAN problem is there even without the fix\n\nI should fix the MSAN problem at somepoint. It is mostly a benign issue (we use WeakPtr after it has been destroyed, but before its memory is freed). Fixing the MSAN problem properly though it\u0027s going to be non trivial, the heapprofd shutdown path has recently proven to be the cause of some bugs.\n\nWDYT? (Especially about submitting the fix without this test)",
+      "parentUuid": "1f4d0ea9_f70938d3",
+      "revId": "dce1062df7700bcd1fa64a78d165e22f496a347b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
