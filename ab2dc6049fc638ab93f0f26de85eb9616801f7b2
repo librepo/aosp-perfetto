@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ecf878_05346911",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-17T14:16:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17304c17_7a492f65",
+      "range": {
+        "startLine": 648,
+        "startChar": 2,
+        "endLine": 648,
+        "endChar": 33
+      },
+      "revId": "ab2dc6049fc638ab93f0f26de85eb9616801f7b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baaabf07_f2554d11",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dddb5db6_5dcb8875",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-17T14:16:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baaabf07_f2554d11",
+      "range": {
+        "startLine": 678,
+        "startChar": 62,
+        "endLine": 678,
+        "endChar": 67
+      },
+      "revId": "ab2dc6049fc638ab93f0f26de85eb9616801f7b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93067676_046e34b0",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-04-17T12:49:05Z",
       "side": 1,
       "message": "optional: this varname reads a bit like a boolean (the type being a hint that there\u0027s something else going on), maybe `pending_free_drains` or similar?",
+      "range": {
+        "startLine": 241,
+        "startChar": 11,
+        "endLine": 241,
+        "endChar": 30
+      },
+      "revId": "ab2dc6049fc638ab93f0f26de85eb9616801f7b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c16dfa4f_d536efde",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-17T14:16:04Z",
+      "side": 1,
+      "message": "Much better name, thanks!",
+      "parentUuid": "93067676_046e34b0",
       "range": {
         "startLine": 241,
         "startChar": 11,
