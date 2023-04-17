@@ -18,4 +18,84 @@ syntax = "proto2";
 
 package perfetto.protos;
 
-service CloudTraceProcessorWorkerService {}
+import "protos/perfetto/trace_processor/trace_processor.proto";
+
+service CloudTraceProcessorManager {
+  rpc TracePoolCreate(TracePoolCreateArgs) returns (TracePoolCreateResponse);
+  rpc TracePoolChangeTraces(TracePoolChangeTracesArgs)
+      returns (TracePoolChangeTracesResponse);
+  rpc TracePoolQuery(TracePoolQueryArgs)
+      returns (stream TracePoolQueryResponse);
+  rpc TracePoolDestroy(TracePoolDestroyArgs) returns (TracePoolDestroyResponse);
+}
+
+service CloudTraceProcessorWorker {
+  rpc TraceGroupCreate(GroupCreateArgs) returns (GroupCreateResponse);
+  rpc TraceGroupSetTraces(GroupSetTracesArgs)
+      returns (stream GroupSetTracesResponse);
+  rpc TraceGroupQuery(GroupQueryArgs) returns (stream GroupQueryResponse);
+  rpc TraceGroupDestroy(GroupDestroyArgs) returns (GroupDestroyResponse);
+}
+
+message TracePoolTraceSelector {
+  optional string id = 1;
+}
+
+message TracePoolCreateArgs {
+  message LongLivedOptions { optional string id = 1; }
+  oneof pool_type { LongLivedOptions long_lived = 1; }
+}
+message TracePoolCreateResponse {
+  message LongLivedResponse {}
+  oneof pool_type { LongLivedResponse long_lived = 1; }
+}
+
+message TracePoolChangeTracesArgs {
+  optional string id = 1;
+  repeated string traces_to_add = 2;
+}
+message TracePoolChangeTracesResponse {}
+
+message TracePoolQueryArgs {
+  optional TracePoolTraceSelector selector = 1;
+  optional string sql_query = 2;
+}
+message TracePoolQueryResponse {
+  optional string trace = 1;
+  optional QueryResult result = 2;
+}
+
+message TracePoolDestroyArgs {
+  optional string id = 1;
+}
+message TracePoolDestroyResponse {}
+
+enum GroupType { STATELESS = 1; }
+message GroupCreateArgs {
+  optional GroupType group_type = 1;
+}
+message GroupCreateResponse {
+  optional string id = 1;
+}
+
+message GroupSetTracesArgs {
+  optional string id = 1;
+  repeated string traces = 2;
+}
+message GroupSetTracesResponse {
+  optional string trace = 1;
+}
+
+message GroupQueryArgs {
+  optional string id = 1;
+  optional string sql_query = 2;
+}
+message GroupQueryResponse {
+  optional string trace = 1;
+  optional QueryResult result = 2;
+}
+
+message GroupDestroyArgs {
+  optional string id = 1;
+}
+message GroupDestroyResponse {}
