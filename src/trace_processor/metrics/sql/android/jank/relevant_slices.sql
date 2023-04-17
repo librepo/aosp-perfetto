@@ -16,7 +16,18 @@
 SELECT CREATE_FUNCTION(
   'VSYNC_FROM_NAME(slice_name STRING)',
   'STRING',
-  'SELECT CAST(STR_SPLIT($slice_name, " ", 1) AS INTEGER)'
+  'SELECT
+    CASE
+    WHEN
+        $slice_name GLOB "*resynced*"
+    THEN
+        -- e.g. slice  "Choreographer#doFrame - resynced to 123456 in 20.0ms"
+        CAST(STR_SPLIT($slice_name, " ", 4) AS INTEGER)
+    ELSE
+        -- e.g. slice  "Choreographer#doFrame 123456"
+        CAST(STR_SPLIT($slice_name, " ", 1) AS INTEGER)
+    END
+'
 );
 
 SELECT CREATE_FUNCTION(
