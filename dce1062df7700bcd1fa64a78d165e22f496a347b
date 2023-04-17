@@ -34,6 +34,24 @@
       "parentUuid": "1f4d0ea9_f70938d3",
       "revId": "dce1062df7700bcd1fa64a78d165e22f496a347b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2afa9172_8cb22870",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-04-17T14:18:27Z",
+      "side": 1,
+      "message": "Your reasoning makes sense, submitting without the test SGTM.",
+      "parentUuid": "dcd7160b_0ed6696e",
+      "revId": "dce1062df7700bcd1fa64a78d165e22f496a347b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
