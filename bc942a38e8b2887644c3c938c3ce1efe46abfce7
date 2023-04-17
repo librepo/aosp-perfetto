@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "940b76f2_efc6fdd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-17T11:35:56Z",
+      "side": 1,
+      "message": "Thanks. Also added some tests. PTAL.",
+      "revId": "bc942a38e8b2887644c3c938c3ce1efe46abfce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
