@@ -22,6 +22,30 @@
       },
       "revId": "fae397b816f2b6fb80b10e8c8da15a09b3a4ea08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "572447eb_6d3a180c",
+        "filename": "ui/src/tracks/debug/add_debug_track_menu.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-04-17T10:19:39Z",
+      "side": 0,
+      "message": "Hey, correct me if I\u0027m wrong, but I can see the nesting here. The form items are still in one flat list - no?",
+      "parentUuid": "e34b1962_f1d65617",
+      "range": {
+        "startLine": 86,
+        "startChar": 12,
+        "endLine": 86,
+        "endChar": 20
+      },
+      "revId": "fae397b816f2b6fb80b10e8c8da15a09b3a4ea08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

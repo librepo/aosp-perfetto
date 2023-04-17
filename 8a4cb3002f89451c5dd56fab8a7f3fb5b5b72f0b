@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad1e781b_9a4d023a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-04-17T10:19:39Z",
+      "side": 1,
+      "message": "Centered the show button and made it a bit wider",
+      "revId": "8a4cb3002f89451c5dd56fab8a7f3fb5b5b72f0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

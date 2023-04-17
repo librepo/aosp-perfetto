@@ -39,6 +39,30 @@
       },
       "revId": "e93486ae1a6c7971402279cfdd54588ae8339cd0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5aab8d1_fdd93b8e",
+        "filename": "ui/src/tracks/debug/add_debug_track_menu.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-04-17T10:19:39Z",
+      "side": 1,
+      "message": "Hey, I wasn\u0027t too sure on using the Tree widget for this, as it comes with extra features like highlight on hover and collapsible sub-nodes. I didn\u0027t think we necessarily needed or even wanted these features here.\n\nAgreed it would be handy to have a new widget for these types of forms, but in my opinion the Tree didn\u0027t quite fit. Something like this would be ideal: https://vrimar.github.io/construct-ui/#/components/form\n\nHappy to change it back though.",
+      "parentUuid": "e4bb6ca5_36432620",
+      "range": {
+        "startLine": 86,
+        "startChar": 14,
+        "endLine": 86,
+        "endChar": 33
+      },
+      "revId": "e93486ae1a6c7971402279cfdd54588ae8339cd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
