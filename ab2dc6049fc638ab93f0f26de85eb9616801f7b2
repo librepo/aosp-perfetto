@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e91a78_6f1fbaf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-04-17T12:49:05Z",
+      "side": 1,
+      "message": "\"I thought I responded but I didn\u0027t\" moment, sorry.",
+      "revId": "ab2dc6049fc638ab93f0f26de85eb9616801f7b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17304c17_7a492f65",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-04-17T12:49:05Z",
+      "side": 1,
+      "message": "optional: maybe add a single line comment saying that this is for the case of zero processes in the data source (afaict?). Otherwise the code looks surprising at a first glance - sets up a counter of how many async ops it\u0027s waiting on, and then synchronously calls something that should only be done after those async ops finish.",
+      "range": {
+        "startLine": 648,
+        "startChar": 2,
+        "endLine": 648,
+        "endChar": 33
+      },
+      "revId": "ab2dc6049fc638ab93f0f26de85eb9616801f7b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baaabf07_f2554d11",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-04-17T12:49:05Z",
+      "side": 1,
+      "message": "nit: unused",
+      "range": {
+        "startLine": 678,
+        "startChar": 62,
+        "endLine": 678,
+        "endChar": 67
+      },
+      "revId": "ab2dc6049fc638ab93f0f26de85eb9616801f7b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93067676_046e34b0",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-04-17T12:49:05Z",
+      "side": 1,
+      "message": "optional: this varname reads a bit like a boolean (the type being a hint that there\u0027s something else going on), maybe `pending_free_drains` or similar?",
+      "range": {
+        "startLine": 241,
+        "startChar": 11,
+        "endLine": 241,
+        "endChar": 30
+      },
+      "revId": "ab2dc6049fc638ab93f0f26de85eb9616801f7b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
