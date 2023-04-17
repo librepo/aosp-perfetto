@@ -33,6 +33,24 @@
       "message": "Changed text to fit in 80 chars.",
       "revId": "cde97695fbb49f9289f9126a80483abf79000a15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fe6c4b1_73f86a7a",
+        "filename": "ui/src/common/query_result.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-17T10:54:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2c514475_b1000dcc",
+      "revId": "cde97695fbb49f9289f9126a80483abf79000a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
