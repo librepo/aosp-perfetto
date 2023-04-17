@@ -257,6 +257,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af675efe_57d37dfb",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-04-17T15:42:29Z",
+      "side": 1,
+      "message": "Hm, it looks like that requires an additional submessage for each duration field. Dunno if it\u0027s worth it tbh -- seems easier to fill the fields you added than to fill the seconds / nanos split messages.",
+      "parentUuid": "e70fcd0c_6a4c44a2",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "7ed73dd2bd1038ff1d2a1c9d34b1a50d3b01e459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f4bcb52_e7be33d5",
         "filename": "protos/perfetto/config/chrome/scenario_config.proto",
         "patchSetId": 5
