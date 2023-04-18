@@ -21,3 +21,4 @@ package perfetto.protos;
 // Proto file used to generated descriptors for all the winscope protos.
 // Import winscope proto files here:
 import "protos/perfetto/trace/android/surfaceflinger_layers.proto";
+import "protos/perfetto/trace/android/surfaceflinger_transactions.proto";
