@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83874485_8532a448",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-18T13:41:31Z",
+      "side": 1,
+      "message": "Please add some context to the description of the CL about why you are doing this change.",
+      "revId": "87f45414ce4ebe42db23ae012b4f58c6d3743be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1835a10_0e96625e",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-18T13:41:31Z",
+      "side": 1,
+      "message": "As before, refactoring CLs should not be mixed with new code CLs. Please split this into its own CL.",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 2
+      },
+      "revId": "87f45414ce4ebe42db23ae012b4f58c6d3743be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0c2dcb9_266d2c28",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-18T13:41:31Z",
+      "side": 1,
+      "message": "a) this is super mysterious to anyone looking at this for the first time. This *needs* some comments\nb) This is currently going to become a public API to ~all of trace processor. This needs to be moved inside the RowMap class.",
+      "range": {
+        "startLine": 32,
+        "startChar": 27,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "87f45414ce4ebe42db23ae012b4f58c6d3743be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b7a0f67_a73892be",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-18T13:41:31Z",
+      "side": 1,
+      "message": "Since you\u0027re here, in a follow-up CL, can you rename RowMap to RowList to follow what we discussed in go/perfetto-tp-code-reorg?",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 12
+      },
+      "revId": "87f45414ce4ebe42db23ae012b4f58c6d3743be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6810b69_c752dc92",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-18T13:41:31Z",
+      "side": 1,
+      "message": "Do we need to make this a public API?",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 25
+      },
+      "revId": "87f45414ce4ebe42db23ae012b4f58c6d3743be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02474fc6_eb5f4a97",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-18T13:41:31Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 272,
+        "startChar": 56,
+        "endLine": 272,
+        "endChar": 61
+      },
+      "revId": "87f45414ce4ebe42db23ae012b4f58c6d3743be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf57f5b_943293ca",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-18T13:41:31Z",
+      "side": 1,
+      "message": "Why is this no longer in the header? This is a very hot function (called several times on every Insert into tables) so should remain in the header.",
+      "range": {
+        "startLine": 277,
+        "startChar": 22,
+        "endLine": 279,
+        "endChar": 0
+      },
+      "revId": "87f45414ce4ebe42db23ae012b4f58c6d3743be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de652f8d_40bc0373",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-18T13:41:31Z",
+      "side": 1,
+      "message": "I intentionally wanted to do just a range as other intersections are super inefficient. Please change this back.",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 320,
+        "endChar": 33
+      },
+      "revId": "87f45414ce4ebe42db23ae012b4f58c6d3743be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52330561_bf014fa4",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-18T13:41:31Z",
+      "side": 1,
+      "message": "This is not equivalent to what you had before. Before the switch was *outside* the sort and now you\u0027ve moved it inside. Please revert.",
+      "range": {
+        "startLine": 336,
+        "startChar": 67,
+        "endLine": 339,
+        "endChar": 73
+      },
+      "revId": "87f45414ce4ebe42db23ae012b4f58c6d3743be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b92fa347_c497ec76",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-18T13:41:31Z",
+      "side": 1,
+      "message": "I feel it would be neater to return the variant inside and just assign that to data_",
+      "range": {
+        "startLine": 344,
+        "startChar": 28,
+        "endLine": 361,
+        "endChar": 15
+      },
+      "revId": "87f45414ce4ebe42db23ae012b4f58c6d3743be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06cce39d_96f33a33",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-18T13:41:31Z",
+      "side": 1,
+      "message": "Description is just not a good name. This is not a description, it\u0027s literally the *purpose* of RowMap. If you must name this type, call this Inner or Variant.",
+      "range": {
+        "startLine": 377,
+        "startChar": 8,
+        "endLine": 377,
+        "endChar": 19
+      },
+      "revId": "87f45414ce4ebe42db23ae012b4f58c6d3743be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde5b8c5_874f9349",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-18T13:41:31Z",
+      "side": 1,
+      "message": "nit: here and below use () not {}. Also this should be in a different CL.",
+      "range": {
+        "startLine": 548,
+        "startChar": 8,
+        "endLine": 548,
+        "endChar": 27
+      },
+      "revId": "87f45414ce4ebe42db23ae012b4f58c6d3743be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
