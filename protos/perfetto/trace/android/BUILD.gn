@@ -28,8 +28,9 @@ perfetto_proto_library("@TYPE@") {
     "initial_display_state.proto",
     "network_trace.proto",
     "packages_list.proto",
-    "surfaceflinger_layers.proto",
     "surfaceflinger_common.proto",
+    "surfaceflinger_layers.proto",
+    "surfaceflinger_transactions.proto",
   ]
 }
 
