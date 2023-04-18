@@ -132,18 +132,36 @@ SELECT CREATE_FUNCTION(
   '
 );
 
+-- Given a slice id, returns the slice name if any.
+SELECT CREATE_FUNCTION(
+  'GET_SLICE_NAME_FROM_ID(slice_id INT)',
+  'STRING',
+  '
+    SELECT slice.name
+    FROM slice
+    WHERE $slice_id = slice.id
+  '
+);
+
+-- Given a launch id, returns if there is a main thread run-from-apk slice.
+-- Add an exception if "split_config" is in parent slice's name(b/277809828).
+-- TODO: remove the exception after Sep 2023 (b/78772867)
 SELECT CREATE_FUNCTION(
   'RUN_FROM_APK_FOR_LAUNCH(launch_id LONG)',
   'BOOL',
   '
     SELECT EXISTS(
-      SELECT slice_name, startup_id, is_main_thread
-      FROM android_thread_slices_for_all_startups
+      SELECT slice_name, startup_id, is_main_thread, parent_id
+      FROM android_thread_slices_for_all_startups s
+      JOIN slice ON slice.id = s.slice_id
       WHERE
         startup_id = $launch_id AND is_main_thread AND
         slice_name GLOB "location=* status=* filter=* reason=*" AND
         STR_SPLIT(STR_SPLIT(slice_name, " filter=", 1), " reason=", 0)
-          GLOB ("*" || "run-from-apk" || "*")
+          GLOB ("*" || "run-from-apk" || "*") AND
+        (GET_SLICE_NAME_FROM_ID(parent_id) IS NULL OR
+          GET_SLICE_NAME_FROM_ID(parent_id)
+            NOT GLOB ("OpenDexFilesFromOat(*split_config*apk)"))
     )
   '
 );
