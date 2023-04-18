@@ -135,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cbe2bf5_b0fbfb44",
+        "filename": "src/trace_processor/stdlib/common/cpus.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-18T17:53:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dccea664_7ce1ca05",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "209ae4e8f229c881b7427d0535c93f3f1a472f4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d817f80_551ed26e",
@@ -148,6 +172,30 @@
       "writtenOn": "2023-04-13T19:09:08Z",
       "side": 1,
       "message": "Can we make this part of the table above so we don\u0027t need to recalculate this every time we run this function?",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 3
+      },
+      "revId": "209ae4e8f229c881b7427d0535c93f3f1a472f4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6de37952_6baa6ef5",
+        "filename": "src/trace_processor/stdlib/common/cpus.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-18T17:53:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d817f80_551ed26e",
       "range": {
         "startLine": 45,
         "startChar": 3,
