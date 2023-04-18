@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e48a99_02c99b13",
+        "filename": "python/generators/stdlib_docs/parse.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-18T17:53:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e07611cd_46c7997a",
+      "range": {
+        "startLine": 44,
+        "startChar": 42,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "209ae4e8f229c881b7427d0535c93f3f1a472f4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfb6f121_b4fa8656",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-13T19:09:08Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 83,
+        "startChar": 45,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "209ae4e8f229c881b7427d0535c93f3f1a472f4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6baec45a_8f8fbdc9",
+        "filename": "python/generators/stdlib_docs/parse.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-18T17:53:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfb6f121_b4fa8656",
       "range": {
         "startLine": 83,
         "startChar": 45,
