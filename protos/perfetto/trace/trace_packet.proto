@@ -30,6 +30,7 @@ import "protos/perfetto/trace/android/initial_display_state.proto";
 import "protos/perfetto/trace/android/network_trace.proto";
 import "protos/perfetto/trace/android/packages_list.proto";
 import "protos/perfetto/trace/android/surfaceflinger_layers.proto";
+import "protos/perfetto/trace/android/surfaceflinger_transactions.proto";
 import "protos/perfetto/trace/chrome/chrome_benchmark_metadata.proto";
 import "protos/perfetto/trace/chrome/chrome_metadata.proto";
 import "protos/perfetto/trace/chrome/chrome_trace_event.proto";
@@ -221,6 +222,7 @@ message TracePacket {
 
     // Winscope traces
     LayersSnapshotProto surfaceflinger_layers_snapshot = 100;
+    TransactionTraceEntry surfaceflinger_transactions = 101;
   }
 
   // Trusted user id of the producer which generated this packet. Keep in sync
