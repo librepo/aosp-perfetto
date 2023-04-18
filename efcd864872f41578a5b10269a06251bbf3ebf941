@@ -22,6 +22,30 @@
       },
       "revId": "efcd864872f41578a5b10269a06251bbf3ebf941",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52419eb1_4f40fcc9",
+        "filename": "ui/src/frontend/query_result_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-18T17:20:32Z",
+      "side": 1,
+      "message": "Unfortunately, no. The challenge is that we don\u0027t want to show the button when the query doesn\u0027t work / returns an error / is not a select statement.\n\nOverall I\u0027m hoping that not showing the button when the query is explicitly \"loading\" is fine.",
+      "parentUuid": "2e412606_87a90817",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 146,
+        "endChar": 5
+      },
+      "revId": "efcd864872f41578a5b10269a06251bbf3ebf941",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
