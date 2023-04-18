@@ -23,22 +23,20 @@ namespace trace_processor {
 
 namespace {
 
-RowMap SelectRangeWithRange(uint32_t start,
-                            uint32_t end,
-                            uint32_t selector_start,
-                            uint32_t selector_end) {
-  PERFETTO_DCHECK(start <= end);
-  PERFETTO_DCHECK(selector_start <= selector_end);
-  PERFETTO_DCHECK(selector_end <= end - start);
+using Range = RowMap::Range;
+using OutputIndex = RowMap::OutputIndex;
 
-  return RowMap(start + selector_start, start + selector_end);
+RowMap Select(Range range, Range selector) {
+  PERFETTO_DCHECK(range.size() >= 0);
+  PERFETTO_DCHECK(selector.start <= selector.end);
+  PERFETTO_DCHECK(selector.end <= range.size());
+
+  return RowMap(range.start + selector.start, range.start + selector.end);
 }
 
-RowMap SelectRangeWithBv(uint32_t start,
-                         uint32_t end,
-                         const BitVector& selector) {
-  PERFETTO_DCHECK(start <= end);
-  PERFETTO_DCHECK(selector.size() <= end - start);
+RowMap Select(Range range, const BitVector& selector) {
+  PERFETTO_DCHECK(range.size() >= 0);
+  PERFETTO_DCHECK(selector.size() <= range.size());
 
   // If |start| == 0 and |selector.size()| <= |end - start| (which is a
   // precondition for this function), the BitVector we generate is going to be
@@ -48,60 +46,55 @@ RowMap SelectRangeWithBv(uint32_t start,
   // SelectRows is called on all the table RowMaps with a BitVector. The self
   // RowMap will always be a range so we expect this case to be hit at least
   // once every filter operation.
-  if (start == 0u)
+  if (range.start == 0u)
     return RowMap(selector.Copy());
 
   // We only need to resize to |start| + |selector.size()| as we know any rows
   // not covered by |selector| are going to be removed below.
-  BitVector bv(start, false);
-  bv.Resize(start + selector.size(), true);
+  BitVector bv(range.start, false);
+  bv.Resize(range.start + selector.size(), true);
 
   bv.UpdateSetBits(selector);
   return RowMap(std::move(bv));
 }
 
-RowMap SelectRangeWithIv(uint32_t start,
-                         uint32_t end,
-                         const std::vector<uint32_t>& selector) {
-  PERFETTO_DCHECK(start <= end);
+RowMap Select(Range range, const std::vector<RowMap::OutputIndex>& selector) {
+  PERFETTO_DCHECK(range.size() >= 0);
 
   std::vector<uint32_t> iv(selector.size());
   for (uint32_t i = 0; i < selector.size(); ++i) {
-    PERFETTO_DCHECK(selector[i] < end - start);
-    iv[i] = selector[i] + start;
+    PERFETTO_DCHECK(selector[i] < range.size());
+    iv[i] = selector[i] + range.start;
   }
   return RowMap(std::move(iv));
 }
 
-RowMap SelectBvWithRange(const BitVector& bv,
-                         uint32_t selector_start,
-                         uint32_t selector_end) {
-  PERFETTO_DCHECK(selector_start <= selector_end);
-  PERFETTO_DCHECK(selector_end <= bv.CountSetBits());
+RowMap Select(const BitVector& bv, Range selector) {
+  PERFETTO_DCHECK(selector.size() >= 0);
+  PERFETTO_DCHECK(selector.end <= bv.CountSetBits());
 
   // If we're simply selecting every element in the bitvector, just
   // return a copy of the BitVector without iterating.
   BitVector ret = bv.Copy();
-  if (selector_start == 0 && selector_end == bv.CountSetBits()) {
+  if (selector.start == 0 && selector.end == bv.CountSetBits()) {
     return RowMap(std::move(ret));
   }
 
   for (auto it = ret.IterateSetBits(); it; it.Next()) {
     auto set_idx = it.ordinal();
-    if (set_idx < selector_start || set_idx >= selector_end)
+    if (set_idx < selector.start || set_idx >= selector.end)
       it.Clear();
   }
   return RowMap(std::move(ret));
 }
 
-RowMap SelectBvWithBv(const BitVector& bv, const BitVector& selector) {
+RowMap Select(const BitVector& bv, const BitVector& selector) {
   BitVector ret = bv.Copy();
   ret.UpdateSetBits(selector);
   return RowMap(std::move(ret));
 }
 
-RowMap SelectBvWithIv(const BitVector& bv,
-                      const std::vector<uint32_t>& selector) {
+RowMap Select(const BitVector& bv, const std::vector<uint32_t>& selector) {
   // The value of this constant was found by considering the benchmarks
   // |BM_SelectBvWithIvByConvertToIv| and |BM_SelectBvWithIvByIndexOfNthSet|.
   //
@@ -130,21 +123,18 @@ RowMap SelectBvWithIv(const BitVector& bv,
       row_map_algorithms::SelectBvWithIvByIndexOfNthSet(bv, selector));
 }
 
-RowMap SelectIvWithRange(const std::vector<uint32_t>& iv,
-                         uint32_t selector_start,
-                         uint32_t selector_end) {
-  PERFETTO_DCHECK(selector_start <= selector_end);
-  PERFETTO_DCHECK(selector_end <= iv.size());
+RowMap Select(const std::vector<uint32_t>& iv, Range selector) {
+  PERFETTO_DCHECK(selector.size() >= 0);
+  PERFETTO_DCHECK(selector.end <= iv.size());
 
-  std::vector<uint32_t> ret(selector_end - selector_start);
-  for (uint32_t i = selector_start; i < selector_end; ++i) {
-    ret[i - selector_start] = iv[i];
+  std::vector<uint32_t> ret(selector.size());
+  for (uint32_t i = selector.start; i < selector.end; ++i) {
+    ret[i - selector.start] = iv[i];
   }
   return RowMap(std::move(ret));
 }
 
-RowMap SelectIvWithBv(const std::vector<uint32_t>& iv,
-                      const BitVector& selector) {
+RowMap Select(const std::vector<uint32_t>& iv, const BitVector& selector) {
   PERFETTO_DCHECK(selector.size() <= iv.size());
 
   std::vector<uint32_t> copy = iv;
@@ -158,83 +148,187 @@ RowMap SelectIvWithBv(const std::vector<uint32_t>& iv,
   return RowMap(std::move(copy));
 }
 
-RowMap SelectIvWithIv(const std::vector<uint32_t>& iv,
-                      const std::vector<uint32_t>& selector) {
+RowMap Select(const std::vector<uint32_t>& iv,
+              const std::vector<uint32_t>& selector) {
   return RowMap(row_map_algorithms::SelectIvWithIv(iv, selector));
 }
 
+RowMap IntersectInternal(BitVector& first, BitVector& second) {
+  if (first.CountSetBits() > second.CountSetBits())
+    std::swap(first, second);
+  for (auto set_bit = first.IterateSetBits(); set_bit; set_bit.Next()) {
+    if (!second.IsSet(set_bit.index()))
+      set_bit.Clear();
+  }
+  return RowMap(std::move(first));
+}
+
+RowMap IntersectInternal(Range first, Range second) {
+  // If both RowMaps have ranges, we can just take the smallest intersection
+  // of them as the new RowMap.
+  // We have this as an explicit fast path as this is very common for
+  // constraints on id and sorted columns to satisfy this condition.
+  OutputIndex start = std::max(first.start, second.start);
+  OutputIndex end = std::max(start, std::min(first.end, second.end));
+  return RowMap(start, end);
+}
+
+RowMap IntersectInternal(std::vector<OutputIndex>& first,
+                         std::vector<OutputIndex>& second) {
+  if (first.size() > second.size())
+    std::swap(first, second);
+  std::vector<OutputIndex> new_vec;
+  for (OutputIndex i : first) {
+    if (std::find(second.begin(), second.end(), i) != second.end())
+      new_vec.push_back(i);
+  }
+  return RowMap(new_vec);
+}
+
+RowMap IntersectInternal(Range range, BitVector& bv) {
+  // First we have to clear set bits that are before range start
+  for (auto it = bv.IterateSetBits(); it.index() < range.start; it.Next())
+    it.Clear();
+
+  // Then we clear the end of the bit vector using resize
+  uint32_t size = bv.size();
+  bv.Resize(range.end);
+  bv.Resize(size);
+  return RowMap(std::move(bv));
+}
+
+RowMap IntersectInternal(BitVector& bv, Range range) {
+  return IntersectInternal(range, bv);
+}
+
+RowMap IntersectInternal(const std::vector<OutputIndex>& index_vec,
+                         const BitVector& bv) {
+  std::vector<OutputIndex> new_vec;
+  for (OutputIndex i : index_vec) {
+    if (bv.IsSet(i))
+      new_vec.push_back(i);
+  }
+  return RowMap(new_vec);
+}
+
+RowMap IntersectInternal(const BitVector& bv,
+                         const std::vector<OutputIndex>& index_vec) {
+  return IntersectInternal(index_vec, bv);
+}
+
+RowMap IntersectInternal(Range range,
+                         const std::vector<OutputIndex>& index_vec) {
+  std::vector<OutputIndex> new_vec;
+  for (OutputIndex i : index_vec) {
+    if (i >= range.start && i < range.end)
+      new_vec.push_back(i);
+  }
+  return RowMap(new_vec);
+}
+
+RowMap IntersectInternal(const std::vector<OutputIndex>& index_vec,
+                         Range range) {
+  return IntersectInternal(range, index_vec);
+}
+
+struct InsertVisitor {
+  void InsertIntoBitVector(BitVector& bv, OutputIndex row) {
+    if (row == bv.size()) {
+      bv.AppendTrue();
+      return;
+    }
+
+    if (row > bv.size())
+      bv.Resize(row + 1, false);
+
+    bv.Set(row);
+  }
+  RowMap operator()(Range& r) {
+    if (index == r.end) {
+      // Fast path: if we're just appending to the end of the range, we can
+      // stay in range mode and just bump the end index.
+      r.end++;
+      return RowMap(r);
+    }
+
+    // Slow path: the insert is somewhere else other than the end. This
+    // means we need to switch to using a BitVector instead.
+    BitVector bv;
+    bv.Resize(r.start, false);
+    bv.Resize(r.end, true);
+    InsertIntoBitVector(bv, index);
+    return RowMap(std::move(bv));
+  }
+  RowMap operator()(BitVector& bv) {
+    InsertIntoBitVector(bv, index);
+    return RowMap(std::move(bv));
+  }
+  RowMap operator()(std::vector<OutputIndex>& vec) {
+    PERFETTO_DCHECK(std::is_sorted(vec.begin(), vec.end()));
+    auto it = std::upper_bound(vec.begin(), vec.end(), index);
+    vec.insert(it, index);
+    return RowMap(vec);
+  }
+  OutputIndex index;
+};
+
 }  // namespace
 
-RowMap::RowMap() : RowMap(0, 0) {}
+RowMap::RowMap() : RowMap(Range()) {}
 
 RowMap::RowMap(uint32_t start, uint32_t end, OptimizeFor optimize_for)
-    : mode_(Mode::kRange),
-      start_index_(start),
-      end_index_(end),
+    : data_(Range{start, end}),
+      mode_(Mode::kRange),
       optimize_for_(optimize_for) {}
 
-RowMap::RowMap(BitVector bit_vector)
-    : mode_(Mode::kBitVector), bit_vector_(std::move(bit_vector)) {}
+RowMap::RowMap(Description def) : data_(std::move(def)), mode_(GetMode()){};
 
-RowMap::RowMap(std::vector<uint32_t> vec)
-    : mode_(Mode::kIndexVector), index_vector_(std::move(vec)) {}
+RowMap::RowMap(Range r) : data_(r), mode_(Mode::kRange){};
+
+// Creates a RowMap backed by a BitVector.
+RowMap::RowMap(BitVector bit_vector)
+    : data_(std::move(bit_vector)), mode_(Mode::kBitVector) {}
+
+// Creates a RowMap backed by an std::vector<uint32_t>.
+RowMap::RowMap(std::vector<OutputIndex> vec)
+    : data_(vec), mode_(Mode::kIndexVector) {}
 
 RowMap RowMap::Copy() const {
-  switch (mode_) {
-    case Mode::kRange:
-      return RowMap(start_index_, end_index_);
-    case Mode::kBitVector:
-      return RowMap(bit_vector_.Copy());
-    case Mode::kIndexVector:
-      return RowMap(index_vector_);
-  }
-  PERFETTO_FATAL("For GCC");
+  return std::visit(
+      overloaded{[](Range r) { return RowMap(r); },
+                 [](const BitVector& bv) { return RowMap(bv.Copy()); },
+                 [](std::vector<OutputIndex> vec) { return RowMap(vec); }},
+      data_);
 }
 
 RowMap RowMap::SelectRowsSlow(const RowMap& selector) const {
-  // Pick the strategy based on the selector as there is more common code
-  // between selectors of the same mode than between the RowMaps being
-  // selected of the same mode.
-  switch (selector.mode_) {
-    case Mode::kRange:
-      switch (mode_) {
-        case Mode::kRange:
-          return SelectRangeWithRange(start_index_, end_index_,
-                                      selector.start_index_,
-                                      selector.end_index_);
-        case Mode::kBitVector:
-          return SelectBvWithRange(bit_vector_, selector.start_index_,
-                                   selector.end_index_);
-        case Mode::kIndexVector:
-          return SelectIvWithRange(index_vector_, selector.start_index_,
-                                   selector.end_index_);
-      }
-      break;
-    case Mode::kBitVector:
-      switch (mode_) {
-        case Mode::kRange:
-          return SelectRangeWithBv(start_index_, end_index_,
-                                   selector.bit_vector_);
-        case Mode::kBitVector:
-          return SelectBvWithBv(bit_vector_, selector.bit_vector_);
-        case Mode::kIndexVector:
-          return SelectIvWithBv(index_vector_, selector.bit_vector_);
-      }
-      break;
-    case Mode::kIndexVector:
-      switch (mode_) {
-        case Mode::kRange:
-          return SelectRangeWithIv(start_index_, end_index_,
-                                   selector.index_vector_);
-        case Mode::kBitVector:
-          return SelectBvWithIv(bit_vector_, selector.index_vector_);
-        case Mode::kIndexVector:
-          return SelectIvWithIv(index_vector_, selector.index_vector_);
-      }
-      break;
-  }
-  PERFETTO_FATAL("For GCC");
+  return std::visit(
+      [](const auto& def, const auto& selector_def) {
+        return Select(def, selector_def);
+      },
+      data_, selector.data_);
 }
 
+void RowMap::Intersect(RowMap& second) {
+  *this = std::visit(
+      [](auto& def, auto& selector_def) {
+        return IntersectInternal(def, selector_def);
+      },
+      data_, second.data_);
+}
+
+void RowMap::Insert(OutputIndex index) {
+  *this = std::visit(InsertVisitor{index}, data_);
+}
+
+RowMap::Iterator::Iterator(const RowMap* rm) : rm_(rm) {
+  std::visit(overloaded{[this](const Range& r) { ordinal_ = r.start; },
+                        [this](const BitVector& bv) {
+                          set_bits_it_.reset(new BitVector::SetBitsIterator(
+                              (&bv)->IterateSetBits()));
+                        },
+                        [](const std::vector<OutputIndex>&) { return; }},
+             rm_->data_);
+}
 }  // namespace trace_processor
 }  // namespace perfetto
