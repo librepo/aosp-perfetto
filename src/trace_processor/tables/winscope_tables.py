@@ -50,8 +50,25 @@ SURFACE_FLINGER_LAYER_TABLE = Table(
             'arg_set_id': '''''',
         }))
 
+SURFACE_FLINGER_TRANSACTIONS_TABLE = Table(
+    python_module=__file__,
+    class_name='SurfaceFlingerTransactionsTable',
+    sql_name='surfaceflinger_transactions',
+    columns=[
+        C('timestamp', CppInt64()),
+        C('arg_set_id', CppUint32()),
+    ],
+    tabledoc=TableDoc(
+        doc='''''',
+        group='SurfaceFlinger transactions trace entry',
+        columns={
+            'timestamp': '''''',
+            'arg_set_id': '''''',
+        }))
+
 # Keep this list sorted.
 ALL_TABLES = [
     SURFACE_FLINGER_LAYERS_SNAPSHOT_TABLE,
     SURFACE_FLINGER_LAYER_TABLE,
+    SURFACE_FLINGER_TRANSACTIONS_TABLE,
 ]

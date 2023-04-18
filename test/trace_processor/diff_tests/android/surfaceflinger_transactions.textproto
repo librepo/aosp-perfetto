@@ -1,0 +1,231 @@
+packet {
+  clock_snapshot {
+    primary_trace_clock: BUILTIN_CLOCK_BOOTTIME
+    clocks {
+      clock_id: 6
+      timestamp: 0
+    }
+    clocks {
+      clock_id: 2
+      timestamp: 1682359234732002451
+    }
+    clocks {
+      clock_id: 4
+      timestamp: 0
+    }
+    clocks {
+      clock_id: 1
+      timestamp: 1682359234732002451
+    }
+    clocks {
+      clock_id: 3
+      timestamp: 0
+    }
+    clocks {
+      clock_id: 5
+      timestamp: 0
+    }
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 1
+}
+
+
+packet {
+  first_packet_on_sequence: true
+  timestamp: 5026749486096
+  timestamp_clock_id: 3
+  surfaceflinger_transactions {
+    elapsed_realtime_nanos: 5026749486096
+    vsync_id: 14974
+    transactions {
+      uid: 1000
+      vsync_id: -1
+      post_time: 5026734095390
+      transaction_id: 5970004542004
+      layer_changes {
+        layer_id: 113
+        what: 17631439233024
+        buffer_data {
+          buffer_id: 5970004541445
+          width: 63
+          height: 63
+          frame_number: 2
+          flags: 7
+          cached_buffer_id: 5970004541445
+          pixel_format: PIXEL_FORMAT_RGBA_8888
+          usage: 2355
+        }
+        buffer_crop {
+        }
+        destination_frame {
+          right: 63
+          bottom: 63
+        }
+      }
+    }
+    transactions {
+      pid: 1390
+      uid: 1000
+      vsync_id: -1
+      post_time: 5026733825329
+      transaction_id: 5970004542003
+      layer_changes {
+        layer_id: 112
+        what: 34359738459
+        x: 296.500000
+        y: 1937.500000
+        z: 351001
+        mask: 1
+        matrix {
+          dsdx: 1.000000
+          dsdy: 1.000000
+        }
+        alpha: 1.000000
+      }
+    }
+    transactions {
+      pid: 1390
+      uid: 1000
+      vsync_id: -1
+      post_time: 5026736283134
+      transaction_id: 5970004542007
+      layer_changes {
+        layer_id: 112
+        what: 1
+        x: 295.500000
+        y: 1930.500000
+      }
+    }
+    transactions {
+      pid: 1390
+      uid: 1000
+      vsync_id: -1
+      post_time: 5026741884940
+      transaction_id: 5970004542009
+      layer_changes {
+        layer_id: 112
+        what: 1
+        x: 293.500000
+        y: 1909.500000
+      }
+    }
+    transactions {
+      pid: 1390
+      uid: 1000
+      vsync_id: -1
+      post_time: 5026746688122
+      transaction_id: 5970004542011
+      layer_changes {
+        layer_id: 112
+        what: 1
+        x: 285.500000
+        y: 1875.500000
+      }
+    }
+  }
+  trusted_uid: 1000
+  trusted_packet_sequence_id: 3
+  trusted_pid: 599
+  previous_packet_dropped: true
+}
+
+
+packet {
+  first_packet_on_sequence: true
+  timestamp: 5026749486096
+  timestamp_clock_id: 3
+  surfaceflinger_transactions {
+    elapsed_realtime_nanos: 5026749486096
+    vsync_id: 14974
+    transactions {
+      uid: 1000
+      vsync_id: -1
+      post_time: 5026734095390
+      transaction_id: 5970004542004
+      layer_changes {
+        layer_id: 113
+        what: 17631439233024
+        buffer_data {
+          buffer_id: 5970004541445
+          width: 63
+          height: 63
+          frame_number: 2
+          flags: 7
+          cached_buffer_id: 5970004541445
+          pixel_format: PIXEL_FORMAT_RGBA_8888
+          usage: 2355
+        }
+        buffer_crop {
+        }
+        destination_frame {
+          right: 63
+          bottom: 63
+        }
+      }
+    }
+    transactions {
+      pid: 1390
+      uid: 1000
+      vsync_id: -1
+      post_time: 5026733825329
+      transaction_id: 5970004542003
+      layer_changes {
+        layer_id: 112
+        what: 34359738459
+        x: 296.500000
+        y: 1937.500000
+        z: 351001
+        mask: 1
+        matrix {
+          dsdx: 1.000000
+          dsdy: 1.000000
+        }
+        alpha: 1.000000
+      }
+    }
+    transactions {
+      pid: 1390
+      uid: 1000
+      vsync_id: -1
+      post_time: 5026736283134
+      transaction_id: 5970004542007
+      layer_changes {
+        layer_id: 112
+        what: 1
+        x: 295.500000
+        y: 1930.500000
+      }
+    }
+    transactions {
+      pid: 1390
+      uid: 1000
+      vsync_id: -1
+      post_time: 5026741884940
+      transaction_id: 5970004542009
+      layer_changes {
+        layer_id: 112
+        what: 1
+        x: 293.500000
+        y: 1909.500000
+      }
+    }
+    transactions {
+      pid: 1390
+      uid: 1000
+      vsync_id: -1
+      post_time: 5026746688122
+      transaction_id: 5970004542011
+      layer_changes {
+        layer_id: 112
+        what: 1
+        x: 285.500000
+        y: 1875.500000
+      }
+    }
+  }
+  trusted_uid: 1000
+  trusted_packet_sequence_id: 3
+  trusted_pid: 599
+  previous_packet_dropped: true
+}

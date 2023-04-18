@@ -114,6 +114,7 @@ MemorySnapshotEdgeTable::~MemorySnapshotEdgeTable() = default;
 // winscope_tables_py.h
 SurfaceFlingerLayersSnapshotTable::~SurfaceFlingerLayersSnapshotTable() = default;
 SurfaceFlingerLayerTable::~SurfaceFlingerLayerTable() = default;
+SurfaceFlingerTransactionsTable::~SurfaceFlingerTransactionsTable() = default;
 
 }  // namespace tables
 
