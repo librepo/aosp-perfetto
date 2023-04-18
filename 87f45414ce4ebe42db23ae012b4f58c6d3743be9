@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0cf67fd2_9fc5c92e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-18T15:50:41Z",
+      "side": 1,
+      "message": "Still need to do this. Also if you are going to keep Intersect in this change, please add that to the description as well.",
+      "parentUuid": "83874485_8532a448",
+      "revId": "87f45414ce4ebe42db23ae012b4f58c6d3743be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1835a10_0e96625e",
         "filename": "src/trace_processor/containers/row_map.cc",
         "patchSetId": 2
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "Putting Intersect into this CL made some refactoring stuff a lot easier. The only new content is intersect and this is well tested and simple. I\u0027d really like to keep it here.",
       "parentUuid": "a1835a10_0e96625e",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 2
+      },
+      "revId": "87f45414ce4ebe42db23ae012b4f58c6d3743be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "350c9a04_a355e48a",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-18T15:50:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "35fb22d8_2236880f",
       "range": {
         "startLine": 154,
         "startChar": 1,
@@ -347,6 +389,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de7a1ab2_1ca59dad",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-18T15:50:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0a7d38f3_5c7ee623",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 320,
+        "endChar": 33
+      },
+      "revId": "87f45414ce4ebe42db23ae012b4f58c6d3743be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52330561_bf014fa4",
@@ -455,6 +521,30 @@
       "side": 1,
       "message": "For all examples? We do stuff like this in many places.",
       "parentUuid": "b92fa347_c497ec76",
+      "range": {
+        "startLine": 344,
+        "startChar": 28,
+        "endLine": 361,
+        "endChar": 15
+      },
+      "revId": "87f45414ce4ebe42db23ae012b4f58c6d3743be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dd1637e_6ddf10f7",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-18T15:50:41Z",
+      "side": 1,
+      "message": "This is the only place where we are assigning to *this that I can see.",
+      "parentUuid": "37c5770d_7ae30cdb",
       "range": {
         "startLine": 344,
         "startChar": 28,
