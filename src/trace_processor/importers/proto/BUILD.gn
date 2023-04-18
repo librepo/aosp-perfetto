@@ -135,6 +135,8 @@ source_set("full") {
     "statsd_module.h",
     "surfaceflinger_layers_parser.cc",
     "surfaceflinger_layers_parser.h",
+    "surfaceflinger_transactions_parser.cc",
+    "surfaceflinger_transactions_parser.h",
     "system_probes_module.cc",
     "system_probes_module.h",
     "system_probes_parser.cc",
