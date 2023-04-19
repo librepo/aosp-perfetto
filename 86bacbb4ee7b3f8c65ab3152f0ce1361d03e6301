@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "615fb088_5e30c3b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-19T13:28:49Z",
+      "side": 1,
+      "message": "+Stephen has explained in the past that this is inconsistent between Android and Chrome so not sure if this is the right thing to do.",
+      "revId": "86bacbb4ee7b3f8c65ab3152f0ce1361d03e6301",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
