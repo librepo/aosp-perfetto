@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "340d4abb_888b720d",
+        "filename": "ui/src/frontend/query_result_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-19T15:32:27Z",
+      "side": 1,
+      "message": "Marking this as resolved as there is another comment https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2531866/comment/b3cea95f_15a5dc2f/ regarding the same thing.",
+      "parentUuid": "54259fc4_abb405bb",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "06d4daaf4b18dfbf15ccc12651e29d503a5f4acd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c35885d_f9759e9f",
