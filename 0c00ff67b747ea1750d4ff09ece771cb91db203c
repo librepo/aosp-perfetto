@@ -67,6 +67,24 @@
       "message": "QQ: Could this just be `import {...} from \u0027../controller\u0027`?",
       "revId": "0c00ff67b747ea1750d4ff09ece771cb91db203c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2fffb6e_4f485527",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-19T13:41:42Z",
+      "side": 1,
+      "message": "Done aosp/2547331",
+      "parentUuid": "5d8ef291_a90ed1bd",
+      "revId": "0c00ff67b747ea1750d4ff09ece771cb91db203c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
