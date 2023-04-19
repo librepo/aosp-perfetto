@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bfbc5d5_18c06c39",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-19T07:34:40Z",
+      "side": 1,
+      "message": "So we don\u0027t do the swap.",
+      "parentUuid": "75a76d06_87c1170d",
+      "range": {
+        "startLine": 156,
+        "startChar": 63,
+        "endLine": 158,
+        "endChar": 29
+      },
+      "revId": "b38ca1210e8d5a16aa8b95d9a1173a4d3b4d7adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d990b3b_4b91ec26",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-18T15:50:41Z",
       "side": 1,
       "message": "as above",
+      "range": {
+        "startLine": 177,
+        "startChar": 60,
+        "endLine": 179,
+        "endChar": 29
+      },
+      "revId": "b38ca1210e8d5a16aa8b95d9a1173a4d3b4d7adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abcfe113_32f66df1",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-19T07:34:40Z",
+      "side": 1,
+      "message": "No swap",
+      "parentUuid": "7d990b3b_4b91ec26",
       "range": {
         "startLine": 177,
         "startChar": 60,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89dadfb7_ee220d33",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-19T07:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc0876d4_2f236e1a",
+      "range": {
+        "startLine": 181,
+        "startChar": 31,
+        "endLine": 183,
+        "endChar": 27
+      },
+      "revId": "b38ca1210e8d5a16aa8b95d9a1173a4d3b4d7adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "242e559a_17a16c98",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-04-18T15:50:41Z",
       "side": 1,
       "message": "bv should *not* be modified as it should be const.",
+      "range": {
+        "startLine": 189,
+        "startChar": 64,
+        "endLine": 197,
+        "endChar": 31
+      },
+      "revId": "b38ca1210e8d5a16aa8b95d9a1173a4d3b4d7adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f371290c_fd980a42",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-19T07:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "242e559a_17a16c98",
       "range": {
         "startLine": 189,
         "startChar": 64,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19682924_958e9032",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-19T07:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53d3fea7_37e8e68f",
+      "range": {
+        "startLine": 77,
+        "startChar": 10,
+        "endLine": 77,
+        "endChar": 24
+      },
+      "revId": "b38ca1210e8d5a16aa8b95d9a1173a4d3b4d7adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "879e1f02_8bc1f289",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-04-18T15:50:41Z",
       "side": 1,
       "message": "nit: all arguments should have const\u0026. You are making copies everywhere here and below",
+      "range": {
+        "startLine": 196,
+        "startChar": 25,
+        "endLine": 203,
+        "endChar": 15
+      },
+      "revId": "b38ca1210e8d5a16aa8b95d9a1173a4d3b4d7adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47dd73bc_6dfb7631",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-19T07:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "879e1f02_8bc1f289",
       "range": {
         "startLine": 196,
         "startChar": 25,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77bcde45_c0e1453b",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-19T07:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f93b6f5_8274996c",
+      "range": {
+        "startLine": 315,
+        "startChar": 17,
+        "endLine": 315,
+        "endChar": 31
+      },
+      "revId": "b38ca1210e8d5a16aa8b95d9a1173a4d3b4d7adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba8959e8_c5a5d5f6",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-04-18T15:50:41Z",
       "side": 1,
       "message": "This is a utility function so should be at the bottom of the class",
+      "range": {
+        "startLine": 403,
+        "startChar": 24,
+        "endLine": 414,
+        "endChar": 5
+      },
+      "revId": "b38ca1210e8d5a16aa8b95d9a1173a4d3b4d7adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5e0853f_694a4557",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-19T07:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba8959e8_c5a5d5f6",
       "range": {
         "startLine": 403,
         "startChar": 24,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0b0812e_2bb4d1f7",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-19T07:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59e5481d_e8a73ee0",
+      "range": {
+        "startLine": 454,
+        "startChar": 21,
+        "endLine": 454,
+        "endChar": 36
+      },
+      "revId": "b38ca1210e8d5a16aa8b95d9a1173a4d3b4d7adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5804b445_0cb04dec",
@@ -221,6 +437,24 @@
       "writtenOn": "2023-04-18T15:50:41Z",
       "side": 1,
       "message": "nit: remove",
+      "revId": "b38ca1210e8d5a16aa8b95d9a1173a4d3b4d7adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f93c327_725fbfcb",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-19T07:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5804b445_0cb04dec",
       "revId": "b38ca1210e8d5a16aa8b95d9a1173a4d3b4d7adb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
