@@ -1,0 +1,406 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "723f9a7f_cee35db5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-19T21:46:24Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99afd3e4_7845d444",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-19T21:46:24Z",
+      "side": 1,
+      "message": "I wonder if it would make sense to move this into \n\n```\ncommon/event_set/interface.ts\ncommon/event_set/impl.ts\ncommon/event_set/expr.ts\ncommon/event_set/utils.ts\n```\n\nGiven that this file is at 800 lines now, it seems that it could use it.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ab1e221_d9b0f320",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-19T21:46:24Z",
+      "side": 1,
+      "message": "I would (still) recommend splitting this into \"scope: string\" and \"id: int\", so that we can have explicit (\"slice\", 42) and (\"chrome_navigation\", 1) ids.\n\nThe main reason is that we would probably need to go from a some sort of scope to a plugin / delegate responsible for rendering the details panel / extra selection / etc and then having a separate field for that would be avoid the need to parse strings and would make things much cleaner overall.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57966c8c_4df6d410",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-19T21:46:24Z",
+      "side": 1,
+      "message": "I wonder if \"KeySetSpec\" or \"EventSpec\" would be better names here?",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 18
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e36ad787_ad4e7c2d",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-19T21:46:24Z",
+      "side": 1,
+      "message": "Remove?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 0
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962e05fa_f7c0be84",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-19T21:46:24Z",
+      "side": 1,
+      "message": "Uncomment?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 41
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18f3b40e_ed6f5169",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-19T21:46:24Z",
+      "side": 1,
+      "message": "nit: missing ;.",
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "940a9862_39b975d3",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-19T21:46:24Z",
+      "side": 1,
+      "message": "Is it a part of the interfaces or the impl? Would we expect any user to actually use these (it\u0027s not obvious to me that we would)?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 44
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc963186_6170b876",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-19T21:46:24Z",
+      "side": 1,
+      "message": "Just-leaving-it-here-idea: we could parametrise Expr with \u003cKeySet\u003e and ensure that the events match at the compile time.",
+      "range": {
+        "startLine": 147,
+        "startChar": 17,
+        "endLine": 147,
+        "endChar": 21
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56460012_eca53697",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-19T21:46:24Z",
+      "side": 1,
+      "message": "Might be a good idea to briefly mention what kind of optimisations this class does.",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 2
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0378925f_99865720",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-19T21:46:24Z",
+      "side": 1,
+      "message": "I have a suspicion that we don\u0027t need to inherit everything from the EventSet, given the really only need materialise (and empty() / count() are just helpers on top of it).\n\nIt might be worth doing something like that:\n\n```\n\ntype Union \u003d {\n  type: \u0027union\u0027,\n  keys: {[id: string]: Key},\n  parents: EventSetImpl[],\n};\n\ntype Filter \u003d {\n  type: \u0027filter\u0027,\n  keys: {[id: string]: Key},\n  parent: EventSetImpl[],\n  filters: Filter[],\n};\n\ntype Concrete \u003d {\n  type: \u0027concrete\u0027,\n  keys: {[id: string]: Key},\n  events: Event[],\n}\n\ntype SQL \u003d {\n  type: \u0027sql\u0027,\n  keys: {[id: string]: Key},\n  table: string,\n  filters: Filter[],\n}\n\n\ntype EventSetImpl \u003d Union | Filter | Concrete | Filter;\n\nasync function materialise(e: EventSetImpl): Event[];\nfunction optimise(e: EventSetImpl): EventSetImpl;\n```\n\nI have a feeling that the `optimise` would be much easier to implement then in the current world.",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 0
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393b2f4b_05674efe",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-19T21:46:24Z",
+      "side": 1,
+      "message": "Same as below: could it be this.materialise({}).size()?",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 0
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d3603f2_baf05eaa",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-19T21:46:24Z",
+      "side": 1,
+      "message": "Should this just be \"this.materialise({}, limit: 1).size() \u003e 0\"?",
+      "range": {
+        "startLine": 255,
+        "startChar": 3,
+        "endLine": 263,
+        "endChar": 16
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "020d7035_e976268c",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-19T21:46:24Z",
+      "side": 1,
+      "message": "Could this be this.materialise with limit\u003d1?",
+      "range": {
+        "startLine": 302,
+        "startChar": 4,
+        "endLine": 310,
+        "endChar": 3
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4a7124_90b71bee",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-19T21:46:24Z",
+      "side": 1,
+      "message": "We should run this past Lalit as soon as we can — I know that Lalit has been thinking about the EventSet API recently and I think it\u0027s likely that he will have ideas here.",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 0
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c75c218_f71e9989",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-19T21:46:24Z",
+      "side": 1,
+      "message": "Should we support num_null and str_null here?",
+      "range": {
+        "startLine": 762,
+        "startChar": 18,
+        "endLine": 765,
+        "endChar": 18
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c46fa7_93c0ad1a",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-19T21:46:24Z",
+      "side": 1,
+      "message": "What\u0027s the plan for supporting `args`: is it going to be to add \"arg_set\": ArgSet type here?",
+      "range": {
+        "startLine": 767,
+        "startChar": 0,
+        "endLine": 767,
+        "endChar": 15
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e637bb4d_170141e1",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-19T21:46:24Z",
+      "side": 1,
+      "message": "What should we do with cases when the same column have different types: could we merging types? (e.g. num \u0026 null \u003d\u003e num_null, str \u0026 num \u003d\u003e any).",
+      "range": {
+        "startLine": 791,
+        "startChar": 10,
+        "endLine": 791,
+        "endChar": 40
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
