@@ -16,6 +16,23 @@
       "message": "Primiano,\n\nit appears that having the `WeakPtrFactory` as the last member here was actually a problem.\n\nDo you know what\u0027s the rationale behind having WeakPtrFactory as the last member (it\u0027\u0027s a common pattern in the codebase)? Do you expect any problem with weak_ptr_factory_ not being the last member anymore?",
       "revId": "2c952246c418504e3f54cbe9bce8ad96e0b13715",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de6c8ef_d9cf8321",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-19T18:45:46Z",
+      "side": 1,
+      "message": "Late +2 :D thanks for fixing it",
+      "revId": "2c952246c418504e3f54cbe9bce8ad96e0b13715",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
