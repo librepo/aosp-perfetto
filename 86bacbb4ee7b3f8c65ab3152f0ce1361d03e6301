@@ -69,6 +69,24 @@
       "parentUuid": "c5311467_c3e91e77",
       "revId": "86bacbb4ee7b3f8c65ab3152f0ce1361d03e6301",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b03f820a_fd83a498",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-04-19T13:45:44Z",
+      "side": 1,
+      "message": "So this is a bit different.\n\nChrome actually had it incorrectly (by the proto definition), which means when this Chrome only UI was developed it WAS leaf first. We\u0027ve now fixed Chrome so it emits it properly into the proto (so the rest of Trace Processor works), however it means the UI flipped as Chrome updated.\n\nHowever chrome catan has expressed preference that it be in the reverse order (leaf at the top root at the bottom) \n\nIs this CL just for the Chrome CPU stack samples (the triangles in the UI)? The ones that Android doesn\u0027t use? If so Chrome catan would prefer this and only impacts Chrome users so lets go ahead.\n\nI think the issue is without flame graphs (we just have the text stack) it doesn\u0027t make a lot of sense to look at the root repeatedly since its going to be the same between samples.",
+      "parentUuid": "b4c1378d_21a89e83",
+      "revId": "86bacbb4ee7b3f8c65ab3152f0ce1361d03e6301",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
