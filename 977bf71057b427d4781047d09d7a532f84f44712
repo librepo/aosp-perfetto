@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ed554d_d5f0a7c6",
+        "filename": "src/trace_processor/metrics/sql/android/startup/slice_functions.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-19T10:36:09Z",
+      "side": 1,
+      "message": "Please don\u0027t do this: see below.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 2
+      },
+      "revId": "977bf71057b427d4781047d09d7a532f84f44712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be3b9d2_93e79db9",
+        "filename": "src/trace_processor/metrics/sql/android/startup/slice_functions.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-19T10:36:09Z",
+      "side": 1,
+      "message": "Can we add a\n```\nLEFT JOIN slice parent ON slice.parent_id \u003d parent.id\n```\n\nAnd replace `GET_SLICE_NAME_FROM_ID` with just `parent.name`",
+      "range": {
+        "startLine": 155,
+        "startChar": 51,
+        "endLine": 156,
+        "endChar": 41
+      },
+      "revId": "977bf71057b427d4781047d09d7a532f84f44712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
