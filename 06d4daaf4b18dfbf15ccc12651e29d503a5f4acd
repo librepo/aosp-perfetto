@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54259fc4_abb405bb",
+        "filename": "ui/src/frontend/query_result_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-19T10:20:56Z",
+      "side": 1,
+      "message": "I think I\u0027d have to make the constructor async, which doesn\u0027t appear to be permitted. In addressing the other comments to make the method async + only called once, I\u0027ve attempted to handle the \"await\" by running everything asynchronously.",
+      "parentUuid": "6266a893_93bd071f",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "06d4daaf4b18dfbf15ccc12651e29d503a5f4acd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c35885d_f9759e9f",
         "filename": "ui/src/frontend/query_result_tab.ts",
         "patchSetId": 2
@@ -70,6 +94,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd7d50c8_dd01e442",
+        "filename": "ui/src/frontend/query_result_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-19T10:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e555e612_c85e1752",
+      "range": {
+        "startLine": 87,
+        "startChar": 12,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "revId": "06d4daaf4b18dfbf15ccc12651e29d503a5f4acd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa04149d_c7dd405a",
+        "filename": "ui/src/frontend/query_result_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-19T10:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c35885d_f9759e9f",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "revId": "06d4daaf4b18dfbf15ccc12651e29d503a5f4acd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00a40893_e0b7c33e",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3d6e431_6a395dc9",
+        "filename": "ui/src/frontend/query_result_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-19T10:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00a40893_e0b7c33e",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 25
+      },
+      "revId": "06d4daaf4b18dfbf15ccc12651e29d503a5f4acd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a0ad5b4_13b038b6",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-04-18T17:20:32Z",
       "side": 1,
       "message": "nit: `await this.engine.query` (to ensure that we actually wait for the query to complete).",
+      "range": {
+        "startLine": 135,
+        "startChar": 10,
+        "endLine": 135,
+        "endChar": 27
+      },
+      "revId": "06d4daaf4b18dfbf15ccc12651e29d503a5f4acd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "839d2510_f29ad911",
+        "filename": "ui/src/frontend/query_result_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-19T10:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a0ad5b4_13b038b6",
       "range": {
         "startLine": 135,
         "startChar": 10,
