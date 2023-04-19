@@ -16,6 +16,23 @@
       "message": "+Stephen has explained in the past that this is inconsistent between Android and Chrome so not sure if this is the right thing to do.",
       "revId": "86bacbb4ee7b3f8c65ab3152f0ce1361d03e6301",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c724f5_7d4a48db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-19T13:32:44Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong opinion either way.",
+      "revId": "86bacbb4ee7b3f8c65ab3152f0ce1361d03e6301",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
