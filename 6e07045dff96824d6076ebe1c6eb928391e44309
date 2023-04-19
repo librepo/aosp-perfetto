@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e224bc_2e4ec460",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-19T11:03:45Z",
+      "side": 1,
+      "message": "This will always be true. You should move this dcheck inside size instead.",
+      "range": {
+        "startLine": 30,
+        "startChar": 44,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "6e07045dff96824d6076ebe1c6eb928391e44309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c8e8864_4b378093",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-19T11:03:45Z",
+      "side": 1,
+      "message": "start \u003e\u003d end",
+      "range": {
+        "startLine": 189,
+        "startChar": 6,
+        "endLine": 189,
+        "endChar": 17
+      },
+      "revId": "6e07045dff96824d6076ebe1c6eb928391e44309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9082241f_fe15397d",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-19T11:03:45Z",
+      "side": 1,
+      "message": "Why not use BitVector::Range?",
+      "range": {
+        "startLine": 191,
+        "startChar": 3,
+        "endLine": 203,
+        "endChar": 1
+      },
+      "revId": "6e07045dff96824d6076ebe1c6eb928391e44309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c04824bd_3f8aecb0",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-19T11:03:45Z",
+      "side": 1,
+      "message": "You can use std::iota for this.",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 35
+      },
+      "revId": "6e07045dff96824d6076ebe1c6eb928391e44309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16408d3e_f6855e53",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-19T11:03:45Z",
+      "side": 1,
+      "message": "Please return Variant and assign to *data instead.",
+      "range": {
+        "startLine": 273,
+        "startChar": 2,
+        "endLine": 273,
+        "endChar": 7
+      },
+      "revId": "6e07045dff96824d6076ebe1c6eb928391e44309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2132fe7_6f28f648",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-19T11:03:45Z",
+      "side": 1,
+      "message": "Please mention that ordinal_ is not used for BitVector",
+      "range": {
+        "startLine": 146,
+        "startChar": 14,
+        "endLine": 147,
+        "endChar": 26
+      },
+      "revId": "6e07045dff96824d6076ebe1c6eb928391e44309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d278277_ca1bd0e8",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-19T11:03:45Z",
+      "side": 1,
+      "message": "r.size",
+      "range": {
+        "startLine": 198,
+        "startChar": 47,
+        "endLine": 198,
+        "endChar": 63
+      },
+      "revId": "6e07045dff96824d6076ebe1c6eb928391e44309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c74f20c_4f5c5af6",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-19T11:03:45Z",
+      "side": 1,
+      "message": "I feel *very* uncomfortable about the performance of this. Realistically, the std::move should be optimized away but that seems very scary to rely on. Can we avoid assigning to `*this` if we don\u0027t need to.",
+      "range": {
+        "startLine": 272,
+        "startChar": 34,
+        "endLine": 273,
+        "endChar": 52
+      },
+      "revId": "6e07045dff96824d6076ebe1c6eb928391e44309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "486d4c57_fbb5c567",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-19T11:03:45Z",
+      "side": 1,
+      "message": "Just inline |data|",
+      "range": {
+        "startLine": 358,
+        "startChar": 28,
+        "endLine": 376,
+        "endChar": 28
+      },
+      "revId": "6e07045dff96824d6076ebe1c6eb928391e44309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
