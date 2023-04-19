@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3cea95f_15a5dc2f",
+        "filename": "ui/src/frontend/query_result_tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-19T14:13:40Z",
+      "side": 1,
+      "message": "Let\u0027s just move it into a separate function (e.g. runQueryIfNeeded) and use await inside of it.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "aaca4f797238d683822db1b2fdc0f442b87a6414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
