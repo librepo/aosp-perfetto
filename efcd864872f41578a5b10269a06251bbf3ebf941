@@ -46,6 +46,30 @@
       },
       "revId": "efcd864872f41578a5b10269a06251bbf3ebf941",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc565f88_ff1c5386",
+        "filename": "ui/src/frontend/query_result_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-04-19T10:55:38Z",
+      "side": 1,
+      "message": "It is visually jarring and annoying UX to me, what is the issue with showing it and exposing the error if someone clicks it?\n\nSee: https://ux.stackexchange.com/questions/107513/what-is-better-for-ux-hiding-or-disabling-irrelevant-buttons\n\nhttps://www.smashingmagazine.com/2021/08/frustrating-design-patterns-disabled-buttons/\n\nWe could maybe show the text but grey\u0027d out that would be less jarring.",
+      "parentUuid": "52419eb1_4f40fcc9",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 146,
+        "endChar": 5
+      },
+      "revId": "efcd864872f41578a5b10269a06251bbf3ebf941",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
