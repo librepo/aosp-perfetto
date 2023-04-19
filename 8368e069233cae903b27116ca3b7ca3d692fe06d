@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6adbd81c_ab5f11d2",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-04-19T13:42:09Z",
+      "side": 1,
+      "message": "Optional:\n// UnwindingWorker\u0027s destructor might attempt to post producer tasks, so this needs to outlive weak_factory_.\n\nI think that explains the situation a bit more directly than \"reference weak_factory_\". But am ok with either.",
+      "range": {
+        "startLine": 330,
+        "startChar": 2,
+        "endLine": 330,
+        "endChar": 66
+      },
+      "revId": "8368e069233cae903b27116ca3b7ca3d692fe06d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
