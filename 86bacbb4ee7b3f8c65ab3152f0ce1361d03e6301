@@ -87,6 +87,24 @@
       "parentUuid": "b4c1378d_21a89e83",
       "revId": "86bacbb4ee7b3f8c65ab3152f0ce1361d03e6301",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e0ce60_459a8dcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-04-19T13:47:14Z",
+      "side": 1,
+      "message": "Yes, this CL only affects Chrome\u0027s CPU stack samples (the triangles in the UI).\n\n(resolving)",
+      "parentUuid": "b03f820a_fd83a498",
+      "revId": "86bacbb4ee7b3f8c65ab3152f0ce1361d03e6301",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
