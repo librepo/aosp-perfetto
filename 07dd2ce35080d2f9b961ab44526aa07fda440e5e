@@ -540,6 +540,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f31767_1c213bdf",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-19T22:03:31Z",
+      "side": 1,
+      "message": "Added comments for other tables as well.",
+      "parentUuid": "07c84385_70791374",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "07dd2ce35080d2f9b961ab44526aa07fda440e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d2b5688_3b5274d9",

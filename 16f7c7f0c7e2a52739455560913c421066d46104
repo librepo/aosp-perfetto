@@ -94,6 +94,30 @@
       },
       "revId": "16f7c7f0c7e2a52739455560913c421066d46104",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66a484ae_023ce5e2",
+        "filename": "src/trace_processor/stdlib/webview/webview_jank_approximation.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-19T22:03:31Z",
+      "side": 1,
+      "message": "Thank you both for the feedback! Moved the metric back to metrics/sql. I had to re-add `DROP TABLE/VIEW IF EXISTS` so that the presubmit check passes:\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/tools/check_sql_metrics.py;drc\u003dfee6a08989311f925cc437ff1a26d9b6f376a108;l\u003d48",
+      "parentUuid": "f33815af_1cc1bc9e",
+      "range": {
+        "startLine": 20,
+        "startChar": 12,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "16f7c7f0c7e2a52739455560913c421066d46104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
