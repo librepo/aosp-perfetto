@@ -60,6 +60,7 @@ export class QueryResultTab extends BottomTab<QueryResultTabConfig> {
 
   queryResponse?: QueryResponse;
   sqlViewName?: string;
+  // uuid?: string;
 
   static create(args: NewBottomTabArgs): QueryResultTab {
     return new QueryResultTab(args);
@@ -68,42 +69,35 @@ export class QueryResultTab extends BottomTab<QueryResultTabConfig> {
   constructor(args: NewBottomTabArgs) {
     super(args);
 
-    if (this.config.prefetchedResponse !== undefined) {
-      this.queryResponse = this.config.prefetchedResponse;
-    } else {
-      runQuery(this.config.query, this.engine)
-          .then(async (result: QueryResponse) => {
-            this.queryResponse = result;
-            globals.rafScheduler.scheduleFullRedraw();
+    let uuid = '';
+    (async () => {
+      if (this.config.prefetchedResponse !== undefined) {
+        this.queryResponse = this.config.prefetchedResponse;
+        uuid = args.uuid;
+      } else {
+        await runQuery(this.config.query, this.engine)
+            .then(async (result: QueryResponse) => {
+              this.queryResponse = result;
+              globals.rafScheduler.scheduleFullRedraw();
 
-            if (result.error !== undefined) {
-              return;
-            }
-
-            const uuid = uuidv4();
-            const viewId = uuidToViewName(uuid);
-            // Assuming that it was a SELECT query, try creating a view to allow
-            // us to reuse it for further queries.
-            // TODO(altimin): This should get the actual query that was used to
-            // generate the results from the SQL query iterator.
-            try {
-              const createViewResult = await this.engine.query(
-                  `create view ${viewId} as ${this.config.query}`);
-              if (createViewResult.error()) {
-                // If it failed, do nothing.
+              if (result.error !== undefined) {
                 return;
               }
-            } catch (e) {
-              if (e instanceof QueryError) {
-                // If it failed, do nothing.
-                return;
-              }
-              throw e;
-            }
-            this.sqlViewName = viewId;
+
+              uuid = uuidv4();
+            });
+      }
+    })().then(async () => {
+      if (uuid !== '') {
+        this.createViewForDebugTrack(uuid).then(async (sqlView: string) => {
+          this.sqlViewName = sqlView;
+          // Redraw if this isn't the prefetched response
+          if (this.config.prefetchedResponse === undefined) {
             globals.rafScheduler.scheduleFullRedraw();
-          });
-    }
+          }
+        });
+      }
+    });
   }
 
   getTitle(): string {
@@ -139,6 +133,29 @@ export class QueryResultTab extends BottomTab<QueryResultTabConfig> {
   }
 
   renderTabCanvas() {}
+
+  async createViewForDebugTrack(uuid: string): Promise<string> {
+    const viewId = uuidToViewName(uuid);
+    // Assuming that the query results come from a SELECT query, try creating a
+    // view to allow us to reuse it for further queries.
+    // TODO(altimin): This should get the actual query that was used to
+    // generate the results from the SQL query iterator.
+    try {
+      const createViewResult = await this.engine.query(
+          `create view ${viewId} as ${this.config.query}`);
+      if (createViewResult.error()) {
+        // If it failed, do nothing.
+        return '';
+      }
+    } catch (e) {
+      if (e instanceof QueryError) {
+        // If it failed, do nothing.
+        return '';
+      }
+      throw e;
+    }
+    return viewId;
+  }
 }
 
 bottomTabRegistry.register(QueryResultTab);
