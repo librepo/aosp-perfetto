@@ -16,6 +16,241 @@
       "message": "PTAL thanks!",
       "revId": "337d4d448ee6563868bc922feea372b14b304e4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "780153f0_1eb51b9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-19T19:11:45Z",
+      "side": 1,
+      "message": "Some comments but i really like how this is coming along together",
+      "revId": "337d4d448ee6563868bc922feea372b14b304e4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df2bdc8e_9d15693d",
+        "filename": "include/perfetto/ext/trace_processor/cloud/BUILD.gn",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-19T19:11:45Z",
+      "side": 1,
+      "message": "a comment on the top-level folder structure.\nAre we repeating the same mistake of traced/{probes, service} here?\nShouldn\u0027t CTP live in a sibling of trace_processor rather than inside?\n\nI don\u0027t know enough of it, depends on how the code is actually layered. happy to discuss in person if you want.",
+      "revId": "337d4d448ee6563868bc922feea372b14b304e4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f2873ac_af381d57",
+        "filename": "include/perfetto/ext/trace_processor/cloud/environment.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-19T19:11:45Z",
+      "side": 1,
+      "message": "nit: 2023",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "337d4d448ee6563868bc922feea372b14b304e4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee42a9d8_a8d3afea",
+        "filename": "include/perfetto/ext/trace_processor/cloud/environment.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-19T19:11:45Z",
+      "side": 1,
+      "message": "maybe i\u0027m too paranoid but I\u0027d probably call this CTPEnvironment or similar.\nI can imagine interesting bugs happening by mixing this header in some source that declares a global Environment class/struct/variable. that name is not that uncommon 😊",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 17
+      },
+      "revId": "337d4d448ee6563868bc922feea372b14b304e4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b15bd39_c70e75c7",
+        "filename": "include/perfetto/ext/trace_processor/cloud/manager.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-19T19:11:45Z",
+      "side": 1,
+      "message": "maybe it\u0027s too late for this but would be nice if \"manager\" had a more specific name.  (orchestrator? frontend?)",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 13
+      },
+      "revId": "337d4d448ee6563868bc922feea372b14b304e4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54b746e_afc9daf2",
+        "filename": "include/perfetto/ext/trace_processor/cloud/manager.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-19T19:11:45Z",
+      "side": 1,
+      "message": "missing comment or stray // ?",
+      "revId": "337d4d448ee6563868bc922feea372b14b304e4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73035c9f_c9d33e5d",
+        "filename": "include/perfetto/ext/trace_processor/cloud/manager.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-19T19:11:45Z",
+      "side": 1,
+      "message": "this can be called only after TracePoolCreate right? (Fine maybe add a small comment)",
+      "range": {
+        "startLine": 71,
+        "startChar": 63,
+        "endLine": 71,
+        "endChar": 77
+      },
+      "revId": "337d4d448ee6563868bc922feea372b14b304e4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71246d06_40d7bdd1",
+        "filename": "protos/perfetto/trace_processor/cloud_trace_processor.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-19T19:11:45Z",
+      "side": 1,
+      "message": "more naming nitpicking. honestly the \"named\" vs \"ephemeral\" naming doesn\u0027t seem to help guessing what they are about. I would have never guessed this is the semantic.\nWhy are they not \"shared\" vs \"dedicated\" (and just so happens that shared pools must have a name?)",
+      "range": {
+        "startLine": 38,
+        "startChar": 19,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "337d4d448ee6563868bc922feea372b14b304e4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28616fee_3891493c",
+        "filename": "protos/perfetto/trace_processor/cloud_trace_processor.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-19T19:11:45Z",
+      "side": 1,
+      "message": "why the id reflects the type of the pool?\n(If you really need in the code, just make the string be like \"ephemeral:1234\" etc?)\nThis seems to tie too much the id (which might be conveniennt to be just a string to carry around) wiht the different types of pools (that might change in the future)",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 25
+      },
+      "revId": "337d4d448ee6563868bc922feea372b14b304e4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e510e8_8a20e3bf",
+        "filename": "protos/perfetto/trace_processor/cloud_trace_processor.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-19T19:11:45Z",
+      "side": 1,
+      "message": "as per the comment above, maybe there should be another enum which is SHARED/DEDICATED rather than named/ephemeral as strings",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 3
+      },
+      "revId": "337d4d448ee6563868bc922feea372b14b304e4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a8a3af4_c5499254",
+        "filename": "protos/perfetto/trace_processor/cloud_trace_processor.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-19T19:11:45Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027m okay with the semantic but maybe this should just be a set of traces and the manager should do the diff internally (but I\u0027m happy with this if there is some practical reason why this API is better, mostly curious)",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 39
+      },
+      "revId": "337d4d448ee6563868bc922feea372b14b304e4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
