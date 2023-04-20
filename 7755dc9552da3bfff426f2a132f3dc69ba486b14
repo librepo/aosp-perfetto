@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "7755dc9552da3bfff426f2a132f3dc69ba486b14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d66cced_def77e5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-20T13:29:47Z",
+      "side": 1,
+      "message": "Thanks!\n\nThere are other uses of DynamicString in this file. Do you think we should protect those as well (I\u0027m not sure)?",
+      "revId": "7755dc9552da3bfff426f2a132f3dc69ba486b14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
