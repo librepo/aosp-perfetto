@@ -90,11 +90,12 @@ int Main(int argc, char** argv) {
   std::string filter_oct_out;
   std::string proto_path;
   std::string root_message_arg;
+  std::set<std::string> bypass_fields;
   bool dedupe = false;
 
   for (;;) {
     int option =
-        getopt_long(argc, argv, "hvdI:s:r:i:o:f:F:T:", long_options, nullptr);
+        getopt_long(argc, argv, "hvdI:s:r:i:o:f:F:T:b:", long_options, nullptr);
 
     if (option == -1)
       break;  // EOF.
@@ -149,6 +150,11 @@ int Main(int argc, char** argv) {
       continue;
     }
 
+    if (option == 'b') {
+      bypass_fields.insert(optarg);
+      continue;
+    }
+
     if (option == 'h') {
       fprintf(stdout, kUsage);
       exit(0);
@@ -175,8 +181,8 @@ int Main(int argc, char** argv) {
   protozero::FilterUtil filter;
   if (!schema_in.empty()) {
     PERFETTO_LOG("Loading proto schema from %s", schema_in.c_str());
-    if (!filter.LoadMessageDefinition(schema_in, root_message_arg,
-                                      proto_path)) {
+    if (!filter.LoadMessageDefinition(schema_in, root_message_arg, proto_path,
+                                      bypass_fields)) {
       PERFETTO_ELOG("Failed to parse proto schema from %s", schema_in.c_str());
       return 1;
     }
