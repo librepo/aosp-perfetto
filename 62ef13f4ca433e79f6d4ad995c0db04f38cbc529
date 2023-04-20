@@ -16,6 +16,23 @@
       "message": "Thank you Anna! Edgar, would you like to take another look?",
       "revId": "62ef13f4ca433e79f6d4ad995c0db04f38cbc529",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38da33a8_6536dcd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-04-20T18:38:40Z",
+      "side": 1,
+      "message": "Thanks everyone!",
+      "revId": "62ef13f4ca433e79f6d4ad995c0db04f38cbc529",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
