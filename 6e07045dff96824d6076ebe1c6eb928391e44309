@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f962948_27185546",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-20T09:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61e224bc_2e4ec460",
+      "range": {
+        "startLine": 30,
+        "startChar": 44,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "6e07045dff96824d6076ebe1c6eb928391e44309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c8e8864_4b378093",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda06c16_ce6caed4",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-20T09:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c8e8864_4b378093",
+      "range": {
+        "startLine": 189,
+        "startChar": 6,
+        "endLine": 189,
+        "endChar": 17
+      },
+      "revId": "6e07045dff96824d6076ebe1c6eb928391e44309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9082241f_fe15397d",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-04-19T11:03:45Z",
       "side": 1,
       "message": "Why not use BitVector::Range?",
+      "range": {
+        "startLine": 191,
+        "startChar": 3,
+        "endLine": 203,
+        "endChar": 1
+      },
+      "revId": "6e07045dff96824d6076ebe1c6eb928391e44309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ce2813c_6c6eff68",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-20T09:55:49Z",
+      "side": 1,
+      "message": "Iterator is more efficient then checking for each index if it is set.",
+      "parentUuid": "9082241f_fe15397d",
       "range": {
         "startLine": 191,
         "startChar": 3,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f39869a6_f99a834b",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-20T09:55:49Z",
+      "side": 1,
+      "message": "I don\u0027t see how",
+      "parentUuid": "c04824bd_3f8aecb0",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 35
+      },
+      "revId": "6e07045dff96824d6076ebe1c6eb928391e44309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16408d3e_f6855e53",
         "filename": "src/trace_processor/containers/row_map.cc",
         "patchSetId": 6
@@ -106,6 +202,30 @@
       "writtenOn": "2023-04-19T11:03:45Z",
       "side": 1,
       "message": "Please return Variant and assign to *data instead.",
+      "range": {
+        "startLine": 273,
+        "startChar": 2,
+        "endLine": 273,
+        "endChar": 7
+      },
+      "revId": "6e07045dff96824d6076ebe1c6eb928391e44309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cef2aae_4f158c7a",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-20T09:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16408d3e_f6855e53",
       "range": {
         "startLine": 273,
         "startChar": 2,
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f2a86a1_50fe57bc",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-20T09:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2132fe7_6f28f648",
+      "range": {
+        "startLine": 146,
+        "startChar": 14,
+        "endLine": 147,
+        "endChar": 26
+      },
+      "revId": "6e07045dff96824d6076ebe1c6eb928391e44309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d278277_ca1bd0e8",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-04-19T11:03:45Z",
       "side": 1,
       "message": "r.size",
+      "range": {
+        "startLine": 198,
+        "startChar": 47,
+        "endLine": 198,
+        "endChar": 63
+      },
+      "revId": "6e07045dff96824d6076ebe1c6eb928391e44309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ccad5b0_be0efdba",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-20T09:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d278277_ca1bd0e8",
       "range": {
         "startLine": 198,
         "startChar": 47,
@@ -185,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff5cb86_8ceb0004",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-20T09:55:49Z",
+      "side": 1,
+      "message": "Is assigning Variant, is it good?",
+      "parentUuid": "0c74f20c_4f5c5af6",
+      "range": {
+        "startLine": 272,
+        "startChar": 34,
+        "endLine": 273,
+        "endChar": 52
+      },
+      "revId": "6e07045dff96824d6076ebe1c6eb928391e44309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "486d4c57_fbb5c567",
@@ -198,6 +390,30 @@
       "writtenOn": "2023-04-19T11:03:45Z",
       "side": 1,
       "message": "Just inline |data|",
+      "range": {
+        "startLine": 358,
+        "startChar": 28,
+        "endLine": 376,
+        "endChar": 28
+      },
+      "revId": "6e07045dff96824d6076ebe1c6eb928391e44309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c10d6120_49a80b91",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-20T09:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "486d4c57_fbb5c567",
       "range": {
         "startLine": 358,
         "startChar": 28,
