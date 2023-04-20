@@ -119,6 +119,7 @@ export type NewEngineMode = 'USE_HTTP_RPC_IF_AVAILABLE'|'FORCE_BUILTIN_WASM';
 // (for non-thread tracks) or a tid and secondary sort key (mapping of tid to
 // primary sort key is done independently).
 export enum PrimaryTrackSortKey {
+  SCROLL_JANK_TRACK,
   DEBUG_SLICE_TRACK,
   NULL_TRACK,
   PROCESS_SCHEDULING_TRACK,
@@ -307,12 +308,19 @@ export interface SliceSelection {
   id: number;
 }
 
-export interface DebugSliceSelection {
-  kind: 'DEBUG_SLICE';
+export interface CustomDurationSelection {
   id: number;
   sqlTableName: string;
   startS: number;
   durationS: number;
+}
+
+export interface DebugSliceSelection extends CustomDurationSelection {
+  kind: 'DEBUG_SLICE';
+}
+
+export interface TopLevelScrollSelection extends CustomDurationSelection {
+  kind: 'TOP_LEVEL_SCROLL';
 }
 
 export interface CounterSelection {
@@ -377,8 +385,8 @@ export interface LogSelection {
 export type Selection =
     (NoteSelection|SliceSelection|CounterSelection|HeapProfileSelection|
      CpuProfileSampleSelection|ChromeSliceSelection|ThreadStateSelection|
-     AreaSelection|PerfSamplesSelection|LogSelection|DebugSliceSelection)&
-    {trackId?: string};
+     AreaSelection|PerfSamplesSelection|LogSelection|DebugSliceSelection|
+     TopLevelScrollSelection)&{trackId?: string};
 export type SelectionKind = Selection['kind'];  // 'THREAD_STATE' | 'SLICE' ...
 
 export interface Pagination {

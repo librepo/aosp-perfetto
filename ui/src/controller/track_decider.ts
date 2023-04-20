@@ -61,6 +61,8 @@ import {
   PROCESS_SCHEDULING_TRACK_KIND,
 } from '../tracks/process_scheduling';
 import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary';
+import {addLatenciesTrack} from '../tracks/scroll_jank/event_latency_track';
+import {addTopLevelScrollTrack} from '../tracks/scroll_jank/scroll_track';
 import {THREAD_STATE_TRACK_KIND} from '../tracks/thread_state';
 
 const TRACKS_V2_FLAG = featureFlags.register({
@@ -204,6 +206,20 @@ class TrackDecider {
           cpu,
         },
       });
+    }
+  }
+
+  async addScrollJankTracks(engine: Engine): Promise<void> {
+    const result = addTopLevelScrollTrack(engine);
+    if (result !== null) {
+      const {tracksToAdd} = await result;
+      this.tracksToAdd.push(...tracksToAdd);
+    }
+
+    const result2 = addLatenciesTrack(engine);
+    if (result2 !== null) {
+      const {tracksToAdd} = await result2;
+      this.tracksToAdd.push(...tracksToAdd);
     }
   }
 
@@ -1790,6 +1806,7 @@ class TrackDecider {
         this.engine.getProxy('TrackDecider::addProcessCounterTracks'));
     await this.addProcessAsyncSliceTracks(
         this.engine.getProxy('TrackDecider::addProcessAsyncSliceTrack'));
+    await this.addScrollJankTracks(this.engine);
     await this.addActualFramesTracks(
         this.engine.getProxy('TrackDecider::addActualFramesTracks'));
     await this.addExpectedFramesTracks(
