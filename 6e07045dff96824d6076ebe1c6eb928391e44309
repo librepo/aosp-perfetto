@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a64c1074_bd44bc95",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-20T11:43:44Z",
+      "side": 1,
+      "message": "My bad. However, you *can* make a copy then remove_if which will likely be more efficient than a push_back loop.",
+      "parentUuid": "f39869a6_f99a834b",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 35
+      },
+      "revId": "6e07045dff96824d6076ebe1c6eb928391e44309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16408d3e_f6855e53",
         "filename": "src/trace_processor/containers/row_map.cc",
         "patchSetId": 6
