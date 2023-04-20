@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c69673_bceff1d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-20T15:22:38Z",
+      "side": 1,
+      "message": "Clever!\n\nMaybe we should add another overload for non const `char *`, if the chromium macros protected that as well?\n\nhttps://godbolt.org/z/f17378T1M",
+      "revId": "a02e6dda34bc790fd53155591df3dfcbcd6b60f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
