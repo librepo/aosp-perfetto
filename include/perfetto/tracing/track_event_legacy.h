@@ -903,7 +903,9 @@ ConvertThreadId(const PerfettoLegacyCurrentThreadId&);
 // involvement from the embedder. APIs such as TRACE_EVENT_API_ADD_TRACE_EVENT
 // are still up to the embedder to define.
 
-#define TRACE_STR_COPY(str) (::perfetto::DynamicString{str})
+#define TRACE_STR_COPY(str)                   \
+  (bool(str) ? ::perfetto::DynamicString{str} \
+             : ::perfetto::DynamicString{"NULL"})
 
 #define TRACE_ID_WITH_SCOPE(scope, ...) \
   ::perfetto::internal::LegacyTraceId::WithScope(scope, ##__VA_ARGS__)
