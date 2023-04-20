@@ -16,6 +16,29 @@
       "message": "Clever!\n\nMaybe we should add another overload for non const `char *`, if the chromium macros protected that as well?\n\nhttps://godbolt.org/z/f17378T1M",
       "revId": "a02e6dda34bc790fd53155591df3dfcbcd6b60f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59a065a7_51e1b99e",
+        "filename": "include/perfetto/tracing/internal/track_event_legacy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-20T15:28:24Z",
+      "side": 1,
+      "message": "Also, based on the CI error, we might need `std::forward\u003cT\u003e(value)`?",
+      "range": {
+        "startLine": 444,
+        "startChar": 2,
+        "endLine": 444,
+        "endChar": 14
+      },
+      "revId": "a02e6dda34bc790fd53155591df3dfcbcd6b60f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
