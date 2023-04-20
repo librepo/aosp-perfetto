@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e6903cd_18ed3906",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-20T12:52:25Z",
+      "side": 1,
+      "message": "I inlined it, I hope there are no performance issues now.",
+      "parentUuid": "b73bdb3e_6f33d0a5",
+      "range": {
+        "startLine": 275,
+        "startChar": 34,
+        "endLine": 277,
+        "endChar": 0
+      },
+      "revId": "7ee3876e31ad44498172cf29afd2c1a03919a9a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "caaaf3ce_d72298a1",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d2bb0a_b520f3de",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-20T12:52:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caaaf3ce_d72298a1",
+      "range": {
+        "startLine": 362,
+        "startChar": 47,
+        "endLine": 364,
+        "endChar": 49
+      },
+      "revId": "7ee3876e31ad44498172cf29afd2c1a03919a9a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d797de45_9abef20a",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-04-20T11:43:44Z",
       "side": 1,
       "message": "Here and below: just inline the RowMaps?",
+      "range": {
+        "startLine": 548,
+        "startChar": 0,
+        "endLine": 549,
+        "endChar": 25
+      },
+      "revId": "7ee3876e31ad44498172cf29afd2c1a03919a9a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeecfd9f_1cbcc122",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-20T12:52:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d797de45_9abef20a",
       "range": {
         "startLine": 548,
         "startChar": 0,
