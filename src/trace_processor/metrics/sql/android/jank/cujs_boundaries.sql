@@ -22,8 +22,8 @@ SELECT
   cuj.cuj_id,
   cuj.upid, -- also store upid to simplify further queries
   cuj.layer_id,  -- also store layer_id to simplify further queries
-  MIN(vsync) AS vsync_min,
-  MAX(vsync) AS vsync_max
+  CASE WHEN cuj.begin_vsync IS NOT NULL THEN cuj.begin_vsync ELSE MIN(vsync) END AS vsync_min,
+  CASE WHEN cuj.end_vsync IS NOT NULL THEN cuj.end_vsync ELSE MAX(vsync) END  AS vsync_max
 FROM android_jank_cuj cuj
 JOIN android_jank_cuj_do_frame_slice USING (cuj_id)
 GROUP BY cuj.cuj_id, cuj.upid, cuj.layer_id;
