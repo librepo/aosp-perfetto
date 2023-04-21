@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "289c7fc9708b6ee8fbe732ce01f4140fcf7ada4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53b932fc_5b21880e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-04-21T17:02:15Z",
+      "side": 1,
+      "message": "Not too familiar with the TP codebase, but to_ftrace() still works for me!",
+      "revId": "289c7fc9708b6ee8fbe732ce01f4140fcf7ada4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
