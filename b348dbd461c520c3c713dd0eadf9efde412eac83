@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aafc9219_f55eadc2",
+        "filename": "src/trace_processor/metrics/sql/android/jank/cujs.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2023-04-21T13:11:34Z",
+      "side": 1,
+      "message": "should we update the glob pattern for begin / end?",
+      "range": {
+        "startLine": 53,
+        "startChar": 48,
+        "endLine": 53,
+        "endChar": 49
+      },
+      "revId": "b348dbd461c520c3c713dd0eadf9efde412eac83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc16548_6345b101",
+        "filename": "src/trace_processor/metrics/sql/android/jank/cujs_boundaries.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2023-04-21T13:11:34Z",
+      "side": 1,
+      "message": "Please update the docs",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "b348dbd461c520c3c713dd0eadf9efde412eac83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf50262_061822a3",
+        "filename": "src/trace_processor/metrics/sql/android/jank/cujs_boundaries.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2023-04-21T13:11:34Z",
+      "side": 1,
+      "message": "you can use IFNULL here",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 12
+      },
+      "revId": "b348dbd461c520c3c713dd0eadf9efde412eac83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
