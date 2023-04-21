@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89d6324a_7f75d75b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-21T15:58:20Z",
+      "side": 1,
+      "message": "Just a few nits.",
+      "revId": "ff850b8b95c3026c3829825ce20703787909013d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa1ceaa_437a6fe5",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-21T15:58:20Z",
+      "side": 1,
+      "message": "nit: just OutputIndex",
+      "range": {
+        "startLine": 61,
+        "startChar": 53,
+        "endLine": 61,
+        "endChar": 64
+      },
+      "revId": "ff850b8b95c3026c3829825ce20703787909013d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae8c403_4ab1b3ee",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-21T15:58:20Z",
+      "side": 1,
+      "message": "Can we switch this to the algorithm we discussed?",
+      "range": {
+        "startLine": 181,
+        "startChar": 61,
+        "endLine": 197,
+        "endChar": 27
+      },
+      "revId": "ff850b8b95c3026c3829825ce20703787909013d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5c0b38a_70a06a57",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-21T15:58:20Z",
+      "side": 1,
+      "message": "Here and below: please add * to all the auto returned by get_if to make it clear it\u0027s a pointer.",
+      "range": {
+        "startLine": 121,
+        "startChar": 10,
+        "endLine": 121,
+        "endChar": 14
+      },
+      "revId": "ff850b8b95c3026c3829825ce20703787909013d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f984cd98_dc9d3230",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-21T15:58:20Z",
+      "side": 1,
+      "message": "nit: vec[ordinal_]",
+      "range": {
+        "startLine": 142,
+        "startChar": 8,
+        "endLine": 142,
+        "endChar": 33
+      },
+      "revId": "ff850b8b95c3026c3829825ce20703787909013d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c17df8_bccdeafe",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-21T15:58:20Z",
+      "side": 1,
+      "message": "Here and below: just make this into a function so that we don\u0027t need to change this if we ever change the message",
+      "range": {
+        "startLine": 225,
+        "startChar": 5,
+        "endLine": 226,
+        "endChar": 53
+      },
+      "revId": "ff850b8b95c3026c3829825ce20703787909013d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
