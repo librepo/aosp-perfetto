@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15b9eaf_0b72d38b",
+        "filename": "src/protozero/filtering/message_filter_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-21T15:36:38Z",
+      "side": 1,
+      "message": "Can we add another TraceConfig field with a different id and verify it is *not* passed through to harden this test a bit more?",
+      "range": {
+        "startLine": 137,
+        "startChar": 33,
+        "endLine": 138,
+        "endChar": 30
+      },
+      "revId": "561d54f9fdfb430a8ed8ee8fef6e138108095a60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a9c74a_7099ee42",
+        "filename": "src/tools/proto_filter/proto_filter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-21T15:36:38Z",
+      "side": 1,
+      "message": "I think we need to add an option here right?",
+      "range": {
+        "startLine": 81,
+        "startChar": 48,
+        "endLine": 82,
+        "endChar": 52
+      },
+      "revId": "561d54f9fdfb430a8ed8ee8fef6e138108095a60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
