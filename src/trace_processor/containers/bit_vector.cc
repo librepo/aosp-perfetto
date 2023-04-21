@@ -105,13 +105,13 @@ void BitVector::UpdateSetBits(const BitVector& update) {
 
   // Get the start and end ptrs for the current bitvector.
   // Safe because of the static_assert above.
-  auto* ptr = reinterpret_cast<uint64_t*>(words_.data());
-  const uint64_t* ptr_end = ptr + WordCeil(size());
+  auto* ptr = words_.data();
+  const uint64_t* ptr_end = ptr + words_.size();
 
   // Get the start and end ptrs for the current bitvector.
   // Safe because of the static_assert above.
-  auto* update_ptr = reinterpret_cast<const uint64_t*>(update.words_.data());
-  const uint64_t* update_ptr_end = update_ptr + WordCeil(update.size());
+  auto* update_ptr = update.words_.data();
+  const uint64_t* update_ptr_end = update_ptr + update.words_.size();
 
   // |update_unused_bits| contains |unused_bits_count| bits at the bottom
   // which indicates the how the next |unused_bits_count| set bits in |this|
