@@ -101,7 +101,7 @@ class ChromeGeneral(DiffTestModule):
         trace=DataPath(
             'chrome_page_load_all_categories_not_extended.pftrace.gz'),
         query="""
-SELECT RUN_METRIC('chrome/chrome_tasks.sql');
+SELECT IMPORT('chrome.chrome_tasks');
 
 SELECT full_name, task_type, count() AS count
 FROM chrome_tasks
@@ -116,11 +116,7 @@ LIMIT 50;
     return DiffTestBlueprint(
         trace=DataPath('top_level_java_choreographer_slices'),
         query="""
-SELECT RUN_METRIC(
-  'chrome/chrome_tasks_template.sql',
-  'slice_table_name', 'slice',
-  'function_prefix', ''
-);
+SELECT IMPORT('chrome.chrome_tasks');
 
 SELECT
   full_name,

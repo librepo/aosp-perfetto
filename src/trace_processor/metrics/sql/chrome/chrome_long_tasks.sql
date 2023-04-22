@@ -18,11 +18,7 @@
 --          notice.
 
 SELECT RUN_METRIC('chrome/jank_utilities.sql');
-SELECT RUN_METRIC(
-  'chrome/chrome_tasks_template.sql',
-  'slice_table_name', 'slice',
-  'function_prefix', ''
-);
+SELECT IMPORT('chrome.chrome_tasks');
 
 SELECT CREATE_FUNCTION(
   'IS_LONG_CHOREOGRAPHER_TASK(dur LONG)',
