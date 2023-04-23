@@ -20,6 +20,8 @@
 #include "src/base/test/test_task_runner.h"
 #include "test/gtest_and_gmock.h"
 
+#include "protos/perfetto/config/android/android_track_event_sysprop_guard_config.gen.h"
+
 namespace perfetto {
 namespace {
 
@@ -27,6 +29,18 @@ constexpr char kHeapprofdDataSourceName[] = "android.heapprofd";
 constexpr char kTracedPerfDataSourceName[] = "linux.perf";
 constexpr char kLazyHeapprofdPropertyName[] = "traced.lazy.heapprofd";
 constexpr char kLazyTracedPerfPropertyName[] = "traced.lazy.traced_perf";
+
+constexpr char kAndroidTrackEventSyspropGuardDataSourceName[] =
+    "android.track_event_sysprop_guard";
+constexpr char kHwuiSkiaBroadTracingPropertyName[] =
+    "persist.debug.hwui.skia_tracing_enabled";
+constexpr char kHwuiSkiaUsePerfettoPropertyName[] =
+    "persist.debug.hwui.skia_use_perfetto_track_events";
+constexpr char kHwuiSkiaPropertyPackageSeperator[] = "__";
+constexpr char kSurfaceFlingerSkiaBroadTracingPropertyName[] =
+    "persist.debug.renderengine.skia_tracing_enabled";
+constexpr char kSurfaceFlingerSkiaUsePerfettoPropertyName[] =
+    "persist.debug.renderengine.skia_use_perfetto_track_events";
 
 using ::testing::_;
 using ::testing::InvokeWithoutArgs;
@@ -161,6 +175,99 @@ TEST(BuiltinProducerTest, LazyRefCountsIndependent) {
   task_runner.RunUntilIdle();
   Mock::VerifyAndClearExpectations(&p);
 }
+
+class AndroidTrackEventSyspropGuardParameterizedTestFixture :
+    public ::testing::TestWithParam<int> {};
+
+TEST_P(AndroidTrackEventSyspropGuardParameterizedTestFixture, SurfaceFlinger) {
+  bool should_enable = GetParam();
+  std::string should_enable_str = should_enable ? "true" : "false";
+
+  // Set SF flag in config
+  protos::gen::AndroidTrackEventSyspropGuardConfig sysprop_guard;
+  sysprop_guard.set_surfaceflinger_skia_track_events(should_enable);
+
+  base::TestTaskRunner task_runner;
+  StrictMock<MockBuiltinProducer> p(&task_runner);
+  DataSourceConfig cfg;
+  cfg.set_name(kAndroidTrackEventSyspropGuardDataSourceName);
+  cfg.set_android_track_event_sysprop_guard_config_raw(sysprop_guard.SerializeAsString());
+
+  // Expect SF props set
+  EXPECT_CALL(p, SetAndroidProperty(kSurfaceFlingerSkiaBroadTracingPropertyName, should_enable_str))
+      .WillOnce(Return(true));
+  EXPECT_CALL(p, SetAndroidProperty(kSurfaceFlingerSkiaUsePerfettoPropertyName, should_enable_str))
+      .WillOnce(Return(true));
+
+  p.SetupDataSource(1, cfg);
+  p.StopDataSource(1);
+  task_runner.RunUntilIdle();
+  Mock::VerifyAndClearExpectations(&p);
+}
+
+TEST_P(AndroidTrackEventSyspropGuardParameterizedTestFixture, HwuiGlobal) {
+  bool should_enable = GetParam();
+  std::string should_enable_str = should_enable ? "true" : "false";
+
+  // Set HWUI flag in config.
+  // The package filter is left BLANK so this applies GLOBALLY.
+  protos::gen::AndroidTrackEventSyspropGuardConfig sysprop_guard;
+  sysprop_guard.set_hwui_skia_track_events(should_enable);
+
+  base::TestTaskRunner task_runner;
+  StrictMock<MockBuiltinProducer> p(&task_runner);
+  DataSourceConfig cfg;
+  cfg.set_name(kAndroidTrackEventSyspropGuardDataSourceName);
+  cfg.set_android_track_event_sysprop_guard_config_raw(sysprop_guard.SerializeAsString());
+
+  // Expect GLOBAL props set for HWUI.
+  EXPECT_CALL(p, SetAndroidProperty(kHwuiSkiaBroadTracingPropertyName, should_enable_str))
+      .WillOnce(Return(true));
+  EXPECT_CALL(p, SetAndroidProperty(kHwuiSkiaUsePerfettoPropertyName, should_enable_str))
+      .WillOnce(Return(true));
+
+  p.SetupDataSource(1, cfg);
+  p.StopDataSource(1);
+  task_runner.RunUntilIdle();
+  Mock::VerifyAndClearExpectations(&p);
+}
+
+TEST_P(AndroidTrackEventSyspropGuardParameterizedTestFixture, HwuiPackageFiltered) {
+  bool should_enable = GetParam();
+  std::string should_enable_str = should_enable ? "true" : "false";
+
+  std::string packages[] = {"test1", "com.android.systemui", "test3"};
+  // Set HWUI flag in config. Package filter left blank.
+  // The package filter is SET so this applies SELECTIVELY.
+  protos::gen::AndroidTrackEventSyspropGuardConfig sysprop_guard;
+  sysprop_guard.set_hwui_skia_track_events(should_enable);
+  for (std::string package : packages) {
+    sysprop_guard.add_hwui_package_name_filter(package);
+  }
+
+  base::TestTaskRunner task_runner;
+  StrictMock<MockBuiltinProducer> p(&task_runner);
+  DataSourceConfig cfg;
+  cfg.set_name(kAndroidTrackEventSyspropGuardDataSourceName);
+  cfg.set_android_track_event_sysprop_guard_config_raw(sysprop_guard.SerializeAsString());
+
+  // Expect APP-SPECIFIC props set for HWUI.
+  for (std::string package : packages) {
+    EXPECT_CALL(p, SetAndroidProperty(kHwuiSkiaBroadTracingPropertyName + (kHwuiSkiaPropertyPackageSeperator + package), should_enable_str))
+        .WillOnce(Return(true));
+    EXPECT_CALL(p, SetAndroidProperty(kHwuiSkiaUsePerfettoPropertyName + (kHwuiSkiaPropertyPackageSeperator + package), should_enable_str))
+        .WillOnce(Return(true));
+  }
+
+  p.SetupDataSource(1, cfg);
+  p.StopDataSource(1);
+  task_runner.RunUntilIdle();
+  Mock::VerifyAndClearExpectations(&p);
+}
+
+INSTANTIATE_TEST_SUITE_P(BuiltinProducerTest,
+                         AndroidTrackEventSyspropGuardParameterizedTestFixture,
+                         testing::Values(true, false));
 
 }  // namespace
 }  // namespace perfetto

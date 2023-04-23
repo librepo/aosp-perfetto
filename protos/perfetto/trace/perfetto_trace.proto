@@ -446,7 +446,7 @@ message AndroidSystemPropertyConfig {
 //
 // Data source name: android.track_event_sysprop_guard
 // Introduced in Android 14 (U).
-// Next id: 3
+// Next id: 4
 message AndroidTrackEventSyspropGuardConfig {
   // If present, configures the next reboot of SurfaceFlinger to either
   // initialize Skia's Perfetto integration with the track_event data source in
