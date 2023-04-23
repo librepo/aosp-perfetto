@@ -31,6 +31,8 @@
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "src/tracing/core/metatrace_writer.h"
 
+#include "protos/perfetto/config/android/android_track_event_sysprop_guard_config.pbzero.h"
+
 // This translation unit is only ever used in Android in-tree builds.
 // These producers are here  to dynamically start heapprofd and other services
 // via sysprops when a trace that requests them is active. That can only happen
@@ -51,6 +53,20 @@ constexpr char kTracedPerfDataSourceName[] = "linux.perf";
 constexpr char kLazyHeapprofdPropertyName[] = "traced.lazy.heapprofd";
 constexpr char kLazyTracedPerfPropertyName[] = "traced.lazy.traced_perf";
 constexpr char kJavaHprofOomActivePropertyName[] = "traced.oome_heap_session.count";
+
+constexpr char kAndroidTrackEventSyspropGuardDataSourceName[] =
+    "android.track_event_sysprop_guard";
+constexpr char kPerfettoTrackEventSyspropGuardGenerationPropertyName[] =
+    "debug.perfetto.track_event_sysprop_guard_generation";
+constexpr char kHwuiSkiaBroadTracingPropertyName[] =
+    "debug.hwui.skia_tracing_enabled";
+constexpr char kHwuiSkiaUsePerfettoPropertyName[] =
+    "debug.hwui.skia_use_perfetto_track_events";
+constexpr char kHwuiSkiaPropertyPackageSeperator[] = ".";
+constexpr char kSurfaceFlingerSkiaBroadTracingPropertyName[] =
+    "debug.renderengine.skia_tracing_enabled";
+constexpr char kSurfaceFlingerSkiaUsePerfettoPropertyName[] =
+    "debug.renderengine.skia_use_perfetto_track_events";
 
 }  // namespace
 
@@ -111,6 +127,11 @@ void BuiltinProducer::OnConnect() {
     java_hprof_oome_dsd.set_name(kJavaHprofOomDataSourceName);
     endpoint_->RegisterDataSource(java_hprof_oome_dsd);
   }
+  {
+    DataSourceDescriptor track_event_dsd;
+    track_event_dsd.set_name(kAndroidTrackEventSyspropGuardDataSourceName);
+    endpoint_->RegisterDataSource(track_event_dsd);
+  }
 }
 
 void BuiltinProducer::SetupDataSource(DataSourceInstanceID ds_id,
@@ -135,6 +156,79 @@ void BuiltinProducer::SetupDataSource(DataSourceInstanceID ds_id,
     SetAndroidProperty(kJavaHprofOomActivePropertyName,
                        std::to_string(java_hprof_oome_instances_.size()));
     return;
+  }
+
+  // TODO(b/281329340): delete this when no longer needed.
+  if (ds_config.name() == kAndroidTrackEventSyspropGuardDataSourceName) {
+    protos::pbzero::AndroidTrackEventSyspropGuardConfig::Decoder sysprop_guard_config(
+        ds_config.android_track_event_sysprop_guard_config_raw());
+    std::vector<std::string> hwui_package_name_filter;
+    for (auto package = sysprop_guard_config.hwui_package_name_filter(); package; ++package) {
+      hwui_package_name_filter.emplace_back((*package).ToStdString());
+    }
+
+    bool state_increased = false;
+
+    // SurfaceFlinger / RenderEngine
+    if (sysprop_guard_config.surfaceflinger_skia_track_events() &&
+        !android_track_event_sysprop_guard_state_.surfaceflinger_initialized) {
+      SetAndroidProperty(kSurfaceFlingerSkiaBroadTracingPropertyName, "true");
+      SetAndroidProperty(kSurfaceFlingerSkiaUsePerfettoPropertyName, "true");
+      android_track_event_sysprop_guard_state_.surfaceflinger_initialized = true;
+      state_increased = true;
+    }
+
+    // HWUI apps
+    if (sysprop_guard_config.hwui_skia_track_events()) {
+      if (hwui_package_name_filter.size() > 0) {
+        // Set per-app flags
+        for (std::string package : hwui_package_name_filter) {
+          if (android_track_event_sysprop_guard_state_.hwui_packages_initialized.find(package) ==
+              android_track_event_sysprop_guard_state_.hwui_packages_initialized.end()) {
+            SetAndroidProperty(kHwuiSkiaBroadTracingPropertyName +
+                                  (kHwuiSkiaPropertyPackageSeperator + package),
+                              "true");
+            SetAndroidProperty(kHwuiSkiaUsePerfettoPropertyName +
+                                  (kHwuiSkiaPropertyPackageSeperator + package),
+                              "true");
+            android_track_event_sysprop_guard_state_.hwui_packages_initialized.insert(package);
+            state_increased = true;
+          }
+        }
+      }
+      else if (!android_track_event_sysprop_guard_state_.hwui_globally_initialized) {
+        // Set global flag
+        SetAndroidProperty(kHwuiSkiaBroadTracingPropertyName, "true");
+        SetAndroidProperty(kHwuiSkiaUsePerfettoPropertyName, "true");
+        android_track_event_sysprop_guard_state_.hwui_globally_initialized = true;
+        state_increased = true;
+      }
+    }
+
+    if (state_increased) {
+      android_track_event_sysprop_guard_state_.generation++;
+      SetAndroidProperty(kPerfettoTrackEventSyspropGuardGenerationPropertyName,
+          std::to_string(android_track_event_sysprop_guard_state_.generation));
+    }
+
+    return;
+  }
+}
+
+void BuiltinProducer::StartDataSource(DataSourceInstanceID ds_id,
+                                      const DataSourceConfig& ds_config) {
+  // We slightly rely on the fact that since this producer is in-process for
+  // enabling metatrace early (relative to producers that are notified via IPC).
+  if (ds_config.name() == MetatraceWriter::kDataSourceName) {
+    auto writer = endpoint_->CreateTraceWriter(
+        static_cast<BufferID>(ds_config.target_buffer()));
+
+    auto it_and_inserted = metatrace_.writers.emplace(
+        std::piecewise_construct, std::make_tuple(ds_id), std::make_tuple());
+    PERFETTO_DCHECK(it_and_inserted.second);
+    // Note: only the first concurrent writer will actually be active.
+    metatrace_.writers[ds_id].Enable(task_runner_, std::move(writer),
+                                     metatrace::TAG_ANY);
   }
 }
 
