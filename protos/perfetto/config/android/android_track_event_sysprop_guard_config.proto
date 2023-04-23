@@ -1,0 +1,86 @@
+/*
+ * Copyright (C) 2023 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package perfetto.protos;
+
+// Data source that controls the *persistent* system properties used to guard
+// initialization of track_event producers (i.e. Skia) in apps using HWUI, and
+// certain processes like SurfaceFlinger. Changes often only occur after
+// reboot!
+//
+// In addition to switching Skia to use Perfetto's track_event data source,
+// this "guard" also controls Skia's "broad tracing", which removes Skia's
+// internal tracing constraints and allows the track_event config to specify
+// which categories should be traced. Filtering to the "skia.always" category
+// *tag* in a track_event config can be used to re-enable the standard
+// constraints typically used with ATrace.
+//
+// Note: to fully roll back enablement of track_event data source
+// *initialization* in Skia, the following steps must occur:
+//   1. Values in this config must be updated to false, rather than removed.
+//   2. The device must execute the updated config in a new tracing session.
+//   3. The device must reboot for most already running processes to update.
+// Beyond initialization, requesting Skia to actually trace events with the
+// track_event system can be disabled at any point by simply omitting the
+// track_event data source from a tracing config. However, ATrace would not be
+// used either unless these persistent system properties guarding Skia's
+// Perfetto integration are set back to `false`.
+//
+// Data source name: android.track_event_sysprop_guard
+// Introduced in Android 14 (U).
+// Next id: 4
+message AndroidTrackEventSyspropGuardConfig {
+  // If present, configures the next reboot of SurfaceFlinger to either
+  // initialize Skia's Perfetto integration with the track_event data source in
+  // RenderEngine (true), or the simpler ATrace fallback (false, default).
+  //
+  // Specifically this sets the following system properties to the value given:
+  //   - persist.debug.renderengine.skia_tracing_enabled
+  //   - persist.debug.renderengine.skia_use_perfetto_track_events
+  //
+  // Does not affect actual track_event data *collection*, which must be
+  // configured seperately.
+  optional bool surfaceflinger_skia_track_events = 1;
+
+  // If present, configures the next reboot of HWUI apps to either initialize
+  // Skia's Perfetto integration with the track_event data source (true), or
+  // the simpler ATrace fallback (false, default). hwui_package_name_filter
+  // can be used to control which apps are affected. Some apps may switch
+  // without needing a reboot, but it's not guaranteed.
+  //
+  // ATTENTION: affects ALL HWUI APPS if hwui_package_name_filter is not set!
+  // If filtering is NOT set, this controls these GLOBAL system properties:
+  //   - persist.debug.hwui.skia_tracing_enabled
+  //   - persist.debug.hwui.skia_use_perfetto_track_events
+  // If filtering IS set, this controls these APP-SPECIFIC system properties,
+  // for each package listed in the filter:
+  //   - persist.debug.hwui.skia_tracing_enabled__<package.name>
+  //   - persist.debug.hwui.skia_use_perfetto_track_events__<package.name>
+  //
+  // Does not affect actual track_event data *collection*, which must be
+  // configured seperately.
+  optional bool hwui_skia_track_events = 2;
+
+  // If non-empty, hwui_skia_track_events applies to only the packages listed.
+  // Otherwise, hwui_skia_track_events applies globally to all HWUI apps.
+  //
+  // NOTE: If specific packages need to be disabled after being previously
+  // enabled, they must remain listed here when setting hwui_skia_track_events
+  // to false.
+  repeated string hwui_package_name_filter = 3;
+}

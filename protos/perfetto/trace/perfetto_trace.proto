@@ -419,6 +419,77 @@ message AndroidSystemPropertyConfig {
 
 // End of protos/perfetto/config/android/android_system_property_config.proto
 
+// Begin of protos/perfetto/config/android/android_track_event_sysprop_guard_config.proto
+
+// Data source that controls the *persistent* system properties used to guard
+// initialization of track_event producers (i.e. Skia) in apps using HWUI, and
+// certain processes like SurfaceFlinger. Changes often only occur after
+// reboot!
+//
+// In addition to switching Skia to use Perfetto's track_event data source,
+// this "guard" also controls Skia's "broad tracing", which removes Skia's
+// internal tracing constraints and allows the track_event config to specify
+// which categories should be traced. Filtering to the "skia.always" category
+// *tag* in a track_event config can be used to re-enable the standard
+// constraints typically used with ATrace.
+//
+// Note: to fully roll back enablement of track_event data source
+// *initialization* in Skia, the following steps must occur:
+//   1. Values in this config must be updated to false, rather than removed.
+//   2. The device must execute the updated config in a new tracing session.
+//   3. The device must reboot for most already running processes to update.
+// Beyond initialization, requesting Skia to actually trace events with the
+// track_event system can be disabled at any point by simply omitting the
+// track_event data source from a tracing config. However, ATrace would not be
+// used either unless these persistent system properties guarding Skia's
+// Perfetto integration are set back to `false`.
+//
+// Data source name: android.track_event_sysprop_guard
+// Introduced in Android 14 (U).
+// Next id: 4
+message AndroidTrackEventSyspropGuardConfig {
+  // If present, configures the next reboot of SurfaceFlinger to either
+  // initialize Skia's Perfetto integration with the track_event data source in
+  // RenderEngine (true), or the simpler ATrace fallback (false, default).
+  //
+  // Specifically this sets the following system properties to the value given:
+  //   - persist.debug.renderengine.skia_tracing_enabled
+  //   - persist.debug.renderengine.skia_use_perfetto_track_events
+  //
+  // Does not affect actual track_event data *collection*, which must be
+  // configured seperately.
+  optional bool surfaceflinger_skia_track_events = 1;
+
+  // If present, configures the next reboot of HWUI apps to either initialize
+  // Skia's Perfetto integration with the track_event data source (true), or
+  // the simpler ATrace fallback (false, default). hwui_package_name_filter
+  // can be used to control which apps are affected. Some apps may switch
+  // without needing a reboot, but it's not guaranteed.
+  //
+  // ATTENTION: affects ALL HWUI APPS if hwui_package_name_filter is not set!
+  // If filtering is NOT set, this controls these GLOBAL system properties:
+  //   - persist.debug.hwui.skia_tracing_enabled
+  //   - persist.debug.hwui.skia_use_perfetto_track_events
+  // If filtering IS set, this controls these APP-SPECIFIC system properties,
+  // for each package listed in the filter:
+  //   - persist.debug.hwui.skia_tracing_enabled__<package.name>
+  //   - persist.debug.hwui.skia_use_perfetto_track_events__<package.name>
+  //
+  // Does not affect actual track_event data *collection*, which must be
+  // configured seperately.
+  optional bool hwui_skia_track_events = 2;
+
+  // If non-empty, hwui_skia_track_events applies to only the packages listed.
+  // Otherwise, hwui_skia_track_events applies globally to all HWUI apps.
+  //
+  // NOTE: If specific packages need to be disabled after being previously
+  // enabled, they must remain listed here when setting hwui_skia_track_events
+  // to false.
+  repeated string hwui_package_name_filter = 3;
+}
+
+// End of protos/perfetto/config/android/android_track_event_sysprop_guard_config.proto
+
 // Begin of protos/perfetto/config/android/network_trace_config.proto
 
 // Network tracing data source that records details on all packets sent or
@@ -2552,7 +2623,7 @@ message TrackEventConfig {
 // Begin of protos/perfetto/config/data_source_config.proto
 
 // The configuration that is passed to each data source when starting tracing.
-// Next id: 123
+// Next id: 124
 message DataSourceConfig {
   enum SessionInitiator {
     SESSION_INITIATOR_UNSPECIFIED = 0;
@@ -2674,6 +2745,11 @@ message DataSourceConfig {
   // Introduced in Android 14 (U).
   optional NetworkPacketTraceConfig network_packet_trace_config = 120
       [lazy = true];
+
+  // Data source name: android.track_event_sysprop_guard
+  // Introduced in Android 14 (U).
+  optional AndroidTrackEventSyspropGuardConfig
+      android_track_event_sysprop_guard_config = 123 [lazy = true];
 
   // This is a fallback mechanism to send a free-form text config to the
   // producer. In theory this should never be needed. All the code that
