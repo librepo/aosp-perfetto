@@ -23,6 +23,7 @@
 
 #include <algorithm>
 #include <array>
+#include <optional>
 #include <vector>
 
 #include "perfetto/base/logging.h"
@@ -421,6 +422,54 @@ class BitVector {
     }
 
     return bv;
+  }
+
+  // Creates a BitVector of size |end| bit the bits between |start| and |end|
+  // filled with corresponding bits |this| BitVector.
+  BitVector IntersectRange(uint32_t range_start, uint32_t range_end) const {
+    if (!CountSetBits() || (range_start >= range_end))
+      return BitVector();
+
+    // We should skip all bits until the index of first set bit bigger than
+    // |range_start|.
+    uint32_t skip_bits = 0;
+    for (uint32_t i = 0; i < CountSetBits() && skip_bits < range_start; ++i) {
+      skip_bits = IndexOfNthSet(i);
+    }
+    if (skip_bits < range_start)
+      return BitVector();
+
+    uint32_t end = std::min(range_end, IndexOfNthSet(CountSetBits() - 1));
+
+    if (skip_bits >= end)
+      return BitVector();
+
+    Builder builder(end);
+
+    // All bits before start should be empty.
+    builder.Skip(skip_bits);
+
+    uint32_t front_bits = builder.BitsUntilWordBoundaryOrFull();
+    uint32_t cur_index = skip_bits;
+    for (uint32_t i = 0; i < front_bits; ++i, ++cur_index) {
+      builder.Append(IsSet(cur_index));
+    }
+
+    PERFETTO_DCHECK(cur_index == range_end || cur_index % BitWord::kBits == 0);
+    uint32_t bits_in_full_words = builder.BitsInCompleteWordsUntilFull();
+    auto words_it = words_.begin() + cur_index / BitWord::kBits;
+    for (uint32_t i = 0; i < bits_in_full_words / 64; ++i, ++words_it) {
+      uint64_t word = *words_it;
+      builder.AppendWord(word);
+    }
+
+    uint32_t last_bits = builder.BitsUntilFull();
+    cur_index += bits_in_full_words;
+    for (uint32_t i = 0; i < last_bits; ++i, ++cur_index) {
+      builder.Append(IsSet(cur_index));
+    }
+
+    return std::move(builder).Build();
   }
 
   // Requests the removal of unused capacity.
