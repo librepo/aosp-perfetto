@@ -37,6 +37,7 @@ source_set("service") {
   public_deps = [ "../../../include/perfetto/ext/traced" ]
   deps = [
     "../../../gn:default_deps",
+    "../../../protos/perfetto/config/android:cpp",
     "../../base",
     "../../base:version",
     "../../tracing/core",
