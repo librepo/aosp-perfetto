@@ -37,6 +37,7 @@ import {
   RecordConfig,
 } from '../controller/record_config_types';
 
+import {download} from './clipboard';
 import {globals} from './globals';
 import {createPage, PageAttrs} from './pages';
 import {
@@ -168,6 +169,8 @@ function Instructions(cssClass: string) {
             },
             'Share recording settings') :
           null,
+
+      DownloadSettingsButton(),
       RecordingSnippet(),
       BufferUsageProgressBar(),
       m('.buttons', StopCancelButtons()),
@@ -445,6 +448,22 @@ function RecordingSnippet() {
   return m(CodeSnippet, {text: getRecordCommand(target)});
 }
 
+function DownloadSettingsButton() {
+  const recordCommand = getRecordConfigProtoText();
+  if (!recordCommand) {
+    return null;
+  }
+  return m(
+      'button.permalinkconfig',
+      {
+        onclick: () => {
+          const configFile = new File([recordCommand], 'perfetto.config.proto');
+          download(configFile);
+        },
+      },
+      'Download settings');
+}
+
 function getRecordCommand(target: RecordingTarget) {
   const data = globals.trackDataStore.get('config') as
           {commandline: string, pbtxt: string, pbBase64: string} |
@@ -474,6 +493,11 @@ function getRecordCommand(target: RecordingTarget) {
     cmd += '\nEOF\n';
   }
   return cmd;
+}
+
+function getRecordConfigProtoText(): string {
+  const data = globals.trackDataStore.get('config') as {pbtxt: string} | null;
+  return data ? data.pbtxt : '';
 }
 
 function recordingButtons() {

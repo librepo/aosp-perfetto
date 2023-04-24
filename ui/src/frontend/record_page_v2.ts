@@ -38,6 +38,7 @@ import {
   targetFactoryRegistry,
 } from '../common/recordingV2/target_factory_registry';
 
+import {download} from './clipboard';
 import {globals} from './globals';
 import {fullscreenModalContainer} from './modal';
 import {createPage, PageAttrs} from './pages';
@@ -202,6 +203,7 @@ function Instructions(cssClass: string) {
             },
             'Share recording settings') :
           null,
+      DownloadSettingsButton(targetInfo),
       RecordingSnippet(targetInfo),
       BufferUsageProgressBar(),
       m('.buttons', StopCancelButtons()));
@@ -306,6 +308,22 @@ function RecordingNotes() {
   return notes.length > 0 ? m('div', notes) : undefined;
 }
 
+function DownloadSettingsButton(targetInfo: TargetInfo) {
+  const recordCommand = getRecordConfigProtoText(targetInfo);
+  if (!recordCommand) {
+    return null;
+  }
+  return m(
+      'button.permalinkconfig',
+      {
+        onclick: () => {
+          const configFile = new File([recordCommand], 'perfetto.config.proto');
+          download(configFile);
+        },
+      },
+      'Download settings');
+}
+
 function RecordingSnippet(targetInfo: TargetInfo) {
   // We don't need commands to start tracing on chrome
   if (isChromeTargetInfo(targetInfo)) {
@@ -344,6 +362,12 @@ function getRecordCommand(targetInfo: TargetInfo): string {
     cmd += '\nEOF\n';
   }
   return cmd;
+}
+
+function getRecordConfigProtoText(targetInfo: TargetInfo): string {
+  const recordCommand = recordConfigUtils.fetchLatestRecordCommand(
+      globals.state.recordConfig, targetInfo);
+  return recordCommand ? (recordCommand.configProtoText || '') : '';
 }
 
 function RecordingButton() {
