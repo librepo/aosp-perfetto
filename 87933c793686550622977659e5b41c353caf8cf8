@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba8e450_677c07bc",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-24T11:30:12Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like this was changed?",
+      "range": {
+        "startLine": 181,
+        "startChar": 61,
+        "endLine": 197,
+        "endChar": 27
+      },
+      "revId": "87933c793686550622977659e5b41c353caf8cf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b6061ad_44d56696",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-24T11:30:12Z",
+      "side": 1,
+      "message": "nit: PERFETTO_NORETURN",
+      "range": {
+        "startLine": 530,
+        "startChar": 2,
+        "endLine": 530,
+        "endChar": 14
+      },
+      "revId": "87933c793686550622977659e5b41c353caf8cf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
