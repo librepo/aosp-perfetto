@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41333521_9db663ef",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-24T11:58:55Z",
+      "side": 1,
+      "message": "Maybe pin these tracks + InputLatency:GestureScrollUpdate to the top afterwards",
+      "range": {
+        "startLine": 375,
+        "startChar": 6,
+        "endLine": 381,
+        "endChar": 0
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
