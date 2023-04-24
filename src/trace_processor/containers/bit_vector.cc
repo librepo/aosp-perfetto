@@ -235,9 +235,9 @@ BitVector BitVector::IntersectRange(uint32_t range_start,
   PERFETTO_DCHECK(cur_index == range_end || cur_index % BitWord::kBits == 0);
   uint32_t bits_in_full_words = builder.BitsInCompleteWordsUntilFull();
   auto words_it = words_.begin() + cur_index / BitWord::kBits;
-  for (uint32_t i = 0; i < bits_in_full_words / BitWord::kBits;
-       ++i, ++words_it) {
-    builder.AppendWord(*words_it);
+  for (uint32_t i = 0; i < bits_in_full_words / 64; ++i, ++words_it) {
+    uint64_t word = *words_it;
+    builder.AppendWord(word);
   }
 
   uint32_t last_bits = builder.BitsUntilFull();
