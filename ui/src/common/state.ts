@@ -307,12 +307,19 @@ export interface SliceSelection {
   id: number;
 }
 
-export interface DebugSliceSelection {
-  kind: 'DEBUG_SLICE';
+export interface CustomDurationSelection {
   id: number;
   sqlTableName: string;
   startS: number;
   durationS: number;
+}
+
+export interface DebugSliceSelection extends CustomDurationSelection {
+  kind: 'DEBUG_SLICE';
+}
+
+export interface TopLevelScrollSelection extends CustomDurationSelection {
+  kind: 'TOP_LEVEL_SCROLL';
 }
 
 export interface CounterSelection {
@@ -377,8 +384,8 @@ export interface LogSelection {
 export type Selection =
     (NoteSelection|SliceSelection|CounterSelection|HeapProfileSelection|
      CpuProfileSampleSelection|ChromeSliceSelection|ThreadStateSelection|
-     AreaSelection|PerfSamplesSelection|LogSelection|DebugSliceSelection)&
-    {trackId?: string};
+     AreaSelection|PerfSamplesSelection|LogSelection|DebugSliceSelection|
+     TopLevelScrollSelection)&{trackId?: string};
 export type SelectionKind = Selection['kind'];  // 'THREAD_STATE' | 'SLICE' ...
 
 export interface Pagination {
