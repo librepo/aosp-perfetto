@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09fa4497_0b1d89ef",
+        "filename": "ui/src/common/upload_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-04-24T13:23:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54e8d504_91d3ea21",
+      "range": {
+        "startLine": 45,
+        "startChar": 42,
+        "endLine": 45,
+        "endChar": 45
+      },
+      "revId": "39445b55340f3f19d19f2bd8a3cb839f48fd4cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94a8a5fe_244cfee2",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-04-24T12:48:57Z",
       "side": 1,
       "message": "nit: `\u003d\u003d\u003d` unless you want the coercing behaviour in which case this could do with a comment explaining that it was on purpose.",
+      "range": {
+        "startLine": 46,
+        "startChar": 12,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "39445b55340f3f19d19f2bd8a3cb839f48fd4cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae4ec422_696b042f",
+        "filename": "ui/src/common/upload_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-04-24T13:23:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94a8a5fe_244cfee2",
       "range": {
         "startLine": 46,
         "startChar": 12,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dfab89e_70049dcf",
+        "filename": "ui/src/common/upload_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-04-24T13:23:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b54b4853_e1a1e1a1",
+      "range": {
+        "startLine": 58,
+        "startChar": 45,
+        "endLine": 58,
+        "endChar": 48
+      },
+      "revId": "39445b55340f3f19d19f2bd8a3cb839f48fd4cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5961f40d_dce252bf",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-04-24T12:48:57Z",
       "side": 1,
       "message": "nit: 2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 21,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "39445b55340f3f19d19f2bd8a3cb839f48fd4cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e78b67_92bfa0fb",
+        "filename": "ui/src/common/upload_utils_unittest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-04-24T13:23:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5961f40d_dce252bf",
       "range": {
         "startLine": 1,
         "startChar": 21,
