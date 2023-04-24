@@ -190,5 +190,53 @@ void BitVector::UpdateSetBits(const BitVector& update) {
   PERFETTO_DCHECK(update.CountSetBits() == CountSetBits());
 }
 
+BitVector BitVector::IntersectRange(uint32_t range_start,
+                                    uint32_t range_end) const {
+  if (!CountSetBits() || range_start >= range_end)
+    return BitVector();
+
+  // We should skip all bits until the index of first set bit bigger than
+  // |range_start|.
+  uint32_t skip_bits = 0;
+  uint32_t bits_before_range = CountSetBits(range_start);
+  if (bits_before_range) {
+    skip_bits = IndexOfNthSet(bits_before_range);
+  } else {
+    skip_bits = IndexOfNthSet(0);
+  }
+
+  uint32_t end = std::min(range_end, IndexOfNthSet(CountSetBits() - 1));
+
+  if (skip_bits >= end)
+    return BitVector();
+
+  Builder builder(end);
+
+  // All bits before start should be empty.
+  builder.Skip(skip_bits);
+
+  uint32_t front_bits = builder.BitsUntilWordBoundaryOrFull();
+  uint32_t cur_index = skip_bits;
+  for (uint32_t i = 0; i < front_bits; ++i, ++cur_index) {
+    builder.Append(IsSet(cur_index));
+  }
+
+  PERFETTO_DCHECK(cur_index == range_end || cur_index % BitWord::kBits == 0);
+  uint32_t bits_in_full_words = builder.BitsInCompleteWordsUntilFull();
+  auto words_it = words_.begin() + cur_index / BitWord::kBits;
+  for (uint32_t i = 0; i < bits_in_full_words / 64; ++i, ++words_it) {
+    uint64_t word = *words_it;
+    builder.AppendWord(word);
+  }
+
+  uint32_t last_bits = builder.BitsUntilFull();
+  cur_index += bits_in_full_words;
+  for (uint32_t i = 0; i < last_bits; ++i, ++cur_index) {
+    builder.Append(IsSet(cur_index));
+  }
+
+  return std::move(builder).Build();
+}
+
 }  // namespace trace_processor
 }  // namespace perfetto
