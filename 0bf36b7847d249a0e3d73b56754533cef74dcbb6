@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c80cdbc_eac04591",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-24T17:15:05Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s a great start!\n\nA couple of high-level thoughts:\n1. Currently we have to do a lot of unnecessary boilerplate to add and configure a new track — let\u0027s think about how we can cut on this boilerplate for the straightforward cases.\n\n2. We might want to think about the slice names a bit more: \"EventLatency\" one in particular doesn\u0027t seem particularly useful and too generic for this case: \"janky GestureScrollUpdate\" might be a better name for this track?\n\n(CC perfetto UI folks FYI)",
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d0a5fac_e55242ed",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-24T17:15:05Z",
+      "side": 1,
+      "message": "We probably would want to add a concept of \"PluginSelection\", which generalises the concept of selection to all plugins, so we can add new plugins without adding new entries here.",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 27
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41333521_9db663ef",
@@ -19,6 +59,121 @@
         "startChar": 6,
         "endLine": 381,
         "endChar": 0
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f762efeb_2345d985",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-24T17:15:05Z",
+      "side": 1,
+      "message": "We would want to add some sort of plugin API here to be able to delegate this step to plugins explicitly.",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 0
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f61645c_a6db61a5",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-24T17:15:05Z",
+      "side": 1,
+      "message": "nit: clean trailing whitespaces (in this file and the next one)",
+      "range": {
+        "startLine": 47,
+        "startChar": 55,
+        "endLine": 47,
+        "endChar": 56
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b48fb930_e4b58199",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-24T17:15:05Z",
+      "side": 1,
+      "message": "It would be great if we could avoid having plugins to call internal_layout explicitly.\n\nLet\u0027s add a helper here, which will take the name of the view, necessary params and will do the creation of the table in the background.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 0
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b908a4cf_4a0f220c",
+        "filename": "ui/src/tracks/scroll_jank/scroll_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-24T17:15:05Z",
+      "side": 1,
+      "message": "Could we factor out this into an explicit view in stdlib/chrome, so we can properly test \u0026 reuse this across different use cases?",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 8
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ea5016_a7a84a79",
+        "filename": "ui/src/tracks/scroll_jank/scroll_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-24T17:15:05Z",
+      "side": 1,
+      "message": "nit: Scrolls (\"all\" doesn\u0027t add much here)",
+      "range": {
+        "startLine": 114,
+        "startChar": 11,
+        "endLine": 114,
+        "endChar": 22
       },
       "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
