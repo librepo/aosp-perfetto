@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "967d4b76_a95c5912",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-24T12:30:47Z",
+      "side": 1,
+      "message": "This logic is not quite correct. What you actually want is:\n```\nuint32_t bits_before_start \u003d CountSetBits(range_start);\nif (bits_before_start \u003d\u003d total_set_bits) {\n  return BitVector();\n}\n```",
+      "range": {
+        "startLine": 200,
+        "startChar": 25,
+        "endLine": 206,
+        "endChar": 3
+      },
+      "revId": "c235253f07e002afd6c523a62ccef19abeaeddd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51082ebb_312db5f2",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-24T12:30:47Z",
+      "side": 1,
+      "message": "BitWord::kBits",
+      "range": {
+        "startLine": 227,
+        "startChar": 48,
+        "endLine": 227,
+        "endChar": 50
+      },
+      "revId": "c235253f07e002afd6c523a62ccef19abeaeddd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
