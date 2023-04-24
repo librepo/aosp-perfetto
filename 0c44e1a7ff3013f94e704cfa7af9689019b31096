@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "556f6afc_2b0dba62",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-24T13:42:53Z",
+      "side": 1,
+      "message": "nit: no brackets",
+      "range": {
+        "startLine": 195,
+        "startChar": 25,
+        "endLine": 195,
+        "endChar": 51
+      },
+      "revId": "0c44e1a7ff3013f94e704cfa7af9689019b31096",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b3e5a2f_a0d5fc5a",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-24T13:42:53Z",
+      "side": 1,
+      "message": "Still need to cache this. Also really should compare `\u003d\u003d 0` instead of implicitly converting to bool for clarity.",
+      "range": {
+        "startLine": 195,
+        "startChar": 7,
+        "endLine": 195,
+        "endChar": 21
+      },
+      "revId": "0c44e1a7ff3013f94e704cfa7af9689019b31096",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8faa0c3b_9b265150",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-24T13:42:53Z",
+      "side": 1,
+      "message": "This should be \u003e\u003d",
+      "range": {
+        "startLine": 203,
+        "startChar": 12,
+        "endLine": 203,
+        "endChar": 13
+      },
+      "revId": "0c44e1a7ff3013f94e704cfa7af9689019b31096",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7e56059_57c22da5",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-24T13:42:53Z",
+      "side": 1,
+      "message": "You probably don\u0027t need to have this variable at all anymore with my below suggestion",
+      "range": {
+        "startLine": 212,
+        "startChar": 11,
+        "endLine": 212,
+        "endChar": 20
+      },
+      "revId": "0c44e1a7ff3013f94e704cfa7af9689019b31096",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ba4abff_d7e73287",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-24T13:42:53Z",
+      "side": 1,
+      "message": "Instead of doing this, I think you should calculate words_end as `words_.begin() + bits_in_full_words / BitWord::kBits` as that will be clearer.",
+      "range": {
+        "startLine": 220,
+        "startChar": 7,
+        "endLine": 220,
+        "endChar": 67
+      },
+      "revId": "0c44e1a7ff3013f94e704cfa7af9689019b31096",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
