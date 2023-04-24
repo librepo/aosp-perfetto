@@ -1,0 +1,209 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4790fd45_ebc0ec9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-24T20:33:09Z",
+      "side": 1,
+      "message": "Awesome thanks! A couple of small things but mostly looks great. My only big concern is around adding stuff to `CreateInstance`. I\u0027m not yet convinced it\u0027s worth it over say doing:\n\n```\nvoid TracingServiceImpl::MaybeCompressPackets(\n    TracingSession* tracing_session,\n    std::vector\u003cTracePacket\u003e* packets) {\n  if (!tracing_session-\u003ecompress_deflate) {\n    return;\n  }\n\n#if PERFETTO_BUILDFLAG(PERFETTO_ZLIB)\n  compressor_factory_(packets);\n#endif\n}\n```\n\nor similar - but probably I\u0027m missing something.",
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef56b6ef_31f05d95",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-24T20:33:09Z",
+      "side": 1,
+      "message": "Maybe you discussed this already in which case please ignore but this seems quite a heavyweight way to configure the CompressorFn. Was it to make it possible to test both with and without compression? Or was the idea that this was something users might like to configure? \n\nNaively I imagine if you are building with zlib if would be nice to have the option to compress - the case where we definitely have zlib but we don\u0027t want to have the option to use it seems quite niche.\n\nIt doesn\u0027t necessarily seem like this would scale that well if, say, we added a second type of compression or wanted to make the filtering configurable.\n\nIf it\u0027s just for the sake of testing maybe we could have some test only method to disable compression? Alternatively maybe we can get away with just using the trace_config option to test both sides.",
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "105a98e8_da984528",
+        "filename": "src/perfetto_cmd/packet_writer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-24T20:33:09Z",
+      "side": 1,
+      "message": "Probably the whole PacketWriter abstraction can be deleted now and we can just inlining the one method - but no worries for this CL.",
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d3db3c3_1ba37c8d",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-24T20:33:09Z",
+      "side": 1,
+      "message": "nit: copyright header",
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14061d48_e1173d7c",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-24T20:33:09Z",
+      "side": 1,
+      "message": "This chunk and the one from Flush are very similar so maybe they could be extracted into some common function ...but also it\u0027s quite dense already and maybe that would make it harder to follow so up to you.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 37
+      },
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50883aa1_a2dcc673",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-24T20:33:09Z",
+      "side": 1,
+      "message": "Should this be behind a `if (last_slice_)`? I think you always have a last_slice_ here but I\u0027m not 100% sure.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 78
+      },
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b6a474_7f3d9dc0",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-24T20:33:09Z",
+      "side": 1,
+      "message": "nit: I think this is only called in the one place so potentially could be inlined but up to you.",
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad46c14_15761b24",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-24T20:33:09Z",
+      "side": 1,
+      "message": "Whats the behaviour when packets is empty?\nShould we do nothing or create an empty compression packet (or it\u0027s an error for the caller in which case maybe we should (D)CHECK here).",
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15bd4b97_5b910662",
+        "filename": "src/tracing/core/zlib_compressor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-24T20:33:09Z",
+      "side": 1,
+      "message": "nit: copyright header",
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ecf17fc_bcf124eb",
+        "filename": "src/tracing/core/zlib_compressor_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-24T20:33:09Z",
+      "side": 1,
+      "message": "nit: copyright header",
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf52e98_b9780963",
+        "filename": "src/tracing/core/zlib_compressor_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-24T20:33:09Z",
+      "side": 1,
+      "message": "nit: I would probably put the { } here since the PushPacket ends up over so many lines",
+      "range": {
+        "startLine": 110,
+        "startChar": 42,
+        "endLine": 110,
+        "endChar": 43
+      },
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
