@@ -477,6 +477,8 @@ class BitVector {
     return BlockCeil(n) * Block::kBits + BlockCeil(n) * sizeof(uint32_t);
   }
 
+  static constexpr uint32_t BitsInWord() { return BitWord::kBits; }
+
  private:
   friend class internal::BaseIterator;
   friend class internal::AllBitsIterator;
