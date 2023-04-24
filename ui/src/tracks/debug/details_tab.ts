@@ -42,7 +42,7 @@ function SqlValueToString(val: ColumnType) {
   return val.toString();
 }
 
-function dictToTree(dict: {[key: string]: m.Child}): m.Children {
+export function dictToTree(dict: {[key: string]: m.Child}): m.Children {
   const children: m.Child[] = [];
   for (const key of Object.keys(dict)) {
     children.push(m(TreeNode, {
