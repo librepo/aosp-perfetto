@@ -16,6 +16,115 @@
       "message": "PTAL, thanks!",
       "revId": "39445b55340f3f19d19f2bd8a3cb839f48fd4cc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1033f9f9_4ef6a19f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-24T12:48:57Z",
+      "side": 1,
+      "message": "thanks! lgtm % some small nits",
+      "revId": "39445b55340f3f19d19f2bd8a3cb839f48fd4cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54e8d504_91d3ea21",
+        "filename": "ui/src/common/upload_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-24T12:48:57Z",
+      "side": 1,
+      "message": "nit: I think `unknown` is slightly preferable in type predicates",
+      "range": {
+        "startLine": 45,
+        "startChar": 42,
+        "endLine": 45,
+        "endChar": 45
+      },
+      "revId": "39445b55340f3f19d19f2bd8a3cb839f48fd4cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a8a5fe_244cfee2",
+        "filename": "ui/src/common/upload_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-24T12:48:57Z",
+      "side": 1,
+      "message": "nit: `\u003d\u003d\u003d` unless you want the coercing behaviour in which case this could do with a comment explaining that it was on purpose.",
+      "range": {
+        "startLine": 46,
+        "startChar": 12,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "39445b55340f3f19d19f2bd8a3cb839f48fd4cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b54b4853_e1a1e1a1",
+        "filename": "ui/src/common/upload_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-24T12:48:57Z",
+      "side": 1,
+      "message": "same here if possible",
+      "range": {
+        "startLine": 58,
+        "startChar": 45,
+        "endLine": 58,
+        "endChar": 48
+      },
+      "revId": "39445b55340f3f19d19f2bd8a3cb839f48fd4cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5961f40d_dce252bf",
+        "filename": "ui/src/common/upload_utils_unittest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-24T12:48:57Z",
+      "side": 1,
+      "message": "nit: 2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 21,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "39445b55340f3f19d19f2bd8a3cb839f48fd4cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
