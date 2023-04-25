@@ -61,8 +61,8 @@ TEST(PacketWriterTest, FilePacketWriter) {
   }));
 
   {
-    std::unique_ptr<PacketWriter> writer = CreateFilePacketWriter(*f);
-    EXPECT_TRUE(writer->WritePackets(std::move(packets)));
+    PacketWriter writer(*f);
+    EXPECT_TRUE(writer.WritePackets(std::move(packets)));
   }
 
   fseek(*f, 0, SEEK_SET);

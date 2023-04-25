@@ -50,23 +50,13 @@ size_t GetPreamble(size_t sz, Preamble* preamble) {
   return preamble_size;
 }
 
-class FilePacketWriter : public PacketWriter {
- public:
-  explicit FilePacketWriter(FILE* fd);
-  ~FilePacketWriter() override;
-  bool WritePacket(const TracePacket& packet) override;
+}  // namespace
 
- private:
-  FILE* fd_;
-};
-
-FilePacketWriter::FilePacketWriter(FILE* fd) : fd_(fd) {}
-
-FilePacketWriter::~FilePacketWriter() {
+PacketWriter::~PacketWriter() {
   fflush(fd_);
 }
 
-bool FilePacketWriter::WritePacket(const TracePacket& packet) {
+bool PacketWriter::WritePacket(const TracePacket& packet) {
   Preamble preamble;
   size_t size = GetPreamble<protos::pbzero::Trace::kPacketFieldNumber>(
       packet.size(), &preamble);
@@ -80,16 +70,6 @@ bool FilePacketWriter::WritePacket(const TracePacket& packet) {
   }
 
   return true;
-}
-
-}  // namespace
-
-PacketWriter::PacketWriter() {}
-
-PacketWriter::~PacketWriter() {}
-
-std::unique_ptr<PacketWriter> CreateFilePacketWriter(FILE* fd) {
-  return std::unique_ptr<PacketWriter>(new FilePacketWriter(fd));
 }
 
 }  // namespace perfetto
