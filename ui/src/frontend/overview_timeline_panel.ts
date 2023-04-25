@@ -16,7 +16,7 @@ import m from 'mithril';
 
 import {assertExists} from '../base/logging';
 import {hueForCpu} from '../common/colorizer';
-import {TimeSpan} from '../common/time';
+import {Time, TimeSpan} from '../common/time';
 
 import {
   OVERVIEW_TIMELINE_NON_VISIBLE_COLOR,
@@ -39,7 +39,7 @@ export class OverviewTimelinePanel extends Panel {
   private width = 0;
   private gesture?: DragGestureHandler;
   private timeScale?: TimeScale;
-  private totTime = new TimeSpan(0, 0);
+  private totTime = TimeSpan.fromSeconds(0, 0);
   private dragStrategy?: DragStrategy;
   private readonly boundOnMouseMove = this.onMouseMove.bind(this);
 
@@ -48,7 +48,7 @@ export class OverviewTimelinePanel extends Panel {
   onupdate({dom}: m.CVnodeDOM) {
     this.width = dom.getBoundingClientRect().width;
     this.totTime = new TimeSpan(
-        globals.state.traceTime.startSec, globals.state.traceTime.endSec);
+        globals.state.traceTime.start, globals.state.traceTime.end);
     this.timeScale = new TimeScale(
         this.totTime, [TRACK_SHELL_WIDTH, assertExists(this.width)]);
 
@@ -81,7 +81,9 @@ export class OverviewTimelinePanel extends Panel {
     if (this.timeScale === undefined) return;
     const headerHeight = 20;
     const tracksHeight = size.height - headerHeight;
-    const timeSpan = new TimeSpan(0, this.totTime.duration);
+    const timeSpan = new TimeSpan(
+        Time.fromSeconds(0),
+        Time.add(Time.fromSeconds(0), this.totTime.duration));
 
     const timeScale = new TimeScale(timeSpan, [TRACK_SHELL_WIDTH, this.width]);
 
@@ -114,8 +116,10 @@ export class OverviewTimelinePanel extends Panel {
       for (const key of globals.overviewStore.keys()) {
         const loads = globals.overviewStore.get(key)!;
         for (let i = 0; i < loads.length; i++) {
-          const xStart = Math.floor(this.timeScale.timeToPx(loads[i].startSec));
-          const xEnd = Math.ceil(this.timeScale.timeToPx(loads[i].endSec));
+          const xStart = Math.floor(
+              this.timeScale.timeToPx(Time.fromSeconds(loads[i].startSec)));
+          const xEnd = Math.ceil(
+              this.timeScale.timeToPx(Time.fromSeconds(loads[i].endSec)));
           const yOff = Math.floor(headerHeight + y * trackHeight);
           const lightness = Math.ceil((1 - loads[i].load * 0.7) * 100);
           ctx.fillStyle = `hsl(${hueForCpu(y)}, 50%, ${lightness}%)`;
@@ -210,10 +214,10 @@ export class OverviewTimelinePanel extends Panel {
   }
 
   private static extractBounds(timeScale: TimeScale): [number, number] {
-    const vizTime = globals.frontendLocalState.getVisibleStateBounds();
+    const [start, end] = globals.frontendLocalState.getVisibleStateBounds();
     return [
-      Math.floor(timeScale.timeToPx(vizTime[0])),
-      Math.ceil(timeScale.timeToPx(vizTime[1])),
+      Math.floor(timeScale.timeToPx(start)),
+      Math.ceil(timeScale.timeToPx(end)),
     ];
   }
 

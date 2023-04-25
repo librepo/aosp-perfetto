@@ -20,7 +20,7 @@ import {colorForState} from '../../common/colorizer';
 import {PluginContext} from '../../common/plugin_api';
 import {NUM, NUM_NULL, STR_NULL} from '../../common/query_result';
 import {translateState} from '../../common/thread_state';
-import {fromNs, toNs} from '../../common/time';
+import {fromNs, Time, toNs} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {TrackController} from '../../controller/track_controller';
 import {checkerboardExcept} from '../../frontend/checkerboard';
@@ -201,8 +201,8 @@ class ThreadStateTrack extends Track<Config, Data> {
         this.getHeight(),
         timeScale.timeToPx(visibleWindowTime.start),
         timeScale.timeToPx(visibleWindowTime.end),
-        timeScale.timeToPx(data.start),
-        timeScale.timeToPx(data.end),
+        timeScale.timeToPx(Time.fromSeconds(data.start)),
+        timeScale.timeToPx(Time.fromSeconds(data.end)),
     );
 
     ctx.textAlign = 'center';
@@ -217,8 +217,8 @@ class ThreadStateTrack extends Track<Config, Data> {
       // we get a more accurate representation of the trace and prevent weird
       // artifacts when zooming.
       // See b/201793731 for an example of why we do this.
-      const tStart = data.starts[i];
-      const tEnd = data.ends[i];
+      const tStart = Time.fromSeconds(data.starts[i]);
+      const tEnd = Time.fromSeconds(data.ends[i]);
       const state = data.strings[data.state[i]];
       if (tEnd <= visibleWindowTime.start || tStart >= visibleWindowTime.end) {
         continue;

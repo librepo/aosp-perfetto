@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {timeToString} from '../common/time';
+import {Duration, Time, TimeType} from '../common/time';
 import {TimeSpan} from '../common/time';
 
 import {
@@ -142,13 +142,13 @@ export class TimeSelectionPanel extends Panel {
     const localArea = globals.frontendLocalState.selectedArea;
     const selection = globals.state.currentSelection;
     if (localArea !== undefined) {
-      const start = Math.min(localArea.startSec, localArea.endSec);
-      const end = Math.max(localArea.startSec, localArea.endSec);
+      const start = Time.min(localArea.start, localArea.end);
+      const end = Time.max(localArea.start, localArea.end);
       this.renderSpan(ctx, size, new TimeSpan(start, end));
     } else if (selection !== null && selection.kind === 'AREA') {
       const selectedArea = globals.state.areas[selection.areaId];
-      const start = Math.min(selectedArea.startSec, selectedArea.endSec);
-      const end = Math.max(selectedArea.startSec, selectedArea.endSec);
+      const start = Time.min(selectedArea.start, selectedArea.end);
+      const end = Time.max(selectedArea.start, selectedArea.end);
       this.renderSpan(ctx, size, new TimeSpan(start, end));
     }
 
@@ -162,18 +162,16 @@ export class TimeSelectionPanel extends Panel {
       if (note.noteType === 'AREA' && !noteIsSelected) {
         const selectedArea = globals.state.areas[note.areaId];
         this.renderSpan(
-            ctx,
-            size,
-            new TimeSpan(selectedArea.startSec, selectedArea.endSec));
+            ctx, size, new TimeSpan(selectedArea.start, selectedArea.end));
       }
     }
   }
 
-  renderHover(ctx: CanvasRenderingContext2D, size: PanelSize, ts: number) {
+  renderHover(ctx: CanvasRenderingContext2D, size: PanelSize, ts: TimeType) {
     const timeScale = globals.frontendLocalState.timeScale;
     const xPos = TRACK_SHELL_WIDTH + Math.floor(timeScale.timeToPx(ts));
-    const offsetTime = timeToString(ts - globals.state.traceTime.startSec);
-    const timeFromStart = timeToString(ts);
+    const offsetTime = Time.toString(ts, 'relative');
+    const timeFromStart = Time.toString(ts, 'absolute');
     const label = `${offsetTime} (${timeFromStart})`;
     drawIBar(ctx, xPos, this.bounds(size), label);
   }
@@ -182,7 +180,7 @@ export class TimeSelectionPanel extends Panel {
     const timeScale = globals.frontendLocalState.timeScale;
     const xLeft = timeScale.timeToPx(span.start);
     const xRight = timeScale.timeToPx(span.end);
-    const label = timeToString(span.duration);
+    const label = Duration.toString(span.duration);
     drawHBar(
         ctx,
         {

@@ -17,7 +17,7 @@ import {assertTrue} from '../../base/logging';
 import {hueForCpu} from '../../common/colorizer';
 import {PluginContext} from '../../common/plugin_api';
 import {NUM, NUM_NULL, QueryResult} from '../../common/query_result';
-import {fromNs, toNs} from '../../common/time';
+import {fromNs, Time, toNs} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {
   TrackController,
@@ -326,17 +326,18 @@ class CpuFreqTrack extends Track<Config, Data> {
     ctx.strokeStyle = `hsl(${hue}, ${saturation}%, 55%)`;
 
     const calculateX = (timestamp: number) => {
-      return Math.floor(timeScale.timeToPx(timestamp));
+      return Math.floor(timeScale.timeToPx(Time.fromSeconds(timestamp)));
     };
     const calculateY = (value: number) => {
       return zeroY - Math.round((value / yMax) * RECT_HEIGHT);
     };
 
     const [rawStartIdx] =
-        searchSegment(data.timestamps, visibleWindowTime.start);
+        searchSegment(data.timestamps, Time.toSeconds(visibleWindowTime.start));
     const startIdx = rawStartIdx === -1 ? 0 : rawStartIdx;
 
-    const [, rawEndIdx] = searchSegment(data.timestamps, visibleWindowTime.end);
+    const [, rawEndIdx] =
+        searchSegment(data.timestamps, Time.toSeconds(visibleWindowTime.end));
     const endIdx = rawEndIdx === -1 ? data.timestamps.length : rawEndIdx;
 
     ctx.beginPath();
@@ -383,10 +384,10 @@ class CpuFreqTrack extends Track<Config, Data> {
       // coordinates. Instead we use floating point which prevents flickering as
       // we pan and zoom; this relies on the browser anti-aliasing pixels
       // correctly.
-      const x = timeScale.timeToPx(data.timestamps[i]);
+      const x = timeScale.timeToPx(Time.fromSeconds(data.timestamps[i]));
       const xEnd = i === data.lastIdleValues.length - 1 ?
           finalX :
-          timeScale.timeToPx(data.timestamps[i + 1]);
+          timeScale.timeToPx(Time.fromSeconds(data.timestamps[i + 1]));
 
       const width = xEnd - x;
       const height = calculateY(data.lastFreqKHz[i]) - zeroY;
@@ -402,10 +403,11 @@ class CpuFreqTrack extends Track<Config, Data> {
       ctx.fillStyle = `hsl(${hue}, 45%, 75%)`;
       ctx.strokeStyle = `hsl(${hue}, 45%, 45%)`;
 
-      const xStart = Math.floor(timeScale.timeToPx(this.hoveredTs));
+      const xStart =
+          Math.floor(timeScale.timeToPx(Time.fromSeconds(this.hoveredTs)));
       const xEnd = this.hoveredTsEnd === undefined ?
           endPx :
-          Math.floor(timeScale.timeToPx(this.hoveredTsEnd));
+          Math.floor(timeScale.timeToPx(Time.fromSeconds(this.hoveredTsEnd)));
       const y = zeroY - Math.round((this.hoveredValue / yMax) * RECT_HEIGHT);
 
       // Highlight line.
@@ -448,8 +450,8 @@ class CpuFreqTrack extends Track<Config, Data> {
         this.getHeight(),
         timeScale.timeToPx(visibleWindowTime.start),
         timeScale.timeToPx(visibleWindowTime.end),
-        timeScale.timeToPx(data.start),
-        timeScale.timeToPx(data.end));
+        timeScale.timeToPx(Time.fromSeconds(data.start)),
+        timeScale.timeToPx(Time.fromSeconds(data.end)));
   }
 
   onMouseMove(pos: {x: number, y: number}) {

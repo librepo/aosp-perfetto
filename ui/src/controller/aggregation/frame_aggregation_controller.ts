@@ -48,8 +48,8 @@ export class FrameAggregationController extends AggregationController {
         MAX(dur) as maxDur
         FROM actual_frame_timeline_slice
         WHERE track_id IN (${selectedSqlTrackIds}) AND
-        ts + dur > ${toNs(area.startSec)} AND
-        ts < ${toNs(area.endSec)} group by jank_type`;
+        ts + dur > ${toNs(area.start)} AND
+        ts < ${toNs(area.end)} group by jank_type`;
 
     await engine.query(query);
     return true;

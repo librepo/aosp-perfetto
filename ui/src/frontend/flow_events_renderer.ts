@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {TimeType} from '../common/time';
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {ALL_CATEGORIES, getFlowCategories} from './flow_events_panel';
 import {Flow, FlowPoint, globals} from './globals';
@@ -139,7 +140,7 @@ export class FlowEventsRenderer {
     };
   }
 
-  private getXCoordinate(ts: number): number {
+  private getXCoordinate(ts: TimeType): number {
     return globals.frontendLocalState.timeScale.timeToPx(ts);
   }
 

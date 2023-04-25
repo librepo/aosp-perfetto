@@ -22,7 +22,7 @@ import {
   LogEntries,
   LogEntriesKey,
 } from '../common/logs';
-import {formatTimestamp} from '../common/time';
+import {Duration, Time} from '../common/time';
 import {TimeSpan} from '../common/time';
 
 import {SELECTED_LOG_ROWS_COLOR} from './css_constants';
@@ -80,11 +80,12 @@ export class LogPanel extends Panel<{}> {
   }
 
   onRowOver(ts: number) {
-    globals.dispatch(Actions.setHoverCursorTimestamp({ts}));
+    globals.dispatch(
+        Actions.setHoverCursorTimestamp({ts: Time.fromSeconds(ts)}));
   }
 
   onRowOut() {
-    globals.dispatch(Actions.setHoverCursorTimestamp({ts: -1}));
+    globals.dispatch(Actions.setHoverCursorTimestamp({ts: Time.NULL}));
   }
 
   private totalRows():
@@ -146,11 +147,11 @@ export class LogPanel extends Panel<{}> {
               {
                 'class': isStale ? 'stale' : '',
                 style,
-                'onmouseover': this.onRowOver.bind(this, ts / 1e9),
+                'onmouseover': this.onRowOver.bind(this, ts),
                 'onmouseout': this.onRowOut.bind(this),
               },
               m('.cell',
-                formatTimestamp(ts / 1e9 - globals.state.traceTime.startSec)),
+                Duration.format(Time.delta(globals.state.traceTime.start, ts))),
               m('.cell', priorityLetter || '?'),
               m('.cell', tags[i]),
               hasProcessNames ? m('.cell.with-process', processNames[i]) :

@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {fromNs} from '../common/time';
+import {Time} from '../common/time';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
@@ -45,8 +45,8 @@ export class TickmarkPanel extends Panel {
 
     const data = globals.searchSummary;
     for (let i = 0; i < data.tsStarts.length; i++) {
-      const tStart = data.tsStarts[i];
-      const tEnd = data.tsEnds[i];
+      const tStart = Time.fromRaw(data.tsStarts[i]);
+      const tEnd = Time.fromRaw(data.tsEnds[i]);
       if (tEnd <= visibleWindowTime.start || tStart >= visibleWindowTime.end) {
         continue;
       }
@@ -61,7 +61,8 @@ export class TickmarkPanel extends Panel {
           size.height);
     }
     const index = globals.state.searchIndex;
-    const startSec = fromNs(globals.currentSearchResults.tsStarts[index]);
+    const startSec =
+        Time.fromNanos(globals.currentSearchResults.tsStarts[index]);
     const triangleStart =
         Math.max(timeScale.timeToPx(startSec), 0) + TRACK_SHELL_WIDTH;
     ctx.fillStyle = '#000';

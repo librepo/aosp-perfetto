@@ -15,7 +15,7 @@
 import m from 'mithril';
 
 import {Actions} from '../common/actions';
-import {TimeSpan} from '../common/time';
+import {Time, TimeSpan} from '../common/time';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {DetailsPanel} from './details_panel';
@@ -45,8 +45,8 @@ function onTimeRangeBoundary(mousePos: number): 'START'|'END'|null {
     const area = globals.frontendLocalState.selectedArea ?
         globals.frontendLocalState.selectedArea :
         globals.state.areas[selection.areaId];
-    const start = globals.frontendLocalState.timeScale.timeToPx(area.startSec);
-    const end = globals.frontendLocalState.timeScale.timeToPx(area.endSec);
+    const start = globals.frontendLocalState.timeScale.timeToPx(area.start);
+    const end = globals.frontendLocalState.timeScale.timeToPx(area.end);
     const startDrag = mousePos - TRACK_SHELL_WIDTH;
     const startDistance = Math.abs(start - startDrag);
     const endDistance = Math.abs(end - startDrag);
@@ -116,14 +116,14 @@ class TraceViewer implements m.ClassComponent {
         const vizTime = globals.frontendLocalState.visibleWindowTime;
         const origDelta = vizTime.duration;
         const tDelta = frontendLocalState.timeScale.deltaPxToDuration(pannedPx);
-        let tStart = vizTime.start + tDelta;
-        let tEnd = vizTime.end + tDelta;
-        if (tStart < traceTime.startSec) {
-          tStart = traceTime.startSec;
-          tEnd = tStart + origDelta;
-        } else if (tEnd > traceTime.endSec) {
-          tEnd = traceTime.endSec;
-          tStart = tEnd - origDelta;
+        let tStart = Time.add(vizTime.start, tDelta);
+        let tEnd = Time.add(vizTime.end, tDelta);
+        if (tStart < traceTime.start) {
+          tStart = traceTime.start;
+          tEnd = Time.add(tStart, origDelta);
+        } else if (tEnd > traceTime.end) {
+          tEnd = traceTime.end;
+          tStart = Time.sub(tEnd, origDelta);
         }
         frontendLocalState.updateVisibleTime(new TimeSpan(tStart, tEnd));
         // If the user has panned they no longer need the hint.
@@ -163,19 +163,18 @@ class TraceViewer implements m.ClassComponent {
             // Have to check again for when one boundary crosses over the other.
             const curBoundary = onTimeRangeBoundary(prevX);
             if (curBoundary == null) return;
-            const keepTime =
-                curBoundary === 'START' ? area.endSec : area.startSec;
+            const keepTime = curBoundary === 'START' ? area.end : area.start;
             // Don't drag selection outside of current screen.
             if (newTime < keepTime) {
-              newTime = Math.max(newTime, scale.pxToTime(scale.startPx));
+              newTime = Time.max(newTime, scale.pxToTime(scale.startPx));
             } else {
-              newTime = Math.min(newTime, scale.pxToTime(scale.endPx));
+              newTime = Time.min(newTime, scale.pxToTime(scale.endPx));
             }
             // When editing the time range we always use the saved tracks,
             // since these will not change.
             frontendLocalState.selectArea(
-                Math.max(Math.min(keepTime, newTime), traceTime.startSec),
-                Math.min(Math.max(keepTime, newTime), traceTime.endSec),
+                Time.max(Time.min(keepTime, newTime), traceTime.start),
+                Time.min(Time.max(keepTime, newTime), traceTime.end),
                 globals.state.areas[selection.areaId].tracks);
           }
         } else {

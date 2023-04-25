@@ -23,11 +23,12 @@ import {
 
 import {featureFlags} from './feature_flags';
 import {
-  defaultTraceTime,
+  getDefaultTraceTime,
   NonSerializableState,
   State,
   STATE_VERSION,
 } from './state';
+import {Duration, Time} from './time';
 
 const AUTOLOAD_STARTED_CONFIG_FLAG = featureFlags.register({
   id: 'autoloadStartedConfig',
@@ -84,7 +85,7 @@ export function createEmptyState(): State {
     version: STATE_VERSION,
     nextId: '-1',
     newEngineMode: 'USE_HTTP_RPC_IF_AVAILABLE',
-    traceTime: {...defaultTraceTime},
+    traceTime: {...getDefaultTraceTime()},
     tracks: {},
     uiTrackIdByTraceTrackId: {},
     utidToThreadSortKey: {},
@@ -108,9 +109,9 @@ export function createEmptyState(): State {
 
     frontendLocalState: {
       visibleState: {
-        ...defaultTraceTime,
+        ...getDefaultTraceTime(),
         lastUpdate: 0,
-        resolution: 0,
+        resolution: Duration.ZERO,
       },
     },
 
@@ -142,8 +143,8 @@ export function createEmptyState(): State {
     sidebarVisible: true,
     hoveredUtid: -1,
     hoveredPid: -1,
-    hoverCursorTimestamp: -1,
-    hoveredNoteTimestamp: -1,
+    hoverCursorTimestamp: Time.NULL,
+    hoveredNoteTimestamp: Time.NULL,
     highlightedSliceId: -1,
     focusedFlowIdLeft: -1,
     focusedFlowIdRight: -1,

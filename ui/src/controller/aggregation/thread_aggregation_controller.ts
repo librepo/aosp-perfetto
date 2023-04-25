@@ -60,8 +60,8 @@ export class ThreadAggregationController extends AggregationController {
       JOIN thread USING(upid)
       JOIN thread_state USING(utid)
       WHERE utid IN (${this.utids}) AND
-      thread_state.ts + thread_state.dur > ${toNs(area.startSec)} AND
-      thread_state.ts < ${toNs(area.endSec)}
+      thread_state.ts + thread_state.dur > ${toNs(area.start)} AND
+      thread_state.ts < ${toNs(area.end)}
       GROUP BY utid, concat_state
     `;
 
@@ -78,8 +78,8 @@ export class ThreadAggregationController extends AggregationController {
       JOIN thread USING(upid)
       JOIN thread_state USING(utid)
       WHERE utid IN (${this.utids}) AND thread_state.ts + thread_state.dur > ${
-            toNs(area.startSec)} AND
-      thread_state.ts < ${toNs(area.endSec)}
+            toNs(area.start)} AND
+      thread_state.ts < ${toNs(area.end)}
       GROUP BY state, io_wait`;
     const result = await engine.query(query);
 

@@ -33,6 +33,7 @@ import {
   TraceUrlSource,
   TrackSortKey,
 } from './state';
+import {Time} from './time';
 
 function fakeTrack(state: State, args: {
   id: string,
@@ -459,8 +460,12 @@ test('heap profile opens flamegraph', () => {
   const state = createEmptyState();
 
   const afterSelectingPerf = produce(state, (draft) => {
-    StateActions.selectHeapProfile(
-        draft, {id: 0, upid: 0, ts: 0, type: ProfileType.JAVA_HEAP_GRAPH});
+    StateActions.selectHeapProfile(draft, {
+      id: 0,
+      upid: 0,
+      ts: Time.ZERO,
+      type: ProfileType.JAVA_HEAP_GRAPH,
+    });
   });
 
   expect(assertExists(afterSelectingPerf.currentFlamegraphState).type)

@@ -25,7 +25,7 @@ import {Engine} from '../common/engine';
 import {MetricResult} from '../common/metric_data';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {CallsiteInfo, EngineConfig, ProfileType, State} from '../common/state';
-import {fromNs, toNs} from '../common/time';
+import {Duration, DurationType, TimeType} from '../common/time';
 
 import {Analytics, initAnalytics} from './analytics';
 import {BottomTabList} from './bottom_tab';
@@ -41,18 +41,18 @@ type AggregateDataStore = Map<string, AggregateData>;
 type Description = Map<string, string>;
 
 export interface SliceDetails {
-  ts?: number;
+  ts?: TimeType;
   absTime?: string;
-  dur?: number;
-  threadTs?: number;
-  threadDur?: number;
+  dur?: DurationType;
+  threadTs?: TimeType;
+  threadDur?: DurationType;
   priority?: number;
   endState?: string|null;
   cpu?: number;
   id?: number;
   threadStateId?: number;
   utid?: number;
-  wakeupTs?: number;
+  wakeupTs?: TimeType;
   wakerUtid?: number;
   wakerCpu?: number;
   category?: string;
@@ -75,8 +75,8 @@ export interface FlowPoint {
   sliceName: string;
   sliceCategory: string;
   sliceId: number;
-  sliceStartTs: number;
-  sliceEndTs: number;
+  sliceStartTs: TimeType;
+  sliceEndTs: TimeType;
   // Thread and process info. Only set in sliceSelected not in areaSelected as
   // the latter doesn't display per-flow info and it'd be a waste to join
   // additional tables for undisplayed info in that case. Nothing precludes
@@ -104,16 +104,16 @@ export interface Flow {
 }
 
 export interface CounterDetails {
-  startTime?: number;
+  startTime?: TimeType;
   value?: number;
   delta?: number;
-  duration?: number;
+  duration?: DurationType;
   name?: string;
 }
 
 export interface ThreadStateDetails {
-  ts?: number;
-  dur?: number;
+  ts?: TimeType;
+  dur?: DurationType;
 }
 
 export interface FlamegraphDetails {
@@ -161,7 +161,7 @@ type ThreadMap = Map<number, ThreadDesc>;
 
 export interface FtraceEvent {
   id: number;
-  ts: number;
+  ts: TimeType;
   name: string;
   cpu: number;
   thread: string|null;
@@ -530,7 +530,7 @@ class Globals {
     this.aggregateDataStore.set(kind, data);
   }
 
-  getCurResolution() {
+  getCurResolution(): DurationType {
     // Truncate the resolution to the closest power of 2 (in nanosecond space).
     // We choose to work in ns space because resolution is consumed be track
     // controllers for quantization and they rely on resolution to be a power
@@ -541,22 +541,21 @@ class Globals {
     // levels. Logic: each zoom level represents a delta of 0.1 * (visible
     // window span). Therefore, zooming out by six levels is 1.1^6 ~= 2.
     // Similarily, zooming in six levels is 0.9^6 ~= 0.5.
-    const pxToSec = this.frontendLocalState.timeScale.deltaPxToDuration(1);
+    const pxDuration = this.frontendLocalState.timeScale.deltaPxToDuration(1);
     // TODO(b/186265930): Remove once fixed:
-    if (!isFinite(pxToSec)) {
-      // Resolution is in pixels per second so 1000 means 1px = 1ms.
-      console.error(`b/186265930: Bad pxToSec suppressed ${pxToSec}`);
-      return fromNs(Math.pow(2, Math.floor(Math.log2(toNs(1000)))));
+    if (!isFinite(pxDuration)) {
+      console.error(`b/186265930: Bad pxDuration suppressed ${pxDuration}`);
+      return Duration.bitFloor(Duration.fromSeconds(1000));
     }
-    const pxToNs = Math.max(toNs(pxToSec), 1);
-    const resolution = fromNs(Math.pow(2, Math.floor(Math.log2(pxToNs))));
-    const log2 = Math.log2(toNs(resolution));
+    const pxToNs = Duration.max(pxDuration, Duration.fromNanos(1));
+    const resolution = Duration.bitFloor(pxToNs);
+    const log2 = Math.log2(Duration.toNanos(resolution));
     if (log2 % 1 !== 0) {
       throw new Error(`Resolution should be a power of two.
-        pxToSec: ${pxToSec},
+        pxDuration: ${pxDuration},
         pxToNs: ${pxToNs},
         resolution: ${resolution},
-        log2: ${Math.log2(toNs(resolution))}`);
+        log2: ${Math.log2(Duration.toNanos(resolution))}`);
     }
     return resolution;
   }

@@ -16,7 +16,7 @@ import {assertExists, assertTrue} from '../base/logging';
 import {Engine} from '../common/engine';
 import {Registry} from '../common/registry';
 import {TraceTime, TrackState} from '../common/state';
-import {fromNs, toNs} from '../common/time';
+import {Duration, Time, toNs} from '../common/time';
 import {LIMIT, TrackData} from '../common/track_data';
 import {globals} from '../frontend/globals';
 import {publishTrackData} from '../frontend/publish';
@@ -138,14 +138,14 @@ export abstract class TrackController<
       // We request more data than the window, so add window duration to find
       // the previous window.
       const prevWindowStart =
-          this.data.start + (traceTime.startSec - traceTime.endSec);
-      return traceTime.startSec !== prevWindowStart;
+          this.data.start + (traceTime.start - traceTime.end);
+      return traceTime.start !== prevWindowStart;
     }
 
     // Otherwise request more data only when out of range of current data or
     // resolution has changed.
-    const inRange = traceTime.startSec >= this.data.start &&
-        traceTime.endSec <= this.data.end;
+    const inRange =
+        traceTime.start >= this.data.start && traceTime.end <= this.data.end;
     return !inRange ||
         this.data.resolution !==
         globals.state.frontendLocalState.visibleState.resolution;
@@ -163,7 +163,7 @@ export abstract class TrackController<
     }
 
     const bounds = globals.state.traceTime;
-    const traceDurNs = toNs(bounds.endSec - bounds.startSec);
+    const traceDurNs = toNs(bounds.end - bounds.start);
 
     // For large traces, going through the raw table in the most zoomed-out
     // states can be very expensive as this can involve going through O(millions
@@ -236,7 +236,7 @@ export abstract class TrackController<
         visibleState.resolution === Infinity) {
       return;
     }
-    const dur = visibleState.endSec - visibleState.startSec;
+    const dur = Time.delta(visibleState.start, visibleState.end);
     if (globals.state.visibleTracks.includes(this.trackId) &&
         this.shouldRequestData(visibleState)) {
       if (this.requestingData) {
@@ -254,15 +254,12 @@ export abstract class TrackController<
               this.isSetup = true;
               let resolution = visibleState.resolution;
               // TODO(hjd): We shouldn't have to be so defensive here.
-              if (Math.log2(toNs(resolution)) % 1 !== 0) {
-                // resolution is in pixels per second so 1000 means
-                // 1px = 1ms.
-                resolution =
-                    fromNs(Math.pow(2, Math.floor(Math.log2(toNs(1000)))));
+              if (Math.log2(Duration.toNanos(resolution)) % 1 !== 0) {
+                resolution = Duration.bitFloor(Duration.fromSeconds(1));
               }
               return this.onBoundsChange(
-                  visibleState.startSec - dur,
-                  visibleState.endSec + dur,
+                  Time.sub(visibleState.start, dur),
+                  Time.add(visibleState.end, dur),
                   resolution);
             })
             .then((data) => {

@@ -22,7 +22,7 @@ import {
 } from '../common/colorizer';
 import {NUM} from '../common/query_result';
 import {Selection, SelectionKind} from '../common/state';
-import {fromNs, toNs} from '../common/time';
+import {Time, toNs} from '../common/time';
 
 import {checkerboardExcept} from './checkerboard';
 import {globals} from './globals';
@@ -89,7 +89,7 @@ function filterVisibleSlices<S extends Slice>(
   // For all slice in slices: slice.startS > endS (e.g. all slices are to the
   // right). Since the slices are sorted by startS we can check this easily:
   const maybeFirstSlice: S|undefined = slices[0];
-  if (maybeFirstSlice && maybeFirstSlice.startS > endS) {
+  if (maybeFirstSlice && maybeFirstSlice.start > endS) {
     return [];
   }
   // It's not possible to easily check the analogous edge case where all slices
@@ -108,15 +108,15 @@ function filterVisibleSlices<S extends Slice>(
   let endIdx = slices.length;
   for (; startIdx < endIdx; ++startIdx) {
     const slice = slices[startIdx];
-    const sliceEndS = slice.startS + slice.durationS;
-    if (sliceEndS >= startS && slice.startS <= endS) {
+    const sliceEndS = slice.start + slice.duration;
+    if (sliceEndS >= startS && slice.start <= endS) {
       break;
     }
   }
   for (; startIdx < endIdx; --endIdx) {
     const slice = slices[endIdx - 1];
-    const sliceEndS = slice.startS + slice.durationS;
-    if (sliceEndS >= startS && slice.startS <= endS) {
+    const sliceEndS = slice.start + slice.duration;
+    if (sliceEndS >= startS && slice.start <= endS) {
       break;
     }
   }
@@ -328,8 +328,8 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
       // partially visible. This might end up with a negative x if the
       // slice starts before the visible time or with a width that overflows
       // pxEnd.
-      slice.x = timeScale.timeToPx(slice.startS);
-      slice.w = timeScale.deltaTimeToPx(slice.durationS);
+      slice.x = timeScale.timeToPx(slice.start);
+      slice.w = timeScale.deltaTimeToPx(slice.duration);
       if (slice.flags & SLICE_FLAGS_INSTANT) {
         // In the case of an instant slice, set the slice geometry on the
         // bounding box that will contain the chevron.
@@ -431,8 +431,8 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
         this.getHeight(),
         timeScale.timeToPx(vizTime.start),
         timeScale.timeToPx(vizTime.end),
-        timeScale.timeToPx(fromNs(this.slicesKey.startNs)),
-        timeScale.timeToPx(fromNs(this.slicesKey.endNs)));
+        timeScale.timeToPx(Time.fromNanos(this.slicesKey.startNs)),
+        timeScale.timeToPx(Time.fromNanos(this.slicesKey.endNs)));
 
     // TODO(hjd): Remove this.
     // The only thing this does is drawing the sched latency arrow. We should
@@ -623,8 +623,8 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
 
     return {
       id: row.id,
-      startS: fromNs(startNsQ),
-      durationS: fromNs(endNsQ - startNsQ),
+      start: Time.fromRaw(startNsQ),
+      duration: Time.delta(Time.fromRaw(startNsQ), Time.fromRaw(endNsQ)),
       flags,
       depth: row.depth,
       title: '',

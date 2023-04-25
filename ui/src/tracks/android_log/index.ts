@@ -14,7 +14,7 @@
 
 import {PluginContext} from '../../common/plugin_api';
 import {NUM} from '../../common/query_result';
-import {fromNs, toNsCeil, toNsFloor} from '../../common/time';
+import {Duration, fromNs, Time, toNsCeil, toNsFloor} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {LIMIT} from '../../common/track_data';
 import {
@@ -119,8 +119,8 @@ class AndroidLogTrack extends Track<Config, Data> {
 
     if (data === undefined) return;  // Can't possibly draw anything.
 
-    const dataStartPx = timeScale.timeToPx(data.start);
-    const dataEndPx = timeScale.timeToPx(data.end);
+    const dataStartPx = timeScale.timeToPx(Time.fromSeconds(data.start));
+    const dataEndPx = timeScale.timeToPx(Time.fromSeconds(data.end));
     const visibleStartPx = timeScale.timeToPx(visibleWindowTime.start);
     const visibleEndPx = timeScale.timeToPx(visibleWindowTime.end);
 
@@ -132,8 +132,8 @@ class AndroidLogTrack extends Track<Config, Data> {
         dataStartPx,
         dataEndPx);
 
-    const quantWidth =
-        Math.max(EVT_PX, timeScale.deltaTimeToPx(data.resolution));
+    const quantWidth = Math.max(
+        EVT_PX, timeScale.deltaTimeToPx(Duration.fromSeconds(data.resolution)));
     const blockH = RECT_HEIGHT / LEVELS.length;
     for (let i = 0; i < data.timestamps.length; i++) {
       for (let lev = 0; lev < LEVELS.length; lev++) {
@@ -143,7 +143,8 @@ class AndroidLogTrack extends Track<Config, Data> {
         }
         if (!hasEventsForCurColor) continue;
         ctx.fillStyle = LEVELS[lev].color;
-        const px = Math.floor(timeScale.timeToPx(data.timestamps[i]));
+        const px = Math.floor(
+            timeScale.timeToPx(Time.fromSeconds(data.timestamps[i])));
         ctx.fillRect(px, MARGIN_TOP + blockH * lev, quantWidth, blockH);
       }  // for(lev)
     }    // for (timestamps)

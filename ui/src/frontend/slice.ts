@@ -13,13 +13,14 @@
 // limitations under the License.
 
 import {Color} from '../common/colorizer';
+import {DurationType, TimeType} from '../common/time';
 
 export interface Slice {
   // These properties are updated only once per query result when the Slice
   // object is created and don't change afterwards.
   readonly id: number;
-  readonly startS: number;
-  readonly durationS: number;
+  readonly start: TimeType;
+  readonly duration: DurationType;
   readonly depth: number;
   readonly flags: number;
 

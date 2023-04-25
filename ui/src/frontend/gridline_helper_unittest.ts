@@ -20,7 +20,7 @@ import {TimeScale} from './time_scale';
 const pattern1 = '|....:....';
 const pattern2 = '|.:.';
 const pattern5 = '|....';
-const timeScale = new TimeScale(new TimeSpan(0, 1), [1, 2]);
+const timeScale = new TimeScale(TimeSpan.fromSeconds(0, 1), [1, 2]);
 
 test('gridline helper to have sensible step sizes', () => {
   expect(getStepSize(10, 14)).toEqual([1, pattern1]);
@@ -57,7 +57,7 @@ test('gridline helper to always return a reasonable number of steps', () => {
 describe('TickGenerator with range 0.0-1.0 and room for 2 labels', () => {
   let tickGen: TickGenerator|undefined = undefined;
   beforeAll(() => {
-    const timeSpan = new TimeSpan(0.0, 1.0);
+    const timeSpan = TimeSpan.fromSeconds(0.0, 1.0);
     const timeScale = new TimeScale(timeSpan, [0, 200]);
     tickGen = new TickGenerator(timeScale, {minLabelPx: 100});
   });
@@ -86,7 +86,7 @@ describe('TickGenerator with range 0.0-1.0 and room for 2 labels', () => {
 describe('TickGenerator with range 0.3-1.3 and room for 2 labels', () => {
   let tickGen: TickGenerator|undefined = undefined;
   beforeAll(() => {
-    const timeSpan = new TimeSpan(0.3, 1.3);
+    const timeSpan = TimeSpan.fromSeconds(0.3, 1.3);
     const timeScale = new TimeScale(timeSpan, [0, 200]);
     tickGen = new TickGenerator(timeScale, {minLabelPx: 100});
   });
@@ -115,7 +115,7 @@ describe('TickGenerator with range 0.3-1.3 and room for 2 labels', () => {
 describe('TickGenerator with range 0.0-0.2 and room for 1 label', () => {
   let tickGen: TickGenerator|undefined = undefined;
   beforeAll(() => {
-    const timeSpan = new TimeSpan(0.0, 0.2);
+    const timeSpan = TimeSpan.fromSeconds(0.0, 0.2);
     const timeScale = new TimeScale(timeSpan, [0, 100]);
     tickGen = new TickGenerator(timeScale, {minLabelPx: 100});
   });
@@ -138,7 +138,7 @@ describe('TickGenerator with range 0.0-0.2 and room for 1 label', () => {
 describe('TickGenerator with range 0.0-0.1 and room for 1 label', () => {
   let tickGen: TickGenerator|undefined = undefined;
   beforeAll(() => {
-    const timeSpan = new TimeSpan(0.0, 0.1);
+    const timeSpan = TimeSpan.fromSeconds(0.0, 0.1);
     const timeScale = new TimeScale(timeSpan, [0, 100]);
     tickGen = new TickGenerator(timeScale, {minLabelPx: 100});
   });
@@ -168,7 +168,7 @@ describe('TickGenerator with range 0.0-0.1 and room for 1 label', () => {
 describe('TickGenerator with a very small timespan', () => {
   let tickGen: TickGenerator|undefined = undefined;
   beforeAll(() => {
-    const timeSpan = new TimeSpan(0.0, 1e-9);
+    const timeSpan = TimeSpan.fromSeconds(0.0, 1e-9);
     const timeScale = new TimeScale(timeSpan, [0, 100]);
     tickGen = new TickGenerator(timeScale, {minLabelPx: 100});
   });
@@ -197,7 +197,7 @@ describe('TickGenerator with a very small timespan', () => {
 describe('TickGenerator with a very large timespan', () => {
   let tickGen: TickGenerator|undefined = undefined;
   beforeAll(() => {
-    const timeSpan = new TimeSpan(0.0, 1e9);
+    const timeSpan = TimeSpan.fromSeconds(0.0, 1e9);
     const timeScale = new TimeScale(timeSpan, [0, 100]);
     tickGen = new TickGenerator(timeScale, {minLabelPx: 100});
   });
@@ -229,7 +229,7 @@ describe('TickGenerator where the timespan has a dynamic range of 1e12', () => {
   // handle.
   let tickGen: TickGenerator|undefined = undefined;
   beforeAll(() => {
-    const timeSpan = new TimeSpan(1000, 1000.000000001);
+    const timeSpan = TimeSpan.fromSeconds(1000, 1000.000000001);
     const timeScale = new TimeScale(timeSpan, [0, 100]);
     tickGen = new TickGenerator(timeScale, {minLabelPx: 100});
   });
@@ -261,7 +261,7 @@ describe(
       // We don't expect this to work, just wanna make sure it doesn't crash or
       // get stuck
       it('should not crash or get stuck in an infinite loop', () => {
-        const timeSpan = new TimeSpan(1000, 1000.000000000001);
+        const timeSpan = TimeSpan.fromSeconds(1000, 1000.000000000001);
         const timeScale = new TimeScale(timeSpan, [0, 100]);
         new TickGenerator(timeScale);
       });
@@ -273,7 +273,7 @@ describe(
       // We don't expect this to work, just wanna make sure it doesn't crash or
       // get stuck
       it('should not crash or get stuck in an infinite loop', () => {
-        const timeSpan = new TimeSpan(1000, 1000.000000000001);
+        const timeSpan = TimeSpan.fromSeconds(1000, 1000.000000000001);
         const timeScale = new TimeScale(timeSpan, [0, 100]);
         new TickGenerator(timeScale);
       });
@@ -281,7 +281,7 @@ describe(
 
 test('TickGenerator constructed with a 0 width throws an error', () => {
   expect(() => {
-    const timeScale = new TimeScale(new TimeSpan(0.0, 1.0), [0, 0]);
+    const timeScale = new TimeScale(TimeSpan.fromSeconds(0.0, 1.0), [0, 0]);
     new TickGenerator(timeScale);
   }).toThrow(Error);
 });
@@ -296,7 +296,7 @@ test(
 
 test('TickGenerator constructed with a 0 duration throws an error', () => {
   expect(() => {
-    const timeScale = new TimeScale(new TimeSpan(0.0, 0.0), [0, 1]);
+    const timeScale = new TimeScale(TimeSpan.fromSeconds(0.0, 0.0), [0, 1]);
     new TickGenerator(timeScale);
   }).toThrow(Error);
 });

@@ -14,10 +14,11 @@
 
 import m from 'mithril';
 
-import {fromNs, timeToCode} from '../common/time';
+import {Duration, Time} from '../common/time';
 
 import {globals} from './globals';
 import {Panel} from './panel';
+import {toTraceTime} from './sql_types';
 
 interface CounterDetailsPanelAttrs {}
 
@@ -37,7 +38,8 @@ export class CounterDetailsPanel extends Panel<CounterDetailsPanelAttrs> {
                    m('tr', m('th', `Name`), m('td', `${counterInfo.name}`)),
                    m('tr',
                      m('th', `Start time`),
-                     m('td', `${timeToCode(counterInfo.startTime)}`)),
+                     m('td',
+                       `${Time.toCode(toTraceTime(counterInfo.startTime))}`)),
                    m('tr',
                      m('th', `Value`),
                      m('td', `${counterInfo.value.toLocaleString()}`)),
@@ -46,7 +48,7 @@ export class CounterDetailsPanel extends Panel<CounterDetailsPanelAttrs> {
                      m('td', `${counterInfo.delta.toLocaleString()}`)),
                    m('tr',
                      m('th', `Duration`),
-                     m('td', `${timeToCode(fromNs(counterInfo.duration))}`)),
+                     m('td', `${Duration.toCode(counterInfo.duration)}`)),
                  ])],
               ));
     } else {
