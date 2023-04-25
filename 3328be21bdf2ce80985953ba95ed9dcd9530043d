@@ -16,6 +16,24 @@
       "message": "Ah I sent aosp/2561851 but you beat me out. LGTM!",
       "revId": "3328be21bdf2ce80985953ba95ed9dcd9530043d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d06d104_b661f2ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2023-04-25T13:43:59Z",
+      "side": 1,
+      "message": "Thanks! 😊",
+      "parentUuid": "b598e0d2_158cf256",
+      "revId": "3328be21bdf2ce80985953ba95ed9dcd9530043d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
