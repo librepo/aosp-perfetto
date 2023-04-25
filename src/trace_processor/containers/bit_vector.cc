@@ -88,6 +88,76 @@ BitVector::BitVector(std::vector<uint64_t> words,
     words_.resize(words_.size() + 8 - (words_.size() % 8u));
 }
 
+void BitVector::Resize(uint32_t new_size, bool filler) {
+  uint32_t old_size = size_;
+  if (new_size == old_size)
+    return;
+
+  // Empty bitvectors should be memory efficient so we don't keep any data
+  // around in the bitvector.
+  if (new_size == 0) {
+    words_.clear();
+    counts_.clear();
+    size_ = 0;
+    return;
+  }
+
+  // Compute the address of the new last bit in the bitvector.
+  Address last_addr = IndexToAddress(new_size - 1);
+  uint32_t old_blocks_size = static_cast<uint32_t>(counts_.size());
+  uint32_t new_blocks_size = last_addr.block_idx + 1;
+
+  // Resize the block and count vectors to have the correct number of entries.
+  words_.resize(Block::kWords * new_blocks_size);
+  counts_.resize(new_blocks_size);
+
+  if (new_size > old_size) {
+    if (filler) {
+      // If the new space should be filled with ones, then set all the bits
+      // between the address of the old size and the new last address.
+      const Address& start = IndexToAddress(old_size);
+      Set(start, last_addr);
+
+      // We then need to update the counts vector to match the changes we
+      // made to the blocks.
+
+      // We start by adding the bits we set in the first block to the
+      // cummulative count before the range we changed.
+      Address end_of_block = {start.block_idx,
+                              {Block::kWords - 1, BitWord::kBits - 1}};
+      uint32_t count_in_block_after_end =
+          AddressToIndex(end_of_block) - AddressToIndex(start) + 1;
+      uint32_t set_count = CountSetBits() + count_in_block_after_end;
+
+      for (uint32_t i = start.block_idx + 1; i <= last_addr.block_idx; ++i) {
+        // Set the count to the cummulative count so far.
+        counts_[i] = set_count;
+
+        // Add a full block of set bits to the count.
+        set_count += Block::kBits;
+      }
+    } else {
+      // If the newly added bits are false, we just need to update the
+      // counts vector with the current size of the bitvector for all
+      // the newly added blocks.
+      if (new_blocks_size > old_blocks_size) {
+        uint32_t count = CountSetBits();
+        for (uint32_t i = old_blocks_size; i < new_blocks_size; ++i) {
+          counts_[i] = count;
+        }
+      }
+    }
+  } else {
+    // Throw away all the bits after the new last bit. We do this to make
+    // future lookup, append and resize operations not have to worrying about
+    // trailing garbage bits in the last block.
+    BlockFromIndex(last_addr.block_idx).ClearAfter(last_addr.block_offset);
+  }
+
+  // Actually update the size.
+  size_ = new_size;
+}
+
 BitVector BitVector::Copy() const {
   return BitVector(words_, counts_, size_);
 }
@@ -100,21 +170,44 @@ BitVector::SetBitsIterator BitVector::IterateSetBits() const {
   return SetBitsIterator(this);
 }
 
+BitVector BitVector::Not() const {
+  Builder builder(size());
+
+  // Append all words from all blocks except the last one.
+  uint32_t full_words = size() / BitWord::kBits;
+  for (uint32_t i = 0; i < full_words; ++i) {
+    builder.AppendWord(ConstBitWord(&words_[i]).Not());
+  }
+
+  // Append bits from the last word.
+  uint32_t bits_from_last_word = size() % BitWord::kBits;
+  ConstBitWord last_word(&words_[full_words]);
+  for (uint32_t i = 0; i < bits_from_last_word; ++i) {
+    builder.Append(!last_word.IsSet(i));
+  }
+
+  return std::move(builder).Build();
+}
+
 void BitVector::UpdateSetBits(const BitVector& update) {
+  if (update.CountSetBits() == 0 || CountSetBits() == 0) {
+    *this = BitVector();
+    return;
+  }
   PERFETTO_DCHECK(update.size() <= CountSetBits());
 
   // Get the start and end ptrs for the current bitvector.
   // Safe because of the static_assert above.
-  auto* ptr = reinterpret_cast<uint64_t*>(words_.data());
-  const uint64_t* ptr_end = ptr + WordCeil(size());
+  uint64_t* ptr = words_.data();
+  const uint64_t* ptr_end = ptr + WordIndex(size());
 
-  // Get the start and end ptrs for the current bitvector.
+  // Get the start and end ptrs for the update bitvector.
   // Safe because of the static_assert above.
-  auto* update_ptr = reinterpret_cast<const uint64_t*>(update.words_.data());
-  const uint64_t* update_ptr_end = update_ptr + WordCeil(update.size());
+  const uint64_t* update_ptr = update.words_.data();
+  const uint64_t* update_ptr_end = update_ptr + WordIndex(update.size());
 
   // |update_unused_bits| contains |unused_bits_count| bits at the bottom
-  // which indicates the how the next |unused_bits_count| set bits in |this|
+  // which indicates how the next |unused_bits_count| set bits in |this|
   // should be changed. This is necessary because word boundaries in |this| will
   // almost always *not* match the word boundaries in |update|.
   uint64_t update_unused_bits = 0;
