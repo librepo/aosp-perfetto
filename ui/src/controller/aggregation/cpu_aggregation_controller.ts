@@ -46,8 +46,8 @@ export class CpuAggregationController extends AggregationController {
         JOIN thread_state USING(utid)
         WHERE cpu IN (${selectedCpus}) AND
         state = "Running" AND
-        thread_state.ts + thread_state.dur > ${toNs(area.startSec)} AND
-        thread_state.ts < ${toNs(area.endSec)} group by utid`;
+        thread_state.ts + thread_state.dur > ${toNs(area.start)} AND
+        thread_state.ts < ${toNs(area.end)} group by utid`;
 
     await engine.query(query);
     return true;

@@ -64,8 +64,8 @@ export class SliceAggregationController extends AggregationController {
         count(1) as occurrences
         FROM slices
         WHERE track_id IN (${selectedTrackIds}) AND
-        ts + dur > ${toNs(area.startSec)} AND
-        ts < ${toNs(area.endSec)} group by name`;
+        ts + dur > ${toNs(area.start)} AND
+        ts < ${toNs(area.end)} group by name`;
 
     await engine.query(query);
     return true;

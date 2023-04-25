@@ -13,9 +13,7 @@
 // limitations under the License.
 
 import {assertFalse, assertTrue} from '../base/logging';
-import {TimeSpan} from '../common/time';
-
-const MAX_ZOOM_SPAN_SEC = 1e-8;  // 10 ns.
+import {Duration, DurationType, Time, TimeSpan, TimeType} from '../common/time';
 
 /**
  * Defines a mapping between number and seconds for the entire application.
@@ -39,20 +37,25 @@ export class TimeScale {
     this.secPerPx = this.timeBounds.duration / (this._endPx - this._startPx);
   }
 
-  deltaTimeToPx(time: number): number {
-    return Math.round(time / this.secPerPx);
+  deltaTimeToPx(duration: DurationType): number {
+    return Math.round(Duration.toSeconds(duration) / this.secPerPx);
   }
 
-  timeToPx(time: number): number {
-    return this._startPx + (time - this.timeBounds.start) / this.secPerPx;
+  timeToPx(time: TimeType): number {
+    const timeFromStart = Time.delta(this.timeBounds.start, time);
+    const secFromStart = Duration.toSeconds(timeFromStart);
+    return this._startPx + secFromStart / this.secPerPx;
   }
 
-  pxToTime(px: number): number {
-    return this.timeBounds.start + (px - this._startPx) * this.secPerPx;
+  pxToTime(px: number): TimeType {
+    const pxFromStart = px - this.startPx;
+    return Time.add(
+        this.timeBounds.start,
+        Duration.fromSeconds(pxFromStart * this.secPerPx));
   }
 
-  deltaPxToDuration(px: number): number {
-    return px * this.secPerPx;
+  deltaPxToDuration(px: number): DurationType {
+    return Duration.fromSeconds(px * this.secPerPx);
   }
 
   setTimeBounds(timeBounds: TimeSpan) {
@@ -68,7 +71,7 @@ export class TimeScale {
     this.updateSlope();
   }
 
-  timeInBounds(time: number): boolean {
+  timeInBounds(time: TimeType): boolean {
     return this.timeBounds.isInBounds(time);
   }
 
@@ -92,15 +95,17 @@ export class TimeScale {
 export function computeZoom(
     scale: TimeScale, span: TimeSpan, zoomFactor: number, zoomPx: number):
     TimeSpan {
+  const MAX_ZOOM_DURATION = Duration.fromNanos(10);
   const startPx = scale.startPx;
   const endPx = scale.endPx;
   const deltaPx = endPx - startPx;
-  const deltaTime = span.end - span.start;
-  const newDeltaTime = Math.max(deltaTime * zoomFactor, MAX_ZOOM_SPAN_SEC);
+  const deltaTime = span.duration;
+  const newDeltaTime =
+      Duration.max(Duration.multiply(deltaTime, zoomFactor), MAX_ZOOM_DURATION);
   const clampedZoomPx = Math.max(startPx, Math.min(endPx, zoomPx));
   const zoomTime = scale.pxToTime(clampedZoomPx);
   const r = (clampedZoomPx - startPx) / deltaPx;
-  const newStartTime = zoomTime - newDeltaTime * r;
-  const newEndTime = newStartTime + newDeltaTime;
+  const newStartTime = Time.sub(zoomTime, Duration.multiply(newDeltaTime, r));
+  const newEndTime = Time.add(newStartTime, newDeltaTime);
   return new TimeSpan(newStartTime, newEndTime);
 }

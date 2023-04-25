@@ -15,7 +15,7 @@
 import {Engine} from '../common/engine';
 import {NUM, STR, STR_NULL} from '../common/query_result';
 import {FtraceFilterState, Pagination} from '../common/state';
-import {TimeSpan, toNsCeil, toNsFloor} from '../common/time';
+import {Time, TimeSpan, toNsCeil, toNsFloor} from '../common/time';
 import {FtraceEvent, globals} from '../frontend/globals';
 import {publishFtracePanelData} from '../frontend/publish';
 import {ratelimit} from '../frontend/rate_limiters';
@@ -34,7 +34,7 @@ interface RetVal {
 
 export class FtraceController extends Controller<'main'> {
   private engine: Engine;
-  private oldSpan: TimeSpan = new TimeSpan(0, 0);
+  private oldSpan: TimeSpan = TimeSpan.fromSeconds(0, 0);
   private oldFtraceFilter?: FtraceFilterState;
   private oldPagination?: Pagination;
 
@@ -143,7 +143,7 @@ export class FtraceController extends Controller<'main'> {
     for (let row = 0; it.valid(); it.next(), row++) {
       events.push({
         id: it.id,
-        ts: it.ts,
+        ts: Time.fromRaw(it.ts),
         name: it.name,
         cpu: it.cpu,
         thread: it.thread,

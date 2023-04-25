@@ -43,16 +43,16 @@ export class CounterAggregationController extends AggregationController {
     name,
     count(1) as count,
     round(sum(weighted_value)/${
-        toNs(area.endSec) - toNs(area.startSec)}, 2) as avg_value,
+        toNs(area.end) - toNs(area.start)}, 2) as avg_value,
     last as last_value,
     first as first_value,
     max(last) - min(first) as delta_value,
-    round((max(last) - min(first))/${area.endSec - area.startSec}, 2) as rate,
+    round((max(last) - min(first))/${area.end - area.start}, 2) as rate,
     min(value) as min_value,
     max(value) as max_value
     from
         (select *,
-        (min(ts + dur, ${toNs(area.endSec)}) - max(ts,${toNs(area.startSec)}))
+        (min(ts + dur, ${toNs(area.end)}) - max(ts,${toNs(area.start)}))
         * value as weighted_value,
         first_value(value) over
         (partition by track_id order by ts) as first,
@@ -61,8 +61,8 @@ export class CounterAggregationController extends AggregationController {
             range between unbounded preceding and unbounded following) as last
         from experimental_counter_dur
         where track_id in (${ids})
-        and ts + dur >= ${toNs(area.startSec)} and
-        ts <= ${toNs(area.endSec)})
+        and ts + dur >= ${toNs(area.start)} and
+        ts <= ${toNs(area.end)})
     join counter_track
     on track_id = counter_track.id
     group by track_id`;

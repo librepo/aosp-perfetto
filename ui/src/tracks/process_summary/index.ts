@@ -15,7 +15,11 @@
 import {colorForTid} from '../../common/colorizer';
 import {PluginContext} from '../../common/plugin_api';
 import {NUM} from '../../common/query_result';
-import {fromNs, toNs} from '../../common/time';
+import {
+  fromNs,
+  Time,
+  toNs,
+} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {LIMIT} from '../../common/track_data';
 import {
@@ -176,8 +180,8 @@ class ProcessSummaryTrack extends Track<Config, Data> {
         this.getHeight(),
         timeScale.timeToPx(visibleWindowTime.start),
         timeScale.timeToPx(visibleWindowTime.end),
-        timeScale.timeToPx(data.start),
-        timeScale.timeToPx(data.end));
+        timeScale.timeToPx(Time.fromSeconds(data.start)),
+        timeScale.timeToPx(Time.fromSeconds(data.end)));
 
     this.renderSummary(ctx, data);
   }
@@ -204,7 +208,7 @@ class ProcessSummaryTrack extends Track<Config, Data> {
       const utilization = Math.min(data.utilizations[i], 1);
       const startTime = i * data.bucketSizeSeconds + data.start;
 
-      lastX = Math.floor(timeScale.timeToPx(startTime));
+      lastX = Math.floor(timeScale.timeToPx(Time.fromSeconds(startTime)));
 
       ctx.lineTo(lastX, lastY);
       lastY = MARGIN_TOP + Math.round(SUMMARY_HEIGHT * (1 - utilization));

@@ -14,9 +14,9 @@
 
 import {Actions} from '../common/actions';
 import {EngineProxy} from '../common/engine';
-import {LONG, NUM, NUM_NULL, STR_NULL} from '../common/query_result';
+import {NUM, NUM_NULL, STR_NULL} from '../common/query_result';
 import {translateState} from '../common/thread_state';
-import {fromNs, timeToCode} from '../common/time';
+import {Duration, DurationType, Time, TimeType} from '../common/time';
 
 import {copyToClipboard} from './clipboard';
 import {globals} from './globals';
@@ -26,9 +26,6 @@ import {
   asUtid,
   SchedSqlId,
   ThreadStateSqlId,
-  timestampFromNanos,
-  toTraceTime,
-  TPTimestamp,
 } from './sql_types';
 import {
   constraintsToQueryFragment,
@@ -51,9 +48,9 @@ export interface ThreadState {
   // Id of the corresponding entry in the |sched| table.
   schedSqlId?: SchedSqlId;
   // Timestamp of the beginning of this thread state in nanoseconds.
-  ts: TPTimestamp;
+  ts: TimeType;
   // Duration of this thread state in nanoseconds.
-  dur: number;
+  dur: DurationType;
   // CPU id if this thread state corresponds to a thread running on the CPU.
   cpu?: number;
   // Human-readable name of this thread state.
@@ -89,7 +86,7 @@ export async function getThreadStateFromConstraints(
   const it = query.iter({
     threadStateSqlId: NUM,
     schedSqlId: NUM_NULL,
-    ts: LONG,
+    ts: NUM,
     dur: NUM,
     cpu: NUM_NULL,
     state: STR_NULL,
@@ -110,8 +107,8 @@ export async function getThreadStateFromConstraints(
     result.push({
       threadStateSqlId: it.threadStateSqlId as ThreadStateSqlId,
       schedSqlId: fromNumNull(it.schedSqlId) as (SchedSqlId | undefined),
-      ts: timestampFromNanos(it.ts),
-      dur: it.dur,
+      ts: Time.fromRaw(it.ts),
+      dur: Duration.fromRaw(it.dur),
       cpu: fromNumNull(it.cpu),
       state: translateState(it.state || undefined, ioWait),
       blockedFunction: it.blockedFunction || undefined,
@@ -137,7 +134,7 @@ export async function getThreadState(
   return result[0];
 }
 
-export function goToSchedSlice(cpu: number, id: SchedSqlId, ts: TPTimestamp) {
+export function goToSchedSlice(cpu: number, id: SchedSqlId, ts: TimeType) {
   let trackId: string|undefined;
   for (const track of Object.values(globals.state.tracks)) {
     if (track.kind === 'CpuSliceTrack' &&
@@ -150,14 +147,14 @@ export function goToSchedSlice(cpu: number, id: SchedSqlId, ts: TPTimestamp) {
   }
   globals.makeSelection(Actions.selectSlice({id, trackId}));
   // TODO(stevegolton): scrollToTrackAndTs() should take a TPTimestamp
-  scrollToTrackAndTs(trackId, Number(ts));
+  scrollToTrackAndTs(trackId, ts);
 }
 
 function stateToValue(
     state: string,
     cpu: number|undefined,
     id: SchedSqlId|undefined,
-    ts: TPTimestamp): Value|null {
+    ts: TimeType): Value|null {
   if (!state) {
     return null;
   }
@@ -177,8 +174,8 @@ function stateToValue(
 export function threadStateToDict(state: ThreadState): Dict {
   const result: {[name: string]: Value|null} = {};
 
-  result['Start time'] = value(timeToCode(toTraceTime(state.ts)));
-  result['Duration'] = value(timeToCode(fromNs(state.dur)));
+  result['Start time'] = value(Time.toCode(state.ts, 'relative'));
+  result['Duration'] = value(Duration.toCode(state.dur));
   result['State'] =
       stateToValue(state.state, state.cpu, state.schedSqlId, state.ts);
   result['Blocked function'] = maybeValue(state.blockedFunction);

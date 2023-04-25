@@ -17,7 +17,12 @@ import {Vnode} from 'mithril';
 import {colorForString} from '../../common/colorizer';
 import {PluginContext} from '../../common/plugin_api';
 import {NUM, STR} from '../../common/query_result';
-import {fromNs, toNsCeil, toNsFloor} from '../../common/time';
+import {
+  fromNs,
+  Time,
+  toNsCeil,
+  toNsFloor,
+} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {LIMIT} from '../../common/track_data';
 import {
@@ -113,8 +118,8 @@ export class FtraceRawTrack extends Track<Config, Data> {
 
     if (data === undefined) return;  // Can't possibly draw anything.
 
-    const dataStartPx = timeScale.timeToPx(data.start);
-    const dataEndPx = timeScale.timeToPx(data.end);
+    const dataStartPx = timeScale.timeToPx(Time.fromSeconds(data.start));
+    const dataEndPx = timeScale.timeToPx(Time.fromSeconds(data.end));
     const visibleStartPx = timeScale.timeToPx(visibleWindowTime.start);
     const visibleEndPx = timeScale.timeToPx(visibleWindowTime.end);
 
@@ -137,7 +142,8 @@ export class FtraceRawTrack extends Track<Config, Data> {
         ${Math.min(color.l + 10, 60)}%
       )`;
       ctx.fillStyle = hsl;
-      const xPos = Math.floor(timeScale.timeToPx(data.timestamps[i]));
+      const xPos =
+          Math.floor(timeScale.timeToPx(Time.fromSeconds(data.timestamps[i])));
 
       // Draw a diamond over the event
       ctx.save();

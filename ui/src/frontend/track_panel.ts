@@ -17,6 +17,7 @@ import m from 'mithril';
 
 import {Actions} from '../common/actions';
 import {TrackState} from '../common/state';
+import {Time} from '../common/time';
 
 import {SELECTION_FILL_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {PerfettoMouseEvent} from './events';
@@ -358,9 +359,10 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
       const timeScale = localState.timeScale;
       ctx.fillStyle = SELECTION_FILL_COLOR;
       ctx.fillRect(
-          timeScale.timeToPx(selectedArea.startSec) + TRACK_SHELL_WIDTH,
+          timeScale.timeToPx(selectedArea.start) + TRACK_SHELL_WIDTH,
           0,
-          timeScale.deltaTimeToPx(selectedArea.endSec - selectedArea.startSec),
+          timeScale.deltaTimeToPx(
+              Time.delta(selectedArea.start, selectedArea.end)),
           size.height);
     }
   }
@@ -420,14 +422,14 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
         drawVerticalLineAtTime(
             ctx,
             localState.timeScale,
-            globals.state.areas[note.areaId].startSec,
+            globals.state.areas[note.areaId].start,
             size.height,
             transparentNoteColor,
             1);
         drawVerticalLineAtTime(
             ctx,
             localState.timeScale,
-            globals.state.areas[note.areaId].endSec,
+            globals.state.areas[note.areaId].end,
             size.height,
             transparentNoteColor,
             1);
