@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61bb4af_daff42b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-04-25T10:17:15Z",
+      "side": 1,
+      "message": "I\u0027m ignoring API considerations, I think Alex has got them covered, only thing I would say is lets not block excessively on this if they aren\u0027t straight forward.",
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d0a5fac_e55242ed",
@@ -66,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f24566c_bdd34982",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-04-25T10:17:15Z",
+      "side": 1,
+      "message": "What happens if there is no GestureScrollUpdateTrace? I think its fine to add it here IF there is one, but also not completely convinced.\n\nIf I\u0027m going to force it to be anywhere I would put it above any trace that starts InputLatency::",
+      "parentUuid": "41333521_9db663ef",
+      "range": {
+        "startLine": 375,
+        "startChar": 6,
+        "endLine": 381,
+        "endChar": 0
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f762efeb_2345d985",
         "filename": "ui/src/frontend/details_panel.ts",
         "patchSetId": 5
@@ -82,6 +123,29 @@
         "startChar": 0,
         "endLine": 240,
         "endChar": 0
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b716b2ac_fc86e787",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-04-25T10:17:15Z",
+      "side": 1,
+      "message": "Why are we selecting from chrome_scroll_inputs_per_frame? and not event_latency_scroll_jank_cause?\n\nI don\u0027t see the number of inputs being included anywhere (is this future plans?)",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 51
       },
       "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -112,6 +176,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3694dea0_01c49a74",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-04-25T10:17:15Z",
+      "side": 1,
+      "message": "Since we\u0027re joining already with event_latency_scroll_jank_cause why not\n\n\"Jank: \" || event_latency_scroll_jank_cause.cause_of_jank\n\nWhich I think would make it immediately apparent what the causes of jank are. Knowing its EventLatency we can add back in later if we do the multiple depth part. The track is called causes so I think stating the causes makes it immediately useful.",
+      "range": {
+        "startLine": 57,
+        "startChar": 7,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b48fb930_e4b58199",
         "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
         "patchSetId": 5
@@ -128,6 +215,92 @@
         "startChar": 0,
         "endLine": 62,
         "endChar": 0
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6128cf4_272b1c1a",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-04-25T10:17:15Z",
+      "side": 1,
+      "message": "Rather than a subclause restriction we should probably do a join to get cause_of_jank",
+      "range": {
+        "startLine": 63,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 11
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12db23d3_7e4e8700",
+        "filename": "ui/src/tracks/scroll_jank/scroll_details_tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-04-25T10:17:15Z",
+      "side": 1,
+      "message": "Number of janks might be nice as well though you would need a new query. Perhaps file a bug if not adding right now.\n\nOther things I would like to know at a top level glance (maybe file bugs for theses as well to track future improvements)\n\nPixels traveled through the whole scroll (I.E. starting at offset X, ending offset and distance (Y - X pixels))\n\nClusters of jank (janks often happens related to each other similar to the number of janks how many distinct \"clusters\" I.E. non-overlapping janks) were there?\n\nTime spent janky versus time spend with good frames.\n\nOur scroll jank metrics I.E. frame drop, predictor metrics etc.",
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a7421b_fa75bd73",
+        "filename": "ui/src/tracks/scroll_jank/scroll_details_tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-04-25T10:17:15Z",
+      "side": 1,
+      "message": "Can you title this based on the resulted values?\n\nI would title this\n\nScroll ##",
+      "range": {
+        "startLine": 71,
+        "startChar": 40,
+        "endLine": 71,
+        "endChar": 56
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db7511d5_e4ff77ba",
+        "filename": "ui/src/tracks/scroll_jank/scroll_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-04-25T10:17:15Z",
+      "side": 1,
+      "message": "Please add a comment that this relies on LatencyInfo\u0027s understanding of the scroll which is subtly different then EventLatencies understanding. Long term perhaps as we replace LatencyInfo we should consider adding a ScrollId to EventLatency so we can remove LatencyInfo requirement.",
+      "range": {
+        "startLine": 60,
+        "startChar": 33,
+        "endLine": 60,
+        "endChar": 71
       },
       "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
