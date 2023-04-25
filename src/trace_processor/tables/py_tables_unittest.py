@@ -17,7 +17,6 @@ from python.generators.trace_processor_table.public import Column as C
 from python.generators.trace_processor_table.public import ColumnFlag
 from python.generators.trace_processor_table.public import CppInt64
 from python.generators.trace_processor_table.public import Table
-from python.generators.trace_processor_table.public import TableDoc
 from python.generators.trace_processor_table.public import CppUint32
 
 EVENT_TABLE = Table(
@@ -26,7 +25,9 @@ EVENT_TABLE = Table(
     sql_name="event",
     columns=[
         C("ts", CppInt64(), flags=ColumnFlag.SORTED),
-        C("arg_set_id", CppUint32()),
+        C("arg_set_id",
+          CppUint32(),
+          flags=ColumnFlag.SET_ID | ColumnFlag.SORTED),
     ])
 
 EVENT_CHILD_TABLE = Table(
