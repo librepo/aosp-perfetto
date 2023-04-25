@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fbd9baa_ce57dfea",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T10:53:06Z",
+      "side": 1,
+      "message": "Ah, sorry, I forgot to update the commit message, which mentions this briefly. Let me expand on the reason:\n\nOn the android in-tree build\n\n* tracing_service_impl.cc is statically linked to produce `traced` (well, technically `libperfetto.so`) and is also statically linked into every user of `libperfetto_client_experimental`\n* I don\u0027t want everyone depending on `libperfetto_client_experimental` to also have to add `libz` to their shared libraries. This is mostly because I have to update every .bp file that references libperfetto_client_experimental.\n* I don\u0027t want to build tracing_service_impl.cc twice with different flag, that would be quite confusing I think\n\nSo I decided to inject the part that depends from libz at runtime.",
+      "parentUuid": "ef56b6ef_31f05d95",
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "105a98e8_da984528",
@@ -69,6 +87,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c99b811_d05f4313",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T10:53:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d3db3c3_1ba37c8d",
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14061d48_e1173d7c",
@@ -82,6 +118,30 @@
       "writtenOn": "2023-04-24T20:33:09Z",
       "side": 1,
       "message": "This chunk and the one from Flush are very similar so maybe they could be extracted into some common function ...but also it\u0027s quite dense already and maybe that would make it harder to follow so up to you.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 37
+      },
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f74ecd4_e6fc8272",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T10:53:06Z",
+      "side": 1,
+      "message": "That\u0027s a good idea, done!",
+      "parentUuid": "14061d48_e1173d7c",
       "range": {
         "startLine": 62,
         "startChar": 0,
@@ -115,6 +175,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ae46d6_2d653787",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T10:53:06Z",
+      "side": 1,
+      "message": "Good point, I think in the case where there are no calls to PushPacket(), last_slice_ will be nullptr. Added the if (and a unit test).",
+      "parentUuid": "50883aa1_a2dcc673",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 78
+      },
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00b6a474_7f3d9dc0",
@@ -128,6 +212,24 @@
       "writtenOn": "2023-04-24T20:33:09Z",
       "side": 1,
       "message": "nit: I think this is only called in the one place so potentially could be inlined but up to you.",
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d4c474_d3aa84e6",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T10:53:06Z",
+      "side": 1,
+      "message": "Definitely a good idea, especially with your other suggestion of factoring out the common NewSlice(). Done, thanks!",
+      "parentUuid": "00b6a474_7f3d9dc0",
       "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -149,6 +251,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a328515b_7c5e6ad4",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T10:53:06Z",
+      "side": 1,
+      "message": "Good point. Added an early return and a unit test for this case.",
+      "parentUuid": "cad46c14_15761b24",
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15bd4b97_5b910662",
@@ -162,6 +282,24 @@
       "writtenOn": "2023-04-24T20:33:09Z",
       "side": 1,
       "message": "nit: copyright header",
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a15bc32c_45bb74f8",
+        "filename": "src/tracing/core/zlib_compressor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T10:53:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15bd4b97_5b910662",
       "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -183,6 +321,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55dce005_b22c1f8b",
+        "filename": "src/tracing/core/zlib_compressor_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T10:53:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ecf17fc_bcf124eb",
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbf52e98_b9780963",
@@ -196,6 +352,30 @@
       "writtenOn": "2023-04-24T20:33:09Z",
       "side": 1,
       "message": "nit: I would probably put the { } here since the PushPacket ends up over so many lines",
+      "range": {
+        "startLine": 110,
+        "startChar": 42,
+        "endLine": 110,
+        "endChar": 43
+      },
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d46daff2_f3e69bfc",
+        "filename": "src/tracing/core/zlib_compressor_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T10:53:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbf52e98_b9780963",
       "range": {
         "startLine": 110,
         "startChar": 42,
