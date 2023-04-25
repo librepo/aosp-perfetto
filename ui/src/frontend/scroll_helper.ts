@@ -14,22 +14,22 @@
 
 import {Actions} from '../common/actions';
 import {getContainingTrackId} from '../common/state';
-import {fromNs, TimeSpan, toNs} from '../common/time';
+import {Duration, Time, TimeSpan, TimeType, toNs} from '../common/time';
 
 import {globals} from './globals';
 
-const INCOMPLETE_SLICE_TIME_S = 0.00003;
+const INCOMPLETE_SLICE_TIME = Duration.fromSeconds(0.00003);
 
 // Given a timestamp, if |ts| is not currently in view move the view to
 // center |ts|, keeping the same zoom level.
-export function horizontalScrollToTs(ts: number) {
-  const startNs = toNs(globals.frontendLocalState.visibleWindowTime.start);
-  const endNs = toNs(globals.frontendLocalState.visibleWindowTime.end);
-  const currentViewNs = endNs - startNs;
-  if (ts < startNs || ts > endNs) {
+export function horizontalScrollToTs(ts: TimeType) {
+  const {start, end} = globals.frontendLocalState.visibleWindowTime;
+  const halfVizWindow = Duration.divide(Time.delta(start, end), 2);
+  if (ts < start || ts > end) {
     // TODO(hjd): This is an ugly jump, we should do a smooth pan instead.
-    globals.frontendLocalState.updateVisibleTime(new TimeSpan(
-        fromNs(ts - currentViewNs / 2), fromNs(ts + currentViewNs / 2)));
+    globals.frontendLocalState.updateVisibleTime(
+        new TimeSpan(Time.sub(ts, halfVizWindow), Time.add(ts, halfVizWindow)),
+    );
   }
 }
 
@@ -46,14 +46,14 @@ export function horizontalScrollToTs(ts: number) {
 //   to cover 1/5 of the viewport.
 // - Otherwise, preserve the zoom range.
 export function focusHorizontalRange(
-    startTs: number, endTs: number, viewPercentage?: number) {
-  const visibleDur = globals.frontendLocalState.visibleWindowTime.end -
-      globals.frontendLocalState.visibleWindowTime.start;
-  let selectDur = endTs - startTs;
+    startTs: TimeType, endTs: TimeType, viewPercentage?: number) {
+  const {start, end} = globals.frontendLocalState.visibleWindowTime;
+  const visibleDur = Time.delta(start, end);
+  let selectDur = Time.delta(startTs, endTs);
   // TODO(altimin): We go from `ts` and `dur` to `startTs` and `endTs` and back
   // to `dur`. We should fix that.
-  if (toNs(selectDur) === -1) {  // Unfinished slice
-    selectDur = INCOMPLETE_SLICE_TIME_S;
+  if (Duration.toNanos(selectDur) === -1) {  // Unfinished slice
+    selectDur = INCOMPLETE_SLICE_TIME;
     endTs = startTs;
   }
 
@@ -67,34 +67,41 @@ export function focusHorizontalRange(
       viewPercentage = 0.5;
     }
     const paddingPercentage = 1.0 - viewPercentage;
-    const paddingTime = selectDur * paddingPercentage;
-    const halfPaddingTime = paddingTime / 2;
+    const paddingTime = Duration.multiply(selectDur, paddingPercentage);
+    const halfPaddingTime = Duration.divide(paddingTime, 2);
     globals.frontendLocalState.updateVisibleTime(
-        new TimeSpan(startTs - halfPaddingTime, endTs + halfPaddingTime));
+        new TimeSpan(
+            Time.sub(startTs, halfPaddingTime),
+            Time.sub(endTs, halfPaddingTime),
+            ),
+    );
     return;
   }
 
   // If the range is too large to fit on the current zoom level, resize.
-  if (selectDur > 0.5 * visibleDur) {
-    globals.frontendLocalState.updateVisibleTime(
-        new TimeSpan(startTs - (selectDur * 2), endTs + (selectDur * 2)));
+  if (selectDur > Duration.divide(visibleDur, 2)) {
+    const doubleSlectDur = Duration.multiply(selectDur, 2);
+    globals.frontendLocalState.updateVisibleTime(new TimeSpan(
+        Time.sub(startTs, doubleSlectDur),
+        Time.add(endTs, doubleSlectDur),
+        ));
     return;
   }
-  const midpointTs = (endTs + startTs) / 2;
+  const midpointTs = Time.midpoint(endTs, startTs);
   // Calculate the new visible window preserving the zoom level.
-  let newStartTs = midpointTs - visibleDur / 2;
-  let newEndTs = midpointTs + visibleDur / 2;
+  let newStartTs = Time.sub(midpointTs, Duration.divide(visibleDur, 2));
+  let newEndTs = Time.add(midpointTs, Duration.divide(visibleDur, 2));
 
   // Adjust the new visible window if it intersects with the trace boundaries.
   // It's needed to make the "update the zoom level if visible window doesn't
   // change" logic reliable.
-  if (newEndTs > globals.state.traceTime.endSec) {
-    newStartTs = globals.state.traceTime.endSec - visibleDur;
-    newEndTs = globals.state.traceTime.endSec;
+  if (newEndTs > globals.state.traceTime.end) {
+    newStartTs = Time.sub(globals.state.traceTime.end, visibleDur);
+    newEndTs = globals.state.traceTime.end;
   }
-  if (newStartTs < globals.state.traceTime.startSec) {
-    newStartTs = globals.state.traceTime.startSec;
-    newEndTs = globals.state.traceTime.startSec + visibleDur;
+  if (newStartTs < globals.state.traceTime.start) {
+    newStartTs = globals.state.traceTime.start;
+    newEndTs = Time.add(globals.state.traceTime.start, visibleDur);
   }
 
   const newStartNs = toNs(newStartTs);
@@ -106,8 +113,11 @@ export function focusHorizontalRange(
   // If preserving the zoom doesn't change the visible window, update the zoom
   // level.
   if (newStartNs === viewStartNs && newEndNs === viewEndNs) {
-    globals.frontendLocalState.updateVisibleTime(
-        new TimeSpan(startTs - (selectDur * 2), endTs + (selectDur * 2)));
+    const doubleSlectDur = Duration.multiply(selectDur, 2);
+    globals.frontendLocalState.updateVisibleTime(new TimeSpan(
+        Time.sub(startTs, doubleSlectDur),
+        Time.add(endTs, doubleSlectDur),
+        ));
     return;
   }
   globals.frontendLocalState.updateVisibleTime(
@@ -155,7 +165,7 @@ export function verticalScrollToTrack(
 
 // Scroll vertically and horizontally to reach track (|trackId|) at |ts|.
 export function scrollToTrackAndTs(
-    trackId: string|number|undefined, ts: number, openGroup = false) {
+    trackId: string|number|undefined, ts: TimeType, openGroup = false) {
   if (trackId !== undefined) {
     verticalScrollToTrack(trackId, openGroup);
   }

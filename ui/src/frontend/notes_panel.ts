@@ -17,7 +17,7 @@ import m from 'mithril';
 import {Actions} from '../common/actions';
 import {randomColor} from '../common/colorizer';
 import {AreaNote, Note} from '../common/state';
-import {timeToString} from '../common/time';
+import {Time} from '../common/time';
 
 import {
   BottomTab,
@@ -46,7 +46,7 @@ function toSummary(s: string) {
 
 function getStartTimestamp(note: Note|AreaNote) {
   if (note.noteType === 'AREA') {
-    return globals.state.areas[note.areaId].startSec;
+    return globals.state.areas[note.areaId].start;
   } else {
     return note.timestamp;
   }
@@ -66,7 +66,7 @@ export class NotesPanel extends Panel {
     });
     dom.addEventListener('mouseout', () => {
       this.hoveredX = null;
-      globals.dispatch(Actions.setHoveredNoteTimestamp({ts: -1}));
+      globals.dispatch(Actions.setHoveredNoteTimestamp({ts: Time.NULL}));
     }, {passive: true});
   }
 
@@ -131,9 +131,8 @@ export class NotesPanel extends Panel {
       // *within* the area (e.g. both lhs and rhs are out of bounds).
       if ((note.noteType !== 'AREA' && !timeScale.timeInBounds(timestamp)) ||
           (note.noteType === 'AREA' &&
-           !timeScale.timeInBounds(globals.state.areas[note.areaId].endSec) &&
-           !timeScale.timeInBounds(
-               globals.state.areas[note.areaId].startSec))) {
+           !timeScale.timeInBounds(globals.state.areas[note.areaId].end) &&
+           !timeScale.timeInBounds(globals.state.areas[note.areaId].start))) {
         continue;
       }
       const currentIsHovered =
@@ -153,7 +152,7 @@ export class NotesPanel extends Panel {
         this.drawAreaMarker(
             ctx,
             left,
-            Math.floor(timeScale.timeToPx(area.endSec) + TRACK_SHELL_WIDTH),
+            Math.floor(timeScale.timeToPx(area.end) + TRACK_SHELL_WIDTH),
             note.color,
             isSelected);
       } else {
@@ -175,7 +174,7 @@ export class NotesPanel extends Panel {
     // A real note is hovered so we don't need to see the preview line.
     // TODO(hjd): Change cursor to pointer here.
     if (aNoteIsHovered) {
-      globals.dispatch(Actions.setHoveredNoteTimestamp({ts: -1}));
+      globals.dispatch(Actions.setHoveredNoteTimestamp({ts: Time.NULL}));
     }
 
     // View preview note flag when hovering on notes panel.
@@ -273,8 +272,8 @@ export class NotesPanel extends Panel {
     if (note.noteType === 'AREA') {
       const noteArea = globals.state.areas[note.areaId];
       return (noteX <= x && x < noteX + AREA_TRIANGLE_WIDTH) ||
-          (timeScale.timeToPx(noteArea.endSec) > x &&
-           x > timeScale.timeToPx(noteArea.endSec) - AREA_TRIANGLE_WIDTH);
+          (timeScale.timeToPx(noteArea.end) > x &&
+           x > timeScale.timeToPx(noteArea.end) - AREA_TRIANGLE_WIDTH);
     } else {
       const width = FLAG_WIDTH;
       return noteX <= x && x < noteX + width;
@@ -308,13 +307,12 @@ export class NotesEditorTab extends BottomTab<NotesEditorTabConfig> {
     if (note === undefined) {
       return m('.', `No Note with id ${this.config.id}`);
     }
-    const startTime =
-        getStartTimestamp(note) - globals.state.traceTime.startSec;
+    const startTime = getStartTimestamp(note);
     return m(
         '.notes-editor-panel',
         m('.notes-editor-panel-heading-bar',
           m('.notes-editor-panel-heading',
-            `Annotation at ${timeToString(startTime)}`),
+            `Annotation at ${Time.toString(startTime, 'relative')}`),
           m('input[type=text]', {
             onkeydown: (e: Event) => {
               e.stopImmediatePropagation();

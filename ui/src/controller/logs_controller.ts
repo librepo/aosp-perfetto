@@ -23,7 +23,7 @@ import {
 import {NUM, STR} from '../common/query_result';
 import {escapeGlob, escapeQuery} from '../common/query_utils';
 import {LogFilteringCriteria} from '../common/state';
-import {fromNs, TimeSpan, toNsCeil, toNsFloor} from '../common/time';
+import {Time, TimeSpan, TimeType, toNsCeil, toNsFloor} from '../common/time';
 import {globals} from '../frontend/globals';
 import {publishTrackData} from '../frontend/publish';
 
@@ -31,37 +31,37 @@ import {Controller} from './controller';
 
 async function updateLogBounds(
     engine: Engine, span: TimeSpan): Promise<LogBounds> {
-  const vizStartNs = toNsFloor(span.start);
-  const vizEndNs = toNsCeil(span.end);
+  const vizStart = Time.toRaw(span.start);
+  const vizEnd = Time.toRaw(span.end);
 
   const countResult = await engine.query(`select
       ifnull(min(ts), 0) as minTs,
       ifnull(max(ts), 0) as maxTs,
       count(ts) as countTs
      from filtered_logs
-        where ts >= ${vizStartNs}
-        and ts <= ${vizEndNs}`);
+        where ts >= ${vizStart}
+        and ts <= ${vizEnd}`);
 
   const countRow = countResult.firstRow({minTs: NUM, maxTs: NUM, countTs: NUM});
 
-  const firstRowNs = countRow.minTs;
-  const lastRowNs = countRow.maxTs;
+  const firstRow = Time.fromRaw(countRow.minTs);
+  const lastRow = Time.fromRaw(countRow.maxTs);
   const total = countRow.countTs;
 
   const minResult = await engine.query(`
      select ifnull(max(ts), 0) as maxTs from filtered_logs where ts < ${
-      vizStartNs}`);
-  const startNs = minResult.firstRow({maxTs: NUM}).maxTs;
+      vizStart}`);
+  const startNs = Time.fromRaw(minResult.firstRow({maxTs: NUM}).maxTs);
 
   const maxResult = await engine.query(`
      select ifnull(min(ts), 0) as minTs from filtered_logs where ts > ${
-      vizEndNs}`);
-  const endNs = maxResult.firstRow({minTs: NUM}).minTs;
+      vizStart}`);
+  const endNs = Time.fromRaw(maxResult.firstRow({minTs: NUM}).minTs);
 
-  const startTs = startNs ? fromNs(startNs) : 0;
-  const endTs = endNs ? fromNs(endNs) : Number.MAX_SAFE_INTEGER;
-  const firstRowTs = firstRowNs ? fromNs(firstRowNs) : endTs;
-  const lastRowTs = lastRowNs ? fromNs(lastRowNs) : startTs;
+  const startTs = startNs !== 0 ? startNs : Time.ZERO;
+  const endTs = endNs !== 0 ? endNs : Time.MAX;
+  const firstRowTs = firstRow ? firstRow : endTs;
+  const lastRowTs = lastRow ? lastRow : startTs;
   return {
     startTs,
     endTs,
@@ -93,7 +93,7 @@ async function updateLogEntries(
         limit ${pagination.start}, ${pagination.count}
     `);
 
-  const timestamps = [];
+  const timestamps: TimeType[] = [];
   const priorities = [];
   const tags = [];
   const messages = [];
@@ -110,7 +110,7 @@ async function updateLogEntries(
     processName: STR,
   });
   for (; it.valid(); it.next()) {
-    timestamps.push(it.ts);
+    timestamps.push(Time.fromRaw(it.ts));
     priorities.push(it.prio);
     tags.push(it.tag);
     messages.push(it.msg);
@@ -189,7 +189,7 @@ export class LogsController extends Controller<'main'> {
   constructor(args: LogsControllerArgs) {
     super('main');
     this.engine = args.engine;
-    this.span = new TimeSpan(0, 10);
+    this.span = TimeSpan.fromSeconds(0, 10);
     this.pagination = new Pagination(0, 0);
     this.hasAnyLogs().then((exists) => {
       this.hasLogs = exists;
@@ -227,7 +227,7 @@ export class LogsController extends Controller<'main'> {
 
   private async updateLogTracks() {
     const traceTime = globals.state.frontendLocalState.visibleState;
-    const newSpan = new TimeSpan(traceTime.startSec, traceTime.endSec);
+    const newSpan = new TimeSpan(traceTime.start, traceTime.end);
     const oldSpan = this.span;
 
     const pagination = globals.state.logsPagination;

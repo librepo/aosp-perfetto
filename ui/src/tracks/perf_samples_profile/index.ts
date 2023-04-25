@@ -17,7 +17,7 @@ import {Actions} from '../../common/actions';
 import {PluginContext} from '../../common/plugin_api';
 import {NUM} from '../../common/query_result';
 import {ProfileType} from '../../common/state';
-import {fromNs, toNs} from '../../common/time';
+import {Time} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {
   TrackController,
@@ -67,7 +67,7 @@ class PerfSamplesProfileTrackController extends TrackController<Config, Data> {
 
     const it = queryRes.iter({ts: NUM});
     for (let row = 0; it.valid(); it.next(), row++) {
-      data.tsStartsNs[row] = it.ts;
+      data.tsStartsNs[row] = Time.toNanos(Time.fromRaw(it.ts));
     }
     return data;
   }
@@ -87,7 +87,7 @@ class PerfSamplesProfileTrack extends Track<Config, Data> {
 
   private centerY = this.getHeight() / 2;
   private markerWidth = (this.getHeight() - MARGIN_TOP) / 2;
-  private hoveredTs: number|undefined = undefined;
+  private hoveredTs: Time|undefined = undefined;
 
   constructor(args: NewTrackArgs) {
     super(args);
@@ -115,7 +115,7 @@ class PerfSamplesProfileTrack extends Track<Config, Data> {
       const strokeWidth = isSelected ? 3 : 0;
       this.drawMarker(
           ctx,
-          timeScale.timeToPx(fromNs(centerX)),
+          timeScale.timeToPx(Time.fromNanos(centerX)),
           this.centerY,
           isHovered,
           strokeWidth);
@@ -145,7 +145,7 @@ class PerfSamplesProfileTrack extends Track<Config, Data> {
     const data = this.data();
     if (data === undefined) return;
     const {timeScale} = globals.frontendLocalState;
-    const time = toNs(timeScale.pxToTime(x));
+    const time = Time.toNanos(timeScale.pxToTime(x));
     const [left, right] = searchSegment(data.tsStartsNs, time);
     const index = this.findTimestampIndex(left, timeScale, data, x, y, right);
     this.hoveredTs = index === -1 ? undefined : data.tsStartsNs[index];
@@ -160,7 +160,7 @@ class PerfSamplesProfileTrack extends Track<Config, Data> {
     if (data === undefined) return false;
     const {timeScale} = globals.frontendLocalState;
 
-    const time = toNs(timeScale.pxToTime(x));
+    const time = Time.toNanos(timeScale.pxToTime(x));
     const [left, right] = searchSegment(data.tsStartsNs, time);
 
     const index = this.findTimestampIndex(left, timeScale, data, x, y, right);
@@ -185,13 +185,14 @@ class PerfSamplesProfileTrack extends Track<Config, Data> {
       right: number): number {
     let index = -1;
     if (left !== -1) {
-      const centerX = timeScale.timeToPx(fromNs(data.tsStartsNs[left]));
+      const centerX = timeScale.timeToPx(Time.fromNanos(data.tsStartsNs[left]));
       if (this.isInMarker(x, y, centerX)) {
         index = left;
       }
     }
     if (right !== -1) {
-      const centerX = timeScale.timeToPx(fromNs(data.tsStartsNs[right]));
+      const centerX =
+          timeScale.timeToPx(Time.fromNanos(data.tsStartsNs[right]));
       if (this.isInMarker(x, y, centerX)) {
         index = right;
       }

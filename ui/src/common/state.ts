@@ -19,6 +19,7 @@ import {
   TableColumn,
 } from '../frontend/pivot_table_types';
 import {Direction} from './event_set';
+import {DurationType, Time, TimeType} from './time';
 
 /**
  * A plain js object, holding objects of type |Class| keyed by string id.
@@ -39,9 +40,9 @@ export interface OmniboxState {
 }
 
 export interface VisibleState extends Timestamped {
-  startSec: number;
-  endSec: number;
-  resolution: number;
+  start: TimeType;
+  end: TimeType;
+  resolution: DurationType;
 }
 
 export interface AreaSelection {
@@ -59,8 +60,8 @@ export interface AreaSelection {
 export type AreaById = Area&{id: string};
 
 export interface Area {
-  startSec: number;
-  endSec: number;
+  start: TimeType;
+  end: TimeType;
   tracks: string[];
 }
 
@@ -268,8 +269,8 @@ export interface PermalinkConfig {
 }
 
 export interface TraceTime {
-  startSec: number;
-  endSec: number;
+  start: TimeType;
+  end: TimeType;
 }
 
 export interface FrontendLocalState {
@@ -284,7 +285,7 @@ export interface Status {
 export interface Note {
   noteType: 'DEFAULT';
   id: string;
-  timestamp: number;
+  timestamp: TimeType;
   color: string;
   text: string;
 }
@@ -311,14 +312,14 @@ export interface DebugSliceSelection {
   kind: 'DEBUG_SLICE';
   id: number;
   sqlTableName: string;
-  startS: number;
-  durationS: number;
+  start: TimeType;
+  duration: DurationType;
 }
 
 export interface CounterSelection {
   kind: 'COUNTER';
-  leftTs: number;
-  rightTs: number;
+  leftTs: TimeType;
+  rightTs: TimeType;
   id: number;
 }
 
@@ -326,7 +327,7 @@ export interface HeapProfileSelection {
   kind: 'HEAP_PROFILE';
   id: number;
   upid: number;
-  ts: number;
+  ts: TimeType;
   type: ProfileType;
 }
 
@@ -354,7 +355,7 @@ export interface CpuProfileSampleSelection {
   kind: 'CPU_PROFILE_SAMPLE';
   id: number;
   utid: number;
-  ts: number;
+  ts: TimeType;
 }
 
 export interface ChromeSliceSelection {
@@ -570,8 +571,8 @@ export interface State {
   // Hovered and focused events
   hoveredUtid: number;
   hoveredPid: number;
-  hoverCursorTimestamp: number;
-  hoveredNoteTimestamp: number;
+  hoverCursorTimestamp: TimeType;
+  hoveredNoteTimestamp: TimeType;
   highlightedSliceId: number;
   focusedFlowIdLeft: number;
   focusedFlowIdRight: number;
@@ -607,10 +608,12 @@ export interface State {
   omniboxState: OmniboxState;
 }
 
-export const defaultTraceTime = {
-  startSec: 0,
-  endSec: 10,
-};
+export function getDefaultTraceTime() {
+  return {
+    start: Time.fromSeconds(0),
+    end: Time.fromSeconds(10),
+  };
+}
 
 export declare type RecordMode =
     'STOP_WHEN_FULL' | 'RING_BUFFER' | 'LONG_TRACE';

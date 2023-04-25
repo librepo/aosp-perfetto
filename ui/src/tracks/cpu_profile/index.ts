@@ -18,7 +18,7 @@ import {Actions} from '../../common/actions';
 import {hslForSlice} from '../../common/colorizer';
 import {PluginContext} from '../../common/plugin_api';
 import {NUM} from '../../common/query_result';
-import {fromNs, toNs} from '../../common/time';
+import {Time, toNs} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {
   TrackController,
@@ -120,7 +120,7 @@ class CpuProfileTrack extends Track<Config, Data> {
       const strokeWidth = isSelected ? 3 : 0;
       this.drawMarker(
           ctx,
-          timeScale.timeToPx(fromNs(centerX)),
+          timeScale.timeToPx(Time.fromRaw(centerX)),
           this.centerY,
           isHovered,
           strokeWidth,
@@ -144,10 +144,10 @@ class CpuProfileTrack extends Track<Config, Data> {
 
       // If there are multiple CPU samples in the cluster, draw a line.
       if (clusterStartIndex !== clusterEndIndex) {
-        const startX = data.tsStarts[clusterStartIndex];
-        const endX = data.tsStarts[clusterEndIndex];
-        const leftPx = timeScale.timeToPx(fromNs(startX)) - this.markerWidth;
-        const rightPx = timeScale.timeToPx(fromNs(endX)) + this.markerWidth;
+        const startX = Time.fromRaw(data.tsStarts[clusterStartIndex]);
+        const endX = Time.fromRaw(data.tsStarts[clusterEndIndex]);
+        const leftPx = timeScale.timeToPx(startX) - this.markerWidth;
+        const rightPx = timeScale.timeToPx(endX) + this.markerWidth;
         const width = rightPx - leftPx;
         ctx.fillStyle = colorForSample(callsiteId, false);
         ctx.fillRect(leftPx, MARGIN_TOP, width, BAR_HEIGHT);
@@ -202,7 +202,7 @@ class CpuProfileTrack extends Track<Config, Data> {
 
     if (index !== -1) {
       const id = data.ids[index];
-      const ts = data.tsStarts[index];
+      const ts = Time.fromRaw(data.tsStarts[index]);
 
       globals.makeSelection(
           Actions.selectCpuProfileSample({id, utid: this.config.utid, ts}));
@@ -217,13 +217,13 @@ class CpuProfileTrack extends Track<Config, Data> {
       right: number): number {
     let index = -1;
     if (left !== -1) {
-      const centerX = timeScale.timeToPx(fromNs(data.tsStarts[left]));
+      const centerX = timeScale.timeToPx(Time.fromRaw(data.tsStarts[left]));
       if (this.isInMarker(x, y, centerX)) {
         index = left;
       }
     }
     if (right !== -1) {
-      const centerX = timeScale.timeToPx(fromNs(data.tsStarts[right]));
+      const centerX = timeScale.timeToPx(Time.fromRaw(data.tsStarts[right]));
       if (this.isInMarker(x, y, centerX)) {
         index = right;
       }

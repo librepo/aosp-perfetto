@@ -21,7 +21,7 @@ import {
   Timestamped,
   VisibleState,
 } from '../common/state';
-import {TimeSpan} from '../common/time';
+import {Duration, Time, TimeSpan, TimeType} from '../common/time';
 
 import {globals} from './globals';
 import {ratelimit} from './rate_limiters';
@@ -42,8 +42,8 @@ function chooseLatest<T extends Timestamped>(current: T, next: T): T {
   return current;
 }
 
-function capBetween(t: number, start: number, end: number) {
-  return Math.min(Math.max(t, start), end);
+function capBetween(t: TimeType, start: TimeType, end: TimeType) {
+  return Time.min(Time.max(t, start), end);
 }
 
 // Calculate the space a scrollbar takes up so that we can subtract it from
@@ -65,7 +65,7 @@ function calculateScrollbarWidth() {
  * controller. This state is updated at 60fps.
  */
 export class FrontendLocalState {
-  visibleWindowTime = new TimeSpan(0, 10);
+  visibleWindowTime = TimeSpan.fromSeconds(0, 10);
   timeScale = new TimeScale(this.visibleWindowTime, [0, 0]);
   showPanningHint = false;
   showCookieConsent = false;
@@ -82,9 +82,9 @@ export class FrontendLocalState {
 
   private _visibleState: VisibleState = {
     lastUpdate: 0,
-    startSec: 0,
-    endSec: 10,
-    resolution: 1,
+    start: Time.fromSeconds(0),
+    end: Time.fromSeconds(10),
+    resolution: Duration.fromSeconds(1),
   };
 
   private _selectedArea?: Area;
@@ -138,16 +138,16 @@ export class FrontendLocalState {
     const visibleStateWasUpdated = previousVisibleState !== this._visibleState;
     if (visibleStateWasUpdated) {
       this.updateLocalTime(
-          new TimeSpan(this._visibleState.startSec, this._visibleState.endSec));
+          new TimeSpan(this._visibleState.start, this._visibleState.end));
     }
   }
 
   selectArea(
-      startSec: number, endSec: number,
+      startSec: TimeType, endSec: TimeType,
       tracks = this._selectedArea ? this._selectedArea.tracks : []) {
     assertTrue(endSec >= startSec);
     this.showPanningHint = true;
-    this._selectedArea = {startSec, endSec, tracks},
+    this._selectedArea = {start: startSec, end: endSec, tracks},
     globals.rafScheduler.scheduleFullRedraw();
   }
 
@@ -166,8 +166,8 @@ export class FrontendLocalState {
 
   private updateLocalTime(ts: TimeSpan) {
     const traceTime = globals.state.traceTime;
-    const startSec = capBetween(ts.start, traceTime.startSec, traceTime.endSec);
-    const endSec = capBetween(ts.end, traceTime.startSec, traceTime.endSec);
+    const startSec = capBetween(ts.start, traceTime.start, traceTime.end);
+    const endSec = capBetween(ts.end, traceTime.start, traceTime.end);
     this.visibleWindowTime = new TimeSpan(startSec, endSec);
     this.timeScale.setTimeBounds(this.visibleWindowTime);
     this.updateResolution();
@@ -182,13 +182,13 @@ export class FrontendLocalState {
   updateVisibleTime(ts: TimeSpan) {
     this.updateLocalTime(ts);
     this._visibleState.lastUpdate = Date.now() / 1000;
-    this._visibleState.startSec = this.visibleWindowTime.start;
-    this._visibleState.endSec = this.visibleWindowTime.end;
+    this._visibleState.start = this.visibleWindowTime.start;
+    this._visibleState.end = this.visibleWindowTime.end;
     this._visibleState.resolution = globals.getCurResolution();
     this.ratelimitedUpdateVisible();
   }
 
-  getVisibleStateBounds(): [number, number] {
+  getVisibleStateBounds(): [TimeType, TimeType] {
     return [this.visibleWindowTime.start, this.visibleWindowTime.end];
   }
 

@@ -12,7 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {TimeSpan, timeToCode} from './time';
+import {
+  Duration,
+  DurationType,
+  Time,
+  TimeSpan,
+  timeToCode,
+  TimeType,
+} from './time';
 
 test('seconds to code', () => {
   expect(timeToCode(3)).toEqual('3s');
@@ -30,8 +37,63 @@ test('seconds to code', () => {
 });
 
 test('Time span equality', () => {
-  expect((new TimeSpan(0, 1)).equals(new TimeSpan(0, 1))).toBe(true);
-  expect((new TimeSpan(0, 1)).equals(new TimeSpan(0, 2))).toBe(false);
-  expect((new TimeSpan(0, 1)).equals(new TimeSpan(0, 1 + Number.EPSILON)))
+  expect((TimeSpan.fromSeconds(0, 1)).equals(TimeSpan.fromSeconds(0, 1)))
       .toBe(true);
+  expect((TimeSpan.fromSeconds(0, 1)).equals(TimeSpan.fromSeconds(0, 2)))
+      .toBe(false);
+  expect((TimeSpan.fromSeconds(0, 1))
+             .equals(TimeSpan.fromSeconds(0, 1 + Number.EPSILON)))
+      .toBe(true);
+});
+
+function d(raw: number): DurationType {
+  return Duration.fromRaw(raw);
+}
+
+function t(raw: number): TimeType {
+  return Time.fromRaw(raw);
+}
+
+describe('Time.delta', () => {
+  it('finds the midpoint between two time values', () => {
+    expect(Time.delta(t(4), t(4))).toEqual(d(0));
+    expect(Time.delta(t(100), t(200))).toEqual(d(100));
+    expect(Time.delta(t(200), t(100))).toEqual(d(-100));
+  });
+});
+
+describe('Time.quantize', () => {
+  it('rounds values down to nearest interval', () => {
+    expect(Time.quantize(t(4), d(4))).toEqual(t(4));
+    expect(Time.quantize(t(5), d(4))).toEqual(t(4));
+    expect(Time.quantize(t(7), d(4))).toEqual(t(4));
+    expect(Time.quantize(t(8), d(4))).toEqual(t(8));
+    expect(Time.quantize(t(298736), d(100))).toEqual(t(298700));
+  });
+});
+
+describe('Time.midpoint', () => {
+  it('finds the midpoint between two time values', () => {
+    expect(Time.midpoint(t(4), t(4))).toEqual(t(4));
+    expect(Time.midpoint(t(100), t(200))).toEqual(t(150));
+    expect(Time.midpoint(t(200), t(100))).toEqual(t(150));
+  });
+});
+
+describe('Duration.bitFloor', () => {
+  it('rounds values down to nearest pow2', () => {
+    expect(Duration.bitFloor(d(4))).toEqual(d(4));
+    expect(Duration.bitFloor(d(10))).toEqual(d(8));
+    expect(Duration.bitFloor(d(16))).toEqual(d(16));
+    expect(Duration.bitFloor(d(20))).toEqual(d(16));
+    expect(Duration.bitFloor(d(32))).toEqual(d(32));
+    expect(Duration.bitFloor(d(47))).toEqual(d(32));
+
+    // Things start to get a little hairy close to the max safe integer size
+    // of a number. This will be fixed with the move to bigint.
+    expect(Duration.bitFloor(d(2251799813685248))).toEqual(d(2251799813685248));
+    expect(Duration.bitFloor(d(2000000000000000))).toEqual(d(1125899906842624));
+    expect(Duration.bitFloor(d(4503599627370496))).toEqual(d(4503599627370496));
+    expect(Duration.bitFloor(d(4000000000000000))).toEqual(d(2251799813685248));
+  });
 });

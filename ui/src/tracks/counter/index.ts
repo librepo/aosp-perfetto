@@ -25,7 +25,7 @@ import {
   STR,
   TrackInfo,
 } from '../../common/plugin_api';
-import {fromNs, toNs} from '../../common/time';
+import {fromNs, Time, toNs} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {
   TrackController,
@@ -368,7 +368,7 @@ class CounterTrack extends Track<Config, Data> {
     ctx.strokeStyle = `hsl(${hue}, 45%, 45%)`;
 
     const calculateX = (ts: number) => {
-      return Math.floor(timeScale.timeToPx(ts));
+      return Math.floor(timeScale.timeToPx(Time.fromSeconds(ts)));
     };
     const calculateY = (value: number) => {
       return MARGIN_TOP + RECT_HEIGHT -
@@ -429,10 +429,11 @@ class CounterTrack extends Track<Config, Data> {
       ctx.fillStyle = `hsl(${hue}, 45%, 75%)`;
       ctx.strokeStyle = `hsl(${hue}, 45%, 45%)`;
 
-      const xStart = Math.floor(timeScale.timeToPx(this.hoveredTs));
+      const xStart =
+          Math.floor(timeScale.timeToPx(Time.fromSeconds(this.hoveredTs)));
       const xEnd = this.hoveredTsEnd === undefined ?
           endPx :
-          Math.floor(timeScale.timeToPx(this.hoveredTsEnd));
+          Math.floor(timeScale.timeToPx(Time.fromSeconds(this.hoveredTsEnd)));
       const y = MARGIN_TOP + RECT_HEIGHT -
           Math.round(((this.hoveredValue - yMin) / yRange) * RECT_HEIGHT);
 
@@ -466,8 +467,9 @@ class CounterTrack extends Track<Config, Data> {
     // TODO(hjd): Refactor this into checkerboardExcept
     {
       const endPx = timeScale.timeToPx(visibleWindowTime.end);
-      const counterEndPx =
-          Math.min(timeScale.timeToPx(this.config.endTs || Infinity), endPx);
+      const counterEndPx = Math.min(
+          timeScale.timeToPx(Time.fromSeconds(this.config.endTs || Infinity)),
+          endPx);
 
       // Grey out RHS.
       if (counterEndPx < endPx) {
@@ -483,8 +485,8 @@ class CounterTrack extends Track<Config, Data> {
         this.getHeight(),
         timeScale.timeToPx(visibleWindowTime.start),
         timeScale.timeToPx(visibleWindowTime.end),
-        timeScale.timeToPx(data.start),
-        timeScale.timeToPx(data.end));
+        timeScale.timeToPx(Time.fromSeconds(data.start)),
+        timeScale.timeToPx(Time.fromSeconds(data.end)));
   }
 
   onMouseMove(pos: {x: number, y: number}) {
@@ -520,8 +522,9 @@ class CounterTrack extends Track<Config, Data> {
       const counterId = data.lastIds[left];
       if (counterId === -1) return true;
       globals.makeSelection(Actions.selectCounter({
-        leftTs: toNs(data.timestamps[left]),
-        rightTs: right !== -1 ? toNs(data.timestamps[right]) : -1,
+        leftTs: Time.fromSeconds(data.timestamps[left]),
+        rightTs: right !== -1 ? Time.fromSeconds(data.timestamps[right]) :
+                                Time.NULL,
         id: counterId,
         trackId: this.trackState.id,
       }));

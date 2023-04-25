@@ -17,7 +17,11 @@ import {cropText, drawIncompleteSlice} from '../../common/canvas_utils';
 import {colorForThreadIdleSlice, hslForSlice} from '../../common/colorizer';
 import {PluginContext} from '../../common/plugin_api';
 import {NUM, NUM_NULL, STR} from '../../common/query_result';
-import {fromNs, toNs} from '../../common/time';
+import {
+  fromNs,
+  Time,
+  toNs,
+} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {
   TrackController,
@@ -221,8 +225,8 @@ export class ChromeSliceTrack extends Track<Config, Data> {
         this.getHeight(),
         timeScale.timeToPx(visibleWindowTime.start),
         timeScale.timeToPx(visibleWindowTime.end),
-        timeScale.timeToPx(data.start),
-        timeScale.timeToPx(data.end),
+        timeScale.timeToPx(Time.fromSeconds(data.start)),
+        timeScale.timeToPx(Time.fromSeconds(data.end)),
     );
 
     ctx.textAlign = 'center';
@@ -437,8 +441,8 @@ export class ChromeSliceTrack extends Track<Config, Data> {
       |undefined {
     const {timeScale, visibleWindowTime} = globals.frontendLocalState;
     const pxEnd = timeScale.timeToPx(visibleWindowTime.end);
-    const left = Math.max(timeScale.timeToPx(tStart), 0);
-    const right = Math.min(timeScale.timeToPx(tEnd), pxEnd);
+    const left = Math.max(timeScale.timeToPx(Time.fromSeconds(tStart)), 0);
+    const right = Math.min(timeScale.timeToPx(Time.fromSeconds(tEnd)), pxEnd);
     return {
       left,
       width: Math.max(right - left, 1),

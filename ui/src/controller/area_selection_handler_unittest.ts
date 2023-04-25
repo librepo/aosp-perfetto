@@ -14,13 +14,19 @@
 
 import {createEmptyState} from '../common/empty_state';
 import {AreaById} from '../common/state';
+import {Time} from '../common/time';
 import {globals} from '../frontend/globals';
 
 import {AreaSelectionHandler} from './area_selection_handler';
 
 test('validAreaAfterUndefinedArea', () => {
   const areaId = '0';
-  const latestArea: AreaById = {startSec: 0, endSec: 1, tracks: [], id: areaId};
+  const latestArea: AreaById = {
+    start: Time.fromSeconds(0),
+    end: Time.fromSeconds(1),
+    tracks: [],
+    id: areaId,
+  };
   globals.state = createEmptyState();
   globals.state.currentSelection = {kind: 'AREA', areaId};
   globals.state.areas[areaId] = latestArea;
@@ -34,8 +40,12 @@ test('validAreaAfterUndefinedArea', () => {
 
 test('UndefinedAreaAfterValidArea', () => {
   const previousAreaId = '0';
-  const previous:
-      AreaById = {startSec: 0, endSec: 1, tracks: [], id: previousAreaId};
+  const previous: AreaById = {
+    start: Time.fromSeconds(0),
+    end: Time.fromSeconds(1),
+    tracks: [],
+    id: previousAreaId,
+  };
   globals.state = createEmptyState();
   globals.state.currentSelection = {
     kind: 'AREA',
@@ -70,8 +80,12 @@ test('UndefinedAreaAfterUndefinedArea', () => {
 
 test('validAreaAfterValidArea', () => {
   const previousAreaId = '0';
-  const previous:
-      AreaById = {startSec: 0, endSec: 1, tracks: [], id: previousAreaId};
+  const previous: AreaById = {
+    start: Time.fromSeconds(0),
+    end: Time.fromSeconds(1),
+    tracks: [],
+    id: previousAreaId,
+  };
   globals.state = createEmptyState();
   globals.state.currentSelection = {
     kind: 'AREA',
@@ -82,8 +96,12 @@ test('validAreaAfterValidArea', () => {
   areaSelectionHandler.getAreaChange();
 
   const currentAreaId = '1';
-  const current:
-      AreaById = {startSec: 1, endSec: 2, tracks: [], id: currentAreaId};
+  const current: AreaById = {
+    start: Time.fromSeconds(0),
+    end: Time.fromSeconds(2),
+    tracks: [],
+    id: currentAreaId,
+  };
   globals.state.currentSelection = {
     kind: 'AREA',
     areaId: currentAreaId,
@@ -97,8 +115,12 @@ test('validAreaAfterValidArea', () => {
 
 test('sameAreaSelected', () => {
   const previousAreaId = '0';
-  const previous:
-      AreaById = {startSec: 0, endSec: 1, tracks: [], id: previousAreaId};
+  const previous: AreaById = {
+    start: Time.fromSeconds(0),
+    end: Time.fromSeconds(1),
+    tracks: [],
+    id: previousAreaId,
+  };
   globals.state = createEmptyState();
   globals.state.currentSelection = {
     kind: 'AREA',
@@ -109,8 +131,12 @@ test('sameAreaSelected', () => {
   areaSelectionHandler.getAreaChange();
 
   const currentAreaId = '0';
-  const current:
-      AreaById = {startSec: 0, endSec: 1, tracks: [], id: currentAreaId};
+  const current: AreaById = {
+    start: Time.fromSeconds(0),
+    end: Time.fromSeconds(1),
+    tracks: [],
+    id: currentAreaId,
+  };
   globals.state.currentSelection = {
     kind: 'AREA',
     areaId: currentAreaId,
@@ -127,8 +153,8 @@ test('NonAreaSelectionAfterUndefinedArea', () => {
   const areaSelectionHandler = new AreaSelectionHandler();
   areaSelectionHandler.getAreaChange();
 
-  globals.state
-      .currentSelection = {kind: 'COUNTER', leftTs: 0, rightTs: 0, id: 1};
+  globals.state.currentSelection =
+      {kind: 'COUNTER', leftTs: Time.ZERO, rightTs: Time.ZERO, id: 1};
   const [hasAreaChanged, selectedArea] = areaSelectionHandler.getAreaChange();
 
   expect(hasAreaChanged).toEqual(false);

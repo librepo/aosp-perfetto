@@ -11,7 +11,7 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-import {TimeSpan} from '../../common/time';
+import {TimeSpan, TimeType} from '../../common/time';
 import {globals} from '../globals';
 import {TimeScale} from '../time_scale';
 
@@ -22,7 +22,7 @@ export abstract class DragStrategy {
 
   abstract onDragStart(x: number): void;
 
-  protected updateGlobals(tStart: number, tEnd: number) {
+  protected updateGlobals(tStart: TimeType, tEnd: TimeType) {
     const vizTime = new TimeSpan(tStart, tEnd);
     globals.frontendLocalState.updateVisibleTime(vizTime);
     globals.rafScheduler.scheduleRedraw();

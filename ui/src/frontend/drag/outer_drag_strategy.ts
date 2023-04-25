@@ -11,6 +11,7 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+import {Time} from '../../common/time';
 import {DragStrategy} from './drag_strategy';
 
 export class OuterDragStrategy extends DragStrategy {
@@ -19,8 +20,8 @@ export class OuterDragStrategy extends DragStrategy {
   onDrag(x: number) {
     const dragBeginTime = this.timeScale.pxToTime(this.dragStartPx);
     const dragEndTime = this.timeScale.pxToTime(x);
-    const tStart = Math.min(dragBeginTime, dragEndTime);
-    const tEnd = Math.max(dragBeginTime, dragEndTime);
+    const tStart = Time.min(dragBeginTime, dragEndTime);
+    const tEnd = Time.max(dragBeginTime, dragEndTime);
     super.updateGlobals(tStart, tEnd);
   }
 

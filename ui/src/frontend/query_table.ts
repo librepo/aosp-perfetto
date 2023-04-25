@@ -18,9 +18,9 @@ import m from 'mithril';
 import {Actions} from '../common/actions';
 import {QueryResponse} from '../common/queries';
 import {ColumnType, Row} from '../common/query_result';
-import {fromNs} from '../common/time';
-import {Anchor} from './anchor';
+import {Duration, Time} from '../common/time';
 
+import {Anchor} from './anchor';
 import {copyToClipboard, queryResponseToClipboard} from './clipboard';
 import {downloadData} from './download_utils';
 import {globals} from './globals';
@@ -30,6 +30,7 @@ import {
   focusHorizontalRange,
   verticalScrollToTrack,
 } from './scroll_helper';
+import {durationFromSql, timeFromSql} from './sql_types';
 import {Button} from './widgets/button';
 
 interface QueryTableRowAttrs {
@@ -65,10 +66,11 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
     // the slice.
     event.stopPropagation();
 
-    const sliceStart = fromNs(colToNumber(row.ts));
+    const sliceStart = timeFromSql(row.ts);
     // row.dur can be negative. Clamp to 1ns.
-    const sliceDur = fromNs(Math.max(colToNumber(row.dur), 1));
-    const sliceEnd = sliceStart + sliceDur;
+    const sliceDur =
+        Duration.max(durationFromSql(row.dur), Duration.fromNanos(1));
+    const sliceEnd = Time.add(sliceStart, sliceDur);
     const trackId: number = colToNumber(row.track_id);
     const uiTrackId = globals.state.uiTrackIdByTraceTrackId[trackId];
     if (uiTrackId === undefined) return;

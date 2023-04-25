@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {timeToString} from '../common/time';
+import {Time} from '../common/time';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
@@ -35,7 +35,7 @@ export class TimeAxisPanel extends Panel {
     ctx.font = '10px Roboto Condensed';
     ctx.textAlign = 'left';
 
-    const startTime = timeToString(globals.state.traceTime.startSec);
+    const startTime = Time.toString(globals.state.traceTime.start);
     ctx.fillText(startTime + ' +', 6, 11);
 
     // Draw time axis.

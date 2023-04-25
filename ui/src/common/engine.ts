@@ -31,7 +31,7 @@ import {
   QueryResult,
   WritableQueryResult,
 } from './query_result';
-import {TimeSpan} from './time';
+import {Time, TimeSpan} from './time';
 
 import TraceProcessorRpc = perfetto.protos.TraceProcessorRpc;
 import TraceProcessorRpcStream = perfetto.protos.TraceProcessorRpcStream;
@@ -417,7 +417,8 @@ export abstract class Engine {
       startTs: NUM,
       endTs: NUM,
     });
-    return new TimeSpan(bounds.startTs / 1e9, bounds.endTs / 1e9);
+    return new TimeSpan(
+        Time.fromRaw(bounds.startTs), Time.fromNanos(bounds.endTs));
   }
 
   async getTracingMetadataTimeBounds(): Promise<TimeSpan> {
@@ -427,17 +428,17 @@ export abstract class Engine {
          from metadata
          where name = 'tracing_started_ns' or name = 'tracing_disabled_ns'
          or name = 'all_data_source_started_ns'`);
-    let startBound = -Infinity;
-    let endBound = Infinity;
+    let startBound = Time.MIN;
+    let endBound = Time.MAX;
     const it = queryRes.iter({'name': STR, 'intValue': NUM_NULL});
     for (; it.valid(); it.next()) {
       const columnName = it.name;
-      const timestamp = it.intValue;
-      if (timestamp === null) continue;
+      if (it.intValue === null) continue;
+      const timestamp = Time.fromRaw(it.intValue);
       if (columnName === 'tracing_disabled_ns') {
-        endBound = Math.min(endBound, timestamp / 1e9);
+        endBound = Time.min(endBound, timestamp);
       } else {
-        startBound = Math.max(startBound, timestamp / 1e9);
+        startBound = Time.max(startBound, timestamp);
       }
     }
 

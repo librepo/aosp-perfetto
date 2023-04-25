@@ -18,7 +18,7 @@ import {Actions} from '../../common/actions';
 import {colorForThread} from '../../common/colorizer';
 import {PluginContext} from '../../common/plugin_api';
 import {NUM, QueryResult} from '../../common/query_result';
-import {fromNs, toNs} from '../../common/time';
+import {fromNs, Time, toNs} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {
   TrackController,
@@ -220,8 +220,8 @@ class ProcessSchedulingTrack extends Track<Config, Data> {
         this.getHeight(),
         timeScale.timeToPx(visibleWindowTime.start),
         timeScale.timeToPx(visibleWindowTime.end),
-        timeScale.timeToPx(data.start),
-        timeScale.timeToPx(data.end));
+        timeScale.timeToPx(Time.fromSeconds(data.start)),
+        timeScale.timeToPx(Time.fromSeconds(data.end)));
 
     assertTrue(data.starts.length === data.ends.length);
     assertTrue(data.starts.length === data.utids.length);
@@ -241,8 +241,8 @@ class ProcessSchedulingTrack extends Track<Config, Data> {
       const utid = data.utids[i];
       const cpu = data.cpus[i];
 
-      const rectStart = timeScale.timeToPx(tStart);
-      const rectEnd = timeScale.timeToPx(tEnd);
+      const rectStart = timeScale.timeToPx(Time.fromSeconds(tStart));
+      const rectEnd = timeScale.timeToPx(Time.fromSeconds(tEnd));
       const rectWidth = rectEnd - rectStart;
       if (rectWidth < 0.3) continue;
 
