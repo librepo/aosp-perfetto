@@ -1,0 +1,291 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf6c3d41_c34374fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-25T13:10:49Z",
+      "side": 1,
+      "message": "Thanks a lot. Some comments below.\nMy only other comment is: given that we are not merely moving code around, can we, just for this release:\n1.  keep the cmd-side compression as-is (at the cost of duplicated code) and touch as little as possible there\n2. Add a bool in the trace config like \"things went horribly wrong, we found a bug, please go back to perfetto-cmd-size compression\"\n3. Use the new code path by default, unless the aforementioned boolean is set.",
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b53d436b_ba4ce2e7",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-25T13:10:49Z",
+      "side": 1,
+      "message": "I really like to avoid having extra state when it\u0027s possible.\nThis extra state variable here seems not really necessary.\n\nCan we:\n\n1) Only do the check for the LOG here (if compression is requested but not supported)\n\n2) Move the rest of the logic in MaybeCompressPackets, by checking directly the cfg all the time?\n\nEvery time i see a state variable I ask myself \"why are we storing this? Which other paths change this? and if I don\u0027t find those paths I keep looking deeper and asking questions\". It\u0027s easier to reason about if I see that we take a decision purely based on the config.",
+      "range": {
+        "startLine": 851,
+        "startChar": 23,
+        "endLine": 851,
+        "endChar": 39
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33d6bce0_848f22e6",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-25T13:10:49Z",
+      "side": 1,
+      "message": "I\u0027d make this an LOG (Without) D. If somebody tries to use it in-process it will be a bit puzzling for users because it silently won\u0027t work.\nI\u0027d say something like \"Compression not enabled in the current build settings. See $name_of_gn_variable\"",
+      "range": {
+        "startLine": 853,
+        "startChar": 15,
+        "endLine": 853,
+        "endChar": 16
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a9501e_502d7cb3",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-25T13:10:49Z",
+      "side": 1,
+      "message": "can we use uint32_t here (and elsewhere) and do the cast to the generic \"unsigned\" only when invoking zlib apis, at call-site?",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 10
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "294b972e_ce0dac9d",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-25T13:10:49Z",
+      "side": 1,
+      "message": "if you follow my other comment about the unique_ptr remember to make this `sizeof(*stream)` or `sizeof(z_stream)`",
+      "range": {
+        "startLine": 54,
+        "startChar": 22,
+        "endLine": 54,
+        "endChar": 37
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acfdf340_82186761",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-25T13:10:49Z",
+      "side": 1,
+      "message": "just add a comment like\n\n\"We need to be able to tokenize packets in the compressed stream, so we prefix a proto preamble to each packet. The compressed stream looks like a valid Trace proto\"",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb1cbb4_08a58c30",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-25T13:10:49Z",
+      "side": 1,
+      "message": "imho a bit more readable if you avoid the repetition of the deflate() and do\n\n```\nfor(;;) {\n int status \u003d deflate(\u0026stream_, Z_FINISH);\n if (status \u003d\u003d Z_STREAM_END)\n    break;\n NewSlice();\n}\n\n```",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 3
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "169389ed_1dbdb516",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-25T13:10:49Z",
+      "side": 1,
+      "message": "the repetition of this (vs NewSlice) seems a bit unideal\n\nIMHO there should be a function (which takes a bool finish arg) that does:\n1. Check if there is any space left, if not create a new slice\n2. Invoke deflate\n3. if (finish \u003d true) move the last_slice into slices\n\nAnd, yes, I am aware this would cause the very first call to zlib to always fail with \"there is no data\" and we\u0027ll allocate a slice and repeat. but imho this is a minimal cost and the improved readability outweights the cost here.\n\nimho in general there is a bit of repetition of the same zlib calls across Finish and PushData which could be factored in to make the code easier to reason about.",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 3
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "447b6ff6_577cd4f1",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-25T13:10:49Z",
+      "side": 1,
+      "message": "NewOut(put)Slice makes the code a little bit more readable",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 29
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4868880_3c2a32af",
+        "filename": "src/tracing/core/zlib_compressor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-25T13:10:49Z",
+      "side": 1,
+      "message": "can you add something like\n\n```\n#if !PERFETTO_BUILDFLAG(PERFETTO_ZLIB)\n#error you are doing something seriously wrong here\n#endif\n```",
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1920c612_c149e2a6",
+        "filename": "src/tracing/core/zlib_compressor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-25T13:10:49Z",
+      "side": 1,
+      "message": "can we avoid exposing zlib.h in a header and move this to the .cc file by making z_stream a unique_ptr below?\n\nNo big reason but anecdotally I find more realiably the policy of avoiding exposing special headers (special : generated or that might be missing).\n\nMaybe it\u0027s fine in this CL, but the one day somebody adds another include somewhere and we accidentally break some build somewhere else.\n\nOr, as discussed offline, move the impl in the anon namespace of the .cc file",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a3b484_d65aca5a",
+        "filename": "src/tracing/core/zlib_compressor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-25T13:10:49Z",
+      "side": 1,
+      "message": "pure naming bikeshedding,feel free to ignore:\nI\u0027d call this \"PacketCompressor\" because:\n1) Makes clear that this compresses packets, and is not a generic zlib compression utility class\n2) If one day you want to do lzma or LZO you need only an option to the ctor without changing the name",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51f8fb43_5d2e6e84",
+        "filename": "src/tracing/core/zlib_compressor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-25T13:10:49Z",
+      "side": 1,
+      "message": "can you add a comment somewhere about what\u0027s the expected order of calls here?",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
