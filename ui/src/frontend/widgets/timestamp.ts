@@ -14,15 +14,15 @@
 
 import m from 'mithril';
 
-import {timeToCode} from '../../common/time';
-import {toTraceTime, TPTimestamp} from '../sql_types';
+import {Time, TimeType} from '../../common/time';
+import {toTraceTime} from '../sql_types';
 
 interface TimestampAttrs {
-  ts: TPTimestamp;
+  ts: TimeType;
 }
 
 export class Timestamp implements m.ClassComponent<TimestampAttrs> {
   view(vnode: m.Vnode<TimestampAttrs>) {
-    return timeToCode(toTraceTime(vnode.attrs.ts));
+    return Time.toCode(toTraceTime(vnode.attrs.ts));
   }
 }

@@ -14,6 +14,7 @@
 
 import {Actions} from '../common/actions';
 import {Area} from '../common/state';
+import {Duration, Time, TimeType} from '../common/time';
 
 import {Flow, globals} from './globals';
 import {toggleHelp} from './help_modal';
@@ -23,7 +24,7 @@ import {
 } from './scroll_helper';
 import {executeSearch} from './search_handler';
 
-const INSTANT_FOCUS_DURATION_S = 1 / 1e9;  // 1 ns.
+const INSTANT_FOCUS_DURATION = Duration.fromNanos(1);
 type Direction = 'Forward'|'Backward';
 
 // Handles all key events than are not handled by the
@@ -55,8 +56,8 @@ export function handleKey(e: KeyboardEvent, down: boolean): boolean {
     if (selection !== null && selection.kind === 'AREA') {
       const area = globals.state.areas[selection.areaId];
       const coversEntireTimeRange =
-          globals.state.traceTime.startSec === area.startSec &&
-          globals.state.traceTime.endSec === area.endSec;
+          globals.state.traceTime.start === area.start &&
+          globals.state.traceTime.end === area.end;
       if (!coversEntireTimeRange) {
         // If the current selection is an area which does not cover the entire
         // time range, preserve the list of selected tracks and expand the time
@@ -73,8 +74,8 @@ export function handleKey(e: KeyboardEvent, down: boolean): boolean {
     }
     globals.dispatch(Actions.selectArea({
       area: {
-        startSec: globals.state.traceTime.startSec,
-        endSec: globals.state.traceTime.endSec,
+        start: globals.state.traceTime.start,
+        end: globals.state.traceTime.end,
         tracks: tracksToSelect,
       },
     }));
@@ -201,30 +202,30 @@ function moveByFocusedFlow(direction: Direction): void {
   }
 }
 
-function findTimeRangeOfSelection(): {startTs: number, endTs: number} {
+function findTimeRangeOfSelection(): {startTs: TimeType, endTs: TimeType}|null {
   const selection = globals.state.currentSelection;
-  let startTs = -1;
-  let endTs = -1;
+  let startTs: TimeType|null = null;
+  let endTs: TimeType|null = null;
   if (selection === null) {
-    return {startTs, endTs};
+    return null;
   } else if (selection.kind === 'SLICE' || selection.kind === 'CHROME_SLICE') {
     const slice = globals.sliceDetails;
     if (slice.ts && slice.dur !== undefined && slice.dur > 0) {
-      startTs = slice.ts + globals.state.traceTime.startSec;
-      endTs = startTs + slice.dur;
+      startTs = slice.ts;
+      endTs = Time.add(startTs, slice.dur);
     } else if (slice.ts) {
-      startTs = slice.ts + globals.state.traceTime.startSec;
+      startTs = slice.ts;
       // This will handle either:
       // a)slice.dur === -1 -> unfinished slice
       // b)slice.dur === 0  -> instant event
-      endTs = slice.dur === -1 ? globals.state.traceTime.endSec :
-                                 startTs + INSTANT_FOCUS_DURATION_S;
+      endTs = slice.dur === -1 ? globals.state.traceTime.end :
+                                 Time.add(startTs, INSTANT_FOCUS_DURATION);
     }
   } else if (selection.kind === 'THREAD_STATE') {
     const threadState = globals.threadStateDetails;
     if (threadState.ts && threadState.dur) {
-      startTs = threadState.ts + globals.state.traceTime.startSec;
-      endTs = startTs + threadState.dur;
+      startTs = threadState.ts;
+      endTs = Time.add(startTs, threadState.dur);
     }
   } else if (selection.kind === 'COUNTER') {
     startTs = selection.leftTs;
@@ -232,8 +233,8 @@ function findTimeRangeOfSelection(): {startTs: number, endTs: number} {
   } else if (selection.kind === 'AREA') {
     const selectedArea = globals.state.areas[selection.areaId];
     if (selectedArea) {
-      startTs = selectedArea.startSec;
-      endTs = selectedArea.endSec;
+      startTs = selectedArea.start;
+      endTs = selectedArea.end;
     }
   } else if (selection.kind === 'NOTE') {
     const selectedNote = globals.state.notes[selection.id];
@@ -241,17 +242,21 @@ function findTimeRangeOfSelection(): {startTs: number, endTs: number} {
     // above in the AREA case.
     if (selectedNote && selectedNote.noteType === 'DEFAULT') {
       startTs = selectedNote.timestamp;
-      endTs = selectedNote.timestamp + INSTANT_FOCUS_DURATION_S;
+      endTs = Time.add(selectedNote.timestamp, INSTANT_FOCUS_DURATION);
     }
   } else if (selection.kind === 'LOG') {
     // TODO(hjd): Make focus selection work for logs.
   } else if (selection.kind === 'DEBUG_SLICE') {
-    startTs = selection.startS;
-    if (selection.durationS > 0) {
-      endTs = startTs + selection.durationS;
+    startTs = selection.start;
+    if (selection.duration > 0) {
+      endTs = Time.add(startTs, selection.duration);
     } else {
-      endTs = startTs + INSTANT_FOCUS_DURATION_S;
+      endTs = Time.add(startTs, INSTANT_FOCUS_DURATION);
     }
+  }
+
+  if (startTs === null || endTs === null) {
+    return null;
   }
 
   return {startTs, endTs};
@@ -260,12 +265,11 @@ function findTimeRangeOfSelection(): {startTs: number, endTs: number} {
 
 function lockSliceSpan(persistent = false) {
   const range = findTimeRangeOfSelection();
-  if (range.startTs !== -1 && range.endTs !== -1 &&
-      globals.state.currentSelection !== null) {
+  if (range !== null && globals.state.currentSelection !== null) {
     const tracks = globals.state.currentSelection.trackId ?
         [globals.state.currentSelection.trackId] :
         [];
-    const area: Area = {startSec: range.startTs, endSec: range.endTs, tracks};
+    const area: Area = {start: range.startTs, end: range.endTs, tracks};
     globals.dispatch(Actions.markArea({area, persistent}));
   }
 }
@@ -275,7 +279,7 @@ export function findCurrentSelection() {
   if (selection === null) return;
 
   const range = findTimeRangeOfSelection();
-  if (range.startTs !== -1 && range.endTs !== -1) {
+  if (range !== null) {
     focusHorizontalRange(range.startTs, range.endTs);
   }
 

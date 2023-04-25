@@ -17,7 +17,7 @@ import {Engine} from '../common/engine';
 import {NUM, STR} from '../common/query_result';
 import {escapeSearchQuery} from '../common/query_utils';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
-import {TimeSpan} from '../common/time';
+import {Duration, Time, TimeSpan} from '../common/time';
 import {toNs} from '../common/time';
 import {globals} from '../frontend/globals';
 import {publishSearch, publishSearchResult} from '../frontend/publish';
@@ -39,7 +39,7 @@ export class SearchController extends Controller<'main'> {
   constructor(args: SearchControllerArgs) {
     super('main');
     this.engine = args.engine;
-    this.previousSpan = new TimeSpan(0, 1);
+    this.previousSpan = TimeSpan.fromSeconds(0, 1);
     this.previousSearch = '';
     this.updateInProgress = false;
     this.setupInProgress = true;
@@ -70,7 +70,7 @@ export class SearchController extends Controller<'main'> {
         omniboxState.mode === 'COMMAND') {
       return;
     }
-    const newSpan = new TimeSpan(visibleState.startSec, visibleState.endSec);
+    const newSpan = new TimeSpan(visibleState.start, visibleState.end);
     const newSearch = omniboxState.omnibox;
     let newResolution = visibleState.resolution;
     if (this.previousSpan.contains(newSpan) &&
@@ -83,8 +83,8 @@ export class SearchController extends Controller<'main'> {
     // TODO(hjd): We should restrict this to the start of the trace but
     // that is not easily available here.
     // N.B. Timestamps can be negative.
-    const start = newSpan.start - newSpan.duration;
-    const end = newSpan.end + newSpan.duration;
+    const start = Time.sub(newSpan.start, newSpan.duration);
+    const end = Time.add(newSpan.end, newSpan.duration);
     this.previousSpan = new TimeSpan(start, end);
     this.previousResolution = newResolution;
     this.previousSearch = newSearch;
@@ -116,7 +116,7 @@ export class SearchController extends Controller<'main'> {
       endNs = 1;
     }
     if (!Number.isFinite(newResolution)) {
-      newResolution = 1;
+      newResolution = Duration.fromSeconds(1);
     }
 
     this.updateInProgress = true;
@@ -169,8 +169,8 @@ export class SearchController extends Controller<'main'> {
 
     const res = await this.query(`
         select
-          (quantum_ts * ${quantumNs} + ${startNs})/1e9 as tsStart,
-          ((quantum_ts+1) * ${quantumNs} + ${startNs})/1e9 as tsEnd,
+          (quantum_ts * ${quantumNs} + ${startNs}) as tsStart,
+          ((quantum_ts+1) * ${quantumNs} + ${startNs}) as tsEnd,
           min(count(*), 255) as count
           from (
               select

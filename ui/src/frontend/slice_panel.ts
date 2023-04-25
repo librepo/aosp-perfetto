@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {timeToCode, toNs} from '../common/time';
+import {Duration, DurationType, TimeType} from '../common/time';
 
 import {globals, SliceDetails} from './globals';
 import {Panel} from './panel';
@@ -34,10 +34,10 @@ function getDisplayName(name: string|undefined, id: number|undefined): string|
 }
 
 export abstract class SlicePanel extends Panel {
-  protected computeDuration(ts: number, dur: number): string {
-    return toNs(dur) === -1 ?
-        `${globals.state.traceTime.endSec - ts} (Did not end)` :
-        timeToCode(dur);
+  protected computeDuration(ts: TimeType, dur: DurationType): string {
+    return Duration.toNanos(dur) === -1 ?
+        `${globals.state.traceTime.end - ts} (Did not end)` :
+        Duration.toCode(dur);
   }
 
   protected getProcessThreadDetails(sliceInfo: SliceDetails) {

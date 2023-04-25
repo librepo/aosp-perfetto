@@ -25,33 +25,45 @@ export class AreaSelectionHandler {
     }
 
     const selectedArea = globals.state.areas[currentSelection.areaId];
+    if (this.areaChanged(selectedArea)) {
+      this.previousArea = selectedArea;
+      return [true, selectedArea];
+    } else {
+      return [false, selectedArea];
+    }
+  }
+
+  private areaChanged(selectedArea: AreaById): boolean {
     // Area is considered changed if:
     // 1. The new area is defined and the old area undefined.
+    if (this.previousArea === undefined && selectedArea !== undefined) {
+      this.previousArea = selectedArea;
+      return true;
+    }
+
     // 2. The new area is undefined and the old area defined (viceversa from 1).
-    // 3. Both areas are defined but their start or end times differ.
-    // 4. Both areas are defined but their tracks differ.
-    let hasAreaChanged = (!!this.previousArea !== !!selectedArea);
-    if (selectedArea && this.previousArea) {
-      // There seems to be an issue with clang-format http://shortn/_Pt98d5MCjG
-      // where `a ||= b` is formatted to `a || = b`, by inserting a space which
-      // breaks the operator.
-      // Therefore, we are using the pattern `a = a || b` instead.
-      hasAreaChanged = hasAreaChanged ||
-          selectedArea.startSec !== this.previousArea.startSec;
-      hasAreaChanged =
-          hasAreaChanged || selectedArea.endSec !== this.previousArea.endSec;
-      hasAreaChanged = hasAreaChanged ||
-          selectedArea.tracks.length !== this.previousArea.tracks.length;
+    if (this.previousArea !== undefined && selectedArea === undefined) {
+      this.previousArea = selectedArea;
+      return true;
+    }
+
+    if (this.previousArea !== undefined && selectedArea !== undefined) {
+      // 3. Both areas are defined but their start or end times differ.
+      if (this.previousArea.start !== selectedArea.start ||
+          this.previousArea.end !== selectedArea.end) {
+        this.previousArea = selectedArea;
+        return true;
+      }
+
+      // 4. Both areas are defined but their tracks differ.
       for (let i = 0; i < selectedArea.tracks.length; ++i) {
-        hasAreaChanged = hasAreaChanged ||
-            selectedArea.tracks[i] !== this.previousArea.tracks[i];
+        if (selectedArea.tracks[i] !== this.previousArea.tracks[i]) {
+          this.previousArea = selectedArea;
+          return true;
+        }
       }
     }
 
-    if (hasAreaChanged) {
-      this.previousArea = selectedArea;
-    }
-
-    return [hasAreaChanged, selectedArea];
+    return false;
   }
 }

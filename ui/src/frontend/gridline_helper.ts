@@ -13,7 +13,8 @@
 // limitations under the License.
 
 import {assertTrue} from '../base/logging';
-import {roundDownNearest} from '../base/math_utils';
+import {Duration, Time, TimeSpan} from '../common/time';
+
 import {TRACK_BORDER_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
 import {TimeScale} from './time_scale';
@@ -130,8 +131,12 @@ export class TickGenerator implements Iterable<Tick> {
   * [Symbol.iterator](): Generator<Tick> {
     const span = this.scale.timeSpan;
     const stepSize = this._patternSize / this._tickPattern.length;
-    const start = roundDownNearest(span.start, this._patternSize);
-    const timeAtStep = (i: number) => start + (i * stepSize);
+    const start = Time.quantize(
+        span.start,
+        Duration.fromSeconds(this._patternSize),
+    );
+    const timeAtStep = (i: number) =>
+        Time.add(start, Duration.fromSeconds(i * stepSize));
 
     // Iterating using steps instead of
     // for (let s = start; s < span.end; s += stepSize) because if start is much
@@ -158,7 +163,12 @@ export class TickGenerator implements Iterable<Tick> {
 export function timeScaleForVisibleWindow(
     startPx: number, endPx: number): TimeScale {
   const span = globals.frontendLocalState.visibleWindowTime;
-  const spanRelative = span.add(-globals.state.traceTime.startSec);
+  const startOffset = Time.delta(globals.state.traceTime.start, span.start);
+  const endOffset = Time.delta(globals.state.traceTime.start, span.end);
+  const spanRelative = new TimeSpan(
+      Time.add(Time.ZERO, startOffset),
+      Time.add(Time.ZERO, endOffset),
+  );
   return new TimeScale(spanRelative, [startPx, endPx]);
 }
 

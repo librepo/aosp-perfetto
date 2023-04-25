@@ -22,6 +22,7 @@ import {
   TrackGroupState,
   TrackState,
 } from '../common/state';
+import {Time} from '../common/time';
 
 import {globals} from './globals';
 import {drawGridLines} from './gridline_helper';
@@ -194,11 +195,10 @@ export class TrackGroupPanel extends Panel<Attrs> {
     if (selectedArea.tracks.includes(this.trackGroupId)) {
       ctx.fillStyle = 'rgba(131, 152, 230, 0.3)';
       ctx.fillRect(
-          localState.timeScale.timeToPx(selectedArea.startSec) +
-              this.shellWidth,
+          localState.timeScale.timeToPx(selectedArea.start) + this.shellWidth,
           0,
           localState.timeScale.deltaTimeToPx(
-              selectedArea.endSec - selectedArea.startSec),
+              Time.delta(selectedArea.start, selectedArea.end)),
           size.height);
     }
   }
@@ -266,14 +266,14 @@ export class TrackGroupPanel extends Panel<Attrs> {
         drawVerticalLineAtTime(
             ctx,
             localState.timeScale,
-            globals.state.areas[note.areaId].startSec,
+            globals.state.areas[note.areaId].start,
             size.height,
             transparentNoteColor,
             1);
         drawVerticalLineAtTime(
             ctx,
             localState.timeScale,
-            globals.state.areas[note.areaId].endSec,
+            globals.state.areas[note.areaId].end,
             size.height,
             transparentNoteColor,
             1);

@@ -22,14 +22,19 @@ import {
   STR_NULL,
 } from '../common/query_result';
 import {ChromeSliceSelection} from '../common/state';
-import {fromNs, toNs} from '../common/time';
-import {SliceDetails, ThreadStateDetails} from '../frontend/globals';
+import {Duration, fromNs, Time, TimeType} from '../common/time';
+import {
+  CounterDetails,
+  SliceDetails,
+  ThreadStateDetails,
+} from '../frontend/globals';
 import {globals} from '../frontend/globals';
 import {
   publishCounterDetails,
   publishSliceDetails,
   publishThreadStateDetails,
 } from '../frontend/publish';
+import {durationFromSql, timeFromSql} from '../frontend/sql_types';
 import {SLICE_TRACK_KIND} from '../tracks/chrome_slices';
 
 import {parseArgs} from './args_parser';
@@ -176,10 +181,10 @@ export class SelectionController extends Controller<'main'> {
         case 'id':
           break;
         case 'ts':
-          ts = fromNs(Number(v)) - globals.state.traceTime.startSec;
+          ts = timeFromSql(v);
           break;
         case 'thread_ts':
-          threadTs = fromNs(Number(v));
+          threadTs = timeFromSql(v);
           break;
         case 'absTime':
           if (v) absTime = `${v}`;
@@ -188,10 +193,10 @@ export class SelectionController extends Controller<'main'> {
           name = `${v}`;
           break;
         case 'dur':
-          dur = fromNs(Number(v));
+          dur = durationFromSql(v);
           break;
         case 'thread_dur':
-          threadDur = fromNs(Number(v));
+          threadDur = durationFromSql(v);
           break;
         case 'category':
         case 'cat':
@@ -329,10 +334,9 @@ export class SelectionController extends Controller<'main'> {
         ts: NUM,
         dur: NUM,
       });
-      const ts = row.ts;
-      const timeFromStart = fromNs(ts) - globals.state.traceTime.startSec;
-      const dur = fromNs(row.dur);
-      const selected: ThreadStateDetails = {ts: timeFromStart, dur};
+      const ts = Time.fromRaw(row.ts);
+      const dur = Duration.fromRaw(row.dur);
+      const selected: ThreadStateDetails = {ts, dur};
       publishThreadStateDetails(selected);
     }
   }
@@ -361,16 +365,15 @@ export class SelectionController extends Controller<'main'> {
         cpu: NUM,
         threadStateId: NUM_NULL,
       });
-      const ts = row.ts;
-      const timeFromStart = fromNs(ts) - globals.state.traceTime.startSec;
-      const dur = fromNs(row.dur);
+      const ts = Time.fromRaw(row.ts);
+      const dur = Duration.fromRaw(row.dur);
       const priority = row.priority;
       const endState = row.endState;
       const utid = row.utid;
       const cpu = row.cpu;
       const threadStateId = row.threadStateId || undefined;
       const selected: SliceDetails = {
-        ts: timeFromStart,
+        ts,
         dur,
         priority,
         endState,
@@ -391,7 +394,8 @@ export class SelectionController extends Controller<'main'> {
     }
   }
 
-  async counterDetails(ts: number, rightTs: number, id: number) {
+  async counterDetails(ts: TimeType, rightTs: TimeType, id: number):
+      Promise<CounterDetails> {
     const counter = await this.args.engine.query(
         `SELECT value, track_id as trackId FROM counter WHERE id = ${id}`);
     const row = counter.iter({
@@ -405,24 +409,23 @@ export class SelectionController extends Controller<'main'> {
     const previous = await this.args.engine.query(`SELECT
           MAX(ts),
           IFNULL(value, 0) as value
-        FROM counter WHERE ts < ${ts} and track_id = ${trackId}`);
+        FROM counter WHERE ts < ${Time.toRaw(ts)} and track_id = ${trackId}`);
     const previousValue = previous.firstRow({value: NUM}).value;
-    const endTs =
-        rightTs !== -1 ? rightTs : toNs(globals.state.traceTime.endSec);
+    const endTs = rightTs !== Time.NULL ? rightTs : globals.state.traceTime.end;
     const delta = value - previousValue;
-    const duration = endTs - ts;
-    const startTime = fromNs(ts) - globals.state.traceTime.startSec;
+    const startTime = ts;
+    const duration = Time.delta(ts, endTs);
     const uiTrackId = globals.state.uiTrackIdByTraceTrackId[trackId];
     const name = uiTrackId ? globals.state.tracks[uiTrackId].name : undefined;
     return {startTime, value, delta, duration, name};
   }
 
-  async schedulingDetails(ts: number, utid: number|Long) {
+  async schedulingDetails(ts: TimeType, utid: number) {
     // Find the ts of the first wakeup before the current slice.
     const wakeResult = await this.args.engine.query(`
       select ts, waker_utid as wakerUtid
       from thread_state
-      where utid = ${utid} and ts < ${ts} and state = 'R'
+      where utid = ${utid} and ts < ${Time.toRaw(ts)} and state = 'R'
       order by ts desc
       limit 1
     `);

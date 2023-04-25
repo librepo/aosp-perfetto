@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {GRAY_COLOR} from '../common/colorizer';
+import {Duration, Time} from '../common/time';
 
 import {
   filterVisibleSlicesForTesting as filterVisibleSlices,
@@ -22,8 +23,8 @@ import {Slice} from './slice';
 function slice(startS: number, durationS: number): Slice {
   return {
     id: 42,
-    startS,
-    durationS,
+    start: Time.fromSeconds(startS),
+    duration: Duration.fromSeconds(durationS),
     depth: 0,
     flags: 0,
     title: '',

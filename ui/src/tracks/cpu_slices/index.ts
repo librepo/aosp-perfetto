@@ -23,7 +23,12 @@ import {
 import {colorForThread} from '../../common/colorizer';
 import {PluginContext} from '../../common/plugin_api';
 import {NUM} from '../../common/query_result';
-import {fromNs, timeToString, toNs} from '../../common/time';
+import {
+  Duration,
+  fromNs,
+  Time,
+  toNs,
+} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {
   TrackController,
@@ -235,8 +240,8 @@ class CpuSliceTrack extends Track<Config, Data> {
         this.getHeight(),
         timeScale.timeToPx(visibleWindowTime.start),
         timeScale.timeToPx(visibleWindowTime.end),
-        timeScale.timeToPx(data.start),
-        timeScale.timeToPx(data.end));
+        timeScale.timeToPx(Time.fromSeconds(data.start)),
+        timeScale.timeToPx(Time.fromSeconds(data.end)));
 
     this.renderSlices(ctx, data);
   }
@@ -268,8 +273,8 @@ class CpuSliceTrack extends Track<Config, Data> {
       if (data.ids[i] === data.lastRowId && data.isIncomplete[i]) {
         tEnd = visibleWindowTime.end;
       }
-      const rectStart = timeScale.timeToPx(tStart);
-      const rectEnd = timeScale.timeToPx(tEnd);
+      const rectStart = timeScale.timeToPx(Time.fromSeconds(tStart));
+      const rectEnd = timeScale.timeToPx(Time.fromSeconds(tEnd));
       const rectWidth = Math.max(1, rectEnd - rectStart);
 
       const threadInfo = globals.threads.get(utid);
@@ -341,8 +346,8 @@ class CpuSliceTrack extends Track<Config, Data> {
         const tEnd = data.ends[startIndex];
         const utid = data.utids[startIndex];
         const color = colorForThread(globals.threads.get(utid));
-        const rectStart = timeScale.timeToPx(tStart);
-        const rectEnd = timeScale.timeToPx(tEnd);
+        const rectStart = timeScale.timeToPx(Time.fromSeconds(tStart));
+        const rectEnd = timeScale.timeToPx(Time.fromSeconds(tEnd));
         const rectWidth = Math.max(1, rectEnd - rectStart);
 
         // Draw a rectangle around the slice that is currently selected.
@@ -362,7 +367,8 @@ class CpuSliceTrack extends Track<Config, Data> {
               latencyWidth,
               latencyWidth >= 20);
           // Latency time with a white semi-transparent background.
-          const displayText = timeToString(tStart - details.wakeupTs);
+          const displayText = Duration.toString(
+              Time.delta(details.wakeupTs, Time.fromSeconds(tStart)));
           const measured = ctx.measureText(displayText);
           if (latencyWidth >= measured.width + 2) {
             ctx.fillStyle = 'rgba(255,255,255,0.7)';

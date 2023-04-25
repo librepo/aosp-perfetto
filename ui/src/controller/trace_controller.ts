@@ -27,8 +27,16 @@ import {
 } from '../common/metatracing';
 import {NUM, NUM_NULL, QueryError, STR, STR_NULL} from '../common/query_result';
 import {onSelectionChanged} from '../common/selection_observer';
-import {defaultTraceTime, EngineMode, ProfileType} from '../common/state';
-import {TimeSpan, toNs, toNsCeil, toNsFloor} from '../common/time';
+import {EngineMode, getDefaultTraceTime, ProfileType} from '../common/state';
+import {
+  Duration,
+  Time,
+  TimeSpan,
+  TimeType,
+  toNs,
+  toNsCeil,
+  toNsFloor,
+} from '../common/time';
 import {resetEngineWorker, WasmEngineProxy} from '../common/wasm_engine_proxy';
 import {BottomTabList} from '../frontend/bottom_tab';
 import {
@@ -415,11 +423,11 @@ export class TraceController extends Controller<States> {
     const traceUuid = await this.cacheCurrentTrace();
 
     const traceTime = await this.engine.getTraceTimeBounds();
-    const startSec = traceTime.start;
-    const endSec = traceTime.end;
+    const start = traceTime.start;
+    const end = traceTime.end;
     const traceTimeState = {
-      startSec,
-      endSec,
+      start,
+      end,
     };
 
     const shownJsonWarning =
@@ -453,13 +461,14 @@ export class TraceController extends Controller<States> {
     ];
 
     const [startVisibleTime, endVisibleTime] =
-      await computeVisibleTime(startSec, endSec, isJsonTrace, this.engine);
+        await computeVisibleTime(start, end, isJsonTrace, this.engine);
     // We don't know the resolution at this point. However this will be
     // replaced in 50ms so a guess is fine.
-    const resolution = (endVisibleTime - startVisibleTime) / 1000;
+    const resolution =
+        Duration.divide(Time.delta(startVisibleTime, endVisibleTime), 1000);
     actions.push(Actions.setVisibleTraceTime({
-      startSec: startVisibleTime,
-      endSec: endVisibleTime,
+      start: startVisibleTime,
+      end: endVisibleTime,
       lastUpdate: Date.now() / 1000,
       resolution,
     }));
@@ -539,8 +548,8 @@ export class TraceController extends Controller<States> {
     if (profile.numRows() !== 1) return;
     const row = profile.firstRow({upid: NUM});
     const upid = row.upid;
-    const leftTs = toNs(globals.state.traceTime.startSec);
-    const rightTs = toNs(globals.state.traceTime.endSec);
+    const leftTs = Time.toNanos(globals.state.traceTime.start);
+    const rightTs = Time.toNanos(globals.state.traceTime.end);
     globals.dispatch(Actions.selectPerfSamples(
         {id: 0, upid, leftTs, rightTs, type: ProfileType.PERF_SAMPLE}));
   }
@@ -560,7 +569,7 @@ export class TraceController extends Controller<States> {
     const profile = await assertExists(this.engine).query(query);
     if (profile.numRows() !== 1) return;
     const row = profile.firstRow({ts: NUM, type: STR, upid: NUM});
-    const ts = row.ts;
+    const ts = Time.fromRaw(row.ts);
     const type = profileType(row.type);
     const upid = row.upid;
     globals.dispatch(Actions.selectHeapProfile({id: 0, upid, ts, type}));
@@ -889,26 +898,28 @@ export class TraceController extends Controller<States> {
   }
 }
 
-async function computeTraceReliableRangeStart(engine: Engine): Promise<number> {
+async function computeTraceReliableRangeStart(engine: Engine):
+    Promise<TimeType> {
   const result =
     await engine.query(`SELECT RUN_METRIC('chrome/chrome_reliable_range.sql');
        SELECT start FROM chrome_reliable_range`);
   const bounds = result.firstRow({start: NUM});
-  return bounds.start / 1e9;
+  return Time.fromRaw(bounds.start);
 }
 
 async function computeVisibleTime(
-  traceStartSec: number,
-  traceEndSec: number,
-  isJsonTrace: boolean,
-  engine: Engine): Promise<[number, number]> {
+    traceStartSec: TimeType,
+    traceEndSec: TimeType,
+    isJsonTrace: boolean,
+    engine: Engine): Promise<[TimeType, TimeType]> {
   // if we have non-default visible state, update the visible time to it
+  const defaultTraceTime = getDefaultTraceTime();
   const previousVisibleState = globals.state.frontendLocalState.visibleState;
-  if (!(previousVisibleState.startSec === defaultTraceTime.startSec &&
-    previousVisibleState.endSec === defaultTraceTime.endSec) &&
-    (previousVisibleState.startSec >= traceStartSec &&
-      previousVisibleState.endSec <= traceEndSec)) {
-    return [previousVisibleState.startSec, previousVisibleState.endSec];
+  if (!(previousVisibleState.start === defaultTraceTime.start &&
+        previousVisibleState.end === defaultTraceTime.end) &&
+      (previousVisibleState.start >= traceStartSec &&
+       previousVisibleState.end <= traceEndSec)) {
+    return [previousVisibleState.start, previousVisibleState.end];
   }
 
   // initialise visible time to the trace time bounds
@@ -918,18 +929,17 @@ async function computeVisibleTime(
   // compare start and end with metadata computed by the trace processor
   const mdTime = await engine.getTracingMetadataTimeBounds();
   // make sure the bounds hold
-  if (Math.max(visibleStartSec, mdTime.start) <
-    Math.min(visibleEndSec, mdTime.end)) {
-    visibleStartSec =
-      Math.max(visibleStartSec, mdTime.start);
-    visibleEndSec = Math.min(visibleEndSec, mdTime.end);
+  if (Time.max(visibleStartSec, mdTime.start) <
+      Time.min(visibleEndSec, mdTime.end)) {
+    visibleStartSec = Time.max(visibleStartSec, mdTime.start);
+    visibleEndSec = Time.min(visibleEndSec, mdTime.end);
   }
 
   // Trace Processor doesn't support the reliable range feature for JSON
   // traces.
   if (!isJsonTrace && ENABLE_CHROME_RELIABLE_RANGE_ZOOM_FLAG.get()) {
     const reliableRangeStart = await computeTraceReliableRangeStart(engine);
-    visibleStartSec = Math.max(visibleStartSec, reliableRangeStart);
+    visibleStartSec = Time.max(visibleStartSec, reliableRangeStart);
   }
 
   return [visibleStartSec, visibleEndSec];

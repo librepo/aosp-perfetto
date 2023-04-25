@@ -61,7 +61,7 @@ import {
   UtidToTrackSortKey,
   VisibleState,
 } from './state';
-import {toNs} from './time';
+import {DurationType, Time, TimeType} from './time';
 
 export const DEBUG_SLICE_TRACK_KIND = 'DebugSliceTrack';
 
@@ -89,8 +89,8 @@ export interface PostedTrace {
 }
 
 export interface PostedScrollToRange {
-  timeStart: number;
-  timeEnd: number;
+  timeStart: TimeType;
+  timeEnd: TimeType;
   viewPercentage?: number;
 }
 
@@ -552,7 +552,7 @@ export const StateActions = {
 
   addAutomaticNote(
       state: StateDraft,
-      args: {timestamp: number, color: string, text: string}): void {
+      args: {timestamp: TimeType, color: string, text: string}): void {
     const id = generateNextId(state);
     state.notes[id] = {
       noteType: 'DEFAULT',
@@ -563,7 +563,7 @@ export const StateActions = {
     };
   },
 
-  addNote(state: StateDraft, args: {timestamp: number, color: string}): void {
+  addNote(state: StateDraft, args: {timestamp: TimeType, color: string}): void {
     const id = generateNextId(state);
     state.notes[id] = {
       noteType: 'DEFAULT',
@@ -607,11 +607,11 @@ export const StateActions = {
 
   markArea(state: StateDraft, args: {area: Area, persistent: boolean}): void {
     const areaId = generateNextId(state);
-    assertTrue(args.area.endSec >= args.area.startSec);
+    assertTrue(args.area.end >= args.area.start);
     state.areas[areaId] = {
       id: areaId,
-      startSec: args.area.startSec,
-      endSec: args.area.endSec,
+      start: args.area.start,
+      end: args.area.end,
       tracks: args.area.tracks,
     };
     const noteId = args.persistent ? generateNextId(state) : '0';
@@ -667,7 +667,7 @@ export const StateActions = {
 
   selectCounter(
       state: StateDraft,
-      args: {leftTs: number, rightTs: number, id: number, trackId: string}):
+      args: {leftTs: TimeType, rightTs: TimeType, id: number, trackId: string}):
       void {
         state.currentSelection = {
           kind: 'COUNTER',
@@ -680,7 +680,7 @@ export const StateActions = {
 
   selectHeapProfile(
       state: StateDraft,
-      args: {id: number, upid: number, ts: number, type: ProfileType}): void {
+      args: {id: number, upid: number, ts: TimeType, type: ProfileType}): void {
     state.currentSelection = {
       kind: 'HEAP_PROFILE',
       id: args.id,
@@ -690,8 +690,8 @@ export const StateActions = {
     };
     this.openFlamegraph(state, {
       type: args.type,
-      startNs: toNs(state.traceTime.startSec),
-      endNs: args.ts,
+      startNs: Time.toNanos(state.traceTime.start),
+      endNs: Time.toNanos(args.ts),
       upids: [args.upid],
       viewingOption: DEFAULT_VIEWING_OPTION,
     });
@@ -740,7 +740,7 @@ export const StateActions = {
   },
 
   selectCpuProfileSample(
-      state: StateDraft, args: {id: number, utid: number, ts: number}): void {
+      state: StateDraft, args: {id: number, utid: number, ts: TimeType}): void {
     state.currentSelection = {
       kind: 'CPU_PROFILE_SAMPLE',
       id: args.id,
@@ -784,16 +784,16 @@ export const StateActions = {
   selectDebugSlice(state: StateDraft, args: {
     id: number,
     sqlTableName: string,
-    startS: number,
-    durationS: number,
+    start: TimeType,
+    duration: DurationType,
     trackId: string,
   }): void {
     state.currentSelection = {
       kind: 'DEBUG_SLICE',
       id: args.id,
       sqlTableName: args.sqlTableName,
-      startS: args.startS,
-      durationS: args.durationS,
+      start: args.start,
+      duration: args.duration,
       trackId: args.trackId,
     };
   },
@@ -894,22 +894,22 @@ export const StateActions = {
 
   selectArea(state: StateDraft, args: {area: Area}): void {
     const areaId = generateNextId(state);
-    assertTrue(args.area.endSec >= args.area.startSec);
+    assertTrue(args.area.end >= args.area.start);
     state.areas[areaId] = {
       id: areaId,
-      startSec: args.area.startSec,
-      endSec: args.area.endSec,
+      start: args.area.start,
+      end: args.area.end,
       tracks: args.area.tracks,
     };
     state.currentSelection = {kind: 'AREA', areaId};
   },
 
   editArea(state: StateDraft, args: {area: Area, areaId: string}): void {
-    assertTrue(args.area.endSec >= args.area.startSec);
+    assertTrue(args.area.end >= args.area.start);
     state.areas[args.areaId] = {
       id: args.areaId,
-      startSec: args.area.startSec,
-      endSec: args.area.endSec,
+      start: args.area.start,
+      end: args.area.end,
       tracks: args.area.tracks,
     };
   },
@@ -1031,11 +1031,11 @@ export const StateActions = {
     state.searchIndex = args.index;
   },
 
-  setHoverCursorTimestamp(state: StateDraft, args: {ts: number}) {
+  setHoverCursorTimestamp(state: StateDraft, args: {ts: TimeType}) {
     state.hoverCursorTimestamp = args.ts;
   },
 
-  setHoveredNoteTimestamp(state: StateDraft, args: {ts: number}) {
+  setHoveredNoteTimestamp(state: StateDraft, args: {ts: TimeType}) {
     state.hoveredNoteTimestamp = args.ts;
   },
 
