@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0aca61a_6c5c2a57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-25T14:00:48Z",
+      "side": 1,
+      "message": "Need a re-LGTM here because of some changes being needed in C++ view tests",
+      "revId": "9b38c3c94919208baffb37599c809fbddb6bb313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
