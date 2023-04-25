@@ -461,6 +461,15 @@ TEST(BitVectorUnittest, IntersectRange) {
   ASSERT_EQ(intersected.size(), 10u);
 }
 
+TEST(BitVectorUnittest, IntersectRangeFromStart) {
+  BitVector bv = BitVector::Range(1, 20, [](uint32_t t) { return t % 2 == 0; });
+  BitVector intersected = bv.IntersectRange(0, 10);
+
+  ASSERT_EQ(intersected.IndexOfNthSet(0), 2u);
+  ASSERT_EQ(intersected.CountSetBits(), 4u);
+  ASSERT_EQ(intersected.size(), 10u);
+}
+
 TEST(BitVectorUnittest, IntersectRange2) {
   BitVector bv{true, false, true, true, false, true};
   BitVector intersected = bv.IntersectRange(2, 4);
