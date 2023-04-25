@@ -22,6 +22,30 @@
       },
       "revId": "20b114cd063623e63ef1b0a31167d60081567e51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b09770_921d77d4",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T16:58:07Z",
+      "side": 0,
+      "message": "`perfetto/base/build_config.h` was duplicate below\n`perfetto/tracing/core/forward_decls.h` is not needed",
+      "parentUuid": "0b46ade9_e0ee5a96",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "20b114cd063623e63ef1b0a31167d60081567e51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

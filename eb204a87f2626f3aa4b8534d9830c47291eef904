@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7b248a1_ae111d52",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T16:58:07Z",
+      "side": 1,
+      "message": "\u003e Given this is going to break chromium once [1], maybe instead of adding a CompressorFn argument, add a TracingServiceOpts struct and move the function pointer in that.\nSo if one day you decide to add lzma, or something else, we don\u0027t have to do another ext-API breaking change? Or maybe in a month you decide that instead of a function pointer you want a unique_ptr\u003cPacketCompressor\u003e virtual interface or the like.\n\nDone. Hopefully this should not break chromium, I added default argument values.",
+      "parentUuid": "3f30cf23_9ac256e3",
+      "revId": "eb204a87f2626f3aa4b8534d9830c47291eef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "105a98e8_da984528",

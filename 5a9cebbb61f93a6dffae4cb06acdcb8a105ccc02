@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15de0fe0_33d703dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T16:58:07Z",
+      "side": 1,
+      "message": "Good idea. I will do that (I have addressed the rest of the comments, I just need to do this)",
+      "parentUuid": "cf6c3d41_c34374fc",
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b53d436b_ba4ce2e7",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 8
@@ -31,6 +49,30 @@
       "writtenOn": "2023-04-25T13:10:49Z",
       "side": 1,
       "message": "I really like to avoid having extra state when it\u0027s possible.\nThis extra state variable here seems not really necessary.\n\nCan we:\n\n1) Only do the check for the LOG here (if compression is requested but not supported)\n\n2) Move the rest of the logic in MaybeCompressPackets, by checking directly the cfg all the time?\n\nEvery time i see a state variable I ask myself \"why are we storing this? Which other paths change this? and if I don\u0027t find those paths I keep looking deeper and asking questions\". It\u0027s easier to reason about if I see that we take a decision purely based on the config.",
+      "range": {
+        "startLine": 851,
+        "startChar": 23,
+        "endLine": 851,
+        "endChar": 39
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f021192e_0252feb4",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T16:58:07Z",
+      "side": 1,
+      "message": "I think the extra state comes in handy here because other than checking the config I also need to check the provided `compression_fn`.",
+      "parentUuid": "b53d436b_ba4ce2e7",
       "range": {
         "startLine": 851,
         "startChar": 23,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d1ef6a1_0846de34",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T16:58:07Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "33d6bce0_848f22e6",
+      "range": {
+        "startLine": 853,
+        "startChar": 15,
+        "endLine": 853,
+        "endChar": 16
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78a9501e_502d7cb3",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-04-25T13:10:49Z",
       "side": 1,
       "message": "can we use uint32_t here (and elsewhere) and do the cast to the generic \"unsigned\" only when invoking zlib apis, at call-site?",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 10
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f64d608_6fc1b770",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T16:58:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78a9501e_502d7cb3",
       "range": {
         "startLine": 27,
         "startChar": 2,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12ed4eeb_5bab5418",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T16:58:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "294b972e_ce0dac9d",
+      "range": {
+        "startLine": 54,
+        "startChar": 22,
+        "endLine": 54,
+        "endChar": 37
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acfdf340_82186761",
@@ -133,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ad636f_efe644a9",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T16:58:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acfdf340_82186761",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cb1cbb4_08a58c30",
@@ -146,6 +284,30 @@
       "writtenOn": "2023-04-25T13:10:49Z",
       "side": 1,
       "message": "imho a bit more readable if you avoid the repetition of the deflate() and do\n\n```\nfor(;;) {\n int status \u003d deflate(\u0026stream_, Z_FINISH);\n if (status \u003d\u003d Z_STREAM_END)\n    break;\n NewSlice();\n}\n\n```",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 3
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fde550f_3de04749",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T16:58:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb1cbb4_08a58c30",
       "range": {
         "startLine": 86,
         "startChar": 0,
@@ -181,6 +343,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5eca0d2_b9f07cd0",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T16:58:07Z",
+      "side": 1,
+      "message": "I removed the duplication by renaming `last_slice_` to `cur_slice_` and putting the common code into a method.\n\n\u003e And, yes, I am aware this would cause the very first call to zlib to always fail with \"there is no data\" and we\u0027ll allocate a slice and repeat. but imho this is a minimal cost and the improved readability outweights the cost here.\n\nThat\u0027s already happening in my current implementation.\n\nI\u0027m not sure sharing more code now would help (deflate needs to be invoked with different params as well), but maybe I didn\u0027t fully understand your comment :-)",
+      "parentUuid": "169389ed_1dbdb516",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 3
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "447b6ff6_577cd4f1",
         "filename": "src/tracing/core/zlib_compressor.cc",
         "patchSetId": 8
@@ -192,6 +378,30 @@
       "writtenOn": "2023-04-25T13:10:49Z",
       "side": 1,
       "message": "NewOut(put)Slice makes the code a little bit more readable",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 29
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b37fcc_ae264570",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T16:58:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "447b6ff6_577cd4f1",
       "range": {
         "startLine": 107,
         "startChar": 21,
@@ -219,6 +429,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63d71888_3e0bf5dc",
+        "filename": "src/tracing/core/zlib_compressor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T16:58:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4868880_3c2a32af",
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1920c612_c149e2a6",
@@ -232,6 +460,30 @@
       "writtenOn": "2023-04-25T13:10:49Z",
       "side": 1,
       "message": "can we avoid exposing zlib.h in a header and move this to the .cc file by making z_stream a unique_ptr below?\n\nNo big reason but anecdotally I find more realiably the policy of avoiding exposing special headers (special : generated or that might be missing).\n\nMaybe it\u0027s fine in this CL, but the one day somebody adds another include somewhere and we accidentally break some build somewhere else.\n\nOr, as discussed offline, move the impl in the anon namespace of the .cc file",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c311e635_8535ef1f",
+        "filename": "src/tracing/core/zlib_compressor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T16:58:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1920c612_c149e2a6",
       "range": {
         "startLine": 24,
         "startChar": 0,
@@ -265,6 +517,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e02bba76_1b1662ed",
+        "filename": "src/tracing/core/zlib_compressor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T16:58:07Z",
+      "side": 1,
+      "message": "I called it ZlibPacketCompressor, because I moved this into the .cc file.",
+      "parentUuid": "b4a3b484_d65aca5a",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51f8fb43_5d2e6e84",
@@ -278,6 +554,30 @@
       "writtenOn": "2023-04-25T13:10:49Z",
       "side": 1,
       "message": "can you add a comment somewhere about what\u0027s the expected order of calls here?",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "5a9cebbb61f93a6dffae4cb06acdcb8a105ccc02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b910713b_9f01c60f",
+        "filename": "src/tracing/core/zlib_compressor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-25T16:58:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51f8fb43_5d2e6e84",
       "range": {
         "startLine": 38,
         "startChar": 7,
