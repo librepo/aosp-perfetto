@@ -33,6 +33,121 @@
       "message": "@rsavitski@google.com Can you please review and help us to merge the changes?",
       "revId": "c4b9593991881515c858336a8f0c00d658d8074b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "898094c5_77dd122d",
+        "filename": "src/profiling/common/CpuStatInfo.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-25T12:51:59Z",
+      "side": 1,
+      "message": "Please follow copyright header practices in the rest of the codebase.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "c4b9593991881515c858336a8f0c00d658d8074b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f3d740_9a32af16",
+        "filename": "src/profiling/common/CpuStatInfo.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-25T12:51:59Z",
+      "side": 1,
+      "message": "Please follow AOSP guidelines on copyright headers.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "c4b9593991881515c858336a8f0c00d658d8074b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee405e38_25afb4b9",
+        "filename": "src/profiling/common/CpuStatInfo.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-25T12:51:59Z",
+      "side": 1,
+      "message": "Please ensure you have run `git cl format` to ensure all code is autoformatted.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "c4b9593991881515c858336a8f0c00d658d8074b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d579ea1f_27fa7723",
+        "filename": "src/profiling/common/CpuStatInfo.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-25T12:51:59Z",
+      "side": 1,
+      "message": "Please use portable functions like ListFilesRecurisve [1]\n\n[1] https://cs.android.com/android/platform/superproject/+/master:external/perfetto/include/perfetto/ext/base/file_utils.h;l\u003d89?q\u003dListFilesRecursive",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "c4b9593991881515c858336a8f0c00d658d8074b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33e4479f_fbee931b",
+        "filename": "src/profiling/common/CpuStatInfo.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-25T12:51:59Z",
+      "side": 1,
+      "message": "Please follow existing guidelines on naming and spacing of files and please add documentation for these functions",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "c4b9593991881515c858336a8f0c00d658d8074b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
