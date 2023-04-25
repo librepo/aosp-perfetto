@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b598e0d2_158cf256",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-25T12:36:03Z",
+      "side": 1,
+      "message": "Ah I sent aosp/2561851 but you beat me out. LGTM!",
+      "revId": "3328be21bdf2ce80985953ba95ed9dcd9530043d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
