@@ -71,6 +71,10 @@ if (enable_perfetto_benchmarks) {
       ":tables",
       "../../../gn:benchmark",
       "../../../gn:default_deps",
+      "../../../include/perfetto/base",
+      "../../../include/perfetto/ext/base",
+      "../../base:test_support",
+      "../storage",
     ]
     sources = [ "macros_benchmark.cc" ]
   }

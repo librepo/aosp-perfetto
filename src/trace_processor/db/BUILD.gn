@@ -22,7 +22,14 @@ source_set("db") {
     "column_storage.cc",
     "column_storage.h",
     "column_storage_overlay.h",
+    "comparators.cc",
+    "comparators.h",
     "compare.h",
+    "filtering.h",
+    "filters.cc",
+    "filters.h",
+    "numeric_comparators.cc",
+    "numeric_comparators.h",
     "table.cc",
     "table.h",
     "typed_column.h",
@@ -45,6 +52,7 @@ perfetto_unittest_source_set("unittests") {
   sources = [
     "column_storage_overlay_unittest.cc",
     "compare_unittest.cc",
+    "filtering_unittest.cc",
     "table_unittest.cc",
     "view_unittest.cc",
   ]
@@ -65,7 +73,15 @@ if (enable_perfetto_benchmarks) {
       ":db",
       "../../../gn:benchmark",
       "../../../gn:default_deps",
+      "../../../include/perfetto/base",
+      "../../../include/perfetto/ext/base",
+      "../../base:test_support",
+      "../storage",
+      "../tables",
     ]
-    sources = [ "column_storage_overlay_benchmark.cc" ]
+    sources = [
+      "column_storage_overlay_benchmark.cc",
+      "filtering_benchmark.cc",
+    ]
   }
 }
