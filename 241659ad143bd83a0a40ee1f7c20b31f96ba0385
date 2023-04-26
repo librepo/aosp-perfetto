@@ -46,6 +46,30 @@
       },
       "revId": "241659ad143bd83a0a40ee1f7c20b31f96ba0385",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb29142_5d87963d",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T10:43:08Z",
+      "side": 1,
+      "message": "This function returns \u003e0 for any arg \u003e0 which is what everything should expect.",
+      "parentUuid": "4146ab8c_3c56323f",
+      "range": {
+        "startLine": 852,
+        "startChar": 18,
+        "endLine": 852,
+        "endChar": 27
+      },
+      "revId": "241659ad143bd83a0a40ee1f7c20b31f96ba0385",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
