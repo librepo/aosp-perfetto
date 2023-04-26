@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f79dfc42_f203fb7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-04-26T15:32:03Z",
+      "side": 1,
+      "message": "Feel free to remove this line",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 121
+      },
+      "revId": "e3975ad7650fa1b573ab3c400a8eef18acd3c3dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0db9299c_000701b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-04-26T15:32:03Z",
+      "side": 1,
+      "message": "no need for this as well, as the change has not been merged anywhere else",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 52
+      },
+      "revId": "e3975ad7650fa1b573ab3c400a8eef18acd3c3dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b828215_a392f6a2",
+        "filename": "test/trace_processor/diff_tests/android/android_blocking_calls_cuj_metric.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-04-26T15:32:03Z",
+      "side": 1,
+      "message": "Probably this should belong to aosp/2565530?",
+      "range": {
+        "startLine": 187,
+        "startChar": 11,
+        "endLine": 187,
+        "endChar": 27
+      },
+      "revId": "e3975ad7650fa1b573ab3c400a8eef18acd3c3dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41415c2d_35cc9f4f",
+        "filename": "test/trace_processor/diff_tests/android/android_blocking_calls_cuj_metric.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-04-26T15:32:03Z",
+      "side": 1,
+      "message": "Same here: probably this should be in aosp/2565530?",
+      "range": {
+        "startLine": 167,
+        "startChar": 13,
+        "endLine": 167,
+        "endChar": 29
+      },
+      "revId": "e3975ad7650fa1b573ab3c400a8eef18acd3c3dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
