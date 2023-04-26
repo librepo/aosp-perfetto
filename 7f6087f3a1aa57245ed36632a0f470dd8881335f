@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be853e7_c07033f1",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T12:50:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02666f02_f595f713",
+      "range": {
+        "startLine": 177,
+        "startChar": 24,
+        "endLine": 177,
+        "endChar": 48
+      },
+      "revId": "7f6087f3a1aa57245ed36632a0f470dd8881335f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "646553d7_e3060bcf",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-26T12:17:22Z",
       "side": 1,
       "message": "builder.BitsUntilFull",
+      "range": {
+        "startLine": 183,
+        "startChar": 33,
+        "endLine": 183,
+        "endChar": 56
+      },
+      "revId": "7f6087f3a1aa57245ed36632a0f470dd8881335f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a4eac00_b50491f8",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T12:50:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "646553d7_e3060bcf",
       "range": {
         "startLine": 183,
         "startChar": 33,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a1142fa_a804ce68",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T12:50:16Z",
+      "side": 1,
+      "message": "BitVector does not support Clear() operation (it has a Clear(n) to clear the nth bit). I think you confused it with RowMap(), which indeed implements this.",
+      "parentUuid": "c41fc750_bf7ab5b8",
+      "range": {
+        "startLine": 193,
+        "startChar": 58,
+        "endLine": 194,
+        "endChar": 24
+      },
+      "revId": "7f6087f3a1aa57245ed36632a0f470dd8881335f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b74c0c29_a353adbd",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-04-26T12:17:22Z",
       "side": 1,
       "message": "Can you also change this to be BlockCount since you are changing for words?",
+      "range": {
+        "startLine": 877,
+        "startChar": 28,
+        "endLine": 877,
+        "endChar": 37
+      },
+      "revId": "7f6087f3a1aa57245ed36632a0f470dd8881335f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dded6216_67399281",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T12:50:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b74c0c29_a353adbd",
       "range": {
         "startLine": 877,
         "startChar": 28,
