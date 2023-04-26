@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105760ea_2e21969e",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-04-26T14:24:33Z",
+      "side": 1,
+      "message": "We should write a diff test for this does any current trace have an ArmOrNotify?\n\nIt appears that chrome_tasks.out has one already: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/test/trace_processor/diff_tests/chrome/chrome_tasks.out;l\u003d19;drc\u003df1bb3c911978d4bc55581dd8c2fcef1ed8f92884\n\nSo we should probably make it now get updated so that the full name is used instead.\n\n(Ideally this diff test should fail already)",
+      "range": {
+        "startLine": 430,
+        "startChar": 6,
+        "endLine": 430,
+        "endChar": 61
+      },
+      "revId": "51ab87f5593a83398a017b1d237cc966b78c2722",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
