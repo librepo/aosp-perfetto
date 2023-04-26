@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f6d67d5_5634c9e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T15:52:24Z",
+      "side": 1,
+      "message": "A place for discussion, although soon it would have to be a doc",
+      "revId": "38e95c23713dce8334bd001e92dcfc6f20ec077d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
