@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2018 The Android Open Source Project
+ * Copyright (C) 2023 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ message SurfaceFlingerLayersConfig {
     ACTIVE = 0;
     GENERATED = 1;
   }
-  required Mode mode = 1;
+  optional Mode mode = 1;
 
   enum Flag {
     TRACE_INPUT = 0x02;
