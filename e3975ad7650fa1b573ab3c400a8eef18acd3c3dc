@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91b550f7_20d40cbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 2004929
+      },
+      "writtenOn": "2023-04-26T15:35:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f79dfc42_f203fb7f",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 121
+      },
+      "revId": "e3975ad7650fa1b573ab3c400a8eef18acd3c3dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0db9299c_000701b7",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-26T15:32:03Z",
       "side": 1,
       "message": "no need for this as well, as the change has not been merged anywhere else",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 52
+      },
+      "revId": "e3975ad7650fa1b573ab3c400a8eef18acd3c3dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd62c97e_0183901e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 2004929
+      },
+      "writtenOn": "2023-04-26T15:35:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0db9299c_000701b7",
       "range": {
         "startLine": 13,
         "startChar": 0,
