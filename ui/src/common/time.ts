@@ -13,8 +13,7 @@
 // limitations under the License.
 
 import {assertTrue} from '../base/logging';
-
-const EPSILON = 0.0000000001;
+import {ColumnType} from './query_result';
 
 // TODO(hjd): Combine with timeToCode.
 export function timeToString(sec: number) {
@@ -27,6 +26,10 @@ export function timeToString(sec: number) {
     u++;
   }
   return `${sign < 0 ? '-' : ''}${Math.round(n * 10) / 10} ${units[u]}`;
+}
+
+export function tpTimeToString(time: TPTime) {
+  return timeToString(tpTimeToSeconds(time));
 }
 
 export function fromNs(ns: number) {
@@ -50,6 +53,10 @@ export function formatTimestamp(sec: number) {
   const parts = sec.toFixed(9).split('.');
   parts[1] = parts[1].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   return parts.join('.');
+}
+
+export function formatTPTime(time: TPTime) {
+  return formatTimestamp(tpTimeToSeconds(time));
 }
 
 // TODO(hjd): Rename to formatTimestampWithUnits
@@ -77,44 +84,114 @@ export function timeToCode(sec: number): string {
   return result.slice(0, -1);
 }
 
+export function tpTimeToCode(time: TPTime) {
+  return timeToCode(tpTimeToSeconds(time));
+}
+
 export function currentDateHourAndMinute(): string {
   const date = new Date();
   return `${date.toISOString().substr(0, 10)}-${date.getHours()}-${
       date.getMinutes()}`;
 }
 
-export class TimeSpan {
-  readonly start: number;
-  readonly end: number;
+// Time according to trace processor
+// Nanoseconds since some arbitrary epoch - usually boot time.
+// Note(stevegolton): While it might be nice to type brand this in the future,
+// for now we're going to keep things simple. We do a lot of maths with these
+// timestamps and type branding requires a lot of jumping through hoops to
+// coerse the type back to the correct format.
+export type TPTime = bigint;
+export type TPDuration = bigint;
 
-  constructor(start: number, end: number) {
+// Functions that operate on TPTimes
+export function tpTimeFromNanos(nanos: number): TPTime {
+  return BigInt(Math.floor(nanos));
+}
+
+export function tpTimeFromSeconds(seconds: number): TPTime {
+  return BigInt(Math.floor(seconds * 1e9));
+}
+
+export function tpTimeToNanos(time: TPTime): number {
+  return Number(time);
+}
+
+export function tpTimeToMillis(time: TPTime): number {
+  return Number(time) / 1e6;
+}
+
+export function tpTimeToSeconds(time: TPTime): number {
+  return Number(time) / 1e9;
+}
+
+export function tpTimeFromSql(nanos: ColumnType): TPTime {
+  if (typeof nanos === 'bigint') {
+    return nanos;
+  } else if (typeof nanos === 'number') {
+    return tpTimeFromNanos(nanos);
+  } else {
+    throw Error(`Refusing to create Timestamp from unrelated type ${nanos}`);
+  }
+}
+
+// Functions that operate on TPDurations
+export function tpDurationToSeconds(dur: TPDuration): number {
+  return tpTimeToSeconds(dur);
+}
+
+export function tpDurationToNanos(dur: TPDuration): number {
+  return tpTimeToSeconds(dur);
+}
+
+export function tpDurationFromNanos(nanos: number): TPDuration {
+  return tpTimeFromNanos(nanos);
+}
+
+export function tpDurationFromSql(nanos: ColumnType): TPDuration {
+  return tpTimeFromSql(nanos);
+}
+
+export interface Span<Unit, Delta = Unit> {
+  get start(): Unit;
+  get end(): Unit;
+  get duration(): Delta;
+  contains(span: Unit|Span<Unit, Delta>): boolean;
+  equals(span: Span<Unit, Delta>): boolean;
+  add(x: Unit): Span<Unit, Delta>;
+  clone(): Span<Unit, Delta>;
+}
+
+export class TPTimeSpan implements Span<TPTime, TPDuration> {
+  readonly start: TPTime;
+  readonly end: TPTime;
+
+  constructor(start: TPTime, end: TPTime) {
     assertTrue(start <= end);
     this.start = start;
     this.end = end;
   }
 
-  clone() {
-    return new TimeSpan(this.start, this.end);
-  }
-
-  equals(other: TimeSpan): boolean {
-    return Math.abs(this.start - other.start) < EPSILON &&
-        Math.abs(this.end - other.end) < EPSILON;
-  }
-
-  get duration() {
+  get duration(): TPTime {
     return this.end - this.start;
   }
 
-  isInBounds(sec: number) {
-    return this.start <= sec && sec <= this.end;
+  contains(x: TPTime|Span<TPTime, TPDuration>): boolean {
+    if (typeof x === 'bigint') {
+      return this.start <= x && x < this.end;
+    } else {
+      return this.start <= x.start && x.end <= this.end;
+    }
   }
 
-  add(sec: number): TimeSpan {
-    return new TimeSpan(this.start + sec, this.end + sec);
+  equals(span: Span<TPTime, TPDuration>): boolean {
+    return this.start === span.start && this.end === span.end;
   }
 
-  contains(other: TimeSpan) {
-    return this.start <= other.start && other.end <= this.end;
+  add(x: TPTime): Span<TPTime, TPDuration> {
+    return new TPTimeSpan(this.start + x, this.end + x);
+  }
+
+  clone(): Span<TPTime, TPDuration> {
+    return new TPTimeSpan(this.start, this.end);
   }
 }
