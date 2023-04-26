@@ -15,6 +15,7 @@
 import m from 'mithril';
 
 import {Actions} from '../common/actions';
+import {AreaSelection} from '../common/state';
 import {TimeSpan} from '../common/time';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
@@ -44,7 +45,7 @@ function onTimeRangeBoundary(mousePos: number): 'START'|'END'|null {
     // time range and need to use that value instead.
     const area = globals.frontendLocalState.selectedArea ?
         globals.frontendLocalState.selectedArea :
-        globals.state.areas[selection.areaId];
+        globals.state.areas[(selection as AreaSelection).areaId];
     const start = globals.frontendLocalState.timeScale.timeToPx(area.startSec);
     const end = globals.frontendLocalState.timeScale.timeToPx(area.endSec);
     const startDrag = mousePos - TRACK_SHELL_WIDTH;
@@ -158,7 +159,7 @@ class TraceViewer implements m.ClassComponent {
           if (selection !== null && selection.kind === 'AREA') {
             const area = globals.frontendLocalState.selectedArea ?
                 globals.frontendLocalState.selectedArea :
-                globals.state.areas[selection.areaId];
+                globals.state.areas[(selection as AreaSelection).areaId];
             let newTime = scale.pxToTime(currentX - TRACK_SHELL_WIDTH);
             // Have to check again for when one boundary crosses over the other.
             const curBoundary = onTimeRangeBoundary(prevX);
@@ -176,7 +177,8 @@ class TraceViewer implements m.ClassComponent {
             frontendLocalState.selectArea(
                 Math.max(Math.min(keepTime, newTime), traceTime.startSec),
                 Math.min(Math.max(keepTime, newTime), traceTime.endSec),
-                globals.state.areas[selection.areaId].tracks);
+                globals.state.areas[(selection as AreaSelection).areaId]
+                    .tracks);
           }
         } else {
           let startPx = Math.min(dragStartX, currentX) - TRACK_SHELL_WIDTH;
@@ -200,8 +202,8 @@ class TraceViewer implements m.ClassComponent {
         if (edit) {
           const selection = globals.state.currentSelection;
           if (selection !== null && selection.kind === 'AREA' && area) {
-            globals.dispatch(
-                Actions.editArea({area, areaId: selection.areaId}));
+            globals.dispatch(Actions.editArea(
+                {area, areaId: (selection as AreaSelection).areaId}));
           }
         } else if (area) {
           globals.makeSelection(Actions.selectArea({area}));

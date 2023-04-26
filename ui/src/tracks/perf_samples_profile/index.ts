@@ -16,7 +16,7 @@ import {searchSegment} from '../../base/binary_search';
 import {Actions} from '../../common/actions';
 import {PluginContext} from '../../common/plugin_api';
 import {NUM} from '../../common/query_result';
-import {ProfileType} from '../../common/state';
+import {PerfSamplesSelection, ProfileType} from '../../common/state';
 import {fromNs, toNs} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {
@@ -111,7 +111,8 @@ class PerfSamplesProfileTrack extends Track<Config, Data> {
       const isHovered = this.hoveredTs === centerX;
       const isSelected = selection !== null &&
           selection.kind === 'PERF_SAMPLES' &&
-          selection.leftTs <= centerX && selection.rightTs >= centerX;
+          (selection as PerfSamplesSelection).leftTs <= centerX &&
+          (selection as PerfSamplesSelection).rightTs >= centerX;
       const strokeWidth = isSelected ? 3 : 0;
       this.drawMarker(
           ctx,

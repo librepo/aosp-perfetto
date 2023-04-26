@@ -291,7 +291,7 @@ export class PivotTableController extends Controller<{}> {
 
     if (pivotTableState.queryRequested ||
         (selection !== null && selection.kind === 'AREA' &&
-         this.shouldRerun(pivotTableState, selection))) {
+         this.shouldRerun(pivotTableState, (selection as AreaSelection)))) {
       globals.dispatch(
           Actions.setPivotTableQueryRequested({queryRequested: false}));
       // Need to re-run the existing query, clear the current result.
@@ -301,8 +301,10 @@ export class PivotTableController extends Controller<{}> {
 
     if (selection !== null && selection.kind === 'AREA' &&
         (pivotTableState.selectionArea === undefined ||
-         pivotTableState.selectionArea.areaId !== selection.areaId)) {
-      globals.dispatch(Actions.togglePivotTable({areaId: selection.areaId}));
+         pivotTableState.selectionArea.areaId !==
+             (selection as AreaSelection).areaId)) {
+      globals.dispatch(Actions.togglePivotTable(
+          {areaId: (selection as AreaSelection).areaId}));
     }
   }
 }

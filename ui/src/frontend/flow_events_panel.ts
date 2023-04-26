@@ -15,6 +15,7 @@
 import m from 'mithril';
 
 import {Actions} from '../common/actions';
+import {SelectionWithId} from '../common/state';
 import {timeToCode} from '../common/time';
 
 import {Flow, globals} from './globals';
@@ -77,12 +78,13 @@ export class FlowEventsPanel extends Panel {
 
     // Fill the table with all the directly connected flow events
     globals.connectedFlows.forEach((flow) => {
-      if (selection.id !== flow.begin.sliceId &&
-          selection.id !== flow.end.sliceId) {
+      const selectionWithId = (selection as SelectionWithId);
+      if (selectionWithId.id !== flow.begin.sliceId &&
+          selectionWithId.id !== flow.end.sliceId) {
         return;
       }
 
-      const outgoing = selection.id === flow.begin.sliceId;
+      const outgoing = selectionWithId.id === flow.begin.sliceId;
       const otherEnd = (outgoing ? flow.end : flow.begin);
 
       const args = {

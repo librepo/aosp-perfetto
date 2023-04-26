@@ -16,7 +16,7 @@ import m from 'mithril';
 
 import {Actions, DEBUG_SLICE_TRACK_KIND} from '../../common/actions';
 import {EngineProxy} from '../../common/engine';
-import {Selection} from '../../common/state';
+import {DebugSliceSelection, Selection} from '../../common/state';
 import {OnSliceClickArgs} from '../../frontend/base_slice_track';
 import {globals} from '../../frontend/globals';
 import {
@@ -71,7 +71,8 @@ export class DebugTrackV2 extends NamedSliceTrack<DebugTrackV2Types> {
     if (selection.kind !== 'DEBUG_SLICE') {
       return false;
     }
-    return selection.sqlTableName === this.config.sqlTableName;
+    return (selection as DebugSliceSelection).sqlTableName ===
+        this.config.sqlTableName;
   }
 
   onSliceClick(args: OnSliceClickArgs<DebugTrackV2Types['slice']>) {

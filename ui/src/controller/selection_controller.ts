@@ -21,7 +21,12 @@ import {
   STR,
   STR_NULL,
 } from '../common/query_result';
-import {ChromeSliceSelection} from '../common/state';
+import {
+  ChromeSliceSelection,
+  CounterSelection,
+  SelectionWithId,
+  ThreadStateSelection,
+} from '../common/state';
 import {fromNs, toNs} from '../common/time';
 import {SliceDetails, ThreadStateDetails} from '../frontend/globals';
 import {globals} from '../frontend/globals';
@@ -69,11 +74,11 @@ export class SelectionController extends Controller<'main'> {
         ['SLICE', 'COUNTER', 'CHROME_SLICE', 'HEAP_PROFILE', 'THREAD_STATE'];
     if (!selectWithId.includes(selection.kind) ||
         (selectWithId.includes(selection.kind) &&
-         selection.id === this.lastSelectedId &&
+         (selection as SelectionWithId).id === this.lastSelectedId &&
          selection.kind === this.lastSelectedKind)) {
       return;
     }
-    const selectedId = selection.id;
+    const selectedId = (selection as SelectionWithId).id;
     const selectedKind = selection.kind;
     this.lastSelectedId = selectedId;
     this.lastSelectedKind = selectedKind;
@@ -81,20 +86,24 @@ export class SelectionController extends Controller<'main'> {
     if (selectedId === undefined) return;
 
     if (selection.kind === 'COUNTER') {
-      this.counterDetails(selection.leftTs, selection.rightTs, selection.id)
+      const counterSelection = (selection as CounterSelection);
+      this.counterDetails(
+              counterSelection.leftTs,
+              counterSelection.rightTs,
+              counterSelection.id)
           .then((results) => {
-            if (results !== undefined && selection &&
-                selection.kind === selectedKind &&
-                selection.id === selectedId) {
+            if (results !== undefined && counterSelection &&
+                counterSelection.kind === selectedKind &&
+                counterSelection.id === selectedId) {
               publishCounterDetails(results);
             }
           });
     } else if (selection.kind === 'SLICE') {
       this.sliceDetails(selectedId as number);
     } else if (selection.kind === 'THREAD_STATE') {
-      this.threadStateDetails(selection.id);
+      this.threadStateDetails((selection as ThreadStateSelection).id);
     } else if (selection.kind === 'CHROME_SLICE') {
-      this.chromeSliceDetails(selection);
+      this.chromeSliceDetails((selection as ChromeSliceSelection));
     }
   }
 

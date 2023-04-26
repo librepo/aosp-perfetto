@@ -21,6 +21,7 @@ import {
   ThreadStateExtra,
 } from '../common/aggregation_data';
 import {colorForState, textColorForState} from '../common/colorizer';
+import {AreaSelection} from '../common/state';
 import {translateState} from '../common/thread_state';
 
 import {globals} from './globals';
@@ -110,7 +111,8 @@ export class AggregationPanel extends Panel<AggregationPanelAttrs> {
   showTimeRange() {
     const selection = globals.state.currentSelection;
     if (selection === null || selection.kind !== 'AREA') return undefined;
-    const selectedArea = globals.state.areas[selection.areaId];
+    const selectedArea =
+        globals.state.areas[(selection as AreaSelection).areaId];
     const rangeDurationMs = (selectedArea.endSec - selectedArea.startSec) * 1e3;
     return m('.time-range', `Selected range: ${rangeDurationMs.toFixed(6)} ms`);
   }

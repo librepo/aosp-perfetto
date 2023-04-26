@@ -38,22 +38,33 @@ import {traceEventBegin, traceEventEnd, TraceEventScope} from './metatracing';
 import {
   AdbRecordingTarget,
   Area,
+  AreaSelection,
   CallsiteInfo,
+  ChromeSliceSelection,
+  CounterSelection,
+  CpuProfileSampleSelection,
+  DebugSliceSelection,
   EngineMode,
   FlamegraphStateViewingOption,
   FtraceFilterPatch,
+  HeapProfileSelection,
   LoadedConfig,
+  LogSelection,
   NewEngineMode,
+  NoteSelection,
   OmniboxState,
   Pagination,
+  PerfSamplesSelection,
   PivotTableResult,
   PrimaryTrackSortKey,
   ProfileType,
   RecordingTarget,
   SCROLLING_TRACK_GROUP,
+  SliceSelection,
   SortDirection,
   State,
   Status,
+  ThreadStateSelection,
   ThreadTrackSortKey,
   TraceTime,
   TrackSortKey,
@@ -543,10 +554,11 @@ export const StateActions = {
 
   selectNote(state: StateDraft, args: {id: string}): void {
     if (args.id) {
-      state.currentSelection = {
+      const currentSelection: NoteSelection = {
         kind: 'NOTE',
         id: args.id,
       };
+      state.currentSelection = currentSelection;
     }
   },
 
@@ -587,15 +599,15 @@ export const StateActions = {
         state.notes[id] = {
           noteType: 'AREA',
           id,
-          areaId: state.currentSelection.areaId,
+          areaId: (state.currentSelection as AreaSelection).areaId,
           color,
           text: '',
         };
-        state.currentSelection.noteId = id;
+        (state.currentSelection as AreaSelection).noteId = id;
       },
 
   toggleMarkCurrentArea(state: StateDraft, args: {persistent: boolean}) {
-    const selection = state.currentSelection;
+    const selection = (state.currentSelection as AreaSelection);
     if (selection != null && selection.kind === 'AREA' &&
         selection.noteId !== undefined) {
       this.removeNote(state, {id: selection.noteId});
@@ -645,49 +657,52 @@ export const StateActions = {
     // we only want to clear the note/marking and leave the area selected.
     if (state.currentSelection === null) return;
     if (state.currentSelection.kind === 'NOTE' &&
-        state.currentSelection.id === args.id) {
+        (state.currentSelection as NoteSelection).id === args.id) {
       state.currentSelection = null;
     } else if (
         state.currentSelection.kind === 'AREA' &&
-        state.currentSelection.noteId === args.id) {
-      state.currentSelection.noteId = undefined;
+        (state.currentSelection as AreaSelection).noteId === args.id) {
+      (state.currentSelection as AreaSelection).noteId = undefined;
     }
   },
 
   selectSlice(
-      state: StateDraft,
-      args: {id: number, trackId: string, scroll?: boolean}): void {
-    state.currentSelection = {
-      kind: 'SLICE',
-      id: args.id,
-      trackId: args.trackId,
-    };
-    state.pendingScrollId = args.scroll ? args.id : undefined;
-  },
+      state: StateDraft, args: {id: number, trackId: string, scroll?: boolean}):
+      void {
+        const currentSelection: SliceSelection = {
+          kind: 'SLICE',
+          id: args.id,
+          trackId: args.trackId,
+        };
+        state.currentSelection = currentSelection;
+        state.pendingScrollId = args.scroll ? args.id : undefined;
+      },
 
   selectCounter(
       state: StateDraft,
       args: {leftTs: number, rightTs: number, id: number, trackId: string}):
       void {
-        state.currentSelection = {
+        const currentSelection: CounterSelection = {
           kind: 'COUNTER',
           leftTs: args.leftTs,
           rightTs: args.rightTs,
           id: args.id,
           trackId: args.trackId,
         };
+        state.currentSelection = currentSelection;
       },
 
   selectHeapProfile(
       state: StateDraft,
       args: {id: number, upid: number, ts: number, type: ProfileType}): void {
-    state.currentSelection = {
+    const currentSelection: HeapProfileSelection = {
       kind: 'HEAP_PROFILE',
       id: args.id,
       upid: args.upid,
       ts: args.ts,
       type: args.type,
     };
+    state.currentSelection = currentSelection;
     this.openFlamegraph(state, {
       type: args.type,
       startNs: toNs(state.traceTime.startSec),
@@ -704,7 +719,7 @@ export const StateActions = {
     rightTs: number,
     type: ProfileType
   }): void {
-    state.currentSelection = {
+    const currentSelection: PerfSamplesSelection = {
       kind: 'PERF_SAMPLES',
       id: args.id,
       upid: args.upid,
@@ -712,6 +727,7 @@ export const StateActions = {
       rightTs: args.rightTs,
       type: args.type,
     };
+    state.currentSelection = currentSelection;
     this.openFlamegraph(state, {
       type: args.type,
       startNs: args.leftTs,
@@ -741,12 +757,13 @@ export const StateActions = {
 
   selectCpuProfileSample(
       state: StateDraft, args: {id: number, utid: number, ts: number}): void {
-    state.currentSelection = {
+    const currentSelection: CpuProfileSampleSelection = {
       kind: 'CPU_PROFILE_SAMPLE',
       id: args.id,
       utid: args.utid,
       ts: args.ts,
     };
+    state.currentSelection = currentSelection;
   },
 
   expandFlamegraphState(
@@ -772,12 +789,13 @@ export const StateActions = {
       state: StateDraft,
       args: {id: number, trackId: string, table: string, scroll?: boolean}):
       void {
-        state.currentSelection = {
+        const currentSelection: ChromeSliceSelection = {
           kind: 'CHROME_SLICE',
           id: args.id,
           trackId: args.trackId,
           table: args.table,
         };
+        state.currentSelection = currentSelection;
         state.pendingScrollId = args.scroll ? args.id : undefined;
       },
 
@@ -788,7 +806,7 @@ export const StateActions = {
     durationS: number,
     trackId: string,
   }): void {
-    state.currentSelection = {
+    const currentSelection: DebugSliceSelection = {
       kind: 'DEBUG_SLICE',
       id: args.id,
       sqlTableName: args.sqlTableName,
@@ -796,6 +814,7 @@ export const StateActions = {
       durationS: args.durationS,
       trackId: args.trackId,
     };
+    state.currentSelection = currentSelection;
   },
 
   clearPendingScrollId(state: StateDraft, _: {}): void {
@@ -804,21 +823,23 @@ export const StateActions = {
 
   selectThreadState(state: StateDraft, args: {id: number, trackId: string}):
       void {
-        state.currentSelection = {
+        const currentSelection: ThreadStateSelection = {
           kind: 'THREAD_STATE',
           id: args.id,
           trackId: args.trackId,
         };
+        state.currentSelection = currentSelection;
       },
 
   selectLog(
       state: StateDraft, args: {id: number, trackId: string, scroll?: boolean}):
       void {
-        state.currentSelection = {
+        const currentSelection: LogSelection = {
           kind: 'LOG',
           id: args.id,
           trackId: args.trackId,
         };
+        state.currentSelection = currentSelection;
         state.pendingScrollId = args.scroll ? args.id : undefined;
       },
 
@@ -901,7 +922,8 @@ export const StateActions = {
       endSec: args.area.endSec,
       tracks: args.area.tracks,
     };
-    state.currentSelection = {kind: 'AREA', areaId};
+    const currentSelection: AreaSelection = {kind: 'AREA', areaId};
+    state.currentSelection = currentSelection;
   },
 
   editArea(state: StateDraft, args: {area: Area, areaId: string}): void {
@@ -916,16 +938,17 @@ export const StateActions = {
 
   reSelectArea(state: StateDraft, args: {areaId: string, noteId: string}):
       void {
-        state.currentSelection = {
+        const currentSelection: AreaSelection = {
           kind: 'AREA',
           areaId: args.areaId,
           noteId: args.noteId,
         };
+        state.currentSelection = currentSelection;
       },
 
   toggleTrackSelection(
       state: StateDraft, args: {id: string, isTrackGroup: boolean}) {
-    const selection = state.currentSelection;
+    const selection = (state.currentSelection as AreaSelection);
     if (selection === null || selection.kind !== 'AREA') return;
     const areaId = selection.areaId;
     const index = state.areas[areaId].tracks.indexOf(args.id);

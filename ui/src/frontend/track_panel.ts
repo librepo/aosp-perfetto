@@ -16,7 +16,7 @@ import {hex} from 'color-convert';
 import m from 'mithril';
 
 import {Actions} from '../common/actions';
-import {TrackState} from '../common/state';
+import {AreaSelection, TrackState} from '../common/state';
 
 import {SELECTION_FILL_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {PerfettoMouseEvent} from './events';
@@ -38,7 +38,7 @@ function isPinned(id: string) {
 function isSelected(id: string) {
   const selection = globals.state.currentSelection;
   if (selection === null || selection.kind !== 'AREA') return false;
-  const selectedArea = globals.state.areas[selection.areaId];
+  const selectedArea = globals.state.areas[(selection as AreaSelection).areaId];
   return selectedArea.tracks.includes(id);
 }
 
@@ -353,7 +353,8 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
     if (!selection || selection.kind !== 'AREA' || trackState === undefined) {
       return;
     }
-    const selectedArea = globals.state.areas[selection.areaId];
+    const selectedArea =
+        globals.state.areas[(selection as AreaSelection).areaId];
     if (selectedArea.tracks.includes(trackState.id)) {
       const timeScale = localState.timeScale;
       ctx.fillStyle = SELECTION_FILL_COLOR;

@@ -19,6 +19,7 @@ import {cropText} from '../../common/canvas_utils';
 import {colorForState} from '../../common/colorizer';
 import {PluginContext} from '../../common/plugin_api';
 import {NUM, NUM_NULL, STR_NULL} from '../../common/query_result';
+import {ThreadStateSelection} from '../../common/state';
 import {translateState} from '../../common/thread_state';
 import {fromNs, toNs} from '../../common/time';
 import {TrackData} from '../../common/track_data';
@@ -233,7 +234,7 @@ class ThreadStateTrack extends Track<Config, Data> {
       const currentSelection = globals.state.currentSelection;
       const isSelected = currentSelection &&
           currentSelection.kind === 'THREAD_STATE' &&
-          currentSelection.id === data.ids[i];
+          (currentSelection as ThreadStateSelection).id === data.ids[i];
 
       const color = colorForState(state);
 

@@ -13,7 +13,14 @@
 // limitations under the License.
 
 import {Actions} from '../common/actions';
-import {Area} from '../common/state';
+import {
+  Area,
+  AreaSelection,
+  CounterSelection,
+  DebugSliceSelection,
+  NoteSelection,
+  SelectionWithId,
+} from '../common/state';
 
 import {Flow, globals} from './globals';
 import {toggleHelp} from './help_modal';
@@ -53,7 +60,7 @@ export function handleKey(e: KeyboardEvent, down: boolean): boolean {
 
     const selection = globals.state.currentSelection;
     if (selection !== null && selection.kind === 'AREA') {
-      const area = globals.state.areas[selection.areaId];
+      const area = globals.state.areas[(selection as AreaSelection).areaId];
       const coversEntireTimeRange =
           globals.state.traceTime.startSec === area.startSec &&
           globals.state.traceTime.endSec === area.endSec;
@@ -147,7 +154,7 @@ function focusOtherFlow(direction: Direction) {
       globals.state.currentSelection.kind !== 'CHROME_SLICE') {
     return;
   }
-  const sliceId = globals.state.currentSelection.id;
+  const sliceId = (globals.state.currentSelection as SelectionWithId).id;
   if (sliceId === -1) {
     return;
   }
@@ -174,7 +181,7 @@ function moveByFocusedFlow(direction: Direction): void {
     return;
   }
 
-  const sliceId = globals.state.currentSelection.id;
+  const sliceId = (globals.state.currentSelection as SelectionWithId).id;
   const flowId =
       (direction === 'Backward' ? globals.state.focusedFlowIdLeft :
                                   globals.state.focusedFlowIdRight);
@@ -227,16 +234,17 @@ function findTimeRangeOfSelection(): {startTs: number, endTs: number} {
       endTs = startTs + threadState.dur;
     }
   } else if (selection.kind === 'COUNTER') {
-    startTs = selection.leftTs;
-    endTs = selection.rightTs;
+    startTs = (selection as CounterSelection).leftTs;
+    endTs = (selection as CounterSelection).rightTs;
   } else if (selection.kind === 'AREA') {
-    const selectedArea = globals.state.areas[selection.areaId];
+    const selectedArea =
+        globals.state.areas[(selection as AreaSelection).areaId];
     if (selectedArea) {
       startTs = selectedArea.startSec;
       endTs = selectedArea.endSec;
     }
   } else if (selection.kind === 'NOTE') {
-    const selectedNote = globals.state.notes[selection.id];
+    const selectedNote = globals.state.notes[(selection as NoteSelection).id];
     // Notes can either be default or area notes. Area notes are handled
     // above in the AREA case.
     if (selectedNote && selectedNote.noteType === 'DEFAULT') {
@@ -246,9 +254,10 @@ function findTimeRangeOfSelection(): {startTs: number, endTs: number} {
   } else if (selection.kind === 'LOG') {
     // TODO(hjd): Make focus selection work for logs.
   } else if (selection.kind === 'DEBUG_SLICE') {
-    startTs = selection.startS;
-    if (selection.durationS > 0) {
-      endTs = startTs + selection.durationS;
+    const debugSelection = (selection as DebugSliceSelection);
+    startTs = debugSelection.startS;
+    if (debugSelection.durationS > 0) {
+      endTs = startTs + debugSelection.durationS;
     } else {
       endTs = startTs + INSTANT_FOCUS_DURATION_S;
     }
