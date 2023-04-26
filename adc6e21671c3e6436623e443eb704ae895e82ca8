@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38078e72_51a68401",
+        "filename": "src/trace_processor/db/comparators.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T09:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52976358_81f6a4c3",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "adc6e21671c3e6436623e443eb704ae895e82ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56ce64ab_8e347b9e",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-12T19:39:15Z",
       "side": 1,
       "message": "Please rebase this to use the Python tables instead.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "adc6e21671c3e6436623e443eb704ae895e82ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d172df38_bcb77a10",
+        "filename": "src/trace_processor/db/filtering_benchmark.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T09:52:40Z",
+      "side": 1,
+      "message": "I don\u0027t know how",
+      "parentUuid": "56ce64ab_8e347b9e",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e1106b_cb007690",
+        "filename": "src/trace_processor/db/filters.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T09:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d40361d_1318005c",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 77
+      },
+      "revId": "adc6e21671c3e6436623e443eb704ae895e82ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6c12f25_a5cd3875",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-04-12T19:39:15Z",
       "side": 1,
       "message": "It\u0027s customary to call this type of function `Create`.",
+      "range": {
+        "startLine": 34,
+        "startChar": 49,
+        "endLine": 34,
+        "endChar": 58
+      },
+      "revId": "adc6e21671c3e6436623e443eb704ae895e82ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb0e9792_fbab7669",
+        "filename": "src/trace_processor/db/filters.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T09:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6c12f25_a5cd3875",
       "range": {
         "startLine": 34,
         "startChar": 49,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a7c15d7_72dbac36",
+        "filename": "src/trace_processor/db/filters.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T09:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "295840ab_b2eac54d",
+      "range": {
+        "startLine": 43,
+        "startChar": 38,
+        "endLine": 44,
+        "endChar": 42
+      },
+      "revId": "adc6e21671c3e6436623e443eb704ae895e82ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c172bc2_8cda2842",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-04-12T19:39:15Z",
       "side": 1,
       "message": "Why not return an empty range?",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "revId": "adc6e21671c3e6436623e443eb704ae895e82ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a32017_a972a24e",
+        "filename": "src/trace_processor/db/filters.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T09:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c172bc2_8cda2842",
       "range": {
         "startLine": 46,
         "startChar": 5,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a74091_5cceebf1",
+        "filename": "src/trace_processor/db/filters.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T09:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e62e584_50c6ecb1",
+      "range": {
+        "startLine": 74,
+        "startChar": 26,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "adc6e21671c3e6436623e443eb704ae895e82ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "396b7d9f_594f64cd",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-04-12T19:39:15Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 41
+      },
+      "revId": "adc6e21671c3e6436623e443eb704ae895e82ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f2ea7cf_b3df3f00",
+        "filename": "src/trace_processor/db/filters.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T09:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "396b7d9f_594f64cd",
       "range": {
         "startLine": 84,
         "startChar": 0,
@@ -227,6 +419,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0823e2e_6e5fe31f",
+        "filename": "src/trace_processor/db/filters.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T09:52:40Z",
+      "side": 1,
+      "message": "Why?",
+      "parentUuid": "4f8f9061_87671e00",
+      "range": {
+        "startLine": 106,
+        "startChar": 47,
+        "endLine": 109,
+        "endChar": 5
+      },
+      "revId": "adc6e21671c3e6436623e443eb704ae895e82ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac0b15cc_ac95d9e8",
         "filename": "src/trace_processor/db/filters.cc",
         "patchSetId": 27
@@ -238,6 +454,30 @@
       "writtenOn": "2023-04-12T19:39:15Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 139,
+        "startChar": 47,
+        "endLine": 142,
+        "endChar": 0
+      },
+      "revId": "adc6e21671c3e6436623e443eb704ae895e82ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb649ee7_96ce9832",
+        "filename": "src/trace_processor/db/filters.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T09:52:40Z",
+      "side": 1,
+      "message": "Why?",
+      "parentUuid": "ac0b15cc_ac95d9e8",
       "range": {
         "startLine": 139,
         "startChar": 47,
@@ -271,6 +511,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47564639_8b6d687f",
+        "filename": "src/trace_processor/db/filters.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T09:52:40Z",
+      "side": 1,
+      "message": "I will deal multityping in next changes. I want to submit this, as a working prototype of filtering for numeric values and later I will extend it to be able to support any type and also plug it into existing filtering.",
+      "parentUuid": "fb244801_dfb78d76",
+      "range": {
+        "startLine": 211,
+        "startChar": 19,
+        "endLine": 211,
+        "endChar": 44
+      },
+      "revId": "adc6e21671c3e6436623e443eb704ae895e82ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26fa5310_3d99c59a",
@@ -284,6 +548,30 @@
       "writtenOn": "2023-04-12T19:39:15Z",
       "side": 1,
       "message": "Filter is not a descriptive enough name. Maybe FilterAlgorithm?",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "adc6e21671c3e6436623e443eb704ae895e82ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e821485_0895cae2",
+        "filename": "src/trace_processor/db/filters.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T09:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26fa5310_3d99c59a",
       "range": {
         "startLine": 34,
         "startChar": 6,
@@ -317,6 +605,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a123f4_33390aa3",
+        "filename": "src/trace_processor/db/numeric_comparators.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T09:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b37cac1_dc28e750",
+      "range": {
+        "startLine": 43,
+        "startChar": 28,
+        "endLine": 45,
+        "endChar": 28
+      },
+      "revId": "adc6e21671c3e6436623e443eb704ae895e82ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "484f504f_6e8896c2",
@@ -330,6 +642,30 @@
       "writtenOn": "2023-04-12T19:39:15Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 47,
+        "startChar": 29,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "adc6e21671c3e6436623e443eb704ae895e82ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "094f43c6_fe66b071",
+        "filename": "src/trace_processor/db/numeric_comparators.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T09:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "484f504f_6e8896c2",
       "range": {
         "startLine": 47,
         "startChar": 29,
@@ -363,6 +699,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b890ed7e_915d3ac2",
+        "filename": "src/trace_processor/db/numeric_comparators.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T09:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2afd16d_9378c3bf",
+      "range": {
+        "startLine": 50,
+        "startChar": 49,
+        "endLine": 54,
+        "endChar": 72
+      },
+      "revId": "adc6e21671c3e6436623e443eb704ae895e82ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b55f2329_2e4ae3b5",
@@ -376,6 +736,30 @@
       "writtenOn": "2023-04-12T19:39:15Z",
       "side": 1,
       "message": "We should return a comparator which returns zero rows instead of crashing. It\u0027s perfectly legit for people to write bad SQL.",
+      "range": {
+        "startLine": 93,
+        "startChar": 48,
+        "endLine": 97,
+        "endChar": 48
+      },
+      "revId": "adc6e21671c3e6436623e443eb704ae895e82ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8be272_e2ae64d6",
+        "filename": "src/trace_processor/db/numeric_comparators.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T09:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b55f2329_2e4ae3b5",
       "range": {
         "startLine": 93,
         "startChar": 48,
