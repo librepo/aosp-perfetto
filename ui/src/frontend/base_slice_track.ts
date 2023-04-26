@@ -21,7 +21,7 @@ import {
   UNEXPECTED_PINK_COLOR,
 } from '../common/colorizer';
 import {NUM} from '../common/query_result';
-import {Selection, SelectionKind} from '../common/state';
+import {Selection, SelectionKind, SelectionWithId} from '../common/state';
 import {fromNs, toNs} from '../common/time';
 
 import {checkerboardExcept} from './checkerboard';
@@ -350,7 +350,7 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
         slice.w = sliceVizLimit - slice.x;
       }
 
-      if (selection && (selection as {id: number}).id === slice.id) {
+      if (selection && (selection as SelectionWithId).id === slice.id) {
         selSlice = slice;
       }
     }

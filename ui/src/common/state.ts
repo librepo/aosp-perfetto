@@ -44,7 +44,12 @@ export interface VisibleState extends Timestamped {
   resolution: number;
 }
 
-export interface AreaSelection {
+export interface Selection {
+  kind: string;
+  trackId?: string;
+}
+
+export interface AreaSelection extends Selection {
   kind: 'AREA';
   areaId: string;
   // When an area is marked it will be assigned a unique note id and saved as
@@ -297,17 +302,20 @@ export interface AreaNote {
   text: string;
 }
 
-export interface NoteSelection {
+export interface SelectionWithId extends Selection {
+  id: number;
+}
+
+export interface NoteSelection extends Selection {
   kind: 'NOTE';
   id: string;
 }
 
-export interface SliceSelection {
+export interface SliceSelection extends SelectionWithId {
   kind: 'SLICE';
-  id: number;
 }
 
-export interface DebugSliceSelection {
+export interface DebugSliceSelection extends Selection {
   kind: 'DEBUG_SLICE';
   id: number;
   sqlTableName: string;
@@ -315,22 +323,20 @@ export interface DebugSliceSelection {
   durationS: number;
 }
 
-export interface CounterSelection {
+export interface CounterSelection extends SelectionWithId {
   kind: 'COUNTER';
   leftTs: number;
   rightTs: number;
-  id: number;
 }
 
-export interface HeapProfileSelection {
+export interface HeapProfileSelection extends SelectionWithId {
   kind: 'HEAP_PROFILE';
-  id: number;
   upid: number;
   ts: number;
   type: ProfileType;
 }
 
-export interface PerfSamplesSelection {
+export interface PerfSamplesSelection extends Selection {
   kind: 'PERF_SAMPLES';
   id: number;
   upid: number;
@@ -350,35 +356,28 @@ export interface FlamegraphState {
   expandedCallsite?: CallsiteInfo;
 }
 
-export interface CpuProfileSampleSelection {
+export interface CpuProfileSampleSelection extends Selection {
   kind: 'CPU_PROFILE_SAMPLE';
   id: number;
   utid: number;
   ts: number;
 }
 
-export interface ChromeSliceSelection {
+export interface ChromeSliceSelection extends SelectionWithId {
   kind: 'CHROME_SLICE';
-  id: number;
   table: string;
 }
 
-export interface ThreadStateSelection {
+export interface ThreadStateSelection extends SelectionWithId {
   kind: 'THREAD_STATE';
-  id: number;
 }
 
-export interface LogSelection {
+export interface LogSelection extends Selection {
   kind: 'LOG';
   id: number;
   trackId: string;
 }
 
-export type Selection =
-    (NoteSelection|SliceSelection|CounterSelection|HeapProfileSelection|
-     CpuProfileSampleSelection|ChromeSliceSelection|ThreadStateSelection|
-     AreaSelection|PerfSamplesSelection|LogSelection|DebugSliceSelection)&
-    {trackId?: string};
 export type SelectionKind = Selection['kind'];  // 'THREAD_STATE' | 'SLICE' ...
 
 export interface Pagination {

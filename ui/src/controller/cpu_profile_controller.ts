@@ -51,7 +51,7 @@ export class CpuProfileController extends Controller<'main'> {
 
     this.requestingData = true;
     publishCpuProfileDetails({});
-    this.lastSelectedSample = this.copyCpuProfileSample(selection);
+    this.lastSelectedSample = this.copyCpuProfileSample(selectedSample);
 
     this.getSampleData(selectedSample.id)
         .then((sampleData) => {

@@ -16,7 +16,7 @@ import m from 'mithril';
 
 import {Actions} from '../common/actions';
 import {randomColor} from '../common/colorizer';
-import {AreaNote, Note} from '../common/state';
+import {AreaNote, AreaSelection, Note, NoteSelection} from '../common/state';
 import {timeToString} from '../common/time';
 
 import {
@@ -142,8 +142,10 @@ export class NotesPanel extends Panel {
 
       const selection = globals.state.currentSelection;
       const isSelected = selection !== null &&
-          ((selection.kind === 'NOTE' && selection.id === note.id) ||
-           (selection.kind === 'AREA' && selection.noteId === note.id));
+          ((selection.kind === 'NOTE' &&
+            (selection as NoteSelection).id === note.id) ||
+           (selection.kind === 'AREA' &&
+            (selection as AreaSelection).noteId === note.id));
       const x = timeScale.timeToPx(timestamp);
       const left = Math.floor(x + TRACK_SHELL_WIDTH);
 

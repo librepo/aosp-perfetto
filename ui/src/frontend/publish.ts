@@ -23,6 +23,7 @@ import {
 } from '../common/logs';
 import {MetricResult} from '../common/metric_data';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
+import {ChromeSliceSelection} from '../common/state';
 
 import {
   CounterDetails,
@@ -185,7 +186,7 @@ export function publishConnectedFlows(connectedFlows: Flow[]) {
   globals.dispatch(Actions.setHighlightedFlowLeftId({flowId: -1}));
   globals.dispatch(Actions.setHighlightedFlowRightId({flowId: -1}));
   if (globals.state.currentSelection?.kind === 'CHROME_SLICE') {
-    const sliceId = globals.state.currentSelection.id;
+    const sliceId = (globals.state.currentSelection as ChromeSliceSelection).id;
     for (const flow of globals.connectedFlows) {
       if (flow.begin.sliceId === sliceId) {
         globals.dispatch(Actions.setHighlightedFlowRightId({flowId: flow.id}));

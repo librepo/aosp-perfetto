@@ -18,6 +18,7 @@ import m from 'mithril';
 import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
 import {
+  AreaSelection,
   getContainingTrackId,
   TrackGroupState,
   TrackState,
@@ -95,7 +96,8 @@ export class TrackGroupPanel extends Panel<Attrs> {
     const trackGroup = globals.state.trackGroups[attrs.trackGroupId];
     let checkBox = BLANK_CHECKBOX;
     if (selection !== null && selection.kind === 'AREA') {
-      const selectedArea = globals.state.areas[selection.areaId];
+      const selectedArea =
+          globals.state.areas[(selection as AreaSelection).areaId];
       if (selectedArea.tracks.includes(attrs.trackGroupId) &&
           trackGroup.tracks.every((id) => selectedArea.tracks.includes(id))) {
         checkBox = CHECKBOX;
@@ -190,7 +192,8 @@ export class TrackGroupPanel extends Panel<Attrs> {
     const localState = globals.frontendLocalState;
     const selection = globals.state.currentSelection;
     if (!selection || selection.kind !== 'AREA') return;
-    const selectedArea = globals.state.areas[selection.areaId];
+    const selectedArea =
+        globals.state.areas[(selection as AreaSelection).areaId];
     if (selectedArea.tracks.includes(this.trackGroupId)) {
       ctx.fillStyle = 'rgba(131, 152, 230, 0.3)';
       ctx.fillRect(

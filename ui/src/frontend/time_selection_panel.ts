@@ -14,6 +14,7 @@
 
 import m from 'mithril';
 
+import {AreaSelection} from '../common/state';
 import {timeToString} from '../common/time';
 import {TimeSpan} from '../common/time';
 
@@ -146,7 +147,8 @@ export class TimeSelectionPanel extends Panel {
       const end = Math.max(localArea.startSec, localArea.endSec);
       this.renderSpan(ctx, size, new TimeSpan(start, end));
     } else if (selection !== null && selection.kind === 'AREA') {
-      const selectedArea = globals.state.areas[selection.areaId];
+      const selectedArea =
+          globals.state.areas[(selection as AreaSelection).areaId];
       const start = Math.min(selectedArea.startSec, selectedArea.endSec);
       const end = Math.max(selectedArea.startSec, selectedArea.endSec);
       this.renderSpan(ctx, size, new TimeSpan(start, end));
@@ -158,7 +160,7 @@ export class TimeSelectionPanel extends Panel {
 
     for (const note of Object.values(globals.state.notes)) {
       const noteIsSelected = selection !== null && selection.kind === 'AREA' &&
-          selection.noteId === note.id;
+          (selection as AreaSelection).noteId === note.id;
       if (note.noteType === 'AREA' && !noteIsSelected) {
         const selectedArea = globals.state.areas[note.areaId];
         this.renderSpan(

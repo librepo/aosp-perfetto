@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {ProfileType} from 'src/common/state';
+import {HeapProfileSelection, ProfileType} from 'src/common/state';
 
 import {searchSegment} from '../../base/binary_search';
 import {Actions} from '../../common/actions';
@@ -122,7 +122,8 @@ class HeapProfileTrack extends Track<Config, Data> {
       const selection = globals.state.currentSelection;
       const isHovered = this.hoveredTs === centerX;
       const isSelected = selection !== null &&
-          selection.kind === 'HEAP_PROFILE' && selection.ts === centerX;
+          selection.kind === 'HEAP_PROFILE' &&
+          (selection as HeapProfileSelection).ts === centerX;
       const strokeWidth = isSelected ? 3 : 0;
       this.drawMarker(
           ctx,

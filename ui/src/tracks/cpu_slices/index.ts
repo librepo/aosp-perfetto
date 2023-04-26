@@ -23,6 +23,7 @@ import {
 import {colorForThread} from '../../common/colorizer';
 import {PluginContext} from '../../common/plugin_api';
 import {NUM} from '../../common/query_result';
+import {SliceSelection} from '../../common/state';
 import {fromNs, timeToString, toNs} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {
@@ -335,7 +336,8 @@ class CpuSliceTrack extends Track<Config, Data> {
     const selection = globals.state.currentSelection;
     const details = globals.sliceDetails;
     if (selection !== null && selection.kind === 'SLICE') {
-      const [startIndex, endIndex] = searchEq(data.ids, selection.id);
+      const [startIndex, endIndex] =
+          searchEq(data.ids, (selection as SliceSelection).id);
       if (startIndex !== endIndex) {
         const tStart = data.starts[startIndex];
         const tEnd = data.ends[startIndex];

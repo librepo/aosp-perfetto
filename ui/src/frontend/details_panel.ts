@@ -18,7 +18,13 @@ import {Actions} from '../common/actions';
 import {isEmptyData} from '../common/aggregation_data';
 import {LogExists, LogExistsKey} from '../common/logs';
 import {addSelectionChangeObserver} from '../common/selection_observer';
-import {Selection} from '../common/state';
+import {
+  AreaSelection,
+  DebugSliceSelection,
+  NoteSelection,
+  Selection,
+  ThreadStateSelection,
+} from '../common/state';
 import {DebugSliceDetailsTab} from '../tracks/debug/details_tab';
 
 import {AggregationPanel} from './aggregation_panel';
@@ -191,17 +197,17 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
         kind: NotesEditorTab.kind,
         tag: currentSelectionTag,
         config: {
-          id: newSelection.id,
+          id: (newSelection as NoteSelection).id,
         },
       });
       break;
     case 'AREA':
-      if (newSelection.noteId !== undefined) {
+      if ((newSelection as AreaSelection).noteId !== undefined) {
         bottomTabList.addTab({
           kind: NotesEditorTab.kind,
           tag: currentSelectionTag,
           config: {
-            id: newSelection.noteId,
+            id: (newSelection as AreaSelection).noteId,
           },
         });
       }
@@ -211,7 +217,7 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
         kind: ThreadStateTab.kind,
         tag: currentSelectionTag,
         config: {
-          id: newSelection.id,
+          id: (newSelection as ThreadStateSelection).id,
         },
       });
       break;
@@ -220,8 +226,8 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
         kind: DebugSliceDetailsTab.kind,
         tag: currentSelectionTag,
         config: {
-          sqlTableName: newSelection.sqlTableName,
-          id: newSelection.id,
+          sqlTableName: (newSelection as DebugSliceSelection).sqlTableName,
+          id: (newSelection as DebugSliceSelection).id,
         },
       });
       break;

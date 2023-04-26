@@ -15,7 +15,7 @@
 import {Engine} from '../common/engine';
 import {featureFlags} from '../common/feature_flags';
 import {NUM, STR_NULL} from '../common/query_result';
-import {Area} from '../common/state';
+import {Area, AreaSelection, ChromeSliceSelection} from '../common/state';
 import {fromNs, toNs} from '../common/time';
 import {Flow, globals} from '../frontend/globals';
 import {publishConnectedFlows, publishSelectedFlows} from '../frontend/publish';
@@ -321,14 +321,14 @@ export class FlowEventsController extends Controller<'main'> {
     // TODO(b/155483804): This is a hack as annotation slices don't contain
     // flows. We should tidy this up when fixing this bug.
     if (selection && selection.kind === 'CHROME_SLICE' &&
-        selection.table !== 'annotation') {
-      this.sliceSelected(selection.id);
+        (selection as ChromeSliceSelection).table !== 'annotation') {
+      this.sliceSelected((selection as ChromeSliceSelection).id);
     } else {
       publishConnectedFlows([]);
     }
 
     if (selection && selection.kind === 'AREA') {
-      this.areaSelected(selection.areaId);
+      this.areaSelected((selection as AreaSelection).areaId);
     } else {
       publishSelectedFlows([]);
     }

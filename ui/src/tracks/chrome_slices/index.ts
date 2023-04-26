@@ -17,6 +17,7 @@ import {cropText, drawIncompleteSlice} from '../../common/canvas_utils';
 import {colorForThreadIdleSlice, hslForSlice} from '../../common/colorizer';
 import {PluginContext} from '../../common/plugin_api';
 import {NUM, NUM_NULL, STR} from '../../common/query_result';
+import {SelectionWithId} from '../../common/state';
 import {fromNs, toNs} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {
@@ -253,7 +254,8 @@ export class ChromeSliceTrack extends Track<Config, Data> {
         continue;
       }
 
-      const currentSelection = globals.state.currentSelection;
+      const currentSelection =
+          (globals.state.currentSelection as SelectionWithId);
       const isSelected = currentSelection &&
           currentSelection.kind === 'CHROME_SLICE' &&
           currentSelection.id !== undefined && currentSelection.id === sliceId;

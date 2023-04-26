@@ -18,6 +18,7 @@ import {Actions} from '../../common/actions';
 import {hslForSlice} from '../../common/colorizer';
 import {PluginContext} from '../../common/plugin_api';
 import {NUM} from '../../common/query_result';
+import {CpuProfileSampleSelection} from '../../common/state';
 import {fromNs, toNs} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {
@@ -116,7 +117,8 @@ class CpuProfileTrack extends Track<Config, Data> {
       const selection = globals.state.currentSelection;
       const isHovered = this.hoveredTs === centerX;
       const isSelected = selection !== null &&
-          selection.kind === 'CPU_PROFILE_SAMPLE' && selection.ts === centerX;
+          selection.kind === 'CPU_PROFILE_SAMPLE' &&
+          (selection as CpuProfileSampleSelection).ts === centerX;
       const strokeWidth = isSelected ? 3 : 0;
       this.drawMarker(
           ctx,
