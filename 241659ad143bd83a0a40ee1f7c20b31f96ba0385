@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23adb8ad_b46211d3",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T10:37:38Z",
+      "side": 1,
+      "message": "WordIndex suggests that this returns the word for the bit at index |idx|. That\u0027s not what this function does as WordIndex(65) \u003d 2 when it should be 1.\n\nReally this is WordCountForBitCount or similar.",
+      "range": {
+        "startLine": 852,
+        "startChar": 18,
+        "endLine": 852,
+        "endChar": 27
+      },
+      "revId": "241659ad143bd83a0a40ee1f7c20b31f96ba0385",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
