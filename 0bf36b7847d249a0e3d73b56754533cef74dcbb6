@@ -163,6 +163,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eec15d2_8bb1604a",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-26T18:25:54Z",
+      "side": 1,
+      "message": "Done. Placed above all InputLatency tracks; if there are no InputLatency tracks, then this won\u0027t render either.",
+      "parentUuid": "6f24566c_bdd34982",
+      "range": {
+        "startLine": 375,
+        "startChar": 6,
+        "endLine": 381,
+        "endChar": 0
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f762efeb_2345d985",
@@ -364,6 +388,30 @@
       "writtenOn": "2023-04-24T17:15:05Z",
       "side": 1,
       "message": "It would be great if we could avoid having plugins to call internal_layout explicitly.\n\nLet\u0027s add a helper here, which will take the name of the view, necessary params and will do the creation of the table in the background.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 0
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca602bd7_a226016b",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-26T18:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b48fb930_e4b58199",
       "range": {
         "startLine": 58,
         "startChar": 0,
