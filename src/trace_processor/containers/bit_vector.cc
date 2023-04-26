@@ -124,7 +124,7 @@ void BitVector::Resize(uint32_t new_size, bool filler) {
       // We start by adding the bits we set in the first block to the
       // cummulative count before the range we changed.
       Address end_of_block = {start.block_idx,
-                              {Block::kWords - 1, BitWord::kBits - 1}};
+                              {Block::kWords - 1, kBitsInWord - 1}};
       uint32_t count_in_block_after_end =
           AddressToIndex(end_of_block) - AddressToIndex(start) + 1;
       uint32_t set_count = CountSetBits() + count_in_block_after_end;
@@ -308,16 +308,16 @@ BitVector BitVector::IntersectRange(uint32_t range_start,
     builder.Append(IsSet(cur_index));
   }
 
-  PERFETTO_DCHECK(cur_index == end_idx || cur_index % BitWord::kBits == 0);
-  uint32_t cur_words = cur_index / BitWord::kBits;
-  uint32_t full_words = builder.BitsInCompleteWordsUntilFull() / BitWord::kBits;
+  PERFETTO_DCHECK(cur_index == end_idx || cur_index % kBitsInWord == 0);
+  uint32_t cur_words = cur_index / kBitsInWord;
+  uint32_t full_words = builder.BitsInCompleteWordsUntilFull() / kBitsInWord;
   uint32_t total_full_words = cur_words + full_words;
   for (; cur_words < total_full_words; ++cur_words) {
     builder.AppendWord(words_[cur_words]);
   }
 
   uint32_t last_bits = builder.BitsUntilFull();
-  cur_index += full_words * BitWord::kBits;
+  cur_index += full_words * kBitsInWord;
   for (uint32_t i = 0; i < last_bits; ++i, ++cur_index) {
     builder.Append(IsSet(cur_index));
   }
