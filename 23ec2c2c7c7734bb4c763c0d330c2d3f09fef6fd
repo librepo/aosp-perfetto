@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68b11faf_419cea32",
+        "filename": "test/trace_processor/diff_tests/android/android_blocking_calls_cuj_metric.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T15:40:32Z",
+      "side": 1,
+      "message": "I don\u0027t think",
+      "range": {
+        "startLine": 156,
+        "startChar": 14,
+        "endLine": 177,
+        "endChar": 33
+      },
+      "revId": "23ec2c2c7c7734bb4c763c0d330c2d3f09fef6fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
