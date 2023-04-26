@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "517a8ec6_04abefcd",
+        "filename": "src/trace_processor/db/filtering_benchmark.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "Have a look at [1] [2] and [3] and follow up offline if still not clear.\n\n[1] https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2533999/5/src/trace_processor/tables/py_tables_benchmark.cc\n[2] https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2533999/5/src/trace_processor/tables/py_tables_benchmark.py\n[3] https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2533999/5/src/trace_processor/tables/BUILD.gn#72",
+      "parentUuid": "d172df38_bcb77a10",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "adc6e21671c3e6436623e443eb704ae895e82ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d40361d_1318005c",
         "filename": "src/trace_processor/db/filters.cc",
         "patchSetId": 27
@@ -431,6 +455,30 @@
       "side": 1,
       "message": "Why?",
       "parentUuid": "4f8f9061_87671e00",
+      "range": {
+        "startLine": 106,
+        "startChar": 47,
+        "endLine": 109,
+        "endChar": 5
+      },
+      "revId": "adc6e21671c3e6436623e443eb704ae895e82ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5d681bc_1f936512",
+        "filename": "src/trace_processor/db/filters.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "It\u0027s cleaner and matches the codestyle in the rest of trace processor.",
+      "parentUuid": "b0823e2e_6e5fe31f",
       "range": {
         "startLine": 106,
         "startChar": 47,

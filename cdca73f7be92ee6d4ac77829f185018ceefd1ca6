@@ -1,0 +1,418 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d84325_c01a16bd",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "I\u0027d prefer this to be static constexpr varaible instead of a function to make it clearer this is a constant.",
+      "range": {
+        "startLine": 393,
+        "startChar": 3,
+        "endLine": 396,
+        "endChar": 0
+      },
+      "revId": "cdca73f7be92ee6d4ac77829f185018ceefd1ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d01a2c_149ae4f6",
+        "filename": "src/trace_processor/db/comparators.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "I very much doubt this is what you want to do: if you are comparing to null, you don\u0027t want to crash the program but instead return a comparator which compares false to everything (except IS NULL where it should return true to evertything).",
+      "range": {
+        "startLine": 47,
+        "startChar": 67,
+        "endLine": 49,
+        "endChar": 51
+      },
+      "revId": "cdca73f7be92ee6d4ac77829f185018ceefd1ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b1774c0_b9fbd8a5",
+        "filename": "src/trace_processor/db/comparators.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "This file should be renamed to match the name of the class it contains.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "cdca73f7be92ee6d4ac77829f185018ceefd1ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "402032cf_46f70502",
+        "filename": "src/trace_processor/db/comparators.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "Can we change the name to AbstractArrayComparator which I think better matches the intent of this?",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "cdca73f7be92ee6d4ac77829f185018ceefd1ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e034f5ca_0a0cf405",
+        "filename": "src/trace_processor/db/comparators.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "You don\u0027t need the Series word here. It is not adding any value over the class name.\n\nAlso I\u0027d call this `CompareFast` to better align with function naming in the rest of Perfetto and the same renaming should be applied to all of the functions below as well.",
+      "range": {
+        "startLine": 41,
+        "startChar": 15,
+        "endLine": 41,
+        "endChar": 35
+      },
+      "revId": "cdca73f7be92ee6d4ac77829f185018ceefd1ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1433af2c_06df48b6",
+        "filename": "src/trace_processor/db/comparators.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "Please explain why the above is \"slow\" and this is \"fast\". From the prototype it is not clear at all.",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 78
+      },
+      "revId": "cdca73f7be92ee6d4ac77829f185018ceefd1ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2873a70a_4fb98b56",
+        "filename": "src/trace_processor/db/comparators.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "These functions need comments.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 59
+      },
+      "revId": "cdca73f7be92ee6d4ac77829f185018ceefd1ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78aa3bf8_4de1efac",
+        "filename": "src/trace_processor/db/comparators.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "To an outside reader, these functions are very confusing tbh. Their purpose is not clear to me and their names is not helping. Please remove them from here or describe what they are doing better.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 3
+      },
+      "revId": "cdca73f7be92ee6d4ac77829f185018ceefd1ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91e338d1_6aef7611",
+        "filename": "src/trace_processor/db/filtering.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "nit: `RETURN_IF_ERROR(comparator.status());`",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 31
+      },
+      "revId": "cdca73f7be92ee6d4ac77829f185018ceefd1ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f4d6e6e_fc259f89",
+        "filename": "src/trace_processor/db/filtering.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 27
+      },
+      "revId": "cdca73f7be92ee6d4ac77829f185018ceefd1ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d6035d0_514d321a",
+        "filename": "src/trace_processor/db/filtering_benchmark.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "The only thing which should be in the state loop is this line. Everything else should be outside the loop as it will affect the timing calculated otherwise.",
+      "range": {
+        "startLine": 152,
+        "startChar": 59,
+        "endLine": 153,
+        "endChar": 53
+      },
+      "revId": "cdca73f7be92ee6d4ac77829f185018ceefd1ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192072b5_dc7b71a2",
+        "filename": "src/trace_processor/db/filtering_benchmark.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 167,
+        "startChar": 24,
+        "endLine": 175,
+        "endChar": 44
+      },
+      "revId": "cdca73f7be92ee6d4ac77829f185018ceefd1ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b5bb045_53994e48",
+        "filename": "src/trace_processor/db/filtering_benchmark.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "I don\u0027t get the need to use ManualTime in these benchmarks. They are very simple, normal benchmarks so using the default timing of benchmark library should really be good enough.",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 21
+      },
+      "revId": "cdca73f7be92ee6d4ac77829f185018ceefd1ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f8f928f_bf68b02b",
+        "filename": "src/trace_processor/db/filtering_unittest.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "Please switch to Python tables as above.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 46
+      },
+      "revId": "cdca73f7be92ee6d4ac77829f185018ceefd1ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34a8414b_f1bba2bb",
+        "filename": "src/trace_processor/db/filtering_unittest.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "ColumnFilteringUnittest (no s)",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "cdca73f7be92ee6d4ac77829f185018ceefd1ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b43e988_a4bc3d3c",
+        "filename": "src/trace_processor/db/filters.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "Having an implementation of ColumnPropertySieve called ColumnSieve feels extremely weird. Would a better name be NonNullSieve?",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "cdca73f7be92ee6d4ac77829f185018ceefd1ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62865950_3d82ad2c",
+        "filename": "src/trace_processor/db/filters.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "nit: space above this.",
+      "range": {
+        "startLine": 67,
+        "startChar": 49,
+        "endLine": 68,
+        "endChar": 43
+      },
+      "revId": "cdca73f7be92ee6d4ac77829f185018ceefd1ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a68eaff2_6ebbb67e",
+        "filename": "src/trace_processor/db/filters.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "nit: space above this",
+      "range": {
+        "startLine": 106,
+        "startChar": 3,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "cdca73f7be92ee6d4ac77829f185018ceefd1ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

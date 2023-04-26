@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a77fb0e3_5d0864e1",
+        "filename": "src/trace_processor/db/filters.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "Please prefer composing with ColumnSieve instead of inheriting from it [1]. Right now this code is difficult to follow because of the inheritance. \n\n[1] https://en.wikipedia.org/wiki/Composition_over_inheritance",
+      "range": {
+        "startLine": 164,
+        "startChar": 6,
+        "endLine": 164,
+        "endChar": 46
+      },
+      "revId": "3fee96d11e04b67ffd66d48ca5675071749bc8ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75aff177_722bde29",
+        "filename": "src/trace_processor/db/filters.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "nit: length",
+      "range": {
+        "startLine": 187,
+        "startChar": 59,
+        "endLine": 187,
+        "endChar": 65
+      },
+      "revId": "3fee96d11e04b67ffd66d48ca5675071749bc8ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb072ed_32238763",
+        "filename": "src/trace_processor/db/filters.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "There should be a TODO for this as you will need to support dense at some point 😊",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 34
+      },
+      "revId": "3fee96d11e04b67ffd66d48ca5675071749bc8ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b207806_fc838ce2",
+        "filename": "src/trace_processor/db/filters.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "It\u0027s bad practice to store references in classes. Please store pointers instead.",
+      "range": {
+        "startLine": 216,
+        "startChar": 30,
+        "endLine": 217,
+        "endChar": 35
+      },
+      "revId": "3fee96d11e04b67ffd66d48ca5675071749bc8ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6982999_6a8268d1",
+        "filename": "src/trace_processor/db/filters.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "Are you sure this logic is correct? Please add a comment because right now this is not making sense to me.",
+      "range": {
+        "startLine": 228,
+        "startChar": 26,
+        "endLine": 229,
+        "endChar": 28
+      },
+      "revId": "3fee96d11e04b67ffd66d48ca5675071749bc8ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cedea87d_0ce95432",
+        "filename": "src/trace_processor/db/numeric_comparators.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "std::numeric_limits\u003cint32_t\u003e::min",
+      "range": {
+        "startLine": 48,
+        "startChar": 25,
+        "endLine": 48,
+        "endChar": 26
+      },
+      "revId": "3fee96d11e04b67ffd66d48ca5675071749bc8ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1662b9c_7c13beeb",
+        "filename": "src/trace_processor/db/numeric_comparators.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 109,
+        "startChar": 27,
+        "endLine": 110,
+        "endChar": 47
+      },
+      "revId": "3fee96d11e04b67ffd66d48ca5675071749bc8ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7789233_a8ccb63d",
+        "filename": "src/trace_processor/db/numeric_comparators.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "Will this actually ever be used anymore with the new code you added?",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 44
+      },
+      "revId": "3fee96d11e04b67ffd66d48ca5675071749bc8ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a5af4c_82783032",
+        "filename": "src/trace_processor/db/numeric_comparators.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "As a reader, it\u0027s very unclear to me when you would call Create *with* an SqlValue and when you call without.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 3
+      },
+      "revId": "3fee96d11e04b67ffd66d48ca5675071749bc8ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4e3ec81_94a80725",
+        "filename": "src/trace_processor/db/numeric_comparators.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T13:01:11Z",
+      "side": 1,
+      "message": "Given you only need this in the CC file, you can declare this there instead.",
+      "range": {
+        "startLine": 224,
+        "startChar": 9,
+        "endLine": 268,
+        "endChar": 0
+      },
+      "revId": "3fee96d11e04b67ffd66d48ca5675071749bc8ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
