@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4da1a365_b0f221dd",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T15:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa69e6b1_a7d2a597",
+      "range": {
+        "startLine": 67,
+        "startChar": 50,
+        "endLine": 70,
+        "endChar": 75
+      },
+      "revId": "a6d8144f52d8b2528e4c71f1cad6b5f6ed1a9826",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bf434f6_8724ffbd",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-26T14:31:47Z",
       "side": 1,
       "message": "Please move this to the top of the file. Constants should be at the top of classes.",
+      "range": {
+        "startLine": 394,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 0
+      },
+      "revId": "a6d8144f52d8b2528e4c71f1cad6b5f6ed1a9826",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d31fc24_1662d513",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T15:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf434f6_8724ffbd",
       "range": {
         "startLine": 394,
         "startChar": 0,
