@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a5de7a_d6245df7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2023-04-26T23:20:29Z",
+      "side": 1,
+      "message": "Hi Hector, thank you so much for your help here! LMK if this aligns with what you were thinking or if I can rework. FWIW the Perfetto CI passed previously, then failed on what I believe to be a flake after an innocuous tweak, and now I\u0027m having difficulty getting it to run again.",
+      "revId": "476ae427a712e8d6405ad224afeb35a9aead611b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab89df3_406f0972",
+        "filename": "src/traced/service/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2023-04-26T23:20:29Z",
+      "side": 1,
+      "message": "Unsure if adding this here is the best way to solve the error, but some GN validation seemed unhappy without this.",
+      "revId": "476ae427a712e8d6405ad224afeb35a9aead611b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e41c13f_446e981b",
+        "filename": "src/traced/service/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2023-04-26T23:20:29Z",
+      "side": 1,
+      "message": "Also here. Both seem required.",
+      "revId": "476ae427a712e8d6405ad224afeb35a9aead611b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f94bf6_79aeec7b",
+        "filename": "src/traced/service/builtin_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2023-04-26T23:20:29Z",
+      "side": 1,
+      "message": "Unsure if this is the correct approach, please advise.",
+      "revId": "476ae427a712e8d6405ad224afeb35a9aead611b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
