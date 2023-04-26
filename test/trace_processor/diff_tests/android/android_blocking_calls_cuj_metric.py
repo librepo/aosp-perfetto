@@ -34,6 +34,14 @@ blocking_call_names = [
     'Should not be in the metric'
 ]
 
+# List of onMeasure calls
+on_measure_call_names = [
+    'NotificationStackScrollLayout#onMeasure', 'ExpNotRow#onMeasure(MessagingStyle)',
+    'ExpNotRow#onMeasure(BigTextStyle)',
+    'Should not be in the metric'
+]
+
+
 
 def add_main_thread_atrace(trace, ts, ts_end, buf, pid):
   trace.add_atrace_begin(ts=ts, tid=pid, pid=pid, buf=buf)
@@ -147,6 +155,26 @@ def add_overlapping_cujs_with_blocking_calls(trace, start_ts, pid):
       buf=blocking_call_names[0],
       pid=pid)
 
+def add_onmeasure_call_in_cuj(trace, start_ts, pid):
+  blocking_call_dur = 10_000_000
+  blocking_call_ts = start_ts
+
+  cuj_dur = len(on_measure_call_names) * blocking_call_dur
+  add_async_trace(
+      trace,
+      ts=start_ts,
+      ts_end=start_ts + cuj_dur,
+      buf="L<ENTIRE_TRACE_CUJ>",
+      pid=pid)
+
+  for blocking_call in on_measure_call_names:
+    add_main_thread_atrace(
+        trace,
+        ts=start_ts,
+        ts_end=start_ts + blocking_call_dur,
+        buf=blocking_call,
+        pid=pid)
+    start_ts += blocking_call_dur
 
 def add_process(trace, package_name, uid, pid):
   trace.add_package_list(ts=0, name=package_name, uid=uid, version_code=1)
@@ -179,7 +207,8 @@ add_all_blocking_calls_in_cuj(trace, pid=THIRD_PROCESS_PID)
 
 add_overlapping_cujs_with_blocking_calls(trace, pid=SYSUI_PID,
                                          start_ts=20_000_000)
-
+add_onmeasure_call_in_cuj(trace, pid=SYSUI_PID,
+                           start_ts=30_000_000)
 # Note that J<*> events are not tested here.
 # See test_android_blocking_calls_on_jank_cujs.
 sys.stdout.buffer.write(trace.trace.SerializeToString())
