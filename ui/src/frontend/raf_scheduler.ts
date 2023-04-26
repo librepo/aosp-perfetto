@@ -15,9 +15,12 @@
 import m from 'mithril';
 
 import {assertTrue} from '../base/logging';
+import {
+  HighPrecisionTime,
+  HighPrecisionTimeSpan,
+} from '../common/high_precision_time';
 
 import {globals} from './globals';
-
 import {
   debugNow,
   measure,
@@ -176,6 +179,27 @@ export class RafScheduler {
     this.perfStats.rafTotal.addValue(totalRafTime);
   }
 
+  private async runBenchmark() {
+    this.perfStats.rafCanvas.reset();
+    await this.walkTrace();
+    const {total, count} = this.perfStats.rafCanvas;
+    console.log(`Average redraw time = ${total / count}ms`);
+  }
+
+  private async walkTrace(): Promise<void> {
+    const traceTime = globals.stateTraceTime();
+    const traceDurNanos = traceTime.duration.nanos;
+    const end = traceTime.start.addNanos(traceDurNanos / 10);
+    let timeSpan = new HighPrecisionTimeSpan(traceTime.start, end);
+    globals.frontendLocalState.updateVisibleTime(timeSpan);
+
+    while (timeSpan.end.isLessThan(traceTime.end)) {
+      timeSpan = timeSpan.add(HighPrecisionTime.fromNanos(2e6));
+      globals.frontendLocalState.updateVisibleTime(timeSpan);
+      await new Promise((r) => setTimeout(r, 1));
+    }
+  }
+
   renderPerfStats() {
     assertTrue(perfDebug());
     return m(
@@ -189,6 +213,8 @@ export class RafScheduler {
             m('button',
               {onclick: () => this.scheduleFullRedraw()},
               'Do Full Redraw'),
+            '   |   ',
+            m('button', {onclick: () => this.runBenchmark()}, 'Run Benchmark'),
           ]),
         m('div',
           'Raf Timing ' +
