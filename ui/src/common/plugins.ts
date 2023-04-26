@@ -27,6 +27,7 @@ import {
   TrackProvider,
 } from './plugin_api';
 import {Registry} from './registry';
+import {Selection} from './state';
 
 // Every plugin gets its own PluginContext. This is how we keep track
 // what each plugin is doing and how we can blame issues on particular
@@ -122,6 +123,15 @@ export class PluginManager {
       }
     }
     return promises;
+  }
+
+  handleDetailsPanelSelectionChange(
+      pluginId: string, newSelection?: Selection) {
+    const pluginInfo = this.registry.get(pluginId);
+    if (pluginInfo !== undefined &&
+        pluginInfo.handleDetailsPanelSelectionChange) {
+      pluginInfo.handleDetailsPanelSelectionChange(newSelection);
+    }
   }
 }
 
