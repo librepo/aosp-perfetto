@@ -21,9 +21,42 @@ SELECT RUN_METRIC('android/android_jank_cuj.sql');
 
 SELECT IMPORT('android.slices');
 
+-- Returns a dummy CUJ that spans the entire trace for a given process name.
+SELECT CREATE_VIEW_FUNCTION(
+    'ENTIRE_TRACE_CUJ(process_name STRING)'
+   ,'cuj_id INT, upid INT, process_name STRING, process_metadata STRING,cuj_name STRING, ts INT, dur INT, ts_end INT'
+   ,'
+    WITH length_per_process AS (
+            SELECT
+                min(ts) AS min_ts,
+                max(ts+dur) AS max_ts,
+                track_id
+            FROM slice
+            GROUP BY track_id
+    )
+    SELECT
+      ROW_NUMBER() OVER (ORDER BY min_ts) AS cuj_id,
+      process.upid AS upid,
+      process.name AS process_name,
+      process_metadata.metadata AS process_metadata,
+      "ENTIRE_TRACE" AS cuj_name,
+      lpp.min_ts AS ts,
+      lpp.max_ts-lpp.min_ts AS dur,
+      lpp.min_ts + lpp.max_ts-lpp.min_ts AS ts_end
+    FROM length_per_process AS lpp
+        JOIN process_track 
+          ON lpp.track_id = process_track.id
+        JOIN process USING (upid)
+        JOIN process_metadata USING (upid)
+    WHERE process.name = $process_name
+        AND dur > 0
+');
+
+
 -- Jank "J<*>" and latency "L<*>" cujs are put together in android_cujs table.
 -- They are computed separately as latency ones are slightly different, don't
 -- currently have the same way to be cancelled, and are not anchored to vsyncs.
+-- A dummy cuj lasts as the entire trace for systemui.
 DROP TABLE IF EXISTS android_cujs;
 CREATE TABLE android_cujs AS
 WITH latency_cujs AS (
@@ -70,6 +103,17 @@ UNION
         dur,
         ts_end
     FROM latency_cujs
+UNION
+    SELECT
+        cuj_id,
+        upid,
+        process_name,
+        process_metadata,
+        cuj_name,
+        ts,
+        dur,
+        ts_end
+    FROM ENTIRE_TRACE_CUJ('com.android.systemui')
 )
 SELECT ROW_NUMBER() OVER (ORDER BY ts) AS cuj_id, *
 FROM all_cujs;
