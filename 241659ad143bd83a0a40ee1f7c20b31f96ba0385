@@ -70,6 +70,30 @@
       },
       "revId": "241659ad143bd83a0a40ee1f7c20b31f96ba0385",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8147d3c1_fe215c81",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T12:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abb29142_5d87963d",
+      "range": {
+        "startLine": 852,
+        "startChar": 18,
+        "endLine": 852,
+        "endChar": 27
+      },
+      "revId": "241659ad143bd83a0a40ee1f7c20b31f96ba0385",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
