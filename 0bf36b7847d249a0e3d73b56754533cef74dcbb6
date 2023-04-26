@@ -52,6 +52,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1228b8ef_97ccad8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-26T09:09:13Z",
+      "side": 1,
+      "message": "Addressed the majority of non-plugin comments, next upload will handle the plugin details.\n\nThere are plans to expand what is displayed in both the latency and top level scroll panels, but I intend to do that in smaller/separate patches. Thanks!",
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d0a5fac_e55242ed",
@@ -168,6 +185,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65022e88_a1afaa4a",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-26T09:09:13Z",
+      "side": 1,
+      "message": "Updated to utilize the event_latency_scroll_jank_cause metric; in subsequent uploads, I want to change what is shown when a slice on this track is selected. Right now, it defaults to what is shown as a chrome slice. I\u0027d like to update the details panel to show a few things such as:\n\n* Scroll jank cause\n* Number of inputs\n* Link to process/thread\n* Link to original slice",
+      "parentUuid": "b716b2ac_fc86e787",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 51
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f61645c_a6db61a5",
@@ -191,6 +232,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ad3c897_a0f41b3f",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-26T09:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f61645c_a6db61a5",
+      "range": {
+        "startLine": 47,
+        "startChar": 55,
+        "endLine": 47,
+        "endChar": 56
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3694dea0_01c49a74",
@@ -204,6 +269,30 @@
       "writtenOn": "2023-04-25T10:17:15Z",
       "side": 1,
       "message": "Since we\u0027re joining already with event_latency_scroll_jank_cause why not\n\n\"Jank: \" || event_latency_scroll_jank_cause.cause_of_jank\n\nWhich I think would make it immediately apparent what the causes of jank are. Knowing its EventLatency we can add back in later if we do the multiple depth part. The track is called causes so I think stating the causes makes it immediately useful.",
+      "range": {
+        "startLine": 57,
+        "startChar": 7,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d032fda1_bbf54330",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-26T09:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3694dea0_01c49a74",
       "range": {
         "startLine": 57,
         "startChar": 7,
@@ -260,6 +349,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a97fd6b_6dd50597",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-26T09:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6128cf4_272b1c1a",
+      "range": {
+        "startLine": 63,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 11
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12db23d3_7e4e8700",
@@ -277,6 +390,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9906bcc_aa1ac2b0",
+        "filename": "ui/src/tracks/scroll_jank/scroll_details_tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-26T09:09:13Z",
+      "side": 1,
+      "message": "I planned to expand what the slices showed for both this and the event latency slices - this patch was more an introductory one to land the starting point for a new plugin. \n\nFiled the following bugs to address this slice panel:\n* b/279581027 for number of janks + jank clusters\n* b/279581028 for number of pixels \n* b/279582204 for time on janky vs non-janky frames\n* b/279581102 for scroll jank metrics",
+      "parentUuid": "12db23d3_7e4e8700",
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0a7421b_fa75bd73",
@@ -290,6 +421,30 @@
       "writtenOn": "2023-04-25T10:17:15Z",
       "side": 1,
       "message": "Can you title this based on the resulted values?\n\nI would title this\n\nScroll ##",
+      "range": {
+        "startLine": 71,
+        "startChar": 40,
+        "endLine": 71,
+        "endChar": 56
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a944817_d139319a",
+        "filename": "ui/src/tracks/scroll_jank/scroll_details_tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-26T09:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0a7421b_fa75bd73",
       "range": {
         "startLine": 71,
         "startChar": 40,
@@ -323,6 +478,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ac12ee_b3a0ffbf",
+        "filename": "ui/src/tracks/scroll_jank/scroll_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-26T09:09:13Z",
+      "side": 1,
+      "message": "Done in the refactored stdlib scroll sql file. Added a TODO to the view definition to migrate to EventLatency-based.",
+      "parentUuid": "db7511d5_e4ff77ba",
+      "range": {
+        "startLine": 60,
+        "startChar": 33,
+        "endLine": 60,
+        "endChar": 71
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b908a4cf_4a0f220c",
@@ -346,6 +525,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab6b665_0dbc701f",
+        "filename": "ui/src/tracks/scroll_jank/scroll_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-26T09:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b908a4cf_4a0f220c",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 8
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0ea5016_a7a84a79",
@@ -359,6 +562,30 @@
       "writtenOn": "2023-04-24T17:15:05Z",
       "side": 1,
       "message": "nit: Scrolls (\"all\" doesn\u0027t add much here)",
+      "range": {
+        "startLine": 114,
+        "startChar": 11,
+        "endLine": 114,
+        "endChar": 22
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef8405a_2cfa150b",
+        "filename": "ui/src/tracks/scroll_jank/scroll_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-26T09:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0ea5016_a7a84a79",
       "range": {
         "startLine": 114,
         "startChar": 11,
