@@ -22,6 +22,30 @@
       },
       "revId": "241659ad143bd83a0a40ee1f7c20b31f96ba0385",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4146ab8c_3c56323f",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-26T10:39:43Z",
+      "side": 1,
+      "message": "I would expect WordCount to be always \u003e0 for non zero values, which is not the case.",
+      "parentUuid": "23adb8ad_b46211d3",
+      "range": {
+        "startLine": 852,
+        "startChar": 18,
+        "endLine": 852,
+        "endChar": 27
+      },
+      "revId": "241659ad143bd83a0a40ee1f7c20b31f96ba0385",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
