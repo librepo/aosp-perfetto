@@ -20,6 +20,9 @@ import {LogExists, LogExistsKey} from '../common/logs';
 import {addSelectionChangeObserver} from '../common/selection_observer';
 import {Selection} from '../common/state';
 import {DebugSliceDetailsTab} from '../tracks/debug/details_tab';
+import {
+  TopLevelScrollDetailsTab,
+} from '../tracks/scroll_jank/scroll_details_tab';
 
 import {AggregationPanel} from './aggregation_panel';
 import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
@@ -218,6 +221,16 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
     case 'DEBUG_SLICE':
       bottomTabList.addTab({
         kind: DebugSliceDetailsTab.kind,
+        tag: currentSelectionTag,
+        config: {
+          sqlTableName: newSelection.sqlTableName,
+          id: newSelection.id,
+        },
+      });
+      break;
+    case 'TOP_LEVEL_SCROLL':
+      bottomTabList.addTab({
+        kind: TopLevelScrollDetailsTab.kind,
         tag: currentSelectionTag,
         config: {
           sqlTableName: newSelection.sqlTableName,
