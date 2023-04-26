@@ -16,6 +16,121 @@
       "message": "A place for discussion, although soon it would have to be a doc",
       "revId": "38e95c23713dce8334bd001e92dcfc6f20ec077d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49214f75_2928d0c6",
+        "filename": "src/trace_processor/db/filter_interpreter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T16:05:32Z",
+      "side": 1,
+      "message": "Remove this.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 2
+      },
+      "revId": "38e95c23713dce8334bd001e92dcfc6f20ec077d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20ddd916_9c3f0265",
+        "filename": "src/trace_processor/db/storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T16:05:32Z",
+      "side": 1,
+      "message": "nit: spacing",
+      "range": {
+        "startLine": 36,
+        "startChar": 50,
+        "endLine": 40,
+        "endChar": 78
+      },
+      "revId": "38e95c23713dce8334bd001e92dcfc6f20ec077d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39965e3e_fc13bd08",
+        "filename": "src/trace_processor/db/storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T16:05:32Z",
+      "side": 1,
+      "message": "You don\u0027t need any of these in these class.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 3
+      },
+      "revId": "38e95c23713dce8334bd001e92dcfc6f20ec077d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58c9560f_7691e6cb",
+        "filename": "src/trace_processor/db/storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T16:05:32Z",
+      "side": 1,
+      "message": "Please move this down to subclass",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "38e95c23713dce8334bd001e92dcfc6f20ec077d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de6c0bbe_b4ddc53d",
+        "filename": "src/trace_processor/db/storage_interpreter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-26T16:05:32Z",
+      "side": 1,
+      "message": "Filter(FilterOp, SqlValue, RowMap\u0026, const Storage\u0026);",
+      "range": {
+        "startLine": 33,
+        "startChar": 15,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "38e95c23713dce8334bd001e92dcfc6f20ec077d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
