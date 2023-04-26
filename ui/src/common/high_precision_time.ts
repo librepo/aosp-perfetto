@@ -1,0 +1,214 @@
+// Copyright (C) 2023 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import {assertTrue} from '../base/logging';
+import {Span, TPTime} from './time';
+
+export type RoundMode = 'round'|'floor'|'ceil';
+
+// Stores a timestamp as a bigint and a number to represent fractions of
+// nanoseconds.
+export class HighPrecisionTime {
+  // Full time in nanoseconds == base + offset
+  // Fractions will always remain in the range 0 <= x < 1
+  readonly base: bigint;
+  readonly offset: number;
+
+  constructor(base: bigint = 0n, offset: number = 0) {
+    // Normalize offset to sit in the range 0.0 <= x < 1.0
+    const offsetFloor = Math.floor(offset);
+    this.base = base + BigInt(offsetFloor);
+    this.offset = offset - offsetFloor;
+  }
+
+  static fromTPTime(timestamp: TPTime): HighPrecisionTime {
+    return new HighPrecisionTime(timestamp, 0);
+  }
+
+  static fromNanos(nanos: number) {
+    return new HighPrecisionTime(0n, nanos);
+  }
+
+  static fromSeconds(seconds: number) {
+    const nanos = seconds * 1e9;
+    const offset = nanos - Math.floor(nanos);
+    return new HighPrecisionTime(BigInt(Math.floor(nanos)), offset);
+  }
+
+  static max(a: HighPrecisionTime, b: HighPrecisionTime): HighPrecisionTime {
+    return a.isGreaterThan(b) ? a : b;
+  }
+
+  static min(a: HighPrecisionTime, b: HighPrecisionTime): HighPrecisionTime {
+    return a.isLessThan(b) ? a : b;
+  }
+
+  static get ZERO(): HighPrecisionTime {
+    return new HighPrecisionTime(0n);
+  }
+
+  toTPTime(roundMode: RoundMode = 'floor'): TPTime {
+    switch (roundMode) {
+      case 'round':
+        return this.base + BigInt(Math.round(this.offset));
+      case 'floor':
+        return this.base;
+      case 'ceil':
+        return this.base + BigInt(Math.ceil(this.offset));
+      default:
+        const exhaustiveCheck: never = roundMode;
+        throw new Error(`Unhandled roundMode case: ${exhaustiveCheck}`);
+    }
+  }
+
+  get nanos(): number {
+    // WARNING: Number(bigint) can be surprisingly slow.
+    // WARNING: Precision is lost here.
+    return Number(this.base) + this.offset;
+  }
+
+  get seconds(): number {
+    // WARNING: Number(bigint) can be surprisingly slow.
+    // WARNING: Precision is lost here.
+    return (Number(this.base) + this.offset) / 1e9;
+  }
+
+  // Add a time to this value, and return a new value containing the result.
+  // Operand can be either a number or another time object.
+  // If number, units are in nanoseconds.
+  add(other: HighPrecisionTime): HighPrecisionTime {
+    return new HighPrecisionTime(
+        this.base + other.base, this.offset + other.offset);
+  }
+
+  addNanos(nanos: number): HighPrecisionTime {
+    return new HighPrecisionTime(this.base, this.offset + nanos);
+  }
+
+  addSeconds(seconds: number): HighPrecisionTime {
+    return new HighPrecisionTime(this.base, this.offset + seconds * 1e9);
+  }
+
+  addTimestamp(ts: TPTime): HighPrecisionTime {
+    return new HighPrecisionTime(this.base + ts, this.offset);
+  }
+
+  subtract(other: HighPrecisionTime): HighPrecisionTime {
+    return new HighPrecisionTime(
+        this.base - other.base, this.offset - other.offset);
+  }
+
+  subtractTimestamp(ts: TPTime): HighPrecisionTime {
+    return this.addTimestamp(-ts);
+  }
+
+  subtractNanos(nanos: number): HighPrecisionTime {
+    return this.addNanos(-nanos);
+  }
+
+  // Return true if other time is within some epsilon, default 1 femtosecond
+  equals(other: HighPrecisionTime, epsilon: number = 1e-6): boolean {
+    return Math.abs(this.subtract(other).nanos) < epsilon;
+  }
+
+  isLessThan(other: HighPrecisionTime): boolean {
+    if (this.base < other.base) {
+      return true;
+    } else if (this.base === other.base) {
+      return this.offset < other.offset;
+    } else {
+      return false;
+    }
+  }
+
+  isLessThanOrEqual(other: HighPrecisionTime): boolean {
+    if (this.equals(other)) {
+      return true;
+    } else {
+      return this.isLessThan(other);
+    }
+  }
+
+  isGreaterThan(other: HighPrecisionTime): boolean {
+    return !this.isLessThanOrEqual(other);
+  }
+
+  isGreaterThanOrEqual(other: HighPrecisionTime): boolean {
+    return !this.isLessThan(other);
+  }
+
+  clamp(lower: HighPrecisionTime, upper: HighPrecisionTime): HighPrecisionTime {
+    if (this.isLessThan(lower)) {
+      return lower.clone();
+    } else if (this.isGreaterThan(upper)) {
+      return upper.clone();
+    } else {
+      return this.clone();
+    }
+  }
+
+  clone(): HighPrecisionTime {
+    return new HighPrecisionTime(this.base, this.offset);
+  }
+}
+
+export class HighPrecisionTimeSpan implements Span<HighPrecisionTime> {
+  readonly start: HighPrecisionTime;
+  readonly end: HighPrecisionTime;
+
+  constructor(start: HighPrecisionTime, end: HighPrecisionTime) {
+    assertTrue(start.isLessThanOrEqual(end), 'TimeSpan start > end');
+    this.start = start;
+    this.end = end;
+  }
+
+  static fromTpTime(start: TPTime, end: TPTime): HighPrecisionTimeSpan {
+    return new HighPrecisionTimeSpan(
+        HighPrecisionTime.fromTPTime(start),
+        HighPrecisionTime.fromTPTime(end),
+    );
+  }
+
+  static get ZERO(): HighPrecisionTimeSpan {
+    return new HighPrecisionTimeSpan(
+        HighPrecisionTime.ZERO,
+        HighPrecisionTime.ZERO,
+    );
+  }
+
+  get duration(): HighPrecisionTime {
+    return this.end.subtract(this.start);
+  }
+
+  equals(other: Span<HighPrecisionTime>): boolean {
+    return this.start.equals(other.start) && this.end.equals(other.end);
+  }
+
+  contains(x: HighPrecisionTime|Span<HighPrecisionTime>) {
+    if (x instanceof HighPrecisionTime) {
+      return this.start.isLessThanOrEqual(x) && x.isLessThan(this.end);
+    } else {
+      return this.start.isLessThanOrEqual(x.start) &&
+          x.end.isLessThan(this.end);
+    }
+  }
+
+  add(time: HighPrecisionTime): Span<HighPrecisionTime> {
+    return new HighPrecisionTimeSpan(this.start.add(time), this.end.add(time));
+  }
+
+  clone(): Span<HighPrecisionTime> {
+    return new HighPrecisionTimeSpan(this.start, this.end);
+  }
+}
