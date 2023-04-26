@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d1cafd2_4cb809c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-26T15:07:13Z",
+      "side": 1,
+      "message": "Addressed comments regarding plugins. Next upload will address the remaining non-plugin-related comments.",
+      "revId": "e83140e02c897f6d40bb66c7e40d7ee2b0de0b7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

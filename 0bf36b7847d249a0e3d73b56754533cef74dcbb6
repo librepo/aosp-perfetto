@@ -94,6 +94,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34fba247_bc1e637b",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-26T15:07:13Z",
+      "side": 1,
+      "message": "https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2563701 as a possible simple iteration of this, thought it would be better to iterate on this idea separately and then integrate here as needed.\n\nI\u0027m not sure if you wanted something along these lines?",
+      "parentUuid": "7d0a5fac_e55242ed",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 27
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41333521_9db663ef",
         "filename": "ui/src/controller/track_decider.ts",
         "patchSetId": 5
@@ -152,6 +176,30 @@
       "writtenOn": "2023-04-24T17:15:05Z",
       "side": 1,
       "message": "We would want to add some sort of plugin API here to be able to delegate this step to plugins explicitly.",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 0
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b26d9d95_2a16a4b2",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-26T15:07:13Z",
+      "side": 1,
+      "message": "Implemented a very simple way of delegating this to plugins, only used for this particular slice selection.\n\nIf this is okay as a starting point, I\u0027m happy to land a proper refactor in a separate patch.",
+      "parentUuid": "f762efeb_2345d985",
       "range": {
         "startLine": 232,
         "startChar": 0,
