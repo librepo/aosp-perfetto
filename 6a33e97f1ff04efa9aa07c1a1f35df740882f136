@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e337cf7c_99e01ed0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2005030
+      },
+      "writtenOn": "2023-04-27T04:42:18Z",
+      "side": 1,
+      "message": "Hello Primiano, please help me take a look at this change related to this: https://github.com/google/perfetto/issues/490",
+      "revId": "6a33e97f1ff04efa9aa07c1a1f35df740882f136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
