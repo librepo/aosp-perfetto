@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79190019_f017c08f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-27T14:51:29Z",
+      "side": 1,
+      "message": "ddiproietto: PTAL as discussed offline\nhjd/lalitm: am I doing something stupid?\nnuskos/eseckler: would this fit well for chromium?",
+      "revId": "fe5544e34922db9328762f18ac2e4e36b2dffabd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
