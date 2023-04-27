@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3061a51f_fc439952",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_transactions_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T14:42:10Z",
+      "side": 1,
+      "message": "Unfortunately trace processor\u0027s API surface has gotten quite large these days and this is one of the parts I have not had as much insight into (as this code originated from track_event parsing). I agree that it would be best if we had a one blessed implementation of this. If you want to go ahead and do that, I\u0027d be very happy to do so.",
+      "parentUuid": "be8e9983_f2f354b6",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 2
+      },
+      "revId": "b112a878febd159172dde078e183bba0109166f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d95b6f5d_e503bdec",
         "filename": "src/trace_processor/importers/proto/surfaceflinger_transactions_parser.cc",
         "patchSetId": 3
@@ -154,6 +178,30 @@
       "side": 1,
       "message": "Once ArgsWriter is factored out, don\u0027t you think it makes sense to keep the two parsers? Personally I wouldn\u0027t merge them... also considering that I am going to add many more parsers to this module",
       "parentUuid": "e0ccfbc9_3660cd85",
+      "range": {
+        "startLine": 37,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "b112a878febd159172dde078e183bba0109166f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f98dbf1f_e14dba03",
+        "filename": "src/trace_processor/importers/proto/winscope_module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T14:42:10Z",
+      "side": 1,
+      "message": "Depends on how much code you are planning to add. If just these two CLs, I don\u0027t see the benefit in separating tbh. But if a lot more, sure splitting is fine by me. But also I would consider creating your own subfolder if you are going to add \u003e4 classes.",
+      "parentUuid": "33e6d0c0_bc728511",
       "range": {
         "startLine": 37,
         "startChar": 21,
