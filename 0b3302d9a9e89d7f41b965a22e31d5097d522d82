@@ -1,0 +1,389 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1181bcd5_28604391",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:55:24Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6da7f1f_1700b9fb",
+        "filename": "protos/perfetto/config/android/surfaceflinger_layers_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:55:24Z",
+      "side": 1,
+      "message": "Please add some comments here and below describing what this proto and its fields are doing.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f98b0d50_be5728dc",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_layers.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:55:24Z",
+      "side": 1,
+      "message": "Please use proto2 syntax: we do not support proto3 in Perfetto",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f65155f_78c85716",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_layers.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:55:24Z",
+      "side": 1,
+      "message": "Here and below: please use // for comments instead of /* to match codestype in the rest of Perfetto.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 59
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee29dbe_8881625e",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:55:24Z",
+      "side": 1,
+      "message": "Please move this above the `for_testing` method and use id 93, incrementing `// Next id: 93.`  comment above.",
+      "range": {
+        "startLine": 220,
+        "startChar": 32,
+        "endLine": 223,
+        "endChar": 61
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec99eedb_e6e714e5",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_layers_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:55:24Z",
+      "side": 1,
+      "message": "Please use snake_case syntax not camelCase syntax: here and below.",
+      "range": {
+        "startLine": 142,
+        "startChar": 13,
+        "endLine": 142,
+        "endChar": 28
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "526bc064_c04b4e3b",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_layers_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:55:24Z",
+      "side": 1,
+      "message": "protos::pbzero::LayersSnapshotProto::Decoder decoder(blob.data, blob.size)",
+      "range": {
+        "startLine": 141,
+        "startChar": 68,
+        "endLine": 143,
+        "endChar": 73
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01335393_384f3b8e",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_layers_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:55:24Z",
+      "side": 1,
+      "message": "Trace processor should not log anything as it is a library. Please call add a new stat and call IncrementStats (code search should find you many other examples of this).",
+      "range": {
+        "startLine": 155,
+        "startChar": 75,
+        "endLine": 160,
+        "endChar": 3
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddc32d6f_0eb9b829",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_layers_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:55:24Z",
+      "side": 1,
+      "message": "nit: *it",
+      "range": {
+        "startLine": 165,
+        "startChar": 15,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d886af1b_ffc2f135",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_layers_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:55:24Z",
+      "side": 1,
+      "message": "This is not necessary. The tracker will be flushed for you.",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 34
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8f5de61_4f2ab153",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_layers_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:55:24Z",
+      "side": 1,
+      "message": "nit: ArgsWriter writer(inserter, *context_-\u003estorage);",
+      "range": {
+        "startLine": 179,
+        "startChar": 61,
+        "endLine": 180,
+        "endChar": 63
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b1f4afe_d0238013",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_layers_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:55:24Z",
+      "side": 1,
+      "message": "auto does not add any value here so just use base::Status.",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 12
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e74e72f_d29811ab",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_layers_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:55:24Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 183,
+        "startChar": 21,
+        "endLine": 185,
+        "endChar": 53
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "343b675c_1391a099",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:55:24Z",
+      "side": 1,
+      "message": "nit: ts for consistency",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c7f635_dd4714cf",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:55:24Z",
+      "side": 1,
+      "message": "Please add a comment here describing the table.",
+      "range": {
+        "startLine": 30,
+        "startChar": 22,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb13e67_9949069b",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:55:24Z",
+      "side": 1,
+      "message": "Please add comments here",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5836cc8_ec4cbd77",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:55:24Z",
+      "side": 1,
+      "message": "Please add comments here and below.",
+      "range": {
+        "startLine": 46,
+        "startChar": 22,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
