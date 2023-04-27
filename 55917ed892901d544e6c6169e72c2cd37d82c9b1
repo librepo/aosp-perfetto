@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "092599bc_99869289",
+        "filename": "src/trace_processor/db/null_overlay.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T11:45:40Z",
+      "side": 1,
+      "message": "`std::unique_ptr\u003cStorageOverlay\u003e`. Virtual classes require taking std::unique_ptr to allow type erasure.",
+      "range": {
+        "startLine": 33,
+        "startChar": 30,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "55917ed892901d544e6c6169e72c2cd37d82c9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926bd7f5_7bf9cda5",
+        "filename": "src/trace_processor/db/null_overlay.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T11:45:40Z",
+      "side": 1,
+      "message": "This should be a pointer (see below)",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "55917ed892901d544e6c6169e72c2cd37d82c9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf9b733_4259549e",
+        "filename": "src/trace_processor/db/null_overlay.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T11:45:40Z",
+      "side": 1,
+      "message": "For now, this should be `const BitVector* null_bv_` as we will be pointing to inside StorageOverlay not storing the BitVector directly.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "55917ed892901d544e6c6169e72c2cd37d82c9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b68ddafc_e6db48f5",
+        "filename": "src/trace_processor/db/selector_overlay.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T11:45:40Z",
+      "side": 1,
+      "message": "This should be a pointer.",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "55917ed892901d544e6c6169e72c2cd37d82c9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f74652_e3b62add",
+        "filename": "src/trace_processor/db/sorting_overlay.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T11:45:40Z",
+      "side": 1,
+      "message": "Classes should not store references as it causes all sorts of problems. Please change to a pointer.",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "55917ed892901d544e6c6169e72c2cd37d82c9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "844852b1_29bb6bd5",
+        "filename": "src/trace_processor/db/sorting_overlay.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T11:45:40Z",
+      "side": 1,
+      "message": "std::optional\u003cstd::vector\u003cuint32_t\u003e\u003e. Sorted data can never be a BitVector or range.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "55917ed892901d544e6c6169e72c2cd37d82c9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c22a355_7a664490",
+        "filename": "src/trace_processor/db/storage.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T11:45:40Z",
+      "side": 1,
+      "message": "Please just inline these. Adding a struct here complicates how you think about this more than it makes clear.",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "55917ed892901d544e6c6169e72c2cd37d82c9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5ca2a31_62d2f48f",
+        "filename": "src/trace_processor/db/storage.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T11:45:40Z",
+      "side": 1,
+      "message": "The interface should be `void StableSort(std::vector\u003cuint32_t\u003e\u0026)` to allow sorting by multiple columns",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 49
+      },
+      "revId": "55917ed892901d544e6c6169e72c2cd37d82c9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa71438_6a64459e",
+        "filename": "src/trace_processor/db/storage_overlay.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T11:45:40Z",
+      "side": 1,
+      "message": "Please add some comments here about this class and what these functions are doing.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 22
+      },
+      "revId": "55917ed892901d544e6c6169e72c2cd37d82c9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a016010_c93ef3ec",
+        "filename": "src/trace_processor/db/storage_overlay.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T11:45:40Z",
+      "side": 1,
+      "message": "`void Sort(std::vector\u003cuint32_t\u003e\u0026)`. Right now there is no way to actually return anything from sorting.",
+      "range": {
+        "startLine": 34,
+        "startChar": 23,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "55917ed892901d544e6c6169e72c2cd37d82c9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e97e4064_8bae61ce",
+        "filename": "src/trace_processor/db/storage_overlay.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T11:45:40Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to return base::Status. Sorting should always work or there is some bug which is crashing. I would return void.",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "55917ed892901d544e6c6169e72c2cd37d82c9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
