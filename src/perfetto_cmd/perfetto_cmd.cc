@@ -19,6 +19,7 @@
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/proc_utils.h"
 #include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/ext/base/string_splitter.h"
 
 #include <fcntl.h>
 #include <stdio.h>
@@ -201,15 +202,17 @@ void ReportFinalizeTraceUuidToAtrace(const base::Uuid& uuid) {
 const char* kStateDir = "/data/misc/perfetto-traces";
 
 PerfettoCmd::PerfettoCmd() {
-  PERFETTO_DCHECK(!g_perfetto_cmd);
-  g_perfetto_cmd = this;
+  // Only the main thread instance on the main thread will receive ctrl-c.
+  if (!g_perfetto_cmd)
+    g_perfetto_cmd = this;
 }
 
 PerfettoCmd::~PerfettoCmd() {
-  PERFETTO_DCHECK(g_perfetto_cmd == this);
-  g_perfetto_cmd = nullptr;
-  if (ctrl_c_handler_installed_) {
-    task_runner_.RemoveFileDescriptorWatch(ctrl_c_evt_.fd());
+  if (g_perfetto_cmd == this) {
+    g_perfetto_cmd = nullptr;
+    if (ctrl_c_handler_installed_) {
+      task_runner_.RemoveFileDescriptorWatch(ctrl_c_evt_.fd());
+    }
   }
 }
 
@@ -339,6 +342,7 @@ std::optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
     return 1;
   }
 
+  optind = 1;  // Reset getopt state. It's reused by the snapshot thread.
   for (;;) {
     int option =
         getopt_long(argc, argv, "hc:o:dDt:b:s:a:", long_options, nullptr);
@@ -819,6 +823,7 @@ std::optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
 #endif
     }
 
+    PERFETTO_CHECK(!snapshot_thread_);  // No threads before demonization.
     base::Daemonize([this]() -> int {
       background_wait_pipe_.wr.reset();
 
@@ -992,9 +997,16 @@ void PerfettoCmd::OnConnect() {
   connected_ = true;
   LogUploadEvent(PerfettoStatsdAtom::kOnConnect);
 
+  uint32_t events_mask = 0;
+  if (GetTriggerMode(*trace_config_) ==
+      TraceConfig::TriggerConfig::CLONE_SNAPSHOT) {
+    events_mask |= ObservableEvents::TYPE_CLONE_TRIGGER_HIT;
+  }
   if (background_wait_) {
-    consumer_endpoint_->ObserveEvents(
-        perfetto::ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED);
+    events_mask |= ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED;
+  }
+  if (events_mask) {
+    consumer_endpoint_->ObserveEvents(events_mask);
   }
 
   if (query_service_) {
@@ -1214,6 +1226,9 @@ bool PerfettoCmd::OpenOutputFile() {
 }
 
 void PerfettoCmd::SetupCtrlCSignalHandler() {
+  // Only the main thread instance should handle CTRL+C.
+  if (g_perfetto_cmd != this)
+    return;
   ctrl_c_handler_installed_ = true;
   base::InstallCtrlCHandler([] {
     if (!g_perfetto_cmd)
@@ -1413,6 +1428,56 @@ void PerfettoCmd::OnObservableEvents(
   if (observable_events.all_data_sources_started()) {
     NotifyBgProcessPipe(kBackgroundOk);
   }
+  if (observable_events.has_clone_trigger_hit()) {
+    int64_t tsid = observable_events.clone_trigger_hit().tracing_session_id();
+    OnCloneSnapshotTriggerReceived(static_cast<TracingSessionID>(tsid));
+  }
+}
+
+void PerfettoCmd::OnCloneSnapshotTriggerReceived(TracingSessionID tsid) {
+  PERFETTO_DLOG("Creating snapshot for tracing session %" PRIu64, tsid);
+  std::string cmdline;
+  auto add_argv = [&cmdline](const std::string& str) {
+    cmdline.append(str);
+    cmdline.append("\0", 1);
+  };
+  add_argv("perfetto");
+  add_argv("--clone");
+  add_argv(std::to_string(tsid));
+  if (upload_flag_) {
+    add_argv("--upload");
+  } else if (!trace_out_path_.empty()) {
+    add_argv("-o");
+    add_argv(trace_out_path_ + "." + std::to_string(snapshot_count_++));
+  } else {
+    PERFETTO_FATAL("Cannot use CLONE_SNAPSHOT with the current cmdline args");
+  }
+
+  if (!snapshot_thread_) {
+    // Only the main thread instance should be creating the snapshot thread.
+    // We should never end up in a state where each secondary PerfettoCmd
+    // instance creates another thread.
+    PERFETTO_CHECK(g_perfetto_cmd == this);
+
+    // The destructor of the main-thread's PerfettoCmdMain will destroy and
+    // join the secondary thread that we are crating here.
+    snapshot_thread_.reset(new base::ThreadTaskRunner(
+        base::ThreadTaskRunner::CreateAndStart("snapshot")));
+  }
+  snapshot_thread_->PostTask([tsid, cmdline] {
+    int argc = 0;
+    char* argv[32];
+    // `splitter` needs to live on the stack for the whole scope as it owns the
+    // underlying string storage (that gets std::moved) passed CmdMain().
+    base::StringSplitter splitter(std::move(cmdline), '\0');
+    while (splitter.Next()) {
+      argv[argc++] = splitter.cur_token();
+      PERFETTO_CHECK(static_cast<size_t>(argc) < base::ArraySize(argv));
+    }
+    int res = PerfettoCmdMain(argc, argv);
+    if (res)
+      PERFETTO_ELOG("Cloning session %" PRIu64 " failed (%d)", tsid, res);
+  });
 }
 
 void PerfettoCmd::LogUploadEvent(PerfettoStatsdAtom atom) {
