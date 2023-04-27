@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb063dfb_14aaf840",
+        "filename": "include/perfetto/tracing/core/trace_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-27T15:23:19Z",
+      "side": 1,
+      "message": "Do we want to restrict this is only happening when the original mode was `STOP_TRACING`?",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "2318a29c75b007ff5dcae6c7eddd9f746dba3a2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0d0595c_7bb24ff8",
         "filename": "protos/perfetto/config/perfetto_config.proto",
         "patchSetId": 3
@@ -49,6 +72,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa1a0d0d_a4114679",
+        "filename": "src/android_stats/perfetto_atoms.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-27T15:23:19Z",
+      "side": 1,
+      "message": "fyi need to update https://cs.android.com/android/platform/superproject/+/master:frameworks/proto_logging/stats/atoms.proto;l\u003d13802;drc\u003d79543dd306a3606bd32969388945e941438c069a also",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "2318a29c75b007ff5dcae6c7eddd9f746dba3a2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f759ee41_12283472",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 3
@@ -66,6 +112,23 @@
         "endLine": 598,
         "endChar": 59
       },
+      "revId": "2318a29c75b007ff5dcae6c7eddd9f746dba3a2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d51806_6bcc3044",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-27T15:23:19Z",
+      "side": 1,
+      "message": "Should we error if someone tries to set `use_clone_snapshot_if_available` and `cfg.trigger_config() !\u003d STOP_TRACING`?",
       "revId": "2318a29c75b007ff5dcae6c7eddd9f746dba3a2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
