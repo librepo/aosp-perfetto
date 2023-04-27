@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a0732eb_915afeb1",
+        "filename": "src/trace_processor/stdlib/chrome/top_level_scrolls.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-27T07:46:57Z",
+      "side": 1,
+      "message": "Just chrome_scrolls? (both as a name of the view and this file).",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 49
+      },
+      "revId": "458a14e01a9d538bb0c59d6662f11220106e4fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94d329bf_51ab7c7f",
+        "filename": "src/trace_processor/stdlib/chrome/top_level_scrolls.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-27T07:46:57Z",
+      "side": 1,
+      "message": "Do we really need a separate id here?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "458a14e01a9d538bb0c59d6662f11220106e4fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63eef67b_5b864f6e",
+        "filename": "src/trace_processor/stdlib/chrome/top_level_scrolls.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-27T07:46:57Z",
+      "side": 1,
+      "message": "Future idea: would be great to extract the timestamp of the fling start in a separate column here.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 47
+      },
+      "revId": "458a14e01a9d538bb0c59d6662f11220106e4fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32cc0186_553797dc",
+        "filename": "src/trace_processor/stdlib/chrome/top_level_scrolls.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-27T07:46:57Z",
+      "side": 1,
+      "message": "Hm, I wonder if we need to be a bit more precise here and check for GestureScrollBegin / GestureScrollEnd explicitly?\n\nOne thing that would be good to handle is the cases when we see begin, but not end (in that case we probably would want to set the duration to -1).\n\nAlso, could we add a test here?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 84
+      },
+      "revId": "458a14e01a9d538bb0c59d6662f11220106e4fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a20c7ea1_affda56e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-27T07:46:57Z",
+      "side": 1,
+      "message": "Good point about unblocking the improvements ASAP here.\n\nWas thinking about this and would like to propose to just use the debug tracks (with their selection types and panels) — probably by doing the necessary inits / calling `addDebugTrack` with the necessary params when the flag is enabled?\n\nThis will allow us to land the basic improvements with minimal boilerplate as we are not really customising the details panel yet (and we we\u0027ll start doing that, it would be great if we could figure a way to do that with minimal boilerplate as well — I\u0027m currently thinking that we should reuse the track for all of them, given that they really do the same thing, and just have lightweight way to customise the details panel (maybe by passing DetailsTab\u0027s kind to track config?).",
+      "parentUuid": "f61bb4af_daff42b2",
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d0a5fac_e55242ed",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 5
@@ -106,6 +124,30 @@
       "side": 1,
       "message": "https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2563701 as a possible simple iteration of this, thought it would be better to iterate on this idea separately and then integrate here as needed.\n\nI\u0027m not sure if you wanted something along these lines?",
       "parentUuid": "7d0a5fac_e55242ed",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 27
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c8e5e7_32635a20",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-04-27T07:46:57Z",
+      "side": 1,
+      "message": "Hm, I didn\u0027t quite mean refactoring all existing selection interfaces to inherit from a single one (don\u0027t have an opinion on this yet, will have to look closer — maybe it\u0027s a good idea, but I wasn\u0027t quite thinking about it).\n\nI was just thinking about adding a new type (i.e. instead of adding TopLevelScroll with a explicit handling, add a new PluginSelection, which would then delegate all meaningful work to a plugin).\n\nIn general, it would be good to align with Perfetto folks here — let\u0027s start a design doc here?",
+      "parentUuid": "34fba247_bc1e637b",
       "range": {
         "startLine": 316,
         "startChar": 0,
