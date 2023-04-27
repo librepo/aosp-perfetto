@@ -1,0 +1,176 @@
+// Copyright (C) 2019 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import {
+  HighPrecisionTime as HPTime,
+  HighPrecisionTimeSpan as HPTimeSpan,
+} from './high_precision_time';
+import {TPTime} from './time';
+
+test('Time span equality', () => {
+  expect((HPTimeSpan.fromTpTime(0n, 1n)).equals(HPTimeSpan.fromTpTime(0n, 1n)))
+      .toBeTruthy();
+  expect((HPTimeSpan.fromTpTime(0n, 1n)).equals(HPTimeSpan.fromTpTime(0n, 2n)))
+      .toBeFalsy();
+  expect((HPTimeSpan.fromTpTime(0n, 1n)).equals(HPTimeSpan.fromTpTime(-1n, 1n)))
+      .toBeFalsy();
+});
+
+
+describe('Time', () => {
+  it('should create a new Time object with the given base and offset', () => {
+    const time = new HPTime(136n, 0.3);
+    expect(time.base).toBe(136n);
+    expect(time.offset).toBeCloseTo(0.3);
+  });
+
+  it('should normalize when offset is >= 1', () => {
+    let time = new HPTime(1n, 2.3);
+    expect(time.base).toBe(3n);
+    expect(time.offset).toBeCloseTo(0.3);
+
+    time = new HPTime(1n, 1);
+    expect(time.base).toBe(2n);
+    expect(time.offset).toBeCloseTo(0);
+  });
+
+  it('should normalize when offset is < 0', () => {
+    const time = new HPTime(1n, -0.4);
+    expect(time.base).toBe(0n);
+    expect(time.offset).toBeCloseTo(0.6);
+  });
+
+  it('should store timestamps without losing precision', () => {
+    let time = HPTime.fromTPTime(123n as TPTime);
+    expect(time.toTPTime()).toBe(123n as TPTime);
+
+    time = HPTime.fromTPTime(1152921504606846976n as TPTime);
+    expect(time.toTPTime()).toBe(1152921504606846976n as TPTime);
+  });
+
+  it('should store and manipulate timestamps without losing precision', () => {
+    let time = HPTime.fromTPTime(123n as TPTime);
+    time = time.addTPTime(456n);
+    expect(time.toTPTime()).toBe(579n);
+
+    time = HPTime.fromTPTime(2315700508990407843n as TPTime);
+    time = time.addTPTime(2315718101717517451n as TPTime);
+    expect(time.toTPTime()).toBe(4631418610707925294n);
+  });
+
+  it('should add time', () => {
+    const time1 = new HPTime(1n, 0.3);
+    const time2 = new HPTime(3n, 0.1);
+    const result = time1.add(time2);
+    expect(result.base).toEqual(4n);
+    expect(result.offset).toBeCloseTo(0.4);
+  });
+
+  it('should subtract time', () => {
+    const time1 = new HPTime(3n, 0.1);
+    const time2 = new HPTime(1n, 0.3);
+    const result = time1.subtract(time2);
+    expect(result.base).toEqual(1n);
+    expect(result.offset).toBeCloseTo(0.8);
+  });
+
+  it('should add nanoseconds', () => {
+    const time = new HPTime(1n, 0.3);
+    const result = time.addNanos(0.8);
+    expect(result.base).toEqual(2n);
+    expect(result.offset).toBeCloseTo(0.1);
+  });
+
+  it('should add seconds', () => {
+    const time = new HPTime(1n, 0.3);
+    const result = time.addSeconds(0.008);
+    expect(result.base).toEqual(8000001n);
+    expect(result.offset).toBeCloseTo(0.3);
+  });
+
+  it('should perform gt comparisions', () => {
+    const time = new HPTime(1n, 0.2);
+    expect(time.isGreaterThanOrEqual(new HPTime(0n, 0.5))).toBeTruthy();
+    expect(time.isGreaterThanOrEqual(new HPTime(1n, 0.1))).toBeTruthy();
+    expect(time.isGreaterThanOrEqual(new HPTime(1n, 0.2))).toBeTruthy();
+    expect(time.isGreaterThanOrEqual(new HPTime(1n, 0.5))).toBeFalsy();
+    expect(time.isGreaterThanOrEqual(new HPTime(5n, 0.5))).toBeFalsy();
+  });
+
+  it('should perform gte comparisions', () => {
+    const time = new HPTime(1n, 0.2);
+    expect(time.isGreaterThan(new HPTime(0n, 0.5))).toBeTruthy();
+    expect(time.isGreaterThan(new HPTime(1n, 0.1))).toBeTruthy();
+    expect(time.isGreaterThan(new HPTime(1n, 0.2))).toBeFalsy();
+    expect(time.isGreaterThan(new HPTime(1n, 0.5))).toBeFalsy();
+    expect(time.isGreaterThan(new HPTime(5n, 0.5))).toBeFalsy();
+  });
+
+  it('should perform lt comparisions', () => {
+    const time = new HPTime(1n, 0.2);
+    expect(time.isLessThan(new HPTime(0n, 0.5))).toBeFalsy();
+    expect(time.isLessThan(new HPTime(1n, 0.1))).toBeFalsy();
+    expect(time.isLessThan(new HPTime(1n, 0.2))).toBeFalsy();
+    expect(time.isLessThan(new HPTime(1n, 0.5))).toBeTruthy();
+    expect(time.isLessThan(new HPTime(5n, 0.5))).toBeTruthy();
+  });
+
+  it('should perform lte comparisions', () => {
+    const time = new HPTime(1n, 0.2);
+    expect(time.isLessThanOrEqual(new HPTime(0n, 0.5))).toBeFalsy();
+    expect(time.isLessThanOrEqual(new HPTime(1n, 0.1))).toBeFalsy();
+    expect(time.isLessThanOrEqual(new HPTime(1n, 0.2))).toBeTruthy();
+    expect(time.isLessThanOrEqual(new HPTime(1n, 0.5))).toBeTruthy();
+    expect(time.isLessThanOrEqual(new HPTime(5n, 0.5))).toBeTruthy();
+  });
+
+  it('should detect equality', () => {
+    const time = new HPTime(1n, 0.2);
+    expect(time.equals(new HPTime(1n, 0.2))).toBeTruthy();
+    expect(time.equals(new HPTime(0n, 1.2))).toBeTruthy();
+    expect(time.equals(new HPTime(-100n, 101.2))).toBeTruthy();
+    expect(time.equals(new HPTime(1n, 0.3))).toBeFalsy();
+    expect(time.equals(new HPTime(2n, 0.2))).toBeFalsy();
+  });
+
+  it('should clamp a time to a range', () => {
+    const time1 = new HPTime(1n, .2);
+    const time2 = new HPTime(5n, .4);
+    const time3 = new HPTime(2n, .8);
+    const lower = new HPTime(2n, .3);
+    const upper = new HPTime(4n, .5);
+    expect(time1.clamp(lower, upper)).toEqual(lower);
+    expect(time2.clamp(lower, upper)).toEqual(upper);
+    expect(time3.clamp(lower, upper)).toEqual(time3);
+  });
+
+  it('should convert to seconds', () => {
+    expect(new HPTime(1n, .2).seconds).toBeCloseTo(0.0000000012);
+    expect(new HPTime(1000000000n, .0).seconds).toBeCloseTo(1);
+  });
+
+  it('should convert to nanos', () => {
+    expect(new HPTime(1n, .2).nanos).toBeCloseTo(1.2);
+    expect(new HPTime(1000000000n, .0).nanos).toBeCloseTo(1e9);
+  });
+
+  it('should convert to timestamps', () => {
+    expect(new HPTime(1n, .2).toTPTime('round')).toBe(1n);
+    expect(new HPTime(1n, .5).toTPTime('round')).toBe(2n);
+    expect(new HPTime(1n, .2).toTPTime('floor')).toBe(1n);
+    expect(new HPTime(1n, .5).toTPTime('floor')).toBe(1n);
+    expect(new HPTime(1n, .2).toTPTime('ceil')).toBe(2n);
+    expect(new HPTime(1n, .5).toTPTime('ceil')).toBe(2n);
+  });
+});
