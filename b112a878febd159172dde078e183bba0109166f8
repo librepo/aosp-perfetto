@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b42ce1_9ee5cfac",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_transactions.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:58:05Z",
+      "side": 1,
+      "message": "As with previous CL, please follow formatting and codestyle guidelines.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 59
+      },
+      "revId": "b112a878febd159172dde078e183bba0109166f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc3112e2_9fd06615",
+        "filename": "protos/perfetto/trace/android/winscope.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:58:05Z",
+      "side": 1,
+      "message": "nit: layers_snapshot",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "b112a878febd159172dde078e183bba0109166f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0abfc1e8_84674962",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_transactions_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:58:05Z",
+      "side": 1,
+      "message": "Can this code not be shared? why do you need another copy of this?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 2
+      },
+      "revId": "b112a878febd159172dde078e183bba0109166f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d95b6f5d_e503bdec",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_transactions_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:58:05Z",
+      "side": 1,
+      "message": "Much of comments from previous CL also apply here.",
+      "range": {
+        "startLine": 142,
+        "startChar": 74,
+        "endLine": 163,
+        "endChar": 34
+      },
+      "revId": "b112a878febd159172dde078e183bba0109166f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ccfbc9_3660cd85",
+        "filename": "src/trace_processor/importers/proto/winscope_module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T13:58:05Z",
+      "side": 1,
+      "message": "Having seen these CLs not sure there\u0027s a huge value having separate classes for this stuff. How about just putting everything in the WinscopeModule class instead? Would make sharing code easier and given there\u0027s not a lot of it, would make it easier to follow as well.",
+      "range": {
+        "startLine": 37,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "b112a878febd159172dde078e183bba0109166f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
