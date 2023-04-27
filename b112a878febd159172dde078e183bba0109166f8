@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be8e9983_f2f354b6",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_transactions_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-04-27T14:09:11Z",
+      "side": 1,
+      "message": "Was actually planning to discuss this. I wanted to factor this out, but got the impression that each parser was defining its own ProtoToArgsParser and wanted to ask you why. Never mind then... will de-duplicate this thing as in my case both ArgsWriter are doing the same thing at the moment.\n\nAny reason why TP is not providing an implementation that does this?",
+      "parentUuid": "0abfc1e8_84674962",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 2
+      },
+      "revId": "b112a878febd159172dde078e183bba0109166f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d95b6f5d_e503bdec",
         "filename": "src/trace_processor/importers/proto/surfaceflinger_transactions_parser.cc",
         "patchSetId": 3
@@ -106,6 +130,30 @@
       "writtenOn": "2023-04-27T13:58:05Z",
       "side": 1,
       "message": "Having seen these CLs not sure there\u0027s a huge value having separate classes for this stuff. How about just putting everything in the WinscopeModule class instead? Would make sharing code easier and given there\u0027s not a lot of it, would make it easier to follow as well.",
+      "range": {
+        "startLine": 37,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "b112a878febd159172dde078e183bba0109166f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33e6d0c0_bc728511",
+        "filename": "src/trace_processor/importers/proto/winscope_module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-04-27T14:09:11Z",
+      "side": 1,
+      "message": "Once ArgsWriter is factored out, don\u0027t you think it makes sense to keep the two parsers? Personally I wouldn\u0027t merge them... also considering that I am going to add many more parsers to this module",
+      "parentUuid": "e0ccfbc9_3660cd85",
       "range": {
         "startLine": 37,
         "startChar": 21,
