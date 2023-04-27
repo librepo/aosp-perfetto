@@ -16,6 +16,29 @@
       "message": "Thanks!",
       "revId": "f20234478b379553b2876a02de144cd0229b97c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b13c8311_38f1fc78",
+        "filename": "include/perfetto/ext/cloud_trace_processor/environment.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-27T13:21:47Z",
+      "side": 1,
+      "message": "statusorstream of a statusor seems a bit confusing? how come all this?",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "revId": "f20234478b379553b2876a02de144cd0229b97c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
