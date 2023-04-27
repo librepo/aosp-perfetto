@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d0595c_7bb24ff8",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 2981,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T15:01:38Z",
+      "side": 1,
+      "message": "I would pull this comment out of this block and put it under STOP_TRACING because this will apply to any newly added trigger not just this one.",
+      "range": {
+        "startLine": 2980,
+        "startChar": 9,
+        "endLine": 2981,
+        "endChar": 22
+      },
+      "revId": "2318a29c75b007ff5dcae6c7eddd9f746dba3a2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4f43d7_91abf0be",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 2996,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T15:01:38Z",
+      "side": 1,
+      "message": "I\u0027d mention that, when using this flag, you should use STOP_TRACING as the trigger mode.",
+      "range": {
+        "startLine": 2988,
+        "startChar": 0,
+        "endLine": 2996,
+        "endChar": 54
+      },
+      "revId": "2318a29c75b007ff5dcae6c7eddd9f746dba3a2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f759ee41_12283472",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T15:01:38Z",
+      "side": 1,
+      "message": "We should probably do a pass on this file and update all instances to use GetTriggerMode",
+      "range": {
+        "startLine": 598,
+        "startChar": 6,
+        "endLine": 598,
+        "endChar": 59
+      },
+      "revId": "2318a29c75b007ff5dcae6c7eddd9f746dba3a2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
