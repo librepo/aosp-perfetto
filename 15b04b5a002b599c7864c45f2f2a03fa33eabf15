@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a401fc_4fb74094",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-27T14:06:12Z",
+      "side": 1,
+      "message": "Thanks! Need another LGTM because I am deleting the proto file which is no longer needed.",
+      "revId": "15b04b5a002b599c7864c45f2f2a03fa33eabf15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
