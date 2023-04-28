@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb7f11de_4834a175",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-28T16:44:33Z",
+      "side": 1,
+      "message": "Thanks a lot for this, basically LGTM.\n\nI\u0027d be nice to avoid an extra thread per snapshot, but that\u0027s completely internal to perfetto_cmd, we can remove it later, if we refactor enough.\n\nAs mentioned below, it would be nice to avoid going through command line parsing again, mainly because:\n\n* We avoid having to deal with global optind state.\n* This cl has to relax some command line arg checks and introduce internal only parameters \":mem\".\n* More efficient?\n\nI don\u0027t think it\u0027d be too difficult, but maybe you tried already?",
+      "revId": "40fb5df3aa637ecc70dadcf8d9a4d9cc4632d1e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "735cb157_5a06adda",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-28T16:44:33Z",
+      "side": 1,
+      "message": "If there are two threads executing this at the same time, we might have problems. In practice it\u0027s extremely unlikely, but...",
+      "range": {
+        "startLine": 345,
+        "startChar": 2,
+        "endLine": 345,
+        "endChar": 8
+      },
+      "revId": "40fb5df3aa637ecc70dadcf8d9a4d9cc4632d1e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1af1998_7bdfa52c",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-28T16:44:33Z",
+      "side": 1,
+      "message": "Should we document this in the `--out` help?",
+      "range": {
+        "startLine": 1468,
+        "startChar": 13,
+        "endLine": 1468,
+        "endChar": 70
+      },
+      "revId": "40fb5df3aa637ecc70dadcf8d9a4d9cc4632d1e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1088cc9_39f7112d",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-28T16:44:33Z",
+      "side": 1,
+      "message": "Instead of calling `ParseCmdlineAndMaybeDaemonize`, can we instead write another method that doesn\u0027t serialize everything to the cmdline?",
+      "range": {
+        "startLine": 1496,
+        "startChar": 27,
+        "endLine": 1496,
+        "endChar": 56
+      },
+      "revId": "40fb5df3aa637ecc70dadcf8d9a4d9cc4632d1e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
