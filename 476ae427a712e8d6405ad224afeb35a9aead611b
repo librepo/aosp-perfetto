@@ -67,6 +67,24 @@
       "message": "Unsure if this is the correct approach, please advise.",
       "revId": "476ae427a712e8d6405ad224afeb35a9aead611b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72c3c269_ca20be7e",
+        "filename": "src/traced/service/builtin_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2023-04-28T14:25:34Z",
+      "side": 1,
+      "message": "Switched from `*.gen.h` to `*.pbzero.h` to mimic other code, which makes this actually work now...",
+      "parentUuid": "97f94bf6_79aeec7b",
+      "revId": "476ae427a712e8d6405ad224afeb35a9aead611b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
