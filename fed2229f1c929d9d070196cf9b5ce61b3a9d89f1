@@ -64,6 +64,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "725b1507_716fc1b5",
+        "filename": "src/cloud_trace_processor/trace_processor_wrapper.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-28T17:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41effd0c_4e7f7b8d",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "fed2229f1c929d9d070196cf9b5ce61b3a9d89f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1665df38_1fe83701",
+        "filename": "src/cloud_trace_processor/trace_processor_wrapper.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-28T17:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "080190dd_4c1b71d4",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 67
+      },
+      "revId": "fed2229f1c929d9d070196cf9b5ce61b3a9d89f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c86e3580_fe35e36d",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-04-28T17:08:53Z",
       "side": 1,
       "message": "I guess I\u0027d be nice to test loading the trace in multiple chunks?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 68
+      },
+      "revId": "fed2229f1c929d9d070196cf9b5ce61b3a9d89f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a70cf4_6fd47efc",
+        "filename": "src/cloud_trace_processor/trace_processor_wrapper_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-28T17:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c86e3580_fe35e36d",
       "range": {
         "startLine": 80,
         "startChar": 0,
