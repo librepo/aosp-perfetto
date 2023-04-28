@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dc9bd4e_e6a3e3b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-04-28T10:14:17Z",
+      "side": 1,
+      "message": "ptal, It might need DrNo I don\u0027t know",
+      "revId": "4c525fd99c42e5a92f550ae3df6481ec76c69ae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
