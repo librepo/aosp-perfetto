@@ -38,6 +38,7 @@ export function measure(fn: () => void): number {
 // samples.
 export class RunningStatistics {
   private _count = 0;
+  private _total = 0;
   private _mean = 0;
   private _lastValue = 0;
   private _ptr = 0;
@@ -59,6 +60,7 @@ export class RunningStatistics {
 
     this._mean = (this._mean * this._count + value) / (this._count + 1);
     this._count++;
+    this._total += value;
   }
 
   get mean() {
@@ -78,6 +80,13 @@ export class RunningStatistics {
   }
   get last() {
     return this._lastValue;
+  }
+  reset() {
+    this._total = 0;
+    this._count = 0;
+  }
+  get total() {
+    return this._total;
   }
 }
 
