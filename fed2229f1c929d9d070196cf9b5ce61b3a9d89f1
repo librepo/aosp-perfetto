@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "080190dd_4c1b71d4",
+        "filename": "src/cloud_trace_processor/trace_processor_wrapper.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-28T17:11:39Z",
+      "side": 1,
+      "message": "Maybe if we release the unique_ptr, we can only have a shared_ptr",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 67
+      },
+      "revId": "fed2229f1c929d9d070196cf9b5ce61b3a9d89f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c86e3580_fe35e36d",
         "filename": "src/cloud_trace_processor/trace_processor_wrapper_unittest.cc",
         "patchSetId": 4
