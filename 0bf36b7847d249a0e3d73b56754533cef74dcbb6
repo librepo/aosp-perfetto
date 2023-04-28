@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2802de1_4a6a3f6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-28T14:48:28Z",
+      "side": 1,
+      "message": "In the spirit of landing changes and iterating quickly, my preference would be to not block this patch on a redesign. Instead, I would suggest landing this as is, and then iterating on how we want scroll jank tracks (and later the details panel) defined. I think it will also become clearer what the best design will be as we get things landed - for example, we may want to completely change how janks/EventLatency slices are calculated/displayed. \n\nI definitely support the idea of minimizing boilerplate + increased code reuse, and I think this sort of refactor can be done in tandem with the other features that need to be added (i.e. expanding the EventLatency details, adding more data to the scroll details panel). WDYT?\n\nThanks!",
+      "parentUuid": "a20c7ea1_affda56e",
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d0a5fac_e55242ed",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 5
