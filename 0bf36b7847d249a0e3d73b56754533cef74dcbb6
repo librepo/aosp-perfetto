@@ -158,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d15001_d9bcd437",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-28T14:26:25Z",
+      "side": 1,
+      "message": "Sounds good, I\u0027ve created b/279875880 to track the design doc. Will leave this patch as is so it won\u0027t be blocked on plugin-related issues, and can work on the UI and plugin changes in tandem.",
+      "parentUuid": "44c8e5e7_32635a20",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 27
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41333521_9db663ef",

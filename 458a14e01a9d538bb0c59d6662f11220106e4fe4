@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa85238_c3caf356",
+        "filename": "src/trace_processor/stdlib/chrome/top_level_scrolls.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-28T14:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a0732eb_915afeb1",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 49
+      },
+      "revId": "458a14e01a9d538bb0c59d6662f11220106e4fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94d329bf_51ab7c7f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-27T07:46:57Z",
       "side": 1,
       "message": "Do we really need a separate id here?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "458a14e01a9d538bb0c59d6662f11220106e4fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47720235_933a5b14",
+        "filename": "src/trace_processor/stdlib/chrome/top_level_scrolls.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-28T14:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94d329bf_51ab7c7f",
       "range": {
         "startLine": 32,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56bdfe3f_347e827a",
+        "filename": "src/trace_processor/stdlib/chrome/top_level_scrolls.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-28T14:26:25Z",
+      "side": 1,
+      "message": "Ack - I fully intend to flesh out the details panel for the top-level scrolls, so this could be added in that. Added as a comment on b/279581102",
+      "parentUuid": "63eef67b_5b864f6e",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 47
+      },
+      "revId": "458a14e01a9d538bb0c59d6662f11220106e4fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32cc0186_553797dc",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-04-27T07:46:57Z",
       "side": 1,
       "message": "Hm, I wonder if we need to be a bit more precise here and check for GestureScrollBegin / GestureScrollEnd explicitly?\n\nOne thing that would be good to handle is the cases when we see begin, but not end (in that case we probably would want to set the duration to -1).\n\nAlso, could we add a test here?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 84
+      },
+      "revId": "458a14e01a9d538bb0c59d6662f11220106e4fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bb3081d_073bd8e7",
+        "filename": "src/trace_processor/stdlib/chrome/top_level_scrolls.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-04-28T14:26:25Z",
+      "side": 1,
+      "message": "I\u0027d say you\u0027d want to be able to separate \u0027good\u0027 scrolls from \u0027bad\u0027 ones in analysis, not just by identifying janks, but also seeing which scrolls started, which ones ended, etc., and to show that on the panel when the slice is selected. Additionally, the last GestureScrollEnd might not be in the trace depending on when we stop recording.\n\nI\u0027ve updated this to include such fields, rather than filtering data by them immediately, so that we can opt to use them or filter them later down the line as needed.\n\nImplemented a test accordingly. I\u0027ve implemented using the new stdlib diff-processor testing framework.",
+      "parentUuid": "32cc0186_553797dc",
       "range": {
         "startLine": 37,
         "startChar": 0,
