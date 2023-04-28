@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32e6ca1_8e2a59d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-28T13:26:01Z",
+      "side": 1,
+      "message": "LGTM with few final comments.\n\nhjd@ if you have a minute can I aks you to do a pass on `zlib_compressor.cc`. I remember you got bitten in the past by weird subtleties.",
+      "revId": "963b1a0ecf885498f54aaca24339bb862c610f94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7889352_70cb01b3",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 10
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-28T13:26:01Z",
+      "side": 1,
+      "message": "out of curiosity why did you change this?\nenable_perfetto_platform_services is defined as `perfetto_build_standalone || perfetto_build_with_android` so this doesn\u0027t change anything (but imho was more logical before)",
+      "range": {
+        "startLine": 303,
+        "startChar": 6,
+        "endLine": 303,
+        "endChar": 62
+      },
+      "revId": "963b1a0ecf885498f54aaca24339bb862c610f94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f4cdb4_b209f428",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-28T13:26:01Z",
+      "side": 1,
+      "message": "nit: \\n to separate from previous field.",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 2
+      },
+      "revId": "963b1a0ecf885498f54aaca24339bb862c610f94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3740450_2deb967d",
+        "filename": "src/tracing/core/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-28T13:26:01Z",
+      "side": 1,
+      "message": "shouldn\u0027t only zlib_compressor depend on zlib? why the zlib dep is also here? (not a big deal, just curiou)\n\nat this point is more concise to do:\n\n```\nif (enable_perfetto_zlib) {\n  sources +\u003d [\n      \"zlib_compressor.cc\",\n      \"zlib_compressor.h\",\n   ]\n   deps +\u003d [\"../../../gn:zlib\"]\n}\n\n```\n\nrather than the extra source_set",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 25
+      },
+      "revId": "963b1a0ecf885498f54aaca24339bb862c610f94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
