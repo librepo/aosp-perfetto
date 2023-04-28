@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e787172_cff8d8b1",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 10
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-28T15:46:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7889352_70cb01b3",
+      "range": {
+        "startLine": 303,
+        "startChar": 6,
+        "endLine": 303,
+        "endChar": 62
+      },
+      "revId": "963b1a0ecf885498f54aaca24339bb862c610f94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6f4cdb4_b209f428",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "084d1c8b_6f76266a",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-28T15:46:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6f4cdb4_b209f428",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 2
+      },
+      "revId": "963b1a0ecf885498f54aaca24339bb862c610f94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3740450_2deb967d",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-04-28T13:26:01Z",
       "side": 1,
       "message": "shouldn\u0027t only zlib_compressor depend on zlib? why the zlib dep is also here? (not a big deal, just curiou)\n\nat this point is more concise to do:\n\n```\nif (enable_perfetto_zlib) {\n  sources +\u003d [\n      \"zlib_compressor.cc\",\n      \"zlib_compressor.h\",\n   ]\n   deps +\u003d [\"../../../gn:zlib\"]\n}\n\n```\n\nrather than the extra source_set",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 25
+      },
+      "revId": "963b1a0ecf885498f54aaca24339bb862c610f94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab170f9d_561973da",
+        "filename": "src/tracing/core/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-28T15:46:01Z",
+      "side": 1,
+      "message": "\u003e shouldn\u0027t only zlib_compressor depend on zlib? why the zlib dep is also here? (not a big deal, just curiou)\n\nThe unit tests depend on it for decompression.\n\n\u003e rather than the extra source_set\n\nI made a separate source_set so that only traced depends on it, nothing else.",
+      "parentUuid": "c3740450_2deb967d",
       "range": {
         "startLine": 121,
         "startChar": 0,
