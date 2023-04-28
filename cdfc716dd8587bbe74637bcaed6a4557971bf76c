@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb176aac_19335035",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-28T11:45:25Z",
+      "side": 1,
+      "message": "Nice work! This looks great 😊 Just a couple of nits.",
+      "revId": "cdfc716dd8587bbe74637bcaed6a4557971bf76c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c2454cf_4ab2e321",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-28T11:45:25Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 498,
+        "startChar": 0,
+        "endLine": 498,
+        "endChar": 4
+      },
+      "revId": "cdfc716dd8587bbe74637bcaed6a4557971bf76c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa7090d3_64911e14",
+        "filename": "src/traced/probes/ps/process_stats_data_source_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-28T11:45:25Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 572,
+        "startChar": 0,
+        "endLine": 572,
+        "endChar": 2
+      },
+      "revId": "cdfc716dd8587bbe74637bcaed6a4557971bf76c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
