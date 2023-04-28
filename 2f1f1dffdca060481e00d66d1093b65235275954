@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d916ecb_0d98b8bd",
+        "filename": "src/trace_processor/db/numeric_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-28T13:09:54Z",
+      "side": 1,
+      "message": "Even though this is templated, this can live in cc files because it is only used there.",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 106,
+        "endChar": 3
+      },
+      "revId": "2f1f1dffdca060481e00d66d1093b65235275954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73b18cb6_76206c97",
+        "filename": "src/trace_processor/db/storage_variants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-28T13:09:54Z",
+      "side": 1,
+      "message": "Do you really need this?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "2f1f1dffdca060481e00d66d1093b65235275954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97992437_13a84b77",
+        "filename": "src/trace_processor/db/storage_variants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-28T13:09:54Z",
+      "side": 1,
+      "message": "Don\u0027t think it\u0027s worth having a function for this when the caller can just pass col_type",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "2f1f1dffdca060481e00d66d1093b65235275954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
