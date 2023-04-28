@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "016f79c5_c40e9a89",
+        "filename": "src/trace_processor/db/storage_overlay.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-28T13:05:31Z",
+      "side": 1,
+      "message": "nit: spacing before and after. Also Filter should not return base::Status.",
+      "range": {
+        "startLine": 21,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 1
+      },
+      "revId": "a3dce6d11ab661a26159c98892f34fad7a14cb03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
