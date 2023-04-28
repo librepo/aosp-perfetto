@@ -16,6 +16,29 @@
       "message": "Thanks for addressing this, Gwen!",
       "revId": "5f3b763aa852a22094ffb4abd9cdc3d094542d0b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dea5564_c563a771",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-28T07:45:49Z",
+      "side": 1,
+      "message": "Perfetto code is now in C++ 17 so you might think of using std::variant. It might simplify your code a bit.",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 4
+      },
+      "revId": "5f3b763aa852a22094ffb4abd9cdc3d094542d0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
