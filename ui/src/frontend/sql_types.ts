@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {ColumnType} from 'src/common/query_result';
-import {fromNs, toNs} from '../common/time';
+import {TPTime} from '../common/time';
+
 import {globals} from './globals';
 
 // Type-safe aliases for various flavours of ints Trace Processor exposes
@@ -26,7 +26,7 @@ import {globals} from './globals';
 
 // Timestamp (in nanoseconds) in the same time domain as Trace Processor is
 // exposing.
-export type TPTimestamp = bigint&{
+export type TPTimestamp = TPTime&{
   __type: 'TPTimestamp'
 }
 
@@ -36,27 +36,9 @@ export function timestampFromNanos(nanos: bigint) {
   return nanos as TPTimestamp;
 }
 
-// Create a timestamp from an arbitrary SQL value.
-// Throws if the value cannot be reasonably converted to a timestamp.
-// Assumes the input will be in units of nanoseconds.
-export function timestampFromSqlNanos(nanos: ColumnType): TPTimestamp {
-  if (typeof nanos === 'bigint') {
-    return nanos as TPTimestamp;
-  } else if (typeof nanos === 'number') {
-    // Note - this will throw if the number is something which cannot be
-    // represented by an integer - i.e. decimals, infinity, or NaN.
-    return BigInt(nanos) as TPTimestamp;
-  } else {
-    throw Error('Refusing to create TPTimestamp from unrelated type');
-  }
-}
-
 // TODO: unify this with common/time.ts.
-// TODO(stevegolton): Return a bigint, or a new TPDuration object rather than
-// convert to number which could lose precision.
-export function toTraceTime(ts: TPTimestamp): number {
-  const traceStartNs = toNs(globals.state.traceTime.startSec);
-  return fromNs(Number(ts - BigInt(traceStartNs)));
+export function toTraceTime(ts: TPTimestamp): TPTime {
+  return ts - globals.state.traceTime.start;
 }
 
 // Unique id for a process, id into |process| table.
