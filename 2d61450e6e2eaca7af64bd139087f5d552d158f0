@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1fa7bc6_79e38ac4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-04-28T17:46:43Z",
+      "side": 1,
+      "message": "Need a reLGTM as I needed to make CI happy 😞",
+      "revId": "2d61450e6e2eaca7af64bd139087f5d552d158f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
