@@ -16,6 +16,24 @@
       "message": "aosp/2571710 should have fixed it.",
       "revId": "dc91c908afc5360ff34e2d71d04c389fae111045",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e69854a_63d0e2e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-04-28T16:01:53Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "1f0f6d29_dabe7e10",
+      "revId": "dc91c908afc5360ff34e2d71d04c389fae111045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
