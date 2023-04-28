@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76bc64a1_4ebe1031",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-28T13:06:29Z",
+      "side": 1,
+      "message": "THanks a lot. Great CL, just few comments",
+      "revId": "cdfc716dd8587bbe74637bcaed6a4557971bf76c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c2454cf_4ab2e321",
@@ -35,6 +52,75 @@
         "startLine": 498,
         "startChar": 0,
         "endLine": 498,
+        "endChar": 4
+      },
+      "revId": "cdfc716dd8587bbe74637bcaed6a4557971bf76c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5eeae2_66c2b72c",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-28T13:06:29Z",
+      "side": 1,
+      "message": "There seems to be a typo here, at least on Android kernels the key is called \"Pss\" not PSS all caps.\n\n```\npanther:/ $ cat /proc/self/smaps_rollup                                        \n5ef43e4000-7ff6936000 ---p 00000000 00:00 0                              [rollup]\nRss:                4376 kB\nPss:                1024 kB\nPss_Anon:            704 kB\nPss_File:            319 kB\nPss_Shmem:             0 kB\nShared_Clean:       3172 kB\nShared_Dirty:        256 kB\nPrivate_Clean:       244 kB\nPrivate_Dirty:       704 kB\nReferenced:         3592 kB\nAnonymous:           704 kB\nLazyFree:              0 kB\n```\n\nSame on my Linux desktop:\n```\n$ cat /proc/self/smaps_rollup \n55996b410000-7ffd09ceb000 ---p 00000000 00:00 0                          [rollup]\nRss:                1760 kB\nPss:                 135 kB\nPss_Dirty:           112 kB\nPss_Anon:            112 kB\nPss_File:             23 kB\nPss_Shmem:             0 kB\nShared_Clean:       1648 kB\nShared_Dirty:          0 kB\nPrivate_Clean:         0 kB\nPrivate_Dirty:       112 kB\nReferenced:         1760 kB\nAnonymous:           112 kB\n```",
+      "range": {
+        "startLine": 623,
+        "startChar": 37,
+        "endLine": 623,
+        "endChar": 40
+      },
+      "revId": "cdfc716dd8587bbe74637bcaed6a4557971bf76c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5fa8806_4ca06e81",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-28T13:06:29Z",
+      "side": 1,
+      "message": "Ditto, Pss not PSS",
+      "range": {
+        "startLine": 629,
+        "startChar": 37,
+        "endLine": 629,
+        "endChar": 40
+      },
+      "revId": "cdfc716dd8587bbe74637bcaed6a4557971bf76c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f393358_7f60ce81",
+        "filename": "src/traced/probes/ps/process_stats_data_source_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-28T13:06:29Z",
+      "side": 1,
+      "message": "nit: stray spaces here and there (there should be an editor setting to purge trailing whitespace on save",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 383,
         "endChar": 4
       },
       "revId": "cdfc716dd8587bbe74637bcaed6a4557971bf76c",
