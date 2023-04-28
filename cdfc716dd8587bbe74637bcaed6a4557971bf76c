@@ -60,6 +60,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1dea2ddd_c5afac1c",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-04-28T13:08:35Z",
+      "side": 1,
+      "message": "can you add a comment saying:\n\n// The entries below come from smaps_rollup, WriteAllProcessStats merges everything into the same buffer for convenience.",
+      "range": {
+        "startLine": 617,
+        "startChar": 7,
+        "endLine": 617,
+        "endChar": 9
+      },
+      "revId": "cdfc716dd8587bbe74637bcaed6a4557971bf76c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de5eeae2_66c2b72c",
         "filename": "src/traced/probes/ps/process_stats_data_source.cc",
         "patchSetId": 9
