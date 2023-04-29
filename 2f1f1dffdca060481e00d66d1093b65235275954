@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "698be8d1_aaa0478a",
+        "filename": "src/trace_processor/db/numeric_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-29T07:24:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d916ecb_0d98b8bd",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 106,
+        "endChar": 3
+      },
+      "revId": "2f1f1dffdca060481e00d66d1093b65235275954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73b18cb6_76206c97",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "815a1104_b1c7b51b",
+        "filename": "src/trace_processor/db/storage_variants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-29T07:24:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "73b18cb6_76206c97",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "2f1f1dffdca060481e00d66d1093b65235275954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97992437_13a84b77",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-04-28T13:09:54Z",
       "side": 1,
       "message": "Don\u0027t think it\u0027s worth having a function for this when the caller can just pass col_type",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "2f1f1dffdca060481e00d66d1093b65235275954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74960e16_9622e1ff",
+        "filename": "src/trace_processor/db/storage_variants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-04-29T07:24:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97992437_13a84b77",
       "range": {
         "startLine": 79,
         "startChar": 0,
