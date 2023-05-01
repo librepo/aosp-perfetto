@@ -16,6 +16,23 @@
       "message": "Thanks for the feedbacks! updated",
       "revId": "a871704a710f339e3c14f32b191ddb0213a73e69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c090d295_bebb091f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-01T12:57:25Z",
+      "side": 1,
+      "message": "LGTM but will let Primiano also +2",
+      "revId": "a871704a710f339e3c14f32b191ddb0213a73e69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
