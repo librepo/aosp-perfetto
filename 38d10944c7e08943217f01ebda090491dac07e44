@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf53d10_8e3e9aea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-02T14:43:34Z",
+      "side": 1,
+      "message": "Got about half way through, in general looks great :) Just a couple of small things so far.",
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c16bba85_5a37077d",
+        "filename": "ui/src/base/bigint_math.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-02T14:43:34Z",
+      "side": 1,
+      "message": "`count +\u003d (n \u0026 1n \u003d\u003d\u003d 0) ? 0 : 1;`\nor\n```\nif (n \u0026 1n \u003d\u003d\u003d 0) {\n  count++;\n}\n```\n\nWould avoid the `Number()` conversion but up to you.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 30
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c0c2ed5_50f8b038",
+        "filename": "ui/src/common/high_precision_time.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-02T14:43:34Z",
+      "side": 1,
+      "message": "leftover?",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 9
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9e9f7e0_7c2518cd",
+        "filename": "ui/src/common/high_precision_time.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-02T14:43:34Z",
+      "side": 1,
+      "message": "If it is immutable can we return upper/lower directly?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 27
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eba03fb_b586649c",
+        "filename": "ui/src/common/high_precision_time.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-02T14:43:34Z",
+      "side": 1,
+      "message": "nit: Could we put the start and end in the error message.",
+      "range": {
+        "startLine": 199,
+        "startChar": 45,
+        "endLine": 199,
+        "endChar": 67
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1c77f1_c0d420ec",
+        "filename": "ui/src/common/high_precision_time_unittest.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-02T14:43:34Z",
+      "side": 1,
+      "message": "nit: 2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48b375e9_0ee81685",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-02T14:43:34Z",
+      "side": 1,
+      "message": "TPDuration?",
+      "range": {
+        "startLine": 176,
+        "startChar": 18,
+        "endLine": 176,
+        "endChar": 24
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7afcbb4_27091772",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-02T14:43:34Z",
+      "side": 1,
+      "message": "was this minus on purpose?",
+      "range": {
+        "startLine": 92,
+        "startChar": 28,
+        "endLine": 92,
+        "endChar": 29
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "477e284b_75f3a110",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-02T14:43:34Z",
+      "side": 1,
+      "message": "Just checking this was on purpose? It\u0027s fine if so (since this is temporary) since it doesn\u0027t make a huge amount of difference.",
+      "range": {
+        "startLine": 479,
+        "startChar": 18,
+        "endLine": 479,
+        "endChar": 31
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b559a4de_d0eca083",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-02T14:43:34Z",
+      "side": 1,
+      "message": "nit: 100n",
+      "range": {
+        "startLine": 630,
+        "startChar": 21,
+        "endLine": 630,
+        "endChar": 24
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83db8e5f_b1a1698d",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-02T14:43:34Z",
+      "side": 1,
+      "message": "or could just inline it here at this point.",
+      "range": {
+        "startLine": 631,
+        "startChar": 57,
+        "endLine": 631,
+        "endChar": 73
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9d714d0_dc1e7855",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-02T14:43:34Z",
+      "side": 1,
+      "message": "left over?",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 54
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69f847d2_f795025a",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-02T14:43:34Z",
+      "side": 1,
+      "message": "left over?",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 57
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
