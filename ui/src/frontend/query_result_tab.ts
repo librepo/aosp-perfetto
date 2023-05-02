@@ -32,8 +32,6 @@ import {
 } from './bottom_tab';
 import {globals} from './globals';
 import {QueryTable} from './query_table';
-import {Button} from './widgets/button';
-import {Popup, PopupPosition} from './widgets/popup';
 
 
 export function runQueryInNewTab(query: string, title: string, tag?: string) {
@@ -107,18 +105,11 @@ export class QueryResultTab extends BottomTab<QueryResultTabConfig> {
       resp: this.queryResponse,
       onClose: () => closeTab(this.uuid),
       contextButtons: [
-        this.sqlViewName === undefined ?
-            null :
-            m(Popup,
-              {
-                trigger: m(Button, {label: 'Show debug track', minimal: true}),
-                position: PopupPosition.Top,
-              },
-              m(AddDebugTrackMenu, {
-                sqlViewName: this.sqlViewName,
-                columns: assertExists(this.queryResponse).columns,
-                engine: this.engine,
-              })),
+        this.sqlViewName === undefined ? null : m(AddDebugTrackMenu, {
+          sqlViewName: this.sqlViewName,
+          columns: assertExists(this.queryResponse).columns,
+          engine: this.engine,
+        }),
       ],
     });
   }

@@ -22,6 +22,8 @@ interface FormAttrs {
   [htmlAttrs: string]: any;
 }
 
+// A simple wrapper around a <form> element. Designed to be used with FormLabel
+// and FormButtonBar widgets for consistient form styling.
 export class Form implements m.ClassComponent<FormAttrs> {
   view({attrs, children}: m.CVnode<FormAttrs>) {
     const {className, ...htmlAttrs} = attrs;
@@ -42,6 +44,8 @@ export class Form implements m.ClassComponent<FormAttrs> {
   }
 }
 
+// Simple wrapper for a button bar specifying consistient styling for a bottom
+// button bar in a form, e.g. for containing "submit" and "cancel" buttons.
 export class FormButtonBar implements m.ClassComponent<{}> {
   view({children}: m.CVnode<{}>) {
     return m('.pf-form-button-bar', children);
@@ -49,11 +53,19 @@ export class FormButtonBar implements m.ClassComponent<{}> {
 }
 
 interface FormLabelAttrs {
-  for: string;
-  // Remaining attributes forwarded to the underlying HTML <button>.
+  // All attributes are forwarded to the underlying HTML <label> element.
   [htmlAttrs: string]: any;
 }
 
+// A simple wrapper around a <label> element. Designed to be used within Form
+// widgets in combination with input controls to provide consistient label
+// styling.
+//
+// Like normal labels, FormLabels provide a name for an input while also
+// improving their hit area which improves a11y.
+//
+// Labels are bound to inputs by placing the input inside the FormLabel widget,
+// or by referencing the input's "id" tag with a "for" tag.
 export class FormLabel implements m.ClassComponent<FormLabelAttrs> {
   view({attrs, children}: m.CVnode<FormLabelAttrs>) {
     return m('label.pf-form-label', attrs, children);
