@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4bf3ede_d2876fcd",
+        "filename": "ui/src/base/bigint_math.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-02T17:05:26Z",
+      "side": 1,
+      "message": "Good idea",
+      "parentUuid": "c16bba85_5a37077d",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 30
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c0c2ed5_50f8b038",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-05-02T14:43:34Z",
       "side": 1,
       "message": "leftover?",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 9
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f919b3_a31be776",
+        "filename": "ui/src/common/high_precision_time.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-02T17:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c0c2ed5_50f8b038",
       "range": {
         "startLine": 130,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb2d7819_e28e9747",
+        "filename": "ui/src/common/high_precision_time.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-02T17:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9e9f7e0_7c2518cd",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 27
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0eba03fb_b586649c",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-05-02T14:43:34Z",
       "side": 1,
       "message": "nit: Could we put the start and end in the error message.",
+      "range": {
+        "startLine": 199,
+        "startChar": 45,
+        "endLine": 199,
+        "endChar": 67
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c37879b6_dc48dc14",
+        "filename": "ui/src/common/high_precision_time.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-02T17:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eba03fb_b586649c",
       "range": {
         "startLine": 199,
         "startChar": 45,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f2c1afa_b69f6310",
+        "filename": "ui/src/common/high_precision_time_unittest.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-02T17:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b1c77f1_c0d420ec",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48b375e9_0ee81685",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-05-02T14:43:34Z",
       "side": 1,
       "message": "TPDuration?",
+      "range": {
+        "startLine": 176,
+        "startChar": 18,
+        "endLine": 176,
+        "endChar": 24
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a09c170_8c59125b",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-02T17:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48b375e9_0ee81685",
       "range": {
         "startLine": 176,
         "startChar": 18,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba6d887_685eae5a",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-02T17:05:26Z",
+      "side": 1,
+      "message": "It was not, well spotted!",
+      "parentUuid": "d7afcbb4_27091772",
+      "range": {
+        "startLine": 92,
+        "startChar": 28,
+        "endLine": 92,
+        "endChar": 29
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "477e284b_75f3a110",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-05-02T14:43:34Z",
       "side": 1,
       "message": "Just checking this was on purpose? It\u0027s fine if so (since this is temporary) since it doesn\u0027t make a huge amount of difference.",
+      "range": {
+        "startLine": 479,
+        "startChar": 18,
+        "endLine": 479,
+        "endChar": 31
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06c172e_abe01cdd",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-02T17:05:26Z",
+      "side": 1,
+      "message": "Not on purpose, I think it was a copy-paste from the other place we guess at the resolution.\n\nSpeaking of which, that\u0027s meant to be 1 million nanoseconds, not sure where 1024*1024 came from! I\u0027ll also change it in globals.",
+      "parentUuid": "477e284b_75f3a110",
       "range": {
         "startLine": 479,
         "startChar": 18,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "237e4d9f_7950c5ce",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-02T17:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b559a4de_d0eca083",
+      "range": {
+        "startLine": 630,
+        "startChar": 21,
+        "endLine": 630,
+        "endChar": 24
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83db8e5f_b1a1698d",
@@ -238,6 +454,30 @@
       "writtenOn": "2023-05-02T14:43:34Z",
       "side": 1,
       "message": "or could just inline it here at this point.",
+      "range": {
+        "startLine": 631,
+        "startChar": 57,
+        "endLine": 631,
+        "endChar": 73
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6e32aad_716b9b69",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-02T17:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83db8e5f_b1a1698d",
       "range": {
         "startLine": 631,
         "startChar": 57,
@@ -271,6 +511,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b152816_f63b5763",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-02T17:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9d714d0_dc1e7855",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 54
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69f847d2_f795025a",
@@ -284,6 +548,30 @@
       "writtenOn": "2023-05-02T14:43:34Z",
       "side": 1,
       "message": "left over?",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 57
+      },
+      "revId": "38d10944c7e08943217f01ebda090491dac07e44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acdd1721_fff608da",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-02T17:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69f847d2_f795025a",
       "range": {
         "startLine": 134,
         "startChar": 0,
