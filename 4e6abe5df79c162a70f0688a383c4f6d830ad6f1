@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e87c04f7_5014bdd4",
+        "filename": "src/cloud_trace_processor/trace_processor_wrapper.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-02T13:44:21Z",
+      "side": 1,
+      "message": "Nit (only if you need to touch this):\n\n`base::ThreadPool* thread_pool_ const;`",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 43
+      },
+      "revId": "4e6abe5df79c162a70f0688a383c4f6d830ad6f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
