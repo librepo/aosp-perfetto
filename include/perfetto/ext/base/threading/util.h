@@ -139,6 +139,9 @@ Stream<T> RunOnThreadPool(ThreadPool* pool,
       pool_->PostTask([channel = channel_, fn = fn_]() {
         auto opt_value = (*fn)();
         if (!opt_value) {
+          // Clear out the function to ensure that any captured state is freed
+          // before we inform the caller.
+          fn.reset();
           channel->Close();
           return;
         }
