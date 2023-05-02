@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca2a3ab9_cb6ef274",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-05-02T22:19:08Z",
+      "side": 1,
+      "message": "We might eventually want to also represent when we\u0027re \"in\" a scroll, but the finger isn\u0027t moving on the plugin (screenshot 4SgBG6FcpguDfvW for example)",
+      "revId": "18783c7cb1a37370ccf12255078d6587c06799a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e57e5fe_f0062e1e",
