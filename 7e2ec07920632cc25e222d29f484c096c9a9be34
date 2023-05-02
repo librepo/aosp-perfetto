@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98dbc87e_ac362967",
+        "filename": "src/cloud_trace_processor/worker_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-02T13:44:36Z",
+      "side": 1,
+      "message": "Any reason for not returning an error instead?",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 40
+      },
+      "revId": "7e2ec07920632cc25e222d29f484c096c9a9be34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c69fef_490c8ff7",
+        "filename": "src/cloud_trace_processor/worker_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-02T13:44:36Z",
+      "side": 1,
+      "message": "```\nCtpEnvironment* const environment_;\nbase::ThreadPool* const thread_pool_;\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "7e2ec07920632cc25e222d29f484c096c9a9be34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
