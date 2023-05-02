@@ -135,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e39535_80c46f5a",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-02T19:38:56Z",
+      "side": 1,
+      "message": "just go for mem.smaps.rss, mem.smaps.pss etc",
+      "parentUuid": "0d561317_3d13b59d",
+      "range": {
+        "startLine": 157,
+        "startChar": 38,
+        "endLine": 157,
+        "endChar": 41
+      },
+      "revId": "a871704a710f339e3c14f32b191ddb0213a73e69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b78244c9_e32e0d2b",
