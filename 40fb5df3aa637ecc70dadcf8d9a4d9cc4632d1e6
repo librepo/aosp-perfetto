@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8555388c_7754adcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-02T20:55:31Z",
+      "side": 1,
+      "message": "imho going through the cmdline is more robust because we don\u0027t have to maintain duplicate code paths.\nThe alternative would be skipping the cmdline parsing and invoking a method that expects that the right member_ variables_ have been properly set.\n\nThe risk is that the day we add / change ember variables for the cmdline, we\u0027ll forget to keep in sync for the other method and it will break.\n\nI\u0027d prefer to keep it as is, even at the cost of re-serializing the trace config for now.",
+      "parentUuid": "cb7f11de_4834a175",
+      "revId": "40fb5df3aa637ecc70dadcf8d9a4d9cc4632d1e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "735cb157_5a06adda",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 5
@@ -31,6 +49,30 @@
       "writtenOn": "2023-04-28T16:44:33Z",
       "side": 1,
       "message": "If there are two threads executing this at the same time, we might have problems. In practice it\u0027s extremely unlikely, but...",
+      "range": {
+        "startLine": 345,
+        "startChar": 2,
+        "endLine": 345,
+        "endChar": 8
+      },
+      "revId": "40fb5df3aa637ecc70dadcf8d9a4d9cc4632d1e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c3dde6_99d3cc89",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-02T20:55:31Z",
+      "side": 1,
+      "message": "In practice won\u0027t ever happen.\nThere are only two threads in total here.\nThe main thread that by design parses the cmdline before verybody else.\nEverything else happens on one task runner. there are never more than 1 main thread + 1 extra thread.",
+      "parentUuid": "735cb157_5a06adda",
       "range": {
         "startLine": 345,
         "startChar": 2,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3bc8a4_a9d9edd0",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-02T20:55:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1af1998_7bdfa52c",
+      "range": {
+        "startLine": 1468,
+        "startChar": 13,
+        "endLine": 1468,
+        "endChar": 70
+      },
+      "revId": "40fb5df3aa637ecc70dadcf8d9a4d9cc4632d1e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1088cc9_39f7112d",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-04-28T16:44:33Z",
       "side": 1,
       "message": "Instead of calling `ParseCmdlineAndMaybeDaemonize`, can we instead write another method that doesn\u0027t serialize everything to the cmdline?",
+      "range": {
+        "startLine": 1496,
+        "startChar": 27,
+        "endLine": 1496,
+        "endChar": 56
+      },
+      "revId": "40fb5df3aa637ecc70dadcf8d9a4d9cc4632d1e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68cbc357_506cea24",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-02T20:55:31Z",
+      "side": 1,
+      "message": "I gave it a try but I ended up in a can of worms where I slowly started refactoring everything. Given the state of U I\u0027d like to make this change very minimal for now (rationale: if it has a bug we don\u0027t use it in U but at least we don\u0027t break the rest). I filed b/280488298 to keep track of the refactoring i\u0027ll do after U\n\nFor now I\u0027d like to keep this a minimal change.",
+      "parentUuid": "b1088cc9_39f7112d",
       "range": {
         "startLine": 1496,
         "startChar": 27,
