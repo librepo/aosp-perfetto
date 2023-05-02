@@ -33,6 +33,24 @@
       "message": "Please add the reference bug ID in the commit message.",
       "revId": "4c525fd99c42e5a92f550ae3df6481ec76c69ae6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0246b846_a56e4d46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-02T11:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccb17171_5f4f797b",
+      "revId": "4c525fd99c42e5a92f550ae3df6481ec76c69ae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
