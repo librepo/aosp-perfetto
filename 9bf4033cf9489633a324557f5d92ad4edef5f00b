@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5faa6f1c_939b47e6",
+        "filename": "protos/perfetto/config/android/android_track_event_sysprop_guard_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-02T14:40:19Z",
+      "side": 1,
+      "message": "Hey sorry for the delay! Been a public holiday here and then we wanted to discuss this bit and see if we could think of any alternatives/improvements. \nDaniele \u0026 I will chat tomorrow in our team sync then get back to you on the CL :)",
+      "revId": "9bf4033cf9489633a324557f5d92ad4edef5f00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
