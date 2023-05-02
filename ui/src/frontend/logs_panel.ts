@@ -22,8 +22,7 @@ import {
   LogEntries,
   LogEntriesKey,
 } from '../common/logs';
-import {formatTimestamp} from '../common/time';
-import {TimeSpan} from '../common/time';
+import {formatTPTime, TPTime, TPTimeSpan} from '../common/time';
 
 import {SELECTED_LOG_ROWS_COLOR} from './css_constants';
 import {globals} from './globals';
@@ -62,6 +61,7 @@ export class LogPanel extends Panel<{}> {
         dom.parentElement!.parentElement!.parentElement as HTMLElement);
     this.scrollContainer.addEventListener(
         'scroll', this.onScroll.bind(this), {passive: true});
+    // TODO(stevegolton): Danger! Fix this!
     this.bounds = globals.trackDataStore.get(LogBoundsKey) as LogBounds;
     this.entries = globals.trackDataStore.get(LogEntriesKey) as LogEntries;
     this.recomputeVisibleRowsAndUpdate();
@@ -79,12 +79,12 @@ export class LogPanel extends Panel<{}> {
     globals.rafScheduler.scheduleFullRedraw();
   }
 
-  onRowOver(ts: number) {
+  onRowOver(ts: TPTime) {
     globals.dispatch(Actions.setHoverCursorTimestamp({ts}));
   }
 
   onRowOut() {
-    globals.dispatch(Actions.setHoverCursorTimestamp({ts: -1}));
+    globals.dispatch(Actions.setHoverCursorTimestamp({ts: -1n}));
   }
 
   private totalRows():
@@ -94,11 +94,11 @@ export class LogPanel extends Panel<{}> {
     }
     const {total, startTs, endTs, firstRowTs, lastRowTs} = this.bounds;
     const vis = globals.frontendLocalState.visibleWindowTime;
-    const leftSpan = new TimeSpan(startTs, firstRowTs);
-    const rightSpan = new TimeSpan(lastRowTs, endTs);
+    const leftSpan = new TPTimeSpan(startTs, firstRowTs);
+    const rightSpan = new TPTimeSpan(lastRowTs, endTs);
 
-    const isStaleLeft = !leftSpan.isInBounds(vis.start);
-    const isStaleRight = !rightSpan.isInBounds(vis.end);
+    const isStaleLeft = !leftSpan.contains(vis.start.toTPTime('floor'));
+    const isStaleRight = !rightSpan.contains(vis.end.toTPTime('ceil'));
     const isStale = isStaleLeft || isStaleRight;
     const offset = Math.min(this.visibleRowOffset, total);
     const visCount = Math.min(total - offset, this.visibleRowCount);
@@ -146,11 +146,10 @@ export class LogPanel extends Panel<{}> {
               {
                 'class': isStale ? 'stale' : '',
                 style,
-                'onmouseover': this.onRowOver.bind(this, ts / 1e9),
+                'onmouseover': this.onRowOver.bind(this, ts),
                 'onmouseout': this.onRowOut.bind(this),
               },
-              m('.cell',
-                formatTimestamp(ts / 1e9 - globals.state.traceTime.startSec)),
+              m('.cell', formatTPTime(ts - globals.state.traceTime.start)),
               m('.cell', priorityLetter || '?'),
               m('.cell', tags[i]),
               hasProcessNames ? m('.cell.with-process', processNames[i]) :
