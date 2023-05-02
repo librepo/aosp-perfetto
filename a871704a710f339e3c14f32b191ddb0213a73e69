@@ -33,6 +33,69 @@
       "message": "LGTM but will let Primiano also +2",
       "revId": "a871704a710f339e3c14f32b191ddb0213a73e69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a33e3b25_0cc72c6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-02T15:51:31Z",
+      "side": 1,
+      "message": "LGTM with few minor comments addressed. thanks for the work and the patience here (also sorry for the delay but monday was a holiday in the UK)",
+      "revId": "a871704a710f339e3c14f32b191ddb0213a73e69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac04b875_34434156",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-02T15:51:31Z",
+      "side": 1,
+      "message": "can we keep prefixing these with mem? people will never guess what smr is.\njust s/smr/mem/ here",
+      "range": {
+        "startLine": 157,
+        "startChar": 38,
+        "endLine": 157,
+        "endChar": 41
+      },
+      "revId": "a871704a710f339e3c14f32b191ddb0213a73e69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b78244c9_e32e0d2b",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-02T15:51:31Z",
+      "side": 1,
+      "message": "this check is useless. if the file is empty, appending an empty string has the same effect than not doing it ;) just remove this line and always append",
+      "range": {
+        "startLine": 501,
+        "startChar": 6,
+        "endLine": 501,
+        "endChar": 39
+      },
+      "revId": "a871704a710f339e3c14f32b191ddb0213a73e69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
