@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "eaad20403421d082d42e86e697b2da7bfcc741dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f290a26_40a63731",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-02T14:50:16Z",
+      "side": 1,
+      "message": "Bug was wrong. Should have been: b/278907335",
+      "revId": "eaad20403421d082d42e86e697b2da7bfcc741dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
