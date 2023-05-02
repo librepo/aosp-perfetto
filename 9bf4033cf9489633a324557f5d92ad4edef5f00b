@@ -16,6 +16,24 @@
       "message": "Hey sorry for the delay! Been a public holiday here and then we wanted to discuss this bit and see if we could think of any alternatives/improvements. \nDaniele \u0026 I will chat tomorrow in our team sync then get back to you on the CL :)",
       "revId": "9bf4033cf9489633a324557f5d92ad4edef5f00b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef1ef5e8_181a7e9e",
+        "filename": "protos/perfetto/config/android/android_track_event_sysprop_guard_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2023-05-02T15:11:54Z",
+      "side": 1,
+      "message": "No worries! Just to note, I think we could still support a \"1-click revert\" flow by enabling this with two CLs:\n\nFirst CL to set things up, _not_ cleanly revertable:\n```\n{\n  ...\n  data_sources {\n    config {\n      name: \"android.track_event_sysprop_guard\"\n      android_track_event_sysprop_guard_config {\n        surfaceflinger_skia_track_events: false\n        hwui_skia_track_events: false\n        hwui_package_name_filter: \"com.android.systemui\"\n        hwui_package_name_filter: \"com.google.android.apps.nexuslauncher\"\n      }\n    }\n  }\n  ...\n}\n```\n\nSecond CL to actually enable this new flow, which _would_ be cleanly revertable:\n```\n{\n  ...\n  data_sources {\n    config {\n      name: \"android.track_event_sysprop_guard\"\n      android_power_config {\n        surfaceflinger_skia_track_events: true\n        hwui_skia_track_events: true\n        ...\n      }\n    }\n  }\n  ...\n  data_sources {\n    config {\n      name: \"track_event\"\n      ...\n    }\n    producer_name_filter: \"com.android.systemui\"\n    producer_name_filter: \"com.google.android.apps.nexuslauncher\"\n  }\n  ...\n}\n```\n\nNow I\u0027ll admit, that approach might get funky if we still want 1-click revert support when / if we want to incrementally add more apps. If we want that, we could always rework this config to support a per-app `true`/`false` flag, which sort of reflects reality better to be honest. I.e. something like:\n\n```\nandroid_track_event_sysprop_guard_config {\n  surfaceflinger_skia_track_events: \u003cbool\u003e\n  hwui_skia_track_events_all_apps: \u003cbool\u003e\n  hwui_skia_track_events_single_app {\n    package_name: \"com.android.systemui\"\n    enable: \u003cbool\u003e\n  }\n  hwui_skia_track_events_single_app {\n    package_name: \"com.google.android.apps.nexuslauncher\"\n    enable: \u003cbool\u003e\n  }\n}\n```",
+      "parentUuid": "5faa6f1c_939b47e6",
+      "revId": "9bf4033cf9489633a324557f5d92ad4edef5f00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
