@@ -320,6 +320,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59bb00cf_4c4170c1",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-05-02T22:10:40Z",
+      "side": 1,
+      "message": "As long as Hector is okay with this I think we can go ahead and hash out the API interface we want, and we can play around with this in the field.",
+      "parentUuid": "b26d9d95_2a16a4b2",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 0
+      },
+      "revId": "0bf36b7847d249a0e3d73b56754533cef74dcbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b716b2ac_fc86e787",
         "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
         "patchSetId": 5
