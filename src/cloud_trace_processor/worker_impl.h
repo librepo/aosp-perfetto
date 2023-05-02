@@ -56,8 +56,8 @@ class WorkerImpl : public Worker {
   struct TracePoolShard {
     std::vector<std::unique_ptr<TraceProcessorWrapper>> tps;
   };
-  CtpEnvironment* environment_ = nullptr;
-  base::ThreadPool* thread_pool_ = nullptr;
+  CtpEnvironment* const environment_;
+  base::ThreadPool* const thread_pool_;
   base::FlatHashMap<std::string, TracePoolShard> shards_;
 };
 

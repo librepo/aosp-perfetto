@@ -47,7 +47,10 @@ WorkerImpl::TracePoolShardCreate(const protos::TracePoolShardCreateArgs& args) {
     return base::ErrStatus("Dedicated pools are not currently supported");
   }
   auto it_and_inserted = shards_.Insert(args.pool_id(), TracePoolShard());
-  PERFETTO_CHECK(it_and_inserted.second);
+  if (!it_and_inserted.second) {
+    return base::ErrStatus("Shard for pool %s already exists",
+                           args.pool_id().c_str());
+  }
   return base::StatusOr(protos::TracePoolShardCreateResponse());
 }
 
