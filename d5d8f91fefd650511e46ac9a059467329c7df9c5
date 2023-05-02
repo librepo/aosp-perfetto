@@ -105,6 +105,24 @@
       "parentUuid": "6280a4aa_e31d1023",
       "revId": "d5d8f91fefd650511e46ac9a059467329c7df9c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a5f55a0_a60aa210",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2023-05-02T17:47:09Z",
+      "side": 1,
+      "message": "I\u0027ve changed and tested the implementation to be 2/3 solid \u0026 1/3 gradient and it does make a difference on lighter backgrounds. It is not perfect, but an improvement from the previous version.",
+      "parentUuid": "2ff910c5_ebbb8ef7",
+      "revId": "d5d8f91fefd650511e46ac9a059467329c7df9c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
