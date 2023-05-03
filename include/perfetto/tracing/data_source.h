@@ -105,7 +105,7 @@ class PERFETTO_EXPORT_COMPONENT DataSourceBase {
   };
   virtual void OnStart(const StartArgs&);
 
-  class StopArgs {
+  class PERFETTO_EXPORT_COMPONENT StopArgs {
    public:
     virtual ~StopArgs();
 
