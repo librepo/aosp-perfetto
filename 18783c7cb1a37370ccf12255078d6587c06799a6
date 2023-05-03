@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95ced2b5_e4dee41e",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-03T13:25:29Z",
+      "side": 1,
+      "message": "This would be better as a HAVING clause:\n```\nHAVING scroll_id IS NOT NULL\n```",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 84
+      },
+      "revId": "18783c7cb1a37370ccf12255078d6587c06799a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e57e5fe_f0062e1e",
         "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
         "patchSetId": 9
@@ -43,6 +66,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff226254_8dde19ed",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-03T13:25:29Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 84
+      },
+      "revId": "18783c7cb1a37370ccf12255078d6587c06799a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "333a35a7_1dc2d3e8",
         "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
         "patchSetId": 9
@@ -59,6 +105,29 @@
         "startChar": 16,
         "endLine": 43,
         "endChar": 47
+      },
+      "revId": "18783c7cb1a37370ccf12255078d6587c06799a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9390db1_20d9658d",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-03T13:25:29Z",
+      "side": 1,
+      "message": "Can we factor this out with an intermediate view to avoid repeating this 5 times.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 68
       },
       "revId": "18783c7cb1a37370ccf12255078d6587c06799a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
