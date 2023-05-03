@@ -24,9 +24,6 @@ load(
 licenses(["notice"])
 
 package(
-    default_applicable_licenses = [
-        PERFETTO_CONFIG.root + ":license",
-    ],
     default_visibility = [PERFETTO_CONFIG.root + ":__subpackages__"],
 )
 

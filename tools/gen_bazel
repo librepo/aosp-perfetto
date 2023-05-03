@@ -279,7 +279,9 @@ load(
 
 licenses(["notice"])
 
-package(default_visibility = [PERFETTO_CONFIG.root + ":__subpackages__"])
+package(
+    default_visibility = [PERFETTO_CONFIG.root + ":__subpackages__"],
+)
 
 '''.format(tool_name).lstrip()
 
