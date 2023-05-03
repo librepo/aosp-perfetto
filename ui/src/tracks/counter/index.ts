@@ -23,6 +23,7 @@ import {
   NUM_NULL,
   PluginContext,
   STR,
+  STR_NULL,
   TrackInfo,
 } from '../../common/plugin_api';
 import {fromNs, toNs} from '../../common/time';
@@ -34,6 +35,7 @@ import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
 import {PopupMenuButton, PopupMenuItem} from '../../frontend/popup_menu';
 import {NewTrackArgs, Track} from '../../frontend/track';
+import {NULL_TRACK_KIND} from '../null_track';
 
 export const COUNTER_TRACK_KIND = 'CounterTrack';
 
@@ -532,37 +534,63 @@ class CounterTrack extends Track<Config, Data> {
 
 async function globalTrackProvider(engine: EngineProxy): Promise<TrackInfo[]> {
   const result = await engine.query(`
-    select name, id
+    select t.name, t.id, t.parent_id as parentId, parent.name as parentName
     from (
-      select name, id
+      select name, id, parent_id
       from counter_track
       where type = 'counter_track'
-      union
-      select name, id
+      union all
+      select name, id, parent_id
       from gpu_counter_track
       where name != 'gpufreq'
-    )
-    order by name
+    ) t
+    left join track parent on t.parent_id = parent.id
+    order by t.name
   `);
 
   // Add global or GPU counter tracks that are not bound to any pid/tid.
   const it = result.iter({
     name: STR,
     id: NUM,
+    parentId: NUM_NULL,
+    parentName: STR_NULL,
   });
 
+  const parentIdToTrackInfo = new Map<number, TrackInfo>();
   const tracks: TrackInfo[] = [];
   for (; it.valid(); it.next()) {
     const name = it.name;
     const trackId = it.id;
-    tracks.push({
+    const parentTrackId = it.parentId;
+    const parentName = it.parentName;
+
+    const trackInfo = {
       trackKind: COUNTER_TRACK_KIND,
       name,
+      children: [],
       config: {
         name,
         trackId,
       },
-    });
+    };
+    if (parentTrackId === null || parentName === null) {
+      tracks.push(trackInfo);
+      continue;
+    }
+
+    const lookupInfo = parentIdToTrackInfo.get(parentTrackId);
+    if (lookupInfo === undefined) {
+      const parentTrackInfo: TrackInfo = {
+        trackKind: NULL_TRACK_KIND,
+        name: parentName,
+        children: [trackInfo],
+        config: {},
+      };
+      tracks.push(parentTrackInfo);
+      parentIdToTrackInfo.set(parentTrackId, parentTrackInfo);
+      continue;
+    }
+    lookupInfo.children.push(trackInfo);
   }
   return tracks;
 }

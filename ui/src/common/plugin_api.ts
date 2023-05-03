@@ -33,6 +33,10 @@ export interface TrackInfo {
   // displayed on the left-hand-side of the track.
   name: string;
 
+  // List of tracks which will appear as "children" of this track. These tracks
+  // will grouped under the current track.
+  children: TrackInfo[];
+
   // An opaque config for the track.
   config: {};
 }

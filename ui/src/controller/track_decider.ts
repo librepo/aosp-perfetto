@@ -14,7 +14,7 @@
 
 import {v4 as uuidv4} from 'uuid';
 
-import {assertExists} from '../base/logging';
+import {assertExists, assertTrue} from '../base/logging';
 import {sqliteString} from '../base/string_utils';
 import {
   Actions,
@@ -23,6 +23,7 @@ import {
 } from '../common/actions';
 import {Engine, EngineProxy} from '../common/engine';
 import {featureFlags, PERF_SAMPLE_FLAG} from '../common/feature_flags';
+import {TrackInfo} from '../common/plugin_api';
 import {pluginManager} from '../common/plugins';
 import {
   NUM,
@@ -73,14 +74,14 @@ const TRACKS_V2_FLAG = featureFlags.register({
 const MEM_DMA_COUNTER_NAME = 'mem.dma_heap';
 const MEM_DMA = 'mem.dma_buffer';
 const MEM_ION = 'mem.ion';
-const F2FS_IOSTAT_TAG = 'f2fs_iostat.';
-const F2FS_IOSTAT_GROUP_NAME = 'f2fs_iostat';
-const F2FS_IOSTAT_LAT_TAG = 'f2fs_iostat_latency.';
-const F2FS_IOSTAT_LAT_GROUP_NAME = 'f2fs_iostat_latency';
-const DISK_IOSTAT_TAG = 'diskstat.';
-const DISK_IOSTAT_GROUP_NAME = 'diskstat';
-const UFS_CMD_TAG = 'io.ufs.command.tag';
-const UFS_CMD_TAG_GROUP_NAME = 'io.ufs.command.tags';
+// const F2FS_IOSTAT_TAG = 'f2fs_iostat.';
+// const F2FS_IOSTAT_GROUP_NAME = 'f2fs_iostat';
+// const F2FS_IOSTAT_LAT_TAG = 'f2fs_iostat_latency.';
+// const F2FS_IOSTAT_LAT_GROUP_NAME = 'f2fs_iostat_latency';
+// const DISK_IOSTAT_TAG = 'diskstat.';
+// const DISK_IOSTAT_GROUP_NAME = 'diskstat';
+// const UFS_CMD_TAG = 'io.ufs.command.tag';
+// const UFS_CMD_TAG_GROUP_NAME = 'io.ufs.command.tags';
 const BUDDY_INFO_TAG = 'mem.buddyinfo';
 // NB: Userspace wakelocks start with "WakeLock" not "Wakelock".
 const KERNEL_WAKELOCK_REGEX = new RegExp('^Wakelock.*$');
@@ -1679,17 +1680,45 @@ class TrackDecider {
     const groups = await Promise.all(promises);
     for (const infos of groups) {
       for (const info of infos) {
-        this.tracksToAdd.push({
-          engineId: this.engineId,
-          kind: info.trackKind,
-          name: info.name,
-          // TODO(hjd): Fix how sorting works. Plugins should expose
-          // 'sort keys' which the user can use to choose a sort order.
-          trackSortKey: PrimaryTrackSortKey.COUNTER_TRACK,
-          trackGroup: SCROLLING_TRACK_GROUP,
-          config: info.config,
-        });
+        this.addTracksRecursively(info, undefined);
       }
+    }
+  }
+
+  addTracksRecursively(info: TrackInfo, parentUuid: string | undefined) {
+    const summaryTrackId = uuidv4();
+    const name =
+        TrackDecider.getTrackName({name: info.name, kind: info.trackKind});
+    this.tracksToAdd.push({
+      id: summaryTrackId,
+      engineId: this.engineId,
+      kind: info.trackKind,
+      name: name,
+      // TODO(hjd): Fix how sorting works. Plugins should expose
+      // 'sort keys' which the user can use to choose a sort order.
+      trackSortKey: PrimaryTrackSortKey.COUNTER_TRACK,
+      trackGroup: parentUuid,
+      config: info.config,
+    });
+    if (info.children.length === 0) {
+      return;
+    }
+
+    // We do not support nested tracks today so we always expect the parent of
+    // a track with children to be null.
+    assertTrue(parentUuid === undefined);
+
+    const groupUuid = uuidv4();
+    this.addTrackGroupActions.push(Actions.addTrackGroup({
+      engineId: this.engineId,
+      summaryTrackId,
+      name: name,
+      id: groupUuid,
+      collapsed: true,
+    }));
+
+    for (const child of info.children) {
+      this.addTracksRecursively(child, groupUuid);
     }
   }
 
@@ -1711,13 +1740,13 @@ class TrackDecider {
     await this.addPluginTracks();
     await this.addAnnotationTracks(
         this.engine.getProxy('TrackDecider::addAnnotationTracks'));
-    await this.groupGlobalIonTracks();
-    await this.groupGlobalIostatTracks(F2FS_IOSTAT_TAG, F2FS_IOSTAT_GROUP_NAME);
-    await this.groupGlobalIostatTracks(
-        F2FS_IOSTAT_LAT_TAG, F2FS_IOSTAT_LAT_GROUP_NAME);
-    await this.groupGlobalIostatTracks(DISK_IOSTAT_TAG, DISK_IOSTAT_GROUP_NAME);
-    await this.groupGlobalUfsCmdTagTracks(UFS_CMD_TAG, UFS_CMD_TAG_GROUP_NAME);
-    await this.groupGlobalBuddyInfoTracks();
+    // await this.groupGlobalIonTracks();
+    // await this.groupGlobalIostatTracks(F2FS_IOSTAT_TAG, F2FS_IOSTAT_GROUP_NAME);
+    // await this.groupGlobalIostatTracks(
+    //     F2FS_IOSTAT_LAT_TAG, F2FS_IOSTAT_LAT_GROUP_NAME);
+    // await this.groupGlobalIostatTracks(DISK_IOSTAT_TAG, DISK_IOSTAT_GROUP_NAME);
+    // await this.groupGlobalUfsCmdTagTracks(UFS_CMD_TAG, UFS_CMD_TAG_GROUP_NAME);
+    // await this.groupGlobalBuddyInfoTracks();
     await this.groupTracksByRegex(KERNEL_WAKELOCK_REGEX, KERNEL_WAKELOCK_GROUP);
     await this.groupTracksByRegex(NETWORK_TRACK_REGEX, NETWORK_TRACK_GROUP);
     await this.groupTracksByRegex(
