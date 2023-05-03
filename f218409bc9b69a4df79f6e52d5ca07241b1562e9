@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40b84468_5cf34639",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-03T15:22:22Z",
+      "side": 1,
+      "message": "PTAL. The context menu doesn\u0027t go away when clicking outside due to b/280600525, but does if you hit escape.",
+      "revId": "f218409bc9b69a4df79f6e52d5ca07241b1562e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
