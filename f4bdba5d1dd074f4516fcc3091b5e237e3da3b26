@@ -50,6 +50,29 @@
       "message": "Ok there is an actual failure in https://ci.perfetto.dev/#!/logs/20230504092945--cls-2565650-13--linux-clang-x86_64-msan\n\n\n[00:06:23] [ RUN      ] TraceProcessorWrapperUnittest.Stateful\n[00:06:23] \u003d\u003d7360\u003d\u003dWARNING: MemorySanitizer: use-of-uninitialized-value\n[00:06:25]     #0 0x55c130e0a74b in perfetto::trace_processor::SystemProbesParser::SystemProbesParser(perfetto::trace_processor::TraceProcessorContext*) /ci/ramdisk/src/out/dist/../../src/trace_processor/importers/proto/system_probes_parser.cc:139:25\n[00:06:25]     #1 0x55c130e06d8b in perfetto::trace_processor::SystemProbesModule::SystemProbesModule(perfetto::trace_processor::TraceProcessorContext*) /ci/ramdisk/src/out/dist/../../src/trace_processor/importers/proto/system_probes_module.cc:29:7\n[00:06:25]     #2 0x55c130cefccc in perfetto::trace_processor::RegisterAdditionalModules(perfetto::trace_processor::TraceProcessorContext*) /ci/ramdisk/src/out/dist/../../src/trace_processor/importers/proto/additional_modules.cc:37:37\n[00:06:25]     #3 0x55c1310c4a56 in perfetto::trace_processor::TraceProcessorImpl::TraceProcessorImpl(perfetto::trace_processor::Config const\u0026) /ci/ramdisk/src/out/dist/../../src/trace_processor/trace_processor_impl.cc:515:3\n[00:06:25]     #4 0x55c1310bf761 in perfetto::trace_processor::TraceProcessor::CreateInstance(perfetto::trace_processor::Config const\u0026) /ci/ramdisk/src/out/dist/../../src/trace_processor/trace_processor.cc:30:46\n[00:06:25]     #5 0x55c1319ce561 in perfetto::cloud_trace_processor::TraceProcessorWrapper::TraceProcessorWrapper(std::Cr::basic_string\u003cchar, std::Cr::char_traits\u003cchar\u003e, std::Cr::allocator\u003cchar\u003e\u003e, perfetto::base::ThreadPool*, perfetto::cloud_trace_processor::TraceProcessorWrapper::Statefulness) /ci/ramdisk/src/out/dist/../../src/cloud_trace_processor/trace_processor_wrapper.cc:114:22\n[00:06:25]     #6 0x55c12dff6e23 in perfetto::cloud_trace_processor::(anonymous namespace)::TraceProcessorWrapperUnittest_Stateful_Test::TestBody() /ci/ramdisk/src/out/dist/../../src/cloud_trace_processor/trace_processor_wrapper_unittest.cc:91:25\n[00:06:25]     #7 0x55c12e0a0683 in void testing::internal::HandleExceptionsInMethodIfSupported\u003ctesting::Test, void\u003e(testing::Test*, void (testing::Test::*)(), char const*) /ci/ramdisk/src/out/dist/../../buildtools/googletest/googletest/src/gtest.cc\n[00:06:25]     #8 0x55c12e0a0683 in testing::Test::Run() /ci/ramdisk/src/out/dist/../../buildtools/googletest/googletest/src/gtest.cc:2664:5\n[00:06:25]     #9 0x55c12e0a5874 in testing::TestInfo::Run() /ci/ramdisk/src/out/dist/../../buildtools/googletest/googletest/src/gtest.cc:2842:11\n[00:06:25]     #10 0x55c12e0a8116 in testing::TestSuite::Run() /ci/ramdisk/src/out/dist/../../buildtools/googletest/googletest/src/gtest.cc:2996:28\n[00:06:25]     #11 0x55c12e0ea3ae in testing::internal::UnitTestImpl::RunAllTests() /ci/ramdisk/src/out/dist/../../buildtools/googletest/googletest/src/gtest.cc:5708:44\n[00:06:25]     #12 0x55c12e0e84fe in bool testing::internal::HandleExceptionsInMethodIfSupported\u003ctesting::internal::UnitTestImpl, bool\u003e(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) /ci/ramdisk/src/out/dist/../../buildtools/googletest/googletest/src/gtest.cc\n[00:06:25]     #13 0x55c12e0e84fe in testing::UnitTest::Run() /ci/ramdisk/src/out/dist/../../buildtools/googletest/googletest/src/gtest.cc:5291:10\n[00:06:25]     #14 0x55c12e010e2d in RUN_ALL_TESTS() /ci/ramdisk/src/out/dist/../../buildtools/googletest/googletest/include/gtest/gtest.h:2471:46\n[00:06:25]     #15 0x55c12e010e2d in main /ci/ramdisk/src/out/dist/../../buildtools/googletest/googletest/src/gtest_main.cc:52:10\n[00:06:25]     #16 0x7fa8cbaee09a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2409a) (BuildId: a65a82147cd98619525049d4c29cc45f88d1fb00)\n[00:06:25]     #17 0x55c12d149d09 in _start (/ci/ramdisk/src/out/dist/perfetto_unittests+0x70bd09) (BuildId: 1c91802a4fe53369)\n[00:06:25]",
       "revId": "f4bdba5d1dd074f4516fcc3091b5e237e3da3b26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05be04f0_1fa9cba1",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-04T09:58:26Z",
+      "side": 1,
+      "message": "this needs to be 21, from the comment \"max id + 1\"\nI think this is causing the msan failure",
+      "range": {
+        "startLine": 75,
+        "startChar": 50,
+        "endLine": 75,
+        "endChar": 52
+      },
+      "revId": "f4bdba5d1dd074f4516fcc3091b5e237e3da3b26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
