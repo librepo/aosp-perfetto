@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d22825_2d1cd8a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-04T13:18:57Z",
+      "side": 1,
+      "message": "Thanks!\n\nIs this just for MSVC?\n\nThis seems to break compilation for some data source definitions in tests and also in android.\n\nRandom thoughts: can we use a static function instead, without an extra type? Also, unlike when this code was written we can use c++17 (with a more powerful inline?)",
+      "revId": "f75068ef216c5cdf43fc5e280e596f25d301dad7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
