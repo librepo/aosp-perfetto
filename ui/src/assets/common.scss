@@ -188,7 +188,7 @@ button.close {
 }
 
 .query-table-container {
-  width: 100%;
+  overflow: auto;
 }
 
 @mixin table-font-size {
