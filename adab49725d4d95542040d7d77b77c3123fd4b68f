@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45691b26_9d97188f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T14:46:09Z",
+      "side": 1,
+      "message": "Addressed all comments excluding the plugin registration. Will have this addressed in the next upload.",
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15ec7d16_8fe0dcc7",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-05-04T11:51:57Z",
       "side": 1,
       "message": "This is a lot of arguments. You might find taking an options object easier\n\n```\ninterface GenerateSqlArgs {\n  columns: string[];\n  layoutParams: {ts: string, dur: string};\n  sourceTable: string;\n  whereClause: string;\n  orderByClause: string;\n}\n\ngenerateSqlWithInternalLayout(args: GenerateSqlArgs) {\n  ...\n}\n```",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f29025_e9b38828",
+        "filename": "ui/src/common/internal_layout_utils.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T14:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15ec7d16_8fe0dcc7",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -64,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "346adbdb_5db53849",
+        "filename": "ui/src/common/internal_layout_utils.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T14:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "363e28c2_c79e6c0b",
+      "range": {
+        "startLine": 32,
+        "startChar": 52,
+        "endLine": 32,
+        "endChar": 56
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e55941b7_6731c5d6",
@@ -77,6 +142,30 @@
       "writtenOn": "2023-05-04T11:51:57Z",
       "side": 1,
       "message": "Here you could make the arguments optional and check for `undefined` which might be a bit nicer",
+      "range": {
+        "startLine": 36,
+        "startChar": 22,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4118b05_242643ec",
+        "filename": "ui/src/common/internal_layout_utils.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T14:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e55941b7_6731c5d6",
       "range": {
         "startLine": 36,
         "startChar": 22,
@@ -110,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ae24653_01f0a03f",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T14:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3077caae_62c301ce",
+      "range": {
+        "startLine": 220,
+        "startChar": 23,
+        "endLine": 220,
+        "endChar": 27
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "694a734f_e37923eb",
@@ -123,6 +236,30 @@
       "writtenOn": "2023-05-04T11:51:57Z",
       "side": 1,
       "message": "dito here.",
+      "range": {
+        "startLine": 226,
+        "startChar": 28,
+        "endLine": 226,
+        "endChar": 43
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb456cd_cdbc36d6",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T14:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "694a734f_e37923eb",
       "range": {
         "startLine": 226,
         "startChar": 28,
@@ -156,6 +293,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e60bbbaa_3a29338d",
+        "filename": "ui/src/tracks/debug/details_tab.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T14:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9a60164_91e12900",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97b6ff7e_31840c2f",
@@ -169,6 +330,30 @@
       "writtenOn": "2023-05-04T11:51:57Z",
       "side": 1,
       "message": "Should this be `ChromeScrollJank` or something?",
+      "range": {
+        "startLine": 30,
+        "startChar": 47,
+        "endLine": 30,
+        "endChar": 59
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ea3bfe_406eb285",
+        "filename": "ui/src/tracks/scroll_jank/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T14:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b6ff7e_31840c2f",
       "range": {
         "startLine": 30,
         "startChar": 47,
@@ -202,6 +387,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb757576_949b4c41",
+        "filename": "ui/src/tracks/scroll_jank/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T14:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbf18816_f88009e6",
+      "range": {
+        "startLine": 48,
+        "startChar": 26,
+        "endLine": 48,
+        "endChar": 68
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36130800_cfdcef08",
@@ -215,6 +424,30 @@
       "writtenOn": "2023-05-04T11:51:57Z",
       "side": 1,
       "message": "nit: this is not needed",
+      "range": {
+        "startLine": 70,
+        "startChar": 9,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb9b9fd_931bfa45",
+        "filename": "ui/src/tracks/scroll_jank/scroll_details_tab.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T14:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36130800_cfdcef08",
       "range": {
         "startLine": 70,
         "startChar": 9,
@@ -248,6 +481,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d841a58d_cb5abb87",
+        "filename": "ui/src/tracks/scroll_jank/scroll_details_tab.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T14:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea63c92b_6c859937",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 14
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "629a645d_f2c5d4dc",
@@ -261,6 +518,30 @@
       "writtenOn": "2023-05-04T11:51:57Z",
       "side": 1,
       "message": "nit: Chrome",
+      "range": {
+        "startLine": 82,
+        "startChar": 19,
+        "endLine": 82,
+        "endChar": 20
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa6a2bca_de362890",
+        "filename": "ui/src/tracks/scroll_jank/scroll_details_tab.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T14:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "629a645d_f2c5d4dc",
       "range": {
         "startLine": 82,
         "startChar": 19,
@@ -294,6 +575,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d3b9f23_2cb110be",
+        "filename": "ui/src/tracks/scroll_jank/scroll_track.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T14:46:09Z",
+      "side": 1,
+      "message": "Done - applied to the event latency track as well.",
+      "parentUuid": "e354d14f_72bf8195",
+      "range": {
+        "startLine": 64,
+        "startChar": 13,
+        "endLine": 64,
+        "endChar": 27
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d7dad53_5d30e211",
@@ -307,6 +612,30 @@
       "writtenOn": "2023-05-04T11:51:57Z",
       "side": 1,
       "message": "Can we use trackId here instead?",
+      "range": {
+        "startLine": 83,
+        "startChar": 21,
+        "endLine": 83,
+        "endChar": 52
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3cddb0_f7bd727e",
+        "filename": "ui/src/tracks/scroll_jank/scroll_track.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T14:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d7dad53_5d30e211",
       "range": {
         "startLine": 83,
         "startChar": 21,
