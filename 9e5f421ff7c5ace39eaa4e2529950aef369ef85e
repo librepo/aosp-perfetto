@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff0ef63c_25bb7c1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T15:17:44Z",
+      "side": 1,
+      "message": "Addressed all remaining comments (barring the two that deal with the plugin/overall refactor).\n\n@hjd@google.com could you confirm if the new implementation for the plugin setup looks okay? Thanks!",
+      "revId": "9e5f421ff7c5ace39eaa4e2529950aef369ef85e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
