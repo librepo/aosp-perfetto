@@ -16,6 +16,24 @@
       "message": "Thanks!\n\nIs this just for MSVC?\n\nThis seems to break compilation for some data source definitions in tests and also in android.\n\nRandom thoughts: can we use a static function instead, without an extra type? Also, unlike when this code was written we can use c++17 (with a more powerful inline?)",
       "revId": "f75068ef216c5cdf43fc5e280e596f25d301dad7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cad3524_25b5a05b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-05-04T13:52:09Z",
+      "side": 1,
+      "message": "I think the failing tests are case with missing PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS().\nI\u0027ll add the missing definition to fix. A consequence of this change is that it won\u0027t compile without the definition.\n\nI tried using only a static function, but this gives me \"explicit specialization of \u0027type\u0027 after instantiation\" error (I added a class comment about it).\n\nI haven\u0027t considerer c++17 inline, but from my understanding this is more about permitting \"multiple definitions\" which could make things compile, but cause runtime issue. Removing explicit instantiations entirely also compiles fine, but seems to break tracing: most trace events aren\u0027t recorded presumably because duplicate/inconsistent state across different component.",
+      "parentUuid": "b0d22825_2d1cd8a6",
+      "revId": "f75068ef216c5cdf43fc5e280e596f25d301dad7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
