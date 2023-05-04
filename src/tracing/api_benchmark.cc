@@ -39,6 +39,8 @@ static void BM_TracingDataSourceDisabled(benchmark::State& state) {
   }
 }
 
+PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(BenchmarkDataSource);
+
 std::unique_ptr<perfetto::TracingSession> StartTracing(
     const std::string& data_source_name) {
   perfetto::TracingInitArgs args;
