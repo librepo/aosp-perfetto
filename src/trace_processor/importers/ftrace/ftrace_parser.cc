@@ -57,6 +57,7 @@
 #include "protos/perfetto/trace/ftrace/ion.pbzero.h"
 #include "protos/perfetto/trace/ftrace/irq.pbzero.h"
 #include "protos/perfetto/trace/ftrace/kmem.pbzero.h"
+#include "protos/perfetto/trace/ftrace/lock.pbzero.h"
 #include "protos/perfetto/trace/ftrace/lowmemorykiller.pbzero.h"
 #include "protos/perfetto/trace/ftrace/lwis.pbzero.h"
 #include "protos/perfetto/trace/ftrace/mali.pbzero.h"
@@ -306,6 +307,8 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       cma_nr_migrate_fail_id_(
           context_->storage->InternString("cma_nr_migrate_fail")),
       cma_nr_test_fail_id_(context_->storage->InternString("cma_nr_test_fail")),
+      contention_lock_addr_(context_->storage->InternString("lock_addr")),
+      contention_lock_flags_(context_->storage->InternString("flags")),
       syscall_ret_id_(context->storage->InternString("ret")),
       syscall_args_id_(context->storage->InternString("args")),
       replica_slice_id_(context->storage->InternString("replica_slice")) {
@@ -1018,6 +1021,14 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       case FtraceEvent::kMaliMaliCSFINTERRUPTENDFieldNumber: {
         mali_gpu_event_tracker_.ParseMaliGpuIrqEvent(ts, fld.id(), cpu,
                                                      fld_bytes);
+        break;
+      }
+      case FtraceEvent::kContentionBeginFieldNumber: {
+        ParseLockContentionBegin(pid, ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kContentionEndFieldNumber: {
+        ParseLockContentionEnd(pid, ts, fld_bytes);
         break;
       }
 
@@ -3008,6 +3019,74 @@ StringId FtraceParser::InternedKernelSymbolOrFallback(
     name_id = context_->storage->InternString(slice_name.string_view());
   }
   return name_id;
+}
+
+
+/* From: include/trace/events/lock.h */
+/* flags for lock:contention_begin */
+#define LCB_F_SPIN	(1U << 0)
+#define LCB_F_READ	(1U << 1)
+#define LCB_F_WRITE	(1U << 2)
+// #define LCB_F_RT	(1U << 3)
+// #define LCB_F_PERCPU	(1U << 4)
+#define LCB_F_MUTEX	(1U << 5)
+
+static inline std::string ContentionStringId(uint64_t lock_addr, uint64_t flags) {
+  std::string lock_type;
+
+  if ((flags & LCB_F_SPIN) == LCB_F_SPIN) {             // Regular Spin lock
+    lock_type = "Spinlock";
+  } else if ((flags & LCB_F_MUTEX) == LCB_F_MUTEX) {    // Regular mutex
+    lock_type = "Mutex";
+  } else if ((flags & LCB_F_READ) == LCB_F_READ) {      // Regular read lock on rwsem
+    lock_type = "Rwsem Read Lock";
+  } else if ((flags & LCB_F_WRITE) == LCB_F_WRITE) {      // Regular read lock on rwsem
+    lock_type = "Rwsem Write Lock";
+  } else {
+    // TODO: Specialized lock -- print all flags
+    lock_type = "Specialized Lock";
+  }
+
+  // TODO: Symbolize lock_addr
+  base::StackString<255> msg("Contended %s 0x%016" PRIx64, lock_type.c_str(), lock_addr);
+
+  return msg.ToStdString();
+}
+
+void FtraceParser::ParseLockContentionBegin(uint32_t pid,
+                                            int64_t ts,
+                                            ConstBytes blob) {
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  protos::pbzero::ContentionBeginFtraceEvent::Decoder contention_begin(
+      blob.data, blob.size);
+
+  uint64_t lock_addr = static_cast<uint64_t>(contention_begin.lock_addr());
+  uint64_t flags = static_cast<uint64_t>(contention_begin.flags());
+
+  StringId name_id = context_->storage->InternString(base::StringView(ContentionStringId(lock_addr, flags)));
+
+  auto args_inserter = [this, &contention_begin](
+                           ArgsTracker::BoundInserter* inserter) {
+    inserter->AddArg(contention_lock_addr_,
+                     Variadic::UnsignedInteger(contention_begin.lock_addr()));
+    inserter->AddArg(contention_lock_flags_,
+                     Variadic::UnsignedInteger(contention_begin.flags()));
+  };
+
+  context_->slice_tracker->Begin(ts, track_id, kNullStringId, name_id,
+                                 args_inserter);
+}
+
+void FtraceParser::ParseLockContentionEnd(uint32_t pid,
+                                          int64_t ts,
+                                          ConstBytes blob) {
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  protos::pbzero::ContentionEndFtraceEvent::Decoder contention_end(blob.data,
+                                                                   blob.size);
+
+  context_->slice_tracker->End(ts, track_id);
 }
 
 }  // namespace trace_processor

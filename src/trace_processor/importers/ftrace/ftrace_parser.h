@@ -259,6 +259,10 @@ class FtraceParser {
   void ParseTrustyIpcConnectEnd(uint32_t pid,
                                 int64_t ts,
                                 protozero::ConstBytes);
+  void ParseLockContentionBegin(uint32_t pid,
+                                int64_t ts,
+                                protozero::ConstBytes);
+  void ParseLockContentionEnd(uint32_t pid, int64_t ts, protozero::ConstBytes);
   void ParseTrustyIpcWrite(uint32_t pid, int64_t ts, protozero::ConstBytes);
   void ParseTrustyIpcWriteEnd(uint32_t pid, int64_t ts, protozero::ConstBytes);
   void ParseTrustyIpcRead(uint32_t pid, int64_t ts, protozero::ConstBytes);
@@ -348,6 +352,8 @@ class FtraceParser {
   const StringId cma_nr_isolate_fail_id_;
   const StringId cma_nr_migrate_fail_id_;
   const StringId cma_nr_test_fail_id_;
+  const StringId contention_lock_addr_;
+  const StringId contention_lock_flags_;
   const StringId syscall_ret_id_;
   const StringId syscall_args_id_;
   const StringId replica_slice_id_;
