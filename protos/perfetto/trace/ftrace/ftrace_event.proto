@@ -49,6 +49,7 @@ import "protos/perfetto/trace/ftrace/ipi.proto";
 import "protos/perfetto/trace/ftrace/irq.proto";
 import "protos/perfetto/trace/ftrace/kmem.proto";
 import "protos/perfetto/trace/ftrace/kvm.proto";
+import "protos/perfetto/trace/ftrace/lock.proto";
 import "protos/perfetto/trace/ftrace/lowmemorykiller.proto";
 import "protos/perfetto/trace/ftrace/lwis.proto";
 import "protos/perfetto/trace/ftrace/mali.proto";
@@ -597,5 +598,7 @@ message FtraceEvent {
     SuspendResumeMinimalFtraceEvent suspend_resume_minimal = 481;
     MaliMaliCSFINTERRUPTSTARTFtraceEvent mali_mali_CSF_INTERRUPT_START = 482;
     MaliMaliCSFINTERRUPTENDFtraceEvent mali_mali_CSF_INTERRUPT_END = 483;
+    ContentionBeginFtraceEvent contention_begin = 484;
+    ContentionEndFtraceEvent contention_end = 485;
   }
 }

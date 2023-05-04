@@ -478,3 +478,5 @@ hyp/host_mem_abort
 synthetic/suspend_resume_minimal
 mali/mali_CSF_INTERRUPT_START
 mali/mali_CSF_INTERRUPT_END
+lock/contention_begin
+lock/contention_end
