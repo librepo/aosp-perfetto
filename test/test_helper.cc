@@ -290,7 +290,7 @@ void TestHelper::OnTraceStats(bool, const TraceStats&) {}
 
 void TestHelper::OnObservableEvents(const ObservableEvents&) {}
 
-void TestHelper::OnSessionCloned(const OnSessionClonedArgs&) {}
+void TestHelper::OnSessionCloned(bool, const std::string&) {}
 
 // static
 const char* TestHelper::GetDefaultModeConsumerSocketName() {
