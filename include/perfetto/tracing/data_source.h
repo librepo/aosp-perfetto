@@ -105,7 +105,7 @@ class PERFETTO_EXPORT_COMPONENT DataSourceBase {
   };
   virtual void OnStart(const StartArgs&);
 
-  class StopArgs {
+  class PERFETTO_EXPORT_COMPONENT StopArgs {
    public:
     virtual ~StopArgs();
 
@@ -286,7 +286,8 @@ class DataSource : public DataSourceBase {
     // validity before using it. After checking, the handle is guaranteed to
     // remain valid until the handle goes out of scope.
     LockedHandle<DerivedDataSource> GetDataSourceLocked() const {
-      auto* internal_state = type_.static_state()->TryGet(instance_index_);
+      auto* internal_state =
+          DerivedDataSource::type_.static_state()->TryGet(instance_index_);
       if (!internal_state)
         return LockedHandle<DerivedDataSource>();
       std::unique_lock<std::recursive_mutex> lock(internal_state->lock);
@@ -304,7 +305,8 @@ class DataSource : public DataSourceBase {
 
     typename DataSourceTraits::IncrementalStateType* GetIncrementalState() {
       return static_cast<typename DataSourceTraits::IncrementalStateType*>(
-          type_.GetIncrementalState(tls_inst_, instance_index_));
+          DerivedDataSource::type_.GetIncrementalState(tls_inst_,
+                                                       instance_index_));
     }
 
    private:
@@ -382,20 +384,21 @@ class DataSource : public DataSourceBase {
       typename Traits::TracePointData trace_point_data = {}) {
     PERFETTO_DCHECK(cached_instances);
 
-    if (!type_.TracePrologue<DataSourceTraits, Traits>(
-            &tls_state_, &cached_instances, trace_point_data)) {
+    if (!DerivedDataSource::type_
+             .template TracePrologue<DataSourceTraits, Traits>(
+                 &tls_state_, &cached_instances, trace_point_data)) {
       return;
     }
 
     for (internal::DataSourceType::InstancesIterator it =
-             type_.BeginIteration<Traits>(cached_instances, tls_state_,
-                                          trace_point_data);
-         it.instance;
-         type_.NextIteration<Traits>(&it, tls_state_, trace_point_data)) {
+             DerivedDataSource::type_.template BeginIteration<Traits>(
+                 cached_instances, tls_state_, trace_point_data);
+         it.instance; DerivedDataSource::type_.template NextIteration<Traits>(
+             &it, tls_state_, trace_point_data)) {
       tracing_fn(TraceContext(it.instance, it.i));
     }
 
-    type_.TraceEpilogue(tls_state_);
+    DerivedDataSource::type_.TraceEpilogue(tls_state_);
   }
 
   // Registers the data source on all tracing backends, including ones that
@@ -413,7 +416,7 @@ class DataSource : public DataSourceBase {
                        const Args&... constructor_args) {
     // Silences -Wunused-variable warning in case the trace method is not used
     // by the translation unit that declares the data source.
-    (void)type_;
+    (void)DerivedDataSource::type_;
     (void)tls_state_;
 
     auto factory = [constructor_args...]() {
@@ -423,7 +426,7 @@ class DataSource : public DataSourceBase {
     internal::DataSourceParams params{
         DerivedDataSource::kSupportsMultipleInstances,
         DerivedDataSource::kRequiresCallbacksUnderLock};
-    return type_.Register(
+    return DerivedDataSource::type_.Register(
         descriptor, factory, params, DerivedDataSource::kBufferExhaustedPolicy,
         GetCreateTlsFn(
             static_cast<typename DataSourceTraits::TlsStateType*>(nullptr)),
@@ -435,7 +438,7 @@ class DataSource : public DataSourceBase {
 
   // Updates the data source descriptor.
   static void UpdateDescriptor(const DataSourceDescriptor& descriptor) {
-    type_.UpdateDescriptor(descriptor);
+    DerivedDataSource::type_.UpdateDescriptor(descriptor);
   }
 
  private:
@@ -456,7 +459,7 @@ class DataSource : public DataSourceBase {
     // implement per-category enabled states.
     struct TracePointData {};
     static constexpr std::atomic<uint32_t>* GetActiveInstances(TracePointData) {
-      return type_.valid_instances();
+      return DerivedDataSource::type_.valid_instances();
     }
   };
 
@@ -508,7 +511,7 @@ class DataSource : public DataSourceBase {
 
   // The type of this data source. Accessed by the static Trace() method
   // fastpaths.
-  static internal::DataSourceType type_;
+  // static internal::DataSourceType type_;
 
   // This TLS object is a cached raw pointer and has deliberately no destructor.
   // The Platform implementation is supposed to create and manage the lifetime
@@ -520,9 +523,6 @@ class DataSource : public DataSourceBase {
   static PERFETTO_THREAD_LOCAL internal::DataSourceThreadLocalState* tls_state_;
 };
 
-// static
-template <typename T, typename D>
-internal::DataSourceType DataSource<T, D>::type_;
 // static
 template <typename T, typename D>
 PERFETTO_THREAD_LOCAL internal::DataSourceThreadLocalState*
@@ -546,9 +546,7 @@ PERFETTO_THREAD_LOCAL internal::DataSourceThreadLocalState*
 // custom attributes, which are useful when DataSource is defined in a component
 // where a component specific export macro is used.
 #define PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS_WITH_ATTRS(attrs, ...) \
-  template <>                                                              \
-  attrs perfetto::internal::DataSourceType                                 \
-      perfetto::DataSource<__VA_ARGS__>::type_
+  PERFETTO_INTERNAL_SWALLOW_SEMICOLON()
 
 // This macro must be used once for each data source in one source file to
 // allocate static storage for the data source's static state.
@@ -564,9 +562,7 @@ PERFETTO_THREAD_LOCAL internal::DataSourceThreadLocalState*
 // Similar to `PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS` but it also takes
 // custom attributes, which are useful when DataSource is defined in a component
 // where a component specific export macro is used.
-#define PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS_WITH_ATTRS(attrs, ...) \
-  template <>                                                             \
-  attrs perfetto::internal::DataSourceType                                \
-      perfetto::DataSource<__VA_ARGS__>::type_ {}
+#define PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS_WITH_ATTRS(attrs, Derived) \
+  PERFETTO_INTERNAL_SWALLOW_SEMICOLON()
 
 #endif  // INCLUDE_PERFETTO_TRACING_DATA_SOURCE_H_
