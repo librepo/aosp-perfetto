@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45659dd2_eb4672f5",
+        "filename": "src/cloud_trace_processor/worker_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-04T12:55:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5c704d9c_c7973cc5",
+      "revId": "b30eca2c1aa8935fd55f106a287844af410129b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "713b9ec3_87c9e310",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-03T17:14:24Z",
       "side": 1,
       "message": "...but here we\u0027re using `tp` to load a trace.  Not knowing this code, this seems dangerous and something we should avoid.  Maybe line 75 can be moved after this line?",
+      "revId": "b30eca2c1aa8935fd55f106a287844af410129b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45dad850_e20a85bd",
+        "filename": "src/cloud_trace_processor/worker_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-04T12:55:15Z",
+      "side": 1,
+      "message": "Thanks for catching. Sent aosp/2579851 to fix.",
+      "parentUuid": "713b9ec3_87c9e310",
       "revId": "b30eca2c1aa8935fd55f106a287844af410129b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
