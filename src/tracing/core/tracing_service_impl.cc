@@ -580,8 +580,8 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
                             cfg.duration_ms(), max_duration_ms);
   }
 
-  const bool has_trigger_config =
-      GetTriggerMode(cfg) != TraceConfig::TriggerConfig::UNSPECIFIED;
+  const bool has_trigger_config = cfg.trigger_config().trigger_mode() !=
+                                  TraceConfig::TriggerConfig::UNSPECIFIED;
   if (has_trigger_config &&
       (cfg.trigger_config().trigger_timeout_ms() == 0 ||
        cfg.trigger_config().trigger_timeout_ms() > max_duration_ms)) {
@@ -603,16 +603,6 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
         "The trace config specified an invalid trigger_mode");
   }
 
-  if (cfg.trigger_config().use_clone_snapshot_if_available() &&
-      cfg.trigger_config().trigger_mode() !=
-          TraceConfig::TriggerConfig::STOP_TRACING) {
-    MaybeLogUploadEvent(
-        cfg, uuid, PerfettoStatsdAtom::kTracedEnableTracingInvalidTriggerMode);
-    return PERFETTO_SVC_ERR(
-        "trigger_mode must be STOP_TRACING when "
-        "use_clone_snapshot_if_available=true");
-  }
-
   if (has_trigger_config && cfg.duration_ms() != 0) {
     MaybeLogUploadEvent(
         cfg, uuid, PerfettoStatsdAtom::kTracedEnableTracingDurationWithTrigger);
@@ -620,8 +610,8 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
         "duration_ms was set, this must not be set for traces with triggers.");
   }
 
-  if ((GetTriggerMode(cfg) == TraceConfig::TriggerConfig::STOP_TRACING ||
-       GetTriggerMode(cfg) == TraceConfig::TriggerConfig::CLONE_SNAPSHOT) &&
+  if (cfg.trigger_config().trigger_mode() ==
+          TraceConfig::TriggerConfig::STOP_TRACING &&
       cfg.write_into_file()) {
     // We don't support this usecase because there are subtle assumptions which
     // break around TracingServiceEvents and windowed sorting (i.e. if we don't
@@ -633,8 +623,8 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
         cfg, uuid,
         PerfettoStatsdAtom::kTracedEnableTracingStopTracingWriteIntoFile);
     return PERFETTO_SVC_ERR(
-        "Specifying trigger mode STOP_TRACING/CLONE_SNAPSHOT and "
-        "write_into_file together is unsupported");
+        "Specifying trigger mode STOP_TRACING and write_into_file together is "
+        "unsupported");
   }
 
   std::unordered_set<std::string> triggers;
@@ -946,7 +936,7 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
 
   bool has_start_trigger = false;
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
-  switch (GetTriggerMode(cfg)) {
+  switch (cfg.trigger_config().trigger_mode()) {
     case TraceConfig::TriggerConfig::UNSPECIFIED:
       // no triggers are specified so this isn't a trace that is using triggers.
       PERFETTO_DCHECK(!has_trigger_config);
@@ -963,7 +953,6 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
           cfg.trigger_config().trigger_timeout_ms());
       break;
     case TraceConfig::TriggerConfig::STOP_TRACING:
-    case TraceConfig::TriggerConfig::CLONE_SNAPSHOT:
       // Update the tracing_session's duration_ms to ensure that if no trigger
       // is received the session will end and be cleaned up equal to the
       // timeout.
@@ -1249,7 +1238,7 @@ void TracingServiceImpl::StopOnDurationMsExpiry(
   // If this trace was using STOP_TRACING triggers and we've seen
   // one, then the trigger overrides the normal timeout. In this
   // case we just return and let the other task clean up this trace.
-  if (GetTriggerMode(tracing_session_ptr->config) ==
+  if (tracing_session_ptr->config.trigger_config().trigger_mode() ==
           TraceConfig::TriggerConfig::STOP_TRACING &&
       !tracing_session_ptr->received_triggers.empty())
     return;
@@ -1489,7 +1478,7 @@ void TracingServiceImpl::ActivateTriggers(
     std::string triggered_session_name;
     base::Uuid triggered_session_uuid;
     TracingSessionID triggered_session_id = 0;
-    auto trigger_mode = TraceConfig::TriggerConfig::UNSPECIFIED;
+    int trigger_mode = 0;
 
     uint64_t trigger_name_hash = hash.digest();
     size_t count_in_window =
@@ -1548,7 +1537,8 @@ void TracingServiceImpl::ActivateTriggers(
       triggered_session_name = tracing_session.config.unique_session_name();
       triggered_session_uuid.set_lsb_msb(tracing_session.trace_uuid.lsb(),
                                          tracing_session.trace_uuid.msb());
-      trigger_mode = GetTriggerMode(tracing_session.config);
+      trigger_mode = static_cast<int>(
+          tracing_session.config.trigger_config().trigger_mode());
 
       const bool triggers_already_received =
           !tracing_session.received_triggers.empty();
@@ -1556,7 +1546,7 @@ void TracingServiceImpl::ActivateTriggers(
           {static_cast<uint64_t>(now_ns), iter->name(), producer->name_,
            producer->uid_});
       auto weak_this = weak_ptr_factory_.GetWeakPtr();
-      switch (trigger_mode) {
+      switch (tracing_session.config.trigger_config().trigger_mode()) {
         case TraceConfig::TriggerConfig::START_TRACING:
           // If the session has already been triggered and moved past
           // CONFIGURED then we don't need to repeat StartTracing. This would
@@ -1603,24 +1593,6 @@ void TracingServiceImpl::ActivateTriggers(
               // will happen shortly.
               iter->stop_delay_ms());
           break;
-
-        case TraceConfig::TriggerConfig::CLONE_SNAPSHOT:
-          trigger_activated = true;
-          MaybeLogUploadEvent(
-              tracing_session.config, tracing_session.trace_uuid,
-              PerfettoStatsdAtom::kTracedTriggerCloneSnapshot, iter->name());
-          task_runner_->PostDelayedTask(
-              [weak_this, tsid] {
-                if (!weak_this)
-                  return;
-                auto* tsess = weak_this->GetTracingSession(tsid);
-                if (!tsess || !tsess->consumer_maybe_null)
-                  return;
-                tsess->consumer_maybe_null->NotifyCloneSnapshotTrigger();
-              },
-              iter->stop_delay_ms());
-          break;
-
         case TraceConfig::TriggerConfig::UNSPECIFIED:
           PERFETTO_ELOG("Trigger activated but trigger mode unspecified.");
           break;
@@ -3839,15 +3811,6 @@ void TracingServiceImpl::ConsumerEndpointImpl::OnAllDataSourcesStarted() {
   observable_events->set_all_data_sources_started(true);
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::NotifyCloneSnapshotTrigger() {
-  if (!(observable_events_mask_ & ObservableEvents::TYPE_CLONE_TRIGGER_HIT)) {
-    return;
-  }
-  auto* observable_events = AddObservableEvents();
-  auto* clone_trig = observable_events->mutable_clone_trigger_hit();
-  clone_trig->set_tracing_session_id(static_cast<int64_t>(tracing_session_id_));
-}
-
 ObservableEvents*
 TracingServiceImpl::ConsumerEndpointImpl::AddObservableEvents() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
@@ -3944,13 +3907,11 @@ void TracingServiceImpl::ConsumerEndpointImpl::QueryCapabilities(
   TracingServiceCapabilities caps;
   caps.set_has_query_capabilities(true);
   caps.set_has_trace_config_output_path(true);
-  caps.set_has_clone_session(true);
   caps.add_observable_events(ObservableEvents::TYPE_DATA_SOURCES_INSTANCES);
   caps.add_observable_events(ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED);
-  caps.add_observable_events(ObservableEvents::TYPE_CLONE_TRIGGER_HIT);
-  static_assert(
-      ObservableEvents::Type_MAX == ObservableEvents::TYPE_CLONE_TRIGGER_HIT,
-      "");
+  static_assert(ObservableEvents::Type_MAX ==
+                    ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED,
+                "");
   callback(caps);
 }
 
