@@ -91,10 +91,12 @@
   struct attrs TrackEvent : public ::perfetto::internal::TrackEventDataSource< \
                                 TrackEvent, &internal::kCategoryRegistry> {    \
     virtual ~TrackEvent();                                                     \
+    static perfetto::internal::DataSourceType type_;                           \
   }
 
 #define PERFETTO_INTERNAL_DEFINE_TRACK_EVENT_DATA_SOURCE() \
-  TrackEvent::~TrackEvent() = default;
+  TrackEvent::~TrackEvent() = default;                     \
+  perfetto::internal::DataSourceType TrackEvent::type_;
 
 // At compile time, turns a category name represented by a static string into an
 // index into the current category registry. A build error will be generated if
