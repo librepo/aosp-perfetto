@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64b99096_e0d7c264",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T10:13:27Z",
+      "side": 1,
+      "message": "Initially added this but removed in due to the new intermediary table in this SQL.",
+      "parentUuid": "95ced2b5_e4dee41e",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 84
+      },
+      "revId": "18783c7cb1a37370ccf12255078d6587c06799a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e57e5fe_f0062e1e",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-05-02T22:10:40Z",
       "side": 1,
       "message": "Should this be InputLatency::GestureScrollBegin OR InputLatency::GestureScrollUpdate?\n\nI.E. if we\u0027ve lost the start of the scroll someone in hte back before tracing started we could still mark the scroll up top?\n\nOr would that be confusing you think?",
+      "range": {
+        "startLine": 35,
+        "startChar": 16,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "revId": "18783c7cb1a37370ccf12255078d6587c06799a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d73959_2aaf9a76",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T10:13:27Z",
+      "side": 1,
+      "message": "We will still have the scroll marked the scroll up top, this will just indicate whether we\u0027ve had a valid start or end to the scroll.",
+      "parentUuid": "5e57e5fe_f0062e1e",
       "range": {
         "startLine": 35,
         "startChar": 16,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aaa28cc_01203809",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T10:13:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff226254_8dde19ed",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 84
+      },
+      "revId": "18783c7cb1a37370ccf12255078d6587c06799a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "333a35a7_1dc2d3e8",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-05-02T22:10:40Z",
       "side": 1,
       "message": "Same question here really, though here perhaps we could actually do dur \u003d -1 in which case it would be treated as incomplete and the UI would extend it all the way to the end of the trace for us by default.",
+      "range": {
+        "startLine": 43,
+        "startChar": 16,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "18783c7cb1a37370ccf12255078d6587c06799a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ff49d2_0e02231d",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T10:13:27Z",
+      "side": 1,
+      "message": "ATM we aren\u0027t necessarily using this as the end ts for the slice displayed but will mark the end ts as -1 in the se.scroll_end_ts field below.",
+      "parentUuid": "333a35a7_1dc2d3e8",
       "range": {
         "startLine": 43,
         "startChar": 16,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec6c77d_885406c7",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T10:13:27Z",
+      "side": 1,
+      "message": "Added to a new intermediary table in this SQL.",
+      "parentUuid": "e9390db1_20d9658d",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 68
+      },
+      "revId": "18783c7cb1a37370ccf12255078d6587c06799a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19fe57c6_a8283e93",
@@ -150,6 +270,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b12f2d_03c007e4",
+        "filename": "ui/src/common/internal_layout_utils.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T10:13:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19fe57c6_a8283e93",
+      "revId": "18783c7cb1a37370ccf12255078d6587c06799a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f377c02c_31ed4385",
@@ -163,6 +301,30 @@
       "writtenOn": "2023-05-02T22:10:40Z",
       "side": 1,
       "message": "This is quite hard to understand what all the parameters are, perhaps worth pulling them out into descriptive names? Or adding comments\n\n/* layout params \u003d */ {ts: \u0027ts\u0027, dur: \u0027dur\u0027},",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "18783c7cb1a37370ccf12255078d6587c06799a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae10b388_dfc415c5",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-04T10:13:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f377c02c_31ed4385",
       "range": {
         "startLine": 48,
         "startChar": 8,
