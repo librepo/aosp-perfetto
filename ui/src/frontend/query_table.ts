@@ -159,7 +159,7 @@ class QueryTableContent implements m.ClassComponent<QueryTableContentAttrs> {
       return m('.query-error', `SQL error: ${resp.error}`);
     } else {
       return m(
-          '.query-table-container.x-scrollable',
+          '.query-table-container',
           m('table.query-table', m('thead', tableHeader), m('tbody', rows)));
     }
   }
@@ -211,7 +211,7 @@ export class QueryTable extends Panel<QueryTableAttrs> {
     const headers = [m('header.overview', ...header)];
 
     if (resp === undefined) {
-      return m('div', ...headers);
+      return m('.pf-query-panel', ...headers);
     }
 
     if (resp.statementWithOutputCount > 1) {
@@ -222,7 +222,7 @@ export class QueryTable extends Panel<QueryTableAttrs> {
                 `statement are displayed in the table below.`));
     }
 
-    return m('div', ...headers, m(QueryTableContent, {resp}));
+    return m('.pf-query-panel', ...headers, m(QueryTableContent, {resp}));
   }
 
   renderCanvas() {}
