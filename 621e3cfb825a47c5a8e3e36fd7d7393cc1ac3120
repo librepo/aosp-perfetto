@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eb8c513_bdd3c1b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-05-04T12:27:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eee1907f_d93890f9",
+      "revId": "621e3cfb825a47c5a8e3e36fd7d7393cc1ac3120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d14668c_f97eeb99",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-04T11:58:16Z",
       "side": 1,
       "message": "I think it makes sense to file a bug in the Perfetto component [1] with the exact compiler error so that others could find it if they encounter a similar problem. Also can link to the bug in the code to explain why the helper class is needed.\n\n[1] https://b.corp.google.com/issues?q\u003dstatus:open%20componentid:323270\u0026s\u003dcreated_time:desc",
+      "revId": "621e3cfb825a47c5a8e3e36fd7d7393cc1ac3120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "419fba43_6875d517",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-05-04T12:27:52Z",
+      "side": 1,
+      "message": "Done: https://b.corp.google.com/issues/280777748",
+      "parentUuid": "7d14668c_f97eeb99",
       "revId": "621e3cfb825a47c5a8e3e36fd7d7393cc1ac3120",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -69,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e11790_e7e21be4",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-05-04T12:27:52Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "47d4ba86_43566a7b",
+      "revId": "621e3cfb825a47c5a8e3e36fd7d7393cc1ac3120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcd54f57_6b37bfcb",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-05-04T11:58:16Z",
       "side": 1,
       "message": "`attrs`?",
+      "revId": "621e3cfb825a47c5a8e3e36fd7d7393cc1ac3120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fde4df2_3b5b32be",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-05-04T12:27:52Z",
+      "side": 1,
+      "message": "I found attrs isn\u0027t needed in definition (in .cc), only declaration/specialization.",
+      "parentUuid": "dcd54f57_6b37bfcb",
       "revId": "621e3cfb825a47c5a8e3e36fd7d7393cc1ac3120",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
