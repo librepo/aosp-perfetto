@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "377bbde6_2dfb8a58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-04T11:51:57Z",
+      "side": 1,
+      "message": "Thanks! Mostly looks great, a couple minor comments, some of the cross imports are not ideal at the moment but mostly they are unsolvable till we sort out plugins so that is okay for now.",
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ec7d16_8fe0dcc7",
+        "filename": "ui/src/common/internal_layout_utils.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-04T11:51:57Z",
+      "side": 1,
+      "message": "This is a lot of arguments. You might find taking an options object easier\n\n```\ninterface GenerateSqlArgs {\n  columns: string[];\n  layoutParams: {ts: string, dur: string};\n  sourceTable: string;\n  whereClause: string;\n  orderByClause: string;\n}\n\ngenerateSqlWithInternalLayout(args: GenerateSqlArgs) {\n  ...\n}\n```",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "363e28c2_c79e6c0b",
+        "filename": "ui/src/common/internal_layout_utils.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-04T11:51:57Z",
+      "side": 1,
+      "message": "nit: OVER",
+      "range": {
+        "startLine": 32,
+        "startChar": 52,
+        "endLine": 32,
+        "endChar": 56
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e55941b7_6731c5d6",
+        "filename": "ui/src/common/internal_layout_utils.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-04T11:51:57Z",
+      "side": 1,
+      "message": "Here you could make the arguments optional and check for `undefined` which might be a bit nicer",
+      "range": {
+        "startLine": 36,
+        "startChar": 22,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3077caae_62c301ce",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-04T11:51:57Z",
+      "side": 1,
+      "message": "Annoyingly JS does not cope well with `foo.push(...bar)` when `bar` can be long. See:  https://android-review.git.corp.google.com/c/platform/external/perfetto/+/1168705\n\nCould we do a for loop for these instead?",
+      "range": {
+        "startLine": 220,
+        "startChar": 23,
+        "endLine": 220,
+        "endChar": 27
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "694a734f_e37923eb",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-04T11:51:57Z",
+      "side": 1,
+      "message": "dito here.",
+      "range": {
+        "startLine": 226,
+        "startChar": 28,
+        "endLine": 226,
+        "endChar": 43
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9a60164_91e12900",
+        "filename": "ui/src/tracks/debug/details_tab.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-04T11:51:57Z",
+      "side": 1,
+      "message": "Rather than exporting this and having the cross track dependancy could we move into `\u0027../../frontend/widgets/tree\u0027` (assuming it doesn\u0027t pull in much else which I think it does not)",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97b6ff7e_31840c2f",
+        "filename": "ui/src/tracks/scroll_jank/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-04T11:51:57Z",
+      "side": 1,
+      "message": "Should this be `ChromeScrollJank` or something?",
+      "range": {
+        "startLine": 30,
+        "startChar": 47,
+        "endLine": 30,
+        "endChar": 59
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf18816_f88009e6",
+        "filename": "ui/src/tracks/scroll_jank/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-04T11:51:57Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed, TypeScript should be able to narrow the type here.\n\nTry putting this inside the if maybe?",
+      "range": {
+        "startLine": 48,
+        "startChar": 26,
+        "endLine": 48,
+        "endChar": 68
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36130800_cfdcef08",
+        "filename": "ui/src/tracks/scroll_jank/scroll_details_tab.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-04T11:51:57Z",
+      "side": 1,
+      "message": "nit: this is not needed",
+      "range": {
+        "startLine": 70,
+        "startChar": 9,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea63c92b_6c859937",
+        "filename": "ui/src/tracks/scroll_jank/scroll_details_tab.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-04T11:51:57Z",
+      "side": 1,
+      "message": "I think you can this this to here: https://source.corp.google.com/android/external/perfetto/ui/src/assets/details.scss;l\u003d295?q\u003ddetails-table-multicolumn\u0026sq\u003dpackage:android$%20f:external%2Fperfetto Rather than making it a style tag.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 14
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "629a645d_f2c5d4dc",
+        "filename": "ui/src/tracks/scroll_jank/scroll_details_tab.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-04T11:51:57Z",
+      "side": 1,
+      "message": "nit: Chrome",
+      "range": {
+        "startLine": 82,
+        "startChar": 19,
+        "endLine": 82,
+        "endChar": 20
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e354d14f_72bf8195",
+        "filename": "ui/src/tracks/scroll_jank/scroll_track.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-04T11:51:57Z",
+      "side": 1,
+      "message": "nit: camelCase for TypeScript",
+      "range": {
+        "startLine": 64,
+        "startChar": 13,
+        "endLine": 64,
+        "endChar": 27
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d7dad53_5d30e211",
+        "filename": "ui/src/tracks/scroll_jank/scroll_track.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-04T11:51:57Z",
+      "side": 1,
+      "message": "Can we use trackId here instead?",
+      "range": {
+        "startLine": 83,
+        "startChar": 21,
+        "endLine": 83,
+        "endChar": 52
+      },
+      "revId": "adab49725d4d95542040d7d77b77c3123fd4b68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
