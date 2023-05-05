@@ -1,0 +1,239 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9cafb9c_f3b29858",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T16:10:33Z",
+      "side": 1,
+      "message": "Nit, lines \u003e 72 chars",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 11
+      },
+      "revId": "f99aebe9127a360489006c76e3016a616fc768d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b02993_90f39041",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T16:10:33Z",
+      "side": 1,
+      "message": "Sorry for the delay! A few comments, otherwise looks great.\nHappy to help sorting out the merge conflicts, as they\u0027re mostly my fault.",
+      "revId": "f99aebe9127a360489006c76e3016a616fc768d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cddcdea_27424577",
+        "filename": "ui/src/frontend/sql/slice.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T16:10:33Z",
+      "side": 1,
+      "message": "Can you use the `asUtid()` function here?",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "f99aebe9127a360489006c76e3016a616fc768d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb85b668_9c29b815",
+        "filename": "ui/src/frontend/sql/slice.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T16:10:33Z",
+      "side": 1,
+      "message": "Can you use the `asUpid()` function here?",
+      "revId": "f99aebe9127a360489006c76e3016a616fc768d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "819a6ba8_0e40287c",
+        "filename": "ui/src/frontend/sql/slice.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T16:10:33Z",
+      "side": 1,
+      "message": "Same here - please use conversion functions rather than inline type assertions",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 31
+      },
+      "revId": "f99aebe9127a360489006c76e3016a616fc768d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70af44e3_fd8d7f0b",
+        "filename": "ui/src/frontend/sql_types.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T16:10:33Z",
+      "side": 1,
+      "message": "Not for now, but we should add a `Branded\u003cT\u003e` type for these.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 1
+      },
+      "revId": "f99aebe9127a360489006c76e3016a616fc768d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daa02f8b_a041a41e",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T16:10:33Z",
+      "side": 1,
+      "message": "You\u0027ll need to convert this to `import m from \u0027mithril\u0027;` since aosp/2524677",
+      "revId": "f99aebe9127a360489006c76e3016a616fc768d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2812edc1_1d26edcd",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T16:10:33Z",
+      "side": 1,
+      "message": "Ooh man, not for now but we should make a nicer way to look up thread tracks by `uitd`.",
+      "range": {
+        "startLine": 226,
+        "startChar": 1,
+        "endLine": 232,
+        "endChar": 13
+      },
+      "revId": "f99aebe9127a360489006c76e3016a616fc768d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8adf6b5e_f3246421",
+        "filename": "ui/src/frontend/widgets/tree.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T16:10:33Z",
+      "side": 1,
+      "message": "Ah, nice!",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "f99aebe9127a360489006c76e3016a616fc768d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59d06072_51e24bc3",
+        "filename": "ui/src/tracks/debug/details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T16:10:33Z",
+      "side": 1,
+      "message": "I\u0027m still in denial about using custom components as left values - kinda feel like left values should be describe what we\u0027re looking at on the right.\n\nSomething like:\n\n```suggestion\n        TreeNode,\n        {\n          left: \u0027Linked Slice\u0027,\n          right: m(SliceReference, {\n            slice: this.slice,\n          }),\n        },\n```\n\nNote: `Linked` might not be the correct wording here.",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 10
+      },
+      "revId": "f99aebe9127a360489006c76e3016a616fc768d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d4b50e_e4699f03",
+        "filename": "ui/src/tracks/debug/details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T16:10:33Z",
+      "side": 1,
+      "message": "`left` here confused me for a bit - how about `children`?",
+      "range": {
+        "startLine": 222,
+        "startChar": 10,
+        "endLine": 222,
+        "endChar": 14
+      },
+      "revId": "f99aebe9127a360489006c76e3016a616fc768d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
