@@ -49,8 +49,29 @@ FROM (
 )
 GROUP BY group_id;
 
+drop table if exists suspend_slice_from_minimal;
+create table suspend_slice_from_minimal as
+select ts, dur
+from (
+  select
+    ts,
+    lead(ts) over (order by ts) - ts as dur,
+    start,
+    lead(start) over (order by ts) as next_start
+  from(
+    select
+      ts,
+      extract_arg(arg_set_id, 'start') as start
+    from ftrace_event
+    where name = 'suspend_resume_minimal'
+  )
+)
+where start and not next_start;
+
 DROP TABLE IF EXISTS suspend_slice_;
 CREATE TABLE suspend_slice_ AS
+select ts, dur from suspend_slice_from_minimal
+union all
 SELECT
   ts,
   dur
@@ -62,7 +83,10 @@ JOIN
 WHERE
   track.name = 'Suspend/Resume Latency'
   AND (slice.name = 'syscore_resume(0)' OR slice.name = 'timekeeping_freeze(0)')
-  AND dur != -1;
+  AND dur != -1
+  and not exists(select * from suspend_slice_from_minimal);
+
+drop table suspend_slice_from_minimal;
 
 SELECT RUN_METRIC('android/counter_span_view_merged.sql',
   'table_name', 'screen_state',
