@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "645fbdb8_4843b68d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2023-05-05T21:27:31Z",
+      "side": 1,
+      "message": "Didn\u0027t look like this part of the doc was still needed and thought we could remove it to simplify it assuming the change makes sense.",
+      "revId": "8f3bb24add8c07116d33b8460282fcc8a8f775cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
