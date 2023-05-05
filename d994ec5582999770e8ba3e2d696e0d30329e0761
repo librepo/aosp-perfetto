@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10478cca_fc1598b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T17:32:46Z",
+      "side": 1,
+      "message": "Look great! The type magic is in a league of its own!\n\nI\u0027m getting some build errors on my side though 😞, is that expected?",
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99afd3e4_7845d444",
@@ -37,6 +54,23 @@
         "endLine": 22,
         "endChar": 28
       },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1110e05a_b149384c",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T17:32:46Z",
+      "side": 1,
+      "message": "I guess bigint will need to live in here soon too",
       "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -336,6 +370,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ebd2a6d_2492dbe9",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T17:32:46Z",
+      "side": 1,
+      "message": "I guess bigint will need to be added here soon",
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c75c218_f71e9989",
         "filename": "ui/src/common/event_set.ts",
         "patchSetId": 7
@@ -398,6 +449,69 @@
         "startChar": 10,
         "endLine": 791,
         "endChar": 40
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c3e3252_ad9a166b",
+        "filename": "ui/src/common/event_set_nocompile_test.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T17:32:46Z",
+      "side": 1,
+      "message": "Should this not have some extra values?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 4
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94066f0e_82afd18c",
+        "filename": "ui/src/common/event_set_unittest.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T17:32:46Z",
+      "side": 1,
+      "message": "Could you use `describe()` blocks instead of manually typing out the nesting in the test name?",
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b7e9633_695be6d7",
+        "filename": "ui/src/common/event_set_unittest.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T17:32:46Z",
+      "side": 1,
+      "message": "I\u0027m slightly confused about this test - how does it differ from the one two tests above?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 42
       },
       "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
