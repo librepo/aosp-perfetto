@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f76ac11e_67854c0e",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 5
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T14:22:06Z",
+      "side": 1,
+      "message": "I realise the CL probably pre-dates `Anchor` but we should probably switch to that",
+      "range": {
+        "startLine": 396,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 1
+      },
+      "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66006912_58dc32e4",
         "filename": "ui/src/base/pending_value.ts",
         "patchSetId": 5
@@ -235,6 +258,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e65a583d_67704b8d",
+        "filename": "ui/src/frontend/thread_and_process_info.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T14:22:06Z",
+      "side": 1,
+      "message": "I\u0027d use `??` rather than `||` so we only undefine nullish values rather than all falsey values.\n\nAlso, can we move the type assertions to special function that handles the conversion? The danger of doing the type assertions here is we lose the type check on numbers. I ran into a lot of issues when converting Timestamps to bigints relating to similar type assertions.\n\nSomething like:\n```\n// TS will error when we try to pass in !numbers\nfunction toTPTimestamp(ts: number): TPTimestamp {\n  return ts as TPTimestamp;\n}\n```",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1f93aec_bad40ab9",
         "filename": "ui/src/frontend/thread_and_process_info.ts",
         "patchSetId": 5
@@ -246,6 +292,29 @@
       "writtenOn": "2023-02-27T18:36:00Z",
       "side": 1,
       "message": "This is obviously down to personal preference, but you could define this in one chunk like so:\n```\nresult \u003d {\n  \u0027Name\u0027: value(process.name),\n  \u0027Parent process: processReference(parentProcess),\n  ... etc ...\n}\n```\n.. which saves duping `result[..]` every line.",
+      "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc8b9af_2cc0ce22",
+        "filename": "ui/src/frontend/thread_and_process_info.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-05T14:22:06Z",
+      "side": 1,
+      "message": "Same here re. `??` and type assertions",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 79
+      },
       "revId": "5d2e3417ab7bd7eac1a7790148484730560442cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
