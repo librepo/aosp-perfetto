@@ -52,6 +52,24 @@
       "parentUuid": "4cad3524_25b5a05b",
       "revId": "f75068ef216c5cdf43fc5e280e596f25d301dad7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c691fec5_60880fc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-05T14:18:30Z",
+      "side": 1,
+      "message": "Thanks a lot, this should preserve the current behavior!",
+      "parentUuid": "4ddb6bd6_40999b91",
+      "revId": "f75068ef216c5cdf43fc5e280e596f25d301dad7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
