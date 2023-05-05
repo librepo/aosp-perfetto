@@ -58,6 +58,11 @@ class Storage {
                              const void* data_start,
                              uint32_t compare_elements_count,
                              RowMap&) const = 0;
+
+  virtual void* DataAtIndex(uint32_t) const = 0;
+
+  virtual uint32_t size() const = 0;
+  virtual const void* data() const = 0;
 };
 
 }  // namespace column
