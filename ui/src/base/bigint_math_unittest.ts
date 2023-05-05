@@ -12,9 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  BigintMath as BIM,
-} from './bigint_math';
+import {BigintMath as BIM} from './bigint_math';
 
 describe('BigIntMath.bitCeil', () => {
   it('rounds powers of 2 to themselves', () => {
@@ -39,7 +37,7 @@ describe('BigIntMath.bitCeil', () => {
   });
 });
 
-describe('BigIntMath.bigFloor', () => {
+describe('BigIntMath.bitFloor', () => {
   it('rounds powers of 2 to themselves', () => {
     expect(BIM.bitFloor(1n)).toBe(1n);
     expect(BIM.bitFloor(2n)).toBe(2n);
@@ -62,28 +60,32 @@ describe('BigIntMath.bigFloor', () => {
   });
 });
 
-describe('quantize', () => {
-  it('should quantize a number to the nearest multiple of a stepsize', () => {
-    expect(BIM.quantizeFloor(10n, 2n)).toEqual(10n);
-    expect(BIM.quantizeFloor(11n, 2n)).toEqual(10n);
-    expect(BIM.quantizeFloor(12n, 2n)).toEqual(12n);
-    expect(BIM.quantizeFloor(13n, 2n)).toEqual(12n);
-
-    expect(BIM.quantizeFloor(9n, 4n)).toEqual(8n);
-    expect(BIM.quantizeFloor(10n, 4n)).toEqual(8n);
-    expect(BIM.quantizeFloor(11n, 4n)).toEqual(8n);
-    expect(BIM.quantizeFloor(12n, 4n)).toEqual(12n);
-    expect(BIM.quantizeFloor(13n, 4n)).toEqual(12n);
+describe('BigIntMath.log2', () => {
+  it('calcs exact powers of 2', () => {
+    expect(BIM.log2(1n)).toStrictEqual([0, 0n]);
+    expect(BIM.log2(2n)).toStrictEqual([1, 0n]);
+    expect(BIM.log2(4n)).toStrictEqual([2, 0n]);
+    expect(BIM.log2(4294967296n)).toStrictEqual([32, 0n]);
+    expect(BIM.log2(2305843009213693952n)).toStrictEqual([61, 0n]);
   });
 
-  it('should return value if stepsize is smaller than 1', () => {
-    expect(BIM.quantizeFloor(123n, 0n)).toEqual(123n);
-    expect(BIM.quantizeFloor(123n, -10n)).toEqual(123n);
+  it('rounds non powers of 2 down to nearest power of 2', () => {
+    expect(BIM.log2(3n)).toStrictEqual([1, 1n]);
+    expect(BIM.log2(11n)).toStrictEqual([3, 3n]);
+    expect(BIM.log2(33n)).toStrictEqual([5, 1n]);
+    expect(BIM.log2(63n)).toStrictEqual([5, 31n]);
+    expect(BIM.log2(1234567890123456789n))
+        .toStrictEqual([60, 81646385516609813n]);
+  });
+
+  it('returns 0 for 0n and negative numbers', () => {
+    expect(BIM.log2(0n)).toStrictEqual([0, -1n]);
+    expect(BIM.log2(-123n)).toStrictEqual([0, -124n]);
   });
 });
 
-describe('quantizeRound', () => {
-  it('should quantize a number to the nearest multiple of a stepsize', () => {
+describe('quantize', () => {
+  it('should round an int to the nearest multiple of a stepsize', () => {
     expect(BIM.quantize(0n, 2n)).toEqual(0n);
     expect(BIM.quantize(1n, 2n)).toEqual(2n);
     expect(BIM.quantize(2n, 2n)).toEqual(2n);
@@ -102,6 +104,46 @@ describe('quantizeRound', () => {
   it('should return value if stepsize is smaller than 1', () => {
     expect(BIM.quantize(123n, 0n)).toEqual(123n);
     expect(BIM.quantize(123n, -10n)).toEqual(123n);
+  });
+});
+
+describe('quantizeFloor', () => {
+  it('should round an int down to the nearest multiple of a stepsize', () => {
+    expect(BIM.quantizeFloor(10n, 2n)).toEqual(10n);
+    expect(BIM.quantizeFloor(11n, 2n)).toEqual(10n);
+    expect(BIM.quantizeFloor(12n, 2n)).toEqual(12n);
+    expect(BIM.quantizeFloor(13n, 2n)).toEqual(12n);
+
+    expect(BIM.quantizeFloor(9n, 4n)).toEqual(8n);
+    expect(BIM.quantizeFloor(10n, 4n)).toEqual(8n);
+    expect(BIM.quantizeFloor(11n, 4n)).toEqual(8n);
+    expect(BIM.quantizeFloor(12n, 4n)).toEqual(12n);
+    expect(BIM.quantizeFloor(13n, 4n)).toEqual(12n);
+  });
+
+  it('should return value if stepsize is smaller than 1', () => {
+    expect(BIM.quantizeFloor(123n, 0n)).toEqual(123n);
+    expect(BIM.quantizeFloor(123n, -10n)).toEqual(123n);
+  });
+});
+
+describe('quantizeCeil', () => {
+  it('should round an int up to the nearest multiple of a stepsize', () => {
+    expect(BIM.quantizeCeil(10n, 2n)).toEqual(10n);
+    expect(BIM.quantizeCeil(11n, 2n)).toEqual(12n);
+    expect(BIM.quantizeCeil(12n, 2n)).toEqual(12n);
+    expect(BIM.quantizeCeil(13n, 2n)).toEqual(14n);
+
+    expect(BIM.quantizeCeil(9n, 4n)).toEqual(12n);
+    expect(BIM.quantizeCeil(10n, 4n)).toEqual(12n);
+    expect(BIM.quantizeCeil(11n, 4n)).toEqual(12n);
+    expect(BIM.quantizeCeil(12n, 4n)).toEqual(12n);
+    expect(BIM.quantizeCeil(13n, 4n)).toEqual(16n);
+  });
+
+  it('should return value if stepsize is smaller than 1', () => {
+    expect(BIM.quantizeCeil(123n, 0n)).toEqual(123n);
+    expect(BIM.quantizeCeil(123n, -10n)).toEqual(123n);
   });
 });
 

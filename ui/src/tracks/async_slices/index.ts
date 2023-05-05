@@ -12,9 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {BigintMath} from '../../base/bigint_math';
 import {PluginContext} from '../../common/plugin_api';
-import {LONG_NULL, NUM, STR} from '../../common/query_result';
-import {fromNs, TPDuration, TPTime} from '../../common/time';
+import {LONG, LONG_NULL, NUM, STR} from '../../common/query_result';
+import {TPDuration, TPTime} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {
   TrackController,
@@ -33,8 +34,8 @@ export interface Data extends TrackData {
   // Slices are stored in a columnar fashion. All fields have the same length.
   strings: string[];
   sliceIds: Float64Array;
-  starts: Float64Array;
-  ends: Float64Array;
+  starts: BigInt64Array;
+  ends: BigInt64Array;
   depths: Uint16Array;
   titles: Uint16Array;  // Index in |strings|.
   isInstant: Uint16Array;
@@ -47,12 +48,12 @@ class AsyncSliceTrackController extends TrackController<Config, Data> {
 
   async onBoundsChange(start: TPTime, end: TPTime, resolution: TPDuration):
       Promise<Data> {
-    const pxSize = this.pxSize();
-
     // ns per quantization bucket (i.e. ns per pixel). /2 * 2 is to force it to
     // be an even number, so we can snap in the middle.
-    const bucketNs =
-        Math.max(Math.round(Number(resolution) * pxSize / 2) * 2, 1);
+    const bucketSize = BigintMath.max(
+        BigintMath.quantize(resolution * BigInt(this.pxSize()), 2n),
+        1n,
+    );
 
     if (this.maxDurNs === 0n) {
       const maxDurResult = await this.query(`
@@ -65,7 +66,7 @@ class AsyncSliceTrackController extends TrackController<Config, Data> {
 
     const queryRes = await this.query(`
       SELECT
-        (ts + ${bucketNs / 2}) / ${bucketNs} * ${bucketNs} as tsq,
+        (ts + ${bucketSize / 2n}) / ${bucketSize} * ${bucketSize} as tsq,
         ts,
         max(iif(dur = -1, (SELECT end_ts FROM trace_bounds) - ts, dur)) as dur,
         layout_depth as depth,
@@ -90,8 +91,8 @@ class AsyncSliceTrackController extends TrackController<Config, Data> {
       length: numRows,
       strings: [],
       sliceIds: new Float64Array(numRows),
-      starts: new Float64Array(numRows),
-      ends: new Float64Array(numRows),
+      starts: new BigInt64Array(numRows),
+      ends: new BigInt64Array(numRows),
       depths: new Uint16Array(numRows),
       titles: new Uint16Array(numRows),
       isInstant: new Uint16Array(numRows),
@@ -109,9 +110,9 @@ class AsyncSliceTrackController extends TrackController<Config, Data> {
     }
 
     const it = queryRes.iter({
-      tsq: NUM,
-      ts: NUM,
-      dur: NUM,
+      tsq: LONG,
+      ts: LONG,
+      dur: LONG,
       depth: NUM,
       name: STR,
       id: NUM,
@@ -124,11 +125,12 @@ class AsyncSliceTrackController extends TrackController<Config, Data> {
       const durNs = it.dur;
       const endNs = startNs + durNs;
 
-      let endNsQ = Math.floor((endNs + bucketNs / 2 - 1) / bucketNs) * bucketNs;
-      endNsQ = Math.max(endNsQ, startNsQ + bucketNs);
+      // TODO(stevegolton): What does this acheive???
+      let endNsQ = ((endNs + bucketSize / 2n - 1n) / bucketSize) * bucketSize;
+      endNsQ = BigintMath.max(endNsQ, startNsQ + bucketSize);
 
-      slices.starts[row] = fromNs(startNsQ);
-      slices.ends[row] = fromNs(endNsQ);
+      slices.starts[row] = startNsQ;
+      slices.ends[row] = endNsQ;
       slices.depths[row] = it.depth;
       slices.titles[row] = internString(it.name);
       slices.sliceIds[row] = it.id;
