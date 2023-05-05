@@ -4518,6 +4518,7 @@ TEST_P(PerfettoApiTest, CustomDataSource) {
 TEST_P(PerfettoApiTest, QueryServiceState) {
   class QueryTestDataSource : public perfetto::DataSource<QueryTestDataSource> {
   };
+  PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(QueryTestDataSource);
   RegisterDataSource<QueryTestDataSource>("query_test_data_source");
   perfetto::test::SyncProducers();
 

@@ -176,3 +176,4 @@ BENCHMARK(BM_TracingTrackEventBasic);
 BENCHMARK(BM_TracingTrackEventDebugAnnotations);
 BENCHMARK(BM_TracingTrackEventDisabled);
 BENCHMARK(BM_TracingTrackEventLambda);
+PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(BenchmarkDataSource);
