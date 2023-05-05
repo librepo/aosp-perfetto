@@ -232,6 +232,20 @@ describe('Time', () => {
     expect(mkTime('12983423847.332533').toString()).toBe('12983423847.332533');
     expect(new HPTime(234n).toString()).toBe('234');
   });
+
+  it('should calculate absolute', () => {
+    let result = new HPTime(-1n, 0.3).abs();
+    expect(result.base).toEqual(0n);
+    expect(result.offset).toBeCloseTo(0.7);
+
+    result = new HPTime(1n, 0.3).abs();
+    expect(result.base).toEqual(1n);
+    expect(result.offset).toBeCloseTo(0.3);
+
+    result = new HPTime(0n, -0.3).abs();
+    expect(result.base).toEqual(0n);
+    expect(result.offset).toBeCloseTo(0.3);
+  });
 });
 
 describe('HighPrecisionTimeSpan', () => {

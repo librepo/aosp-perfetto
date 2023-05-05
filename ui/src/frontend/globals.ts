@@ -86,8 +86,8 @@ export interface FlowPoint {
   sliceName: string;
   sliceCategory: string;
   sliceId: number;
-  sliceStartTs: number;
-  sliceEndTs: number;
+  sliceStartTs: TPTime;
+  sliceEndTs: TPTime;
   // Thread and process info. Only set in sliceSelected not in areaSelected as
   // the latter doesn't display per-flow info and it'd be a waste to join
   // additional tables for undisplayed info in that case. Nothing precludes
@@ -108,7 +108,7 @@ export interface Flow {
 
   begin: FlowPoint;
   end: FlowPoint;
-  dur: number;
+  dur: TPDuration;
 
   category?: string;
   name?: string;
@@ -148,7 +148,7 @@ export interface FlamegraphDetails {
 
 export interface CpuProfileDetails {
   id?: number;
-  ts?: number;
+  ts?: TPTime;
   utid?: number;
   stack?: CallsiteInfo[];
 }
@@ -562,8 +562,8 @@ class Globals {
     const timePerPx = HighPrecisionTime.max(
         timeScale.pxDeltaToDuration(1), new HighPrecisionTime(1n));
 
-    const resolutionBig = BigintMath.bitFloor(timePerPx.toTPTime());
-    return resolutionBig;
+    const resolution = BigintMath.bitFloor(timePerPx.toTPTime());
+    return resolution;
   }
 
   getCurrentEngine(): EngineConfig|undefined {
