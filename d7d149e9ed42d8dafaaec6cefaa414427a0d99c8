@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b45c1a_7738456e",
+        "filename": "test/cmdline_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-05T17:30:16Z",
+      "side": 1,
+      "message": "Unused?",
+      "range": {
+        "startLine": 950,
+        "startChar": 2,
+        "endLine": 950,
+        "endChar": 49
+      },
+      "revId": "d7d149e9ed42d8dafaaec6cefaa414427a0d99c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7097c0f_bbec63d0",
+        "filename": "test/cmdline_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-05T17:30:16Z",
+      "side": 1,
+      "message": "There are other tests in this file that create this file. Can you remind me who deletes that?",
+      "range": {
+        "startLine": 954,
+        "startChar": 32,
+        "endLine": 954,
+        "endChar": 53
+      },
+      "revId": "d7d149e9ed42d8dafaaec6cefaa414427a0d99c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
