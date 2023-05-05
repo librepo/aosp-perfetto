@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2217b2a5_133cfdc9",
+        "filename": "src/trace_processor/metrics/sql/android/android_batt.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2023-05-05T15:51:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7120322_b2de4dae",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 48
+      },
+      "revId": "450270e2849468fd728d84c9c40b0e0ba682d29a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4add15a_80007271",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10468e30_8ceddb32",
+        "filename": "src/trace_processor/metrics/sql/android/android_batt.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2023-05-05T15:51:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4add15a_80007271",
+      "range": {
+        "startLine": 64,
+        "startChar": 47,
+        "endLine": 65,
+        "endChar": 21
+      },
+      "revId": "450270e2849468fd728d84c9c40b0e0ba682d29a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84afc5d7_7847d664",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-05T15:01:55Z",
       "side": 1,
       "message": "Structuring these queries using WITH would make things easier to read than doing nested selects",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 3
+      },
+      "revId": "450270e2849468fd728d84c9c40b0e0ba682d29a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75c25026_420d8a92",
+        "filename": "src/trace_processor/metrics/sql/android/android_batt.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2023-05-05T15:51:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "84afc5d7_7847d664",
       "range": {
         "startLine": 56,
         "startChar": 8,
