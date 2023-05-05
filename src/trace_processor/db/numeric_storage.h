@@ -28,8 +28,8 @@ namespace column {
 
 class NumericStorage : public Storage {
  public:
-  NumericStorage(const void* data, ColumnType type)
-      : type_(type), data_(data) {}
+  NumericStorage(void* data, ColumnType type, uint32_t size)
+      : type_(type), data_(data), size_(size) {}
 
   void StableSort(std::vector<uint32_t>&) const override;
 
@@ -56,9 +56,24 @@ class NumericStorage : public Storage {
                      uint32_t num_elements,
                      RowMap&) const override;
 
+  uint32_t size() const override { return size_; }
+
+  const void* data() const override { return data_; }
+
+  void* DataAtIndex(uint32_t n) const override {
+    return std::visit(
+        [this, n](auto type_val) {
+          using T = decltype(type_val);
+          T* typed_start = static_cast<T*>(data_);
+          return static_cast<void*>(typed_start + n);
+        },
+        *GetNumericTypeVariant(type_));
+  }
+
  private:
   const ColumnType type_;
-  const void* data_;
+  void* data_;
+  const uint32_t size_;
 };
 
 }  // namespace column

@@ -130,6 +130,7 @@ void NumericStorage::CompareFast(FilterOp op,
                                  const void* start,
                                  uint32_t num_elements,
                                  BitVector::Builder& builder) const {
+  PERFETTO_DCHECK(num_elements % BitVector::kBitsInWord == 0);
   std::optional<NumericValue> val = GetNumericTypeVariant(type_, sql_val);
 
   // If the value is invalid we should just ignore those elements.
