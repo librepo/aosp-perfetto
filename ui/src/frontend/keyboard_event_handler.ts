@@ -247,7 +247,8 @@ function findTimeRangeOfSelection(): {startTs: number, endTs: number} {
     // TODO(hjd): Make focus selection work for logs.
   } else if (
       selection.kind === 'DEBUG_SLICE' ||
-      selection.kind === 'TOP_LEVEL_SCROLL') {
+      selection.kind === 'TOP_LEVEL_SCROLL' ||
+      selection.kind === 'JANK_EVENT_LATENCY') {
     startTs = selection.startS;
     if (selection.durationS > 0) {
       endTs = startTs + selection.durationS;

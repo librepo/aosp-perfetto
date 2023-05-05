@@ -18,6 +18,9 @@ import {
   PivotTree,
   TableColumn,
 } from '../frontend/pivot_table_types';
+import {
+  JankyEventLatencySelection,
+} from '../tracks/scroll_jank/event_latency_track';
 import {TopLevelScrollSelection} from '../tracks/scroll_jank/scroll_track';
 
 import {Direction} from './event_set';
@@ -380,7 +383,7 @@ export type Selection =
     (NoteSelection|SliceSelection|CounterSelection|HeapProfileSelection|
      CpuProfileSampleSelection|ChromeSliceSelection|ThreadStateSelection|
      AreaSelection|PerfSamplesSelection|LogSelection|DebugSliceSelection|
-     TopLevelScrollSelection)&{trackId?: string};
+     TopLevelScrollSelection|JankyEventLatencySelection)&{trackId?: string};
 export type SelectionKind = Selection['kind'];  // 'THREAD_STATE' | 'SLICE' ...
 
 export interface Pagination {
