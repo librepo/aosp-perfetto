@@ -40,8 +40,8 @@ perfetto_unittest_source_set("unittests") {
     "../../../gn:default_deps",
     "../../../gn:gtest_and_gmock",
   ]
-  sources = [
-    "http_server_unittest.cc",
-    "sha1_unittest.cc",
-  ]
+  sources = [ "sha1_unittest.cc" ]
+  if (perfetto_build_standalone || is_perfetto_build_generator) {
+    sources += [ "http_server_unittest.cc" ]
+  }
 }
