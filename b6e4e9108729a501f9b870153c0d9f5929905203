@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec9212e_91da8990",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-05T14:48:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af3874aa_58b3ec3c",
+      "revId": "b6e4e9108729a501f9b870153c0d9f5929905203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "041b651a_2674c3fd",
@@ -58,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a706b1ff_2a2e72b7",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-05T14:48:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "041b651a_2674c3fd",
+      "range": {
+        "startLine": 854,
+        "startChar": 20,
+        "endLine": 854,
+        "endChar": 75
+      },
+      "revId": "b6e4e9108729a501f9b870153c0d9f5929905203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1512145a_30a45ba6",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-05-05T14:06:14Z",
       "side": 1,
       "message": "Can you add a \n`PERFETTO_CHECK(status \u003d\u003d Z_OK)` here\n\nAny other value !\u003d Z_OK / Z_STREAM_END means an error occurred, in which case we shouldn\u0027t loop forever",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 4
+      },
+      "revId": "b6e4e9108729a501f9b870153c0d9f5929905203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85237242_864275ba",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-05T14:48:14Z",
+      "side": 1,
+      "message": "Good point. deflate documentation says that this can also return Z_BUF_ERROR: https://cs.android.com/android/platform/superproject/+/master:external/zlib/zlib.h;l\u003d371;drc\u003dee216c0f6413dc2671f07106346d08ccb47cf645 so I added that to the check as well",
+      "parentUuid": "1512145a_30a45ba6",
       "range": {
         "startLine": 123,
         "startChar": 0,
