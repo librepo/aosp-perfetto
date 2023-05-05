@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2332fd_eaf60e37",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2945,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-05T16:10:10Z",
+      "side": 1,
+      "message": "You don\u0027t need to do this. slice_tracker will ignore any ends which don\u0027t have a start.",
+      "range": {
+        "startLine": 2940,
+        "startChar": 0,
+        "endLine": 2945,
+        "endChar": 0
+      },
+      "revId": "72ae797f17c2281795b0a973eb95851272ecf16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
