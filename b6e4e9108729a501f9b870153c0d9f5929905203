@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc2441b_2489810e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-05T14:06:14Z",
+      "side": 1,
+      "message": "Good stuff. I spent some time doing a proper pass on the zlib thing.\nLGTM with few final comments.",
+      "revId": "b6e4e9108729a501f9b870153c0d9f5929905203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af3874aa_58b3ec3c",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-05T14:06:14Z",
+      "side": 1,
+      "message": "add a \n```\n// TODO(b/xxx): this code path will go away after Android U.\nCompression has been moved to the service. This code is here only\nas a fallback in case of bugs in the U timeframe.\n```",
+      "revId": "b6e4e9108729a501f9b870153c0d9f5929905203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041b651a_2674c3fd",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-05T14:06:14Z",
+      "side": 1,
+      "message": "IMHO it\u0027s a bit more clear if you say\n\"COMPRESSION_TYPE_DEFLATE is not supported in the current build configuration. Skipping compression.\" because\n\n1) You make it clear that things work anyways, just not as requested.\n2) YOu make it clear where it came from (you can search for COMPRESSION_TYPE_DEFLATE and that will lead you to the config very quickly)",
+      "range": {
+        "startLine": 854,
+        "startChar": 20,
+        "endLine": 854,
+        "endChar": 75
+      },
+      "revId": "b6e4e9108729a501f9b870153c0d9f5929905203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1512145a_30a45ba6",
+        "filename": "src/tracing/core/zlib_compressor.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-05T14:06:14Z",
+      "side": 1,
+      "message": "Can you add a \n`PERFETTO_CHECK(status \u003d\u003d Z_OK)` here\n\nAny other value !\u003d Z_OK / Z_STREAM_END means an error occurred, in which case we shouldn\u0027t loop forever",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 4
+      },
+      "revId": "b6e4e9108729a501f9b870153c0d9f5929905203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

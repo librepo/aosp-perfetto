@@ -157,6 +157,30 @@
       },
       "revId": "963b1a0ecf885498f54aaca24339bb862c610f94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14d6746a_2c84a26f",
+        "filename": "src/tracing/core/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-05T14:06:14Z",
+      "side": 1,
+      "message": "\u003e \u003e shouldn\u0027t only zlib_compressor depend on zlib? why the zlib dep is also here? (not a big deal, just curiou)\n\u003e \n\u003e The unit tests depend on it for decompression.\n\nYeah but technically the unittest target needs to depend itself on zlib, because it\u0027s using zlib for decompression as you say. SHouldn\u0027t depedn on the fact that a dependency happens to pull it in. It\u0027s essentially IWYU applied to targets (which you are doing correctly here).\n\n\nIn any case it\u0027s not a big enough deal to warrant too many back and forth. Do whatever at this point :) \n\n\u003e \n\u003e \u003e rather than the extra source_set\n\u003e \n\u003e I made a separate source_set so that only traced depends on it, nothing else.\n\n\nAh fair. It\u0027s sorta of a way to say \"nothing else should accidentally also depend on zlib\", right? ack",
+      "parentUuid": "ab170f9d_561973da",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 25
+      },
+      "revId": "963b1a0ecf885498f54aaca24339bb862c610f94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
