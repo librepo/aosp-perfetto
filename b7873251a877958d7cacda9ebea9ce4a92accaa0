@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b4ad52a_ee0139d3",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-05T13:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b54b4e6a_3fa5c67a",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 7
+      },
+      "revId": "b7873251a877958d7cacda9ebea9ce4a92accaa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "042809bd_5ed14f4e",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce92f5a_07f79073",
+        "filename": "src/trace_processor/containers/bit_vector_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-05T13:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "042809bd_5ed14f4e",
+      "range": {
+        "startLine": 575,
+        "startChar": 46,
+        "endLine": 583,
+        "endChar": 38
+      },
+      "revId": "b7873251a877958d7cacda9ebea9ce4a92accaa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26471a3e_9f75e9f0",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-05T12:44:58Z",
       "side": 1,
       "message": "not clear to me how this is a stress test?",
+      "range": {
+        "startLine": 66,
+        "startChar": 22,
+        "endLine": 66,
+        "endChar": 39
+      },
+      "revId": "b7873251a877958d7cacda9ebea9ce4a92accaa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c89e42b_ec12e923",
+        "filename": "src/trace_processor/db/storage_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-05T13:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26471a3e_9f75e9f0",
       "range": {
         "startLine": 66,
         "startChar": 22,
