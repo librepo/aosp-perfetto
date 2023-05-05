@@ -90,4 +90,7 @@ export interface PluginInfo {
   // some situations it can be called multiple times - for example
   // when the user is toggling plugins on/off.
   activate: (ctx: PluginContext) => void;
+
+  // This function is called when the detailsPanel is selected.
+  handleDetailsPanelSelectionChange?: (newSelection?: Selection) => void;
 }

@@ -18,7 +18,11 @@ import {Selection} from '../../common/state';
 import {CURRENT_SELECTION_TAG} from '../../frontend/details_panel';
 import {globals} from '../../frontend/globals';
 
-import {EventLatencyTrack} from './event_latency_track';
+import {EventLatenciesTab} from './event_latency_details_tab';
+import {
+  EventLatencyTrack,
+  JANK_EVENT_LATENCY_KIND,
+} from './event_latency_track';
 import {TopLevelScrollDetailsTab} from './scroll_details_tab';
 import {
   TOP_LEVEL_SCROLL_KIND,
@@ -35,20 +39,38 @@ export const ENABLE_SCROLL_JANK_PLUGIN_V2 = featureFlags.register({
 });
 
 function onDetailsPanelSelectionChange(newSelection?: Selection) {
-  if (newSelection === undefined ||
-      newSelection.kind !== TOP_LEVEL_SCROLL_KIND) {
+  if (newSelection === undefined) {
     return;
   }
+
   const bottomTabList = globals.bottomTabList;
   if (!bottomTabList) return;
-  bottomTabList.addTab({
-    kind: TopLevelScrollDetailsTab.kind,
-    tag: CURRENT_SELECTION_TAG,
-    config: {
-      sqlTableName: newSelection.sqlTableName,
-      id: newSelection.id,
-    },
-  });
+
+  switch (newSelection.kind) {
+    case TOP_LEVEL_SCROLL_KIND:
+      bottomTabList.addTab({
+        kind: TopLevelScrollDetailsTab.kind,
+        tag: CURRENT_SELECTION_TAG,
+        config: {
+          sqlTableName: newSelection.sqlTableName,
+          id: newSelection.id,
+        },
+      });
+      break;
+    case JANK_EVENT_LATENCY_KIND:
+      bottomTabList.addTab({
+        kind: EventLatenciesTab.kind,
+        tag: CURRENT_SELECTION_TAG,
+        config: {
+          sqlTableName: newSelection.sqlTableName,
+          id: newSelection.id,
+          causeTrackId: newSelection.causeTrackId,
+        },
+      });
+      break;
+    default:
+      break;
+  }
 }
 
 function activate(ctx: PluginContext) {
