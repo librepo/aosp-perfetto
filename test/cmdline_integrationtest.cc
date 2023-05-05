@@ -945,6 +945,15 @@ TEST_F(PerfettoCmdlineTest, Clone) {
                    /*use_explicit_clone=*/true);
 }
 
+// Regression test for b/279753347 .
+TEST_F(PerfettoCmdlineTest, UnavailableBugreportLeavesNoEmptyFiles) {
+  const std::string path = RandomTraceFileName();
+  Exec perfetto_br_proc = ExecPerfetto({"--save-for-bugreport"});
+  StartServiceIfRequiredNoNewExecsAfterThis();
+  perfetto_br_proc.Run(&stderr_);
+  ASSERT_FALSE(base::FileExists(GetBugreportTracePath()));
+}
+
 // Tests that SaveTraceForBugreport() works also if the trace has triggers
 // defined and those triggers have not been hit. This is a regression test for
 // b/188008375 .
