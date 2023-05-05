@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7120322_b2de4dae",
+        "filename": "src/trace_processor/metrics/sql/android/android_batt.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-05T15:01:55Z",
+      "side": 1,
+      "message": "nit: here and below: capitalize all SQL keywords.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 48
+      },
+      "revId": "450270e2849468fd728d84c9c40b0e0ba682d29a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4add15a_80007271",
+        "filename": "src/trace_processor/metrics/sql/android/android_batt.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-05T15:01:55Z",
+      "side": 1,
+      "message": "The ftrace_event table is banned in metrics as it\u0027s perfectly possible to use have that table disabled (e.g. in trace processor\u0027s Python API). Please parse this inside trace processor if you need it here.",
+      "range": {
+        "startLine": 64,
+        "startChar": 47,
+        "endLine": 65,
+        "endChar": 21
+      },
+      "revId": "450270e2849468fd728d84c9c40b0e0ba682d29a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84afc5d7_7847d664",
+        "filename": "src/trace_processor/metrics/sql/android/android_batt.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-05T15:01:55Z",
+      "side": 1,
+      "message": "Structuring these queries using WITH would make things easier to read than doing nested selects",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 3
+      },
+      "revId": "450270e2849468fd728d84c9c40b0e0ba682d29a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
