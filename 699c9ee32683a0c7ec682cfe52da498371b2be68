@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc4d963_745f36d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-08T16:22:29Z",
+      "side": 1,
+      "message": "This patch can be abandoned as https://r.android.com/2581971 should fix this in a much simpler way.",
+      "revId": "699c9ee32683a0c7ec682cfe52da498371b2be68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
