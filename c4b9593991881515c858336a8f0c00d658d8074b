@@ -177,6 +177,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "011feb45_e030e3eb",
+        "filename": "src/profiling/common/CpuStatInfo.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1995440
+      },
+      "writtenOn": "2023-05-08T15:07:29Z",
+      "side": 1,
+      "message": "We tried integrating the ListFilesRecursive.\nIt goes through all the sub directories available for all the files and creates a huge data structure of files on which we are not interested in.\nIt may cause some stability issues.\n\nWhere as the ReaEntry lists out the directories which are present in current directry only. \nI have added logs for both of the cases in the bugnizer https://partnerissuetracker.corp.google.com/issues/271360370, please have a look.",
+      "parentUuid": "d579ea1f_27fa7723",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "c4b9593991881515c858336a8f0c00d658d8074b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33e4479f_fbee931b",
         "filename": "src/profiling/common/CpuStatInfo.h",
         "patchSetId": 3
