@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d80c097b_c24edfff",
+        "filename": "src/trace_processor/tp_metatrace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-08T15:59:16Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a uint32_t. I think we will get into all sorts of trouble if we treat a bitmask as an enum value: not sure if the compiler will optimize assuming that the intermediate values cannot exist.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 9
+      },
+      "revId": "ed667fd82a8aaa6c08ccff59f90c355eb3e555a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
