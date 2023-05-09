@@ -45,6 +45,30 @@
       },
       "revId": "7bd15afac84dd6f8d11134730d7d083b0fec6fe4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640d8259_8e1e5bdc",
+        "filename": "test/trace_processor/diff_tests/chrome/chrome_tasks.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-05-09T19:02:46Z",
+      "side": 1,
+      "message": "+1 to follow up bug",
+      "parentUuid": "8c71a22b_db19b1ef",
+      "range": {
+        "startLine": 27,
+        "startChar": 44,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "7bd15afac84dd6f8d11134730d7d083b0fec6fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
