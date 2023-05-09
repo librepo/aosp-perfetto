@@ -269,6 +269,30 @@
       },
       "revId": "02454064e4008c7538b6ceeaabe4b01d727709dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a100e35_0e74c39f",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-09T21:51:35Z",
+      "side": 1,
+      "message": "I\u0027d prefer we fix that before we land this (it should be a pretty straightforward fix) as otherwise this will cause all sorts of problems.",
+      "parentUuid": "d8188665_d4b7015c",
+      "range": {
+        "startLine": 180,
+        "startChar": 27,
+        "endLine": 180,
+        "endChar": 61
+      },
+      "revId": "02454064e4008c7538b6ceeaabe4b01d727709dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

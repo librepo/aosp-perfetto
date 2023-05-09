@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cfca488_1a0d9a7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-09T21:51:35Z",
+      "side": 1,
+      "message": "Overall looks great % some nits.",
+      "revId": "2e4e1854e7d110b00c034b1203f7a2460b5a024d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf484da8_221e397e",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-09T21:51:35Z",
+      "side": 1,
+      "message": "LIKE is banned in trace processor. Please use GLOB.",
+      "range": {
+        "startLine": 179,
+        "startChar": 6,
+        "endLine": 179,
+        "endChar": 39
+      },
+      "revId": "2e4e1854e7d110b00c034b1203f7a2460b5a024d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c31bd4_186a6c28",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-09T21:51:35Z",
+      "side": 1,
+      "message": "Can we partition by track_id instead? Will be faster.",
+      "range": {
+        "startLine": 185,
+        "startChar": 33,
+        "endLine": 185,
+        "endChar": 43
+      },
+      "revId": "2e4e1854e7d110b00c034b1203f7a2460b5a024d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
