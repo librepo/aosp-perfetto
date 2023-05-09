@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c65237_be92e332",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-09T15:31:45Z",
+      "side": 1,
+      "message": "Attempt n at releasing stable. There is no bug complaints at canary so far so I plan to fast forward to there and skip over the various brokenness. ptal.",
+      "revId": "1b8de44522f33d371def110325bf31b847c1f5c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
