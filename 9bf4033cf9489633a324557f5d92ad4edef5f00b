@@ -52,6 +52,24 @@
       "parentUuid": "ef1ef5e8_181a7e9e",
       "revId": "9bf4033cf9489633a324557f5d92ad4edef5f00b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d05f55f_f6848ac1",
+        "filename": "protos/perfetto/config/android/android_track_event_sysprop_guard_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2023-05-09T01:48:06Z",
+      "side": 1,
+      "message": "As discussed, this has been reworked to avoid persistent sysprops.",
+      "parentUuid": "87bdd95d_c0d91221",
+      "revId": "9bf4033cf9489633a324557f5d92ad4edef5f00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
