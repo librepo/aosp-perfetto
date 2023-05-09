@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ace6ad7_ea482213",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-09T17:13:15Z",
+      "side": 1,
+      "message": "Thanks! Given that the parsing of the spans is quite complex, I wonder if we could add a test here? The testing nowadays is quite nice ([example](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/test/trace_processor/diff_tests/chrome/tests.py;l\u003d249;drc\u003d63029511fde8a5c5aafd908fda720bf006250960)), which requires just having a trace and writing a short SQL script.",
+      "revId": "02454064e4008c7538b6ceeaabe4b01d727709dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51fcb34e_0679968f",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-09T17:13:15Z",
+      "side": 1,
+      "message": "Would be nice to move this logic into a function — then you can even have a single view with columns for both int value and human-readable value (e.g. `value` and `value_name`).",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 16
+      },
+      "revId": "02454064e4008c7538b6ceeaabe4b01d727709dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b3d553_06dd122e",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-09T17:13:15Z",
+      "side": 1,
+      "message": "I\u0027m struggling a bit to understand what matches what here (e.g. which fields I would need to query to get \"top\", 10215, and \"com.google.android.apps.nexuslauncher\" values respectively). Could you expand the example a bit, please?",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 0
+      },
+      "revId": "02454064e4008c7538b6ceeaabe4b01d727709dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa83416_9aa74cee",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-09T17:13:15Z",
+      "side": 1,
+      "message": "Not entirely sure whether \"spans\" by itself is sufficiently clear here. The example above refers to the top apps, what are the other properties here?",
+      "range": {
+        "startLine": 156,
+        "startChar": 34,
+        "endLine": 156,
+        "endChar": 39
+      },
+      "revId": "02454064e4008c7538b6ceeaabe4b01d727709dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "365764b1_381455f4",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-09T17:13:15Z",
+      "side": 1,
+      "message": "nit: the format for the names of the intermediate tables is still `hacker_style`, I believe.",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 10
+      },
+      "revId": "02454064e4008c7538b6ceeaabe4b01d727709dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a7ebfc5_bb56e533",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-09T17:13:15Z",
+      "side": 1,
+      "message": "We would probably want to return -1 as the duration here, so the downstream logic (UI, etc) can treat at appropriately (it should already be able to deal with slices with -1 duration).",
+      "range": {
+        "startLine": 180,
+        "startChar": 27,
+        "endLine": 180,
+        "endChar": 61
+      },
+      "revId": "02454064e4008c7538b6ceeaabe4b01d727709dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
