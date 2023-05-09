@@ -22,6 +22,30 @@
       },
       "revId": "ed667fd82a8aaa6c08ccff59f90c355eb3e555a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ade71dc2_872f0860",
+        "filename": "src/trace_processor/tp_metatrace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-09T17:59:20Z",
+      "side": 1,
+      "message": "Compiler never optimises the intermediate values (the standard guarantees that it\u0027s an int which can fit the largest value of the enum) and this fact is used in a lot of places:\n\n1. Perfetto: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/include/perfetto/ext/base/metatrace_events.h;l\u003d25;drc\u003dc0f481003b889aadb7b367e1546065626655e3b5\n\n2. Chrome: https://source.chromium.org/chromium/chromium/src/+/main:ui/base/page_transition_types.h;l\u003d29;drc\u003d3e1a26c44c024d97dc9a4c09bbc6a2365398ca2c",
+      "parentUuid": "d80c097b_c24edfff",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 9
+      },
+      "revId": "ed667fd82a8aaa6c08ccff59f90c355eb3e555a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
