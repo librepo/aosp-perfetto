@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff61aba8_ac23b63c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-09T12:29:27Z",
+      "side": 1,
+      "message": "LGTM % Nit",
+      "revId": "d248422dfc99bd5cb4179bbc479a68f8d535edd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f04ba2b_7d06b1b3",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-09T12:29:27Z",
+      "side": 1,
+      "message": "union all",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 9
+      },
+      "revId": "d248422dfc99bd5cb4179bbc479a68f8d535edd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
