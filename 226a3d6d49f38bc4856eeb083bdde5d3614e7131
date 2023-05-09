@@ -46,6 +46,30 @@
       },
       "revId": "226a3d6d49f38bc4856eeb083bdde5d3614e7131",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8baa08c1_d2529f6e",
+        "filename": "src/trace_processor/stdlib/android/network_packets.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-09T21:55:48Z",
+      "side": 1,
+      "message": "I\u0027m increasingly feeling like we should distinguish in tracks between the \"display name\" and the \"query name\". Right now we use the same for both and are inconsistent about it.\n\nHaving tracks with names like network.packets.sent and network.patchets.received would make filtering this a lot simpler but these are bad for querying. Whereas human readable names have the opposite problem.\n\nFor now, I think this is fine.",
+      "parentUuid": "c28ac9ac_a56a22f4",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 0
+      },
+      "revId": "226a3d6d49f38bc4856eeb083bdde5d3614e7131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
