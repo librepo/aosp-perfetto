@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6eef04b_4e9583c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-05-09T21:26:02Z",
+      "side": 1,
+      "message": "Ah, cool! Done.",
+      "parentUuid": "7ace6ad7_ea482213",
+      "revId": "02454064e4008c7538b6ceeaabe4b01d727709dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51fcb34e_0679968f",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-05-09T17:13:15Z",
       "side": 1,
       "message": "Would be nice to move this logic into a function — then you can even have a single view with columns for both int value and human-readable value (e.g. `value` and `value_name`).",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 16
+      },
+      "revId": "02454064e4008c7538b6ceeaabe4b01d727709dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb89e38a_8ffa3a8e",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-05-09T21:26:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51fcb34e_0679968f",
       "range": {
         "startLine": 49,
         "startChar": 2,
@@ -89,6 +131,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c380860_376f412a",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-05-09T21:26:02Z",
+      "side": 1,
+      "message": "There are quite a few: battery_stats.{fg,job,longwake,sync,tmpwhitelist,top,user}. I couldn\u0027t find much in common other than the fact they are implicit spans from the instant events. I could go with \"_event_spans\" or \"_implicit_spans\"? Or something with \"slices\"?",
+      "parentUuid": "dfa83416_9aa74cee",
+      "range": {
+        "startLine": 156,
+        "startChar": 34,
+        "endLine": 156,
+        "endChar": 39
+      },
+      "revId": "02454064e4008c7538b6ceeaabe4b01d727709dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b76b29a_a5eb644a",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-05-09T21:26:02Z",
+      "side": 1,
+      "message": "Added more detail, let me know if it isn\u0027t clear.",
+      "parentUuid": "e2b3d553_06dd122e",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 0
+      },
+      "revId": "02454064e4008c7538b6ceeaabe4b01d727709dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "365764b1_381455f4",
         "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
         "patchSetId": 2
@@ -100,6 +190,30 @@
       "writtenOn": "2023-05-09T17:13:15Z",
       "side": 1,
       "message": "nit: the format for the names of the intermediate tables is still `hacker_style`, I believe.",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 10
+      },
+      "revId": "02454064e4008c7538b6ceeaabe4b01d727709dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d5458f4_872c330c",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-05-09T21:26:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "365764b1_381455f4",
       "range": {
         "startLine": 158,
         "startChar": 2,
@@ -123,6 +237,30 @@
       "writtenOn": "2023-05-09T17:13:15Z",
       "side": 1,
       "message": "We would probably want to return -1 as the duration here, so the downstream logic (UI, etc) can treat at appropriately (it should already be able to deal with slices with -1 duration).",
+      "range": {
+        "startLine": 180,
+        "startChar": 27,
+        "endLine": 180,
+        "endChar": 61
+      },
+      "revId": "02454064e4008c7538b6ceeaabe4b01d727709dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8188665_d4b7015c",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-05-09T21:26:02Z",
+      "side": 1,
+      "message": "Perhaps I\u0027m doing something wrong, but I can\u0027t get that to work with the new Debug Tracks. I\u0027m on Autopush, tested with a query like this:\n\n```\nSELECT TRACE_START() AS ts, \"Test\" as name, -1 AS dur\n```\n\nIt only shows a microscopic slice at the beginning of the trace.",
+      "parentUuid": "4a7ebfc5_bb56e533",
       "range": {
         "startLine": 180,
         "startChar": 27,
