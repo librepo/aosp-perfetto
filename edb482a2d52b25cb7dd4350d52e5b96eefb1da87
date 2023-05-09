@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "660fdc9f_d0a22d29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-09T08:23:12Z",
+      "side": 1,
+      "message": "Hey, thanks for the patch! Unfortunately I\u0027ve recently changed some things underneath you - mainly changing they type of `TPTimestamp` to `bigint`, which has caused a few issues. I\u0027ve rebased and left some comments and suggestions.",
+      "revId": "edb482a2d52b25cb7dd4350d52e5b96eefb1da87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef9191f_790830ee",
+        "filename": "ui/src/frontend/slice_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-09T08:23:12Z",
+      "side": 1,
+      "message": "Im afraid I\u0027ve changed the type of `TPTimestamp` to `bigint` underneath you. This will need to be converted to a bigint before converting to timestamp. Going forward we should add a function for this, but for the time being we can just do the conversion in place like so:\n\n```suggestion\n        asTPTimestamp(BigInt(\n            Math.round(toNs(sliceInfo.ts + globals.state.traceTime.startSec)))),\n```",
+      "revId": "edb482a2d52b25cb7dd4350d52e5b96eefb1da87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "038c4c7e_d75bf895",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-09T08:23:12Z",
+      "side": 1,
+      "message": "`wakerThreadStateSqlId` and `wakerThreadStateTs` should be optional, and interfaces should end with a semicolon.\n\n```suggestion\ninterface WakerThreadInfo {\n  // Id of the waker in |thread_state| table.\n  wakerThreadStateSqlId?: ThreadStateSqlId;\n  // Timestamp of the the beginning of this waker thread state in nanoseconds.\n  wakerThreadStateTs?: TPTimestamp;\n  // Waker thread info.\n  wakerThread: ThreadInfo;\n}\n```",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 1
+      },
+      "revId": "edb482a2d52b25cb7dd4350d52e5b96eefb1da87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "418b2a9d_7416a52c",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-09T08:23:12Z",
+      "side": 1,
+      "message": "This will need to be LONG_NULL now\n\n```suggestion\n    wakerThreadThreadTs: LONG_NULL,\n```",
+      "revId": "edb482a2d52b25cb7dd4350d52e5b96eefb1da87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7cc82ea_9957ff19",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-09T08:23:12Z",
+      "side": 1,
+      "message": "All arguments should be optional, you undefined check on the line below will catch any undefined values.\n\n```suggestion\n    id?: ThreadStateSqlId, utid?: Utid, ts?: TPTimestamp) {\n```",
+      "revId": "edb482a2d52b25cb7dd4350d52e5b96eefb1da87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ddcbefd_f6e30b49",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-09T08:23:12Z",
+      "side": 1,
+      "message": "Will need to convert ts to a number here like so:\n\n```suggestion\n    scrollToTrackAndTs(trackId, Number(ts), true);\n```\n\nNit: It can also be on one line.",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 27
+      },
+      "revId": "edb482a2d52b25cb7dd4350d52e5b96eefb1da87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
