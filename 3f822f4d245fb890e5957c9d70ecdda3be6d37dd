@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3770ad52_1141cf4f",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-09T13:49:44Z",
+      "side": 0,
+      "message": "I tried for a while but I couldn\u0027t reproduce this anymore so I guess it\u0027s fixed at another level!",
+      "range": {
+        "startLine": 149,
+        "startChar": 1,
+        "endLine": 150,
+        "endChar": 39
+      },
+      "revId": "3f822f4d245fb890e5957c9d70ecdda3be6d37dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

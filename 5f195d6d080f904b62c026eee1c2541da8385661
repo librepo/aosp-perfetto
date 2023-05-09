@@ -16,6 +16,23 @@
       "message": "Hey, could you take look at this? I don\u0027t think the change breaks anything, happy to discuss. Thanks!",
       "revId": "5f195d6d080f904b62c026eee1c2541da8385661",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e3b5aa_7cf8ce6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-09T13:49:44Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "5f195d6d080f904b62c026eee1c2541da8385661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
