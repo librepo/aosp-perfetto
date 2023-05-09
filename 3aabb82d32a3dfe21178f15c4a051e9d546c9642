@@ -87,6 +87,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d7ed06_72ed6d74",
+        "filename": "ui/src/frontend/slice_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2023-05-09T15:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d87e69a9_5d84f44d",
+      "revId": "3aabb82d32a3dfe21178f15c4a051e9d546c9642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11930004_2f735d5d",
@@ -100,6 +118,24 @@
       "writtenOn": "2023-05-09T08:23:12Z",
       "side": 1,
       "message": "Nit: Trailing comma",
+      "revId": "3aabb82d32a3dfe21178f15c4a051e9d546c9642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10313da9_9727c6e4",
+        "filename": "ui/src/frontend/slice_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2023-05-09T15:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11930004_2f735d5d",
       "revId": "3aabb82d32a3dfe21178f15c4a051e9d546c9642",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -127,6 +163,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc4ea47_87e66542",
+        "filename": "ui/src/frontend/sql_types.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2023-05-09T15:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19246664_7377c3a1",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "3aabb82d32a3dfe21178f15c4a051e9d546c9642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0331fcd0_8fd5dd2d",
@@ -140,6 +200,30 @@
       "writtenOn": "2023-05-09T08:23:12Z",
       "side": 1,
       "message": "The type assertion is a bit risky here. I\u0027d suggest the following instead:\n\n```suggestion\n    let wakerThreadInfo: WakerThreadInfo|undefined;\n    if (wakerUtid) {\n      wakerThreadInfo \u003d {\n        wakerThreadStateSqlId: asThreadStateSqlId(\n          it.wakerThreadStateId ?? undefined),\n        wakerThreadStateTs: asTPTimestamp(it.wakerThreadThreadTs ?? undefined),\n        wakerThread: await getThreadInfo(engine, wakerUtid ?? undefined),\n      };\n    }\n```",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 5
+      },
+      "revId": "3aabb82d32a3dfe21178f15c4a051e9d546c9642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63d5a370_642c7584",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2023-05-09T15:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0331fcd0_8fd5dd2d",
       "range": {
         "startLine": 131,
         "startChar": 0,

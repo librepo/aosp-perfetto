@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a9933d8_6d14120f",
+        "filename": "ui/src/frontend/slice_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2023-05-09T15:34:50Z",
+      "side": 1,
+      "message": "I changed it to\n```\nasTPTimestamp(BigInt(\n    (toNs(sliceInfo.ts + globals.state.traceTime.startSec)))),\n```\nbecause toNs has used Math.round internally.",
+      "parentUuid": "6ef9191f_790830ee",
+      "revId": "edb482a2d52b25cb7dd4350d52e5b96eefb1da87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "038c4c7e_d75bf895",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-05-09T08:23:12Z",
       "side": 1,
       "message": "`wakerThreadStateSqlId` and `wakerThreadStateTs` should be optional, and interfaces should end with a semicolon.\n\n```suggestion\ninterface WakerThreadInfo {\n  // Id of the waker in |thread_state| table.\n  wakerThreadStateSqlId?: ThreadStateSqlId;\n  // Timestamp of the the beginning of this waker thread state in nanoseconds.\n  wakerThreadStateTs?: TPTimestamp;\n  // Waker thread info.\n  wakerThread: ThreadInfo;\n}\n```",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 1
+      },
+      "revId": "edb482a2d52b25cb7dd4350d52e5b96eefb1da87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8158ddac_156186a6",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2023-05-09T15:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "038c4c7e_d75bf895",
       "range": {
         "startLine": 68,
         "startChar": 0,
@@ -75,6 +117,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6861148_049ea294",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2023-05-09T15:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "418b2a9d_7416a52c",
+      "revId": "edb482a2d52b25cb7dd4350d52e5b96eefb1da87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7cc82ea_9957ff19",
@@ -92,6 +152,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15be0cff_866963f8",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2023-05-09T15:34:50Z",
+      "side": 1,
+      "message": "This function has many similarities with goToSchedSlice in logic, and the same logic needs to be extracted later.",
+      "parentUuid": "a7cc82ea_9957ff19",
+      "revId": "edb482a2d52b25cb7dd4350d52e5b96eefb1da87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ddcbefd_f6e30b49",
@@ -105,6 +183,30 @@
       "writtenOn": "2023-05-09T08:23:12Z",
       "side": 1,
       "message": "Will need to convert ts to a number here like so:\n\n```suggestion\n    scrollToTrackAndTs(trackId, Number(ts), true);\n```\n\nNit: It can also be on one line.",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 27
+      },
+      "revId": "edb482a2d52b25cb7dd4350d52e5b96eefb1da87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06a3a8eb_54f06ebf",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2023-05-09T15:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ddcbefd_f6e30b49",
       "range": {
         "startLine": 209,
         "startChar": 0,
