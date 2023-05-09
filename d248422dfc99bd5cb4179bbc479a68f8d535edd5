@@ -39,6 +39,30 @@
       },
       "revId": "d248422dfc99bd5cb4179bbc479a68f8d535edd5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b6520d_942fec6c",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-05-09T12:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f04ba2b_7d06b1b3",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 9
+      },
+      "revId": "d248422dfc99bd5cb4179bbc479a68f8d535edd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
