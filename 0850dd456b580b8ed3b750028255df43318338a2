@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6e0016_b5a6e983",
+        "filename": "src/trace_processor/db/numeric_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-09T12:01:35Z",
+      "side": 1,
+      "message": "data and size should appear beside each other as that is convention. I\u0027d also consider making a helper type for this to make it cleaner to pass around/store.",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 48
+      },
+      "revId": "0850dd456b580b8ed3b750028255df43318338a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97957d45_b41ffb0d",
+        "filename": "src/trace_processor/db/numeric_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-09T12:01:35Z",
+      "side": 1,
+      "message": "Comments are not needed since this is a subclass.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "0850dd456b580b8ed3b750028255df43318338a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6a93a3_c81e1b70",
+        "filename": "src/trace_processor/db/numeric_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-09T12:01:35Z",
+      "side": 1,
+      "message": "nit: lower",
+      "range": {
+        "startLine": 79,
+        "startChar": 15,
+        "endLine": 79,
+        "endChar": 20
+      },
+      "revId": "0850dd456b580b8ed3b750028255df43318338a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d774f0_7a60f24c",
+        "filename": "src/trace_processor/db/numeric_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-09T12:01:35Z",
+      "side": 1,
+      "message": "Why move this? This was fine in the cc file",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 84,
+        "endChar": 3
+      },
+      "revId": "0850dd456b580b8ed3b750028255df43318338a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "315d595a_72a7422a",
+        "filename": "src/trace_processor/db/numeric_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-09T12:01:35Z",
+      "side": 1,
+      "message": "Seems like you always use it as const T* so maybe readd the const?",
+      "range": {
+        "startLine": 86,
+        "startChar": 25,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "revId": "0850dd456b580b8ed3b750028255df43318338a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
