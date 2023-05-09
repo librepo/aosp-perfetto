@@ -4256,6 +4256,9 @@ std::vector<Event> GetStaticEventInfo() {
        kUnsetFtraceId,
        266,
        kUnsetSize},
+      /* FIXME: should fix "nid" field change
+       * -               __array(nid_t,  nid, 3)
+       * +               __field(nid_t,  nid[3])
       {"f2fs_truncate_partial_nodes",
        "f2fs",
        {
@@ -4278,6 +4281,7 @@ std::vector<Event> GetStaticEventInfo() {
        kUnsetFtraceId,
        267,
        kUnsetSize},
+      */
       {"f2fs_unlink_enter",
        "f2fs",
        {
