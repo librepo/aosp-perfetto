@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd38f19e_f36f6196",
+        "filename": "src/trace_processor/stdlib/android/network_packets.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-09T17:29:16Z",
+      "side": 1,
+      "message": "I wonder if it would be a good idea to add more strict filtering here (e.g. what if some Chrome track has the same name?) – I wonder if we could check the name of the parent track as well?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 0
+      },
+      "revId": "226a3d6d49f38bc4856eeb083bdde5d3614e7131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
