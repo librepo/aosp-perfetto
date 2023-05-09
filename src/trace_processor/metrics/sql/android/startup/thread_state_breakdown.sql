@@ -39,13 +39,21 @@ CREATE TABLE launch_thread_state_io_wait_dur_sum AS
 SELECT startup_id, state, is_main_thread, thread_name, io_wait, SUM(dur) AS dur
 FROM launch_threads_by_thread_state l
 WHERE
-  is_main_thread
+  (is_main_thread
   -- Allowlist specific threads which need this. Do not add to this list
   -- without careful consideration as every thread added here can cause
   -- memory usage to balloon.
   OR thread_name IN (
     'Jit thread pool'
-  )
+  ))
+  AND (
+    NOT is_main_thread OR
+    (SELECT EXISTS(
+      SELECT *
+      FROM slice s
+      JOIN thread_track on s.track_id = thread_track.id
+      WHERE thread_track.utid = l.utid AND
+        s.name IN ('bindApplication', 'activityStart', 'activityResume'))))
 GROUP BY 1, 2, 3, 4, 5;
 
 DROP VIEW IF EXISTS launch_thread_state_dur_sum;
