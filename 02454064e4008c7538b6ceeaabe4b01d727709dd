@@ -179,6 +179,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b7a8d67_23ffa8c3",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-09T22:10:04Z",
+      "side": 1,
+      "message": "Hm, it\u0027s a difficult one. Lalit, do you have any opinions here? I\u0027m fine with either (not terribly happy, but can\u0027t see a better option).",
+      "parentUuid": "6c380860_376f412a",
+      "range": {
+        "startLine": 156,
+        "startChar": 34,
+        "endLine": 156,
+        "endChar": 39
+      },
+      "revId": "02454064e4008c7538b6ceeaabe4b01d727709dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "365764b1_381455f4",
         "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
         "patchSetId": 2
@@ -285,6 +309,30 @@
       "side": 1,
       "message": "I\u0027d prefer we fix that before we land this (it should be a pretty straightforward fix) as otherwise this will cause all sorts of problems.",
       "parentUuid": "d8188665_d4b7015c",
+      "range": {
+        "startLine": 180,
+        "startChar": 27,
+        "endLine": 180,
+        "endChar": 61
+      },
+      "revId": "02454064e4008c7538b6ceeaabe4b01d727709dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0769b202_5facd074",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-09T22:10:04Z",
+      "side": 1,
+      "message": "aosp/2464971 should fix this, so +1 to Lalit\u0027s suggestion to use -1 here now.",
+      "parentUuid": "9a100e35_0e74c39f",
       "range": {
         "startLine": 180,
         "startChar": 27,
