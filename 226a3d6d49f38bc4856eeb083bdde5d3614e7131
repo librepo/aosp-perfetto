@@ -22,6 +22,30 @@
       },
       "revId": "226a3d6d49f38bc4856eeb083bdde5d3614e7131",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c28ac9ac_a56a22f4",
+        "filename": "src/trace_processor/stdlib/android/network_packets.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-05-09T21:26:16Z",
+      "side": 1,
+      "message": "I had the same thought, but wasn\u0027t sure the best option. These tracks currently don\u0027t have a parent track as far as I can tell. They\u0027re global tracks created in the trace processor - they don\u0027t belong to any particular process.\n\nOne idea I had was to filter based on the result of `extract_args` (e.g. ensure `socket_uid` is non null). The chance of having the same track name and args seems unlikely. However, in some of the queries I tested, this slowed them down by almost 2x. I didn\u0027t want the base view to make everyone incur that cost.\n\nFor example, look at the following two queries. I\u0027d have expected this to be dominated by the COUNT DISTINCT, but even a simple non-null filter makes the query almost 2x slower:\n\nThis took 287ms:\n```\nSELECT COUNT(DISTINCT socket_uid)\nFROM android_network_packets\n```\n\nThis took 537ms:\n```\nSELECT COUNT(DISTINCT socket_uid)\nFROM android_network_packets\nWHERE socket_uid IS NOT NULL\n```\n\nFrom what I can tell, this is just a fixed cost. E.g. if I have a more complex base query taking 1000ms, it would now take about 1250ms.\n\nTwo alternatives I see:\n1. Add an `is_valid` field to the view based on the same idea as above. If users don\u0027t want to check it, it\u0027ll be zero cost but gives a \u0027canonical\u0027 way to ensure data is good.\n2. Add a track-level argument we could check to filter tracks better. This seems cleaner but a bit odd to have an \"is_nettrace\" argument..\n\nThoughts?",
+      "parentUuid": "bd38f19e_f36f6196",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 0
+      },
+      "revId": "226a3d6d49f38bc4856eeb083bdde5d3614e7131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
