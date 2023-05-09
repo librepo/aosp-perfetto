@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a30725c_16b76550",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-09T15:04:29Z",
+      "side": 1,
+      "message": "Thanks for working on this! Found one more thing but other than that lgtm! Lets land this and discover what I have missed XD",
+      "revId": "c898d7861423f28cbc7ddb5740a4ce1e07ce72e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12b1aaca_2fb97b36",
+        "filename": "ui/src/tracks/thread_state/index.ts",
+        "patchSetId": 26
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-09T15:04:29Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is equivalent to the previous code,\nI think this should be more like\n\n    if (!visibleWindowTime.intersects(timeSpan)) {\n        continue;\n    }\n\nEssentially you can only `continue;` if there is no overlap at all between the slice and the visible time window.\n\nI think this is the cause of the some missing slices after this CL:\nBefore: https://screenshot.googleplex.com/AB5FHDdnfoNopW8\nAfter: https://screenshot.googleplex.com/4CvoxRTVWFFkJXQ\n\nIt\u0027s easier to see when you move the view port around than in screenshots but the first and last slices don\u0027t display if they go over the visible window which is noticible when you are all the way zoomed in.",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 7
+      },
+      "revId": "c898d7861423f28cbc7ddb5740a4ce1e07ce72e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
