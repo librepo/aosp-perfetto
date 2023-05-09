@@ -333,7 +333,7 @@ void IncrementCountForStmt(sqlite3_stmt* stmt,
 }
 
 base::Status PrepareAndStepUntilLastValidStmt(
-    sqlite3* db,
+    SqliteEngine* engine,
     const std::string& sql,
     ScopedStmt* output_stmt,
     IteratorImpl::StmtMetadata* metadata) {
@@ -365,9 +365,9 @@ base::Status PrepareAndStepUntilLastValidStmt(
     ScopedStmt cur_stmt;
     {
       PERFETTO_TP_TRACE(metatrace::Category::QUERY, "QUERY_PREPARE");
-      const char* tail = nullptr;
-      RETURN_IF_ERROR(sqlite_utils::PrepareStmt(db, rem_sql, &cur_stmt, &tail));
-      rem_sql = tail;
+      auto stmt_or = engine->PreparePerfettoSqlStatement(rem_sql, &rem_sql);
+      RETURN_IF_ERROR(stmt_or.status());
+      cur_stmt = std::move(stmt_or.value());
     }
 
     // The only situation where we'd have an ok status but also no prepared
@@ -405,7 +405,7 @@ base::Status PrepareAndStepUntilLastValidStmt(
       if (err != SQLITE_ROW && err != SQLITE_DONE) {
         return base::ErrStatus(
             "%s", sqlite_utils::FormatErrorMessage(
-                      prev_stmt.get(), base::StringView(sql), db, err)
+                      prev_stmt.get(), base::StringView(sql), engine->db(), err)
                       .c_message());
       }
     }
@@ -831,7 +831,7 @@ Iterator TraceProcessorImpl::ExecuteQuery(const std::string& sql) {
   ScopedStmt stmt;
   IteratorImpl::StmtMetadata metadata;
   base::Status status =
-      PrepareAndStepUntilLastValidStmt(engine_.db(), sql, &stmt, &metadata);
+      PrepareAndStepUntilLastValidStmt(&engine_, sql, &stmt, &metadata);
   PERFETTO_DCHECK((status.ok() && stmt) || (!status.ok() && !stmt));
 
   std::unique_ptr<IteratorImpl> impl(

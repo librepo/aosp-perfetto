@@ -108,6 +108,14 @@ class StringView {
     return StringView(data_ + pos, rcount);
   }
 
+  StringView rtrim() const {
+    for (size_t i = size_; i > 0; --i) {
+      if (!isspace(data_[i - 1]))
+        return StringView(data_, i);
+    }
+    return base::StringView();
+  }
+
   bool CaseInsensitiveEq(const StringView& other) const {
     if (size() != other.size())
       return false;

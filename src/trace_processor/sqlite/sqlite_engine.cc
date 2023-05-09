@@ -15,10 +15,18 @@
  */
 
 #include "src/trace_processor/sqlite/sqlite_engine.h"
+#include <algorithm>
+#include <cctype>
+#include <string>
+#include <string_view>
 #include "perfetto/base/status.h"
+#include "perfetto/ext/base/status_or.h"
+#include "perfetto/ext/base/string_view.h"
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
 #include "src/trace_processor/sqlite/query_cache.h"
 #include "src/trace_processor/sqlite/sqlite_table.h"
+#include "src/trace_processor/sqlite/sqlite_utils.h"
+#include "src/trace_processor/util/status_macros.h"
 
 // In Android and Chromium tree builds, we don't have the percentile module.
 // Just don't include it.
@@ -56,6 +64,23 @@ void InitializeSqlite(sqlite3* db) {
     sqlite3_free(error);
   }
 #endif
+}
+
+std::string_view GetFullPerfettoSqlStatement(const char* stmt,
+                                             int raw_kw_offset) {
+  uint32_t perfetto_kw_offset = static_cast<uint32_t>(raw_kw_offset);
+  std::string_view stmt_sv(stmt);
+  std::string_view before_kw = stmt_sv.substr(0, perfetto_kw_offset);
+
+  auto it = std::find_if_not(before_kw.rbegin(), before_kw.rend(), isspace);
+  it = std::find_if(it, before_kw.rend(), isspace);
+  if (it == before_kw.rend()) {
+    return stmt;
+  }
+
+  size_t pos = before_kw.size() - 1 -
+               static_cast<size_t>(std::distance(before_kw.rbegin(), it));
+  return stmt_sv.substr(pos + 1);
 }
 
 }  // namespace
@@ -102,6 +127,44 @@ void SqliteEngine::RegisterTableFunction(std::unique_ptr<TableFunction> fn) {
                                  nullptr, std::move(fn)};
   RegisterVirtualTableModule<DbSqliteTable>(table_name, std::move(context),
                                             SqliteTable::kEponymousOnly, false);
+}
+
+base::StatusOr<ScopedStmt> SqliteEngine::PreparePerfettoSqlStatement(
+    const char* sql_ptr,
+    const char** rem_sql) {
+  ScopedStmt cur_stmt;
+
+  // Try and parse the statement as a plain SQLite statement.
+  base::Status status =
+      sqlite_utils::PrepareStmt(db_.get(), sql_ptr, &cur_stmt, rem_sql);
+  if (status.ok()) {
+    return cur_stmt;
+  }
+
+  // Parsing as an SQLite statement did not work but maybe we can parse it as
+  // a PerfettoSQL statement. All PerfettoSQL statements have the form:
+  // <CREATE|DROP|...> PERFETTO <TABLE|FUNCTION|...> <args> AS <SQLite SQL>
+  //
+  // This means if this is a PerfettoSQL statement, the following points should
+  // hold:
+  // 1. The SQLite error offset should point to "PERFETTO".
+  // 2. The keyword immediately before "PERFETTO" should be valid and the start
+  //    of the statement.
+  // 3. |rem_sql| should point to whitespace character after "PERFETTO".
+
+  // First, let's verify that we actually point to "PERFETTO" in the offset.
+  int offset = sqlite3_error_offset(db_.get());
+
+  // If there's no offset, this cannot be a syntax error.
+  if (offset == -1) {
+    return status;
+  }
+
+  // If this a valid PerfettoSQL statement, we should be pointing to the "P" in
+  // "PERFETTO" right now. Scroll back one keyword to find the start of the
+  // statement.
+  std::string_view full_stmt = GetFullPerfettoSqlStatement(sql_ptr, offset);
+  return perfetto_sql::PrepareStatement(std::string(full_stmt), rem_sql);
 }
 
 base::Status SqliteEngine::DeclareVirtualTable(const std::string& create_stmt) {
