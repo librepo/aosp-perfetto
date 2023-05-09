@@ -16,6 +16,24 @@
       "message": "I haven\u0027t tested this on the new kernel to check if the rest of the tracing works. I\u0027m trying to get a new build and will update once I confirm that I can trace.",
       "revId": "f1ee130d2d4fa37f3c57b4f05019d664ae6523a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c364a4_328ebe7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2023-05-09T17:44:35Z",
+      "side": 1,
+      "message": "Can merge and cherrypick to udc-dev?",
+      "parentUuid": "b5538a1f_50a5e9b2",
+      "revId": "f1ee130d2d4fa37f3c57b4f05019d664ae6523a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
