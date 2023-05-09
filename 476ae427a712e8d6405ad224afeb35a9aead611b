@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "deff37f1_317df77d",
+        "filename": "src/traced/service/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2023-05-09T01:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ab89df3_406f0972",
+      "revId": "476ae427a712e8d6405ad224afeb35a9aead611b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e41c13f_446e981b",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-04-26T23:20:29Z",
       "side": 1,
       "message": "Also here. Both seem required.",
+      "revId": "476ae427a712e8d6405ad224afeb35a9aead611b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "894fbbcf_923114cd",
+        "filename": "src/traced/service/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2023-05-09T01:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e41c13f_446e981b",
       "revId": "476ae427a712e8d6405ad224afeb35a9aead611b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
