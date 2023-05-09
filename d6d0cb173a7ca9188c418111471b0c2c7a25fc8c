@@ -52,6 +52,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5872f95_390d2212",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-09T22:11:33Z",
+      "side": 1,
+      "message": "Ryan in aosp/2580098 has been mentioning that incomplete slices do not work with debug tracks and this should fix that — could we land this patch?",
+      "revId": "d6d0cb173a7ca9188c418111471b0c2c7a25fc8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2bffe9b_b37ec81e",
