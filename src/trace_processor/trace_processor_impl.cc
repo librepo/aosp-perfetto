@@ -513,7 +513,6 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
 
   sqlite3_str_split_init(engine_.db());
   RegisterAdditionalModules(&context_);
-  InitializePreludeTablesViews(engine_.db());
 
   // New style function registration.
   if (cfg.enable_dev_features) {
@@ -582,13 +581,24 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
 
   const TraceStorage* storage = context_.storage.get();
 
-  SqlStatsTable::RegisterTable(engine_.db(), storage);
-  StatsTable::RegisterTable(engine_.db(), storage);
+  // Legacy tables.
+  engine_.RegisterVirtualTableModule<SqlStatsTable>(
+      "sql_stats", storage, SqliteTable::TableType::kEponymousOnly, false);
+  engine_.RegisterVirtualTableModule<StatsTable>(
+      "stats", storage, SqliteTable::TableType::kEponymousOnly, false);
 
   // Operator tables.
-  SpanJoinOperatorTable::RegisterTable(engine_.db(), storage);
-  WindowOperatorTable::RegisterTable(engine_.db(), storage);
-  CreateViewFunction::RegisterTable(engine_.db());
+  engine_.RegisterVirtualTableModule<SpanJoinOperatorTable>(
+      "span_join", storage, SqliteTable::TableType::kExplicitCreate, false);
+  engine_.RegisterVirtualTableModule<SpanJoinOperatorTable>(
+      "span_left_join", storage, SqliteTable::TableType::kExplicitCreate,
+      false);
+  engine_.RegisterVirtualTableModule<SpanJoinOperatorTable>(
+      "span_outer_join", storage, SqliteTable::TableType::kExplicitCreate,
+      false);
+  engine_.RegisterVirtualTableModule<WindowOperatorTable>(
+      "window", storage, SqliteTable::TableType::kExplicitCreate, true);
+  RegisterCreateViewFunctionModule(&engine_);
 
   // Tables dynamically generated at query time.
   RegisterTableFunction(std::unique_ptr<ExperimentalFlamegraph>(
@@ -703,6 +713,9 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   RegisterDbTable(storage->experimental_proto_content_table());
 
   RegisterDbTable(storage->experimental_missing_chrome_processes_table());
+
+  // Initalize the tables and views in the prelude.
+  InitializePreludeTablesViews(engine_.db());
 }
 
 TraceProcessorImpl::~TraceProcessorImpl() = default;
