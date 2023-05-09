@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7322ca9_d68e4748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-09T11:06:48Z",
+      "side": 1,
+      "message": "Question: could we use the same package-based property consistently for everything, including surfaceflinger (as if it was an app)? Or is there a technical reason why we need some different logic for flinger?\nI know that flinger is not a managed app, but if we use in the business logic of skia a  \"get process name\"  API (i.e. whatever reads argv0, that is read(\"/proc/self/cmdline\").split(\u0027\\0\u0027)[0]) will work consistently for both managed apps and flinger",
+      "revId": "21d07b1dcd7adde15baac395216f771620c5011d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
