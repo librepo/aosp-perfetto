@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "277d4346_7ef5c34e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-09T16:07:07Z",
+      "side": 1,
+      "message": "Maybe:\n\n```\nTreat ArmOrNotify as a mojo task\n\nAdd \"mojo/public/cpp/system/simple_watcher.cc:ArmOrNotify\" to the list of chrome scheduler tasks posted by mojo, so the chrome_tasks correctly looks up the child events and breaks it down further using the details of the IPC.\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "7bd15afac84dd6f8d11134730d7d083b0fec6fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c71a22b_db19b1ef",
+        "filename": "test/trace_processor/diff_tests/chrome/chrome_tasks.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-09T16:07:07Z",
+      "side": 1,
+      "message": "158 \u003d\u003e 78, nice!\n\nHowever, it\u0027s still one of the top tasks with names that don\u0027t tell us much. Looking at the trace, it seems that it\u0027s mostly the tasks closing the interfaces (they have \"MessagePipe closing\" events). \n\nI\u0027ve added \"Closed mojo endpoint\" message in crrev.com/c/3827786 and it would be great to teach chrome_tasks to pick it up — could you file a follow-up bug, please?",
+      "range": {
+        "startLine": 27,
+        "startChar": 44,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "7bd15afac84dd6f8d11134730d7d083b0fec6fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
