@@ -33,6 +33,23 @@
       "message": "LGTM",
       "revId": "bf57ff08208868fb2749651ed52112ecee70537f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b96ad39f_72efb0d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-09T12:26:05Z",
+      "side": 1,
+      "message": "TreeHugger does not test this.",
+      "revId": "bf57ff08208868fb2749651ed52112ecee70537f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
