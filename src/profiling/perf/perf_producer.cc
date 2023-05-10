@@ -16,8 +16,10 @@
 
 #include "src/profiling/perf/perf_producer.h"
 
+#include <optional>
 #include <random>
 #include <utility>
+#include <vector>
 
 #include <unistd.h>
 
@@ -26,7 +28,9 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/task_runner.h"
+#include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/metatrace.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/base/weak_ptr.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
@@ -78,6 +82,34 @@ constexpr char kDataSourceName[] = "linux.perf";
 
 size_t NumberOfCpus() {
   return static_cast<size_t>(sysconf(_SC_NPROCESSORS_CONF));
+}
+
+std::vector<uint32_t> GetOnlineCpus() {
+  size_t cpu_count = NumberOfCpus();
+  if (cpu_count == 0) {
+    return {};
+  }
+
+  std::vector<uint32_t> online_cpus;
+  online_cpus.reserve(cpu_count);
+
+  // Always consider CPU 0 to be online as often the "online" file does not
+  // exist for it. There seem to be several assumptions in the kernel which
+  // make CPU 0 special so this is a pretty safe bet.
+  online_cpus.push_back(0);
+
+  for (uint32_t i = 1; i < cpu_count; ++i) {
+    std::string res;
+    base::StackString<1024> path("/sys/devices/system/cpu/cpu%u/online", i);
+    if (!base::ReadFile(path.c_str(), &res)) {
+      return {};
+    }
+    if (res != "1") {
+      continue;
+    }
+    online_cpus.push_back(i);
+  }
+  return online_cpus;
 }
 
 int32_t ToBuiltinClock(int32_t clockid) {
@@ -394,9 +426,14 @@ void PerfProducer::StartDataSource(DataSourceInstanceID ds_id,
     return;
   }
 
-  size_t num_cpus = NumberOfCpus();
+  std::vector<uint32_t> online_cpus = GetOnlineCpus();
+  if (online_cpus.empty()) {
+    PERFETTO_ELOG("No online CPUs found.");
+    return;
+  }
+
   std::vector<EventReader> per_cpu_readers;
-  for (uint32_t cpu = 0; cpu < num_cpus; cpu++) {
+  for (uint32_t cpu : online_cpus) {
     std::optional<EventReader> event_reader =
         EventReader::ConfigureEvents(cpu, event_config.value());
     if (!event_reader.has_value()) {
