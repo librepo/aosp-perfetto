@@ -52,8 +52,8 @@ void StorageOverlay::Filter(FilterOp op, SqlValue value, RowMap& rm) {
   rm.Intersect(RowMap(std::move(bv)));
 }
 
-void StorageOverlay::Sort(std::vector<uint32_t>& out) {
-  storage_->StableSort(out);
+void StorageOverlay::Sort(uint32_t* rows_order, uint32_t rows_size) {
+  storage_->StableSort(rows_order, rows_size);
 }
 }  // namespace column
 }  // namespace trace_processor
