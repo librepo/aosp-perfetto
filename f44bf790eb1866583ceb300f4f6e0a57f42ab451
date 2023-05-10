@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d1d7f5a_6ec509f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-10T09:05:44Z",
+      "side": 1,
+      "message": "Hey! :)\n\n- Did you do this manually? or did you regenerate the files with `tools/run_ftrace_proto_gen`?\n- Would it be possible to commit the new format file?\n- We can\u0027t remove fields from protos, in the worst case they need to be marked as reserved but ideally we just leave the old fields so folks on older kernels can still access the info.\n\nThanks for the fix!",
+      "revId": "f44bf790eb1866583ceb300f4f6e0a57f42ab451",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
