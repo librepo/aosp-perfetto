@@ -22,6 +22,30 @@
       },
       "revId": "2ee674320523605445181a21e0656357d0eee982",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e352b509_29ceef18",
+        "filename": "src/trace_processor/stdlib/android/statsd.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-10T13:39:59Z",
+      "side": 1,
+      "message": "The current state of the art is to list everything which really sucks. The upcoming changes should fix this.",
+      "parentUuid": "f77321c7_c1ebe195",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 8
+      },
+      "revId": "2ee674320523605445181a21e0656357d0eee982",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
