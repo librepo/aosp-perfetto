@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7b543a2_d96078ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-10T10:36:10Z",
+      "side": 1,
+      "message": "Thank you for the review! Plan is to submit now, overriding the failed presubmits if needed.",
+      "revId": "7092b4f30c46a2ff7a2569ea6d88504864001206",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e7a24cd_4d712ff3",
@@ -24,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5833e136_87c4df38",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-10T10:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e7a24cd_4d712ff3",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "7092b4f30c46a2ff7a2569ea6d88504864001206",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19ef3361_819a0677",
@@ -37,6 +78,30 @@
       "writtenOn": "2023-05-10T10:28:10Z",
       "side": 1,
       "message": "Could we add a TODO to make it work across Chrome / WebView instances and add a caveat that it currently doesn\u0027t work (as gesture_scroll_id is unique within a given Chrome instance?).",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 68
+      },
+      "revId": "7092b4f30c46a2ff7a2569ea6d88504864001206",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cea135b_9aa45561",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-10T10:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19ef3361_819a0677",
       "range": {
         "startLine": 27,
         "startChar": 0,
