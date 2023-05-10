@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "125b1bf8_94db5308",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-10T21:38:58Z",
+      "side": 1,
+      "message": "As we discussed offline",
+      "parentUuid": "4d894306_a37f0a71",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "31e7134fb3734d80805b10922298e6b7849736f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b933cf34_6273c317",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-10T13:25:42Z",
       "side": 1,
       "message": "Unfortunately there\u0027s a \"\\n\" after this, so this check doesn\u0027t work:\n\nhttps://cs.android.com/android/kernel/superproject/+/common-android-mainline:common/drivers/base/core.c;l\u003d2634;drc\u003d0c058fb94ae0e2a68639f4569de1c3abf5df7ad7",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "31e7134fb3734d80805b10922298e6b7849736f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "793b5f1d_e4387fdf",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-10T21:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b933cf34_6273c317",
       "range": {
         "startLine": 107,
         "startChar": 4,
