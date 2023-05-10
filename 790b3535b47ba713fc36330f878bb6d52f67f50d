@@ -16,6 +16,98 @@
       "message": "PTAL thanks!",
       "revId": "790b3535b47ba713fc36330f878bb6d52f67f50d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "280e9dbc_f91efa1a",
+        "filename": "src/trace_processor/prelude/functions/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-10T16:20:23Z",
+      "side": 1,
+      "message": "Why not name the file `sql_function`? It would be cleaner.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "790b3535b47ba713fc36330f878bb6d52f67f50d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ad6ab08_c20ed5b5",
+        "filename": "src/trace_processor/prelude/functions/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-10T16:20:23Z",
+      "side": 1,
+      "message": "2023. We are old.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "790b3535b47ba713fc36330f878bb6d52f67f50d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51e71664_f556ddfc",
+        "filename": "src/trace_processor/sqlite/sqlite_engine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-10T16:20:23Z",
+      "side": 1,
+      "message": "I don\u0027t understand this part",
+      "range": {
+        "startLine": 58,
+        "startChar": 59,
+        "endLine": 58,
+        "endChar": 73
+      },
+      "revId": "790b3535b47ba713fc36330f878bb6d52f67f50d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3106545b_7904da2a",
+        "filename": "src/trace_processor/sqlite/sqlite_engine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-10T16:20:23Z",
+      "side": 1,
+      "message": "I think this function should have similar description of arguments as RegisterSqlFunction",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "790b3535b47ba713fc36330f878bb6d52f67f50d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
