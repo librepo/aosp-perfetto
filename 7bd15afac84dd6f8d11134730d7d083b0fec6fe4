@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "749573ed_28f5b401",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-05-10T17:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "277d4346_7ef5c34e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "7bd15afac84dd6f8d11134730d7d083b0fec6fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c71a22b_db19b1ef",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "+1 to follow up bug",
       "parentUuid": "8c71a22b_db19b1ef",
+      "range": {
+        "startLine": 27,
+        "startChar": 44,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "7bd15afac84dd6f8d11134730d7d083b0fec6fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ea4303_ca025fbd",
+        "filename": "test/trace_processor/diff_tests/chrome/chrome_tasks.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-05-10T17:13:14Z",
+      "side": 1,
+      "message": "created b/281849311",
+      "parentUuid": "640d8259_8e1e5bdc",
       "range": {
         "startLine": 27,
         "startChar": 44,
