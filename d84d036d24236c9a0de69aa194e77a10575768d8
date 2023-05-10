@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df274604_d6f3b80b",
+        "filename": "src/trace_processor/db/null_overlay.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-10T15:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95b06d93_4b0db799",
+      "range": {
+        "startLine": 59,
+        "startChar": 41,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "d84d036d24236c9a0de69aa194e77a10575768d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8328cc30_5dab85cd",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-10T14:20:51Z",
       "side": 1,
       "message": "Leave a todo here to remove this once we switch to `Sort(uint32_t*, uint32_t)` (i.e. changing out to be a pointer + size).",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 78
+      },
+      "revId": "d84d036d24236c9a0de69aa194e77a10575768d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5721d4a_3985ece0",
+        "filename": "src/trace_processor/db/null_overlay.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-10T15:17:50Z",
+      "side": 1,
+      "message": "Changed it.",
+      "parentUuid": "8328cc30_5dab85cd",
       "range": {
         "startLine": 78,
         "startChar": 0,
