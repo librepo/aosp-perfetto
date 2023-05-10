@@ -70,6 +70,30 @@
       },
       "revId": "226a3d6d49f38bc4856eeb083bdde5d3614e7131",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "229478fe_d482de79",
+        "filename": "src/trace_processor/stdlib/android/network_packets.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-05-10T22:55:27Z",
+      "side": 1,
+      "message": "Ack, thanks!",
+      "parentUuid": "8baa08c1_d2529f6e",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 0
+      },
+      "revId": "226a3d6d49f38bc4856eeb083bdde5d3614e7131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
