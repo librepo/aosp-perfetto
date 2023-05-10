@@ -144,52 +144,99 @@ inline ScopedSqliteString ExpandedSqlForStmt(sqlite3_stmt* stmt) {
   return ScopedSqliteString(sqlite3_expanded_sql(stmt));
 }
 
-inline base::Status FormatErrorMessage(base::StringView sql,
-                                       sqlite3* db,
-                                       int error_code) {
-  uint32_t offset = static_cast<uint32_t>(sqlite3_error_offset(db));
+// Executed SQL chunk consists of multiple statements. This class helps track
+// source locations across multiple statements by remembering the offset of the
+// current statement and converting it to line number.
+class SourceLocationTracker {
+ public:
+  explicit SourceLocationTracker(base::StringView sql);
+  ~SourceLocationTracker();
 
-  auto error_opt = FindLineWithOffset(sql, offset);
+  struct Location {
+    size_t global_offset = 0;
 
-  if (!error_opt.has_value()) {
-    return base::ErrStatus("Error: %s (errcode: %d)", sqlite3_errmsg(db),
-                           error_code);
+    size_t line = 0;
+    size_t line_start_offset = 0;
+    size_t column = 0;
+
+    Location Advance(base::StringView) const;
+  };
+
+  const char* CurrentStatement() const;
+  void OnAdvanceToNewStatement(size_t consumed_chars);
+
+  inline Location GetCurrentStatementLocation() const {
+    return current_statement_start_;
   }
 
-  auto error = error_opt.value();
+  Location FindByLocalOffset(int local_offset) const;
+
+  struct LineWithLocation {
+    std::string line;
+    size_t offset_with_line;
+  };
+  LineWithLocation GetLine(Location location) const;
+
+ private:
+  Location current_statement_start_;
+  base::StringView sql_;
+};
+
+inline base::Status FormatErrorMessage(const SourceLocationTracker& tracker,
+                                       sqlite3* db,
+                                       int error_code) {
+  int local_offset = sqlite3_error_offset(db);
+
+  SourceLocationTracker::Location pos = tracker.FindByLocalOffset(local_offset);
+  SourceLocationTracker::LineWithLocation line = tracker.GetLine(pos);
+
+  if (local_offset < 0) {
+    return base::ErrStatus(
+        "Error in statement starting at line:%zu, col: %zu.\n"
+        "%s\n"
+        "%s (errcode: %d)",
+        pos.line + 1,
+        pos.column + 1,
+        line.line.c_str(),
+        sqlite3_errmsg(db),
+        error_code);
+  }
 
   return base::ErrStatus(
-      "Error in line:%u, col: %u.\n"
+      "Error in line:%lu, col: %lu.\n"
       "%s\n"
       "%s^\n"
       "%s (errcode: %d)",
-      error.line_num, error.line_offset + 1, error.line.ToStdString().c_str(),
-      std::string(error.line_offset, ' ').c_str(), sqlite3_errmsg(db),
+      pos.line + 1, pos.column + 1, line.line.c_str(),
+      std::string(line.offset_with_line, ' ').c_str(), sqlite3_errmsg(db),
       error_code);
 }
 
 inline base::Status FormatErrorMessage(sqlite3_stmt* stmt,
-                                       std::optional<base::StringView> sql,
+                                       const SourceLocationTracker* tracker,
                                        sqlite3* db,
                                        int error_code) {
   if (stmt) {
     auto expanded_sql = ExpandedSqlForStmt(stmt);
     PERFETTO_CHECK(expanded_sql);
-    return FormatErrorMessage(expanded_sql.get(), db, error_code);
+    return FormatErrorMessage(SourceLocationTracker(expanded_sql.get()), db, error_code);
   }
-  PERFETTO_CHECK(sql.has_value());
-  return FormatErrorMessage(sql.value(), db, error_code);
+  PERFETTO_CHECK(tracker);
+  return FormatErrorMessage(*tracker, db, error_code);
 }
 
 inline base::Status PrepareStmt(sqlite3* db,
-                                const char* sql,
+                                SourceLocationTracker& tracker,
                                 ScopedStmt* stmt,
-                                const char** tail) {
+                                size_t* statement_length) {
   sqlite3_stmt* raw_stmt = nullptr;
-  int err = sqlite3_prepare_v2(db, sql, -1, &raw_stmt, tail);
+  const char* head = tracker.CurrentStatement();
+  const char* tail;
+  int err = sqlite3_prepare_v2(db, head, -1, &raw_stmt, &tail);
+  *statement_length = static_cast<size_t>(tail - head);
   stmt->reset(raw_stmt);
   if (err != SQLITE_OK)
-    return base::ErrStatus("%s", FormatErrorMessage(sql, db, err).c_message());
+    return base::ErrStatus("%s", FormatErrorMessage(tracker, db, err).c_message());
   return base::OkStatus();
 }
 
@@ -209,7 +256,7 @@ inline base::Status StepStmtUntilDone(sqlite3_stmt* stmt) {
   if (err != SQLITE_DONE) {
     auto db = sqlite3_db_handle(stmt);
     return base::ErrStatus(
-        "%s", FormatErrorMessage(stmt, std::nullopt, db, err).c_message());
+        "%s", FormatErrorMessage(stmt, nullptr, db, err).c_message());
   }
   return base::OkStatus();
 }

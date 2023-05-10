@@ -29,6 +29,7 @@
 namespace perfetto {
 namespace trace_processor {
 
+// Implementation of the IMPORT function.
 struct Import : public SqlFunction {
   struct Context {
     sqlite3* db;

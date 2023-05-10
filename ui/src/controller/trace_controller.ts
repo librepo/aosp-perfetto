@@ -31,6 +31,7 @@ import {defaultTraceTime, EngineMode, ProfileType} from '../common/state';
 import {TimeSpan, toNs, toNsCeil, toNsFloor} from '../common/time';
 import {resetEngineWorker, WasmEngineProxy} from '../common/wasm_engine_proxy';
 import {BottomTabList} from '../frontend/bottom_tab';
+import { ChromeTasksTreeTab } from '../frontend/chrome_tasks_tree';
 import {
   FtraceStat,
   globals,
@@ -362,6 +363,11 @@ export class TraceController extends Controller<States> {
         assertExists(getEnabledMetatracingCategories()));
     }
     globals.bottomTabList = new BottomTabList(engine.getProxy('BottomTabList'));
+
+    globals.bottomTabList.addTab({
+      config: {},
+      kind: ChromeTasksTreeTab.kind,
+    });
 
     globals.engines.set(this.engineId, engine);
     globals.dispatch(Actions.setEngineReady({

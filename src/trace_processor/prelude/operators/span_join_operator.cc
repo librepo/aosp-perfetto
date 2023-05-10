@@ -747,11 +747,13 @@ util::Status SpanJoinOperatorTable::Query::Rewind() {
   stmt_.reset(stmt);
 
   cursor_eof_ = res != SQLITE_OK;
-  if (res != SQLITE_OK)
+  if (res != SQLITE_OK) {
+    sqlite_utils::SourceLocationTracker source_tracker((base::StringView(sql_query_)));
     return util::ErrStatus(
         "%s", sqlite_utils::FormatErrorMessage(
-                  stmt_.get(), base::StringView(sql_query_), db_, res)
+                  stmt_.get(), &source_tracker, db_, res)
                   .c_message());
+  }
 
   RETURN_IF_ERROR(CursorNext());
 

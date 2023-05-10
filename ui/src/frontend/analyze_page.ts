@@ -36,6 +36,8 @@ interface AnalyzePageState {
   enteredText: string;
   executedQuery?: string;
   queryResult?: QueryResponse;
+  // Timestamp from performance.now.
+  queryStartTime?: number;
 }
 
 const state: AnalyzePageState = {
@@ -45,6 +47,7 @@ const state: AnalyzePageState = {
 export function runAnalyzeQuery(query: string) {
   state.executedQuery = query;
   state.queryResult = undefined;
+  state.queryStartTime = performance.now();
   const engine = getEngine();
   if (engine) {
     runQuery(query, engine).then((resp: QueryResponse) => {
@@ -64,6 +67,11 @@ export function runAnalyzeQuery(query: string) {
       state.queryResult = resp;
       globals.rafScheduler.scheduleFullRedraw();
     });
+    // Schedule redraw in 50 ms to start showing the "loading" state if the query
+    // didn't complete before then.
+    setTimeout(() => {
+      globals.rafScheduler.scheduleFullRedraw();
+    }, 50);
   }
 }
 
@@ -220,6 +228,7 @@ export const AnalyzePage = createPage({
             state.queryResult = undefined;
             globals.rafScheduler.scheduleFullRedraw();
           },
+          queryStartTime: state.queryStartTime,
         }),
         m(QueryHistoryComponent));
   },

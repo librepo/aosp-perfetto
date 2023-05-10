@@ -587,7 +587,7 @@ base::Status RunQueriesAndPrintResult(const std::string& sql_query,
   uint32_t prev_without_output_count = prev_count - prev_with_output;
   if (prev_with_output > 0) {
     return base::ErrStatus(
-        "Result rows were returned for multiples queries. Ensure that only the "
+        "Result rows were returned for multiple queries. Ensure that only the "
         "final statement is a SELECT statment or use `suppress_query_output` "
         "to prevent function invocations causing this "
         "error (see "

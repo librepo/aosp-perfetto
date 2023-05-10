@@ -274,6 +274,64 @@ base::Status ToInvalidArgumentError(const char* argument_name,
                          arg_index + 1, error.message().c_str());
 }
 
+SourceLocationTracker::SourceLocationTracker(base::StringView sql): sql_(sql) {}
+
+SourceLocationTracker::~SourceLocationTracker() {}
+
+const char* SourceLocationTracker::CurrentStatement() const {
+  return sql_.begin() + current_statement_start_.global_offset;
+}
+
+void SourceLocationTracker::OnAdvanceToNewStatement(size_t consumed_chars) {
+  fprintf(stderr, "### cur_offset=%zu, line=%zu, column=%zu, moving_by=%zu\nprev_statement:\n%s\n",
+      current_statement_start_.global_offset,
+      current_statement_start_.line,
+      current_statement_start_.column,
+      consumed_chars,
+      sql_.substr(current_statement_start_.global_offset, 50).ToStdString().c_str());
+  current_statement_start_ = current_statement_start_.Advance(sql_.substr(current_statement_start_.global_offset, consumed_chars));
+}
+
+SourceLocationTracker::Location SourceLocationTracker::FindByLocalOffset(int local_offset) const {
+  if (local_offset <= 0) {
+    return current_statement_start_;
+  }
+  return current_statement_start_.Advance(sql_.substr(current_statement_start_.global_offset, static_cast<size_t>(local_offset)));
+}
+
+SourceLocationTracker::LineWithLocation SourceLocationTracker::GetLine(Location location) const {
+  size_t start = std::max(current_statement_start_.line_start_offset, location.line_start_offset);
+  size_t end = location.global_offset;
+  while (end < sql_.size() && sql_.data()[end] != '\n' && sql_.data()[end] != ';') {
+    ++end;
+  }
+  return {
+    sql_.substr(start, end - start).ToStdString(),
+    location.global_offset - start
+  };
+}
+
+SourceLocationTracker::Location SourceLocationTracker::Location::Advance(base::StringView str) const {
+  Location res {
+    global_offset,
+    line,
+    line_start_offset,
+    column
+  };
+  for (size_t i = 0; i < str.size(); ++i) {
+    char c = str.data()[i];
+    ++res.global_offset;
+    if (c == '\n') {
+      ++res.line;
+      res.column = 0;
+      res.line_start_offset = res.global_offset;
+    } else {
+      ++res.column;
+    }
+  }
+  return res;
+}
+
 }  // namespace sqlite_utils
 }  // namespace trace_processor
 }  // namespace perfetto

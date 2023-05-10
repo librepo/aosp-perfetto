@@ -79,10 +79,12 @@ export class TreeNode implements m.ClassComponent<TreeNodeAttrs> {
       attrs: {left},
     } = vnode;
 
+    const showCollapseIcon = hasChildren(vnode) || !!vnode.attrs.onCollapseChanged;
+
     return m(
         '.pf-tree-left',
         left,
-        hasChildren(vnode) && this.renderCollapseButton(vnode),
+        showCollapseIcon && this.renderCollapseButton(vnode),
     );
   }
 

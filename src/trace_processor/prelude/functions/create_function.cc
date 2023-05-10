@@ -256,12 +256,13 @@ base::Status CreateFunction::Run(CreateFunction::Context* ctx,
                                static_cast<int>(sql_defn_str.size()), &stmt_raw,
                                nullptr);
   if (ret != SQLITE_OK) {
+    sqlite_utils::SourceLocationTracker source_tracker((base::StringView(sql_defn_str)));
     return base::ErrStatus(
         "CREATE_FUNCTION[prototype=%s]: SQLite error when preparing "
         "statement %s",
         prototype_str.ToStdString().c_str(),
         sqlite_utils::FormatErrorMessage(
-            stmt_raw, base::StringView(sql_defn_str), ctx->db, ret)
+            stmt_raw, &source_tracker, ctx->db, ret)
             .c_message());
   }
   stmt.reset(stmt_raw);

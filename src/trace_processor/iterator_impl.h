@@ -41,7 +41,7 @@ class IteratorImpl {
   struct StmtMetadata {
     uint32_t column_count = 0;
     uint32_t statement_count = 0;
-    uint32_t statement_count_with_output = 0;
+    std::vector<sqlite_utils::SourceLocationTracker::Location> statements_with_output;
   };
 
   IteratorImpl(TraceProcessorImpl* impl,
@@ -87,7 +87,7 @@ class IteratorImpl {
     int ret = sqlite3_step(*stmt_);
     if (PERFETTO_UNLIKELY(ret != SQLITE_ROW && ret != SQLITE_DONE)) {
       status_ = base::ErrStatus("%s", sqlite_utils::FormatErrorMessage(
-                                          stmt_.get(), std::nullopt, db_, ret)
+                                          stmt_.get(), nullptr, db_, ret)
                                           .c_message());
       stmt_.reset();
       return false;
@@ -137,7 +137,7 @@ class IteratorImpl {
   uint32_t StatementCount() { return stmt_metadata_.statement_count; }
 
   uint32_t StatementCountWithOutput() {
-    return stmt_metadata_.statement_count_with_output;
+    return static_cast<uint32_t>(stmt_metadata_.statements_with_output.size());
   }
 
  private:

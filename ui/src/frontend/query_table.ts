@@ -170,16 +170,26 @@ interface QueryTableAttrs {
   onClose: () => void;
   resp?: QueryResponse;
   contextButtons?: m.Child[];
+  // Timestamp from performance.now.
+  queryStartTime?: number;
 }
 
 export class QueryTable extends Panel<QueryTableAttrs> {
   view(vnode: m.CVnode<QueryTableAttrs>) {
     const resp = vnode.attrs.resp;
 
+    let delay = '';
+    if (!resp && vnode.attrs.queryStartTime !== undefined) {
+      delay = ` (${((performance.now() - vnode.attrs.queryStartTime)/ 1000).toFixed(0)}s)`;
+      setTimeout(() => {
+        globals.rafScheduler.scheduleFullRedraw();
+      }, 1000);
+    }
+
     const header: m.Child[] = [
       m('span',
         resp ? `Query result - ${Math.round(resp.durationMs)} ms` :
-               `Query - running`),
+               `Query - running${delay}`),
       m('span.code.text-select', vnode.attrs.query),
       m('span.spacer'),
       ...(vnode.attrs.contextButtons ?? []),

@@ -484,6 +484,7 @@ void InsertIntoTraceMetricsTable(sqlite3* db, const std::string& metric_name) {
 }
 
 void IncrementCountForStmt(sqlite3_stmt* stmt,
+                           sqlite_utils::SourceLocationTracker::Location statement_start,
                            IteratorImpl::StmtMetadata* metadata) {
   metadata->statement_count++;
 
@@ -514,7 +515,7 @@ void IncrementCountForStmt(sqlite3_stmt* stmt,
   }
 
   // Otherwise, the statement has output and so increment the count.
-  metadata->statement_count_with_output++;
+  metadata->statements_with_output.push_back(statement_start);
 }
 
 base::Status PrepareAndStepUntilLastValidStmt(
@@ -546,27 +547,30 @@ base::Status PrepareAndStepUntilLastValidStmt(
   //    take hold *before* we step into the next statement.
   //  - Once no further non-comment statements are encountered, we return an
   //    iterator to the last valid statement.
-  for (const char* rem_sql = sql.c_str(); rem_sql && rem_sql[0];) {
+  sqlite_utils::SourceLocationTracker source_tracker((base::StringView(sql)));
+  for (; source_tracker.CurrentStatement() && source_tracker.CurrentStatement()[0];) {
+    sqlite_utils::SourceLocationTracker::Location current_statement_start = source_tracker.GetCurrentStatementLocation();
     ScopedStmt cur_stmt;
+    size_t statement_length;
     {
       PERFETTO_TP_TRACE(metatrace::Category::QUERY, "QUERY_PREPARE");
-      const char* tail = nullptr;
-      RETURN_IF_ERROR(sqlite_utils::PrepareStmt(db, rem_sql, &cur_stmt, &tail));
-      rem_sql = tail;
+      RETURN_IF_ERROR(sqlite_utils::PrepareStmt(db, source_tracker, &cur_stmt, &statement_length));
     }
 
     // The only situation where we'd have an ok status but also no prepared
     // statement is if the statement of SQL we parsed was a pure comment. In
     // this case, just continue to the next statement.
-    if (!cur_stmt)
+    if (!cur_stmt) {
+      source_tracker.OnAdvanceToNewStatement(statement_length);
       continue;
+    }
 
     // Before stepping into |cur_stmt|, we need to finish iterating through
     // the previous statement so we don't have two clashing statements (e.g.
     // SELECT * FROM v and DROP VIEW v) partially stepped into.
     if (prev_stmt) {
       PERFETTO_TP_TRACE(metatrace::Category::QUERY, "STMT_STEP_UNTIL_DONE",
-                        [&prev_stmt](metatrace::Record* record) {
+                        [&](metatrace::Record* record) {
                           auto expanded_sql =
                               sqlite_utils::ExpandedSqlForStmt(*prev_stmt);
                           record->AddArg("SQL", expanded_sql.get());
@@ -578,7 +582,9 @@ base::Status PrepareAndStepUntilLastValidStmt(
 
     {
       PERFETTO_TP_TRACE(metatrace::Category::TOPLEVEL, "STMT_FIRST_STEP",
-                        [&cur_stmt](metatrace::Record* record) {
+                        [&](metatrace::Record* record) {
+                          record->AddArg("statement_offset", std::to_string(
+                                current_statement_start.global_offset));
                           auto expanded_sql =
                               sqlite_utils::ExpandedSqlForStmt(*cur_stmt);
                           record->AddArg("SQL", expanded_sql.get());
@@ -590,16 +596,17 @@ base::Status PrepareAndStepUntilLastValidStmt(
       if (err != SQLITE_ROW && err != SQLITE_DONE) {
         return base::ErrStatus(
             "%s", sqlite_utils::FormatErrorMessage(
-                      prev_stmt.get(), base::StringView(sql), db, err)
+                      prev_stmt.get(), &source_tracker, db, err)
                       .c_message());
       }
     }
 
     // Increment the neecessary counts for the statement.
-    IncrementCountForStmt(cur_stmt.get(), metadata);
+    IncrementCountForStmt(cur_stmt.get(), current_statement_start, metadata);
 
     // Propogate the current statement to the next iteration.
     prev_stmt = std::move(cur_stmt);
+    source_tracker.OnAdvanceToNewStatement(statement_length);
   }
 
   // If we didn't manage to prepare a single statment, that means everything

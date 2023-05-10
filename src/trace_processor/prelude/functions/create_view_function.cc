@@ -54,6 +54,7 @@ class CreatedViewFunction : public SqliteTable {
     CreatedViewFunction* table_ = nullptr;
     bool is_eof_ = false;
     int next_call_count_ = 0;
+    int call_id_ = 0;
   };
 
   CreatedViewFunction(sqlite3*, void*);
@@ -95,6 +96,9 @@ class CreatedViewFunction : public SqliteTable {
   std::string prototype_str_;
   std::string sql_defn_str_;
 };
+
+// Monotonically increasing id to identify invocations of table functions.
+static int g_next_call_id = 1;
 
 CreatedViewFunction::CreatedViewFunction(sqlite3* db, void*) : db_(db) {}
 CreatedViewFunction::~CreatedViewFunction() = default;
@@ -142,12 +146,13 @@ base::Status CreatedViewFunction::Init(int argc,
                                &raw_stmt, nullptr);
   stmt.reset(raw_stmt);
   if (ret != SQLITE_OK) {
+    sqlite_utils::SourceLocationTracker source((base::StringView(sql_defn_str_)));
     return base::ErrStatus(
         "%s: Failed to prepare SQL statement for function. "
         "Check the SQL defintion this function for syntax errors.\n%s",
         prototype_.function_name.c_str(),
         sqlite_utils::FormatErrorMessage(
-            raw_stmt, base::StringView(sql_defn_str_), db_, ret)
+            raw_stmt, &source, db_, ret)
             .c_message());
   }
 
@@ -279,10 +284,12 @@ CreatedViewFunction::Cursor::~Cursor() = default;
 int CreatedViewFunction::Cursor::Filter(const QueryConstraints& qc,
                                         sqlite3_value** argv,
                                         FilterHistory) {
+  call_id_ = ++g_next_call_id;
   PERFETTO_TP_TRACE(metatrace::Category::FUNCTION, "CREATE_VIEW_FUNCTION",
                     [this](metatrace::Record* r) {
                       r->AddArg("Function",
                                 table_->prototype_.function_name.c_str());
+                      r->AddArg("call_id", std::to_string(call_id_));
                     });
 
   auto col_to_arg_idx = [this](int col) {
@@ -377,11 +384,24 @@ int CreatedViewFunction::Cursor::Next() {
   int ret = sqlite3_step(stmt_);
   is_eof_ = ret == SQLITE_DONE;
   next_call_count_++;
-  if (ret != SQLITE_ROW && ret != SQLITE_DONE) {
+
+  bool is_error = ret != SQLITE_ROW && ret != SQLITE_DONE;
+
+  if (is_eof_ || is_error) {
+    PERFETTO_TP_TRACE(metatrace::Category::FUNCTION, "CREATE_VIEW_FUNCTION finished",
+                      [this](metatrace::Record* r) {
+                        r->AddArg("Function",
+                                  table_->prototype_.function_name.c_str());
+                        r->AddArg("call_id", std::to_string(call_id_));
+                        r->AddArg("returned_rows", std::to_string(next_call_count_));
+                      });
+  }
+
+  if (is_error) {
     table_->SetErrorMessage(sqlite3_mprintf(
         "%s: SQLite error while stepping statement: %s",
         table_->prototype_.function_name.c_str(),
-        sqlite_utils::FormatErrorMessage(stmt_, std::nullopt, table_->db_, ret)
+        sqlite_utils::FormatErrorMessage(stmt_, nullptr, table_->db_, ret)
             .c_message()));
     return ret;
   }

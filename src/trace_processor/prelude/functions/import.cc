@@ -58,7 +58,6 @@ base::Status Import::Run(Import::Context* ctx,
 
   const char* import_key =
       reinterpret_cast<const char*>(sqlite3_value_text(import_val));
-
   std::string module_name = sql_modules::GetModuleName(import_key);
   auto module = ctx->modules->Find(module_name);
   if (!module)
@@ -77,11 +76,11 @@ base::Status Import::Run(Import::Context* ctx,
 
   auto import_iter = ctx->tp->ExecuteQuery(module_file->sql);
   if (import_iter.StatementWithOutputCount() > 0)
-    return base::ErrStatus("IMPORT: Imported file returning values.");
+    return base::ErrStatus("IMPORT(%s): Imported file returning values.", import_key);
   {
     auto status = import_iter.Status();
     if (!status.ok())
-      return base::ErrStatus("SQLite error on IMPORT: %s", status.c_message());
+      return base::ErrStatus("SQLite error on IMPORT(%s): %s", import_key, status.c_message());
   }
 
   module_file->imported = true;
