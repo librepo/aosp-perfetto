@@ -34,6 +34,47 @@
       "parentUuid": "b7322ca9_d68e4748",
       "revId": "21d07b1dcd7adde15baac395216f771620c5011d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a77caa66_dfac5725",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-10T09:24:32Z",
+      "side": 1,
+      "message": "\u003e We certainly could! It would make the data source and associated code in Perfetto a little cleaner and more concise, however I\u0027m unsure about the tradeoffs:\n\u003e \n\u003e 1. HWUI and SurfaceFlinger / RenderEngine already predicate Skia\u0027s tracing logic on sysprops in the `debug.hwui.` and `debug.renderengine.` namespaces, respectively. I lean towards maintaining that, but I don\u0027t think it\u0027s required, and we _could_ always make them both check something like `debug.perfetto.skia_use_track_events.\u003cprocess_name\u003e` instead.\n\nYeah imho that\u0027s easier to reason about as it has less special cases\n\n\u003e Otherwise we\u0027d need some string comparison in this data source to check if the requested process `\u003d\u003d \"surfaceflinger\"` to decide which of the existing sysprops (`debug.hwui.` vs. `debug.renderengine.`) to use.\n\nYeah it\u0027s a bit weird that skia needs to know about which process is using it, isn\u0027t it?\n\n\u003e 2. We would lose the ability to say \"enable it globally for all HWUI apps, but not SF\". I don\u0027t think that\u0027s really an issue, but something to consider.\n\nTrue, but do we care about this specific use case? Remember this is only for the socket connection. At the trace level we can still filter who gets traced via producer_name_regex_filter\n\n\u003e 3. By making it just a generic \"any process with Skia\" filter, I\u0027m a little concerned that could be interpreted too literally. The logic to actually check these sysprops will only live in HWUI and SF/RE, but not actually Skia itself.\n\nAhhh now I understand. I thought this was going to be code in skia. \nIn this case makes more sense then.\n\n\u003e Many developers bundle their own copy of Skia, and I don\u0027t believe we should touch that.\n\nOKOK this makes more sense now. Agreed if this a skia-embedder-side check\n\n\u003e \n\u003e I\u0027m leaning towards keeping it as-is, but certainly open to changing if preferable.\n\nAck, agreed. THanks for the explanation",
+      "parentUuid": "9582c6ee_14046a91",
+      "revId": "21d07b1dcd7adde15baac395216f771620c5011d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e395d9eb_13ef759c",
+        "filename": "protos/perfetto/config/android/android_track_event_sysprop_guard_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-10T09:24:32Z",
+      "side": 1,
+      "message": "note that technically this is not jsut a guard for TrackEvent but for the whole SDK, as it affects the whoel socket connection.\n\nCan we call this AndroidSdkSyspropGuardConfig / android.sdk_sysprop_guard ?",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "revId": "21d07b1dcd7adde15baac395216f771620c5011d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
