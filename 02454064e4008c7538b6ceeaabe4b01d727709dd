@@ -227,6 +227,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "720c3f76_b630e844",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-10T10:37:17Z",
+      "side": 1,
+      "message": "I think the naming is about as good as it can be so LGTM.",
+      "parentUuid": "efb797ad_8da751fa",
+      "range": {
+        "startLine": 156,
+        "startChar": 34,
+        "endLine": 156,
+        "endChar": 39
+      },
+      "revId": "02454064e4008c7538b6ceeaabe4b01d727709dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "365764b1_381455f4",
         "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
         "patchSetId": 2
