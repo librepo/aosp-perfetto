@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69755a70_a364c5dd",
+        "filename": "src/trace_processor/prelude/functions/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-10T18:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "280e9dbc_f91efa1a",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "790b3535b47ba713fc36330f878bb6d52f67f50d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ad6ab08_c20ed5b5",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-05-10T16:20:23Z",
       "side": 1,
       "message": "2023. We are old.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "790b3535b47ba713fc36330f878bb6d52f67f50d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91c65db7_af43c913",
+        "filename": "src/trace_processor/prelude/functions/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-10T18:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ad6ab08_c20ed5b5",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c94f49d1_bf3c57d9",
+        "filename": "src/trace_processor/sqlite/sqlite_engine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-10T18:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51e71664_f556ddfc",
+      "range": {
+        "startLine": 58,
+        "startChar": 59,
+        "endLine": 58,
+        "endChar": 73
+      },
+      "revId": "790b3535b47ba713fc36330f878bb6d52f67f50d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3106545b_7904da2a",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-05-10T16:20:23Z",
       "side": 1,
       "message": "I think this function should have similar description of arguments as RegisterSqlFunction",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "790b3535b47ba713fc36330f878bb6d52f67f50d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64640f3e_3042f2b2",
+        "filename": "src/trace_processor/sqlite/sqlite_engine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-10T18:09:59Z",
+      "side": 1,
+      "message": "This is an internal function so is not necessary.",
+      "parentUuid": "3106545b_7904da2a",
       "range": {
         "startLine": 92,
         "startChar": 7,
