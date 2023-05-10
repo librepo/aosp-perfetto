@@ -2908,12 +2908,11 @@ std::array<FtraceMessageDescriptor, 484> descriptors{{
     },
     {
         "f2fs_truncate_partial_nodes",
-        5,
+        4,
         {
             {},
             {"dev", ProtoSchemaType::kUint64},
             {"ino", ProtoSchemaType::kUint64},
-            {"nid", ProtoSchemaType::kUint32},
             {"depth", ProtoSchemaType::kInt32},
             {"err", ProtoSchemaType::kInt32},
         },
