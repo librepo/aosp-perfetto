@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "dc848e6c10149dae342db8c80348b89820f73c07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61065e8f_a1d70e38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-10T10:18:42Z",
+      "side": 1,
+      "message": "On x86 often (e.g. on my machine or on cuttlefish), /sys/devices/system/cpu/cpu0/online doesn\u0027t exist (because of CONFIG_BOOTPARAM_HOTPLUG_CPU0 I suspect).\n\nI think we should consider a cpu online if that file doesn\u0027t exist. Or maybe use a better interface /sys/devices/system/cpu/online (although I can\u0027t find the kernel code that produces that right now).",
+      "revId": "dc848e6c10149dae342db8c80348b89820f73c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
