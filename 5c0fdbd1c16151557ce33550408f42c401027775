@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be69934_152a3758",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2023-05-10T11:35:09Z",
+      "side": 1,
+      "message": "```\nfatal: unable to access \u0027https://android.googlesource.com/platform/external/perfetto.git/\u0027: The requested URL returned error: 502\n```\nSeems to need to retrigger Presubmit-Ready+1.",
+      "revId": "5c0fdbd1c16151557ce33550408f42c401027775",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a93d51c_1cf76825",
