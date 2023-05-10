@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a93d51c_1cf76825",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-10T11:34:56Z",
+      "side": 1,
+      "message": "Could you extend WakerThreadInfo from ThreadInfo rather than having |wakerThread| member in WakerThreadInfo, which is a bit awkward?",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 25
+      },
+      "revId": "5c0fdbd1c16151557ce33550408f42c401027775",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f55fa7_a50469f6",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-10T11:34:56Z",
+      "side": 1,
+      "message": "Could you move this into stdlib (into `common/thread_states`), given that it\u0027s a fairly common use case? \n\n(example here: https://r.android.com/2532964).\n\n```\nSELECT CREATE_VIEW_FUNCTION(\u0027FIND_THREAD_STATE(utid INT, ts INT)\u0027, \u0027id INT, ts INT, dur INT, ...\u0027, \u0027\n  SELECT\n    *\n  FROM thread_state\n  WHERE utid \u003d $utid and ts \u003c\u003d $ts\n  by ts DESC\n  LIMIT 1\n\u0027);\n```\n\nThen we would be able to just write \n\n```\n...\nFROM thread_state\nLEFT JOIN FIND_THREAD_STATE(waker_utid, ts) waker\n```\n\nwhich would simplify the code here.",
+      "range": {
+        "startLine": 104,
+        "startChar": 29,
+        "endLine": 115,
+        "endChar": 67
+      },
+      "revId": "5c0fdbd1c16151557ce33550408f42c401027775",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ebaa279_5c61bcfb",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-10T11:34:56Z",
+      "side": 1,
+      "message": "We need to make this button conditional, as wakerThreadStateSqlId can be null.",
+      "range": {
+        "startLine": 262,
+        "startChar": 8,
+        "endLine": 269,
+        "endChar": 10
+      },
+      "revId": "5c0fdbd1c16151557ce33550408f42c401027775",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb80b07b_b251dae4",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-10T11:34:56Z",
+      "side": 1,
+      "message": "TBH, as far as the UX is concerned, I\u0027m not terribly excited about adding the \"go to\" button to the thread as conceptually these are different things (thread state slice vs thread). (we already have go-to-thread button on sched slice details, but the situation there is different, IMO: we have the same data represented in per-cpu vs per-thread views, so \"go to cpu\" and \"go to thread\" makes sense in that context, but not necessarily in a more generic one).\n\nI have two possible solutions here:\n\na) Add the \"go to button\" to the \"Waker\": https://imgur.com/H41YGYM\n\nThis is something that Steve is not too excited about and might be difficult to implement right now.\n\nb) Add an explicit \"thread state\" row: https://imgur.com/ycDCadN\n\nI think I like this more, as I plays well with \"modularity\" concept: there we have three rows with clear types (thread state, process, thread).\n\nWDYT?",
+      "range": {
+        "startLine": 260,
+        "startChar": 7,
+        "endLine": 269,
+        "endChar": 10
+      },
+      "revId": "5c0fdbd1c16151557ce33550408f42c401027775",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
