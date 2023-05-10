@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7a24cd_4d712ff3",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-10T10:28:10Z",
+      "side": 1,
+      "message": "nit: the unique identifier for the scroll (probably not worth talking about other stuff, given that we are planning to switch the definition to EventLatency).",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "7092b4f30c46a2ff7a2569ea6d88504864001206",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ef3361_819a0677",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-10T10:28:10Z",
+      "side": 1,
+      "message": "Could we add a TODO to make it work across Chrome / WebView instances and add a caveat that it currently doesn\u0027t work (as gesture_scroll_id is unique within a given Chrome instance?).",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 68
+      },
+      "revId": "7092b4f30c46a2ff7a2569ea6d88504864001206",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
