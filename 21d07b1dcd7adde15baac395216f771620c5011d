@@ -75,6 +75,30 @@
       },
       "revId": "21d07b1dcd7adde15baac395216f771620c5011d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "394f9c08_5f7db257",
+        "filename": "protos/perfetto/config/android/android_track_event_sysprop_guard_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2023-05-10T14:18:25Z",
+      "side": 1,
+      "message": "Good point, will do! Do these changes generally LGTY(ish) beyond that? Don\u0027t mean to rush, but I\u0027m nervous about landing and cherrypicking by EOW, if that still seems feasible.",
+      "parentUuid": "e395d9eb_13ef759c",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "revId": "21d07b1dcd7adde15baac395216f771620c5011d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
