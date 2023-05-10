@@ -23,6 +23,7 @@
 #include <type_traits>
 
 #include "perfetto/base/status.h"
+#include "perfetto/ext/base/status_or.h"
 #include "src/trace_processor/db/table.h"
 #include "src/trace_processor/prelude/functions/sql_function.h"
 #include "src/trace_processor/prelude/table_functions/table_function.h"
@@ -85,6 +86,15 @@ class SqliteEngine {
 
   // Registers a trace processor C++ table function with SQLite.
   void RegisterTableFunction(std::unique_ptr<TableFunction> fn);
+
+  // TODO
+  base::StatusOr<ScopedStmt> PrepareStatement(const char* sql,
+                                              const char** tail_sql);
+
+  // END OF PUBLIC APIs
+  //
+  // Most callers should never call never call the below APIs directly: they
+  // exist only for TraceProcessor internal usage.
 
   // Registers a SQLite virtual table module with the given name.
   //

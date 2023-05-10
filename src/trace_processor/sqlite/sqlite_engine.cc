@@ -15,10 +15,20 @@
  */
 
 #include "src/trace_processor/sqlite/sqlite_engine.h"
+
+#include <algorithm>
+#include <string>
+#include <string_view>
+
 #include "perfetto/base/status.h"
+#include "perfetto/ext/base/status_or.h"
+#include "perfetto/ext/base/string_view.h"
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
+#include "src/trace_processor/sqlite/perfetto_sql_engine.h"
 #include "src/trace_processor/sqlite/query_cache.h"
 #include "src/trace_processor/sqlite/sqlite_table.h"
+#include "src/trace_processor/sqlite/sqlite_utils.h"
+#include "src/trace_processor/util/status_macros.h"
 
 // In Android and Chromium tree builds, we don't have the percentile module.
 // Just don't include it.
@@ -102,6 +112,18 @@ void SqliteEngine::RegisterTableFunction(std::unique_ptr<TableFunction> fn) {
                                  nullptr, std::move(fn)};
   RegisterVirtualTableModule<DbSqliteTable>(table_name, std::move(context),
                                             SqliteTable::kEponymousOnly, false);
+}
+
+base::StatusOr<ScopedStmt> SqliteEngine::PrepareStatement(
+    const char* sql_ptr,
+    const char** rem_sql) {
+  ScopedStmt cur_stmt;
+  base::Status status =
+      sqlite_utils::PrepareStmt(db_.get(), sql_ptr, &cur_stmt, rem_sql);
+  if (!status.ok()) {
+    return status;
+  }
+  return cur_stmt;
 }
 
 base::Status SqliteEngine::DeclareVirtualTable(const std::string& create_stmt) {
