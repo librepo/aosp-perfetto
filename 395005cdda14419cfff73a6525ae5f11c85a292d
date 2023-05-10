@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09cc036a_584e0f37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-10T10:14:51Z",
+      "side": 1,
+      "message": "Thanks to everyone for the reviews!",
+      "revId": "395005cdda14419cfff73a6525ae5f11c85a292d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45b08636_72151b59",
@@ -48,6 +65,30 @@
       "writtenOn": "2023-05-09T19:16:48Z",
       "side": 1,
       "message": "Should we make this more restrictive? I.E. do we need TouchMoved?\n\nInputLatency::GestureScroll*\n\nShould grab the cases we care about right? though I supposed the IS NOT NULL is doing something similar.",
+      "range": {
+        "startLine": 36,
+        "startChar": 19,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "395005cdda14419cfff73a6525ae5f11c85a292d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96763e29_dc85174b",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-10T10:14:51Z",
+      "side": 1,
+      "message": "Added for clarity, and to keep this safe in case gesture_scroll_id is recorded elsewhere.",
+      "parentUuid": "45b08636_72151b59",
       "range": {
         "startLine": 36,
         "startChar": 19,
