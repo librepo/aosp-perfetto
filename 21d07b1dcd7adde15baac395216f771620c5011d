@@ -99,6 +99,30 @@
       },
       "revId": "21d07b1dcd7adde15baac395216f771620c5011d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3adfbda8_13443fce",
+        "filename": "protos/perfetto/config/android/android_track_event_sysprop_guard_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2023-05-10T15:29:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "394f9c08_5f7db257",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "revId": "21d07b1dcd7adde15baac395216f771620c5011d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
