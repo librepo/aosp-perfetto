@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3e53d3_b44e0db4",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-05-10T00:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf484da8_221e397e",
+      "range": {
+        "startLine": 179,
+        "startChar": 6,
+        "endLine": 179,
+        "endChar": 39
+      },
+      "revId": "2e4e1854e7d110b00c034b1203f7a2460b5a024d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61c31bd4_186a6c28",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-05-09T21:51:35Z",
       "side": 1,
       "message": "Can we partition by track_id instead? Will be faster.",
+      "range": {
+        "startLine": 185,
+        "startChar": 33,
+        "endLine": 185,
+        "endChar": 43
+      },
+      "revId": "2e4e1854e7d110b00c034b1203f7a2460b5a024d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c4f1a3_952cfc25",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-05-10T00:10:54Z",
+      "side": 1,
+      "message": "This was intentional, most queries will want to filter on track_name. With the partition on track_name, it should be possible to push the filter down.\n\nThough to be fair I wasn\u0027t able to get that working before. This reminded me and, after some debugging, filter push down seems to be working now.\n\nWithout filter push down, my test trace took 820ms. With push down, it\u0027s reduced to 10ms. Changing to track_id does reduce the \"all data\" case from 820ms to 790ms, but I think this is a better tradeoff.\n\nThe only downside is that it\u0027s easy to break. I\u0027ve added some notes but I don\u0027t have any good way to test this.",
+      "parentUuid": "61c31bd4_186a6c28",
       "range": {
         "startLine": 185,
         "startChar": 33,
