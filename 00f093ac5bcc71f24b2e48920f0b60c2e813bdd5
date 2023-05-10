@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e491e865_3a145b75",
+        "filename": "src/trace_processor/db/null_overlay.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-10T15:37:27Z",
+      "side": 1,
+      "message": "You need to be consistent in using rows vs order vs out",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 69
+      },
+      "revId": "00f093ac5bcc71f24b2e48920f0b60c2e813bdd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4578e316_87f93519",
+        "filename": "src/trace_processor/db/null_overlay.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-10T15:37:27Z",
+      "side": 1,
+      "message": "This can be written cleaner as:\n\n```\nauto it \u003d\n    std::lower_bound(storage_to_out.begin(), storage_to_out.end(), out_idx);\n \n// This condition holds if the row is null.\nif (it \u003d\u003d storage_to_out.end() || *it !\u003d out_idx) {\n  // We can override the out because we already used this data.\n  rows_order[cur_null_id++] \u003d out_idx;\n  continue;\n}\n\nuint32_t non_null_idx \u003d static_cast\u003cuint32_t\u003e(\n    std::distance(storage_to_out.begin(), out_idx_iter));\nnon_null_out_elements[cur_non_null_id++] \u003d non_null_idx;\n```",
+      "range": {
+        "startLine": 63,
+        "startChar": 80,
+        "endLine": 72,
+        "endChar": 5
+      },
+      "revId": "00f093ac5bcc71f24b2e48920f0b60c2e813bdd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a2e85d1_5d64f41c",
+        "filename": "src/trace_processor/db/null_overlay.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-10T15:37:27Z",
+      "side": 1,
+      "message": "This can be folded together.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 3
+      },
+      "revId": "00f093ac5bcc71f24b2e48920f0b60c2e813bdd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
