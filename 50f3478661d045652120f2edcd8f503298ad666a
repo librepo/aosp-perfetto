@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d70353ab_6e38caf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2023-05-10T23:34:40Z",
+      "side": 1,
+      "message": "As of Android U, M_PURGE_ALL is a better method of releasing all memory to the OS. The only drawback is that it runs slower.\n\nI don\u0027t think that perfetto cares about the runtime of the release call, but if it does, let me know and I can come see if there is a better solution.",
+      "revId": "50f3478661d045652120f2edcd8f503298ad666a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
