@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "src/trace_processor/prelude/functions/register_function.h"
+#include "src/trace_processor/prelude/functions/function.h"
 #include "sqlite3.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
 
