@@ -5952,9 +5952,8 @@ message F2fsTruncateNodesExitFtraceEvent {
 message F2fsTruncatePartialNodesFtraceEvent {
   optional uint64 dev = 1;
   optional uint64 ino = 2;
-  optional uint32 nid = 3;
-  optional int32 depth = 4;
-  optional int32 err = 5;
+  optional int32 depth = 3;
+  optional int32 err = 4;
 }
 message F2fsUnlinkEnterFtraceEvent {
   optional uint64 dev = 1;
