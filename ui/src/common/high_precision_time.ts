@@ -184,6 +184,15 @@ export class HighPrecisionTime {
       return `${this.base}${offsetAsString.substring(1)}`;
     }
   }
+
+  abs(): HighPrecisionTime {
+    if (this.base >= 0n) {
+      return this;
+    }
+    const newBase = -this.base;
+    const newOffset = -this.offset;
+    return new HighPrecisionTime(newBase, newOffset);
+  }
 }
 
 export class HighPrecisionTimeSpan implements Span<HighPrecisionTime> {

@@ -14,27 +14,22 @@
 
 import m from 'mithril';
 
-import {searchSegment} from '../../base/binary_search';
+import {searchWithPred} from '../../base/binary_search';
 import {assertTrue} from '../../base/logging';
 import {Actions} from '../../common/actions';
+import {HighPrecisionTime} from '../../common/high_precision_time';
 import {
   EngineProxy,
+  LONG,
   LONG_NULL,
   NUM,
   PluginContext,
   STR,
   TrackInfo,
 } from '../../common/plugin_api';
-import {
-  fromNs,
-  TPDuration,
-  TPTime,
-  tpTimeFromSeconds,
-} from '../../common/time';
+import {TPDuration, TPTime} from '../../common/time';
 import {TrackData} from '../../common/track_data';
-import {
-  TrackController,
-} from '../../controller/track_controller';
+import {TrackController} from '../../controller/track_controller';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
 import {NewTrackArgs, Track} from '../../frontend/track';
@@ -54,7 +49,7 @@ export interface Data extends TrackData {
   minimumDelta: number;
   maximumRate: number;
   minimumRate: number;
-  timestamps: Float64Array;
+  timestamps: BigInt64Array;
   lastIds: Float64Array;
   minValues: Float64Array;
   maxValues: Float64Array;
@@ -172,7 +167,7 @@ class CounterTrackController extends TrackController<Config, Data> {
       maximumRate: 0,
       minimumRate: 0,
       resolution,
-      timestamps: new Float64Array(numRows),
+      timestamps: new BigInt64Array(numRows),
       lastIds: new Float64Array(numRows),
       minValues: new Float64Array(numRows),
       maxValues: new Float64Array(numRows),
@@ -182,7 +177,7 @@ class CounterTrackController extends TrackController<Config, Data> {
     };
 
     const it = queryRes.iter({
-      'tsq': NUM,
+      'tsq': LONG,
       'lastId': NUM,
       'minValue': NUM,
       'maxValue': NUM,
@@ -190,11 +185,11 @@ class CounterTrackController extends TrackController<Config, Data> {
       'totalDelta': NUM,
     });
     let lastValue = 0;
-    let lastTs = 0;
+    let lastTs = 0n;
     for (let row = 0; it.valid(); it.next(), row++) {
-      const ts = fromNs(it.tsq);
+      const ts = it.tsq;
       const value = it.lastValue;
-      const rate = (value - lastValue) / (ts - lastTs);
+      const rate = (value - lastValue) / (Number(ts) - Number(lastTs));
       lastTs = ts;
       lastValue = value;
 
@@ -244,8 +239,8 @@ class CounterTrack extends Track<Config, Data> {
 
   private mousePos = {x: 0, y: 0};
   private hoveredValue: number|undefined = undefined;
-  private hoveredTs: number|undefined = undefined;
-  private hoveredTsEnd: number|undefined = undefined;
+  private hoveredTs: bigint|undefined = undefined;
+  private hoveredTsEnd: bigint|undefined = undefined;
 
   constructor(args: NewTrackArgs) {
     super(args);
@@ -371,8 +366,8 @@ class CounterTrack extends Track<Config, Data> {
     ctx.fillStyle = `hsl(${hue}, 45%, 75%)`;
     ctx.strokeStyle = `hsl(${hue}, 45%, 45%)`;
 
-    const calculateX = (ts: number) => {
-      return Math.floor(timeScale.secondsToPx(ts));
+    const calculateX = (ts: TPTime) => {
+      return Math.floor(timeScale.tpTimeToPx(ts));
     };
     const calculateY = (value: number) => {
       return MARGIN_TOP + RECT_HEIGHT -
@@ -433,10 +428,10 @@ class CounterTrack extends Track<Config, Data> {
       ctx.fillStyle = `hsl(${hue}, 45%, 75%)`;
       ctx.strokeStyle = `hsl(${hue}, 45%, 45%)`;
 
-      const xStart = Math.floor(timeScale.secondsToPx(this.hoveredTs));
+      const xStart = Math.floor(timeScale.tpTimeToPx(this.hoveredTs));
       const xEnd = this.hoveredTsEnd === undefined ?
           endPx :
-          Math.floor(timeScale.secondsToPx(this.hoveredTsEnd));
+          Math.floor(timeScale.tpTimeToPx(this.hoveredTsEnd));
       const y = MARGIN_TOP + RECT_HEIGHT -
           Math.round(((this.hoveredValue - yMin) / yRange) * RECT_HEIGHT);
 
@@ -497,12 +492,15 @@ class CounterTrack extends Track<Config, Data> {
     if (data === undefined) return;
     this.mousePos = pos;
     const {visibleTimeScale} = globals.frontendLocalState;
-    const time = visibleTimeScale.pxToHpTime(pos.x).seconds;
+    const mouseTime = visibleTimeScale.pxToHpTime(pos.x);
 
     const values = this.config.scale === 'DELTA_FROM_PREVIOUS' ?
         data.totalDeltas :
         data.lastValues;
-    const [left, right] = searchSegment(data.timestamps, time);
+    const [left, right] = searchWithPred(data.timestamps, (ts: TPTime) => {
+      const time = HighPrecisionTime.fromTPTime(ts);
+      return time.isGreaterThan(mouseTime);
+    });
     this.hoveredTs = left === -1 ? undefined : data.timestamps[left];
     this.hoveredTsEnd = right === -1 ? undefined : data.timestamps[right];
     this.hoveredValue = left === -1 ? undefined : values[left];
@@ -517,16 +515,19 @@ class CounterTrack extends Track<Config, Data> {
     const data = this.data();
     if (data === undefined) return false;
     const {visibleTimeScale} = globals.frontendLocalState;
-    const time = visibleTimeScale.pxToHpTime(x).seconds;
-    const [left, right] = searchSegment(data.timestamps, time);
+    const mouseTime = visibleTimeScale.pxToHpTime(x);
+    const [left, right] = searchWithPred(data.timestamps, (ts: TPTime) => {
+      const time = HighPrecisionTime.fromTPTime(ts);
+      return time.isGreaterThan(mouseTime);
+    });
     if (left === -1) {
       return false;
     } else {
       const counterId = data.lastIds[left];
       if (counterId === -1) return true;
       globals.makeSelection(Actions.selectCounter({
-        leftTs: tpTimeFromSeconds(data.timestamps[left]),
-        rightTs: tpTimeFromSeconds(right !== -1 ? data.timestamps[right] : -1),
+        leftTs: data.timestamps[left],
+        rightTs: right !== -1 ? data.timestamps[right] : -1n,
         id: counterId,
         trackId: this.trackState.id,
       }));
