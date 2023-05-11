@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e49b100_77a5c1aa",
+        "filename": "src/traced/probes/statsd_client/statsd_binder_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-11T16:55:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58e584aa_058fc14a",
+      "range": {
+        "startLine": 256,
+        "startChar": 4,
+        "endLine": 258,
+        "endChar": 79
+      },
+      "revId": "d58af96221f69def9c962bd48d0fff3cd65b0cb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc66e7dc_9c2a5bb7",
