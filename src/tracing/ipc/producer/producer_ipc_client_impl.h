@@ -64,6 +64,7 @@ class ProducerIPCClientImpl : public TracingService::ProducerEndpoint,
   // These methods are invoked by the actual Producer(s) code by clients of the
   // tracing library, which know nothing about the IPC transport.
   void Disconnect() override;
+  void ResetPortsIfNeeded() override;
   void RegisterDataSource(const DataSourceDescriptor&) override;
   void UpdateDataSource(const DataSourceDescriptor&) override;
   void UnregisterDataSource(const std::string& name) override;

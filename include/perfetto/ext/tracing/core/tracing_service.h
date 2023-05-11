@@ -60,6 +60,7 @@ class PERFETTO_EXPORT_COMPONENT ProducerEndpoint {
   // valid. After calling this, the endpoint will no longer call any methods
   // on the Producer.
   virtual void Disconnect() = 0;
+  virtual void ResetPortsIfNeeded() {}
 
   // Called by the Producer to (un)register data sources. Data sources are
   // identified by their name (i.e. DataSourceDescriptor.name)
