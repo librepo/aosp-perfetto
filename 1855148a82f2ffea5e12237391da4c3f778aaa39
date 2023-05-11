@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c2240e_810ed59f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-11T13:02:33Z",
+      "side": 1,
+      "message": "This is a fix for a bug I introduced in aosp/2583653. PTAL, thanks!",
+      "revId": "1855148a82f2ffea5e12237391da4c3f778aaa39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
