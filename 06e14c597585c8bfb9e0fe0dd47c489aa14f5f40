@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dee473d_f9d0781a",
+        "filename": "src/trace_processor/db/column_overlay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-11T12:19:13Z",
+      "side": 1,
+      "message": "As discussed offline, this should become \n```\n  virtual void FilterIndexed(FilterOp, SqlValue, uint32_t*, RowMap\u0026) const \u003d 0;\n```\ninstead.",
+      "range": {
+        "startLine": 45,
+        "startChar": 47,
+        "endLine": 46,
+        "endChar": 69
+      },
+      "revId": "06e14c597585c8bfb9e0fe0dd47c489aa14f5f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
