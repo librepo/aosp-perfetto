@@ -16,6 +16,46 @@
       "message": "As of Android U, M_PURGE_ALL is a better method of releasing all memory to the OS. The only drawback is that it runs slower.\n\nI don\u0027t think that perfetto cares about the runtime of the release call, but if it does, let me know and I can come see if there is a better solution.",
       "revId": "50f3478661d045652120f2edcd8f503298ad666a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8b8b193_f1f15be8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-11T11:02:34Z",
+      "side": 1,
+      "message": "Thanks!\n\nJust curious, how slower is this?\n\nAlso, is this meant for V? In that case, could I ask you to please wait for a couple of days? we might want to do a merge to U soon",
+      "revId": "50f3478661d045652120f2edcd8f503298ad666a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c00a926_18d71f01",
+        "filename": "src/base/utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-11T11:02:34Z",
+      "side": 1,
+      "message": "This code also builds and runs against android API 26. I think we used jemalloc there. Will jemalloc be happy (\u003d\u003d not crash) with a new param? I can\u0027t find the jemalloc mallopt implementation.",
+      "range": {
+        "startLine": 150,
+        "startChar": 17,
+        "endLine": 150,
+        "endChar": 37
+      },
+      "revId": "50f3478661d045652120f2edcd8f503298ad666a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
