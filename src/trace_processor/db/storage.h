@@ -55,6 +55,12 @@ class Storage {
   // where possible.
   virtual void CompareSorted(FilterOp op, SqlValue value, RowMap&) const = 0;
 
+  // Compares passed value with value at index. Not efficient and should be used
+  // only is specialised cases.
+  virtual bool Compare(FilterOp op,
+                       SqlValue value,
+                       uint32_t rhs_index) const = 0;
+
   // Number of elements in stored data.
   virtual uint32_t size() const = 0;
 };

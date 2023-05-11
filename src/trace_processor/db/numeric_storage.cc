@@ -219,6 +219,25 @@ void NumericStorage::CompareSorted(FilterOp op,
   return;
 }
 
+bool NumericStorage::Compare(FilterOp op,
+                             SqlValue sql_val,
+                             uint32_t index) const {
+  std::optional<NumericValue> val = GetNumericTypeVariant(type_, sql_val);
+  if (!val) {
+    return false;
+  }
+  return std::visit(
+      [this, op, index](auto lhs) {
+        using T = decltype(lhs);
+        auto* rhs_ptr = static_cast<const T*>(data_) + index;
+        T rhs = *rhs_ptr;
+        return std::visit(
+            [lhs, rhs](auto comparator) { return comparator(rhs, lhs); },
+            GetFilterOpVariant<T>(op));
+      },
+      *val);
+}
+
 }  // namespace column
 }  // namespace trace_processor
 }  // namespace perfetto

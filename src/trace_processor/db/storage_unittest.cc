@@ -100,6 +100,15 @@ TEST(StorageUnittest, CompareSorted) {
   ASSERT_EQ(rm.Get(0), 100u);
 }
 
+TEST(StorageUnittest, Compare) {
+  std::vector<uint32_t> data_vec(128);
+  std::iota(data_vec.begin(), data_vec.end(), 0);
+  NumericStorage storage(data_vec.data(), 128, ColumnType::kUint32);
+
+  ASSERT_FALSE(storage.Compare(FilterOp::kGe, SqlValue::Long(100), 10));
+  ASSERT_TRUE(storage.Compare(FilterOp::kLe, SqlValue::Long(100), 10));
+}
+
 TEST(StorageOverlayUnittests, FilterIsNull) {
   std::vector<uint32_t> data_vec(1025);
   std::iota(data_vec.begin(), data_vec.end(), 0);
@@ -135,6 +144,16 @@ TEST(StorageOverlayUnittests, Filter) {
 
   ASSERT_EQ(rm.size(), 825u);
   ASSERT_EQ(rm.Get(0), 200u);
+}
+
+TEST(StorageOverlayUnittests, Compare) {
+  std::vector<uint32_t> data_vec(10);
+  std::iota(data_vec.begin(), data_vec.end(), 0);
+  NumericStorage storage(data_vec.data(), 10, ColumnType::kUint32);
+  StorageOverlay overlay(&storage);
+
+  ASSERT_TRUE(overlay.Compare(FilterOp::kGe, SqlValue::Long(5), 6));
+  ASSERT_FALSE(overlay.Compare(FilterOp::kGe, SqlValue::Long(5), 4));
 }
 
 TEST(StorageOverlayUnittests, Sort) {
@@ -222,6 +241,25 @@ TEST(NullOverlayUnittest, FilterLarge) {
 
   ASSERT_EQ(rm.size(), 50u);
   ASSERT_EQ(rm.Get(0), 900u);
+}
+
+TEST(NullOverlayUnittest, Compare) {
+  uint32_t bv_size = 100;
+  uint32_t data_size = 20;
+
+  // Prepare storage
+  std::vector<uint32_t> data_vec(data_size);
+  std::iota(data_vec.begin(), data_vec.end(), 0);
+  NumericStorage storage(data_vec.data(), data_size, ColumnType::kUint32);
+
+  // Prepare NullOverlay
+  BitVector bv =
+      BitVector::Range(80, bv_size, [](uint32_t t) { return t % 2 == 0; });
+  std::unique_ptr<ColumnOverlay> storage_overlay(new StorageOverlay(&storage));
+  NullOverlay overlay(std::move(storage_overlay), &bv);
+
+  ASSERT_FALSE(overlay.Compare(FilterOp::kGe, SqlValue::Long(5), 6));
+  ASSERT_TRUE(overlay.Compare(FilterOp::kGe, SqlValue::Long(5), 85));
 }
 
 TEST(NullOverlayUnittest, Sort) {

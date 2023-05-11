@@ -22,7 +22,7 @@ namespace perfetto {
 namespace trace_processor {
 namespace column {
 
-void StorageOverlay::Filter(FilterOp op, SqlValue value, RowMap& rm) {
+void StorageOverlay::Filter(FilterOp op, SqlValue value, RowMap& rm) const {
   if (op == FilterOp::kIsNotNull)
     return;
 
@@ -52,8 +52,20 @@ void StorageOverlay::Filter(FilterOp op, SqlValue value, RowMap& rm) {
   rm.Intersect(RowMap(std::move(bv)));
 }
 
-void StorageOverlay::StableSort(uint32_t* rows, uint32_t rows_size) {
+void StorageOverlay::StableSort(uint32_t* rows, uint32_t rows_size) const {
   storage_->StableSort(rows, rows_size);
+}
+
+bool StorageOverlay::Compare(FilterOp op,
+                             SqlValue sql_val,
+                             uint32_t index) const {
+  if (op == FilterOp::kIsNull) {
+    return false;
+  }
+  if (op == FilterOp::kIsNotNull) {
+    return true;
+  }
+  return storage_->Compare(op, sql_val, index);
 }
 }  // namespace column
 }  // namespace trace_processor

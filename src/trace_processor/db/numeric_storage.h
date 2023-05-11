@@ -47,6 +47,8 @@ class NumericStorage : public Storage {
 
   void CompareSorted(FilterOp op, SqlValue val, RowMap&) const override;
 
+  bool Compare(FilterOp op, SqlValue value, uint32_t rhs_index) const override;
+
   uint32_t size() const override { return size_; }
 
  private:
