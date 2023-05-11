@@ -130,6 +130,12 @@ ProducerIPCClientImpl::~ProducerIPCClientImpl() {
 }
 
 void ProducerIPCClientImpl::Disconnect() {
+  ResetPortsIfNeeded();
+  // Perform disconnect synchronously.
+  OnDisconnect();
+}
+
+void ProducerIPCClientImpl::ResetPortsIfNeeded() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   if (!producer_port_)
     return;
@@ -138,8 +144,6 @@ void ProducerIPCClientImpl::Disconnect() {
   // service is notified of the disconnection.
   producer_port_.reset();
   ipc_channel_.reset();
-  // Perform disconnect synchronously.
-  OnDisconnect();
 }
 
 // Called by the IPC layer if the BindService() succeeds.
