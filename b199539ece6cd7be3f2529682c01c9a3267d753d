@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3027468d_ba1c63d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-11T15:42:16Z",
+      "side": 1,
+      "message": "Ah! Really cool :) Thanks for looking into this and fixing it 😊",
+      "revId": "b199539ece6cd7be3f2529682c01c9a3267d753d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71fa5454_d9eeb655",
+        "filename": "src/protozero/proto_decoder_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-11T15:42:16Z",
+      "side": 1,
+      "message": "left over?",
+      "range": {
+        "startLine": 608,
+        "startChar": 0,
+        "endLine": 608,
+        "endChar": 27
+      },
+      "revId": "b199539ece6cd7be3f2529682c01c9a3267d753d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
