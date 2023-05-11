@@ -697,6 +697,7 @@ struct CommandLineOptions {
   std::string override_stdlib_path;
   std::string override_sql_module_path;
   std::vector<std::string> raw_metric_extensions;
+  bool lua = false;
   bool launch_shell = false;
   bool enable_httpd = false;
   bool wide = false;
@@ -828,6 +829,7 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
       {"httpd", no_argument, nullptr, 'D'},
       {"http-port", required_argument, nullptr, OPT_HTTP_PORT},
       {"interactive", no_argument, nullptr, 'i'},
+      {"lua", no_argument, nullptr, 'l'},
       {"export", required_argument, nullptr, 'e'},
       {"metatrace", required_argument, nullptr, 'm'},
       {"metatrace-buffer-capacity", required_argument, nullptr,
@@ -863,6 +865,11 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
       printf("Trace Processor RPC API version: %d\n",
              protos::pbzero::TRACE_PROCESSOR_CURRENT_API_VERSION);
       exit(0);
+    }
+
+    if (option == 'l') {
+      command_line_options.lua = true;
+      continue;
     }
 
     if (option == 'd') {
@@ -1419,6 +1426,7 @@ void PrintShellUsage() {
 }
 
 struct InteractiveOptions {
+  bool lua;
   uint32_t column_width;
   OutputFormat metric_format;
   std::vector<MetricExtension> extensions;
@@ -1486,9 +1494,13 @@ base::Status StartInteractiveShell(const InteractiveOptions& options) {
       continue;
     }
 
-    base::TimeNanos t_start = base::GetWallTimeNs();
-    auto it = g_tp->ExecuteQuery(line.get());
-    PrintQueryResultInteractively(&it, t_start, column_width);
+    if (!options.lua) {
+      base::TimeNanos t_start = base::GetWallTimeNs();
+      auto it = g_tp->ExecuteQuery(line.get());
+      PrintQueryResultInteractively(&it, t_start, column_width);
+    } else {
+      g_tp->ExecuteLuaQuery(line.get());
+    }
   }
   return base::OkStatus();
 }
@@ -1673,7 +1685,7 @@ base::Status TraceProcessorMain(int argc, char** argv) {
 
   if (options.launch_shell) {
     RETURN_IF_ERROR(StartInteractiveShell(
-        InteractiveOptions{options.wide ? 40u : 20u, metric_format,
+        InteractiveOptions{options.lua, options.wide ? 40u : 20u, metric_format,
                            metric_extensions, metrics, &pool}));
   } else if (!options.perf_file_path.empty()) {
     RETURN_IF_ERROR(PrintPerfFile(options.perf_file_path, t_load, t_query));

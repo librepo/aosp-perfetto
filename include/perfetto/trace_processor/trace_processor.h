@@ -54,6 +54,7 @@ class PERFETTO_EXPORT_COMPONENT TraceProcessor : public TraceProcessorStorage {
   // See documentation of the Iterator class for an example on how to use
   // the returned iterator.
   virtual Iterator ExecuteQuery(const std::string& sql) = 0;
+  virtual void ExecuteLuaQuery(const std::string& lua) = 0;
 
   // Registers SQL files with the associated path under the module named
   // |sql_module.name|. These modules can be run by using the |IMPORT| SQL

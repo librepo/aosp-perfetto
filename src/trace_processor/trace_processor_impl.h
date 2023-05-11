@@ -25,6 +25,7 @@
 #include <string>
 #include <vector>
 
+#include "lua/lua.h"
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/trace_processor/basic_types.h"
@@ -44,6 +45,10 @@
 
 namespace perfetto {
 namespace trace_processor {
+
+namespace lua {
+class LuaEnvironment;
+}
 
 // Coordinates the loading of traces from an arbitrary source and allows
 // execution of SQL queries on the events in these traces.
@@ -67,6 +72,7 @@ class TraceProcessorImpl : public TraceProcessor,
 
   // TraceProcessor implementation:
   Iterator ExecuteQuery(const std::string& sql) override;
+  void ExecuteLuaQuery(const std::string& lua) override;
 
   base::Status RegisterMetric(const std::string& path,
                               const std::string& sql) override;
@@ -107,6 +113,7 @@ class TraceProcessorImpl : public TraceProcessor,
 
   template <typename Table>
   void RegisterDbTable(const Table& table) {
+    lua_->RegisterTable(&table, Table::Name());
     DbSqliteTable::RegisterTable(*db_, query_cache_.get(), &table,
                                  Table::Name());
   }
@@ -124,6 +131,7 @@ class TraceProcessorImpl : public TraceProcessor,
   // Keep this first: we need this to be destroyed after we clean up
   // everything else.
   ScopedDb db_;
+  std::unique_ptr<lua::LuaEnvironment> lua_;
 
   // State necessary for CREATE_FUNCTION invocations. We store this here as we
   // need to finalize any prepared statements *before* we destroy the database.

@@ -33,6 +33,7 @@
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/importers/android_bugreport/android_bugreport_parser.h"
 #include "src/trace_processor/importers/common/clock_converter.h"
+#include "src/trace_processor/lua/lua.h"
 #include "src/trace_processor/importers/common/clock_tracker.h"
 #include "src/trace_processor/importers/common/metadata_tracker.h"
 #include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
@@ -694,6 +695,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   CreateBuiltinTables(db);
   CreateBuiltinViews(db);
   db_.reset(std::move(db));
+  lua_ = std::make_unique<lua::LuaEnvironment>();
 
   // New style function registration.
   if (cfg.enable_dev_features) {
@@ -1004,6 +1006,10 @@ Iterator TraceProcessorImpl::ExecuteQuery(const std::string& sql) {
   std::unique_ptr<IteratorImpl> impl(new IteratorImpl(
       this, *db_, status, std::move(stmt), std::move(metadata), sql_stats_row));
   return Iterator(std::move(impl));
+}
+
+void TraceProcessorImpl::ExecuteLuaQuery(const std::string& lua) {
+  lua_->Run(lua);
 }
 
 void TraceProcessorImpl::InterruptQuery() {
