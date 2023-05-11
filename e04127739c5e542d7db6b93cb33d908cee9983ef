@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "052c2646_acc241b5",
+        "filename": "protos/third_party/statsd/shell_data.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-11T14:28:57Z",
+      "side": 0,
+      "message": "I see, statsd declares this as packed, but manually writes this as non packed.\n\nA compliant protobuf decoder should have no problem with this, but the protozero decoder is stricter.\n\nShould we remove [packed \u003d true] from the upstream statsd proto as well then?\n\nHow was it working so far? Were we always getting an empty timestamp?",
+      "range": {
+        "startLine": 26,
+        "startChar": 37,
+        "endLine": 26,
+        "endChar": 52
+      },
+      "revId": "e04127739c5e542d7db6b93cb33d908cee9983ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

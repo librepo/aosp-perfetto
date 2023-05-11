@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfeed291_78d2d677",
+        "filename": "src/traced/probes/statsd_client/statsd_binder_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-11T14:28:57Z",
+      "side": 1,
+      "message": "Nit: this can go into the previous line",
+      "range": {
+        "startLine": 248,
+        "startChar": 4,
+        "endLine": 248,
+        "endChar": 39
+      },
+      "revId": "d58af96221f69def9c962bd48d0fff3cd65b0cb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65b88536_843fba3d",
+        "filename": "src/traced/probes/statsd_client/statsd_binder_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-11T14:28:57Z",
+      "side": 1,
+      "message": "Nit: it would be slightly more efficient to do\n\npacket-\u003eAppendBytes(TracePacket::kStatsdAtomFieldNumber, message.begin(), static_cast\u003csize_t\u003e(message.end() - message.begin()))\n\n(I haven\u0027t tested this though)\n\nthis way we\u0027re avoiding the need to patch the length (we know it in advance).",
+      "range": {
+        "startLine": 256,
+        "startChar": 4,
+        "endLine": 258,
+        "endChar": 79
+      },
+      "revId": "d58af96221f69def9c962bd48d0fff3cd65b0cb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc66e7dc_9c2a5bb7",
+        "filename": "src/traced/probes/statsd_client/statsd_binder_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-11T14:28:57Z",
+      "side": 1,
+      "message": "Nit: not required anymore (it\u0027s called by packet destructor)",
+      "range": {
+        "startLine": 259,
+        "startChar": 4,
+        "endLine": 259,
+        "endChar": 23
+      },
+      "revId": "d58af96221f69def9c962bd48d0fff3cd65b0cb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
