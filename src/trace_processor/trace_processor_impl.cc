@@ -73,6 +73,7 @@
 #include "src/trace_processor/prelude/table_functions/table_function.h"
 #include "src/trace_processor/prelude/table_functions/view.h"
 #include "src/trace_processor/prelude/tables_views/tables_views.h"
+#include "src/trace_processor/sqlite/perfetto_sql_engine.h"
 #include "src/trace_processor/sqlite/scoped_db.h"
 #include "src/trace_processor/sqlite/sql_stats_table.h"
 #include "src/trace_processor/sqlite/sqlite_table.h"
@@ -334,7 +335,8 @@ void IncrementCountForStmt(sqlite3_stmt* stmt,
 }
 
 base::Status PrepareAndStepUntilLastValidStmt(
-    sqlite3* db,
+    PerfettoSqlEngine* perfetto_engine,
+    SqliteEngine* engine,
     const std::string& sql,
     ScopedStmt* output_stmt,
     IteratorImpl::StmtMetadata* metadata) {
@@ -366,9 +368,9 @@ base::Status PrepareAndStepUntilLastValidStmt(
     ScopedStmt cur_stmt;
     {
       PERFETTO_TP_TRACE(metatrace::Category::QUERY, "QUERY_PREPARE");
-      const char* tail = nullptr;
-      RETURN_IF_ERROR(sqlite_utils::PrepareStmt(db, rem_sql, &cur_stmt, &tail));
-      rem_sql = tail;
+      auto stmt_or = perfetto_engine->PrepareStatement(rem_sql, &rem_sql);
+      RETURN_IF_ERROR(stmt_or.status());
+      cur_stmt = std::move(stmt_or.value());
     }
 
     // The only situation where we'd have an ok status but also no prepared
@@ -406,7 +408,7 @@ base::Status PrepareAndStepUntilLastValidStmt(
       if (err != SQLITE_ROW && err != SQLITE_DONE) {
         return base::ErrStatus(
             "%s", sqlite_utils::FormatErrorMessage(
-                      prev_stmt.get(), base::StringView(sql), db, err)
+                      prev_stmt.get(), base::StringView(sql), engine->db(), err)
                       .c_message());
       }
     }
@@ -489,7 +491,7 @@ void TraceProcessorImpl::RegisterView(const View& view) {
 }
 
 TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
-    : TraceProcessorStorageImpl(cfg) {
+    : TraceProcessorStorageImpl(cfg), perfetto_engine_(&engine_) {
   context_.fuchsia_trace_tokenizer.reset(new FuchsiaTraceTokenizer(&context_));
   context_.fuchsia_trace_parser.reset(new FuchsiaTraceParser(&context_));
 
@@ -830,8 +832,8 @@ Iterator TraceProcessorImpl::ExecuteQuery(const std::string& sql) {
 
   ScopedStmt stmt;
   IteratorImpl::StmtMetadata metadata;
-  base::Status status =
-      PrepareAndStepUntilLastValidStmt(engine_.db(), sql, &stmt, &metadata);
+  base::Status status = PrepareAndStepUntilLastValidStmt(
+      &perfetto_engine_, &engine_, sql, &stmt, &metadata);
   PERFETTO_DCHECK((status.ok() && stmt) || (!status.ok() && !stmt));
 
   std::unique_ptr<IteratorImpl> impl(
