@@ -81,26 +81,19 @@ JOIN process using (upid);
 -- @arg id INT              Id of the slice to check parents of.
 -- @arg parent_name STRING  Name of potential ancestor slice.
 -- @ret BOOL                Whether `parent_name` is a name of an ancestor slice.
-SELECT
-  CREATE_FUNCTION(
-    'HAS_PARENT_SLICE_WITH_NAME(id INT, parent_name STRING)',
-    'BOOL',
-    '
-    SELECT EXISTS(
-      SELECT 1
-      FROM ancestor_slice($id)
-      WHERE name = $parent_name
-      LIMIT 1
-    );
-  '
+CREATE PERFETTO FUNCTION HAS_PARENT_SLICE_WITH_NAME(id INT, parent_name STRING)
+RETURNS BOOL AS
+SELECT EXISTS(
+  SELECT 1
+  FROM ancestor_slice($id)
+  WHERE name = $parent_name
+  LIMIT 1
 );
 
 -- Count slices with specified name.
 --
 -- @arg slice_glob STRING Name of the slices to counted.
 -- @ret INT               Number of slices with the name.
-SELECT CREATE_FUNCTION(
-  'SLICE_COUNT(slice_glob STRING)',
-  'INT',
-  'SELECT COUNT(1) FROM slice WHERE name GLOB $slice_glob;'
-);
+CREATE PERFETTO FUNCTION SLICE_COUNT(slice_glob STRING)
+RETURNS INT AS
+SELECT COUNT(1) FROM slice WHERE name GLOB $slice_glob;
