@@ -75,7 +75,6 @@ UNION
 SELECT ROW_NUMBER() OVER (ORDER BY ts) AS cuj_id, *
 FROM all_cujs;
 
-
 DROP TABLE IF EXISTS relevant_binder_calls_with_names;
 CREATE TABLE relevant_binder_calls_with_names AS
 SELECT DISTINCT
@@ -92,7 +91,6 @@ FROM android_sync_binder_metrics_by_txn AS tx
         -- Keeps only slices in cuj processes.
          JOIN android_cujs ON tx.client_upid = android_cujs.upid
 WHERE is_main_thread AND aidl_name IS NOT NULL;
-
 
 DROP TABLE IF EXISTS android_blocking_calls_cuj_calls;
 CREATE TABLE android_blocking_calls_cuj_calls AS
@@ -183,7 +181,6 @@ FROM
 GROUP BY name, upid, cuj_id, cuj_name, process_name
 ORDER BY cuj_id;
 
-
 DROP VIEW IF EXISTS android_blocking_calls_cuj_metric_output;
 CREATE VIEW android_blocking_calls_cuj_metric_output AS
 SELECT AndroidBlockingCallsCujMetric('cuj', (
@@ -207,6 +204,11 @@ SELECT AndroidBlockingCallsCujMetric('cuj', (
                 FROM android_blocking_calls_cuj_calls b
                 WHERE b.cuj_id = cuj.cuj_id and b.upid = cuj.upid
                 ORDER BY total_dur_ms DESC
+            ),
+            'binder_txn_timestamps', (
+                SELECT RepeatedField(ts)
+                FROM relevant_binder_calls_with_names b
+                WHERE b.upid = cuj.upid AND b.ts BETWEEN cuj.ts AND cuj.ts_end
             )
         )
     )
