@@ -1786,7 +1786,7 @@ message AndroidStartupMetric {
     optional int64 dex2oat_dur_ns = 7;
   }
 
-  // Next id: 21
+  // Next id: 22
   message Startup {
     // Random id uniquely identifying an app startup in this trace.
     optional uint32 startup_id = 1;
@@ -1806,6 +1806,9 @@ message AndroidStartupMetric {
     // Details about slow binder transactions during the startup. The definition
     // of a slow transaction is an implementation detail.
     repeated BinderTransaction long_binder_transactions = 14;
+
+    // Details about binder transactions during the startup.
+    repeated BinderTransaction binder_transaction = 21;
 
     // Did we ask the zygote for a new process
     optional bool zygote_new_process = 4;

@@ -680,8 +680,8 @@ maxRuntime$
 name (	RnameY
 threads (2?.perfetto.protos.AndroidSimpleperfMetric.PerfEventMetric.ThreadRthreads
 total (Rtotal
-‘.
-4protos/perfetto/metrics/android/startup_metric.protoperfetto.protos6protos/perfetto/metrics/android/process_metadata.proto"“-
+º/
+4protos/perfetto/metrics/android/startup_metric.protoperfetto.protos6protos/perfetto/metrics/android/process_metadata.proto"∫.
 AndroidStartupMetricG
 startup (2-.perfetto.protos.AndroidStartupMetric.StartupRstartupÛ
 TaskStateBreakdown$
@@ -767,7 +767,7 @@ firstFrame˜
 broadcast_received_count (RbroadcastReceivedCountF
  most_active_non_launch_processes (	RmostActiveNonLaunchProcesses&
 installd_dur_ns (RinstalldDurNs$
-dex2oat_dur_ns (Rdex2oatDurNsê
+dex2oat_dur_ns (Rdex2oatDurNs¯
 
 Startup
 
@@ -778,7 +778,8 @@ startup_id (R	startupId!
 
 activities (2..perfetto.protos.AndroidStartupMetric.ActivityR
 activitiesq
-long_binder_transactions (27.perfetto.protos.AndroidStartupMetric.BinderTransactionRlongBinderTransactions,
+long_binder_transactions (27.perfetto.protos.AndroidStartupMetric.BinderTransactionRlongBinderTransactionsf
+binder_transaction (27.perfetto.protos.AndroidStartupMetric.BinderTransactionRbinderTransaction,
 zygote_new_process (RzygoteNewProcessC
 activity_hosting_process_count (RactivityHostingProcessCount`
 event_timestamps (25.perfetto.protos.AndroidStartupMetric.EventTimestampsReventTimestampsX
