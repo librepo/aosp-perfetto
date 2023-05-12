@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd75131_1acbb262",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2023-05-12T19:57:06Z",
+      "side": 1,
+      "message": "In the worst case it could take on the order of milliseconds, and the normal max was, maybe one millisecond.\n\nI didn\u0027t want to put this in U since there is a chance of a slowdown, so I wanted to let it run for a while without any issues.\n\nHowever, if you are having a lot or RSS issues then this could make them better. But I\u0027m happy to hold off on this until you think it\u0027s okay.",
+      "parentUuid": "b8b8b193_f1f15be8",
+      "revId": "50f3478661d045652120f2edcd8f503298ad666a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c00a926_18d71f01",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-05-11T11:02:34Z",
       "side": 1,
       "message": "This code also builds and runs against android API 26. I think we used jemalloc there. Will jemalloc be happy (\u003d\u003d not crash) with a new param? I can\u0027t find the jemalloc mallopt implementation.",
+      "range": {
+        "startLine": 150,
+        "startChar": 17,
+        "endLine": 150,
+        "endChar": 37
+      },
+      "revId": "50f3478661d045652120f2edcd8f503298ad666a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "114625bb_76564758",
+        "filename": "src/base/utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2023-05-12T19:57:06Z",
+      "side": 1,
+      "message": "I implemented this for jemalloc and M_PURGE_ALL does the same as M_PURGE on newer systems.\n\nIf this code does run on older systems, then it should still work since the first mallopt will fail and fallback to M_PURGE.",
+      "parentUuid": "1c00a926_18d71f01",
       "range": {
         "startLine": 150,
         "startChar": 17,
