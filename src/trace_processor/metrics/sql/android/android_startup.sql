@@ -134,6 +134,21 @@ SELECT
       )
       FROM ANDROID_BINDER_TRANSACTION_SLICES_FOR_STARTUP(launches.startup_id, 5e7) s
     ),
+    'binder_transaction', (
+      SELECT RepeatedField(
+        AndroidStartupMetric_BinderTransaction(
+          "duration", STARTUP_SLICE_PROTO(s.slice_dur),
+          "thread", s.thread_name,
+          "destination_thread", EXTRACT_ARG(s.arg_set_id, "destination name"),
+          "destination_process", s.process,
+          "flags", EXTRACT_ARG(s.arg_set_id, "flags"),
+          "code", EXTRACT_ARG(s.arg_set_id, "code"),
+          "data_size", EXTRACT_ARG(s.arg_set_id, "data_size")
+        )
+      )
+      FROM ANDROID_BINDER_TRANSACTION_SLICES_FOR_STARTUP(launches.startup_id, 0e7) s
+      ORDER BY s.slice_dur
+    ),
     'zygote_new_process', EXISTS(SELECT TRUE FROM ZYGOTE_FORK_FOR_LAUNCH(launches.startup_id)),
     'activity_hosting_process_count', (
       SELECT COUNT(1) FROM android_startup_processes p

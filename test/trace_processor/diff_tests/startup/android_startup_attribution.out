@@ -116,6 +116,36 @@ android_startup {
     }
     dlopen_file: "libandroid.so"
     dlopen_file: "libandroid2.so"
+    binder_transaction {
+      duration {
+      dur_ns: 40000000
+      dur_ms: 40.0
+      }
+      destination_process: "system_server"
+      flags: "0x00 No Flags Set"
+      code: "0x00 Java Layer Dependent"
+    }
+    binder_transaction {
+      duration {
+      dur_ns: 100000000
+      dur_ms: 100.0
+      }
+      thread: "Binder"
+      destination_process: "system_server"
+      flags: "0x00 No Flags Set"
+      code: "0x00 Java Layer Dependent"
+    }
+    binder_transaction {
+      duration {
+      dur_ns: 200000000
+      dur_ms: 200.0
+      }
+      thread: "fonts"
+      destination_thread: "Binder"
+      destination_process: "com.some.app"
+      flags: "0x00 No Flags Set"
+      code: "0x00 Java Layer Dependent"
+    }
     startup_type: "hot"
     slow_start_reason: "GC Activity"
     slow_start_reason: "Main Thread - Time spent in OpenDexFilesFromOat*"
