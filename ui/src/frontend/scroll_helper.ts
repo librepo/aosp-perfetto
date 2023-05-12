@@ -27,14 +27,15 @@ import {globals} from './globals';
 // center |ts|, keeping the same zoom level.
 // TODO(stevegolton): Remove me!
 export function horizontalScrollToTs(ts: TPTime) {
-  console.log('horizontalScrollToTs', ts);
   const time = HighPrecisionTime.fromTPTime(ts);
-  const {start, end, duration} = globals.frontendLocalState.visibleWindowTime;
-  const halfDuration = duration.nanos / 2;
-  if (time.isLessThan(start) || time.isGreaterThan(end)) {
+  const visibleWindow = globals.frontendLocalState.visibleWindowTime;
+  if (!visibleWindow.contains(time)) {
     // TODO(hjd): This is an ugly jump, we should do a smooth pan instead.
-    globals.frontendLocalState.updateVisibleTime(new HighPrecisionTimeSpan(
-        time.subtractNanos(halfDuration), time.addNanos(halfDuration)));
+    const halfDuration = visibleWindow.duration.divide(2);
+    const newStart = time.subtract(halfDuration);
+    const newWindow = new HighPrecisionTimeSpan(
+        newStart, newStart.add(visibleWindow.duration));
+    globals.frontendLocalState.updateVisibleTime(newWindow);
   }
 }
 

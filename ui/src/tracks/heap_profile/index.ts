@@ -14,22 +14,15 @@
 
 import {ProfileType} from 'src/common/state';
 
-import {searchSegment} from '../../base/binary_search';
+import {searchWithPred} from '../../base/binary_search';
 import {Actions} from '../../common/actions';
+import {HighPrecisionTime} from '../../common/high_precision_time';
 import {PluginContext} from '../../common/plugin_api';
-import {NUM, STR} from '../../common/query_result';
-import {
-  fromNs,
-  TPDuration,
-  TPTime,
-  tpTimeFromNanos,
-  tpTimeFromSeconds,
-} from '../../common/time';
+import {LONG, STR} from '../../common/query_result';
+import {TPDuration, TPTime} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {profileType} from '../../controller/flamegraph_controller';
-import {
-  TrackController,
-} from '../../controller/track_controller';
+import {TrackController} from '../../controller/track_controller';
 import {FLAMEGRAPH_HOVERED_COLOR} from '../../frontend/flamegraph';
 import {globals} from '../../frontend/globals';
 import {TimeScale} from '../../frontend/time_scale';
@@ -38,7 +31,7 @@ import {NewTrackArgs, Track} from '../../frontend/track';
 export const HEAP_PROFILE_TRACK_KIND = 'HeapProfileTrack';
 
 export interface Data extends TrackData {
-  tsStarts: Float64Array;
+  tsStarts: BigInt64Array;
   types: ProfileType[];
 }
 
@@ -56,7 +49,7 @@ class HeapProfileTrackController extends TrackController<Config, Data> {
         end,
         resolution,
         length: 0,
-        tsStarts: new Float64Array(),
+        tsStarts: new BigInt64Array(),
         types: new Array<ProfileType>(),
       };
     }
@@ -79,11 +72,11 @@ class HeapProfileTrackController extends TrackController<Config, Data> {
       end,
       resolution,
       length: numRows,
-      tsStarts: new Float64Array(numRows),
+      tsStarts: new BigInt64Array(numRows),
       types: new Array<ProfileType>(numRows),
     };
 
-    const it = queryRes.iter({ts: NUM, type: STR});
+    const it = queryRes.iter({ts: LONG, type: STR});
     for (let row = 0; it.valid(); it.next(), row++) {
       data.tsStarts[row] = it.ts;
       data.types[row] = profileType(it.type);
@@ -105,7 +98,7 @@ class HeapProfileTrack extends Track<Config, Data> {
 
   private centerY = this.getHeight() / 2;
   private markerWidth = (this.getHeight() - MARGIN_TOP) / 2;
-  private hoveredTs: number|undefined = undefined;
+  private hoveredTs: bigint|undefined = undefined;
 
   constructor(args: NewTrackArgs) {
     super(args);
@@ -128,12 +121,11 @@ class HeapProfileTrack extends Track<Config, Data> {
       const selection = globals.state.currentSelection;
       const isHovered = this.hoveredTs === centerX;
       const isSelected = selection !== null &&
-          selection.kind === 'HEAP_PROFILE' &&
-          selection.ts === tpTimeFromSeconds(centerX);
+          selection.kind === 'HEAP_PROFILE' && selection.ts === centerX;
       const strokeWidth = isSelected ? 3 : 0;
       this.drawMarker(
           ctx,
-          timeScale.secondsToPx(fromNs(centerX)),
+          timeScale.tpTimeToPx(centerX),
           this.centerY,
           isHovered,
           strokeWidth);
@@ -165,8 +157,11 @@ class HeapProfileTrack extends Track<Config, Data> {
     const {
       visibleTimeScale: timeScale,
     } = globals.frontendLocalState;
-    const time = timeScale.pxToHpTime(x).nanos;
-    const [left, right] = searchSegment(data.tsStarts, time);
+    const mouseTime = timeScale.pxToHpTime(x);
+    const [left, right] = searchWithPred(data.tsStarts, (start) => {
+      const startTime = HighPrecisionTime.fromTPTime(start);
+      return startTime.isGreaterThanOrEqual(mouseTime);
+    });
     const index = this.findTimestampIndex(left, timeScale, data, x, y, right);
     this.hoveredTs = index === -1 ? undefined : data.tsStarts[index];
   }
@@ -182,14 +177,17 @@ class HeapProfileTrack extends Track<Config, Data> {
       visibleTimeScale: timeScale,
     } = globals.frontendLocalState;
 
-    const time = timeScale.pxToHpTime(x).nanos;
-    const [left, right] = searchSegment(data.tsStarts, time);
+    const mouseTime = timeScale.pxToHpTime(x);
+    const [left, right] = searchWithPred(data.tsStarts, (start) => {
+      const startTime = HighPrecisionTime.fromTPTime(start);
+      return startTime.isGreaterThanOrEqual(mouseTime);
+    });
 
     const index = this.findTimestampIndex(left, timeScale, data, x, y, right);
 
     if (index !== -1) {
       // TODO(stevegolton): Remove conversion from number to bigint.
-      const ts = tpTimeFromNanos(data.tsStarts[index]);
+      const ts = data.tsStarts[index];
       const type = data.types[index];
       globals.makeSelection(Actions.selectHeapProfile(
           {id: index, upid: this.config.upid, ts, type}));
@@ -204,13 +202,13 @@ class HeapProfileTrack extends Track<Config, Data> {
       right: number): number {
     let index = -1;
     if (left !== -1) {
-      const centerX = timeScale.secondsToPx(fromNs(data.tsStarts[left]));
+      const centerX = timeScale.tpTimeToPx(data.tsStarts[left]);
       if (this.isInMarker(x, y, centerX)) {
         index = left;
       }
     }
     if (right !== -1) {
-      const centerX = timeScale.secondsToPx(fromNs(data.tsStarts[right]));
+      const centerX = timeScale.tpTimeToPx(data.tsStarts[right]);
       if (this.isInMarker(x, y, centerX)) {
         index = right;
       }

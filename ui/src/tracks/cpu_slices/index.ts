@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {BigintMath} from '../../base/bigint_math';
-import {search, searchEq, searchSegment} from '../../base/binary_search';
+import {searchEq, searchWithPred} from '../../base/binary_search';
 import {assertTrue} from '../../base/logging';
 import {Actions} from '../../common/actions';
 import {
@@ -22,15 +22,12 @@ import {
   drawIncompleteSlice,
 } from '../../common/canvas_utils';
 import {colorForThread} from '../../common/colorizer';
+import {HighPrecisionTime} from '../../common/high_precision_time';
 import {PluginContext} from '../../common/plugin_api';
-import {NUM} from '../../common/query_result';
+import {LONG, NUM} from '../../common/query_result';
 import {
-  fromNs,
-  toNs,
   TPDuration,
   TPTime,
-  tpTimeFromSeconds,
-  tpTimeToNanos,
   tpTimeToString,
 } from '../../common/time';
 import {TrackData} from '../../common/track_data';
@@ -46,8 +43,8 @@ export const CPU_SLICE_TRACK_KIND = 'CpuSliceTrack';
 export interface Data extends TrackData {
   // Slices are stored in a columnar fashion. All fields have the same length.
   ids: Float64Array;
-  starts: Float64Array;
-  ends: Float64Array;
+  starts: BigInt64Array;
+  ends: BigInt64Array;
   utids: Uint32Array;
   isIncomplete: Uint8Array;
   lastRowId: number;
@@ -60,8 +57,8 @@ export interface Config {
 class CpuSliceTrackController extends TrackController<Config, Data> {
   static readonly kind = CPU_SLICE_TRACK_KIND;
 
-  private cachedBucketNs = Number.MAX_SAFE_INTEGER;
-  private maxDurNs = 0;
+  private cachedBucketSize = BigintMath.INT64_MAX;
+  private maxDur: TPDuration = 0n;
   private lastRowId = -1;
 
   async onSetup() {
@@ -87,18 +84,18 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
     `);
     this.lastRowId = queryLastSlice.firstRow({lastSliceId: NUM}).lastSliceId;
 
-    const row = queryRes.firstRow({maxDur: NUM, rowCount: NUM});
-    this.maxDurNs = row.maxDur;
+    const row = queryRes.firstRow({maxDur: LONG, rowCount: NUM});
+    this.maxDur = row.maxDur;
     const rowCount = row.rowCount;
-    const bucketNs = this.cachedBucketSizeNs(rowCount);
-    if (bucketNs === undefined) {
+    const bucketSize = this.calcCachedBucketSize(rowCount);
+    if (bucketSize === undefined) {
       return;
     }
 
     await this.query(`
       create table ${this.tableName('sched_cached')} as
       select
-        (ts + ${bucketNs / 2}) / ${bucketNs} * ${bucketNs} as cached_tsq,
+        (ts + ${bucketSize / 2n}) / ${bucketSize} * ${bucketSize} as cached_tsq,
         ts,
         max(dur) as dur,
         utid,
@@ -108,7 +105,7 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
       group by cached_tsq, isIncomplete
       order by cached_tsq
     `);
-    this.cachedBucketNs = bucketNs;
+    this.cachedBucketSize = bucketSize;
   }
 
   async onBoundsChange(start: TPTime, end: TPTime, resolution: TPDuration):
@@ -116,24 +113,18 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
     assertTrue(
         BigintMath.popcount(resolution) === 1,
         `${resolution} is not a power of 2`);
-    const resolutionNs = Number(resolution);
-
-    // The resolution should always be a power of two for the logic of this
-    // function to make sense.
-    assertTrue(Math.log2(resolutionNs) % 1 === 0);
-
-    const boundStartNs = tpTimeToNanos(start);
-    const boundEndNs = tpTimeToNanos(end);
 
     // ns per quantization bucket (i.e. ns per pixel). /2 * 2 is to force it to
     // be an even number, so we can snap in the middle.
-    const bucketNs =
-        Math.max(Math.round(resolutionNs * this.pxSize() / 2) * 2, 1);
+    const bucketSize = BigintMath.max(
+        BigintMath.quantize(resolution * BigInt(this.pxSize()), 2n),
+        1n,
+    );
 
-    const isCached = this.cachedBucketNs <= bucketNs;
+    const isCached = this.cachedBucketSize <= bucketSize;
     const queryTsq = isCached ?
-        `cached_tsq / ${bucketNs} * ${bucketNs}` :
-        `(ts + ${bucketNs / 2}) / ${bucketNs} * ${bucketNs}`;
+        `cached_tsq / ${bucketSize} * ${bucketSize}` :
+        `(ts + ${bucketSize / 2n}) / ${bucketSize} * ${bucketSize}`;
     const queryTable =
         isCached ? this.tableName('sched_cached') : this.tableName('sched');
     const constraintColumn = isCached ? 'cached_tsq' : 'ts';
@@ -148,8 +139,8 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
         isIncomplete
       from ${queryTable}
       where
-        ${constraintColumn} >= ${boundStartNs - this.maxDurNs} and
-        ${constraintColumn} <= ${boundEndNs}
+        ${constraintColumn} >= ${start - this.maxDur} and
+        ${constraintColumn} <= ${end}
       group by tsq, isIncomplete
       order by tsq
     `);
@@ -162,29 +153,35 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
       length: numRows,
       lastRowId: this.lastRowId,
       ids: new Float64Array(numRows),
-      starts: new Float64Array(numRows),
-      ends: new Float64Array(numRows),
+      starts: new BigInt64Array(numRows),
+      ends: new BigInt64Array(numRows),
       utids: new Uint32Array(numRows),
       isIncomplete: new Uint8Array(numRows),
     };
 
-    const it = queryRes.iter(
-        {tsq: NUM, ts: NUM, dur: NUM, utid: NUM, id: NUM, isIncomplete: NUM});
+    const it = queryRes.iter({
+      tsq: LONG,
+      ts: LONG,
+      dur: LONG,
+      utid: NUM,
+      id: NUM,
+      isIncomplete: NUM,
+    });
     for (let row = 0; it.valid(); it.next(), row++) {
-      const startNsQ = it.tsq;
-      const startNs = it.ts;
-      const durNs = it.dur;
-      const endNs = startNs + durNs;
+      const startQ = it.tsq;
+      const start = it.ts;
+      const dur = it.dur;
+      const end = start + dur;
 
       // If the slice is incomplete, the end calculated later.
       if (!it.isIncomplete) {
-        let endNsQ =
-            Math.floor((endNs + bucketNs / 2 - 1) / bucketNs) * bucketNs;
-        endNsQ = Math.max(endNsQ, startNsQ + bucketNs);
-        slices.ends[row] = fromNs(endNsQ);
+        let endQ =
+            BigintMath.quantizeFloor(end + bucketSize / 2n - 1n, bucketSize);
+        endQ = BigintMath.max(endQ, startQ + bucketSize);
+        slices.ends[row] = endQ;
       }
 
-      slices.starts[row] = fromNs(startNsQ);
+      slices.starts[row] = startQ;
       slices.utids[row] = it.utid;
       slices.ids[row] = it.id;
       slices.isIncomplete[row] = it.isIncomplete;
@@ -197,12 +194,11 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
       if (!slices.isIncomplete[row]) {
         continue;
       }
-      const endNs =
-          row === slices.length - 1 ? boundEndNs : toNs(slices.starts[row + 1]);
-
-      let endNsQ = Math.floor((endNs + bucketNs / 2 - 1) / bucketNs) * bucketNs;
-      endNsQ = Math.max(endNsQ, toNs(slices.starts[row]) + bucketNs);
-      slices.ends[row] = fromNs(endNsQ);
+      const endTime = row === slices.length - 1 ? end : slices.starts[row + 1];
+      let endQ =
+          BigintMath.quantizeFloor(endTime + bucketSize / 2n - 1n, bucketSize);
+      endQ = BigintMath.max(endQ, slices.starts[row] + bucketSize);
+      slices.ends[row] = endQ;
     }
     return slices;
   }
@@ -267,13 +263,18 @@ class CpuSliceTrack extends Track<Config, Data> {
     ctx.font = '12px Roboto Condensed';
     const charWidth = ctx.measureText('dbpqaouk').width / 8;
 
-    const startSec = visibleWindowTime.start.seconds;
-    const endSec = visibleWindowTime.end.seconds;
+    const startTs = visibleWindowTime.start.toTPTime('floor');
+    const endTs = visibleWindowTime.end.toTPTime('ceil');
 
-    const rawStartIdx = data.ends.findIndex((end) => end >= startSec);
+    const [_a, rawStartIdx] = searchWithPred(data.ends, (end) => {
+      return end >= startTs;
+    });
     const startIdx = rawStartIdx === -1 ? 0 : rawStartIdx;
 
-    const [, rawEndIdx] = searchSegment(data.starts, endSec);
+    const [_b, rawEndIdx] = searchWithPred(data.starts, (end) => {
+      return end >= endTs;
+    });
+
     const endIdx = rawEndIdx === -1 ? data.starts.length : rawEndIdx;
 
     for (let i = startIdx; i < endIdx; i++) {
@@ -285,10 +286,10 @@ class CpuSliceTrack extends Track<Config, Data> {
       // window, else it might spill over the window and the end would not be
       // visible as a zigzag line.
       if (data.ids[i] === data.lastRowId && data.isIncomplete[i]) {
-        tEnd = visibleWindowTime.end.seconds;
+        tEnd = visibleWindowTime.end.toTPTime('ceil');
       }
-      const rectStart = visibleTimeScale.secondsToPx(tStart);
-      const rectEnd = visibleTimeScale.secondsToPx(tEnd);
+      const rectStart = visibleTimeScale.tpTimeToPx(tStart);
+      const rectEnd = visibleTimeScale.tpTimeToPx(tEnd);
       const rectWidth = Math.max(1, rectEnd - rectStart);
 
       const threadInfo = globals.threads.get(utid);
@@ -359,8 +360,8 @@ class CpuSliceTrack extends Track<Config, Data> {
         const tEnd = data.ends[startIndex];
         const utid = data.utids[startIndex];
         const color = colorForThread(globals.threads.get(utid));
-        const rectStart = visibleTimeScale.secondsToPx(tStart);
-        const rectEnd = visibleTimeScale.secondsToPx(tEnd);
+        const rectStart = visibleTimeScale.tpTimeToPx(tStart);
+        const rectEnd = visibleTimeScale.tpTimeToPx(tEnd);
         const rectWidth = Math.max(1, rectEnd - rectStart);
 
         // Draw a rectangle around the slice that is currently selected.
@@ -380,7 +381,7 @@ class CpuSliceTrack extends Track<Config, Data> {
               latencyWidth,
               latencyWidth >= 20);
           // Latency time with a white semi-transparent background.
-          const latency = tpTimeFromSeconds(tStart) - details.wakeupTs;
+          const latency = tStart - details.wakeupTs;
           const displayText = tpTimeToString(latency);
           const measured = ctx.measureText(displayText);
           if (latencyWidth >= measured.width + 2) {
@@ -437,18 +438,14 @@ class CpuSliceTrack extends Track<Config, Data> {
       globals.dispatch(Actions.setHoveredUtidAndPid({utid: -1, pid: -1}));
       return;
     }
-    const t = visibleTimeScale.pxToHpTime(pos.x).seconds;
+    const time = visibleTimeScale.pxToHpTime(pos.x);
+    const sliceIdx = this.findSliceAtTime(time);
     let hoveredUtid = -1;
-
-    for (let i = 0; i < data.starts.length; i++) {
-      const tStart = data.starts[i];
-      const tEnd = data.ends[i];
-      const utid = data.utids[i];
-      if (tStart <= t && t <= tEnd) {
-        hoveredUtid = utid;
-        break;
-      }
+    if (sliceIdx !== null) {
+      hoveredUtid = data.utids[sliceIdx];
     }
+    this.utidHoveredInThisTrack = hoveredUtid;
+
     this.utidHoveredInThisTrack = hoveredUtid;
     const threadInfo = globals.threads.get(hoveredUtid);
     const hoveredPid = threadInfo ? (threadInfo.pid ? threadInfo.pid : -1) : -1;
@@ -466,13 +463,34 @@ class CpuSliceTrack extends Track<Config, Data> {
     const data = this.data();
     if (data === undefined) return false;
     const {visibleTimeScale} = globals.frontendLocalState;
-    const time = visibleTimeScale.pxToHpTime(x).seconds;
-    const index = search(data.starts, time);
-    const id = index === -1 ? undefined : data.ids[index];
-    if (!id || this.utidHoveredInThisTrack === -1) return false;
-    globals.makeSelection(
-        Actions.selectSlice({id, trackId: this.trackState.id}));
-    return true;
+    const time = visibleTimeScale.pxToHpTime(x);
+    const sliceIdx = this.findSliceAtTime(time);
+    if (sliceIdx !== null) {
+      const id = data.ids[sliceIdx];
+      globals.makeSelection(
+          Actions.selectSlice({id, trackId: this.trackState.id}));
+      return true;
+    }
+    return false;
+  }
+
+  private findSliceAtTime(time: HighPrecisionTime): number|null {
+    const data = this.data();
+    if (!data) return null;
+
+    const [ix, _] = searchWithPred(data.starts, (startTs: bigint) => {
+      const startTime = HighPrecisionTime.fromTPTime(startTs);
+      return startTime.isGreaterThan(time);
+    });
+
+    if (ix !== -1) {
+      const endTime = new HighPrecisionTime(data.ends[ix]);
+      if (endTime.isGreaterThan(time)) {
+        return ix;
+      }
+    }
+
+    return null;
   }
 }
 

@@ -30,6 +30,10 @@ export class TimeScale {
   private _nanosPerPx = 0;
   private _startSec: number;
 
+  static fromHPTimeSpan(span: Span<HighPrecisionTime>, pxSpan: PxSpan) {
+    return new TimeScale(span.start, span.duration.nanos, pxSpan);
+  }
+
   constructor(start: HighPrecisionTime, durationNanos: number, pxSpan: PxSpan) {
     // TODO(stevegolton): Ensure duration & pxSpan > 0.
     // assertTrue(pxSpan.start < pxSpan.end, 'Px start >= end');

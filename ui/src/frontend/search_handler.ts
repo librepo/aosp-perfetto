@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {searchSegment} from '../base/binary_search';
+import {searchWithPred} from '../base/binary_search';
 import {Actions} from '../common/actions';
 import {globals} from './globals';
 
@@ -32,9 +32,9 @@ function setToNext(current: number) {
 
 export function executeSearch(reverse = false) {
   const index = globals.state.searchIndex;
-  const vizWindow = globals.frontendLocalState.visibleWindowTime;
-  const startNs = vizWindow.start.nanos;
-  const endNs = vizWindow.end.nanos;
+  const vizWindow = globals.stateTraceTimeTP();
+  const startNs = vizWindow.start;
+  const endNs = vizWindow.end;
   const currentTs = globals.currentSearchResults.tsStarts[index];
 
   // If the value of |globals.currentSearchResults.totalResults| is 0,
@@ -47,8 +47,10 @@ export function executeSearch(reverse = false) {
   // select the first/last item in the viewport.
   if (index === -1 || currentTs < startNs || currentTs > endNs) {
     if (reverse) {
-      const [smaller] =
-          searchSegment(globals.currentSearchResults.tsStarts, endNs);
+      const starts = globals.currentSearchResults.tsStarts;
+      const [smaller] = searchWithPred(starts, (start) => {
+        return start > endNs;
+      });
       // If there is no item in the viewport just go to the previous.
       if (smaller === -1) {
         setToPrevious(index);
@@ -56,8 +58,10 @@ export function executeSearch(reverse = false) {
         globals.dispatch(Actions.setSearchIndex({index: smaller}));
       }
     } else {
-      const [, larger] =
-          searchSegment(globals.currentSearchResults.tsStarts, startNs);
+      const starts = globals.currentSearchResults.tsStarts;
+      const [, larger] = searchWithPred(starts, (start) => {
+        return start > endNs;
+      });
       // If there is no item in the viewport just go to the next.
       if (larger === -1) {
         setToNext(index);
