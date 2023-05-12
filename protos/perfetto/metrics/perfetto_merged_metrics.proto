@@ -73,6 +73,11 @@ message AndroidBlockingCallsCujMetric {
 
     // List of blocking calls on the process main thread.
     repeated BlockingCall blocking_calls = 6;
+
+    // List of sync binder txn timestamps on the process' main thread.
+    // This data can be joined with the 'android.binder' metric to
+    // get more details about the types and latencies of binder txns blocking a CUJ.
+    repeated int64 unaggregated_binder_txn_timestamps = 7;
   }
 
   // Blocking call on the main thread.

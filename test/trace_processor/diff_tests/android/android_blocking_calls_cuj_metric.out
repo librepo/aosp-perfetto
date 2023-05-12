@@ -198,5 +198,6 @@ android_blocking_calls_cuj_metric {
       max_dur_ms: 10
       min_dur_ms: 10
     }
+    binder_txn_timestamps: 40000000
   }
 }
