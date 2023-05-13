@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {BigintMath} from '../base/bigint_math';
+import {BigIntMath} from '../base/bigint_math';
 import {Engine} from '../common/engine';
 import {
   LogBounds,
@@ -58,7 +58,7 @@ async function updateLogBounds(
   });
 
   const firstLogTs = data.minTs ?? 0n;
-  const lastLogTs = data.maxTs ?? BigintMath.INT64_MAX;
+  const lastLogTs = data.maxTs ?? BigIntMath.INT64_MAX;
 
   const bounds: LogBounds = {
     firstLogTs,

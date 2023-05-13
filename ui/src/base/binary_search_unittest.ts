@@ -12,7 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {search, searchEq, searchRange, searchSegment} from './binary_search';
+import {
+  search,
+  searchEq,
+  searchRange,
+  searchSegment,
+  searchWithPred,
+} from './binary_search';
 
 test('binarySearch', () => {
   expect(search(Float64Array.of(), 100)).toEqual(-1);
@@ -62,4 +68,50 @@ test('searchSegment', () => {
   expect(searchSegment(Float64Array.of(42), 42)).toEqual([0, -1]);
   expect(searchSegment(Float64Array.of(42), 43)).toEqual([0, -1]);
   expect(searchSegment(Float64Array.of(42, 44), 42)).toEqual([0, 1]);
+});
+
+describe('searchWithPred()', () => {
+  const even = [1, 2, 3, 6, 9, 10];
+  const odd = [1, 2, 3, 6, 9, 10, 11];
+  it('returns first element when pred matches all', () => {
+    expect(searchWithPred(even, (_x) => true)).toBe(0);
+    expect(searchWithPred(odd, (_x) => true)).toBe(0);
+  });
+  it('returns various elements', () => {
+    expect(searchWithPred(even, (x) => x >= 1)).toBe(0);
+    expect(searchWithPred(even, (x) => x >= 2)).toBe(1);
+    expect(searchWithPred(even, (x) => x >= 3)).toBe(2);
+    expect(searchWithPred(even, (x) => x >= 6)).toBe(3);
+    expect(searchWithPred(even, (x) => x >= 9)).toBe(4);
+    expect(searchWithPred(even, (x) => x >= 10)).toBe(5);
+
+    expect(searchWithPred(odd, (x) => x >= 1)).toBe(0);
+    expect(searchWithPred(odd, (x) => x >= 2)).toBe(1);
+    expect(searchWithPred(odd, (x) => x >= 3)).toBe(2);
+    expect(searchWithPred(odd, (x) => x >= 6)).toBe(3);
+    expect(searchWithPred(odd, (x) => x >= 9)).toBe(4);
+    expect(searchWithPred(odd, (x) => x >= 10)).toBe(5);
+    expect(searchWithPred(odd, (x) => x >= 11)).toBe(6);
+  });
+  it('returns 1 past the end when no elements match', () => {
+    expect(searchWithPred(even, (_x) => false)).toBe(6);
+    expect(searchWithPred(odd, (_x) => false)).toBe(7);
+  });
+  it('returns 0 when array is empty', () => {
+    expect(searchWithPred([], (_x) => true)).toBe(0);
+  });
+  it('can search in a number TypedArray', () => {
+    const array = new Uint32Array(10);
+    for (let i = 0; i < array.length; ++i) {
+      array[i] = i;
+    }
+    expect(searchWithPred(array, (x: number) => x >= 5)).toBe(5);
+  });
+  it('can search in a bigint TypedArray', () => {
+    const array = new BigInt64Array(10);
+    for (let i = 0; i < array.length; ++i) {
+      array[i] = BigInt(i);
+    }
+    expect(searchWithPred(array, (x: bigint) => x >= 5)).toBe(5);
+  });
 });

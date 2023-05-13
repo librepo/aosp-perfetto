@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {BigintMath} from '../base/bigint_math';
+import {BigIntMath} from '../base/bigint_math';
 import {assertExists} from '../base/logging';
 import {Actions, DeferredAction} from '../common/actions';
 import {AggregateData} from '../common/aggregation_data';
@@ -86,8 +86,8 @@ export interface FlowPoint {
   sliceName: string;
   sliceCategory: string;
   sliceId: number;
-  sliceStartTs: number;
-  sliceEndTs: number;
+  sliceStartTs: TPTime;
+  sliceEndTs: TPTime;
   // Thread and process info. Only set in sliceSelected not in areaSelected as
   // the latter doesn't display per-flow info and it'd be a waste to join
   // additional tables for undisplayed info in that case. Nothing precludes
@@ -108,7 +108,7 @@ export interface Flow {
 
   begin: FlowPoint;
   end: FlowPoint;
-  dur: number;
+  dur: TPDuration;
 
   category?: string;
   name?: string;
@@ -148,7 +148,7 @@ export interface FlamegraphDetails {
 
 export interface CpuProfileDetails {
   id?: number;
-  ts?: number;
+  ts?: TPTime;
   utid?: number;
   stack?: CallsiteInfo[];
 }
@@ -255,15 +255,15 @@ class Globals {
 
   private _currentSearchResults: CurrentSearchResults = {
     sliceIds: new Float64Array(0),
-    tsStarts: new Float64Array(0),
+    tsStarts: new BigInt64Array(0),
     utids: new Float64Array(0),
     trackIds: [],
     sources: [],
     totalResults: 0,
   };
   searchSummary: SearchSummary = {
-    tsStarts: new Float64Array(0),
-    tsEnds: new Float64Array(0),
+    tsStarts: new BigInt64Array(0),
+    tsEnds: new BigInt64Array(0),
     count: new Uint8Array(0),
   };
 
@@ -556,14 +556,13 @@ class Globals {
     // TODO(b/186265930): Remove once fixed:
     if (timeScale.pxSpan.delta === 0) {
       console.error(`b/186265930: Bad pxToSec suppressed`);
-      return BigintMath.bitFloor(tpTimeFromSeconds(1000));
+      return BigIntMath.bitFloor(tpTimeFromSeconds(1000));
     }
 
     const timePerPx = HighPrecisionTime.max(
         timeScale.pxDeltaToDuration(1), new HighPrecisionTime(1n));
 
-    const resolutionBig = BigintMath.bitFloor(timePerPx.toTPTime());
-    return resolutionBig;
+    return BigIntMath.bitFloor(timePerPx.toTPTime());
   }
 
   getCurrentEngine(): EngineConfig|undefined {
@@ -605,7 +604,7 @@ class Globals {
     this._metricResult = undefined;
     this._currentSearchResults = {
       sliceIds: new Float64Array(0),
-      tsStarts: new Float64Array(0),
+      tsStarts: new BigInt64Array(0),
       utids: new Float64Array(0),
       trackIds: [],
       sources: [],
@@ -647,7 +646,7 @@ class Globals {
   getTraceTimeScale(pxSpan: PxSpan): TimeScale {
     const {start, end} = this.state.traceTime;
     const traceTime = HighPrecisionTimeSpan.fromTpTime(start, end);
-    return new TimeScale(traceTime.start, traceTime.duration.nanos, pxSpan);
+    return TimeScale.fromHPTimeSpan(traceTime, pxSpan);
   }
 
   // Get the trace time bounds

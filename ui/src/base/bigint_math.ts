@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export class BigintMath {
+export class BigIntMath {
   static INT64_MAX: bigint = (2n ** 63n) - 1n;
 
   // Returns the smallest integral power of 2 that is not smaller than n.
@@ -35,19 +35,43 @@ export class BigintMath {
     return result;
   };
 
-  // Returns the largest integral multiple of step which is not larger than n.
-  // If step is less than or equal to 0, returns n.
-  static quantizeFloor(n: bigint, step: bigint): bigint {
-    step = BigintMath.max(1n, step);
-    return step * (n / step);
+  // Gets the largest integral value x where 2^x is not greater than n.
+  // Returns a tuple containing x and the remainder.
+  static log2(n: bigint): number {
+    let result = 1n;
+    let log2 = 0;
+    while ((result << 1n) <= n) {
+      result <<= 1n;
+      ++log2;
+    }
+    return log2;
   }
 
   // Return the integral multiple of step which is closest to n.
   // If step is less than or equal to 0, returns n.
-  static quantize(n: bigint, step: bigint): bigint {
-    step = BigintMath.max(1n, step);
+  static quant(n: bigint, step: bigint): bigint {
+    step = BigIntMath.max(1n, step);
     const halfStep = step / 2n;
     return step * ((n + halfStep) / step);
+  }
+
+  // Returns the largest integral multiple of step which is not larger than n.
+  // If step is less than or equal to 0, returns n.
+  static quantFloor(n: bigint, step: bigint): bigint {
+    step = BigIntMath.max(1n, step);
+    return step * (n / step);
+  }
+
+  // Returns the smallest integral multiple of step which is not smaller than n.
+  // If step is less than or equal to 0, returns n.
+  static quantCeil(n: bigint, step: bigint): bigint {
+    step = BigIntMath.max(1n, step);
+    const remainder = n % step;
+    if (remainder === 0n) {
+      return n;
+    }
+    const quotient = n / step;
+    return (quotient + 1n) * step;
   }
 
   // Return the greater of a and b
@@ -73,5 +97,11 @@ export class BigintMath {
       n >>= 1n;
     }
     return count;
+  }
+
+  // Return the ratio between two bigints as a number
+  static ratio(dividend: bigint, divisor: bigint): number {
+    // Since we're converting to a number ultimately, we can just convert the
+    return Number(dividend) / Number(divisor);
   }
 }
