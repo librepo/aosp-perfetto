@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {BigintMath} from '../base/bigint_math';
+import {BigIntMath} from '../base/bigint_math';
 
 import {Actions} from '../common/actions';
 import {featureFlags} from '../common/feature_flags';
@@ -168,19 +168,19 @@ class TraceViewer implements m.ClassComponent {
             const keepTime = curBoundary === 'START' ? area.end : area.start;
             // Don't drag selection outside of current screen.
             if (newTime < keepTime) {
-              newTime = BigintMath.max(
+              newTime = BigIntMath.max(
                   newTime, visibleTimeScale.timeSpan.start.toTPTime());
             } else {
-              newTime = BigintMath.max(
+              newTime = BigIntMath.max(
                   newTime, visibleTimeScale.timeSpan.end.toTPTime());
             }
             // When editing the time range we always use the saved tracks,
             // since these will not change.
             frontendLocalState.selectArea(
-                BigintMath.max(
-                    BigintMath.min(keepTime, newTime), traceTime.start),
-                BigintMath.min(
-                    BigintMath.max(keepTime, newTime), traceTime.end),
+                BigIntMath.max(
+                    BigIntMath.min(keepTime, newTime), traceTime.start),
+                BigIntMath.min(
+                    BigIntMath.max(keepTime, newTime), traceTime.end),
                 globals.state.areas[selection.areaId].tracks);
           }
         } else {
@@ -270,9 +270,6 @@ class TraceViewer implements m.ClassComponent {
           m('.pan-and-zoom-content',
             {
               onclick: () => {
-                // TODO(stevegolton): Make it possible to click buttons and
-                // things on this element without deselecting the selected
-                // element!
                 // We don't want to deselect when panning/drag selecting.
                 if (this.keepCurrentSelection) {
                   this.keepCurrentSelection = false;

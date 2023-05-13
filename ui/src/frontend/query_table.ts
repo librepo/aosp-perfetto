@@ -14,7 +14,7 @@
 
 
 import m from 'mithril';
-import {BigintMath} from '../base/bigint_math';
+import {BigIntMath} from '../base/bigint_math';
 
 import {Actions} from '../common/actions';
 import {QueryResponse} from '../common/queries';
@@ -66,7 +66,7 @@ function colToDuration(colValue: ColumnType): TPDuration {
 
 function clampDurationLower(
     dur: TPDuration, lowerClamp: TPDuration): TPDuration {
-  return BigintMath.max(dur, lowerClamp);
+  return BigIntMath.max(dur, lowerClamp);
 }
 
 class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {

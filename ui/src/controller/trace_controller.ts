@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {BigintMath} from '../base/bigint_math';
+import {BigIntMath} from '../base/bigint_math';
 import {assertExists, assertTrue} from '../base/logging';
 import {
   Actions,
@@ -478,7 +478,7 @@ export class TraceController extends Controller<States> {
       start: visibleTimeSpan.start.toTPTime(),
       end: visibleTimeSpan.end.toTPTime(),
       lastUpdate: Date.now() / 1000,
-      resolution: BigintMath.max(resolution, 1n),
+      resolution: BigIntMath.max(resolution, 1n),
     }));
 
     globals.dispatchMultiple(actions);
@@ -630,7 +630,7 @@ export class TraceController extends Controller<States> {
     clearOverviewData();
 
     const engine = assertExists<Engine>(this.engine);
-    const stepSize = BigintMath.max(1n, trace.duration / 100n);
+    const stepSize = BigIntMath.max(1n, trace.duration / 100n);
     let hasSchedOverview = false;
     for (let start = trace.start; start < trace.end; start += stepSize) {
       const progress = start - trace.start;
@@ -936,17 +936,17 @@ async function computeVisibleTime(
   // compare start and end with metadata computed by the trace processor
   const mdTime = await engine.getTracingMetadataTimeBounds();
   // make sure the bounds hold
-  if (BigintMath.max(visibleStartSec, mdTime.start) <
-      BigintMath.min(visibleEndSec, mdTime.end)) {
-    visibleStartSec = BigintMath.max(visibleStartSec, mdTime.start);
-    visibleEndSec = BigintMath.min(visibleEndSec, mdTime.end);
+  if (BigIntMath.max(visibleStartSec, mdTime.start) <
+      BigIntMath.min(visibleEndSec, mdTime.end)) {
+    visibleStartSec = BigIntMath.max(visibleStartSec, mdTime.start);
+    visibleEndSec = BigIntMath.min(visibleEndSec, mdTime.end);
   }
 
   // Trace Processor doesn't support the reliable range feature for JSON
   // traces.
   if (!isJsonTrace && ENABLE_CHROME_RELIABLE_RANGE_ZOOM_FLAG.get()) {
     const reliableRangeStart = await computeTraceReliableRangeStart(engine);
-    visibleStartSec = BigintMath.max(visibleStartSec, reliableRangeStart);
+    visibleStartSec = BigIntMath.max(visibleStartSec, reliableRangeStart);
   }
 
   return HighPrecisionTimeSpan.fromTpTime(visibleStartSec, visibleEndSec);

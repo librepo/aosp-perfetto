@@ -12,7 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 type Numbers = Float64Array|Uint32Array|number[];
 type Range = [number, number];
 
@@ -99,4 +98,44 @@ export function searchSegment(haystack: Numbers, needle: number): Range {
   } else {
     return [left, left + 1];
   }
+}
+
+// type ArrayLike<T> = {
+//   length: number,
+//   [index: number]: T
+// };
+type Pred<T> = (t: T) => boolean;
+
+// Find the index of first element in sorted list that satisfies the predicate.
+// Returns length if none of the elements satisfy the predicate (i.e. one past
+// the end of the array)
+export function searchWithPred<T>(
+    haystack: ArrayLike<T>, predicate: Pred<T>): number {
+  let left = 0;
+  let right = haystack.length - 1;
+  while (left <= right) {
+    const mid = Math.floor((left + right) / 2);
+    if (predicate(haystack[mid])) {
+      right = mid - 1;
+    } else {
+      left = mid + 1;
+    }
+  }
+  return left;
+}
+
+export function makeArrayView<T>(
+    source: ArrayLike<T>, start: number, end: number) {
+  const length = end - start;
+  return new Proxy(source, {
+    get(source, prop) {
+      if (prop === 'length') {
+        return length;
+      } else if (prop in source) {
+        return source[Number(prop)];
+      } else {
+        return undefined;
+      }
+    },
+  });
 }

@@ -37,7 +37,7 @@ import TraceProcessorRpc = perfetto.protos.TraceProcessorRpc;
 import TraceProcessorRpcStream = perfetto.protos.TraceProcessorRpcStream;
 import TPM = perfetto.protos.TraceProcessorRpc.TraceProcessorMethod;
 import {Span} from '../common/time';
-import {BigintMath} from '../base/bigint_math';
+import {BigIntMath} from '../base/bigint_math';
 
 export interface LoadingTracker {
   beginLoading(): void;
@@ -430,16 +430,16 @@ export abstract class Engine {
          where name = 'tracing_started_ns' or name = 'tracing_disabled_ns'
          or name = 'all_data_source_started_ns'`);
     let startBound = 0n;
-    let endBound = BigintMath.INT64_MAX;
+    let endBound = BigIntMath.INT64_MAX;
     const it = queryRes.iter({'name': STR, 'intValue': LONG_NULL});
     for (; it.valid(); it.next()) {
       const columnName = it.name;
       const timestamp = it.intValue;
       if (timestamp === null) continue;
       if (columnName === 'tracing_disabled_ns') {
-        endBound = BigintMath.min(endBound, timestamp);
+        endBound = BigIntMath.min(endBound, timestamp);
       } else {
-        startBound = BigintMath.max(startBound, timestamp);
+        startBound = BigIntMath.max(startBound, timestamp);
       }
     }
 

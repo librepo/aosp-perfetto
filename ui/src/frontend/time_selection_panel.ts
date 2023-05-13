@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {BigintMath} from '../base/bigint_math';
+import {BigIntMath} from '../base/bigint_math';
 
 import {Span, tpTimeToString} from '../common/time';
 import {
@@ -157,13 +157,13 @@ export class TimeSelectionPanel extends Panel {
     const localArea = globals.frontendLocalState.selectedArea;
     const selection = globals.state.currentSelection;
     if (localArea !== undefined) {
-      const start = BigintMath.min(localArea.start, localArea.end);
-      const end = BigintMath.max(localArea.start, localArea.end);
+      const start = BigIntMath.min(localArea.start, localArea.end);
+      const end = BigIntMath.max(localArea.start, localArea.end);
       this.renderSpan(ctx, size, new TPTimeSpan(start, end));
     } else if (selection !== null && selection.kind === 'AREA') {
       const selectedArea = globals.state.areas[selection.areaId];
-      const start = BigintMath.min(selectedArea.start, selectedArea.end);
-      const end = BigintMath.max(selectedArea.start, selectedArea.end);
+      const start = BigIntMath.min(selectedArea.start, selectedArea.end);
+      const end = BigIntMath.max(selectedArea.start, selectedArea.end);
       this.renderSpan(ctx, size, new TPTimeSpan(start, end));
     }
 
