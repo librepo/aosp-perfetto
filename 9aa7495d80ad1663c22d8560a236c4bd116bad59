@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cccc0f79_2f32c958",
+        "filename": "src/trace_processor/prelude/functions/sql_function.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-14T06:47:52Z",
+      "side": 1,
+      "message": "Could you please add a comment for why are you doing this?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 54
+      },
+      "revId": "9aa7495d80ad1663c22d8560a236c4bd116bad59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65ff41a7_52a73868",
+        "filename": "src/trace_processor/prelude/functions/sql_function.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-14T06:47:52Z",
+      "side": 1,
+      "message": "executed",
+      "range": {
+        "startLine": 76,
+        "startChar": 32,
+        "endLine": 76,
+        "endChar": 40
+      },
+      "revId": "9aa7495d80ad1663c22d8560a236c4bd116bad59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
