@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13207ac_07ed33b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-15T14:46:46Z",
+      "side": 1,
+      "message": "(over to Eric as well)",
+      "revId": "1a4df1f566312ab0a77cc5b520a0c3ece8e858cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "792c085f_fa39d5e8",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-15T14:46:46Z",
+      "side": 1,
+      "message": "\"ResetPortsIfNeeded\" feels like an implementation detail — instead, we should focus on reflecting why the client needs to call this method. \n\nAlso, we should add some comments to cover this.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 38
+      },
+      "revId": "1a4df1f566312ab0a77cc5b520a0c3ece8e858cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
