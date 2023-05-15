@@ -20,6 +20,7 @@
 #include <stdint.h>
 
 #include <memory>
+#include <numeric>
 #include <optional>
 #include <variant>
 #include <vector>
@@ -442,6 +443,8 @@ class RowMap {
   bool IsIndexVector() const {
     return std::holds_alternative<IndexVector>(data_);
   }
+
+  IndexVector AsIndexVector() const;
 
  private:
   using Variant = std::variant<Range, BitVector, IndexVector>;
