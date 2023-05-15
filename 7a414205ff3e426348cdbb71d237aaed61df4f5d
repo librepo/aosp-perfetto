@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67af66eb_8d3be76f",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-15T14:57:13Z",
+      "side": 1,
+      "message": "What is pid? Not clear to me which process this refers to.",
+      "range": {
+        "startLine": 1220,
+        "startChar": 45,
+        "endLine": 1221,
+        "endChar": 29
+      },
+      "revId": "7a414205ff3e426348cdbb71d237aaed61df4f5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
