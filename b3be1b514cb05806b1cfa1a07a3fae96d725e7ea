@@ -39,6 +39,30 @@
       },
       "revId": "b3be1b514cb05806b1cfa1a07a3fae96d725e7ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ca5b0c_83c06fbc",
+        "filename": "ui/src/frontend/widgets/tree.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-15T18:06:49Z",
+      "side": 1,
+      "message": "My take is that we don\u0027t need this flag and should just always behave like if `hoardData \u003d true` :). \n\nThe main reason is that it\u0027s weird to lose the children, especially in the following situation:\n\n```\nA\n  B \n    C\n```\n\nIf the user expands A, then expands B, then expands C, then collapses A, then expands A, I would expect to be B to remain in its present state.\n\nGiven that we require manual collapse, I don\u0027t think that we\u0027ll ever run into memory problems from this, so unless there are some UX reasons to force us to refetch the data, I\u0027d say that we shouldn\u0027t do that (at least by default).",
+      "parentUuid": "a3c5baf6_4e5dea4f",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 11
+      },
+      "revId": "b3be1b514cb05806b1cfa1a07a3fae96d725e7ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
