@@ -262,6 +262,25 @@ void RowMap::Intersect(const RowMap& second) {
       data_, second.data_);
 }
 
+RowMap::IndexVector RowMap::AsIndexVector() const {
+  if (IsIndexVector()) {
+    return *std::get_if<IndexVector>(&data_);
+  }
+
+  if (IsRange()) {
+    IndexVector new_idx_vec(size());
+    std::iota(new_idx_vec.begin(), new_idx_vec.end(), Get(0));
+    return new_idx_vec;
+  }
+
+  IndexVector new_idx_vec;
+  const BitVector* bv = std::get_if<BitVector>(&data_);
+  for (auto it = bv->IterateSetBits(); it; it.Next()) {
+    new_idx_vec.push_back(it.index());
+  }
+  return new_idx_vec;
+}
+
 RowMap::Iterator::Iterator(const RowMap* rm) : rm_(rm) {
   if (auto* range = std::get_if<Range>(&rm_->data_)) {
     ordinal_ = range->start;
