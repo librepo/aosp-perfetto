@@ -134,7 +134,7 @@ SELECT
   name AS track_name,
   CAST(value AS INT64) AS value,
   BATTERY_STATS_COUNTER_TO_STRING(name, value) AS value_name,
-  IFNULL(LEAD(ts) OVER (PARTITION BY track_id ORDER BY ts) - ts, -1) AS dur
+  IFNULL(LEAD(ts) OVER (PARTITION BY name ORDER BY ts) - ts, -1) AS dur
 FROM counter
 JOIN counter_track
   ON counter.track_id = counter_track.id
