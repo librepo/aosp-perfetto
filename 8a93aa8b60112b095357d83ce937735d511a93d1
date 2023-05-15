@@ -22,6 +22,30 @@
       },
       "revId": "8a93aa8b60112b095357d83ce937735d511a93d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b64121_1be0a9ad",
+        "filename": "src/trace_processor/metrics/sql/android/startup/thread_state_breakdown.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-05-15T21:52:12Z",
+      "side": 1,
+      "message": "Hi, this is to address b/264278479 in which the Calendar launch app would start anther profile to get data.",
+      "parentUuid": "57ed8b13_5f98a220",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 75
+      },
+      "revId": "8a93aa8b60112b095357d83ce937735d511a93d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
