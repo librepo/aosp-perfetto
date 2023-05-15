@@ -891,11 +891,10 @@ server_pid (R	serverPidJJ	½
 blocked_function (	RblockedFunction0
 blocked_function_dur (RblockedFunctionDur4
 blocked_function_count (RblockedFunctionCount
-¯
-?protos/perfetto/metrics/android/monitor_contention_metric.protoperfetto.protos"Ú
-
+Ÿ
+?protos/perfetto/metrics/android/monitor_contention_metric.protoperfetto.protos"Ê
 AndroidMonitorContentionMetricH
-node (24.perfetto.protos.AndroidMonitorContentionMetric.NodeRnode©
+node (24.perfetto.protos.AndroidMonitorContentionMetric.NodeRnode™
 Node$
 node_parent_id (RnodeParentId
 node_id (RnodeId
@@ -918,7 +917,10 @@ blockedSrc!
 binder_reply_ts (RbinderReplyTs(
 binder_reply_tid (RbinderReplyTidi
 thread_states (2D.perfetto.protos.AndroidMonitorContentionMetric.ThreadStateBreakdownRthreadStatesu
-blocked_functions (2H.perfetto.protos.AndroidMonitorContentionMetric.BlockedFunctionBreakdownRblockedFunctions‘
+blocked_functions (2H.perfetto.protos.AndroidMonitorContentionMetric.BlockedFunctionBreakdownRblockedFunctions,
+blocked_thread_tid (RblockedThreadTid.
+blocking_thread_tid (RblockingThreadTid
+pid (Rpid‘
 ThreadStateBreakdown!
 thread_state (	RthreadState(
 thread_state_dur (RthreadStateDur,

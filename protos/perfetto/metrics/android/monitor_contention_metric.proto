@@ -43,6 +43,11 @@ message AndroidMonitorContentionMetric {
 
     repeated ThreadStateBreakdown thread_states = 19;
     repeated BlockedFunctionBreakdown blocked_functions = 20;
+
+    optional uint32 blocked_thread_tid = 21;
+    optional uint32 blocking_thread_tid = 22;
+    // pid of |process_name|
+    optional uint32 pid = 23;
   }
 
   message ThreadStateBreakdown {
