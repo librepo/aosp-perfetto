@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99f0936_fb1cd6e3",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-15T12:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67b48b35_6724deda",
+      "range": {
+        "startLine": 263,
+        "startChar": 44,
+        "endLine": 263,
+        "endChar": 51
+      },
+      "revId": "7d139a0b34d19604259af8890355e915dd581f8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25019771_ee88bffc",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-14T06:55:47Z",
       "side": 1,
       "message": "Rephrase:\nIt is important to unregister any functions that have been registered with the database before destroying it. This is because functions can hold onto prepared statements, which must be finalized before destroying the database.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 55
+      },
+      "revId": "7d139a0b34d19604259af8890355e915dd581f8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f60f9bc2_8ed006ca",
+        "filename": "src/trace_processor/sqlite/sqlite_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-15T12:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25019771_ee88bffc",
       "range": {
         "startLine": 75,
         "startChar": 0,
