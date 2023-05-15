@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e186c7_7baa2f3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1967915
+      },
+      "writtenOn": "2023-05-15T13:19:12Z",
+      "side": 1,
+      "message": "b/282704245 for the ComplianceLint warning.",
+      "revId": "33128c97226404937c055c1826d91ddfb3330338",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
