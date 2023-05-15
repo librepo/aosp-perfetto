@@ -22,6 +22,30 @@
       },
       "revId": "7a414205ff3e426348cdbb71d237aaed61df4f5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8936f644_9df8d79c",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-05-15T16:24:28Z",
+      "side": 1,
+      "message": "For lock contention metrics all data in a node belongs to one process, |process_name|. Added a comment",
+      "parentUuid": "67af66eb_8d3be76f",
+      "range": {
+        "startLine": 1220,
+        "startChar": 45,
+        "endLine": 1221,
+        "endChar": 29
+      },
+      "revId": "7a414205ff3e426348cdbb71d237aaed61df4f5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
