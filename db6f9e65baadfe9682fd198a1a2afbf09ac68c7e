@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99af72fc_29e146d8",
+        "filename": "ui/src/frontend/scroll_helper.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-15T10:56:26Z",
+      "side": 1,
+      "message": "@hjd@google.com This might seem unrelated, I just removed some superfluous use of `HPTimeStamp.nanos` here, which I would eventually like to deprecate.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 1
+      },
+      "revId": "db6f9e65baadfe9682fd198a1a2afbf09ac68c7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
