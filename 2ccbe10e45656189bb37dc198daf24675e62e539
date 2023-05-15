@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17349a75_2928ec75",
+        "filename": "protos/perfetto/metrics/android/monitor_contention_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-15T16:30:31Z",
+      "side": 1,
+      "message": "Can we start grouping these by context instead of by sorting id. There are enough fields here now to start doing this.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "2ccbe10e45656189bb37dc198daf24675e62e539",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
