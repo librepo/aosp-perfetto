@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e59fe9c_b06cefb4",
+        "filename": "src/trace_processor/metrics/sql/android/network_activity_template.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-15T12:46:17Z",
+      "side": 1,
+      "message": "Can we avoid creating macro templates like this if possible. The only reason this functionality exists is because it existed before CREATE_FUNCTION/CREATE_VIEW_FUNCTION. I would much prefer if we figure out how to use those instead.",
+      "range": {
+        "startLine": 36,
+        "startChar": 79,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "71ce4ce705b02e608de9298748fa8ee2665ddfc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
