@@ -20,6 +20,7 @@
 #include <stdint.h>
 
 #include <memory>
+#include <numeric>
 #include <optional>
 #include <variant>
 #include <vector>
@@ -441,6 +442,25 @@ class RowMap {
   // Returns if the RowMap is internally represented using an index vector.
   bool IsIndexVector() const {
     return std::holds_alternative<IndexVector>(data_);
+  }
+
+  IndexVector AsIndexVector() const {
+    if (IsIndexVector()) {
+      return *std::get_if<IndexVector>(&data_);
+    }
+
+    if (IsRange()) {
+      IndexVector new_idx_vec(size());
+      std::iota(new_idx_vec.begin(), new_idx_vec.end(), Get(0));
+      return new_idx_vec;
+    }
+
+    IndexVector new_idx_vec;
+    const BitVector* bv = std::get_if<BitVector>(&data_);
+    for (auto it = bv->IterateSetBits(); it; it.Next()) {
+      new_idx_vec.push_back(it.index());
+    }
+    return new_idx_vec;
   }
 
  private:
