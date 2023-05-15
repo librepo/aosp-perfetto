@@ -22,6 +22,30 @@
       },
       "revId": "71ce4ce705b02e608de9298748fa8ee2665ddfc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49df7f97_593863ad",
+        "filename": "src/trace_processor/metrics/sql/android/network_activity_template.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-05-15T16:11:52Z",
+      "side": 1,
+      "message": "I had looked into `CREATE_VIEW_FUNCTION`, but couldn\u0027t see how to get it to work for this. In particular, this allows specifying an arbitrary number of **column names** to group by. As far as I could see `CREATE_VIEW_FUNCTION` can only take in primitive types for you to compare against (e.g. LONG, STRING, etc). Similarly, I think I\u0027d also have to add a `filter_foo` argument for every field and comparison type someone might want to filter on (filtering has to be done before windowing, the results are not the same if done after).",
+      "parentUuid": "2e59fe9c_b06cefb4",
+      "range": {
+        "startLine": 36,
+        "startChar": 79,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "71ce4ce705b02e608de9298748fa8ee2665ddfc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
