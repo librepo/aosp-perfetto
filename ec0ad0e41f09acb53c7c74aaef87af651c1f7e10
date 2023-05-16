@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2823b254_c6c43d97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2023-05-16T09:28:00Z",
+      "side": 1,
+      "message": "I have been wanting this and not getting round to doing it for some time, so thank you!",
+      "revId": "ec0ad0e41f09acb53c7c74aaef87af651c1f7e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "155994e8_65bd086d",
+        "filename": "src/trace_processor/metrics/sql/android/android_batt.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2023-05-16T09:28:00Z",
+      "side": 1,
+      "message": "Consider \"Wifi supplicant state\" or similar, since wifi_suppl is not ideal, it only tells you the status of the link layer. Hopefully one day we will have a real wifi state.",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 63
+      },
+      "revId": "ec0ad0e41f09acb53c7c74aaef87af651c1f7e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98ddfc15_1a33da88",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2023-05-16T09:28:00Z",
+      "side": 1,
+      "message": "BTW I tried to make these names clearer here: https://source.corp.google.com/piper///depot/google3/wireless/android/telemetry/pitot/service/enums.proto;l\u003d1293;rcl\u003d531964956, maybe consider updating these?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 29
+      },
+      "revId": "ec0ad0e41f09acb53c7c74aaef87af651c1f7e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
