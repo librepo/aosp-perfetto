@@ -22,6 +22,30 @@
       },
       "revId": "31d063b0350bbf794569564c5d7fe23c2593eaa2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e6fc58_72fa1abb",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-05-16T14:09:03Z",
+      "side": 1,
+      "message": "Yea, my thoughts are we can walk around this with aosp/2588788 which adds pid to AndroidProcessMetadata. This way, we can do a join with android.binder metric which exposes *all* binder txns anyways",
+      "parentUuid": "02888a8c_8c9783ae",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 55
+      },
+      "revId": "31d063b0350bbf794569564c5d7fe23c2593eaa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
