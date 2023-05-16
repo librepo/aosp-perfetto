@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c63d13_950c3da2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-16T14:59:16Z",
+      "side": 1,
+      "message": "This should only be merged a day after ag/23263017 is submitted",
+      "revId": "2af90f29391a8d93ee6836cff3122792d37e8bdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
