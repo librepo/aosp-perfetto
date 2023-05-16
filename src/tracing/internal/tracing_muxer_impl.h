@@ -150,6 +150,7 @@ class TracingMuxerImpl : public TracingMuxer {
   std::unique_ptr<StartupTracingSession> CreateStartupTracingSessionBlocking(
       const TraceConfig& config,
       Tracing::SetupStartupTracingOpts);
+  std::vector<ActiveDataSource> GetActiveDataSources();
 
   // Producer-side bookkeeping methods.
   void UpdateDataSourcesOnAllBackends();

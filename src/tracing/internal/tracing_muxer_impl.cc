@@ -1361,6 +1361,7 @@ TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::SetupDataSourceImpl(
     internal_state->buffer_id =
         static_cast<internal::BufferId>(cfg.target_buffer());
     internal_state->config_hash = config_hash;
+    internal_state->config = cfg;
     internal_state->startup_session_id = startup_session_id;
     internal_state->startup_config_hash = startup_config_hash;
     internal_state->data_source = rds.factory();
@@ -2591,6 +2592,25 @@ void TracingMuxerImpl::AbortStartupTracingSession(
   // deleting the TaskRunner) and we want to avoid doing that because we need
   // a long running TaskRunner in muxer.
   PERFETTO_DLOG("Invalid startup tracing session backend");
+}
+
+std::vector<ActiveDataSource> TracingMuxerImpl::GetActiveDataSources() {
+  std::vector<ActiveDataSource> active_data_sources;
+
+  for (const auto& rds : data_sources_) {
+    for (uint32_t i = 0; i < kMaxDataSourceInstances; i++) {
+      const auto* internal_state = rds.static_state->TryGet(i);
+      if (!internal_state)
+        continue;
+      ActiveDataSource active_data_source;
+      active_data_source.backend_type =
+          FindProducerBackendById(internal_state->backend_id)->type;
+      active_data_source.config = internal_state->config;
+      active_data_sources.push_back(active_data_source);
+    }
+  }
+
+  return active_data_sources;
 }
 
 void TracingMuxerImpl::InitializeInstance(const TracingInitArgs& args) {

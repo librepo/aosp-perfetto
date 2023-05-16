@@ -30,6 +30,7 @@
 #include "perfetto/tracing/buffer_exhausted_policy.h"
 #include "perfetto/tracing/internal/basic_types.h"
 #include "perfetto/tracing/trace_writer_base.h"
+#include "perfetto/tracing/tracing.h"
 
 namespace perfetto {
 
@@ -92,6 +93,8 @@ struct DataSourceState {
   // If the data source was originally started for startup tracing, this is set
   // to the startup session's ID.
   uint64_t startup_session_id = 0;
+
+  DataSourceConfig config;
 
   // A hash of the trace config used by this instance. This is used to
   // de-duplicate instances for data sources with identical names (e.g., track

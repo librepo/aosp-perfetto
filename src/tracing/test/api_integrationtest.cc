@@ -6011,6 +6011,93 @@ TEST_P(PerfettoStartupTracingApiTest, NonBlockingAPI) {
   EXPECT_THAT(slices, ElementsAre("B:test.Event", "E"));
 }
 
+TEST_P(PerfettoStartupTracingApiTest, MultipleStartupSessions) {
+  // Setup startup tracing in the current process.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+
+  perfetto::protos::gen::TrackEventConfig te_cfg;
+  te_cfg.add_disabled_categories("*");
+  te_cfg.add_enabled_categories("test");
+  ds_cfg->set_track_event_config_raw(te_cfg.SerializeAsString());
+
+  SetupStartupTracingOpts opts;
+  opts.backend = GetParam();
+  auto session = perfetto::Tracing::SetupStartupTracing(cfg, std::move(opts));
+  perfetto::test::SyncProducers();
+  EXPECT_EQ(TRACE_EVENT_CATEGORY_ENABLED("test"), true);
+
+  auto data_sources = perfetto::Tracing::GetActiveDataSources();
+  EXPECT_EQ(1u, data_sources.size());
+  EXPECT_EQ(perfetto::BackendType::kSystemBackend,
+            data_sources[0].backend_type);
+  EXPECT_EQ(te_cfg.SerializeAsString(),
+            data_sources[0].config.track_event_config_raw());
+
+  // Setup second startup tracing session in the current process.
+  perfetto::TraceConfig cfg2;
+  cfg2.set_duration_ms(500);
+  cfg2.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg2 = cfg2.add_data_sources()->mutable_config();
+  ds_cfg2->set_name("track_event");
+
+  perfetto::protos::gen::TrackEventConfig te_cfg2;
+  te_cfg2.add_disabled_categories("*");
+  te_cfg2.add_enabled_categories("foo");
+  ds_cfg2->set_track_event_config_raw(te_cfg2.SerializeAsString());
+
+  SetupStartupTracingOpts opts2;
+  opts2.backend = GetParam();
+  auto session2 =
+      perfetto::Tracing::SetupStartupTracing(cfg2, std::move(opts2));
+  perfetto::test::SyncProducers();
+  EXPECT_EQ(TRACE_EVENT_CATEGORY_ENABLED("foo"), true);
+
+  data_sources = perfetto::Tracing::GetActiveDataSources();
+  EXPECT_EQ(2u, data_sources.size());
+  EXPECT_EQ(perfetto::BackendType::kSystemBackend,
+            data_sources[0].backend_type);
+  EXPECT_EQ(te_cfg.SerializeAsString(),
+            data_sources[0].config.track_event_config_raw());
+  EXPECT_EQ(perfetto::BackendType::kSystemBackend,
+            data_sources[1].backend_type);
+  EXPECT_EQ(te_cfg2.SerializeAsString(),
+            data_sources[1].config.track_event_config_raw());
+
+  TRACE_EVENT_BEGIN("test", "Event");
+  TRACE_EVENT_BEGIN("foo", "Event2");
+
+  // Adopt the first startup tracing session.
+  auto* tracing_session = NewTraceWithCategories({"test"});
+  tracing_session->get()->StartBlocking();
+
+  // Adopt the second startup tracing session.
+  auto* tracing_session2 = NewTraceWithCategories({"foo"});
+  tracing_session2->get()->StartBlocking();
+
+  TRACE_EVENT_END("test");
+  TRACE_EVENT_END("foo");
+
+  auto slices = StopSessionAndReadSlicesFromTrace(tracing_session);
+  EXPECT_THAT(slices, ElementsAre("B:test.Event", "E"));
+
+  data_sources = perfetto::Tracing::GetActiveDataSources();
+  EXPECT_EQ(1u, data_sources.size());
+  EXPECT_EQ(perfetto::BackendType::kSystemBackend,
+            data_sources[0].backend_type);
+  EXPECT_EQ(te_cfg2.SerializeAsString(),
+            data_sources[0].config.track_event_config_raw());
+
+  auto slices2 = StopSessionAndReadSlicesFromTrace(tracing_session2);
+  EXPECT_THAT(slices2, ElementsAre("B:foo.Event2", "E"));
+
+  data_sources = perfetto::Tracing::GetActiveDataSources();
+  EXPECT_EQ(0u, data_sources.size());
+}
+
 TEST_P(PerfettoStartupTracingApiTest, WithExistingSmb) {
   {
     // Start and tear down a first session, just to set up the SMB.
