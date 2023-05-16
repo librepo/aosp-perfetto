@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "418c3ef1_9c1a84e6",
+        "filename": "src/trace_processor/metrics/sql/android/startup/thread_state_breakdown.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-16T12:13:08Z",
+      "side": 1,
+      "message": "Instead of doing this, can you join with `android_startup_processes` and verify that `startup_type` is not null? We are essentially already doing this check there and this query is not going to be efficient.",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 75
+      },
+      "revId": "b8334df8c78fcc9562670c97d6e17372bde85bc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
