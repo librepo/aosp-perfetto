@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "021f4656_eb9924bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-16T12:19:36Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "d63b568e1506c354236b946b1ba677250cc2c294",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15481912_6046e32e",
+        "filename": "protos/perfetto/metrics/android/monitor_contention_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-16T12:19:36Z",
+      "side": 1,
+      "message": "nit: this is usually a class comment in Perfetto.",
+      "range": {
+        "startLine": 54,
+        "startChar": 42,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "d63b568e1506c354236b946b1ba677250cc2c294",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
