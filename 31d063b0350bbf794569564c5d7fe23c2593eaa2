@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02888a8c_8c9783ae",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-16T12:08:14Z",
+      "side": 1,
+      "message": "I\u0027m not convinced we want *all* binder transactions during the startup. I worry that we would just have a bunch of very irrelevant transactions which are not meaningful. Zim: thoughts?",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 55
+      },
+      "revId": "31d063b0350bbf794569564c5d7fe23c2593eaa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
