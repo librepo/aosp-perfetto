@@ -16,6 +16,46 @@
       "message": "This CL is going to be the first of many CLs addressing cleaning up the details panel - especially in regards to layout, scrolling and CSS.\n\nThis CL addresses specifically a couple of bugs:\n- Query header buttons disappearing off the right hand edge when query table is wide.\n- Fixing the ftrace panel header horizontally in place when scrolling.\n\nAnyway, PTAL + thanks!",
       "revId": "58fa7bc9e32c9d75fe1447f80bfd8ec98252dd49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2819897_bb46dfc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-17T12:43:26Z",
+      "side": 1,
+      "message": "I can\u0027t CSS, so just +1 from me. Very excited, though!",
+      "revId": "58fa7bc9e32c9d75fe1447f80bfd8ec98252dd49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb69a749_195589f8",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-17T12:43:26Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 0
+      },
+      "revId": "58fa7bc9e32c9d75fe1447f80bfd8ec98252dd49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
