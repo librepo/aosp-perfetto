@@ -31,6 +31,11 @@ void StorageOverlay::Filter(FilterOp op, SqlValue value, RowMap& rm) const {
     return;
   }
 
+  if (sorted_) {
+    storage_->CompareSorted(op, value, rm);
+    return;
+  }
+
   BitVector::Builder builder(storage_->size());
   // Slow path: we compare <64 elements and append to get us to a word
   // boundary.
@@ -50,6 +55,13 @@ void StorageOverlay::Filter(FilterOp op, SqlValue value, RowMap& rm) const {
 
   BitVector bv = std::move(builder).Build();
   rm.Intersect(RowMap(std::move(bv)));
+}
+
+std::optional<RowMap::Range> StorageOverlay::FilterFromSortedIndexes(
+    FilterOp op,
+    SqlValue sql_val,
+    uint32_t* order) const {
+  return storage_->CompareSortedIndexes(op, sql_val, order);
 }
 
 void StorageOverlay::StableSort(uint32_t* rows, uint32_t rows_size) const {

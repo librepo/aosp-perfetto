@@ -28,6 +28,8 @@ namespace column {
 
 class NumericStorage : public Storage {
  public:
+  using Range = RowMap::Range;
+
   NumericStorage(void* data, uint32_t size, ColumnType type)
       : type_(type), data_(data), size_(size) {}
 
@@ -47,10 +49,10 @@ class NumericStorage : public Storage {
 
   void CompareSorted(FilterOp op, SqlValue val, RowMap&) const override;
 
-  void CompareSortedIndexes(FilterOp op,
-                            SqlValue val,
-                            uint32_t* order,
-                            RowMap&) const override;
+  std::optional<RowMap::Range> CompareSortedIndexes(
+      FilterOp op,
+      SqlValue val,
+      uint32_t* order) const override;
 
   uint32_t size() const override { return size_; }
 

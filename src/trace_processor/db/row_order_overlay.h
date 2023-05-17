@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef SRC_TRACE_PROCESSOR_DB_SORTING_OVERLAY_H_
-#define SRC_TRACE_PROCESSOR_DB_SORTING_OVERLAY_H_
+#ifndef SRC_TRACE_PROCESSOR_DB_ROW_ORDER_OVERLAY_H_
+#define SRC_TRACE_PROCESSOR_DB_ROW_ORDER_OVERLAY_H_
 
 #include <variant>
 #include "perfetto/ext/base/status_or.h"
@@ -28,20 +28,29 @@ namespace trace_processor {
 namespace column {
 
 // Overlay responsible for operations related to column sorted state.
-class SortingOverlay : public ColumnOverlay {
+class RowOrderOverlay : public ColumnOverlay {
  public:
-  explicit SortingOverlay(ColumnOverlay* ancestor);
-  void Filter(FilterOp, SqlValue, RowMap&) override;
-  void StableSort(uint32_t* rows_order, uint32_t rows_size) override;
+  explicit RowOrderOverlay(std::unique_ptr<ColumnOverlay> inner,
+                           std::vector<uint32_t>* order,
+                           bool sorted = false)
+      : inner_(std::move(inner)), order_(order), sorted_(sorted) {}
+
+  void Filter(FilterOp, SqlValue, RowMap&) const override;
+
+  std::optional<RowMap::Range>
+  FilterFromSortedIndexes(FilterOp, SqlValue, uint32_t* order) const override;
+
+  // TODO(mayzner): Implement.
+  void StableSort(uint32_t* rows_order, uint32_t rows_size) const override = 0;
 
  private:
   std::unique_ptr<ColumnOverlay> inner_;
+  std::vector<uint32_t>* order_;
 
-  // Index vector of data sorted in ascending order.
-  const std::vector<uint32_t>* sorted_state_;
+  bool sorted_ = false;
 };
 }  // namespace column
 }  // namespace trace_processor
 }  // namespace perfetto
 
-#endif  // SRC_TRACE_PROCESSOR_DB_SORTING_OVERLAY_H_
+#endif  // SRC_TRACE_PROCESSOR_DB_ROW_ORDER_OVERLAY_H_
