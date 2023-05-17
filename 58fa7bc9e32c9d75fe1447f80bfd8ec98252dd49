@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "370f9526_76d17895",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-17T10:46:48Z",
+      "side": 1,
+      "message": "This CL is going to be the first of many CLs addressing cleaning up the details panel - especially in regards to layout, scrolling and CSS.\n\nThis CL addresses specifically a couple of bugs:\n- Query header buttons disappearing off the right hand edge when query table is wide.\n- Fixing the ftrace panel header horizontally in place when scrolling.\n\nAnyway, PTAL + thanks!",
+      "revId": "58fa7bc9e32c9d75fe1447f80bfd8ec98252dd49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
