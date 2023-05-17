@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c91270_8e645959",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-17T07:35:38Z",
+      "side": 1,
+      "message": "thanks! lgtm % one comment",
+      "revId": "fe5f0b56bb3269303629ff7f6f5f9838f6309de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb1be6cd_34c1e6d0",
+        "filename": "ui/src/frontend/query_table.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-17T07:35:38Z",
+      "side": 1,
+      "message": "Is this right? or should it be inside the if above?\n\n(if it is supposed to be like this maybe it should be:\n\n```\nif (a \u0026\u0026 b \u0026\u0026 c) {\n  // ...\n} else if (d) {\n  // ...\n}\n```\n\nrather than:\n\n```\nif (a \u0026\u0026 b) {\n  if (c) {\n    // ...\n  }\n} else {\n  if (d) {\n    // ...\n  }\n}\n```\n)",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 9
+      },
+      "revId": "fe5f0b56bb3269303629ff7f6f5f9838f6309de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
