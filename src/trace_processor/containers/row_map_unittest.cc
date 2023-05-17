@@ -594,6 +594,27 @@ TEST(RowMapUnittest, IntersectIVWithIV) {
   ASSERT_EQ(rm.Get(0u), 2u);
 }
 
+TEST(RowMapUnittest, AsIndexVectorFromIndexVector) {
+  std::vector<uint32_t> vec{0, 2, 5};
+  RowMap rm(vec);
+
+  ASSERT_EQ(rm.AsIndexVector(), vec);
+}
+
+TEST(RowMapUnittest, AsIndexVectorFromRange) {
+  RowMap rm(0, 10);
+
+  std::vector<uint32_t> vec{0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+  ASSERT_EQ(rm.AsIndexVector(), vec);
+}
+
+TEST(RowMapUnittest, AsIndexVectorFromBV) {
+  RowMap rm(BitVector{true, false, true, true, false, true});
+
+  std::vector<uint32_t> vec{0, 2, 3, 5};
+  ASSERT_EQ(rm.AsIndexVector(), vec);
+}
+
 }  // namespace
 }  // namespace trace_processor
 }  // namespace perfetto
