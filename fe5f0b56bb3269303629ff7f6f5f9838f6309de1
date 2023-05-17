@@ -39,6 +39,30 @@
       },
       "revId": "fe5f0b56bb3269303629ff7f6f5f9838f6309de1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c7d79d_0ef32330",
+        "filename": "ui/src/frontend/query_table.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-17T08:55:35Z",
+      "side": 1,
+      "message": "As far as I can tell, the logic is the same as in the original\n\nOrignal:\n```\n    if (row.type?.toString().includes(\u0027slice\u0027)) {\n      sliceId \u003d colToNumber(row.id);\n    } else {\n      sliceId \u003d colToNumber(row.slice_id);\n    }\n```\n\nIn your suggestion, if `row.type` contains \u0027slice\u0027 but `row.id \u003d\u003d\u003d undefined`, we fall back to `row.slice_id`, which is not the case in the original.\n\nWhether or not the original is correct or not is another matter, but it seems to make sense in this scenario.\n\nI added some unit tests in the latest patch, and found a bug (well, two actually!). LMK what you think.",
+      "parentUuid": "eb1be6cd_34c1e6d0",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 9
+      },
+      "revId": "fe5f0b56bb3269303629ff7f6f5f9838f6309de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
