@@ -82,6 +82,50 @@ void NullOverlay::StableSort(uint32_t* rows, uint32_t rows_size) const {
   }
 }
 
+std::optional<Range> NullOverlay::FilterSortedOrder(FilterOp op,
+                                                    SqlValue sql_val,
+                                                    uint32_t* order) const {
+  if (op == FilterOp::kIsNull || op == FilterOp::kIsNotNull) {
+    return std::nullopt;
+  }
+
+  uint32_t count_set_bits = null_bv_->CountSetBits();
+  uint32_t count_null_bits = null_bv_->size() - count_set_bits;
+
+  std::vector<uint32_t> non_null_rows(count_set_bits);
+  base::FlatHashMap<uint32_t, uint32_t> rows_to_storage;
+
+  // Saving the map from `out` index to `storage` index gives us free `IsSet()`
+  // function, which would be very expensive otherwise.
+  for (auto it = null_bv_->IterateSetBits(); it; it.Next()) {
+    rows_to_storage[it.index()] = it.ordinal();
+  }
+
+  // As the |order| is sorted, the last |count_set_bits| elements are the only
+  // non null ones and only those should be passed to
+  // |inner_.FilterFromSortedIndexes|.
+  uint32_t* non_null_order = order + count_null_bits;
+
+  // Create the storage order vector.
+  std::vector<uint32_t> storage_order(count_set_bits);
+  for (uint32_t i = 0; i < count_set_bits; ++i) {
+    uint32_t rows_idx = *(non_null_order + i);
+    storage_order[i] = rows_to_storage[rows_idx];
+  }
+
+  // Filter storage. The only values in the final RowMap are those that are not
+  // filtered out in |storage_rm| with offset.
+  std::optional<Range> range_in_storage_indx =
+      inner_->FilterSortedOrder(op, sql_val, storage_order.data());
+  if (!range_in_storage_indx)
+    return std::nullopt;
+
+  // Shift the range from storage to global.
+  uint32_t global_range_start = range_in_storage_indx->start + count_null_bits;
+  return Range(global_range_start,
+               global_range_start + range_in_storage_indx->size());
+}
+
 }  // namespace column
 }  // namespace trace_processor
 }  // namespace perfetto

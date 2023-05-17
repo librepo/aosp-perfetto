@@ -30,12 +30,20 @@ namespace column {
 // Overlay responsible for doing operations on storage.
 class StorageOverlay : public ColumnOverlay {
  public:
-  explicit StorageOverlay(const Storage* storage) : storage_(storage) {}
+  explicit StorageOverlay(const Storage* storage, bool sorted = false)
+      : storage_(storage), sorted_(sorted) {}
+
   void Filter(FilterOp, SqlValue, RowMap&) const override;
+
   void StableSort(uint32_t* rows, uint32_t rows_size) const override;
+
+  std::optional<Range> FilterSortedOrder(FilterOp,
+                                         SqlValue,
+                                         uint32_t* order) const override;
 
  private:
   const Storage* storage_;
+  const bool sorted_;
 };
 }  // namespace column
 }  // namespace trace_processor
