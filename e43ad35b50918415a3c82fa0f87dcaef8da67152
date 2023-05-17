@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c012762b_5575bb9a",
+        "filename": "examples/shared_lib/example_shlib_track_event.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-17T16:55:32Z",
+      "side": 1,
+      "message": "\u003e questions: do users need to memset the struct to zero-initializE?\n\nno, they don\u0027t.\n\n\u003e If it\u0027s the case, add an explicit comment like \"// No need to memset(), the call below takes care\"\n\nI added a comment on the macro that generates this method.",
+      "parentUuid": "56147d08_645c7cdf",
+      "range": {
+        "startLine": 56,
+        "startChar": 59,
+        "endLine": 56,
+        "endChar": 60
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfb7f843_b933277a",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-16T19:32:18Z",
       "side": 1,
       "message": "this should have a shorter name. Let\u0027s bikeshed names in a dedicated cl, but imho this should be something like PERFETTO_TRACK or similar. My rule of thumb is \"the things more commonly used should have shorter names. the advanced features should have longer names\"",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 53
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ad2be8e_61472166",
+        "filename": "examples/shared_lib/example_shlib_track_event.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-17T16:55:32Z",
+      "side": 1,
+      "message": "I don\u0027t expect this to be used commonly. There are different types of tracks that are probably more frequent.",
+      "parentUuid": "cfb7f843_b933277a",
       "range": {
         "startLine": 91,
         "startChar": 25,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95b6efc6_da57e132",
+        "filename": "examples/shared_lib/example_shlib_track_event.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-17T16:55:32Z",
+      "side": 1,
+      "message": "\u003e can we split the dynamic categories in a dedicated function to explain that these are generally not needed, but are supporetd in case the event comes from a non-const string.\n\nHaving a separate macro for dynamic categories would require duplicating a lot of code.\n\n\u003e Also in that case rather than passing \"physics\" invoke a function that returns a const char * from somewhere, so it\u0027s more evident in which case they are needed.\n\nI think it was necessary to highlight that difference in the C++ APIs, where even registered categories are strings, but in these APIs, registered categories are a typed struct and dynamic categories are just strings, so I think the difference is clear enough.",
+      "parentUuid": "e4919731_8c8881e7",
+      "range": {
+        "startLine": 98,
+        "startChar": 16,
+        "endLine": 98,
+        "endChar": 44
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c14443e_538ed9bb",
         "filename": "include/perfetto/public/abi/track_event_hl_abi.h",
         "patchSetId": 29
@@ -100,6 +172,30 @@
       "writtenOn": "2023-03-16T19:32:18Z",
       "side": 1,
       "message": "+const ?",
+      "range": {
+        "startLine": 137,
+        "startChar": 3,
+        "endLine": 137,
+        "endChar": 4
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15bd748a_c66e3bb5",
+        "filename": "include/perfetto/public/abi/track_event_hl_abi.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-17T16:55:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c14443e_538ed9bb",
       "range": {
         "startLine": 137,
         "startChar": 3,
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dacc3227_f5c0767d",
+        "filename": "include/perfetto/public/abi/track_event_ll_abi.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-17T16:55:32Z",
+      "side": 1,
+      "message": "Yes, that is a valid concern. It is required for incremental timestamp from the low-level ABI though. The alternative would be to not have incremental timestamp in the low-level ABI.",
+      "parentUuid": "49b9fb54_f3a8c0a3",
+      "range": {
+        "startLine": 37,
+        "startChar": 41,
+        "endLine": 37,
+        "endChar": 58
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0715163_b12d0f7c",
         "filename": "include/perfetto/public/fnv1a.h",
         "patchSetId": 29
@@ -146,6 +266,30 @@
       "writtenOn": "2023-03-16T19:32:18Z",
       "side": 1,
       "message": "2023",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d83950f_64c451f3",
+        "filename": "include/perfetto/public/fnv1a.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-17T16:55:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0715163_b12d0f7c",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2721ddfb_a6500cf9",
+        "filename": "include/perfetto/public/te_category_macros.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-17T16:55:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48bdb99a_7f348123",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8bdd3f2_135c069e",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-03-16T19:32:18Z",
       "side": 1,
       "message": "2023",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef5d35ef_006c9fc3",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-17T16:55:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8bdd3f2_135c069e",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -221,6 +413,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3aeb9c28_e2af3d20",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-17T16:55:32Z",
+      "side": 1,
+      "message": "Yes, it is to silence an error. There is a comment immediately above: the warning happens in GCC -pedantic because the standard doesn\u0027t allow `...` to have zero parameters. This is accepted by clang and msvc though and it is being relaxed in C++20. \n\nI\u0027ve looked at the GCC code and the only way to silence the warning is to add system_header:\n\nhttps://github.com/gcc-mirror/gcc/blob/4359724cba31b2645f6106266bef019c3d6ef16a/libcpp/macro.cc#L1107-L1118\n\nI don\u0027t know of other libraries doing this, but we use the same trick in out C++ macros:\n\nhttp://cs/android-internal/external/perfetto/include/perfetto/tracing/track_event.h;l\u003d258;rcl\u003d308fffc0014da380098aa821b71d007be216008f",
+      "parentUuid": "4f1c0abf_2487acbe",
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22b1c2dd_ad291683",
         "filename": "include/perfetto/public/te_macros.h",
         "patchSetId": 29
@@ -232,6 +442,30 @@
       "writtenOn": "2023-03-16T19:32:18Z",
       "side": 1,
       "message": "where does this expand? won\u0027t the name collide? Or to these expand always in `do{...}(while 0)` blocks?",
+      "range": {
+        "startLine": 79,
+        "startChar": 34,
+        "endLine": 79,
+        "endChar": 52
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa32b076_c16b2c1c",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-17T16:55:32Z",
+      "side": 1,
+      "message": "It\u0027s not a macro that can be used directly, it\u0027s an internal implementation detail (the _I_ prefix is a hint).\n\nIt will always expand inside a block provided by another macro. Also it uses the perfetto_ prefix, which is reserved by the library.",
+      "parentUuid": "22b1c2dd_ad291683",
       "range": {
         "startLine": 79,
         "startChar": 34,
@@ -267,6 +501,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89f2a9cc_37b6c86f",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-17T16:55:32Z",
+      "side": 1,
+      "message": "All of these macros provide pieces of code that are used by the main macro below to build a whole block. They have to be macro.",
+      "parentUuid": "9deb779c_3cee3542",
+      "range": {
+        "startLine": 313,
+        "startChar": 8,
+        "endLine": 313,
+        "endChar": 52
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f85b383b_f394d8e3",
         "filename": "include/perfetto/public/te_macros.h",
         "patchSetId": 29
@@ -278,6 +536,30 @@
       "writtenOn": "2023-03-16T19:32:18Z",
       "side": 1,
       "message": "ditto here. also doesn\u0027t seem to make any use of T or IDX ?",
+      "range": {
+        "startLine": 349,
+        "startChar": 8,
+        "endLine": 349,
+        "endChar": 57
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c76c46bb_ff44277c",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-17T16:55:32Z",
+      "side": 1,
+      "message": "All of these macros have to accept the same parameters, whether they use them or not.",
+      "parentUuid": "f85b383b_f394d8e3",
       "range": {
         "startLine": 349,
         "startChar": 8,
@@ -307,6 +589,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20b7d9e6_cee72586",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-17T16:55:32Z",
+      "side": 1,
+      "message": "Yep, or maybe there\u0027s a simpler solution if we accept some limitation.",
+      "parentUuid": "1eea5166_baf80c5a",
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "690eb657_147b8283",
         "filename": "include/perfetto/public/track_event.h",
         "patchSetId": 29
@@ -318,6 +618,30 @@
       "writtenOn": "2023-03-16T19:32:18Z",
       "side": 1,
       "message": "2023",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc541cf9_66d68acb",
+        "filename": "include/perfetto/public/track_event.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-17T16:55:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "690eb657_147b8283",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -341,6 +665,30 @@
       "writtenOn": "2023-03-16T19:32:18Z",
       "side": 1,
       "message": "Wht\u0027s this? mind adding a comment on why it\u0027s \u003e1? I guess this is one id per entry in the group?\nI\u0027m wondering if this could be a static storage rather than being based on heap.\nCan we raelistically assume a group has at most 8 categories and avoid churn?",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 43,
+        "endChar": 20
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c2c3e1_398aeab4",
+        "filename": "include/perfetto/public/track_event.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-17T16:55:32Z",
+      "side": 1,
+      "message": "\u003e Wht\u0027s this? mind adding a comment on why it\u0027s \u003e1?\n\nDone.\n\n\u003e I guess this is one id per entry in the group?\n\nyes\n\n\u003e Can we raelistically assume a group has at most 8 categories and avoid churn?\n\nI\u0027m not particularly worried about heap churn. This is allocated when the category is registered (app startup)",
+      "parentUuid": "d4b581d6_a8cab2d7",
       "range": {
         "startLine": 43,
         "startChar": 12,
@@ -376,6 +724,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81ba96ad_a60f80e2",
+        "filename": "include/perfetto/public/track_event.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-17T16:55:32Z",
+      "side": 1,
+      "message": "Since C doesn\u0027t have classes with methods, when I\u0027m using the first param as \"this\" object, I want to prefix the function with the type of object that it\u0027s accepting.",
+      "parentUuid": "6c98bee7_96ea2444",
+      "range": {
+        "startLine": 48,
+        "startChar": 29,
+        "endLine": 48,
+        "endChar": 55
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4381fca6_4f82eac3",
         "filename": "include/perfetto/public/track_event.h",
         "patchSetId": 29
@@ -387,6 +759,30 @@
       "writtenOn": "2023-03-16T19:32:18Z",
       "side": 1,
       "message": "why the nesting? I mean why we have a struct that just wraps an opaque struct (as opposed to just using the opaque thing in the first place?). Is it for future proofness?",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 8
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3fc92e_de1569b6",
+        "filename": "include/perfetto/public/track_event.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-17T16:55:32Z",
+      "side": 1,
+      "message": "\u003e Is it for future proofness?\n\nThat\u0027s right, just in case we want to add something to PerfettoTeRegisteredTrack without changing the ABI.",
+      "parentUuid": "4381fca6_4f82eac3",
       "range": {
         "startLine": 114,
         "startChar": 2,
@@ -410,6 +806,30 @@
       "writtenOn": "2023-03-16T19:32:18Z",
       "side": 1,
       "message": "what is this used for?",
+      "range": {
+        "startLine": 435,
+        "startChar": 10,
+        "endLine": 435,
+        "endChar": 24
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f928a8b_80936faa",
+        "filename": "include/perfetto/public/track_event.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-17T16:55:32Z",
+      "side": 1,
+      "message": "I put all these arguments into a structure, since they were used by a couple of other functions. I added comments which, hopefully, should make clear what\u0027s going on.",
+      "parentUuid": "584155fb_765d7d40",
       "range": {
         "startLine": 435,
         "startChar": 10,
