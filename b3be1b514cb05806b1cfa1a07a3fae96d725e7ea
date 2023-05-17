@@ -63,6 +63,30 @@
       },
       "revId": "b3be1b514cb05806b1cfa1a07a3fae96d725e7ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d03b29b2_4039919b",
+        "filename": "ui/src/frontend/widgets/tree.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-17T07:25:32Z",
+      "side": 1,
+      "message": "Good point, I think I\u0027ll make it default to true for now, and we can remove the option if it\u0027s never used.",
+      "parentUuid": "00ca5b0c_83c06fbc",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 11
+      },
+      "revId": "b3be1b514cb05806b1cfa1a07a3fae96d725e7ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
