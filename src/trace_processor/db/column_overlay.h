@@ -39,6 +39,14 @@ class ColumnOverlay {
   // with SqlValue. Efficient.
   virtual void Filter(FilterOp, SqlValue, RowMap&) const = 0;
 
+  // Returns the range of the |order| in which elements match the Constraint.
+  // |order| is a pointer to the data of the index vector of sorted data.
+  // Returns std::nullopt if there are no matches, SqlValue is NULL or FilterOp
+  // is kIsNull or kIsNotNull.
+  virtual std::optional<Range> FilterSortedOrder(FilterOp,
+                                                 SqlValue,
+                                                 uint32_t* order) const = 0;
+
   // Sorts (ascending) provided vector of indices based on storage.
   virtual void StableSort(uint32_t* rows, uint32_t rows_size) const = 0;
 };

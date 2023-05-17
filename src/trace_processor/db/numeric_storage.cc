@@ -251,56 +251,46 @@ uint32_t NumericStorage::LowerBoundIndex(NumericValue val,
       val);
 }
 
-void NumericStorage::CompareSortedIndexes(FilterOp op,
-                                          SqlValue sql_val,
-                                          uint32_t* order,
-                                          RowMap& rm) const {
+std::optional<Range> NumericStorage::CompareSortedIndexes(
+    FilterOp op,
+    SqlValue sql_val,
+    uint32_t* order) const {
   std::optional<NumericValue> val = GetNumericTypeVariant(type_, sql_val);
   if (!val.has_value() || op == FilterOp::kIsNotNull ||
       op == FilterOp::kIsNull || op == FilterOp::kGlob) {
-    rm.Clear();
-    return;
+    return std::nullopt;
   }
 
   switch (op) {
     case FilterOp::kEq: {
       uint32_t beg = LowerBoundIndex(*val, order);
       uint32_t end = UpperBoundIndex(*val, order);
-      std::vector<uint32_t> index(order + beg, order + end);
-      rm.Intersect(RowMap(std::move(index)));
-      return;
+      return Range(beg, end);
     }
     case FilterOp::kLe: {
       uint32_t end = UpperBoundIndex(*val, order);
-      std::vector<uint32_t> index(order, order + end);
-      rm.Intersect(RowMap(std::move(index)));
-      return;
+      return Range(0, end);
     }
     case FilterOp::kLt: {
       uint32_t end = LowerBoundIndex(*val, order);
-      std::vector<uint32_t> index(order, order + end);
-      rm.Intersect(RowMap(std::move(index)));
-      return;
+      return Range(0, end);
     }
     case FilterOp::kGe: {
       uint32_t beg = LowerBoundIndex(*val, order);
-      std::vector<uint32_t> index(order + beg, order + size_);
-      rm.Intersect(RowMap(std::move(index)));
-      return;
+      return Range(beg, size_);
     }
     case FilterOp::kGt: {
       uint32_t beg = UpperBoundIndex(*val, order);
       std::vector<uint32_t> index(order + beg, order + size_);
-      rm.Intersect(RowMap(std::move(index)));
-      return;
+      return Range(beg, size_);
     }
     case FilterOp::kNe:
     case FilterOp::kIsNull:
     case FilterOp::kIsNotNull:
     case FilterOp::kGlob:
-      rm.Clear();
+      return std::nullopt;
   }
-  return;
+  return std::nullopt;
 }
 
 }  // namespace column

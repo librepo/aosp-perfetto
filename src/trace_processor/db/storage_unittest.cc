@@ -18,6 +18,7 @@
 #include "src/trace_processor/db/numeric_storage.h"
 
 #include "src/trace_processor/db/null_overlay.h"
+#include "src/trace_processor/db/row_order_overlay.h"
 #include "src/trace_processor/db/storage_overlay.h"
 #include "test/gtest_and_gmock.h"
 
@@ -107,14 +108,12 @@ TEST(NumericStorageUnittest, CompareSortedIndexesGreaterEqual) {
   NumericStorage storage(data_vec.data(), 10, ColumnType::kUint32);
   RowMap rm(0, 10);
 
-  storage.CompareSortedIndexes(FilterOp::kGe, SqlValue::Long(60),
-                               sorted_order.data(), rm);
+  std::optional<Range> range = storage.CompareSortedIndexes(
+      FilterOp::kGe, SqlValue::Long(60), sorted_order.data());
 
-  ASSERT_EQ(rm.size(), 4u);
-  ASSERT_EQ(rm.Get(0), 3u);
-  ASSERT_EQ(rm.Get(1), 6u);
-  ASSERT_EQ(rm.Get(2), 5u);
-  ASSERT_EQ(rm.Get(3), 4u);
+  ASSERT_EQ(range->size(), 4u);
+  ASSERT_EQ(range->start, 6u);
+  ASSERT_EQ(range->end, 10u);
 }
 
 TEST(NumericStorageUnittest, CompareSortedIndexesLess) {
@@ -124,11 +123,12 @@ TEST(NumericStorageUnittest, CompareSortedIndexesLess) {
   NumericStorage storage(data_vec.data(), 10, ColumnType::kUint32);
   RowMap rm(0, 10);
 
-  storage.CompareSortedIndexes(FilterOp::kLt, SqlValue::Long(60),
-                               sorted_order.data(), rm);
+  std::optional<Range> range = storage.CompareSortedIndexes(
+      FilterOp::kLt, SqlValue::Long(60), sorted_order.data());
 
-  ASSERT_EQ(rm.size(), 6u);
-  ASSERT_EQ(rm.Get(0), 7u);
+  ASSERT_EQ(range->size(), 6u);
+  ASSERT_EQ(range->start, 0u);
+  ASSERT_EQ(range->end, 6u);
 }
 
 TEST(NumericStorageUnittest, CompareSortedIndexesEqual) {
@@ -138,11 +138,12 @@ TEST(NumericStorageUnittest, CompareSortedIndexesEqual) {
   NumericStorage storage(data_vec.data(), 10, ColumnType::kUint32);
   RowMap rm(0, 10);
 
-  storage.CompareSortedIndexes(FilterOp::kEq, SqlValue::Long(60),
-                               sorted_order.data(), rm);
+  std::optional<Range> range = storage.CompareSortedIndexes(
+      FilterOp::kEq, SqlValue::Long(60), sorted_order.data());
 
-  ASSERT_EQ(rm.size(), 1u);
-  ASSERT_EQ(rm.Get(0), 3u);
+  ASSERT_EQ(range->size(), 1u);
+  ASSERT_EQ(range->start, 6u);
+  ASSERT_EQ(range->end, 7u);
 }
 
 TEST(StorageOverlayUnittests, FilterIsNull) {
@@ -269,6 +270,26 @@ TEST(NullOverlayUnittest, FilterLarge) {
   ASSERT_EQ(rm.Get(0), 900u);
 }
 
+TEST(NullOverlayUnittest, FilterFromSortedIndexes) {
+  std::vector<uint32_t> storage_data{6, 3, 1, 2, 4, 7, 9, 0, 8, 5};
+  NumericStorage storage(storage_data.data(), 10, ColumnType::kUint32);
+  std::unique_ptr<ColumnOverlay> storage_overlay(new StorageOverlay(&storage));
+
+  BitVector sparse_bv{1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1};
+  // Index in BV: 0 - 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 - 9 - 10 - 11 - 12 - 13
+  // Value in BV: 6 - 3 - X - 1 - 2 - X - 4 - 7 - X - 9 - 0  - X  - 8  - 5
+  // Ordered:     X - X - X - X - 0 - 1 - 2 - 3 - 4 - 5 - 6  - 7  - 8  - 9
+  NullOverlay overlay(std::move(storage_overlay), &sparse_bv);
+
+  std::vector<uint32_t> order{2, 5, 8, 11, 10, 3, 4, 1, 6, 13, 0, 7, 12, 9};
+  std::optional<Range> range =
+      overlay.FilterSortedOrder(FilterOp::kGe, SqlValue::Long(5), order.data());
+
+  ASSERT_EQ(range->size(), 5u);
+  ASSERT_EQ(range->start, 9u);
+  ASSERT_EQ(range->end, 14u);
+}
+
 TEST(NullOverlayUnittest, Sort) {
   // Prepare storage
   std::vector<uint32_t> data_vec{0, 1, 2, 0, 1, 2, 0, 1, 2};
@@ -286,6 +307,44 @@ TEST(NullOverlayUnittest, Sort) {
   std::vector<uint32_t> stable_out{1, 3, 5,  7, 9, 11, 13, 15, 17,
                                    0, 6, 12, 2, 8, 14, 4,  10, 16};
   ASSERT_EQ(out, stable_out);
+}
+
+TEST(RowOrderOverlayUnittest, FilterSorted) {
+  std::vector<uint32_t> data_vec{30, 40, 50, 60, 90, 80, 70, 0, 10, 20};
+  std::vector<uint32_t> sorted_order{7, 8, 9, 0, 1, 2, 3, 6, 5, 4};
+
+  NumericStorage storage(data_vec.data(), 10, ColumnType::kUint32);
+  std::unique_ptr<ColumnOverlay> storage_overlay(new StorageOverlay(&storage));
+  RowOrderOverlay overlay(std::move(storage_overlay), &sorted_order, true);
+
+  RowMap rm(0, 10);
+  overlay.Filter(FilterOp::kGe, SqlValue::Long(60), rm);
+
+  ASSERT_EQ(rm.size(), 4u);
+  ASSERT_EQ(rm.Get(0), 6u);
+  ASSERT_EQ(rm.Get(1), 7u);
+  ASSERT_EQ(rm.Get(2), 8u);
+  ASSERT_EQ(rm.Get(3), 9u);
+}
+
+TEST(RowOrderOverlayUnittest, Filter) {
+  std::vector<uint32_t> data_vec{30, 40, 50, 60, 90, 80, 70, 0, 10, 20};
+  std::vector<uint32_t> order{9, 8, 7, 6, 5, 4, 3, 2, 1, 0};
+  // Index:      0,  1,  2, 3,  4,  5,  6,  7,  8,  9
+  // Data order: 20, 10, 0, 70, 80, 90, 60, 50, 40, 30
+
+  NumericStorage storage(data_vec.data(), 10, ColumnType::kUint32);
+  std::unique_ptr<ColumnOverlay> storage_overlay(new StorageOverlay(&storage));
+  RowOrderOverlay overlay(std::move(storage_overlay), &order);
+
+  RowMap rm(0, 10);
+  overlay.Filter(FilterOp::kGe, SqlValue::Long(60), rm);
+
+  ASSERT_EQ(rm.size(), 4u);
+  ASSERT_EQ(rm.Get(0), 3u);
+  ASSERT_EQ(rm.Get(1), 4u);
+  ASSERT_EQ(rm.Get(2), 5u);
+  ASSERT_EQ(rm.Get(3), 6u);
 }
 
 }  // namespace
