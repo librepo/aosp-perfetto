@@ -27,6 +27,8 @@ namespace column {
 // Most base column interpreting layer - responsible for implementing operations
 // that require looking at the data, such as comparison or sorting.
 class Storage {
+  using Range = RowMap::Range;
+
  public:
   virtual ~Storage();
 
@@ -55,12 +57,12 @@ class Storage {
   // where possible.
   virtual void CompareSorted(FilterOp op, SqlValue value, RowMap&) const = 0;
 
-  // Compares sorted (asc) with `order` vector series with comparator value.
-  // Should be used where possible.
-  virtual void CompareSortedIndexes(FilterOp op,
-                                    SqlValue value,
-                                    uint32_t* order,
-                                    RowMap&) const = 0;
+  // Compares values from storage to `Constraint` with additional knowledge from
+  // |order| about the sorted state (asc) of storage. Returns |Range| of
+  // beginning and end of the |order| vector of values matching the
+  // `Constraint`.
+  virtual std::optional<RowMap::Range>
+  CompareSortedIndexes(FilterOp op, SqlValue value, uint32_t* order) const = 0;
 
   // Number of elements in stored data.
   virtual uint32_t size() const = 0;

@@ -35,6 +35,8 @@ class NullOverlay : public ColumnOverlay {
       : inner_(std::move(inner)), null_bv_(null_bv) {}
 
   void Filter(FilterOp, SqlValue, RowMap&) const override;
+  std::optional<RowMap::Range>
+  FilterFromSortedIndexes(FilterOp, SqlValue, uint32_t* order) const override;
   void StableSort(uint32_t* rows, uint32_t rows_size) const override;
 
  private:
