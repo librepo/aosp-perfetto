@@ -63,6 +63,30 @@
       },
       "revId": "1a4df1f566312ab0a77cc5b520a0c3ece8e858cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ef6e696_c9003660",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-18T14:53:37Z",
+      "side": 1,
+      "message": "For documentation purposes:\n\nInitially moving the port resetting to ProducerIPCClientImpl::OnDisconnect() has some inconsistent behavior that I haven\u0027t resolved yet.\n\nOnDisconnect() is called multiple times; however, including port resetting at this stage results in data sources/producers being missed when tracing is resumed - e.g. we end up with a trace that only shows the GPU process, when it should at least have the Browser/Renderer processes as well.\n\nI have seen this happen when PosixSystemProducer::state_ is not necessarily \u003d Disconnected; this happens usually with a race condition.\n\nIt might be that we disconnect, connect, and disconnect - i.e. we reset the ports over and over and end up in a race condition where the ports aren\u0027t properly reset before we stop the data sources and reconnect.",
+      "parentUuid": "ea55b83e_74cbbaa7",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 38
+      },
+      "revId": "1a4df1f566312ab0a77cc5b520a0c3ece8e858cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
