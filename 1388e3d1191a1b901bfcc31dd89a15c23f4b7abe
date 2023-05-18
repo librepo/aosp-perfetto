@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc5c640_369214c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141840
+      },
+      "writtenOn": "2023-05-18T16:56:44Z",
+      "side": 1,
+      "message": "could you submit for me? I don\u0027t have submit permissions",
+      "revId": "1388e3d1191a1b901bfcc31dd89a15c23f4b7abe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
