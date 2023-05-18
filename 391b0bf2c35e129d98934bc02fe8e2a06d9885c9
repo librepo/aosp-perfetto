@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa2f1d82_64046db7",
+        "filename": "ui/src/base/bigint_math.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-18T13:32:29Z",
+      "side": 1,
+      "message": "Still correct?",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 51
+      },
+      "revId": "391b0bf2c35e129d98934bc02fe8e2a06d9885c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05c3358a_fb68deeb",
+        "filename": "ui/src/base/binary_search.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-18T13:32:29Z",
+      "side": 1,
+      "message": "Do we need this and `CmpPred` or could we use `CmpPred` everywhere?",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "391b0bf2c35e129d98934bc02fe8e2a06d9885c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "172424f8_fa215c3f",
+        "filename": "ui/src/base/binary_search.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-18T13:32:29Z",
+      "side": 1,
+      "message": "nit: could this be done in search() rather than here? That way you avoid recreating pred for every recursive call.",
+      "revId": "391b0bf2c35e129d98934bc02fe8e2a06d9885c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94275d1e_57851448",
+        "filename": "ui/src/base/binary_search.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-18T13:32:29Z",
+      "side": 1,
+      "message": "nit: you could flip the if and the else then it\u0027s one less boolean for people to flip in their heads",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 7
+      },
+      "revId": "391b0bf2c35e129d98934bc02fe8e2a06d9885c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f4ad3d4_7f4ef8ee",
+        "filename": "ui/src/base/binary_search.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-18T13:32:29Z",
+      "side": 1,
+      "message": "nit: dito here",
+      "revId": "391b0bf2c35e129d98934bc02fe8e2a06d9885c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2adfc9e3_2a6a34c3",
+        "filename": "ui/src/base/binary_search.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-18T13:32:29Z",
+      "side": 1,
+      "message": "It feels like `BoolPred\u003cT\u003e` might be quite error prone here.\n- If I understand correctly its not enough for `haystack` to be sorted `haystack.map(needle)` must also be reverse sorted.\n- To me `search(haystack: ArrayLike\u003cT\u003e, needle: BoolPred\u003cT\u003e)` implies that I needle should be true for `T` iff `T` is the element your searching for.\n\nOf course it\u0027s kind of the same with `cmp` - if you define it wrong the function won\u0027t work - but it\u0027s harder to mess up when the signature is `(l: number, r: number) \u003d\u003e number`. Is it possible to use `CmpPred` here also?",
+      "range": {
+        "startLine": 91,
+        "startChar": 37,
+        "endLine": 91,
+        "endChar": 49
+      },
+      "revId": "391b0bf2c35e129d98934bc02fe8e2a06d9885c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da51d794_a35135e7",
+        "filename": "ui/src/tracks/process_summary/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-18T13:32:29Z",
+      "side": 1,
+      "message": "nit: \u003e\u003d ?",
+      "range": {
+        "startLine": 94,
+        "startChar": 19,
+        "endLine": 94,
+        "endChar": 23
+      },
+      "revId": "391b0bf2c35e129d98934bc02fe8e2a06d9885c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

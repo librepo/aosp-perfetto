@@ -22,6 +22,30 @@
       },
       "revId": "db6f9e65baadfe9682fd198a1a2afbf09ac68c7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e5ab8a_c3527d0d",
+        "filename": "ui/src/frontend/scroll_helper.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-18T13:32:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "99af72fc_29e146d8",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 1
+      },
+      "revId": "db6f9e65baadfe9682fd198a1a2afbf09ac68c7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
