@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed85e5e1_a4e7d4f5",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-18T18:03:23Z",
+      "side": 1,
+      "message": "Changes in this file were just so that the python presubmit would pass; not intended for submission.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "f0df4a0621f2b59205020d56259b6cdee4137e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
