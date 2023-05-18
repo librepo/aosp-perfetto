@@ -16,6 +16,24 @@
       "message": "lgtm, I think the Perfetto CI failures must be flakes.",
       "revId": "bf63694787e1f598cad3f595ad0fbe32ff259c91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67670e87_22c9d895",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-18T18:22:29Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "parentUuid": "2ac6675a_64d02d9d",
+      "revId": "bf63694787e1f598cad3f595ad0fbe32ff259c91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
