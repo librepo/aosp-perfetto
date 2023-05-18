@@ -811,6 +811,25 @@ export const StateActions = {
     };
   },
 
+  selectJankyEventLatencySlice(state: StateDraft, args: {
+    id: number,
+    sqlTableName: string,
+    startS: number,
+    durationS: number,
+    trackId: string,
+    causeTrackId: string,
+  }): void {
+    state.currentSelection = {
+      kind: 'JANK_EVENT_LATENCY',
+      id: args.id,
+      sqlTableName: args.sqlTableName,
+      startS: args.startS,
+      durationS: args.durationS,
+      trackId: args.trackId,
+      causeTrackId: args.causeTrackId,
+    };
+  },
+
   clearPendingScrollId(state: StateDraft, _: {}): void {
     state.pendingScrollId = undefined;
   },
