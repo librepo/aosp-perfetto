@@ -47,9 +47,7 @@ export class EventLatencyTrack extends NamedSliceTrack<EventLatencyTrackTypes> {
     const sql = `CREATE VIEW ${tableName} AS ` + generateSqlWithInternalLayout({
                   columns: ['id', 'ts', 'dur', 'track_id', 'name'],
                   layoutParams: {ts: 'ts', dur: 'dur'},
-                  sourceTable: 'slice',
-                  whereClause: 'slice.id IN ' +
-                      '(SELECT slice_id FROM event_latency_scroll_jank_cause)',
+                  sourceTable: 'chrome_janky_event_latencies',
                 });
     await this.engine.query(sql);
     this.createdModels = true;
@@ -64,10 +62,6 @@ export async function addLatenciesTrack(engine: Engine):
   const result: DecideTracksResult = {
     tracksToAdd: [],
   };
-
-  await engine.query(`
-      SELECT RUN_METRIC('chrome/event_latency_scroll_jank_cause.sql');
-    `);
 
   result.tracksToAdd.push({
     id: uuidv4(),

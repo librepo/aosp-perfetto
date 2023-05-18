@@ -25,23 +25,13 @@ import {globals} from '../../frontend/globals';
 import {asTPTimestamp} from '../../frontend/sql_types';
 import {Duration} from '../../frontend/widgets/duration';
 import {Timestamp} from '../../frontend/widgets/timestamp';
-import {dictToTree} from '../../frontend/widgets/tree';
+import {dictToTree, SqlValueToString} from '../../frontend/widgets/tree';
 
 import {ARG_PREFIX} from './add_debug_track_menu';
 
 interface DebugSliceDetailsTabConfig {
   sqlTableName: string;
   id: number;
-}
-
-function SqlValueToString(val: ColumnType) {
-  if (val instanceof Uint8Array) {
-    return `<blob length=${val.length}>`;
-  }
-  if (val === null) {
-    return 'NULL';
-  }
-  return val.toString();
 }
 
 export class DebugSliceDetailsTab extends

@@ -18,10 +18,9 @@ import {
   PivotTree,
   TableColumn,
 } from '../frontend/pivot_table_types';
-import {TopLevelScrollSelection} from '../tracks/scroll_jank/scroll_track';
-
 import {Direction} from './event_set';
 import {TPDuration, TPTime} from './time';
+import {ScrollJankSelection} from '../tracks/scroll_jank';
 
 /**
  * A plain js object, holding objects of type |Class| keyed by string id.
@@ -382,7 +381,7 @@ export type Selection =
     (NoteSelection|SliceSelection|CounterSelection|HeapProfileSelection|
      CpuProfileSampleSelection|ChromeSliceSelection|ThreadStateSelection|
      AreaSelection|PerfSamplesSelection|LogSelection|DebugSliceSelection|
-     TopLevelScrollSelection)&{trackId?: string};
+     ScrollJankSelection)&{trackId?: string};
 export type SelectionKind = Selection['kind'];  // 'THREAD_STATE' | 'SLICE' ...
 
 export interface Pagination {
