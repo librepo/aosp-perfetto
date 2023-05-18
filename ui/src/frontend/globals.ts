@@ -661,7 +661,7 @@ class Globals {
     return new TPTimeSpan(start, end);
   }
 
-  // Get the state version of the visible time bounds
+  // Get the state version of the visible time bounds.
   stateVisibleTime(): Span<TPTime> {
     const {start, end} = this.state.frontendLocalState.visibleState;
     return new TPTimeSpan(start, end);
