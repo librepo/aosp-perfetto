@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ac6675a_64d02d9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-18T11:33:59Z",
+      "side": 1,
+      "message": "lgtm, I think the Perfetto CI failures must be flakes.",
+      "revId": "bf63694787e1f598cad3f595ad0fbe32ff259c91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
