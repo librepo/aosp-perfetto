@@ -28,6 +28,7 @@ interface GenerateSqlArgs {
   sourceTable: string;
   whereClause?: string;
   orderByClause?: string;
+  terminateStatement?: boolean; // default is true
 }
 
 // Function to generate a SELECT statement utilizing the internal_layout
@@ -45,6 +46,8 @@ export function generateSqlWithInternalLayout(sqlArgs: GenerateSqlArgs):
   if (sqlArgs.orderByClause !== undefined) {
     sql += ' ORDER BY ' + sqlArgs.orderByClause;
   }
-  sql += ';';
+  if (sqlArgs.terminateStatement || sqlArgs.terminateStatement === undefined) {
+    sql += ';';
+  }
   return sql;
 }

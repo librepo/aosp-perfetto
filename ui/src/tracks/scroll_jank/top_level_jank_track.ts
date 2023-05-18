@@ -1,0 +1,123 @@
+// Copyright (C) 2023 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import {NamedSliceTrack, NamedSliceTrackTypes} from '../../frontend/named_slice_track';
+import {NewTrackArgs, Track} from '../../frontend/track';
+import {generateSqlWithInternalLayout} from '../../common/internal_layout_utils';
+import {PrimaryTrackSortKey, SCROLLING_TRACK_GROUP, Selection} from '../../common/state';
+import {OnSliceClickArgs} from '../../frontend/base_slice_track';
+import {globals} from '../../frontend/globals';
+import {Actions} from '../../common/actions';
+import {Engine} from '../../common/engine';
+import {DecideTracksResult} from '../chrome_scroll_jank';
+import {v4 as uuidv4} from 'uuid';
+
+export const TOP_LEVEL_SCROLL_JANK_KIND = 'TOP_LEVEL_SCROLL_JANK';
+
+interface TopLevelJankTrackTypes extends NamedSliceTrackTypes {}
+
+export class TopLevelJankTrack extends NamedSliceTrack<TopLevelJankTrackTypes> {
+  static readonly kind = 'org.chromium.ScrollJank.top_level_jank';
+  createdModels = false;
+
+  static create(args: NewTrackArgs): Track {
+    return new TopLevelJankTrack(args);
+  }
+
+  constructor(args: NewTrackArgs) {
+    super(args);
+  }
+
+  async initSqlTable(tableName: string) {
+    if (this.createdModels) {
+      return;
+    }
+    const sql = `CREATE VIEW ${tableName} AS
+    WITH janks_with_depth AS (` +
+        generateSqlWithInternalLayout({
+                  columns: ['ts', 'dur', 'cause_of_jank AS name'],
+                  layoutParams: {ts: 'ts', dur: 'dur'},
+                  sourceTable: 'chrome_janky_event_latencies',
+          terminateStatement: false,
+                }) + `), ` +
+    `unioned_data AS (
+      SELECT
+        "Scrolling" AS name,
+        ts,
+        dur,
+        0 AS depth
+      FROM chrome_scrolling_intervals
+      UNION ALL
+      SELECT
+        "Janky Scrolling Time" AS name,
+        ts,
+        dur,
+        1 AS depth
+      FROM chrome_scroll_jank_intervals
+      UNION ALL
+      SELECT
+        name,
+        ts,
+        dur,
+        depth + 2 AS depth
+      FROM janks_with_depth
+     )
+     SELECT 
+       ROW_NUMBER() OVER(ORDER BY ts) AS id,
+       * 
+     FROM unioned_data
+    `;
+    await this.engine.query(sql);
+    this.createdModels = true;
+  }
+
+  isSelectionHandled(selection: Selection) {
+    if (selection.kind !== 'SCROLL_JANK' ||
+        selection.trackType !== TOP_LEVEL_SCROLL_JANK_KIND) {
+      return false;
+    }
+    return selection.trackId === this.trackId;
+  }
+
+  onSliceClick(args: OnSliceClickArgs<TopLevelJankTrackTypes['slice']>) {
+    globals.dispatch(Actions.selectScrollJankSlice({
+      id: args.slice.id,
+      sqlTableName: this.tableName,
+      start: args.slice.start,
+      duration: args.slice.duration,
+      trackId: this.trackId,
+      trackType: TOP_LEVEL_SCROLL_JANK_KIND,
+    }));
+  }
+}
+
+export async function addTopLevelJankTrack(engine: Engine):
+    Promise<DecideTracksResult> {
+  const result: DecideTracksResult = {
+    tracksToAdd: [],
+  };
+
+  result.tracksToAdd.push({
+    id: uuidv4(),
+    engineId: engine.id,
+    kind: TopLevelJankTrack.kind,
+    trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
+    name: 'Scroll Jank Summary',
+    config: {},
+    trackGroup: SCROLLING_TRACK_GROUP,
+  });
+
+  return result;
+}
+
