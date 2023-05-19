@@ -131,6 +131,24 @@
       "message": "Looking at the overlays I also realised we will need translation methods in both directions for sorting (which will pass uint32* + size). We should name the above methods `TranslateFilterStateUp` and `TranslateFilterStateDown` and two new methods `TranslateSortStateUp` and `TranslateSortStateDown`.",
       "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1161641c_269d2533",
+        "filename": "src/trace_processor/db/overlays/column_overlay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-19T20:04:21Z",
+      "side": 1,
+      "message": "Or maybe we should lean into the parallel with functions and name them `Translate*` and `Translate*Inverse`?",
+      "parentUuid": "e8a0080c_c07bbec6",
+      "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
