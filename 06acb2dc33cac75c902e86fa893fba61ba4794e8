@@ -16,6 +16,52 @@
       "message": "Thanks! Initial batch of comments is here.",
       "revId": "06acb2dc33cac75c902e86fa893fba61ba4794e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc5dbff2_81dcdc41",
+        "filename": "ui/src/tracks/scroll_jank/basic_details_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-19T10:55:23Z",
+      "side": 1,
+      "message": "Small request: could we move this directory into tracks/chrome/scroll_jank to make it clear that we are talking about Chrome-related scroll jank here?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "06acb2dc33cac75c902e86fa893fba61ba4794e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e23bfe_8b4b50f3",
+        "filename": "ui/src/tracks/scroll_jank/basic_details_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-19T10:55:23Z",
+      "side": 1,
+      "message": "Also, I think that we can put this somewhere outside scroll_jank, as it\u0027s fairly generic.",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "06acb2dc33cac75c902e86fa893fba61ba4794e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
