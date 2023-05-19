@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20ed1135_0222c1f6",
+        "filename": "src/trace_processor/db/overlays/column_overlay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-19T16:18:53Z",
+      "side": 1,
+      "message": "Do we need all three algorithms here? Surely just linear vs binary distinction is sufficient?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22a9deb_4acd5938",
+        "filename": "src/trace_processor/db/overlays/column_overlay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-19T16:18:53Z",
+      "side": 1,
+      "message": "This is not quite true anymore.",
+      "range": {
+        "startLine": 38,
+        "startChar": 54,
+        "endLine": 40,
+        "endChar": 38
+      },
+      "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9290bcfb_12f5357d",
+        "filename": "src/trace_processor/db/overlays/column_overlay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-19T16:18:53Z",
+      "side": 1,
+      "message": "Here and below: this comment is not clear to me. Ideally we make clear the direction of translation. Maybe it would help if these functions were called TranslateDown and TranslateUp (with a comment indicating that Up \u003d Table and Down \u003d Storage).",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 62
+      },
+      "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58bf50e7_8101988a",
+        "filename": "src/trace_processor/db/overlays/column_overlay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-19T16:18:53Z",
+      "side": 1,
+      "message": "nit: length.",
+      "range": {
+        "startLine": 46,
+        "startChar": 72,
+        "endLine": 46,
+        "endChar": 78
+      },
+      "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e2eae19_4e5807fc",
+        "filename": "src/trace_processor/db/overlays/column_overlay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-19T16:18:53Z",
+      "side": 1,
+      "message": "const RowMap\u0026 I think is better here and below.",
+      "range": {
+        "startLine": 48,
+        "startChar": 29,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
