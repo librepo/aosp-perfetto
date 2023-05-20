@@ -32,7 +32,7 @@ SQL = r'[\s\S]*?'
 Pattern = {
     'create_table_view': (
         # Match create table/view and catch type
-        r'CREATE (?:VIRTUAL )?(TABLE|VIEW)?(?:IF NOT EXISTS)?\s*'
+        r'CREATE (?:VIRTUAL )?(TABLE|VIEW)(?:IF NOT EXISTS)?\s*'
         # Catch the name
         fr'({LOWER_NAME})\s*(?:AS|USING)?.*'),
     'create_function': (

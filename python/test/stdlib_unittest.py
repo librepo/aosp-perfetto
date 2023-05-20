@@ -18,9 +18,9 @@ import sys
 
 ROOT_DIR = os.path.dirname(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.append(os.path.join(ROOT_DIR))
+sys.path.append(ROOT_DIR)
 
-from generators.stdlib_docs.stdlib import FunctionDocs, ViewFunctionDocs, TableViewDocs
+from python.generators.stdlib_docs.stdlib import FunctionDocs, ViewFunctionDocs, TableViewDocs, parse_file_to_dict
 
 DESC = """--
 -- First line.
@@ -61,6 +61,14 @@ class TestStdlib(unittest.TestCase):
 
     validation_errors = docs.check_comment()
     self.assertFalse(validation_errors)
+
+  def test_create_index(self):
+    _, errors = parse_file_to_dict(
+        '', '''
+      -- Create index
+      CREATE INDEX foo on bar(id);
+    ''')
+    self.assertFalse(errors)
 
   def test_valid_function(self):
     valid_function = f"{DESC}\n{ARGS_STR}\n{RET_STR}".split('\n')
