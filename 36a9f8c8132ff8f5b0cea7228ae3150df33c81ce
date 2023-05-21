@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8765c9c7_8bcb8304",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-21T23:24:45Z",
+      "side": 1,
+      "message": "Let\u0027s land this: I\u0027ll address my comments in a follow up: my thinking has refined some more and it\u0027s easier to explain with changes than comments.",
+      "revId": "36a9f8c8132ff8f5b0cea7228ae3150df33c81ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

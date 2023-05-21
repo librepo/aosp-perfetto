@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5efc84a7_4e964f66",
+        "filename": "src/trace_processor/db/overlays/column_overlay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-21T23:24:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "20ed1135_0222c1f6",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e22a9deb_4acd5938",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-19T16:18:53Z",
       "side": 1,
       "message": "This is not quite true anymore.",
+      "range": {
+        "startLine": 38,
+        "startChar": 54,
+        "endLine": 40,
+        "endChar": 38
+      },
+      "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "210419e5_83be22de",
+        "filename": "src/trace_processor/db/overlays/column_overlay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-21T23:24:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e22a9deb_4acd5938",
       "range": {
         "startLine": 38,
         "startChar": 54,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6866b22f_269fbf9e",
+        "filename": "src/trace_processor/db/overlays/column_overlay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-21T23:24:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9290bcfb_12f5357d",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 62
+      },
+      "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58bf50e7_8101988a",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24cd1926_65bc7bea",
+        "filename": "src/trace_processor/db/overlays/column_overlay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-21T23:24:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "58bf50e7_8101988a",
+      "range": {
+        "startLine": 46,
+        "startChar": 72,
+        "endLine": 46,
+        "endChar": 78
+      },
+      "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e2eae19_4e5807fc",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-05-19T16:18:53Z",
       "side": 1,
       "message": "const RowMap\u0026 I think is better here and below.",
+      "range": {
+        "startLine": 48,
+        "startChar": 29,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c715d0ba_829dbf53",
+        "filename": "src/trace_processor/db/overlays/column_overlay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-21T23:24:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1e2eae19_4e5807fc",
       "range": {
         "startLine": 48,
         "startChar": 29,
@@ -147,6 +267,24 @@
       "side": 1,
       "message": "Or maybe we should lean into the parallel with functions and name them `Translate*` and `Translate*Inverse`?",
       "parentUuid": "e8a0080c_c07bbec6",
+      "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f27f249_a97b829e",
+        "filename": "src/trace_processor/db/overlays/column_overlay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-21T23:24:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1161641c_269d2533",
       "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
