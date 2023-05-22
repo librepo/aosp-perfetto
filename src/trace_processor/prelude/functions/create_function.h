@@ -31,11 +31,22 @@ namespace trace_processor {
 // See https://perfetto.dev/docs/analysis/metrics#metric-helper-functions for
 // usage of this function.
 struct CreateFunction : public SqlFunction {
-  struct PerFunctionState {
-    ScopedStmt stmt;
-    // void* to avoid leaking state.
-    void* created_functon_context;
-  };
+  using Context = SqliteEngine;
+
+  static constexpr bool kVoidReturn = true;
+
+  static base::Status Run(Context* ctx,
+                          size_t argc,
+                          sqlite3_value** argv,
+                          SqlValue& out,
+                          Destructors&);
+};
+
+// Implementation of MEMOIZE SQL function.
+// SELECT MEMOIZE('my_func') enables memoization for the results of the calls to
+// `my_func`. `my_func` must be a Perfetto SQL function created through
+// CREATE_FUNCTION that takes a single integer argument and returns a int.
+struct Memoize : public SqlFunction {
   using Context = SqliteEngine;
 
   static constexpr bool kVoidReturn = true;

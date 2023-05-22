@@ -43,6 +43,12 @@ import {AnyAttrsVnode, PanelContainer} from './panel_container';
 import {PivotTable} from './pivot_table';
 import {SliceDetailsPanel} from './slice_details_panel';
 import {ThreadStateTab} from './thread_state_tab';
+import { addTab } from './bottom_tab';
+import { ChromeTasksTreeTab } from './chrome_tasks_tree';
+import { PopupMenuButton } from './popup_menu';
+import { MenuItem, PopupMenu2 } from './widgets/menu';
+import { Button } from './widgets/button';
+import { PopupPosition } from './widgets/popup';
 
 const UP_ICON = 'keyboard_arrow_up';
 const DOWN_ICON = 'keyboard_arrow_down';
@@ -127,6 +133,20 @@ class DragHandle implements m.ClassComponent<DragHandleAttrs> {
 
   onDragEnd() {}
 
+  renderNewTabButton(): m.Child {
+    return m(PopupMenu2, {
+      trigger: m(Button, {icon: 'add'}),
+      popupPosition: PopupPosition.Top,
+    },
+    m(MenuItem, {label: 'Chrome'},
+      m(MenuItem, {label: 'Chrome Tasks Tree', onclick: () => addTab({
+        kind: ChromeTasksTreeTab.kind,
+        config: {},
+      })}),
+    ),
+    );
+  }
+
   view({attrs}: m.CVnode<DragHandleAttrs>) {
     const icon = this.isClosed ? UP_ICON : DOWN_ICON;
     const title = this.isClosed ? 'Show panel' : 'Hide panel';
@@ -145,7 +165,7 @@ class DragHandle implements m.ClassComponent<DragHandleAttrs> {
     };
     return m(
         '.handle',
-        m('.tabs', attrs.tabs.map(renderTab)),
+        m('.tabs', this.renderNewTabButton(), attrs.tabs.map(renderTab)),
         m('.buttons',
           m('i.material-icons',
             {

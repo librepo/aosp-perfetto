@@ -48,6 +48,8 @@ export type PopupMenuItem = RegularPopupMenuItem|GroupPopupMenuItem;
 export interface PopupMenuButtonAttrs {
   // Icon for button opening a menu
   icon: string;
+  position?: PopupPosition;
+
   // List of popup menu items
   items: PopupMenuItem[];
 }

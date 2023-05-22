@@ -175,6 +175,63 @@ const char* SqliteTypeToFriendlyString(SqlValue::Type type) {
   PERFETTO_FATAL("For GCC");
 }
 
+base::Status CheckArgCount(const char* function_name,
+                           size_t argc,
+                           size_t expected_argc) {
+  if (argc == expected_argc) {
+    return base::OkStatus();
+  }
+  return base::ErrStatus("%s: expected %zu arguments, got %zu", function_name,
+                         expected_argc, argc);
+}
+
+base::StatusOr<int64_t> ExtractIntArg(const char* function_name,
+                                      const char* arg_name,
+                                      sqlite3_value* value) {
+  base::Status status = TypeCheckSqliteValue(value, SqlValue::Type::kLong);
+  if (!status.ok()) {
+    return base::ErrStatus("%s(%s): %s", function_name, arg_name,
+                           status.message().c_str());
+  }
+  return sqlite3_value_int64(value);
+}
+
+base::StatusOr<double> ExtractDoubleArg(const char* function_name,
+                                        const char* arg_name,
+                                        sqlite3_value* value) {
+  base::Status status = TypeCheckSqliteValue(value, SqlValue::Type::kDouble);
+  if (!status.ok()) {
+    return base::ErrStatus("%s(%s): %s", function_name, arg_name,
+                           status.message().c_str());
+  }
+  return sqlite3_value_double(value);
+}
+
+base::StatusOr<std::string> ExtractStringArg(const char* function_name,
+                                             const char* arg_name,
+                                             sqlite3_value* value) {
+  base::Status status = TypeCheckSqliteValue(value, SqlValue::Type::kString);
+  if (!status.ok()) {
+    return base::ErrStatus("%s(%s): %s", function_name, arg_name,
+                           status.message().c_str());
+  }
+  return std::string(reinterpret_cast<const char*>(sqlite3_value_text(value)));
+}
+
+base::StatusOr<std::vector<uint8_t>> ExtractBytesArg(const char* function_name,
+                                                     const char* arg_name,
+                                                     sqlite3_value* value) {
+  base::Status status = TypeCheckSqliteValue(value, SqlValue::Type::kBytes);
+  if (!status.ok()) {
+    return base::ErrStatus("%s(%s): %s", function_name, arg_name,
+                           status.message().c_str());
+  }
+  const uint8_t* data =
+      reinterpret_cast<const uint8_t*>(sqlite3_value_blob(value));
+  size_t size = static_cast<size_t>(sqlite3_value_bytes(value));
+  return std::vector<uint8_t>(data, data + size);
+}
+
 base::Status TypeCheckSqliteValue(sqlite3_value* value,
                                   SqlValue::Type expected_type) {
   return TypeCheckSqliteValue(value, expected_type,

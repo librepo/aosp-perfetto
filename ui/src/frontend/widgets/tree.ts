@@ -150,7 +150,7 @@ export function dictToTree(dict: {[key: string]: m.Child}): m.Children {
   return m(Tree, children);
 }
 
-interface LazyTreeNodeAttrs {
+export interface LazyTreeNodeAttrs {
   // Same as TreeNode (see above).
   left?: m.Children;
   // Same as TreeNode (see above).
