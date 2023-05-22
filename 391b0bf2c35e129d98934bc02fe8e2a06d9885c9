@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aca2e70_cd4f80a5",
+        "filename": "ui/src/base/bigint_math.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-22T14:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa2f1d82_64046db7",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 51
+      },
+      "revId": "391b0bf2c35e129d98934bc02fe8e2a06d9885c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05c3358a_fb68deeb",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-05-18T13:32:29Z",
       "side": 1,
       "message": "Do we need this and `CmpPred` or could we use `CmpPred` everywhere?",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "391b0bf2c35e129d98934bc02fe8e2a06d9885c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c09ed624_1ab29fe0",
+        "filename": "ui/src/base/binary_search.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-22T14:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05c3358a_fb68deeb",
       "range": {
         "startLine": 20,
         "startChar": 9,
@@ -81,6 +129,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0001b3f_85f16e93",
+        "filename": "ui/src/base/binary_search.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-22T14:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "172424f8_fa215c3f",
+      "revId": "391b0bf2c35e129d98934bc02fe8e2a06d9885c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94275d1e_57851448",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-05-18T13:32:29Z",
       "side": 1,
       "message": "nit: you could flip the if and the else then it\u0027s one less boolean for people to flip in their heads",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 7
+      },
+      "revId": "391b0bf2c35e129d98934bc02fe8e2a06d9885c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb792228_0e893068",
+        "filename": "ui/src/base/binary_search.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-22T14:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94275d1e_57851448",
       "range": {
         "startLine": 51,
         "startChar": 6,
@@ -121,6 +211,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a2bccb5_c4e3251c",
+        "filename": "ui/src/base/binary_search.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-22T14:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f4ad3d4_7f4ef8ee",
+      "revId": "391b0bf2c35e129d98934bc02fe8e2a06d9885c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2adfc9e3_2a6a34c3",
@@ -144,6 +252,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8664ce0a_e15cc99f",
+        "filename": "ui/src/base/binary_search.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-22T14:28:16Z",
+      "side": 1,
+      "message": "Yeah that does make a lot of sense. I\u0027ve realised I don\u0027t need the predicates at all, so I\u0027ve reverted a lot of these changes - just leaving the types open to accept bigints and numbers.",
+      "parentUuid": "2adfc9e3_2a6a34c3",
+      "range": {
+        "startLine": 91,
+        "startChar": 37,
+        "endLine": 91,
+        "endChar": 49
+      },
+      "revId": "391b0bf2c35e129d98934bc02fe8e2a06d9885c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da51d794_a35135e7",
@@ -157,6 +289,30 @@
       "writtenOn": "2023-05-18T13:32:29Z",
       "side": 1,
       "message": "nit: \u003e\u003d ?",
+      "range": {
+        "startLine": 94,
+        "startChar": 19,
+        "endLine": 94,
+        "endChar": 23
+      },
+      "revId": "391b0bf2c35e129d98934bc02fe8e2a06d9885c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c627dc86_361c0a91",
+        "filename": "ui/src/tracks/process_summary/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-22T14:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da51d794_a35135e7",
       "range": {
         "startLine": 94,
         "startChar": 19,
