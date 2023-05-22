@@ -16,12 +16,6 @@ import unittest
 import os
 import sys
 
-ROOT_DIR = os.path.dirname(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.append(os.path.join(ROOT_DIR))
-
-from generators.stdlib_docs.stdlib import FunctionDocs, ViewFunctionDocs, TableViewDocs
-
 DESC = """--
 -- First line.
 -- Second line."""
@@ -51,7 +45,6 @@ SQL_STR = "SELECT * FROM slice"
 class TestStdlib(unittest.TestCase):
 
   # Valid schemas
-
   def test_valid_table(self):
     valid_table_comment = f"{DESC}\n{COLS_STR}".split('\n')
 
@@ -107,7 +100,6 @@ class TestStdlib(unittest.TestCase):
     self.assertTrue(create_errors)
 
   # Missing part of schemas
-
   def test_missing_desc_in_table_name(self):
     comment = f"{COLS_STR}".split('\n')
 
