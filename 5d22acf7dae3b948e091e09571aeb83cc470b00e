@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a786c8f5_3b8b6f77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-22T11:51:43Z",
+      "side": 1,
+      "message": "Nice, thanks!",
+      "revId": "5d22acf7dae3b948e091e09571aeb83cc470b00e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65de2af_9ab7da0a",
+        "filename": "src/trace_processor/prelude/functions/math.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-22T11:51:43Z",
+      "side": 1,
+      "message": "Let\u0027s use SqlFunction and the typecheck helpers (for consistency).",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 63
+      },
+      "revId": "5d22acf7dae3b948e091e09571aeb83cc470b00e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0829d0f_8771016e",
+        "filename": "src/trace_processor/prelude/functions/math.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-22T11:51:43Z",
+      "side": 1,
+      "message": "Comment? (let\u0027s list the functions implemented and why we can\u0027t use the SQLite ones).",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "5d22acf7dae3b948e091e09571aeb83cc470b00e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29754e6b_8744e055",
+        "filename": "src/trace_processor/stdlib/chrome/speedometer.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-22T11:51:43Z",
+      "side": 1,
+      "message": "Are these events built-in or do you need to modify the Speedometer code?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "5d22acf7dae3b948e091e09571aeb83cc470b00e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "671a616a_47555758",
+        "filename": "src/trace_processor/stdlib/chrome/speedometer.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-22T11:51:43Z",
+      "side": 1,
+      "message": "Do we want to expose the individual mark events or would it make sense to make it \u0027internal_\u0027?",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 43,
+        "endChar": 35
+      },
+      "revId": "5d22acf7dae3b948e091e09571aeb83cc470b00e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ea7828_585a64dd",
+        "filename": "src/trace_processor/stdlib/chrome/speedometer.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-22T11:51:43Z",
+      "side": 1,
+      "message": "```\nspeedometer_21_suite_name(suite_name) AS (\n  VALUES\n   (\u0027VanillaJS-TodoMVC\u0027),\n   ...\n)\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "5d22acf7dae3b948e091e09571aeb83cc470b00e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5426720f_303d9cb5",
+        "filename": "src/trace_processor/stdlib/chrome/speedometer.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-22T11:51:43Z",
+      "side": 1,
+      "message": "nit: just `chrome_speedometer_measurements`? (given that it\u0027s not quite slice, e.g. it doesn\u0027t have an id).\n\n(same for below: `chrome_speedometer_iterations`?)",
+      "range": {
+        "startLine": 132,
+        "startChar": 12,
+        "endLine": 132,
+        "endChar": 44
+      },
+      "revId": "5d22acf7dae3b948e091e09571aeb83cc470b00e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a30087_7dfada4e",
+        "filename": "src/trace_processor/stdlib/chrome/speedometer.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-22T11:51:43Z",
+      "side": 1,
+      "message": "Let\u0027s add a brief comment here describing what we do here at the high level and why.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 8
+      },
+      "revId": "5d22acf7dae3b948e091e09571aeb83cc470b00e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e663d25_86e5d100",
+        "filename": "src/trace_processor/stdlib/chrome/speedometer.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-22T11:51:43Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment here?",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 39
+      },
+      "revId": "5d22acf7dae3b948e091e09571aeb83cc470b00e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
