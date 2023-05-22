@@ -308,6 +308,11 @@ class TrackEventDataSource
         {category_index});
   }
 
+  template <typename... Arguments>
+  static void TraceForCategory(Arguments&&... args) {
+    TraceForCategoryForward(std::forward<Arguments>(args)...);
+  }
+
   // Once we've determined tracing to be enabled for this category, actually
   // write a trace event onto this thread's default track. Outlined to avoid
   // bloating code (mostly stack depth) at the actual trace point.
@@ -322,7 +327,7 @@ class TrackEventDataSource
   template <typename CategoryType,
             typename EventNameType,
             typename... Arguments>
-  static void TraceForCategory(uint32_t instances,
+  static void TraceForCategoryForward(uint32_t instances,
                                const CategoryType& category,
                                const EventNameType& event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
@@ -344,7 +349,7 @@ class TrackEventDataSource
             typename... Arguments,
             typename TrackTypeCheck = typename std::enable_if<
                 std::is_convertible<TrackType, Track>::value>::type>
-  static void TraceForCategory(uint32_t instances,
+  static void TraceForCategoryForward(uint32_t instances,
                                const CategoryType& category,
                                const EventNameType& event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
@@ -362,7 +367,7 @@ class TrackEventDataSource
             typename... Arguments,
             typename TimestampTypeCheck = typename std::enable_if<
                 IsValidTimestamp<TimestampType>()>::type>
-  static void TraceForCategory(uint32_t instances,
+  static void TraceForCategoryForward(uint32_t instances,
                                const CategoryType& category,
                                const EventNameType& event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
@@ -384,7 +389,7 @@ class TrackEventDataSource
                 std::is_convertible<TrackType, Track>::value>::type,
             typename TimestampTypeCheck = typename std::enable_if<
                 IsValidTimestamp<TimestampType>()>::type>
-  static void TraceForCategory(uint32_t instances,
+  static void TraceForCategoryForward(uint32_t instances,
                                const CategoryType& category,
                                const EventNameType& event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
@@ -399,7 +404,7 @@ class TrackEventDataSource
 
   // Trace point with with a counter sample.
   template <typename CategoryType, typename EventNameType, typename ValueType>
-  static void TraceForCategory(uint32_t instances,
+  static void TraceForCategoryForward(uint32_t instances,
                                const CategoryType& category,
                                const EventNameType&,
                                perfetto::protos::pbzero::TrackEvent::Type type,
@@ -417,7 +422,7 @@ class TrackEventDataSource
             typename TimestampTypeCheck = typename std::enable_if<
                 IsValidTimestamp<TimestampType>()>::type,
             typename ValueType>
-  static void TraceForCategory(uint32_t instances,
+  static void TraceForCategoryForward(uint32_t instances,
                                const CategoryType& category,
                                const EventNameType&,
                                perfetto::protos::pbzero::TrackEvent::Type type,
