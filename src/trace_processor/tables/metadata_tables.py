@@ -177,7 +177,7 @@ RAW_TABLE = Table(
           table only exists for debugging purposes and should not be relied on
           in production usecases (i.e. metrics, standard library etc).
         ''',
-        group='Misc',
+        group='Event',
         columns={
             'arg_set_id':
                 ColumnDoc(
@@ -209,7 +209,7 @@ FTRACE_EVENT_TABLE = Table(
       (i.e. metrics, standard library etc). Note also that this table might
       be empty if raw ftrace parsing has been disabled.
     ''',
-        group='Misc',
+        group='Event',
         columns={}))
 
 ARG_TABLE = Table(
