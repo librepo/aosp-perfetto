@@ -1276,7 +1276,7 @@ perfetto_cc_library(
 perfetto_filegroup(
     name = "src_trace_processor_db_overlays_overlays",
     srcs = [
-        "src/trace_processor/db/overlays/column_overlay.h",
+        "src/trace_processor/db/overlays/storage_overlay.h",
     ],
 )
 
@@ -1300,8 +1300,6 @@ perfetto_filegroup(
         "src/trace_processor/db/sorting_overlay.h",
         "src/trace_processor/db/storage.cc",
         "src/trace_processor/db/storage.h",
-        "src/trace_processor/db/storage_overlay.cc",
-        "src/trace_processor/db/storage_overlay.h",
         "src/trace_processor/db/storage_variants.h",
         "src/trace_processor/db/table.cc",
         "src/trace_processor/db/table.h",
