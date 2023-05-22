@@ -32,19 +32,18 @@ SQL = r'[\s\S]*?'
 Pattern = {
     'create_table_view': (
         # Match create table/view and catch type
-        r'CREATE (?:VIRTUAL )?(TABLE|VIEW)?(?:IF NOT EXISTS)?\s*'
+        r'CREATE\s*(?:VIRTUAL)\s*?(TABLE|VIEW)\s*(?:IF NOT EXISTS)?\s*'
         # Catch the name
-        fr'({LOWER_NAME})\s*(?:AS|USING)?.*'),
+        fr'\s*({LOWER_NAME})\s*(?:AS|USING)?.*'),
     'create_function': (
-        r"SELECT\s*CREATE_FUNCTION\(\s*"
         # Function name: we are matching everything [A-Z]* between ' and ).
-        fr"'\s*({UPPER_NAME})\s*\("
-        # Args: anything before closing bracket with '.
-        fr"({ANY_WORDS})\)',\s*"
+        fr"CREATE\s*PERFETTO\s*FUNCTION\s*({UPPER_NAME})\s*"
+        # Args: anything before closing bracket.
+        fr"\s*\(\s*({ANY_WORDS})\s*\)\s*"
         # Type: [A-Z]* between two '.
-        fr"'({TYPE})',\s*"
+        fr"\s*RETURNS\s*({TYPE})\s*AS\s*"
         # Sql: Anything between ' and ');. We are catching \'.
-        fr"'({SQL})'\s*\);"),
+        fr"\s*({SQL});"),
     'create_view_function': (
         r"SELECT\s*CREATE_VIEW_FUNCTION\(\s*"
         # Function name: we are matching everything [A-Z]* between ' and ).
@@ -59,7 +58,7 @@ Pattern = {
     'arg_str': fr"\s*({LOWER_NAME})\s*({TYPE})\s*",
     'args': fr'^-- @arg\s*({LOWER_NAME})\s*({TYPE})\s*(.*)',
     'return_arg': fr"^-- @ret ({TYPE})\s*(.*)",
-    'typed_line': fr'^-- @([a-z]*)'
+    'typed_line': r'^-- @([a-z]*)'
 }
 
 
