@@ -13,6 +13,16 @@
 # limitations under the License.
 
 source_set("overlays") {
-  sources = [ "column_overlay.h" ]
-  deps = [ "../../containers" ]
+  sources = [
+    "column_overlay.h",
+    "null_overlay.cc",
+    "null_overlay.h",
+    "selector_overlay.cc",
+    "selector_overlay.h",
+    "storage_overlay.h",
+  ]
+  deps = [
+    "../../../../gn:default_deps",
+    "../../containers",
+  ]
 }

@@ -154,9 +154,8 @@ class BitVector {
   // Returns whether the bit at |idx| is set.
   bool IsSet(uint32_t idx) const {
     PERFETTO_DCHECK(idx < size());
-
-    Address addr = IndexToAddress(idx);
-    return ConstBlockFromIndex(addr.block_idx).IsSet(addr.block_offset);
+    return ConstBitWord(&words_[idx / BitWord::kBits])
+        .IsSet(idx % BitWord::kBits);
   }
 
   // Returns the number of set bits in the bitvector.
@@ -337,6 +336,9 @@ class BitVector {
   // Creates a BitVector of size |end| bit the bits between |start| and |end|
   // filled with corresponding bits |this| BitVector.
   BitVector IntersectRange(uint32_t range_start, uint32_t range_end) const;
+
+  // TODO(lalitm): implement this.
+  BitVector IntersectAlignedOffset(const BitVector& bv, uint32_t offset) const;
 
   // Requests the removal of unused capacity.
   // Matches the semantics of std::vector::shrink_to_fit.

@@ -14,31 +14,37 @@
  * limitations under the License.
  */
 
-#ifndef SRC_TRACE_PROCESSOR_DB_STORAGE_OVERLAY_H_
-#define SRC_TRACE_PROCESSOR_DB_STORAGE_OVERLAY_H_
+#ifndef SRC_TRACE_PROCESSOR_DB_OVERLAYS_NULL_OVERLAY_H_
+#define SRC_TRACE_PROCESSOR_DB_OVERLAYS_NULL_OVERLAY_H_
 
 #include <variant>
+
 #include "perfetto/ext/base/status_or.h"
-#include "src/trace_processor/db/column.h"
-#include "src/trace_processor/db/column_overlay.h"
-#include "src/trace_processor/db/storage.h"
+#include "src/trace_processor/db/overlays/storage_overlay.h"
 
 namespace perfetto {
 namespace trace_processor {
 namespace column {
 
-// Overlay responsible for doing operations on storage.
-class StorageOverlay : public ColumnOverlayOld {
+// Overlay responsible for operations related to column nullability.
+class NullOverlay : public StorageOverlay {
  public:
-  explicit StorageOverlay(const Storage* storage) : storage_(storage) {}
-  void Filter(FilterOp, SqlValue, RowMap&) const override;
-  void StableSort(uint32_t* rows, uint32_t rows_size) const override;
+  explicit NullOverlay(const BitVector* null_bv) : null_bv_(null_bv) {}
+
+  RowMap::Range TranslateBoundedDown(RowMap::Range) const override;
+  void TranslateBoundedUp(RowMap::Range, BitVector*) const override;
+
+  void TranslateIndexed(std::vector<uint32_t>* down_translation,
+                        std::vector<uint32_t>* up_translation) const override;
+
+  TranslationCost EstimateTranslationCost() const override;
 
  private:
-  const Storage* storage_;
+  const BitVector* null_bv_ = nullptr;
 };
+
 }  // namespace column
 }  // namespace trace_processor
 }  // namespace perfetto
 
-#endif  // SRC_TRACE_PROCESSOR_DB_STORAGE_OVERLAY_H_
+#endif  // SRC_TRACE_PROCESSOR_DB_OVERLAYS_NULL_OVERLAY_H_
