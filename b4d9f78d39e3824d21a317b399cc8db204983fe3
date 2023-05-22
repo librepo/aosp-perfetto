@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6b4bbb8_ebec316a",
+        "filename": "src/trace_processor/db/overlays/column_overlay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-22T06:14:16Z",
+      "side": 1,
+      "message": "You are right, it\u0027s better to do limited version now, end extend if really needed.",
+      "parentUuid": "20ed1135_0222c1f6",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e22a9deb_4acd5938",
@@ -84,6 +108,30 @@
       "writtenOn": "2023-05-21T23:24:45Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "e22a9deb_4acd5938",
+      "range": {
+        "startLine": 38,
+        "startChar": 54,
+        "endLine": 40,
+        "endChar": 38
+      },
+      "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81e6c9db_514afb5d",
+        "filename": "src/trace_processor/db/overlays/column_overlay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-22T06:14:16Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "e22a9deb_4acd5938",
       "range": {
         "startLine": 38,
@@ -142,6 +190,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "584b148e_b5a9fe25",
+        "filename": "src/trace_processor/db/overlays/column_overlay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-22T06:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9290bcfb_12f5357d",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 62
+      },
+      "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58bf50e7_8101988a",
@@ -178,6 +250,30 @@
       "writtenOn": "2023-05-21T23:24:45Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "58bf50e7_8101988a",
+      "range": {
+        "startLine": 46,
+        "startChar": 72,
+        "endLine": 46,
+        "endChar": 78
+      },
+      "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4812b1_9fec7343",
+        "filename": "src/trace_processor/db/overlays/column_overlay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-22T06:14:16Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "58bf50e7_8101988a",
       "range": {
         "startLine": 46,
@@ -238,6 +334,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8e5012a_9228b760",
+        "filename": "src/trace_processor/db/overlays/column_overlay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-22T06:14:16Z",
+      "side": 1,
+      "message": "I also thought so, but then I thought that sometimes we can change them in place. And at the same time, there is no reason why previous RowMap should exist anymore after being passed to this function. So there is no reason why it should be a reference. I might be wrong though.",
+      "parentUuid": "1e2eae19_4e5807fc",
+      "range": {
+        "startLine": 48,
+        "startChar": 29,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8a0080c_c07bbec6",
         "filename": "src/trace_processor/db/overlays/column_overlay.h",
         "patchSetId": 1
@@ -284,6 +404,24 @@
       "writtenOn": "2023-05-21T23:24:45Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "1161641c_269d2533",
+      "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f3cee4d_19137c7e",
+        "filename": "src/trace_processor/db/overlays/column_overlay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-22T06:14:16Z",
+      "side": 1,
+      "message": "I think `TranslateUpForFilter` and `TranslateUpForSort` would be cleaner. I really like `Up` and `Down` as it creates new kind reasoning about all of this that is quite simple.",
       "parentUuid": "1161641c_269d2533",
       "revId": "b4d9f78d39e3824d21a317b399cc8db204983fe3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
