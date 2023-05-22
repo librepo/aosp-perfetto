@@ -16,31 +16,25 @@
 
 SELECT IMPORT("common.slices");
 
-SELECT CREATE_FUNCTION(
-  '{{function_prefix}}EXTRACT_MOJO_IPC_HASH(slice_id INT)',
-  'INT',
-  '
-    SELECT EXTRACT_ARG(s2.arg_set_id, "chrome_mojo_event_info.ipc_hash")
-    FROM descendant_slice($slice_id) s2
-    WHERE s2.name="ScopedSetIpcHash"
-    ORDER BY s2.id
-    LIMIT 1
-  '
-);
+CREATE PERFETTO FUNCTION {{function_prefix}}EXTRACT_MOJO_IPC_HASH(slice_id INT)
+RETURNS INT AS
+SELECT EXTRACT_ARG(s2.arg_set_id, "chrome_mojo_event_info.ipc_hash")
+FROM descendant_slice($slice_id) s2
+WHERE s2.name="ScopedSetIpcHash"
+ORDER BY s2.id
+LIMIT 1;
 
-SELECT CREATE_FUNCTION(
-  '{{function_prefix}}EXTRACT_FRAME_TYPE(slice_id INT)',
-  'INT',
-  '
-    SELECT EXTRACT_ARG(descendants.arg_set_id, "render_frame_host.frame_type")
-    FROM descendant_slice($slice_id) descendants
-    WHERE descendants.name IN ("RenderFrameHostImpl::BeginNavigation",
-        "RenderFrameHostImpl::DidCommitProvisionalLoad",
-        "RenderFrameHostImpl::DidCommitSameDocumentNavigation",
-        "RenderFrameHostImpl::DidStopLoading")
-    LIMIT 1
-  '
-);
+CREATE PERFETTO FUNCTION {{function_prefix}}EXTRACT_FRAME_TYPE(slice_id INT)
+RETURNS INT AS
+SELECT EXTRACT_ARG(descendants.arg_set_id, "render_frame_host.frame_type")
+FROM descendant_slice($slice_id) descendants
+WHERE descendants.name IN (
+  "RenderFrameHostImpl::BeginNavigation",
+  "RenderFrameHostImpl::DidCommitProvisionalLoad",
+  "RenderFrameHostImpl::DidCommitSameDocumentNavigation",
+  "RenderFrameHostImpl::DidStopLoading"
+)
+LIMIT 1;
 
 -- Selects the ScheduledActionSendBeginMainFrame slices, used for root-level
 -- processing. In top-level/Java based slices, these will correspond with the
@@ -75,63 +69,44 @@ SELECT CREATE_VIEW_FUNCTION(
   '
 );
 
-SELECT CREATE_FUNCTION(
-  -- Function prototype: takes a formatted chrome scheduler task name and
-  -- returns a readable task name.
-  '{{function_prefix}}HUMAN_READABLE_NAVIGATION_TASK_NAME(full_name STRING)',
-  'STRING',
-  'SELECT
-    CASE
-      WHEN $full_name = "content.mojom.FrameHost message (hash=2168461044)" THEN "FrameHost::BeginNavigation"
-      WHEN $full_name = "content.mojom.FrameHost message (hash=3561497419)" THEN "FrameHost::DidCommitProvisionalLoad"
-      WHEN $full_name = "content.mojom.FrameHost message (hash=1421450774)" THEN "FrameHost::DidCommitSameDocumentNavigation"
-      WHEN $full_name = "content.mojom.FrameHost message (hash=368650583)" THEN "FrameHost::DidStopLoading"
-    END
-  '
-);
+-- Function prototype: takes a formatted chrome scheduler task name and
+-- returns a readable task name.
+CREATE PERFETTO FUNCTION {{function_prefix}}HUMAN_READABLE_NAVIGATION_TASK_NAME(full_name STRING)
+RETURNS STRING AS
+SELECT
+  CASE
+    WHEN $full_name = "content.mojom.FrameHost message (hash=2168461044)" THEN "FrameHost::BeginNavigation"
+    WHEN $full_name = "content.mojom.FrameHost message (hash=3561497419)" THEN "FrameHost::DidCommitProvisionalLoad"
+    WHEN $full_name = "content.mojom.FrameHost message (hash=1421450774)" THEN "FrameHost::DidCommitSameDocumentNavigation"
+    WHEN $full_name = "content.mojom.FrameHost message (hash=368650583)" THEN "FrameHost::DidStopLoading"
+  END;
 
-SELECT CREATE_FUNCTION(
-  -- Function prototype: takes a task name and formats it correctly for
-  -- scheduler tasks.
-  '{{function_prefix}}FORMAT_SCHEDULER_TASK_NAME(full_name STRING)',
-  'STRING',
-  'SELECT
-    printf("RunTask(posted_from=%s)", $full_name)
-  '
-);
+-- Function prototype: takes a task name and formats it correctly for
+-- scheduler tasks.
+CREATE PERFETTO FUNCTION {{function_prefix}}FORMAT_SCHEDULER_TASK_NAME(full_name STRING)
+RETURNS STRING AS
+SELECT printf("RunTask(posted_from=%s)", $full_name);
 
-SELECT CREATE_FUNCTION(
-  -- Function prototype: takes the category and determines whether it is "Java"
-  -- only, as opposed to "toplevel,Java".
-  '{{function_prefix}}JAVA_NOT_TOP_LEVEL_CATEGORY(category STRING)',
-  'BOOL',
-  'SELECT
-    $category GLOB "*Java*" AND $category not GLOB "*toplevel*"
-  '
-);
+-- Function prototype: takes the category and determines whether it is "Java"
+-- only, as opposed to "toplevel,Java".
+CREATE PERFETTO FUNCTION {{function_prefix}}JAVA_NOT_TOP_LEVEL_CATEGORY(category STRING)
+RETURNS BOOL AS
+SELECT $category GLOB "*Java*" AND $category not GLOB "*toplevel*";
 
-SELECT CREATE_FUNCTION(
-  -- Function prototype: takes the category and determines whether is any valid
-  -- toplevel category or combination of categories.
-  '{{function_prefix}}ANY_TOP_LEVEL_CATEGORY(category STRING)',
-  'BOOL',
-  'SELECT
-    $category IN ("toplevel", "toplevel,viz", "toplevel,Java")
-  '
-);
+-- Function prototype: takes the category and determines whether is any valid
+-- toplevel category or combination of categories.
+CREATE PERFETTO FUNCTION {{function_prefix}}ANY_TOP_LEVEL_CATEGORY(category STRING)
+RETURNS BOOL AS
+SELECT $category IN ("toplevel", "toplevel,viz", "toplevel,Java");
 
-SELECT CREATE_FUNCTION(
-  -- Function prototype: takes a task name and formats it correctly for
-  -- scheduler tasks.
-  '{{function_prefix}}GET_JAVA_VIEWS_TASK_TYPE(kind STRING)',
-  'STRING',
-    'SELECT
-      (CASE $kind
-        WHEN "Choreographer" THEN "choreographer"
-        WHEN "SingleThreadProxy::BeginMainFrame" THEN "ui_thread_begin_main_frame"
-      END)
-    '
-);
+-- Function prototype: takes a task name and formats it correctly for
+-- scheduler tasks.
+CREATE PERFETTO FUNCTION {{function_prefix}}GET_JAVA_VIEWS_TASK_TYPE(kind STRING)
+RETURNS STRING AS
+SELECT CASE $kind
+  WHEN "Choreographer" THEN "choreographer"
+  WHEN "SingleThreadProxy::BeginMainFrame" THEN "ui_thread_begin_main_frame"
+END;
 
 -- Create |chrome_mojo_slices_tbl| table, containing a subset of slice
 -- table with the slices corresponding to mojo messages.

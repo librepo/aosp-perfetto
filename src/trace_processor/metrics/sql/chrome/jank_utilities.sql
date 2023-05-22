@@ -25,16 +25,20 @@
 -- ratio should increase with increments more than minimal value in numerator
 -- (1ns) divided by maximum value in denominator, giving 1e-9.
 
-SELECT CREATE_FUNCTION(
-  -- Function : function takes scroll ids of frames to verify it's from
-  -- the same scroll, and makes sure the frame ts occured within the scroll
-  -- timestamp of the neighbour and computes whether the frame was janky or not.
-  'IsJankyFrame(cur_gesture_id LONG,neighbour_gesture_id LONG,neighbour_ts LONG,'
-  || 'cur_gesture_begin_ts LONG,cur_gesture_end_ts LONG,cur_frame_exact FLOAT,'
-  || 'neighbour_frame_exact FLOAT)',
-  -- Returns true if the frame was janky, false otherwise
-  'BOOL',
-  'SELECT
+-- Function : function takes scroll ids of frames to verify it's from
+-- the same scroll, and makes sure the frame ts occured within the scroll
+-- timestamp of the neighbour and computes whether the frame was janky or not.
+CREATE PERFETTO FUNCTION IsJankyFrame(cur_gesture_id LONG,
+                                      neighbour_gesture_id LONG,
+                                      neighbour_ts LONG,
+                                      cur_gesture_begin_ts LONG
+                                      cur_gesture_end_ts LONG,
+                                      cur_frame_exact FLOAT,
+                                      neighbour_frame_exact FLOAT)
+-- Returns true if the frame was janky, false otherwise
+RETURNS BOOL
+AS
+SELECT
     CASE WHEN
       $cur_gesture_id != $neighbour_gesture_id OR
       $neighbour_ts IS NULL OR
@@ -42,8 +46,7 @@ SELECT CREATE_FUNCTION(
       $neighbour_ts > $cur_gesture_end_ts THEN
         FALSE ELSE
         $cur_frame_exact > $neighbour_frame_exact + 0.5 + 1e-9
-    END'
-);
+    END;
 
 SELECT CREATE_FUNCTION(
   -- Function : function takes the cur_frame_exact, prev_frame_exact and
