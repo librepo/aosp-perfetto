@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "879e9257_171e472d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-22T15:44:36Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused how this fix is related to the labelled bug, just making sure this is the right bug?",
+      "revId": "c89c415cee9e5bcdfd8a5031421d49fd90cef164",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
