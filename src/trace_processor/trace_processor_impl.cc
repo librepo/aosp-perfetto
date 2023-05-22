@@ -610,6 +610,13 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
       false);
   engine_.RegisterVirtualTableModule<WindowOperatorTable>(
       "window", storage, SqliteTable::TableType::kExplicitCreate, true);
+
+  DbSqliteTable::Context create_ctx{
+      nullptr,  DbSqliteTable::TableComputation::kSqlComputed, nullptr, nullptr,
+      &engine_, context_.storage->mutable_string_pool()};
+  engine_.RegisterVirtualTableModule<DbSqliteTable>(
+      "create_perfetto_table", std::move(create_ctx),
+      SqliteTable::TableType::kExplicitCreate, false);
   RegisterCreateViewFunctionModule(&engine_);
 
   // Initalize the tables and views in the prelude.

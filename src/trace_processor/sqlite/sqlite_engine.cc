@@ -98,6 +98,8 @@ void SqliteEngine::RegisterTable(const Table& table,
       DbSqliteTable::TableComputation::kStatic,
       &table,
       nullptr,
+      nullptr,
+      nullptr,
   };
   RegisterVirtualTableModule<DbSqliteTable>(table_name, std::move(context),
                                             SqliteTable::kEponymousOnly, false);
@@ -123,6 +125,8 @@ void SqliteEngine::RegisterTableFunction(std::unique_ptr<TableFunction> fn) {
       DbSqliteTable::TableComputation::kDynamic,
       nullptr,
       std::move(fn),
+      nullptr,
+      nullptr,
   };
   RegisterVirtualTableModule<DbSqliteTable>(table_name, std::move(context),
                                             SqliteTable::kEponymousOnly, false);

@@ -15,14 +15,30 @@
  */
 
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
+#include <cctype>
+#include <cstdint>
+#include <memory>
+#include <optional>
+#include <string>
+#include <variant>
+#include <vector>
 
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/small_vector.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_writer.h"
+#include "sqlite3.h"
 #include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/db/column_storage.h"
+#include "src/trace_processor/db/column_storage_overlay.h"
 #include "src/trace_processor/sqlite/query_cache.h"
+#include "src/trace_processor/sqlite/scoped_db.h"
+#include "src/trace_processor/sqlite/sqlite_engine.h"
+#include "src/trace_processor/sqlite/sqlite_table.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
+#include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/tp_metatrace.h"
+#include "src/trace_processor/util/status_macros.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -126,16 +142,225 @@ class SafeStringWriter {
   base::SmallVector<char, 2048> buffer_;
 };
 
+class VariantStorageTable : public Table {
+ public:
+  using IntStorage = ColumnStorage<std::optional<int64_t>>;
+  using StringStorage = ColumnStorage<StringId>;
+  using DoubleStorage = ColumnStorage<std::optional<double>>;
+  using VariantStorage =
+      std::variant<uint32_t, IntStorage, StringStorage, DoubleStorage>;
+  explicit VariantStorageTable(StringPool* pool,
+                               std::vector<std::string> column_names)
+      : Table(pool), column_names_(std::move(column_names)) {
+    for (uint32_t i = 0; i < column_names_.size(); ++i) {
+      storage_.push_back(std::make_unique<VariantStorage>());
+    }
+  }
+  ~VariantStorageTable() override = default;
+
+  base::Status AddNull(uint32_t idx) {
+    auto* col = storage_[idx].get();
+    if (auto* leading_nulls = std::get_if<uint32_t>(col)) {
+      (*leading_nulls)++;
+    } else if (auto* ints = std::get_if<IntStorage>(col)) {
+      ints->Append(std::nullopt);
+    } else if (auto* strings = std::get_if<StringStorage>(col)) {
+      strings->Append(kNullStringId);
+    } else if (auto* doubles = std::get_if<DoubleStorage>(col)) {
+      doubles->Append(std::nullopt);
+    } else {
+      PERFETTO_FATAL("Unexpected column type");
+    }
+    return base::OkStatus();
+  }
+
+  base::Status AddInteger(uint32_t idx, int64_t res) {
+    auto* col = storage_[idx].get();
+    if (auto* leading_nulls_ptr = std::get_if<uint32_t>(col)) {
+      RETURN_IF_ERROR(
+          AddNulls<IntStorage>(col, *leading_nulls_ptr, std::nullopt));
+    }
+    auto* ints = std::get_if<IntStorage>(col);
+    if (!ints) {
+      return base::ErrStatus("Column %u does not have consistent types", idx);
+    }
+    ints->Append(res);
+    return base::OkStatus();
+  }
+
+  base::Status AddFloat(uint32_t idx, double res) {
+    auto* col = storage_[idx].get();
+    if (auto* leading_nulls_ptr = std::get_if<uint32_t>(col)) {
+      RETURN_IF_ERROR(
+          AddNulls<DoubleStorage>(col, *leading_nulls_ptr, std::nullopt));
+    }
+    auto* doubles = std::get_if<DoubleStorage>(col);
+    if (!doubles) {
+      return base::ErrStatus("Column %u does not have consistent types", idx);
+    }
+    doubles->Append(res);
+    return base::OkStatus();
+  }
+
+  base::Status AddText(uint32_t idx, const char* ptr) {
+    auto* col = storage_[idx].get();
+    if (auto* leading_nulls_ptr = std::get_if<uint32_t>(col)) {
+      RETURN_IF_ERROR(
+          AddNulls<StringStorage>(col, *leading_nulls_ptr, kNullStringId));
+    }
+    auto* strings = std::get_if<StringStorage>(col);
+    if (!strings) {
+      return base::ErrStatus("Column %u does not have consistent types", idx);
+    }
+    strings->Append(string_pool_->InternString(ptr));
+    return base::OkStatus();
+  }
+
+  base::Status AddColumnsAndOverlays(uint32_t rows) {
+    overlays_.push_back(ColumnStorageOverlay(rows));
+    for (uint32_t i = 0; i < column_names_.size(); ++i) {
+      auto* col = storage_[i].get();
+      if (auto* leading_nulls = std::get_if<uint32_t>(col)) {
+        RETURN_IF_ERROR(
+            AddNulls<IntStorage>(col, *leading_nulls, std::nullopt));
+      }
+      if (auto* ints = std::get_if<IntStorage>(col)) {
+        columns_.push_back(Column(column_names_[i].c_str(), ints,
+                                  Column::Flag::kNoFlag, this, i, 0));
+      } else if (auto* strings = std::get_if<StringStorage>(col)) {
+        columns_.push_back(Column(column_names_[i].c_str(), strings,
+                                  Column::Flag::kNonNull, this, i, 0));
+      } else if (auto* doubles = std::get_if<DoubleStorage>(col)) {
+        columns_.push_back(Column(column_names_[i].c_str(), doubles,
+                                  Column::Flag::kNoFlag, this, i, 0));
+      } else {
+        PERFETTO_FATAL("Unexpected column type");
+      }
+    }
+    columns_.push_back(
+        Column::IdColumn(this, static_cast<uint32_t>(column_names_.size()), 0,
+                         "_auto_id", Column::kIdFlags | Column::Flag::kHidden));
+    row_count_ = rows;
+    return base::OkStatus();
+  }
+
+ private:
+  template <typename T, typename U>
+  base::Status AddNulls(VariantStorage* col, uint32_t leading_nulls, U value) {
+    *col = T();
+    auto* ints = std::get_if<T>(col);
+    for (uint32_t i = 0; i < leading_nulls; ++i) {
+      ints->Append(value);
+    }
+    return base::OkStatus();
+  }
+
+  std::vector<std::unique_ptr<VariantStorage>> storage_;
+  std::vector<std::string> column_names_;
+};
+
+base::StatusOr<std::unique_ptr<Table>> CreateTableFrom(
+    SqliteEngine* engine,
+    StringPool* pool,
+    int argc,
+    const char* const* argv) {
+  // argv[0] - argv[2] are SQLite populated fields which are always present.
+  if (argc != 4) {
+    return base::ErrStatus("CREATE PERFETTO TABLE: expected exactly 1 args");
+  }
+
+  std::string_view raw_sql = argv[3];
+  if (raw_sql.size() < 2 || raw_sql.front() != '(' || raw_sql.back() != ')') {
+    return base::ErrStatus(
+        "CREATE PERFETTO TABLE: SQL must be wrapped with parenthesis");
+  }
+
+  std::string sql(raw_sql.substr(1, raw_sql.size() - 2));
+  auto stmt_or = engine->PrepareStatement(sql.data(), nullptr);
+  RETURN_IF_ERROR(stmt_or.status());
+  ScopedStmt stmt = std::move(stmt_or.value());
+
+  uint32_t columns = static_cast<uint32_t>(sqlite3_column_count(stmt.get()));
+  std::vector<std::string> column_names;
+  for (uint32_t i = 0; i < columns; ++i) {
+    column_names.push_back(
+        sqlite3_column_name(stmt.get(), static_cast<int>(i)));
+
+    if (column_names.back().empty()) {
+      return base::ErrStatus(
+          "CREATE PERFETTO TABLE: column name must not be empty");
+    }
+
+    if (!isalpha(column_names.back().front())) {
+      return base::ErrStatus(
+          "CREATE PERFETTO TABLE: column name %s must start with a letter",
+          column_names.back().c_str());
+    }
+
+    for (char c : column_names.back()) {
+      if (!isalnum(c)) {
+        return base::ErrStatus(
+            "CREATE PERFETTO TABLE: column name %s is not alphanumeric",
+            column_names.back().c_str());
+      }
+    }
+  }
+
+  size_t column_count = column_names.size();
+  auto table =
+      std::make_unique<VariantStorageTable>(pool, std::move(column_names));
+  uint32_t rows = 0;
+  int res;
+  for (res = sqlite3_step(stmt.get()); res == SQLITE_ROW;
+       ++rows, res = sqlite3_step(stmt.get())) {
+    for (uint32_t i = 0; i < column_count; ++i) {
+      int int_i = static_cast<int>(i);
+      switch (sqlite3_column_type(stmt.get(), int_i)) {
+        case SQLITE_NULL:
+          RETURN_IF_ERROR(table->AddNull(i));
+          break;
+        case SQLITE_INTEGER:
+          RETURN_IF_ERROR(
+              table->AddInteger(i, sqlite3_column_int64(stmt.get(), int_i)));
+          break;
+        case SQLITE_FLOAT:
+          RETURN_IF_ERROR(
+              table->AddFloat(i, sqlite3_column_double(stmt.get(), int_i)));
+          break;
+        case SQLITE_TEXT: {
+          RETURN_IF_ERROR(
+              table->AddText(i, reinterpret_cast<const char*>(
+                                    sqlite3_column_text(stmt.get(), int_i))));
+          break;
+        }
+        case SQLITE_BLOB:
+          return base::ErrStatus(
+              "CREATE PERFETTO TABLE: bytes columns are not supported");
+      }
+    }
+  }
+  if (res != SQLITE_DONE) {
+    return sqlite_utils::FormatErrorMessage(stmt.get(), std::nullopt,
+                                            engine->db(), res);
+  }
+  RETURN_IF_ERROR(table->AddColumnsAndOverlays(rows));
+  return base::StatusOr<std::unique_ptr<Table>>(std::move(table));
+}
+
 }  // namespace
 
 DbSqliteTable::DbSqliteTable(sqlite3*, Context context)
     : cache_(context.cache),
       computation_(context.computation),
       static_table_(context.static_table),
-      generator_(std::move(context.generator)) {}
+      generator_(std::move(context.generator)),
+      engine_(context.engine),
+      pool_(context.pool) {}
 DbSqliteTable::~DbSqliteTable() = default;
 
-base::Status DbSqliteTable::Init(int, const char* const*, Schema* schema) {
+base::Status DbSqliteTable::Init(int argc,
+                                 const char* const* argv,
+                                 Schema* schema) {
   switch (computation_) {
     case TableComputation::kStatic:
       schema_ = static_table_->ComputeSchema();
@@ -143,6 +368,13 @@ base::Status DbSqliteTable::Init(int, const char* const*, Schema* schema) {
     case TableComputation::kDynamic:
       schema_ = generator_->CreateSchema();
       break;
+    case TableComputation::kSqlComputed: {
+      auto computed = CreateTableFrom(engine_, pool_, argc, argv);
+      RETURN_IF_ERROR(computed.status());
+      sql_computed_table_ = std::move(computed.value());
+      schema_ = sql_computed_table_->ComputeSchema();
+      break;
+    }
   }
   *schema = ComputeSchema(schema_, name().c_str());
   return base::OkStatus();
@@ -156,15 +388,13 @@ SqliteTable::Schema DbSqliteTable::ComputeSchema(const Table::Schema& schema,
     schema_cols.emplace_back(i, col.name, col.type, col.is_hidden);
   }
 
-  // TODO(lalitm): this is hardcoded to be the id column but change this to be
-  // more generic in the future.
-  auto it = std::find_if(
-      schema.columns.begin(), schema.columns.end(),
-      [](const Table::Schema::Column& c) { return c.name == "id"; });
+  auto it =
+      std::find_if(schema.columns.begin(), schema.columns.end(),
+                   [](const Table::Schema::Column& c) { return c.is_id; });
   if (it == schema.columns.end()) {
     PERFETTO_FATAL(
         "id column not found in %s. Currently all db Tables need to contain an "
-        "id column; this constraint will be relaxed in the future.",
+        "id column.",
         table_name);
   }
 
@@ -178,11 +408,15 @@ int DbSqliteTable::BestIndex(const QueryConstraints& qc, BestIndexInfo* info) {
     case TableComputation::kStatic:
       BestIndex(schema_, static_table_->row_count(), qc, info);
       break;
-    case TableComputation::kDynamic:
+    case TableComputation::kDynamic: {
       base::Status status = generator_->ValidateConstraints(qc);
       if (!status.ok())
         return SQLITE_CONSTRAINT;
       BestIndex(schema_, generator_->EstimateRowCount(), qc, info);
+      break;
+    }
+    case TableComputation::kSqlComputed:
+      BestIndex(schema_, sql_computed_table_->row_count(), qc, info);
       break;
   }
   return SQLITE_OK;
@@ -475,6 +709,10 @@ base::Status DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
       // filters below.
       TryCacheCreateSortedTable(qc, history);
       break;
+    case TableComputation::kSqlComputed:
+      upstream_table_ = db_sqlite_table_->sql_computed_table_.get();
+      TryCacheCreateSortedTable(qc, history);
+      break;
     case TableComputation::kDynamic: {
       PERFETTO_TP_TRACE(metatrace::Category::QUERY, "DYNAMIC_TABLE_GENERATE",
                         [this](metatrace::Record* r) {
@@ -638,7 +876,19 @@ base::Status DbSqliteTable::Cursor::Column(sqlite3_context* ctx, int raw_col) {
   // SQLite no longer cares about the bytes pointer.
   sqlite_utils::ReportSqlValue(ctx, value, sqlite_utils::kSqliteStatic,
                                sqlite_utils::kSqliteStatic);
+  sqlite3_result_subtype(ctx, column);
   return base::OkStatus();
+}
+
+int DbSqliteTable::FindFunction(const char* name, FindFunctionFn* fn, void**) {
+  if (base::CaseInsensitiveEqual(name, "_source")) {
+    *fn = [](sqlite3_context* ctx, int, sqlite3_value** argv) {
+      PERFETTO_ELOG("%u", sqlite3_value_subtype(argv[0]));
+      sqlite3_result_error(ctx, "Should not be called.", -1);
+    };
+    return 1;
+  }
+  return 0;
 }
 
 }  // namespace trace_processor

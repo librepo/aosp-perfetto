@@ -17,8 +17,11 @@
 #ifndef SRC_TRACE_PROCESSOR_SQLITE_DB_SQLITE_TABLE_H_
 #define SRC_TRACE_PROCESSOR_SQLITE_DB_SQLITE_TABLE_H_
 
+#include <memory>
+
 #include "perfetto/base/status.h"
 #include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/table.h"
 #include "src/trace_processor/prelude/table_functions/table_function.h"
 #include "src/trace_processor/sqlite/query_cache.h"
@@ -34,6 +37,8 @@ enum class DbSqliteTableComputation {
 
   // Mode when table is dynamically computed at filter time.
   kDynamic,
+
+  kSqlComputed,
 };
 
 struct DbSqliteTableContext {
@@ -45,6 +50,10 @@ struct DbSqliteTableContext {
 
   // Only valid when computation == TableComputation::kDynamic.
   std::unique_ptr<TableFunction> generator;
+
+  // Only valid when computation == TableComputation::kSqlComputed.
+  SqliteEngine* engine;
+  StringPool* pool;
 };
 
 // Implements the SQLite table interface for db tables.
@@ -134,6 +143,7 @@ class DbSqliteTable final
   std::unique_ptr<SqliteTable::BaseCursor> CreateCursor() final;
   base::Status ModifyConstraints(QueryConstraints*) final;
   int BestIndex(const QueryConstraints&, BestIndexInfo*) final;
+  int FindFunction(const char* name, FindFunctionFn* fn, void** args) final;
 
   // These static functions are useful to allow other callers to make use
   // of them.
@@ -163,6 +173,11 @@ class DbSqliteTable final
 
   // Only valid when computation_ == TableComputation::kDynamic.
   std::unique_ptr<TableFunction> generator_;
+
+  // Only valid when computation_ == TableComputation::kSqlComputed.
+  SqliteEngine* engine_ = nullptr;
+  StringPool* pool_ = nullptr;
+  std::unique_ptr<Table> sql_computed_table_;
 };
 
 }  // namespace trace_processor

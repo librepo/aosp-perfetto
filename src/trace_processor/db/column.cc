@@ -87,8 +87,12 @@ Column Column::DummyColumn(const char* name,
                 nullptr);
 }
 
-Column Column::IdColumn(Table* table, uint32_t col_idx, uint32_t overlay_idx) {
-  return Column("id", ColumnType::kId, kIdFlags, table, col_idx, overlay_idx,
+Column Column::IdColumn(Table* table,
+                        uint32_t col_idx,
+                        uint32_t overlay_idx,
+                        const char* name,
+                        uint32_t flags) {
+  return Column(name, ColumnType::kId, flags, table, col_idx, overlay_idx,
                 nullptr);
 }
 

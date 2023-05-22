@@ -148,24 +148,17 @@ inline base::Status FormatErrorMessage(base::StringView sql,
                                        sqlite3* db,
                                        int error_code) {
   uint32_t offset = static_cast<uint32_t>(sqlite3_error_offset(db));
-
   auto error_opt = FindLineWithOffset(sql, offset);
-
   if (!error_opt.has_value()) {
-    return base::ErrStatus("Error: %s (errcode: %d)", sqlite3_errmsg(db),
-                           error_code);
+    return base::ErrStatus("%s (errcode: %d)", sqlite3_errmsg(db), error_code);
   }
-
   auto error = error_opt.value();
-
   return base::ErrStatus(
-      "Error in line:%u, col: %u.\n"
-      "%s\n"
-      "%s^\n"
-      "%s (errcode: %d)",
-      error.line_num, error.line_offset + 1, error.line.ToStdString().c_str(),
-      std::string(error.line_offset, ' ').c_str(), sqlite3_errmsg(db),
-      error_code);
+      "%s (errcode: %d)\n"
+      "  %s\n"
+      "  %s^",
+      sqlite3_errmsg(db), error_code, error.line.ToStdString().c_str(),
+      std::string(error.line_offset, ' ').c_str());
 }
 
 inline base::Status FormatErrorMessage(sqlite3_stmt* stmt,
