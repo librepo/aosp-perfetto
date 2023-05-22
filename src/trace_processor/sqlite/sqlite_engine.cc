@@ -16,12 +16,19 @@
 
 #include "src/trace_processor/sqlite/sqlite_engine.h"
 
+#include <algorithm>
+#include <string>
+#include <string_view>
 #include <utility>
 
 #include "perfetto/base/status.h"
+#include "perfetto/ext/base/status_or.h"
+#include "perfetto/ext/base/string_view.h"
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
 #include "src/trace_processor/sqlite/query_cache.h"
 #include "src/trace_processor/sqlite/sqlite_table.h"
+#include "src/trace_processor/sqlite/sqlite_utils.h"
+#include "src/trace_processor/util/status_macros.h"
 
 // In Android and Chromium tree builds, we don't have the percentile module.
 // Just don't include it.
@@ -86,9 +93,12 @@ SqliteEngine::~SqliteEngine() {
 
 void SqliteEngine::RegisterTable(const Table& table,
                                  const std::string& table_name) {
-  DbSqliteTable::Context context{query_cache_.get(),
-                                 DbSqliteTable::TableComputation::kStatic,
-                                 &table, nullptr};
+  DbSqliteTable::Context context{
+      query_cache_.get(),
+      DbSqliteTable::TableComputation::kStatic,
+      &table,
+      nullptr,
+  };
   RegisterVirtualTableModule<DbSqliteTable>(table_name, std::move(context),
                                             SqliteTable::kEponymousOnly, false);
 
@@ -108,11 +118,23 @@ void SqliteEngine::RegisterTable(const Table& table,
 
 void SqliteEngine::RegisterTableFunction(std::unique_ptr<TableFunction> fn) {
   std::string table_name = fn->TableName();
-  DbSqliteTable::Context context{query_cache_.get(),
-                                 DbSqliteTable::TableComputation::kDynamic,
-                                 nullptr, std::move(fn)};
+  DbSqliteTable::Context context{
+      query_cache_.get(),
+      DbSqliteTable::TableComputation::kDynamic,
+      nullptr,
+      std::move(fn),
+  };
   RegisterVirtualTableModule<DbSqliteTable>(table_name, std::move(context),
                                             SqliteTable::kEponymousOnly, false);
+}
+
+base::StatusOr<ScopedStmt> SqliteEngine::PrepareStatement(
+    const char* sql_ptr,
+    const char** rem_sql) {
+  ScopedStmt cur_stmt;
+  RETURN_IF_ERROR(
+      sqlite_utils::PrepareStmt(db_.get(), sql_ptr, &cur_stmt, rem_sql));
+  return cur_stmt;
 }
 
 base::Status SqliteEngine::DeclareVirtualTable(const std::string& create_stmt) {

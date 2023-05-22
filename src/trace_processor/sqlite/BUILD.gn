@@ -20,6 +20,8 @@ source_set("sqlite") {
   sources = [
     "db_sqlite_table.cc",
     "db_sqlite_table.h",
+    "perfetto_sql_transpiler.cc",
+    "perfetto_sql_transpiler.h",
     "query_cache.h",
     "scoped_db.h",
     "sql_stats_table.cc",
@@ -28,6 +30,8 @@ source_set("sqlite") {
     "sqlite_engine.h",
     "sqlite_table.cc",
     "sqlite_table.h",
+    "sqlite_tokenizer.cc",
+    "sqlite_tokenizer.h",
     "sqlite_utils.cc",
     "sqlite_utils.h",
     "sqlite_utils.h",
