@@ -26,6 +26,7 @@
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/hash.h"
+#include "perfetto/ext/base/status_or.h"
 #include "src/trace_processor/db/table.h"
 #include "src/trace_processor/prelude/functions/sql_function.h"
 #include "src/trace_processor/prelude/table_functions/table_function.h"
@@ -90,10 +91,16 @@ class SqliteEngine {
   // Registers a trace processor C++ table function with SQLite.
   void RegisterTableFunction(std::unique_ptr<TableFunction> fn);
 
-  // Registers a SQLite virtual table module with the given name.
+  // TODO
+  base::StatusOr<ScopedStmt> PrepareStatement(const char* sql,
+                                              const char** tail_sql);
+
+  // END OF PUBLIC APIs
   //
-  // This API only exists for internal/legacy use: most callers should use
-  // one of the RegisterTable* APIs above.
+  // Most callers should never call never call the below APIs directly: they
+  // exist only for TraceProcessor internal usage.
+
+  // Registers a SQLite virtual table module with the given name.
   template <typename Vtab, typename Context>
   void RegisterVirtualTableModule(const std::string& module_name,
                                   Context ctx,
@@ -101,29 +108,17 @@ class SqliteEngine {
                                   bool updatable);
 
   // Declares a virtual table with SQLite.
-  //
-  // This API only exists for internal use. Most callers should never call this
-  // directly: instead use one of the RegisterTable* APIs above.
   base::Status DeclareVirtualTable(const std::string& create_stmt);
 
   // Saves a SQLite table across a pair of xDisconnect/xConnect callbacks.
-  //
-  // This API only exists for internal use. Most callers should never call this
-  // directly.
   base::Status SaveSqliteTable(const std::string& table_name,
                                std::unique_ptr<SqliteTable>);
 
   // Restores a SQLite table across a pair of xDisconnect/xConnect callbacks.
-  //
-  // This API only exists for internal use. Most callers should never call this
-  // directly.
   base::StatusOr<std::unique_ptr<SqliteTable>> RestoreSqliteTable(
       const std::string& table_name);
 
   // Gets the context for a registered SQL function.
-  //
-  // This API only exists for internal use. Most callers should never call this
-  // directly.
   void* GetFunctionContext(const std::string& name, int argc);
 
   sqlite3* db() const { return db_.get(); }

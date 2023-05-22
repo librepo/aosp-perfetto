@@ -19,6 +19,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <string>
 #include <type_traits>
 #include <unordered_map>
@@ -73,6 +74,8 @@
 #include "src/trace_processor/prelude/table_functions/table_function.h"
 #include "src/trace_processor/prelude/table_functions/view.h"
 #include "src/trace_processor/prelude/tables_views/tables_views.h"
+#include "src/trace_processor/sqlite/db_sqlite_table.h"
+#include "src/trace_processor/sqlite/perfetto_sql_transpiler.h"
 #include "src/trace_processor/sqlite/scoped_db.h"
 #include "src/trace_processor/sqlite/sql_stats_table.h"
 #include "src/trace_processor/sqlite/sqlite_table.h"
@@ -334,7 +337,8 @@ void IncrementCountForStmt(sqlite3_stmt* stmt,
 }
 
 base::Status PrepareAndStepUntilLastValidStmt(
-    sqlite3* db,
+    PerfettoSqlTranspiler* transpiler,
+    SqliteEngine* engine,
     const std::string& sql,
     ScopedStmt* output_stmt,
     IteratorImpl::StmtMetadata* metadata) {
@@ -364,11 +368,21 @@ base::Status PrepareAndStepUntilLastValidStmt(
   //    iterator to the last valid statement.
   for (const char* rem_sql = sql.c_str(); rem_sql && rem_sql[0];) {
     ScopedStmt cur_stmt;
+
+    PerfettoSqlTranspiler::TranspileResult transpile_result;
+    {
+      PERFETTO_TP_TRACE(metatrace::Category::QUERY, "PERFETTO_SQL_TRANSPILE");
+      auto transpiled_or = transpiler->Transpile(rem_sql, &rem_sql);
+      RETURN_IF_ERROR(transpiled_or.status());
+      transpile_result = std::move(transpiled_or.value());
+    }
+
     {
       PERFETTO_TP_TRACE(metatrace::Category::QUERY, "QUERY_PREPARE");
-      const char* tail = nullptr;
-      RETURN_IF_ERROR(sqlite_utils::PrepareStmt(db, rem_sql, &cur_stmt, &tail));
-      rem_sql = tail;
+      auto stmt_or = engine->PrepareStatement(
+          transpile_result.transpiled.c_str(), nullptr);
+      RETURN_IF_ERROR(stmt_or.status());
+      cur_stmt = std::move(stmt_or.value());
     }
 
     // The only situation where we'd have an ok status but also no prepared
@@ -376,6 +390,21 @@ base::Status PrepareAndStepUntilLastValidStmt(
     // this case, just continue to the next statement.
     if (!cur_stmt)
       continue;
+
+    // Bind any parameters required inside this statement.
+    for (uint32_t i = 0; i < transpile_result.bind_parameters.size(); ++i) {
+      const auto& param = transpile_result.bind_parameters[i];
+      int err =
+          sqlite3_bind_text(cur_stmt.get(), static_cast<int>(i + 1),
+                            param.c_str(), -1, sqlite_utils::kSqliteTransient);
+      if (err != SQLITE_OK) {
+        return base::ErrStatus(
+            "%s", sqlite_utils::FormatErrorMessage(
+                      nullptr, base::StringView(transpile_result.transpiled),
+                      engine->db(), err)
+                      .c_message());
+      }
+    }
 
     // Before stepping into |cur_stmt|, we need to finish iterating through
     // the previous statement so we don't have two clashing statements (e.g.
@@ -405,9 +434,11 @@ base::Status PrepareAndStepUntilLastValidStmt(
       int err = sqlite3_step(*cur_stmt);
       if (err != SQLITE_ROW && err != SQLITE_DONE) {
         return base::ErrStatus(
-            "%s", sqlite_utils::FormatErrorMessage(
-                      prev_stmt.get(), base::StringView(sql), db, err)
-                      .c_message());
+            "%s",
+            sqlite_utils::FormatErrorMessage(
+                prev_stmt.get(), base::StringView(transpile_result.transpiled),
+                engine->db(), err)
+                .c_message());
       }
     }
 
@@ -827,8 +858,8 @@ Iterator TraceProcessorImpl::ExecuteQuery(const std::string& sql) {
 
   ScopedStmt stmt;
   IteratorImpl::StmtMetadata metadata;
-  base::Status status =
-      PrepareAndStepUntilLastValidStmt(engine_.db(), sql, &stmt, &metadata);
+  base::Status status = PrepareAndStepUntilLastValidStmt(
+      &perfetto_sql_transpiler_, &engine_, sql, &stmt, &metadata);
   PERFETTO_DCHECK((status.ok() && stmt) || (!status.ok() && !stmt));
 
   std::unique_ptr<IteratorImpl> impl(
