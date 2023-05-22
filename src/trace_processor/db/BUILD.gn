@@ -33,8 +33,6 @@ source_set("db") {
     "sorting_overlay.h",
     "storage.cc",
     "storage.h",
-    "storage_overlay.cc",
-    "storage_overlay.h",
     "storage_variants.h",
     "table.cc",
     "table.h",
