@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "235cc7af_b18e3abf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-23T13:21:34Z",
+      "side": 1,
+      "message": "PTAL:\n\nCarlos — could you look at the overall readability?\nOmar — scroll-jank-related bits (the tests pass, but I do want to make sure that nothing will blow up).",
+      "revId": "603a77b432d1be2c23ae1f25ac608082a68454f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
