@@ -79,3 +79,45 @@ class TablesSched(TestSuite):
         81473010341386
         81473010352792
         """))
+
+  def test_sched_wakeup(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_wakeup_trace.atr'),
+        query="""
+        SELECT sched_wakeup.*, dur, cpu, state FROM sched_wakeup
+        JOIN thread_state ON thread_state.id = sched_wakeup.thread_state_id
+        ORDER BY ts LIMIT 10
+        """,
+        out=Csv("""
+        "id","type","ts","thread_state_id","irq_context","utid","waker_utid","dur","cpu","state"
+        0,"sched_wakeup",1735489999987,18,0,298,232,1853,"[NULL]","R"
+        1,"sched_wakeup",1735490823437,38,1,46,0,2693,"[NULL]","R"
+        2,"sched_wakeup",1735491480779,45,0,230,426,20412,"[NULL]","R"
+        3,"sched_wakeup",1735493407525,49,1,11,0,18791,"[NULL]","R"
+        4,"sched_wakeup",1735493519414,53,0,304,302,49853,"[NULL]","R"
+        5,"sched_wakeup",1735493600166,56,0,243,304,8411,"[NULL]","R"
+        6,"sched_wakeup",1735495220455,60,1,232,0,23057,"[NULL]","R"
+        7,"sched_wakeup",1735497358301,62,1,22,232,12106,"[NULL]","R"
+        8,"sched_wakeup",1735501384591,69,1,11,0,30611,"[NULL]","R"
+        9,"sched_wakeup",1735505326259,74,1,22,232,6468,"[NULL]","R"
+        """))
+
+  def test_raw_common_flags(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_wakeup_trace.atr'),
+        query="""
+        SELECT * FROM raw WHERE common_flags != 0 ORDER BY ts LIMIT 10
+        """,
+        out=Csv("""
+        "id","type","ts","name","cpu","utid","arg_set_id","common_flags"
+        3,"ftrace_event",1735489788930,"sched_waking",0,300,4,1
+        4,"ftrace_event",1735489812571,"sched_waking",0,300,5,1
+        5,"ftrace_event",1735489833977,"sched_waking",1,305,6,1
+        8,"ftrace_event",1735489876788,"sched_waking",1,297,9,1
+        9,"ftrace_event",1735489879097,"sched_waking",0,304,10,1
+        12,"ftrace_event",1735489933912,"sched_waking",0,428,13,1
+        14,"ftrace_event",1735489972385,"sched_waking",1,232,15,1
+        17,"ftrace_event",1735489999987,"sched_waking",1,232,15,1
+        19,"ftrace_event",1735490039439,"sched_waking",1,298,18,1
+        20,"ftrace_event",1735490042084,"sched_waking",1,298,19,1
+        """))

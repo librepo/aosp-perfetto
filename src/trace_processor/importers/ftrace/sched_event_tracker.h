@@ -75,7 +75,8 @@ class SchedEventTracker : public Destructible {
                               uint32_t wakee_pid,
                               int32_t target_cpu,
                               int32_t prio,
-                              StringId comm_id);
+                              StringId comm_id,
+                              uint32_t common_flags);
 
  private:
   // Information retained from the preceding sched_switch seen on a given cpu.
