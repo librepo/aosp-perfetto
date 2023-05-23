@@ -170,6 +170,7 @@ RAW_TABLE = Table(
         C('cpu', CppUint32()),
         C('utid', CppTableId(THREAD_TABLE)),
         C('arg_set_id', CppUint32()),
+        C('common_flags', CppUint32())
     ],
     tabledoc=TableDoc(
         doc='''
