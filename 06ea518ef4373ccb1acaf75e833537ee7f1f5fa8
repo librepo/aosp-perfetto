@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b681b7e_6fbb5c49",
+        "filename": "ui/src/frontend/logs_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-23T09:41:27Z",
+      "side": 0,
+      "message": "nice! 🎉",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 42
+      },
+      "revId": "06ea518ef4373ccb1acaf75e833537ee7f1f5fa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
