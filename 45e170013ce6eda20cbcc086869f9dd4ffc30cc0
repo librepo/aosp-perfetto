@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "369948b7_bed4dea1",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T11:22:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "291ec186_b5400ade",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 42
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efb4ef5c_bd669cab",
@@ -95,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb54cc25_e9d4c999",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T11:22:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bb4548b7_3b03717f",
+      "range": {
+        "startLine": 238,
+        "startChar": 26,
+        "endLine": 238,
+        "endChar": 52
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80c28e22_d4eb5300",
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "I don\u0027t think so. We can get here with that constraint tbh. We should just return no rows.",
       "parentUuid": "80c28e22_d4eb5300",
+      "range": {
+        "startLine": 239,
+        "startChar": 33,
+        "endLine": 239,
+        "endChar": 54
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f72d740_83b0dd5c",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T11:22:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "49672ab9_e0ae09a2",
       "range": {
         "startLine": 239,
         "startChar": 33,
@@ -330,6 +402,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3712a7ed_a3153937",
+        "filename": "src/trace_processor/db/storage/numeric_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T11:22:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "83354caa_817a7dc5",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 27
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aea9c06_34bf1f8b",
@@ -461,6 +557,30 @@
       "side": 1,
       "message": "Size implies it\u0027s the size of the memory backing indices. Count implies it might be a subset. I\u0027d stick to count.",
       "parentUuid": "2fe351c0_8947a62f",
+      "range": {
+        "startLine": 46,
+        "startChar": 34,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd71c0f8_f6a24bed",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T11:22:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4920672f_e4e6d446",
       "range": {
         "startLine": 46,
         "startChar": 34,
