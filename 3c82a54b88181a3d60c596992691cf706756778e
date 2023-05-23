@@ -51,6 +51,29 @@
       "parentUuid": "6c6c150f_71379289",
       "revId": "3c82a54b88181a3d60c596992691cf706756778e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3828ef2_a7a29b5e",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-23T09:33:29Z",
+      "side": 1,
+      "message": "Thinking about it you might want traced_perf also (stack sampling) but also if you want to wait until the time comes its not a big deal.",
+      "range": {
+        "startLine": 106,
+        "startChar": 25,
+        "endLine": 106,
+        "endChar": 38
+      },
+      "revId": "3c82a54b88181a3d60c596992691cf706756778e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
