@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de6294c7_946174e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-23T14:26:48Z",
+      "side": 1,
+      "message": "Steve: ptal thanks! :)\nKenzie: just an fyi, I tested and this should be a noop.",
+      "revId": "ef5edc52f82f2613ced835c51f8197966288051a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
