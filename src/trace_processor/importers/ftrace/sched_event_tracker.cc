@@ -214,7 +214,8 @@ void SchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
                                                uint32_t wakee_pid,
                                                int32_t target_cpu,
                                                int32_t prio,
-                                               StringId comm_id) {
+                                               StringId comm_id,
+                                               uint32_t common_flags) {
   // At this stage all events should be globally timestamp ordered.
   if (ts < context_->event_tracker->max_timestamp()) {
     PERFETTO_ELOG(
@@ -241,7 +242,7 @@ void SchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
   if (PERFETTO_LIKELY(context_->config.ingest_ftrace_in_raw_table)) {
     // Add an entry to the raw table.
     RawId id = context_->storage->mutable_ftrace_event_table()
-                   ->Insert({ts, sched_waking_id_, cpu, curr_utid})
+                   ->Insert({ts, sched_waking_id_, cpu, curr_utid, 0, common_flags})
                    .id;
 
     using SW = protos::pbzero::SchedWakingFtraceEvent;
@@ -259,7 +260,7 @@ void SchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
   // Add a waking entry to the ThreadState table.
   auto wakee_utid = context_->process_tracker->GetOrCreateThread(wakee_pid);
   ThreadStateTracker::GetOrCreate(context_)->PushWakingEvent(ts, wakee_utid,
-                                                             curr_utid);
+                                                             curr_utid, common_flags);
 }
 
 PERFETTO_ALWAYS_INLINE

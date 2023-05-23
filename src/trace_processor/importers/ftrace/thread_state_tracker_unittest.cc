@@ -102,14 +102,14 @@ TEST_F(ThreadStateTrackerUnittest, BasicPushSchedSwitchEvent) {
 }
 
 TEST_F(ThreadStateTrackerUnittest, StartWithWakingEvent) {
-  tracker_->PushWakingEvent(10, THREAD_A, THREAD_C);
+  tracker_->PushWakingEvent(10, THREAD_A, THREAD_C, 0);
   ASSERT_EQ(context_.storage->thread_state_table().row_count(), 0ul);
 }
 
 TEST_F(ThreadStateTrackerUnittest, BasicWakingEvent) {
   tracker_->PushSchedSwitchEvent(10, CPU_A, THREAD_A, StringIdOf("S"),
                                  THREAD_B);
-  tracker_->PushWakingEvent(20, THREAD_A, THREAD_C);
+  tracker_->PushWakingEvent(20, THREAD_A, THREAD_C, 0);
 
   ASSERT_EQ(context_.storage->thread_state_table().row_count(), 3ul);
   auto row_it = ThreadStateIterator();
@@ -183,12 +183,12 @@ TEST_F(ThreadStateTrackerUnittest, SchedSwitchForcedMigration) {
 }
 
 TEST_F(ThreadStateTrackerUnittest, SchedWakingBigTest) {
-  tracker_->PushWakingEvent(1, 8, 11);
+  tracker_->PushWakingEvent(1, 8, 11, 0);
   tracker_->PushSchedSwitchEvent(2, CPU_A, 11, StringIdOf("S"), 0);
   tracker_->PushSchedSwitchEvent(3, CPU_A, 8, StringIdOf("S"), 0);
   tracker_->PushSchedSwitchEvent(4, CPU_A, 17771, StringIdOf("S"), 17772);
   tracker_->PushSchedSwitchEvent(5, CPU_A, 17772, StringIdOf("S"), 0);
-  tracker_->PushWakingEvent(6, 18, 0);
+  tracker_->PushWakingEvent(6, 18, 0, 0);
   tracker_->PushSchedSwitchEvent(7, CPU_A, 0, StringIdOf(kRunnable), 18);
 
   auto rows_it = ThreadStateIterator();

@@ -214,6 +214,44 @@ THREAD_STATE_TABLE = Table(
                 '''
         }))
 
+SCHED_WAKEUP_TABLE = Table(
+    python_module=__file__,
+    class_name='SchedWakeupTable',
+    sql_name='sched_wakeup',
+    columns=[
+        C('ts', CppInt64(), flags=ColumnFlag.SORTED),
+        C('thread_state_id', CppInt64()),
+        C('irq_context', CppOptional(CppUint32())),
+        C('utid', CppUint32()),
+        C('waker_utid', CppUint32()),
+    ],
+    tabledoc=TableDoc(
+        doc='''
+          This table contains the scheduling wakeups of every thread on the
+          system during the trace.
+
+          Most of these rows will have a corresponding row in the |thread_state| table with |state| = 'R'
+          or 'R+'. The ones that don't are wakeups while the thread was already running. In this case,
+          they will be associated to the first runnable state that actually got the thread running.
+        ''',
+        group='Events',
+        columns={
+            'ts':
+                'The timestamp at the start of the slice (in nanoseconds).',
+            'thread_state_id':
+                'The id of the row in the thread_state table that this row is associated with.',
+            'process_context':
+                '''Whether the wakeup was from process context or interrupt context.''',
+            'utid':
+                '''The thread's unique id in the trace..''',
+            'waker_utid':
+                '''
+                  The unique thread id of the thread which caused a wakeup of
+                  this thread.
+                '''
+        }))
+
+
 GPU_SLICE_TABLE = Table(
     python_module=__file__,
     class_name='GpuSliceTable',
@@ -383,4 +421,5 @@ ALL_TABLES = [
     SCHED_SLICE_TABLE,
     SLICE_TABLE,
     THREAD_STATE_TABLE,
+    SCHED_WAKEUP_TABLE
 ]

@@ -126,7 +126,7 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
         wakee_pid.value(), name_id, ThreadNamePriority::kFtrace);
 
     ThreadStateTracker::GetOrCreate(context_)->PushWakingEvent(
-        line.ts, wakee_utid, utid);
+        line.ts, wakee_utid, utid, 0);
 
   } else if (line.event_name == "cpu_frequency") {
     std::optional<uint32_t> event_cpu = base::StringToUInt32(args["cpu_id"]);
