@@ -377,8 +377,10 @@ struct PerfettoDsImplTracerIterator PerfettoDsImplTraceIterateBegin(
     return ret;
   }
   DataSourceType::InstancesIterator it =
-      ds_impl->cpp_type.BeginIteration<TracePointTraits>(cached_instances, *tls,
-                                                         &ds_impl->cpp_type);
+      DataSourceType::InstancesIterator::CreateFromCachedInstances(
+          cached_instances);
+  ds_impl->cpp_type.IterateActiveInstances<TracePointTraits>(
+      &it, *tls, &ds_impl->cpp_type, []() { return false; });
   ret.inst_id = it.i;
   (*tls)->root_tls->cached_instances = it.cached_instances;
   ret.tracer = reinterpret_cast<struct PerfettoDsTracerImpl*>(it.instance);
@@ -401,8 +403,8 @@ void PerfettoDsImplTraceIterateNext(
   it.instance =
       reinterpret_cast<DataSourceInstanceThreadLocalState*>(iterator->tracer);
 
-  ds_impl->cpp_type.NextIteration<TracePointTraits>(&it, tls,
-                                                    &ds_impl->cpp_type);
+  ds_impl->cpp_type.ResumeActiveInstancesIteration<TracePointTraits>(
+      &it, tls, &ds_impl->cpp_type, []() { return false; });
 
   iterator->inst_id = it.i;
   tls->root_tls->cached_instances = it.cached_instances;

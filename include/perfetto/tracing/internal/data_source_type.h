@@ -145,6 +145,12 @@ class PERFETTO_EXPORT_COMPONENT DataSourceType {
   }
 
   struct InstancesIterator {
+    static InstancesIterator CreateFromCachedInstances(uint32_t instances) {
+      InstancesIterator it;
+      it.cached_instances = instances;
+      it.i = 0;
+      return it;
+    }
     // A bitmap of the currenly active instances.
     uint32_t cached_instances;
     // The current instance index.
@@ -153,85 +159,29 @@ class PERFETTO_EXPORT_COMPONENT DataSourceType {
     DataSourceInstanceThreadLocalState* instance;
   };
 
-  // Returns an iterator to the active instances of this data source type.
+  // Iterates the active instances of this data source type.
   //
-  // `cached_instances` is a copy of the bitmap of the active instances for this
-  // data source type (usually just a copy of ValidInstances(), but can be
-  // customized).
+  // `*iterator` stores the iteration state. It must be initialized with
+  // `CreateFromCachedInstances()`, the first time the function is called. The
+  // state is stored here, because iteration can be interrupted and resumed
+  // later.
   //
-  // `tls_state` is the thread local pointer obtained from TracePrologue.
-  //
-  // `TracePointTraits` and `trace_point_data` are customization point for
-  // getting the active instances bitmap.
-  template <typename TracePointTraits>
-  InstancesIterator BeginIteration(
-      uint32_t cached_instances,
-      DataSourceThreadLocalState* tls_state,
-      typename TracePointTraits::TracePointData trace_point_data)
-      PERFETTO_ALWAYS_INLINE {
-    InstancesIterator it{};
-    it.cached_instances = cached_instances;
-    FirstActiveInstance<TracePointTraits>(&it, tls_state, trace_point_data);
-    return it;
-  }
-
-  // Advances `*iterator` to point to the next active instance of this data
-  // source type.
-  //
-  // `tls_state` is the thread local pointer obtained from TracePrologue.
+  // `tls_state` must point to the internal per data source type thread local
+  // state.
   //
   // `TracePointTraits` and `trace_point_data` are customization point for
   // getting the active instances bitmap.
-  template <typename TracePointTraits>
-  void NextIteration(InstancesIterator* iterator,
-                     DataSourceThreadLocalState* tls_state,
-                     typename TracePointTraits::TracePointData trace_point_data)
-      PERFETTO_ALWAYS_INLINE {
-    iterator->i++;
-    FirstActiveInstance<TracePointTraits>(iterator, tls_state,
-                                          trace_point_data);
-  }
-
-  void* GetIncrementalState(
-      internal::DataSourceInstanceThreadLocalState* tls_inst,
-      uint32_t instance_index) {
-    // Recreate incremental state data if it has been reset by the service.
-    if (tls_inst->incremental_state_generation !=
-        static_state()->incremental_state_generation.load(
-            std::memory_order_relaxed)) {
-      tls_inst->incremental_state.reset();
-      CreateIncrementalState(tls_inst, instance_index);
-    }
-    return tls_inst->incremental_state.get();
-  }
-
-  std::atomic<uint32_t>* valid_instances() { return &state_.valid_instances; }
-
-  DataSourceStaticState* static_state() { return &state_; }
-
- private:
-  void CreateIncrementalState(
-      internal::DataSourceInstanceThreadLocalState* tls_inst,
-      uint32_t instance_index) {
-    PERFETTO_DCHECK(create_incremental_state_fn_ != nullptr);
-    tls_inst->incremental_state =
-        create_incremental_state_fn_(tls_inst, instance_index, user_arg_);
-    tls_inst->incremental_state_generation =
-        static_state()->incremental_state_generation.load(
-            std::memory_order_relaxed);
-  }
-
-  void PopulateTlsInst(DataSourceInstanceThreadLocalState* tls_inst,
-                       DataSourceState* instance_state,
-                       uint32_t instance_index);
-
-  // Advances `*iterator` to the first active instance whose index is greater or
-  // equal than `iterator->i`.
-  template <typename TracePointTraits>
-  void FirstActiveInstance(
+  //
+  // `do_fn` is called for every active instance. If it returns true, the
+  // iteration will continue, if it returns false, the iteration will be
+  // suspended and can be resumed later by calling
+  // ResumeActiveInstancesIteration() with the same parameters.
+  template <typename TracePointTraits, typename Lambda>
+  void IterateActiveInstances(
       InstancesIterator* iterator,
       DataSourceThreadLocalState* tls_state,
-      typename TracePointTraits::TracePointData trace_point_data) {
+      typename TracePointTraits::TracePointData trace_point_data,
+      Lambda do_fn) PERFETTO_ALWAYS_INLINE {
     iterator->instance = nullptr;
     for (; iterator->i < kMaxDataSourceInstances; iterator->i++) {
       DataSourceState* instance_state =
@@ -278,9 +228,57 @@ class PERFETTO_EXPORT_COMPONENT DataSourceType {
         PopulateTlsInst(&tls_inst, instance_state, iterator->i);
       }
       iterator->instance = &tls_inst;
-      break;
+      if (!do_fn()) {
+        break;
+      }
     }
   }
+
+  // Resumes a previously suspended iteration initiated by
+  // IterateActiveInstances(). The parameters are the same.
+  template <typename TracePointTraits, typename Lambda>
+  void ResumeActiveInstancesIteration(
+      InstancesIterator* iterator,
+      DataSourceThreadLocalState* tls_state,
+      typename TracePointTraits::TracePointData trace_point_data,
+      Lambda do_fn) PERFETTO_ALWAYS_INLINE {
+    iterator->i++;
+    IterateActiveInstances<TracePointTraits>(iterator, tls_state,
+                                             trace_point_data, do_fn);
+  }
+
+  void* GetIncrementalState(
+      internal::DataSourceInstanceThreadLocalState* tls_inst,
+      uint32_t instance_index) {
+    // Recreate incremental state data if it has been reset by the service.
+    if (tls_inst->incremental_state_generation !=
+        static_state()->incremental_state_generation.load(
+            std::memory_order_relaxed)) {
+      tls_inst->incremental_state.reset();
+      CreateIncrementalState(tls_inst, instance_index);
+    }
+    return tls_inst->incremental_state.get();
+  }
+
+  std::atomic<uint32_t>* valid_instances() { return &state_.valid_instances; }
+
+  DataSourceStaticState* static_state() { return &state_; }
+
+ private:
+  void CreateIncrementalState(
+      internal::DataSourceInstanceThreadLocalState* tls_inst,
+      uint32_t instance_index) {
+    PERFETTO_DCHECK(create_incremental_state_fn_ != nullptr);
+    tls_inst->incremental_state =
+        create_incremental_state_fn_(tls_inst, instance_index, user_arg_);
+    tls_inst->incremental_state_generation =
+        static_state()->incremental_state_generation.load(
+            std::memory_order_relaxed);
+  }
+
+  void PopulateTlsInst(DataSourceInstanceThreadLocalState* tls_inst,
+                       DataSourceState* instance_state,
+                       uint32_t instance_index);
 
   // Note that the returned object is one per-thread per-data-source-type, NOT
   // per data-source *instance*.
