@@ -52,9 +52,12 @@ export type RouteArgs = {
 
   // These are transient and are really set only on startup.
   openFromAndroidBugTool?: string;
-  s?: string;    // For permalinks.
-  p?: string;    // DEPRECATED: for #!/record?p=cpu subpages (b/191255021).
-  url?: string;  // For fetching traces from Cloud Storage.
+  s?: string;     // For permalinks.
+  p?: string;     // DEPRECATED: for #!/record?p=cpu subpages (b/191255021).
+  url?: string;   // For fetching traces from Cloud Storage.
+  mode?: string;  // For the mode of the UI. Valid values: 'embedded'
+  hideSidebar?: string;  // Should show the side bar or not. Valid values:
+                         // 'true', 'false'.
 };
 
 export interface RoutesMap {
