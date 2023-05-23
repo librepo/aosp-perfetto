@@ -405,13 +405,14 @@ class DataSource : public DataSourceBase {
       return;
     }
 
-    for (internal::DataSourceType::InstancesIterator it =
-             Helper::type().template BeginIteration<Traits>(
-                 cached_instances, tls_state_, trace_point_data);
-         it.instance; Helper::type().template NextIteration<Traits>(
-             &it, tls_state_, trace_point_data)) {
-      tracing_fn(TraceContext(it.instance, it.i));
-    }
+    internal::DataSourceType::InstancesIterator iterator =
+        internal::DataSourceType::InstancesIterator::CreateFromCachedInstances(
+            cached_instances);
+    Helper::type().template IterateActiveInstances<Traits>(
+        &iterator, tls_state_, trace_point_data, [&]() PERFETTO_ALWAYS_INLINE {
+          tracing_fn(TraceContext(iterator.instance, iterator.i));
+          return true;
+        });
 
     Helper::type().TraceEpilogue(tls_state_);
   }
