@@ -216,6 +216,7 @@ namespace perfetto {
 namespace shlib {
 
 struct TrackEventIncrementalState {
+  struct PerfettoTeLlImplIncr pub = {};
   // A heap-allocated message for storing newly seen interned data while we are
   // in the middle of writing a track event. When a track event wants to write
   // new interned data into the trace, it is first serialized into this message
@@ -223,7 +224,6 @@ struct TrackEventIncrementalState {
   // The message is cached here as a part of incremental state so that we can
   // reuse the underlying buffer allocation for subsequently written interned
   // data.
-  uint64_t last_timestamp_ns = 0;
   protozero::HeapBuffered<protos::pbzero::InternedData>
       serialized_interned_data;
   bool was_cleared = true;
@@ -239,27 +239,26 @@ struct TrackEventTlsState {
   explicit TrackEventTlsState(const TraceContext& trace_context) {
     auto locked_ds = trace_context.GetDataSourceLocked();
     bool disable_incremental_timestamps = false;
-    timestamp_unit_multiplier = 1;
+    pub.timestamp_unit_multiplier = 1;
     if (locked_ds.valid()) {
       const auto& config = locked_ds->GetConfig();
       disable_incremental_timestamps = config.disable_incremental_timestamps();
       if (config.has_timestamp_unit_multiplier() &&
           config.timestamp_unit_multiplier() != 0) {
-        timestamp_unit_multiplier = config.timestamp_unit_multiplier();
+        pub.timestamp_unit_multiplier = config.timestamp_unit_multiplier();
       }
     }
     if (disable_incremental_timestamps) {
-      if (timestamp_unit_multiplier == 1) {
-        default_clock_id = PERFETTO_I_CLOCK_INCREMENTAL_UNDERNEATH;
+      if (pub.timestamp_unit_multiplier == 1) {
+        pub.default_clock_id = PERFETTO_I_CLOCK_INCREMENTAL_UNDERNEATH;
       } else {
-        default_clock_id = PERFETTO_TE_TIMESTAMP_TYPE_ABSOLUTE;
+        pub.default_clock_id = PERFETTO_TE_TIMESTAMP_TYPE_ABSOLUTE;
       }
     } else {
-      default_clock_id = PERFETTO_TE_TIMESTAMP_TYPE_INCREMENTAL;
+      pub.default_clock_id = PERFETTO_TE_TIMESTAMP_TYPE_INCREMENTAL;
     }
   }
-  uint32_t default_clock_id;
-  uint64_t timestamp_unit_multiplier;
+  struct PerfettoTeLlImplTls pub = {};
 };
 
 struct TrackEventDataSourceTraits : public perfetto::DefaultDataSourceTraits {
@@ -513,24 +512,24 @@ NewTracePacketInternal(perfetto::TraceWriterBase* trace_writer,
                        const perfetto::shlib::TrackEventTlsState& tls_state,
                        perfetto::TraceTimestamp timestamp,
                        uint32_t seq_flags) {
-  if (PERFETTO_UNLIKELY(tls_state.default_clock_id !=
+  if (PERFETTO_UNLIKELY(tls_state.pub.default_clock_id !=
                             PERFETTO_TE_TIMESTAMP_TYPE_INCREMENTAL &&
                         timestamp.clock_id ==
                             PERFETTO_TE_TIMESTAMP_TYPE_INCREMENTAL)) {
-    timestamp.clock_id = tls_state.default_clock_id;
+    timestamp.clock_id = tls_state.pub.default_clock_id;
   }
   auto packet = trace_writer->NewTracePacket();
-  auto ts_unit_multiplier = tls_state.timestamp_unit_multiplier;
+  auto ts_unit_multiplier = tls_state.pub.timestamp_unit_multiplier;
   if (PERFETTO_LIKELY(timestamp.clock_id ==
                       PERFETTO_TE_TIMESTAMP_TYPE_INCREMENTAL)) {
-    if (PERFETTO_LIKELY(incr_state->last_timestamp_ns <= timestamp.value)) {
+    if (PERFETTO_LIKELY(incr_state->pub.last_timestamp_ns <= timestamp.value)) {
       // No need to set the clock id here, since
       // PERFETTO_TE_TIMESTAMP_TYPE_INCREMENTAL is the clock id assumed by
       // default.
-      auto time_diff_ns = timestamp.value - incr_state->last_timestamp_ns;
+      auto time_diff_ns = timestamp.value - incr_state->pub.last_timestamp_ns;
       auto time_diff_units = time_diff_ns / ts_unit_multiplier;
       packet->set_timestamp(time_diff_units);
-      incr_state->last_timestamp_ns += time_diff_units * ts_unit_multiplier;
+      incr_state->pub.last_timestamp_ns += time_diff_units * ts_unit_multiplier;
     } else {
       packet->set_timestamp(timestamp.value / ts_unit_multiplier);
       packet->set_timestamp_clock_id(
@@ -539,7 +538,7 @@ NewTracePacketInternal(perfetto::TraceWriterBase* trace_writer,
               : static_cast<uint32_t>(PERFETTO_TE_TIMESTAMP_TYPE_ABSOLUTE));
     }
   } else if (PERFETTO_LIKELY(timestamp.clock_id ==
-                             tls_state.default_clock_id)) {
+                             tls_state.pub.default_clock_id)) {
     packet->set_timestamp(timestamp.value / ts_unit_multiplier);
   } else {
     packet->set_timestamp(timestamp.value);
@@ -565,12 +564,12 @@ void ResetIncrementalStateIfRequired(
     sequence_timestamp = TrackEventInternal::GetTraceTime();
   }
 
-  incr_state->last_timestamp_ns = sequence_timestamp.value;
+  incr_state->pub.last_timestamp_ns = sequence_timestamp.value;
   auto tid = perfetto::base::GetThreadId();
   auto pid = perfetto::Platform::GetCurrentProcessId();
   uint64_t thread_track_uuid =
       perfetto_te_process_track_uuid ^ static_cast<uint64_t>(tid);
-  auto ts_unit_multiplier = tls_state.timestamp_unit_multiplier;
+  auto ts_unit_multiplier = tls_state.pub.timestamp_unit_multiplier;
   {
     // Mark any incremental state before this point invalid. Also set up
     // defaults so that we don't need to repeat constant data for each packet.
@@ -578,12 +577,13 @@ void ResetIncrementalStateIfRequired(
         trace_writer, incr_state, tls_state, timestamp,
         perfetto::protos::pbzero::TracePacket::SEQ_INCREMENTAL_STATE_CLEARED);
     auto defaults = packet->set_trace_packet_defaults();
-    defaults->set_timestamp_clock_id(tls_state.default_clock_id);
+    defaults->set_timestamp_clock_id(tls_state.pub.default_clock_id);
     // Establish the default track for this event sequence.
     auto track_defaults = defaults->set_track_event_defaults();
     track_defaults->set_track_uuid(thread_track_uuid);
 
-    if (tls_state.default_clock_id != PERFETTO_I_CLOCK_INCREMENTAL_UNDERNEATH) {
+    if (tls_state.pub.default_clock_id !=
+        PERFETTO_I_CLOCK_INCREMENTAL_UNDERNEATH) {
       perfetto::protos::pbzero::ClockSnapshot* clocks =
           packet->set_clock_snapshot();
       // Trace clock.
@@ -592,7 +592,7 @@ void ResetIncrementalStateIfRequired(
       trace_clock->set_clock_id(PERFETTO_I_CLOCK_INCREMENTAL_UNDERNEATH);
       trace_clock->set_timestamp(sequence_timestamp.value);
 
-      if (PERFETTO_LIKELY(tls_state.default_clock_id ==
+      if (PERFETTO_LIKELY(tls_state.pub.default_clock_id ==
                           PERFETTO_TE_TIMESTAMP_TYPE_INCREMENTAL)) {
         // Delta-encoded incremental clock in nanoseconds by default but
         // configurable by |tls_state.timestamp_unit_multiplier|.
@@ -850,8 +850,9 @@ void PerfettoTeInit(void) {
 
 struct PerfettoTeTimestamp PerfettoTeGetTimestamp(void) {
   struct PerfettoTeTimestamp ret;
-  ret.clock_id = PERFETTO_TE_TIMESTAMP_TYPE_BOOT;
-  ret.value = TrackEventInternal::GetTimeNs();
+  perfetto::TraceTimestamp ts = TrackEventInternal::GetTraceTime();
+  ret.clock_id = ts.clock_id;
+  ret.value = ts.value;
   return ret;
 }
 
@@ -1084,8 +1085,7 @@ static void FillIterator(
                                   track_event_tls, tts);
 
   iterator->incr = reinterpret_cast<struct PerfettoTeLlImplIncr*>(incr_state);
-  iterator->tls =
-      reinterpret_cast<struct PerfettoTeLlImplTls*>(&track_event_tls);
+  iterator->tls = &track_event_tls.pub;
 }
 
 struct PerfettoTeLlImplIterator PerfettoTeLlImplBegin(
