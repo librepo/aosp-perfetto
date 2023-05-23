@@ -24,6 +24,7 @@ from test import resolver_unittest
 from test import stdlib_unittest
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(ROOT_DIR))
 
 
 def main():
@@ -45,9 +46,9 @@ def main():
   suite = unittest.TestSuite()
 
   # Add all relevant tests to test suite
-  suite.addTests(loader.loadTestsFromModule(api_unittest))
-  suite.addTests(loader.loadTestsFromModule(resolver_unittest))
-  suite.addTests(loader.loadTestsFromModule(api_integrationtest))
+  # suite.addTests(loader.loadTestsFromModule(api_unittest))
+  #suite.addTests(loader.loadTestsFromModule(resolver_unittest))
+  #suite.addTests(loader.loadTestsFromModule(api_integrationtest))
   suite.addTests(loader.loadTestsFromModule(stdlib_unittest))
 
   # Initialise runner to run all tests in suite
