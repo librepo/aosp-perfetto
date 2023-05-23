@@ -247,9 +247,12 @@ void FtraceTokenizer::TokenizeFtraceCompactSchedWaking(
   auto tcpu_it = compact.waking_target_cpu(&parse_error);
   auto prio_it = compact.waking_prio(&parse_error);
   auto comm_it = compact.waking_comm_index(&parse_error);
+  auto common_flags_it = compact.waking_common_flags(&parse_error);
 
-  for (; timestamp_it && pid_it && tcpu_it && prio_it && comm_it;
-       ++timestamp_it, ++pid_it, ++tcpu_it, ++prio_it, ++comm_it) {
+  for (; timestamp_it && pid_it && tcpu_it && prio_it && comm_it &&
+         common_flags_it;
+       ++timestamp_it, ++pid_it, ++tcpu_it, ++prio_it, ++comm_it,
+       ++common_flags_it) {
     InlineSchedWaking event{};
 
     // delta-encoded timestamp
@@ -263,6 +266,7 @@ void FtraceTokenizer::TokenizeFtraceCompactSchedWaking(
     event.pid = *pid_it;
     event.target_cpu = *tcpu_it;
     event.prio = *prio_it;
+    event.common_flags = *common_flags_it;
 
     base::StatusOr<int64_t> timestamp =
         ResolveTraceTime(context_, clock_id, event_timestamp);

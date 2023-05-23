@@ -50,7 +50,8 @@ void ThreadStateTracker::PushSchedSwitchEvent(int64_t event_ts,
 
 void ThreadStateTracker::PushWakingEvent(int64_t event_ts,
                                          UniqueTid utid,
-                                         UniqueTid waker_utid) {
+                                         UniqueTid waker_utid,
+                                         std::optional<uint32_t> common_flags) {
   // Only open new runnable state if thread already had a sched switch event.
   if (!HasPreviousRowNumbersForUtid(utid)) {
     return;
@@ -62,12 +63,18 @@ void ThreadStateTracker::PushWakingEvent(int64_t event_ts,
   // is running), we just ignore the waking event. See b/186509316 for details
   // and an example on when this happens. Only blocked events can be waken up.
   if (!IsBlocked(last_row_ref.state())) {
+    // If common_flags contains TRACE_FLAG_HARDIRQ | TRACE_FLAG_SOFTIRQ, wakeup
+    // was emitted in interrupt context, drop waker_utid as it's misattributed
+    AddSchedWakeup(event_ts,
+                   prev_row_numbers_for_thread_[utid]->last_row.row_number(),
+                   utid, std::make_optional(waker_utid), common_flags);
     return;
   }
 
   // Close the sleeping state and open runnable state.
   ClosePendingState(event_ts, utid, false);
-  AddOpenState(event_ts, utid, runnable_string_id_, std::nullopt, waker_utid);
+  AddOpenState(event_ts, utid, runnable_string_id_, std::nullopt, waker_utid,
+               common_flags);
 }
 
 void ThreadStateTracker::PushNewTaskEvent(int64_t event_ts,
@@ -103,7 +110,8 @@ void ThreadStateTracker::AddOpenState(int64_t ts,
                                       UniqueTid utid,
                                       StringId state,
                                       std::optional<uint32_t> cpu,
-                                      std::optional<UniqueTid> waker_utid) {
+                                      std::optional<UniqueTid> waker_utid,
+                                      std::optional<uint32_t> common_flags) {
   // Ignore utid 0 because it corresponds to the swapper thread which doesn't
   // make sense to insert.
   if (utid == 0)
@@ -133,6 +141,22 @@ void ThreadStateTracker::AddOpenState(int64_t ts,
     prev_row_numbers_for_thread_[utid] = RelatedRows{row_num, row_num};
   } else /* if (IsRunnable(state)) */ {
     prev_row_numbers_for_thread_[utid]->last_row = row_num;
+  }
+
+  AddSchedWakeup(ts, row_num.row_number(), utid, waker_utid, common_flags);
+}
+
+void ThreadStateTracker::AddSchedWakeup(int64_t ts,
+                                        uint32_t thread_state_id,
+                                        UniqueTid utid,
+                                        std::optional<UniqueTid> waker_utid,
+                                        std::optional<uint32_t> common_flags) {
+  if (waker_utid.has_value() && common_flags.has_value()) {
+    // If common_flags contains TRACE_FLAG_HARDIRQ | TRACE_FLAG_SOFTIRQ, wakeup
+    // was emitted in interrupt context, drop waker_utid as it's misattributed
+    storage_->mutable_sched_wakeup_table()->Insert(
+        {ts, thread_state_id, *common_flags & (0x08 | 0x10) ? 1 : 0, utid,
+         *waker_utid});
   }
 }
 
