@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "291ec186_b5400ade",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:18:16Z",
+      "side": 1,
+      "message": "Agreed we do want to optimize binary size: however, this is no worse and likely even better than what we had before. The reason: we were calling visit twice meaning we were generating all the same code here anyway. In any case, I think we can look into this if it becomes a problem as it will be very obvious if this function is an issue.",
+      "parentUuid": "3cc26cb1_14d79bb6",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 42
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efb4ef5c_bd669cab",
         "filename": "src/trace_processor/db/storage/numeric_storage.cc",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-23T09:07:23Z",
       "side": 1,
       "message": "I don\u0027t think this is valid. Binary search intrinsic has proper implementation.",
+      "range": {
+        "startLine": 238,
+        "startChar": 26,
+        "endLine": 238,
+        "endChar": 52
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb4548b7_3b03717f",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:18:16Z",
+      "side": 1,
+      "message": "I just copied what you had before. Done.",
+      "parentUuid": "efb4ef5c_bd669cab",
       "range": {
         "startLine": 238,
         "startChar": 26,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49672ab9_e0ae09a2",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:18:16Z",
+      "side": 1,
+      "message": "I don\u0027t think so. We can get here with that constraint tbh. We should just return no rows.",
+      "parentUuid": "80c28e22_d4eb5300",
+      "range": {
+        "startLine": 239,
+        "startChar": 33,
+        "endLine": 239,
+        "endChar": 54
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b4c91ea_994873d6",
         "filename": "src/trace_processor/db/storage/numeric_storage.cc",
         "patchSetId": 4
@@ -83,6 +155,30 @@
       "writtenOn": "2023-05-23T09:07:23Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 263,
+        "startChar": 26,
+        "endLine": 263,
+        "endChar": 52
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48ec151_57ee11d8",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b4c91ea_994873d6",
       "range": {
         "startLine": 263,
         "startChar": 26,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "024be4a8_bb8be5f0",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1509002b_3a32605c",
+      "range": {
+        "startLine": 264,
+        "startChar": 32,
+        "endLine": 264,
+        "endChar": 54
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0a9a7dc_06d6f8b8",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-05-23T09:07:23Z",
       "side": 1,
       "message": "I think there should be a comment for what this class is supposed to do/store",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e5d44d_594ce6a8",
+        "filename": "src/trace_processor/db/storage/numeric_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0a9a7dc_06d6f8b8",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -164,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83354caa_817a7dc5",
+        "filename": "src/trace_processor/db/storage/numeric_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:18:16Z",
+      "side": 1,
+      "message": "Learned from experience that it\u0027s better to default assign in classes *always*. Main reason: if you make a mistake and forget to assign a variable, your program will crash instead of failing at some random point due to accessing garbage data (not assigning a variable means it\u0027s just assigned to whatever data happens to be in the memory at that point).",
+      "parentUuid": "03ae191b_eb55ab61",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 27
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1aea9c06_34bf1f8b",
         "filename": "src/trace_processor/db/storage/storage.h",
         "patchSetId": 4
@@ -175,6 +343,30 @@
       "writtenOn": "2023-05-23T09:07:23Z",
       "side": 1,
       "message": "Just `start` and `end`, if you didn\u0027t do any changes to definition of `Range`",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24fc3255_fadf4137",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aea9c06_34bf1f8b",
       "range": {
         "startLine": 34,
         "startChar": 12,
@@ -198,6 +390,30 @@
       "writtenOn": "2023-05-23T09:07:23Z",
       "side": 1,
       "message": "This needs some elaboration. How many elements? Why?",
+      "range": {
+        "startLine": 37,
+        "startChar": 64,
+        "endLine": 38,
+        "endChar": 41
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92cd0cb0_e72e1416",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5315041_d32916c7",
       "range": {
         "startLine": 37,
         "startChar": 64,
@@ -233,6 +449,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4920672f_e4e6d446",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:18:16Z",
+      "side": 1,
+      "message": "Size implies it\u0027s the size of the memory backing indices. Count implies it might be a subset. I\u0027d stick to count.",
+      "parentUuid": "2fe351c0_8947a62f",
+      "range": {
+        "startLine": 46,
+        "startChar": 34,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e2dafa9_85926ccc",
         "filename": "src/trace_processor/db/storage/storage.h",
         "patchSetId": 4
@@ -244,6 +484,30 @@
       "writtenOn": "2023-05-23T09:07:23Z",
       "side": 1,
       "message": "NIT",
+      "range": {
+        "startLine": 56,
+        "startChar": 63,
+        "endLine": 56,
+        "endChar": 69
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9d37f43_958a1d18",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e2dafa9_85926ccc",
       "range": {
         "startLine": 56,
         "startChar": 63,
@@ -277,6 +541,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53ac1553_1fd8afea",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee903169_382f737e",
+      "range": {
+        "startLine": 68,
+        "startChar": 28,
+        "endLine": 68,
+        "endChar": 46
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9ceac4e_3af9db71",
@@ -290,6 +578,30 @@
       "writtenOn": "2023-05-23T09:07:23Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 79,
+        "startChar": 46,
+        "endLine": 79,
+        "endChar": 56
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aaabb08_54a28625",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9ceac4e_3af9db71",
       "range": {
         "startLine": 79,
         "startChar": 46,
@@ -323,6 +635,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4ac021_87ab813a",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f82cebf_aeb4d92b",
+      "range": {
+        "startLine": 80,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 9
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c2800c3_3daa3887",
@@ -336,6 +672,30 @@
       "writtenOn": "2023-05-23T09:07:23Z",
       "side": 1,
       "message": "Stable sorts?",
+      "range": {
+        "startLine": 83,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 11
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3394b2ea_b4f6bdf5",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c2800c3_3daa3887",
       "range": {
         "startLine": 83,
         "startChar": 5,
