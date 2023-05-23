@@ -204,7 +204,8 @@ void BM_Shlib_TeLlBasic(benchmark::State& state) {
         {
           struct PerfettoDsRootTracePacket trace_packet;
           PerfettoTeLlPacketBegin(&ctx, &trace_packet);
-          PerfettoTeLlWriteTimestamp(&trace_packet.msg, &timestamp);
+          PerfettoTeLlWriteTimestamp(&trace_packet.msg, &timestamp,
+                                     ctx.impl.tls, ctx.impl.incr);
           perfetto_protos_TracePacket_set_sequence_flags(
               &trace_packet.msg,
               perfetto_protos_TracePacket_SEQ_NEEDS_INCREMENTAL_STATE);
@@ -255,7 +256,8 @@ void BM_Shlib_TeLlBasicNoIntern(benchmark::State& state) {
         {
           struct PerfettoDsRootTracePacket trace_packet;
           PerfettoTeLlPacketBegin(&ctx, &trace_packet);
-          PerfettoTeLlWriteTimestamp(&trace_packet.msg, &timestamp);
+          PerfettoTeLlWriteTimestamp(&trace_packet.msg, &timestamp,
+                                     ctx.impl.tls, ctx.impl.incr);
           perfetto_protos_TracePacket_set_sequence_flags(
               &trace_packet.msg,
               perfetto_protos_TracePacket_SEQ_NEEDS_INCREMENTAL_STATE);
@@ -306,7 +308,8 @@ void BM_Shlib_TeLlDebugAnnotations(benchmark::State& state) {
         {
           struct PerfettoDsRootTracePacket trace_packet;
           PerfettoTeLlPacketBegin(&ctx, &trace_packet);
-          PerfettoTeLlWriteTimestamp(&trace_packet.msg, &timestamp);
+          PerfettoTeLlWriteTimestamp(&trace_packet.msg, &timestamp,
+                                     ctx.impl.tls, ctx.impl.incr);
           perfetto_protos_TracePacket_set_sequence_flags(
               &trace_packet.msg,
               perfetto_protos_TracePacket_SEQ_NEEDS_INCREMENTAL_STATE);
