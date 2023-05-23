@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cc26cb1_14d79bb6",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T09:07:23Z",
+      "side": 1,
+      "message": "What was wrong with previous implementation? I thought we really wanted to optimise binary size, and that approach worked.",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 42
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb4ef5c_bd669cab",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T09:07:23Z",
+      "side": 1,
+      "message": "I don\u0027t think this is valid. Binary search intrinsic has proper implementation.",
+      "range": {
+        "startLine": 238,
+        "startChar": 26,
+        "endLine": 238,
+        "endChar": 52
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80c28e22_d4eb5300",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T09:07:23Z",
+      "side": 1,
+      "message": "I think we should DFATAL or sth if it happens",
+      "range": {
+        "startLine": 239,
+        "startChar": 33,
+        "endLine": 239,
+        "endChar": 54
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b4c91ea_994873d6",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T09:07:23Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 263,
+        "startChar": 26,
+        "endLine": 263,
+        "endChar": 52
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1509002b_3a32605c",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T09:07:23Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 264,
+        "startChar": 32,
+        "endLine": 264,
+        "endChar": 54
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a9a7dc_06d6f8b8",
+        "filename": "src/trace_processor/db/storage/numeric_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T09:07:23Z",
+      "side": 1,
+      "message": "I think there should be a comment for what this class is supposed to do/store",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ae191b_eb55ab61",
+        "filename": "src/trace_processor/db/storage/numeric_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T09:07:23Z",
+      "side": 1,
+      "message": "Why do you assign those values?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 27
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aea9c06_34bf1f8b",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T09:07:23Z",
+      "side": 1,
+      "message": "Just `start` and `end`, if you didn\u0027t do any changes to definition of `Range`",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5315041_d32916c7",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T09:07:23Z",
+      "side": 1,
+      "message": "This needs some elaboration. How many elements? Why?",
+      "range": {
+        "startLine": 37,
+        "startChar": 64,
+        "endLine": 38,
+        "endChar": 41
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe351c0_8947a62f",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T09:07:23Z",
+      "side": 1,
+      "message": "Wouldn\u0027t `size` be better?",
+      "range": {
+        "startLine": 46,
+        "startChar": 34,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2dafa9_85926ccc",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T09:07:23Z",
+      "side": 1,
+      "message": "NIT",
+      "range": {
+        "startLine": 56,
+        "startChar": 63,
+        "endLine": 56,
+        "endChar": 69
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee903169_382f737e",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T09:07:23Z",
+      "side": 1,
+      "message": "I\u0027d say - Returns a sub-Range of Range(0, indices_count)",
+      "range": {
+        "startLine": 68,
+        "startChar": 28,
+        "endLine": 68,
+        "endChar": 46
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9ceac4e_3af9db71",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T09:07:23Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 79,
+        "startChar": 46,
+        "endLine": 79,
+        "endChar": 56
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f82cebf_aeb4d92b",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T09:07:23Z",
+      "side": 1,
+      "message": "I don\u0027t think that `this` is a good word here. `storage` or `data` would be better",
+      "range": {
+        "startLine": 80,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 9
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c2800c3_3daa3887",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T09:07:23Z",
+      "side": 1,
+      "message": "Stable sorts?",
+      "range": {
+        "startLine": 83,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 11
+      },
+      "revId": "45e170013ce6eda20cbcc086869f9dd4ffc30cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
