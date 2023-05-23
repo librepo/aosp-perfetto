@@ -16,6 +16,52 @@
       "message": "PTAL thanks!",
       "revId": "22896bdd05a4a019be9e4bf17b4f2460a123e711",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "230f8f54_977d04ce",
+        "filename": "src/trace_processor/sqlite/sqlite_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T16:13:01Z",
+      "side": 1,
+      "message": "Typo",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "22896bdd05a4a019be9e4bf17b4f2460a123e711",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f083ce0_31def51d",
+        "filename": "src/trace_processor/sqlite/sqlite_tokenizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T16:13:01Z",
+      "side": 1,
+      "message": "Additional line",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 2
+      },
+      "revId": "22896bdd05a4a019be9e4bf17b4f2460a123e711",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
