@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c6c150f_71379289",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-23T03:24:42Z",
+      "side": 1,
+      "message": "Sorry about the repetitive CLs, should have put this in aosp/2594976 to begin with...",
+      "revId": "3c82a54b88181a3d60c596992691cf706756778e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
