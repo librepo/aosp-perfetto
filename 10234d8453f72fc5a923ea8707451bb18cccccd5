@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd2a2b6b_5178c710",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "I think it\u0027s fine. I don\u0027t think we\u0027ll have another overlay concept in trace processor.",
+      "parentUuid": "55bc818a_1a63ccd5",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d15eaed3_19ca0824",
         "filename": "src/trace_processor/db/overlays/storage_overlay.h",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-23T09:25:28Z",
       "side": 1,
       "message": "\"Overlays are designed - layered - on top of ...\"",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 38
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4ab316_ce011e6a",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d15eaed3_19ca0824",
       "range": {
         "startLine": 34,
         "startChar": 3,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b16631_05bc4c2d",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af151868_49926b09",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc390541_c426da96",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-05-23T09:25:28Z",
       "side": 1,
       "message": "I would reframe the thinking from pretending to: we don\u0027t need to know what other layers there are. Pretending introduces the layer of messiness over this quite clear design.",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "883a0be4_fd4d1cd8",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc390541_c426da96",
       "range": {
         "startLine": 36,
         "startChar": 3,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f782138_6a1198d1",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1bc5f92_4d44a857",
+      "range": {
+        "startLine": 42,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 41
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c68220d_858676b2",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-05-23T09:25:28Z",
       "side": 1,
       "message": "I would be even more strict - core functions of this class are mapping from/to storage to/from table indices.",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef2814a5_4e3ac01f",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c68220d_858676b2",
       "range": {
         "startLine": 42,
         "startChar": 5,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58b87295_5d82ebfd",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dacc6969_23c58e6d",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 13
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57b38581_490c4d2d",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-05-23T09:25:28Z",
       "side": 1,
       "message": "I would rename it to `CostEstimatePerRow` and remove `per_row` from members",
+      "range": {
+        "startLine": 84,
+        "startChar": 9,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f38310d_582868f5",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57b38581_490c4d2d",
       "range": {
         "startLine": 84,
         "startChar": 9,
@@ -231,6 +423,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac8ecde_09a6b4ba",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3945c075_cea6da83",
+      "range": {
+        "startLine": 85,
+        "startChar": 13,
+        "endLine": 85,
+        "endChar": 42
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b36475e_aed09757",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "I\u0027d rather stick with this. This doesn\u0027t feel important enough to break standard code style conventions.",
+      "parentUuid": "65376cd7_44330fce",
+      "range": {
+        "startLine": 85,
+        "startChar": 13,
+        "endLine": 85,
+        "endChar": 29
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab8ae651_2e9ffd06",
@@ -244,6 +484,30 @@
       "writtenOn": "2023-05-23T09:25:28Z",
       "side": 1,
       "message": "Maps. If we decided that the word `Map` is the verb for the action here, we should be consistent",
+      "range": {
+        "startLine": 94,
+        "startChar": 5,
+        "endLine": 94,
+        "endChar": 13
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90762447_98005a9d",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab8ae651_2e9ffd06",
       "range": {
         "startLine": 94,
         "startChar": 5,
@@ -271,6 +535,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e82f3d71_b8ced254",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32be0851_0e8910fb",
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68fd2b82_8b597189",
@@ -284,6 +566,30 @@
       "writtenOn": "2023-05-23T09:25:28Z",
       "side": 1,
       "message": "bv, or nothing at all",
+      "range": {
+        "startLine": 100,
+        "startChar": 62,
+        "endLine": 100,
+        "endChar": 65
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0668882_3bd67fcf",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68fd2b82_8b597189",
       "range": {
         "startLine": 100,
         "startChar": 62,
@@ -319,6 +625,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ec808db_4eae70ae",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "I think it\u0027s important to make clear that if the storage does not provide the result, the overlay must do so.",
+      "parentUuid": "4350b2a8_4d81c95d",
+      "range": {
+        "startLine": 103,
+        "startChar": 68,
+        "endLine": 104,
+        "endChar": 36
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "caabdfee_aeb7f409",
         "filename": "src/trace_processor/db/overlays/storage_overlay.h",
         "patchSetId": 3
@@ -330,6 +660,30 @@
       "writtenOn": "2023-05-23T09:25:28Z",
       "side": 1,
       "message": "Wouldn\u0027t `IsStorageLookupRequired`? Search suggests it will only be used for searching, at this logic can be used for whatever that requires (or not require) lookup",
+      "range": {
+        "startLine": 105,
+        "startChar": 20,
+        "endLine": 105,
+        "endChar": 43
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20744a75_6fbc42f5",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caabdfee_aeb7f409",
       "range": {
         "startLine": 105,
         "startChar": 20,
@@ -363,6 +717,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bcd4e7b_8b9820d9",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cb854e6_70f125cd",
+      "range": {
+        "startLine": 106,
+        "startChar": 16,
+        "endLine": 106,
+        "endChar": 18
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8df693f7_b06442ac",
@@ -376,6 +754,30 @@
       "writtenOn": "2023-05-23T09:25:28Z",
       "side": 1,
       "message": "Not needed",
+      "range": {
+        "startLine": 107,
+        "startChar": 30,
+        "endLine": 107,
+        "endChar": 37
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4e5d2f8_fa6a551e",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8df693f7_b06442ac",
       "range": {
         "startLine": 107,
         "startChar": 30,
@@ -409,6 +811,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53fcb28d_5f47f052",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7b89311_3961d193",
+      "range": {
+        "startLine": 116,
+        "startChar": 23,
+        "endLine": 116,
+        "endChar": 35
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "796a49fd_fc0e6bb3",
@@ -422,6 +848,30 @@
       "writtenOn": "2023-05-23T09:25:28Z",
       "side": 1,
       "message": "Not needeed",
+      "range": {
+        "startLine": 124,
+        "startChar": 42,
+        "endLine": 124,
+        "endChar": 44
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03468a19_4eb432d3",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "796a49fd_fc0e6bb3",
       "range": {
         "startLine": 124,
         "startChar": 42,
@@ -455,6 +905,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14714a00_4e42320f",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ad6b491_2c07d297",
+      "range": {
+        "startLine": 125,
+        "startChar": 56,
+        "endLine": 125,
+        "endChar": 63
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36717380_7660f981",
@@ -478,6 +952,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "660daa73_3a4a304d",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36717380_7660f981",
+      "range": {
+        "startLine": 127,
+        "startChar": 63,
+        "endLine": 128,
+        "endChar": 56
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fc99fc7_22d4e180",
@@ -491,6 +989,24 @@
       "writtenOn": "2023-05-23T09:25:28Z",
       "side": 1,
       "message": "Not needed",
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db5b8593_146da803",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-23T11:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fc99fc7_22d4e180",
       "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
