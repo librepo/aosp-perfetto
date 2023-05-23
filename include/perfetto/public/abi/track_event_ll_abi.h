@@ -34,10 +34,19 @@ extern "C" {
 #endif
 
 // Thread local incremental data of a track event data source instance.
-struct PerfettoTeLlImplIncr;
+// This structure should only be created by the library (extra data, which is
+// not visible here might be stored after).
+struct PerfettoTeLlImplIncr {
+  uint64_t last_timestamp_ns;
+};
 
 // Thread local data of a track event data source instance.
-struct PerfettoTeLlImplTls;
+// This structure should only be created by the library (extra data, which is
+// not visible here might be stored after).
+struct PerfettoTeLlImplTls {
+  uint32_t default_clock_id;
+  uint64_t timestamp_unit_multiplier;
+};
 
 // Iterator for all the active instances (on this thread) of the track event
 // data source.

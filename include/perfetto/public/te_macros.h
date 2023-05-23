@@ -350,31 +350,33 @@
       PerfettoTeNamedTrackUuid(PERFETTO_I_TE_NAMED_TRACK_NAME(PARAMS), \
                                PERFETTO_I_TE_NAMED_TRACK_ID(PARAMS),   \
                                PERFETTO_I_TE_NAMED_TRACK_PARENT(PARAMS));
-#define PERFETTO_I_TE_LL_NAMED_TRACK_INSIDE_FOR_CODE(PARAMS, IDX)              \
-  if (!PerfettoTeLlTrackSeen(perfetto_i_te_ctx.impl.incr,                      \
-                             perfetto_i_track_uuid)) {                         \
-    struct PerfettoDsRootTracePacket perfetto_i_trace_packet;                  \
-    PerfettoTeLlPacketBegin(&perfetto_i_te_ctx, &perfetto_i_trace_packet);     \
-                                                                               \
-    PerfettoTeLlWriteTimestamp(&perfetto_i_trace_packet.msg, &perfetto_i_tts); \
-                                                                               \
-    perfetto_protos_TracePacket_set_sequence_flags(                            \
-        &perfetto_i_trace_packet.msg,                                          \
-        perfetto_protos_TracePacket_SEQ_NEEDS_INCREMENTAL_STATE);              \
-                                                                               \
-    {                                                                          \
-      struct perfetto_protos_TrackDescriptor perfetto_i_td;                    \
-      perfetto_protos_TracePacket_begin_track_descriptor(                      \
-          &perfetto_i_trace_packet.msg, &perfetto_i_td);                       \
-      PerfettoTeNamedTrackFillDesc(                                            \
-          &perfetto_i_td, PERFETTO_I_TE_NAMED_TRACK_NAME(PARAMS),              \
-          PERFETTO_I_TE_NAMED_TRACK_ID(PARAMS),                                \
-          PERFETTO_I_TE_NAMED_TRACK_PARENT(PARAMS), perfetto_i_track_uuid);    \
-      perfetto_protos_TracePacket_end_track_descriptor(                        \
-          &perfetto_i_trace_packet.msg, &perfetto_i_td);                       \
-    }                                                                          \
-                                                                               \
-    PerfettoTeLlPacketEnd(&perfetto_i_te_ctx, &perfetto_i_trace_packet);       \
+#define PERFETTO_I_TE_LL_NAMED_TRACK_INSIDE_FOR_CODE(PARAMS, IDX)             \
+  if (!PerfettoTeLlTrackSeen(perfetto_i_te_ctx.impl.incr,                     \
+                             perfetto_i_track_uuid)) {                        \
+    struct PerfettoDsRootTracePacket perfetto_i_trace_packet;                 \
+    PerfettoTeLlPacketBegin(&perfetto_i_te_ctx, &perfetto_i_trace_packet);    \
+                                                                              \
+    PerfettoTeLlWriteTimestamp(&perfetto_i_trace_packet.msg, &perfetto_i_tts, \
+                               perfetto_i_te_ctx.impl.tls,                    \
+                               perfetto_i_te_ctx.impl.incr);                  \
+                                                                              \
+    perfetto_protos_TracePacket_set_sequence_flags(                           \
+        &perfetto_i_trace_packet.msg,                                         \
+        perfetto_protos_TracePacket_SEQ_NEEDS_INCREMENTAL_STATE);             \
+                                                                              \
+    {                                                                         \
+      struct perfetto_protos_TrackDescriptor perfetto_i_td;                   \
+      perfetto_protos_TracePacket_begin_track_descriptor(                     \
+          &perfetto_i_trace_packet.msg, &perfetto_i_td);                      \
+      PerfettoTeNamedTrackFillDesc(                                           \
+          &perfetto_i_td, PERFETTO_I_TE_NAMED_TRACK_NAME(PARAMS),             \
+          PERFETTO_I_TE_NAMED_TRACK_ID(PARAMS),                               \
+          PERFETTO_I_TE_NAMED_TRACK_PARENT(PARAMS), perfetto_i_track_uuid);   \
+      perfetto_protos_TracePacket_end_track_descriptor(                       \
+          &perfetto_i_trace_packet.msg, &perfetto_i_td);                      \
+    }                                                                         \
+                                                                              \
+    PerfettoTeLlPacketEnd(&perfetto_i_te_ctx, &perfetto_i_trace_packet);      \
   }
 #define PERFETTO_I_TE_LL_NAMED_TRACK_TE_CODE(PARAMS, IDX)       \
   perfetto_protos_TrackEvent_set_track_uuid(&perfetto_i_te_msg, \
@@ -384,30 +386,32 @@
 
 #define PERFETTO_I_TE_LL_REGISTERED_TRACK_OUTSIDE_FOR_DECL(T, IDX) \
   struct PerfettoTeRegisteredTrack* perfetto_i_track = (T);
-#define PERFETTO_I_TE_LL_REGISTERED_TRACK_INSIDE_FOR_CODE(T, IDX)              \
-  if (!PerfettoTeLlTrackSeen(perfetto_i_te_ctx.impl.incr,                      \
-                             perfetto_i_track->impl.uuid)) {                   \
-    struct PerfettoDsRootTracePacket perfetto_i_trace_packet;                  \
-    PerfettoTeLlPacketBegin(&perfetto_i_te_ctx, &perfetto_i_trace_packet);     \
-                                                                               \
-    PerfettoTeLlWriteTimestamp(&perfetto_i_trace_packet.msg, &perfetto_i_tts); \
-                                                                               \
-    perfetto_protos_TracePacket_set_sequence_flags(                            \
-        &perfetto_i_trace_packet.msg,                                          \
-        perfetto_protos_TracePacket_SEQ_NEEDS_INCREMENTAL_STATE);              \
-                                                                               \
-    {                                                                          \
-      struct perfetto_protos_TrackDescriptor perfetto_i_td;                    \
-      perfetto_protos_TracePacket_begin_track_descriptor(                      \
-          &perfetto_i_trace_packet.msg, &perfetto_i_td);                       \
-      PerfettoPbMsgAppendBytes(&perfetto_i_td.msg,                             \
-                               perfetto_i_track->impl.descriptor,              \
-                               perfetto_i_track->impl.descriptor_size);        \
-      perfetto_protos_TracePacket_end_track_descriptor(                        \
-          &perfetto_i_trace_packet.msg, &perfetto_i_td);                       \
-    }                                                                          \
-                                                                               \
-    PerfettoTeLlPacketEnd(&perfetto_i_te_ctx, &perfetto_i_trace_packet);       \
+#define PERFETTO_I_TE_LL_REGISTERED_TRACK_INSIDE_FOR_CODE(T, IDX)             \
+  if (!PerfettoTeLlTrackSeen(perfetto_i_te_ctx.impl.incr,                     \
+                             perfetto_i_track->impl.uuid)) {                  \
+    struct PerfettoDsRootTracePacket perfetto_i_trace_packet;                 \
+    PerfettoTeLlPacketBegin(&perfetto_i_te_ctx, &perfetto_i_trace_packet);    \
+                                                                              \
+    PerfettoTeLlWriteTimestamp(&perfetto_i_trace_packet.msg, &perfetto_i_tts, \
+                               perfetto_i_te_ctx.impl.tls,                    \
+                               perfetto_i_te_ctx.impl.incr);                  \
+                                                                              \
+    perfetto_protos_TracePacket_set_sequence_flags(                           \
+        &perfetto_i_trace_packet.msg,                                         \
+        perfetto_protos_TracePacket_SEQ_NEEDS_INCREMENTAL_STATE);             \
+                                                                              \
+    {                                                                         \
+      struct perfetto_protos_TrackDescriptor perfetto_i_td;                   \
+      perfetto_protos_TracePacket_begin_track_descriptor(                     \
+          &perfetto_i_trace_packet.msg, &perfetto_i_td);                      \
+      PerfettoPbMsgAppendBytes(&perfetto_i_td.msg,                            \
+                               perfetto_i_track->impl.descriptor,             \
+                               perfetto_i_track->impl.descriptor_size);       \
+      perfetto_protos_TracePacket_end_track_descriptor(                       \
+          &perfetto_i_trace_packet.msg, &perfetto_i_td);                      \
+    }                                                                         \
+                                                                              \
+    PerfettoTeLlPacketEnd(&perfetto_i_te_ctx, &perfetto_i_trace_packet);      \
   }
 #define PERFETTO_I_TE_LL_REGISTERED_TRACK_TE_CODE(T, IDX)       \
   perfetto_protos_TrackEvent_set_track_uuid(&perfetto_i_te_msg, \
@@ -702,8 +706,9 @@
           PerfettoTeLlPacketBegin(&perfetto_i_te_ctx,                          \
                                   &perfetto_i_trace_packet);                   \
                                                                                \
-          PerfettoTeLlWriteTimestamp(&perfetto_i_trace_packet.msg,             \
-                                     &perfetto_i_tts);                         \
+          PerfettoTeLlWriteTimestamp(                                          \
+              &perfetto_i_trace_packet.msg, &perfetto_i_tts,                   \
+              perfetto_i_te_ctx.impl.tls, perfetto_i_te_ctx.impl.incr);        \
                                                                                \
           perfetto_protos_TracePacket_set_sequence_flags(                      \
               &perfetto_i_trace_packet.msg,                                    \

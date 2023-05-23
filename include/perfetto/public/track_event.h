@@ -492,10 +492,43 @@ static inline void PerfettoTeLlWriteInternedEventName(
 
 static inline void PerfettoTeLlWriteTimestamp(
     struct perfetto_protos_TracePacket* tp,
-    const struct PerfettoTeTimestamp* ts) {
+    const struct PerfettoTeTimestamp* ts,
+    struct PerfettoTeLlImplTls* tls,
+    struct PerfettoTeLlImplIncr* incr) {
   uint32_t clock_id = ts->clock_id;
-  perfetto_protos_TracePacket_set_timestamp(tp, ts->value);
-  perfetto_protos_TracePacket_set_timestamp_clock_id(tp, clock_id);
+  if (tls->default_clock_id != PERFETTO_TE_TIMESTAMP_TYPE_INCREMENTAL &&
+      clock_id == PERFETTO_TE_TIMESTAMP_TYPE_INCREMENTAL) {
+    clock_id = tls->default_clock_id;
+  }
+  if (clock_id == PERFETTO_TE_TIMESTAMP_TYPE_INCREMENTAL) {
+    if (incr->last_timestamp_ns <= ts->value) {
+      uint64_t diff = ts->value - incr->last_timestamp_ns;
+      perfetto_protos_TracePacket_set_timestamp(
+          tp, tls->timestamp_unit_multiplier == 1
+                  ? diff
+                  : diff / tls->timestamp_unit_multiplier);
+      incr->last_timestamp_ns = ts->value;
+    } else {
+      perfetto_protos_TracePacket_set_timestamp(
+          tp, tls->timestamp_unit_multiplier == 1
+                  ? ts->value
+                  : ts->value / tls->timestamp_unit_multiplier);
+      perfetto_protos_TracePacket_set_timestamp_clock_id(
+          tp, tls->timestamp_unit_multiplier == 1
+                  ? PERFETTO_STATIC_CAST(
+                        uint32_t, PERFETTO_I_CLOCK_INCREMENTAL_UNDERNEATH)
+                  : PERFETTO_STATIC_CAST(uint32_t,
+                                         PERFETTO_TE_TIMESTAMP_TYPE_ABSOLUTE));
+    }
+  } else if (clock_id == tls->default_clock_id) {
+    perfetto_protos_TracePacket_set_timestamp(
+        tp, tls->timestamp_unit_multiplier == 1
+                ? ts->value
+                : ts->value / tls->timestamp_unit_multiplier);
+  } else {
+    perfetto_protos_TracePacket_set_timestamp(tp, ts->value);
+    perfetto_protos_TracePacket_set_timestamp_clock_id(tp, clock_id);
+  }
 }
 
 static inline uint64_t PerfettoTeLlInternDbgArgName(
