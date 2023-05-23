@@ -3,7 +3,7 @@ import m from 'mithril';
 import {classNames} from '../classnames';
 import {globals} from '../globals';
 
-import {Button} from './button';
+import {Icon} from './icon';
 import {Spinner} from './spinner';
 import {hasChildren} from './utils';
 
@@ -29,6 +29,11 @@ interface TreeAttrs {
   // The style of layout.
   // Defaults to grid.
   layout?: TreeLayout;
+  // If true, the tree will display no icons or chevrons.
+  // Use this if the tree for trees with a single level and no icons, to remove
+  // the empty whitespace on the left hand side.
+  // Defaults to false.
+  hideIcons?: boolean;
   // Space delimited class list applied to our tree element.
   className?: string;
 }
@@ -36,16 +41,29 @@ interface TreeAttrs {
 export class Tree implements m.ClassComponent<TreeAttrs> {
   view({attrs, children}: m.Vnode<TreeAttrs>): m.Children {
     const {
-      layout: style = TreeLayout.Grid,
+      layout = TreeLayout.Grid,
+      hideIcons = false,
       className = '',
     } = attrs;
 
-    if (style === TreeLayout.Grid) {
-      return m('.pf-ptree-grid', {class: className}, children);
-    } else if (style === TreeLayout.Tree) {
-      return m('.pf-ptree', {class: className}, children);
-    } else {
-      return null;
+    const classes = classNames(
+        className,
+        this.classNameForLayout(layout),
+        hideIcons && 'pf-tree-no-icons',
+    );
+
+    return m('.pf-tree', {class: classes}, children);
+  }
+
+  private classNameForLayout(layout: TreeLayout) {
+    switch (layout) {
+      case TreeLayout.Grid:
+        return 'pf-tree-layout-grid';
+      case TreeLayout.Tree:
+        return 'pf-tree-layout-tree';
+      default:
+        const unhandled: never = layout;
+        throw new Error(`Unhandled case ${unhandled}`);
     }
   }
 }
@@ -64,6 +82,9 @@ interface TreeNodeAttrs {
   // Whether this node is collapsed or not.
   // If omitted, collapsed state 'uncontrolled' - i.e. controlled internally.
   collapsed?: boolean;
+  // Optional icon to show to the left of the text.
+  // If this node contains children, this icon is ignored.
+  icon?: string;
   // Called when the collapsed state is changed, mainly used in controlled mode.
   onCollapseChanged?: (collapsed: boolean, attrs: TreeNodeAttrs) => void;
 }
@@ -87,18 +108,18 @@ export class TreeNode implements m.ClassComponent<TreeNodeAttrs> {
     } = vnode;
 
     return m(
-        '.pf-tree-left',
+        '.pf-tree-cell.pf-tree-left',
+        this.renderIcon(vnode),
         left,
-        hasChildren(vnode) && this.renderCollapseButton(vnode),
     );
   }
 
   private renderRight(vnode: m.CVnode<TreeNodeAttrs>) {
     const {attrs: {right, summary}} = vnode;
     if (hasChildren(vnode) && this.isCollapsed(vnode)) {
-      return m('.pf-tree-right', summary ?? right);
+      return m('.pf-tree-cell.pf-tree-right', summary ?? right);
     } else {
-      return m('.pf-tree-right', right);
+      return m('.pf-tree-cell.pf-tree-right', right);
     }
   }
 
@@ -108,25 +129,45 @@ export class TreeNode implements m.ClassComponent<TreeNodeAttrs> {
     return m(
         '.pf-tree-children',
         {
-          class: classNames(this.isCollapsed(vnode) && 'pf-pgrid-hidden'),
+          class: classNames(
+              this.isCollapsed(vnode) && 'pf-tree-children-collapsed',
+              ),
         },
         children,
     );
   }
 
-  private renderCollapseButton(vnode: m.Vnode<TreeNodeAttrs>) {
-    const {attrs, attrs: {onCollapseChanged = () => {}}} = vnode;
-
-    return m(Button, {
-      icon: this.isCollapsed(vnode) ? 'chevron_right' : 'expand_more',
-      minimal: true,
-      compact: true,
-      onclick: () => {
-        this.collapsed = !this.isCollapsed(vnode);
-        onCollapseChanged(this.collapsed, attrs);
-        globals.rafScheduler.scheduleFullRedraw();
-      },
-    });
+  private renderIcon(vnode: m.Vnode<TreeNodeAttrs>) {
+    // Render one of the following:
+    // - Nothing (invisible icon)
+    // - Icon
+    // - Collapse/expand chevron
+    if (hasChildren(vnode)) {
+      const {attrs, attrs: {onCollapseChanged = () => {}}} = vnode;
+      return m(Icon, {
+        icon: 'expand_more',
+        onclick: () => {
+          this.collapsed = !this.isCollapsed(vnode);
+          onCollapseChanged(this.collapsed, attrs);
+          globals.rafScheduler.scheduleFullRedraw();
+        },
+        className: classNames(
+            'pf-tree-icon',
+            'pf-tree-chevron',
+            this.isCollapsed(vnode) && 'pf-tree-chevron-collapsed',
+            ),
+      });
+    } else {
+      const {icon} = vnode.attrs;
+      const hasIcon = icon !== undefined;
+      const classes = classNames(
+          'pf-tree-icon',
+          (!hasIcon) && 'pf-tree-icon-blank',
+      );
+      return m(
+          Icon,
+          {icon: icon ?? 'check_indeterminate_small', className: classes});
+    }
   }
 
   private isCollapsed({attrs}: m.Vnode<TreeNodeAttrs>): boolean {
@@ -139,6 +180,7 @@ export class TreeNode implements m.ClassComponent<TreeNodeAttrs> {
   }
 }
 
+// Create a flat tree from a POJO
 export function dictToTree(dict: {[key: string]: m.Child}): m.Children {
   const children: m.Child[] = [];
   for (const key of Object.keys(dict)) {
@@ -147,7 +189,7 @@ export function dictToTree(dict: {[key: string]: m.Child}): m.Children {
       right: dict[key],
     }));
   }
-  return m(Tree, children);
+  return m(Tree, {hideIcons: true}, children);
 }
 
 interface LazyTreeNodeAttrs {
@@ -155,6 +197,8 @@ interface LazyTreeNodeAttrs {
   left?: m.Children;
   // Same as TreeNode (see above).
   right?: m.Children;
+  // Same as TreeNode (see above).
+  icon?: string;
   // Same as TreeNode (see above).
   summary?: m.Children;
   // A callback to be called when the TreeNode is expanded, in order to fetch
@@ -164,9 +208,9 @@ interface LazyTreeNodeAttrs {
   // children is to avoid storing vnodes between render cycles, which is a bug
   // in Mithril.
   fetchData: () => Promise<() => m.Children>;
-  // Whether to keep child nodes in memory after the node has been collapsed.
-  // Defaults to true
-  hoardData?: boolean;
+  // Whether to unload children on collapse.
+  // Defaults to false, data will be kept in memory until the node is destroyed.
+  unloadOnCollapse?: boolean;
 }
 
 // This component is a TreeNode which only loads child nodes when it's expanded.
@@ -184,9 +228,10 @@ export class LazyTreeNode implements m.ClassComponent<LazyTreeNodeAttrs> {
     const {
       left,
       right,
+      icon,
       summary,
       fetchData,
-      hoardData = true,
+      unloadOnCollapse = false,
     } = attrs;
 
     return m(
@@ -194,11 +239,12 @@ export class LazyTreeNode implements m.ClassComponent<LazyTreeNodeAttrs> {
         {
           left,
           right,
+          icon,
           summary,
           collapsed: this.collapsed,
           onCollapseChanged: (collapsed) => {
             if (collapsed) {
-              if (!hoardData) {
+              if (unloadOnCollapse) {
                 this.renderChildren = this.renderSpinner;
               }
             } else {
