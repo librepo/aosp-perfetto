@@ -105,6 +105,52 @@ SELECT CREATE_FUNCTION(
     '
 );
 
+-- Given the id of the "post task" / "send message" slice and the timestamp when the task started running,
+-- compute the 
+SELECT CREATE_VIEW_FUNCTION('INTERNAL_GET_POST_TASK_INFO(post_task_slice_id INT, run_task_ts INT)',
+  'scheduling_delay INT, post_task_utid INT, post_task_thread_name STRING',
+  '
+    SELECT
+      $run_task_ts - post_task.ts as scheduling_delay,
+      thread.utid as post_task_utid,
+      thread.name as post_task_thread_name
+    FROM slice post_task
+    JOIN thread_track on post_task.track_id = thread_track.id
+    JOIN thread using (utid)
+    WHERE post_task.id = $post_task_slice_id
+  ');
+
+-- This is a copy of the |flow| table with 
+-- TODO(altimin): Remove this once Trace Processor supports caching columns.
+CREATE TABLE internal_indexed_flow_for_chrome_tasks AS 
+SELECT * FROM flow;
+
+
+-- Returns slice_id for PostTask for this scheduler task / SendMessage for this
+-- mojo message.
+SELECT CREATE_FUNCTION('INTERNAL_INCOMING_FLOW_SLICE_ID(slice_id INT)', 'INT',
+  '
+  SELECT
+    f.slice_out
+  FROM internal_indexed_flow_for_chrome_tasks f
+  WHERE f.slice_in = $slice_id
+  LIMIT 1
+');
+CREATE INDEX internal_indexed_flow_for_chrome_tasks_id_idx ON internal_indexed_flow_for_chrome_tasks(id); 
+CREATE INDEX internal_indexed_flow_for_chrome_tasks_slice_in_idx ON internal_indexed_flow_for_chrome_tasks(slice_in); 
+CREATE INDEX internal_indexed_flow_for_chrome_tasks_slice_out_idx ON internal_indexed_flow_for_chrome_tasks(slice_out); 
+
+-- Returns slice_id for PostTask for this scheduler task / SendMessage for this
+-- mojo message.
+SELECT CREATE_FUNCTION('INTERNAL_INCOMING_FLOW_SLICE_ID(slice_id INT)', 'INT',
+  '
+  SELECT
+    f.slice_out
+  FROM internal_indexed_flow_for_chrome_tasks f
+  WHERE f.slice_in = $slice_id
+  LIMIT 1
+');
+ 
 -- All slices corresponding to mojo messages.
 --
 -- @column STRING interface_name    Name of the IPC interface.
@@ -127,6 +173,7 @@ new_mojo_slices AS (
   SELECT
     EXTRACT_ARG(s.arg_set_id, "chrome_mojo_event_info.mojo_interface_tag") AS interface_name,
     EXTRACT_ARG(arg_set_id, "chrome_mojo_event_info.ipc_hash") AS ipc_hash,
+    INTERNAL_INCOMING_FLOW_SLICE_ID(s.id) as send_message_slice_id,
     CASE name
       WHEN "Receive mojo message" THEN "message"
       WHEN "Receive mojo reply" THEN "reply"
@@ -142,6 +189,7 @@ old_associated_mojo_slices AS (
   SELECT
     s.name AS interface_name,
     INTERNAL_EXTRACT_MOJO_IPC_HASH(s.id) AS ipc_hash,
+    NULL as send_message_slice_id,
     "message" AS message_type,
     s.id
   FROM slice s
@@ -157,6 +205,7 @@ old_non_associated_mojo_slices AS (
       EXTRACT_ARG(s.arg_set_id, "chrome_mojo_event_info.mojo_interface_tag")
     ) AS interface_name,
     INTERNAL_EXTRACT_MOJO_IPC_HASH(s.id) AS ipc_hash,
+    NULL as send_message_slice_id,
     "message" AS message_type,
     s.id
   FROM slice s
@@ -370,7 +419,8 @@ GROUP BY s1.id;
 -- A list of tasks executed by Chrome scheduler.
 CREATE TABLE internal_chrome_scheduler_tasks AS
 SELECT
-  id
+  id,
+  INTERNAL_INCOMING_FLOW_SLICE_ID(s.id) AS post_task_slice_id
 FROM slice s
 WHERE
   category GLOB "*toplevel*"
@@ -387,6 +437,11 @@ ORDER BY id;
 -- @column thread_name           Name of the thread this task run on.
 -- @column upid                  Upid of the process of this task.
 -- @column process_name          Name of the process of this task.
+-- @column post_task_slice_id    Slice id corresponding to the PostTask call.
+-- @column scheduling_delay      Delta between when the task was posted and when
+--                               it was run.
+-- @column post_task_utid        Utid of the thread which posted the task.
+-- @column post_task_thread_name Name of the thread which posted the task.
 -- @column slice_name            Name of the corresponding slice.
 -- @column track_id              Same as slice.track_id.
 -- @column depth                 Same as slice.depth.
@@ -403,10 +458,14 @@ SELECT
     INTERNAL_GET_POSTED_FROM(s2.arg_set_id)) as name,
   s2.ts,
   s2.dur,
-  s2.utid,
-  s2.thread_name,
-  s2.upid,
+  thread.utid,
+  thread.name as thread_name,
+  process.upid,
   process.name as process_name,
+  s1.post_task_slice_id,
+  post_task.scheduling_delay,
+  post_task.post_task_utid,
+  post_task.post_task_thread_name,
   s2.track_id,
   s2.category,
   s2.name as slice_name,
@@ -417,8 +476,11 @@ SELECT
   s2.thread_dur,
   INTERNAL_GET_POSTED_FROM(s2.arg_set_id) as posted_from
 FROM internal_chrome_scheduler_tasks s1
-JOIN exp_thread_slice s2 using (id)
+JOIN slice s2 using (id)
+JOIN thread_track on s2.track_id = thread_track.id
+JOIN thread using (utid)
 JOIN process using (upid)
+LEFT JOIN INTERNAL_GET_POST_TASK_INFO(s1.post_task_slice_id, s2.ts) post_task
 ORDER BY s1.id;
 
 -- Select the slice that might be the descendant mojo slice for the given task
@@ -434,13 +496,16 @@ SELECT CREATE_FUNCTION('INTERNAL_GET_DESCENDANT_MOJO_SLICE_CANDIDATE(slice_id IN
   ');
 
 SELECT CREATE_VIEW_FUNCTION('INTERNAL_DESCENDANT_MOJO_SLICE(slice_id INT)',
-  'task_name STRING',
+  'task_name STRING, send_message_slice_id INT, scheduling_delay INT',
   '
   SELECT
     printf("%s %s (hash=%d)",
-      s2.interface_name, s2.message_type, s2.ipc_hash) AS task_name
+      s2.interface_name, s2.message_type, s2.ipc_hash) AS task_name,
+    s2.send_message_slice_id,
+    send_message.scheduling_delay
   FROM slice task
   JOIN internal_chrome_mojo_slices s2 on s2.id = INTERNAL_GET_DESCENDANT_MOJO_SLICE_CANDIDATE($slice_id)
+  LEFT JOIN INTERNAL_GET_POST_TASK_INFO(s2.send_message_slice_id, task.ts) send_message
   WHERE task.id = $slice_id
   ');
 
@@ -448,10 +513,12 @@ SELECT CREATE_VIEW_FUNCTION('INTERNAL_DESCENDANT_MOJO_SLICE(slice_id INT)',
 -- IPCs / system callbacks) run by Chrome. For a given thread, the slices
 -- corresponding to these tasks will not intersect.
 --
--- @column task_name STRING  Name for the given task.
--- @column task_type STRING  Type of the task (e.g. "scheduler").
--- @column scheduling_delay INT
-CREATE TABLE internal_chrome_tasks AS
+-- @column task_name STRING       Name for the given task.
+-- @column task_type STRING       Type of the task (e.g. "scheduler"). 
+-- @column post_task_slice_id INT Id of the slice which created this task. It will be used to 
+--                                compute the "parent task" in the next pass.
+-- @column scheduling_delay INT   Delay between when the task was created and when it was run. 
+CREATE TABLE internal_chrome_tasks_without_parent_task AS
 WITH
 -- Select slices from "toplevel" category which do not have another
 -- "toplevel" slice as ancestor. The possible cases include sync mojo messages
@@ -473,7 +540,9 @@ non_embedded_java_slices AS (
   SELECT
     id,
     name AS task_name,
-    "java" as task_type
+    "java" as task_type,
+    NULL as post_task_slice_id,
+    NULL as scheduling_delay
   FROM slice s
   WHERE
     INTERNAL_JAVA_NOT_TOP_LEVEL_CATEGORY(category)
@@ -493,7 +562,9 @@ scheduler_tasks AS (
   SELECT
     id,
     name as task_name,
-    "scheduler" as task_type
+    "scheduler" as task_type,
+    post_task_slice_id,
+    scheduling_delay
   FROM chrome_scheduler_tasks
 ),
 -- Select scheduler tasks which are used to run mojo messages and use the mojo names
@@ -504,7 +575,9 @@ scheduler_tasks_with_mojo AS (
   SELECT
     s1.id,
     s2.task_name,
-    "mojo" AS task_type
+    "mojo" AS task_type,
+    s2.scheduling_delay,
+    s2.send_message_slice_id as post_task_slice_id
   FROM
     chrome_scheduler_tasks s1
   JOIN INTERNAL_DESCENDANT_MOJO_SLICE(s1.id) s2
@@ -537,7 +610,9 @@ non_embedded_toplevel_slices_with_task_name AS (
   SELECT
     s1.id AS id,
     COALESCE(s5.task_name, s4.task_name, s2.task_name, s3.task_name, s1.name) AS name,
-    COALESCE(s5.task_type, s4.task_type, s2.task_type, s3.task_type, "other") AS task_type
+    COALESCE(s5.task_type, s4.task_type, s2.task_type, s3.task_type, "other") AS task_type,
+    COALESCE(s2.post_task_slice_id, s3.post_task_slice_id) as post_task_slice_id,
+    COALESCE(s2.scheduling_delay, s3.scheduling_delay) as scheduling_delay
   FROM non_embedded_toplevel_slices s1
   LEFT JOIN scheduler_tasks_with_mojo s2 ON s2.id = s1.id
   LEFT JOIN scheduler_tasks s3 ON s3.id = s1.id
@@ -547,8 +622,42 @@ non_embedded_toplevel_slices_with_task_name AS (
 -- Merge slices from toplevel and Java categories.
 SELECT * FROM non_embedded_toplevel_slices_with_task_name
 UNION
-SELECT * FROM non_embedded_java_slices
-ORDER BY id;
+SELECT * FROM non_embedded_java_slices;
+
+CREATE INDEX internal_chrome_tasks_without_parent_task_idx ON internal_chrome_tasks_without_parent_task(id);
+
+-- For a given slice, find the Chrome task which encloses it.
+SELECT CREATE_FUNCTION(
+  'INTERNAL_GET_ENCLOSING_CHROME_TASK(slice_id INT)',
+  'INT',
+  '
+    SELECT
+      IIF(
+        (
+          SELECT count()
+          FROM internal_chrome_tasks_without_parent_task s1
+          WHERE s1.id = $slice_id) != 0,
+        $slice_id,
+        (
+        SELECT
+          s2.id
+        FROM ancestor_slice($slice_id) s1
+        JOIN internal_chrome_tasks_without_parent_task s2 on s1.id = s2.id
+      ))
+  '
+);
+
+CREATE TABLE internal_chrome_tasks AS
+SELECT
+  id,
+  name,
+  task_type,
+  INTERNAL_GET_ENCLOSING_CHROME_TASK(post_task_slice_id) as parent_task_id,
+  scheduling_delay
+FROM internal_chrome_tasks_without_parent_task;
+
+CREATE INDEX internal_chrome_tasks_idx ON internal_chrome_tasks(id);
+CREATE INDEX internal_chrome_tasks_parent_task_idx ON internal_chrome_tasks(parent_task_id);
 
 -- A list of "Chrome tasks": top-level execution units (e.g. scheduler tasks /
 -- IPCs / system callbacks) run by Chrome. For a given thread, the slices
@@ -556,25 +665,27 @@ ORDER BY id;
 --
 -- @column id INT              Id for the given task, also the id of the slice this task corresponds to.
 -- @column name STRING         Name for the given task.
--- @column task_type STRING    Type of the task (e.g. "scheduler").
+-- @column task_type STRING    Type of the task (e.g. "scheduler"). 
+-- @column parent_task_id      Id of the parent task (i.e. the task which posted this task).
+-- @column scheduling_delay    Delay between when the task was scheduled and when it started running.
 -- @column thread_name STRING  Thread name.
 -- @column utid INT            Utid.
 -- @column process_name STRING Process name.
 -- @column upid INT            Upid.
--- @column full_name STRING    Legacy alias for |task_name|.
 -- @column ts INT              Alias of |slice.ts|.
 -- @column dur INT             Alias of |slice.dur|.
--- @column track_id INT        Alias of |slice.track_id|.
+-- @column track_id INT        Alias of |slice.track_id|.    
 -- @column category STRING     Alias of |slice.category|.
--- @column arg_set_id INT      Alias of |slice.arg_set_id|.
--- @column thread_ts INT       Alias of |slice.thread_ts|.
--- @column thread_dur INT      Alias of |slice.thread_dur|.
+-- @column arg_set_id INT      Alias of |slice.arg_set_id|. 
+-- @column thread_ts INT       Alias of |slice.thread_ts|. 
+-- @column thread_dur INT      Alias of |slice.thread_dur|. 
 -- @column full_name STRING    Legacy alias for |name|.
 CREATE VIEW chrome_tasks AS
 SELECT
   cti.id,
   cti.name,
   task_type,
+  cti.parent_task_id as parent_task_id,
   thread.name AS thread_name,
   thread.utid,
   process.name AS process_name,
@@ -592,3 +703,40 @@ JOIN slice s ON cti.id = s.id
 JOIN thread_track tt ON s.track_id = tt.id
 JOIN thread USING (utid)
 JOIN process USING (upid);
+
+-- Returns a chain of parent chrome tasks for a given slice (i.e.
+-- task enclosing the given slice, task which posted the aforementioned task, etc).
+--
+-- @arg slice_id INT  Id of a slice to trace the chain from (which may or may not be a Chrome task).
+-- @column id    INT  Id of the Chrome task.
+-- @column depth INT 
+-- Distance from this task to the original slice: 0 if the task includes the |slice_id|
+-- slice, 1 if the task posted the task which includes |slice_id|, etc.
+SELECT CREATE_VIEW_FUNCTION('ANCESTOR_CHROME_TASKS(slice_id INT)',
+  'id INT, depth INT',
+  'WITH RECURSIVE parent_tasks(id, parent_task_id, depth) AS (
+    SELECT id, parent_task_id, 0 as depth
+    FROM chrome_tasks
+    WHERE id = INTERNAL_GET_ENCLOSING_CHROME_TASK($slice_id)
+    UNION ALL
+    SELECT t.id, t.parent_task_id, pt.depth + 1 as depth
+    FROM chrome_tasks t
+    INNER JOIN parent_tasks pt
+      ON t.id = pt.parent_task_id
+  )
+  SELECT id, depth
+  FROM parent_tasks;'
+);
+
+-- Returns the root (i.e. task which doesn't have a parent), which (maybe though a chain of intermediate tasks)
+-- has created this task. 
+--
+-- @arg slice_id INT  Id of a slice to trace the root from (which may or may not be a Chrome task).
+-- @ret          INT  Id of the root task.
+SELECT CREATE_FUNCTION('ROOT_CHROME_TASK_ID(slice_id INT)', 'INT',
+  '
+    SELECT id 
+    FROM ANCESTOR_CHROME_TASKS($slice_id)
+    ORDER BY depth DESC
+    LIMIT 1
+  ');
