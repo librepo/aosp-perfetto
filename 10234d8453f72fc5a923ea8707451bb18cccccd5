@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d64fed42_e09e71c7",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T11:12:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dd2a2b6b_5178c710",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d15eaed3_19ca0824",
@@ -471,6 +495,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dfc0d4d_45ba0a4a",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T11:12:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6b36475e_aed09757",
+      "range": {
+        "startLine": 85,
+        "startChar": 13,
+        "endLine": 85,
+        "endChar": 29
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab8ae651_2e9ffd06",
@@ -637,6 +685,30 @@
       "side": 1,
       "message": "I think it\u0027s important to make clear that if the storage does not provide the result, the overlay must do so.",
       "parentUuid": "4350b2a8_4d81c95d",
+      "range": {
+        "startLine": 103,
+        "startChar": 68,
+        "endLine": 104,
+        "endChar": 36
+      },
+      "revId": "10234d8453f72fc5a923ea8707451bb18cccccd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "820bce36_7dc476e9",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-23T11:12:57Z",
+      "side": 1,
+      "message": "`if the overlay can provide the answer without storage lookup.`",
+      "parentUuid": "8ec808db_4eae70ae",
       "range": {
         "startLine": 103,
         "startChar": 68,
