@@ -87,6 +87,8 @@ class SqliteEngine {
       std::unique_ptr<typename Function::Context> ctx,
       bool deterministic = true);
 
+  base::Status UnregisterSqlFunction(const std::string& name, int argc);
+
   // Registers a trace processor C++ table function with SQLite.
   void RegisterTableFunction(std::unique_ptr<TableFunction> fn);
 

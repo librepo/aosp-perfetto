@@ -30,14 +30,27 @@ namespace trace_processor {
 
 namespace {
 
+base::StatusOr<ScopedStmt> CreateStatement(SqliteEngine* engine,
+                                           const std::string& sql,
+                                           const std::string& prototype) {
+  sqlite3_stmt* stmt_raw = nullptr;
+  int ret =
+      sqlite3_prepare_v2(engine->db(), sql.data(), static_cast<int>(sql.size()),
+                         &stmt_raw, nullptr);
+  if (ret != SQLITE_OK) {
+    return base::ErrStatus(
+        "CREATE_FUNCTION[prototype=%s]: SQLite error when preparing "
+        "statement %s",
+        prototype.c_str(),
+        sqlite_utils::FormatErrorMessage(stmt_raw, base::StringView(sql),
+                                         engine->db(), ret)
+            .c_message());
+  }
+  return ScopedStmt(stmt_raw);
+}
+
 struct CreatedFunction : public SqlFunction {
-  struct Context {
-    SqliteEngine* engine;
-    Prototype prototype;
-    sql_argument::Type return_type;
-    std::string sql;
-    ScopedStmt stmt;
-  };
+  class Context;
 
   static base::Status Run(Context* ctx,
                           size_t argc,
@@ -48,28 +61,100 @@ struct CreatedFunction : public SqlFunction {
   static void Cleanup(Context*);
 };
 
+class CreatedFunction::Context {
+ public:
+  Context(SqliteEngine* engine,
+          Prototype prototype,
+          std::string prototype_str,
+          sql_argument::Type return_type,
+          std::string sql)
+      : engine_(engine),
+        prototype_(prototype),
+        prototype_str_(std::move(prototype_str)),
+        return_type_(return_type),
+        sql_(sql) {
+    (void)return_type_;
+  }
+
+  SqliteEngine* engine() const { return engine_; }
+
+  const Prototype& prototype() const { return prototype_; }
+
+  base::Status PrepareStatement() {
+    base::StatusOr<ScopedStmt> stmt =
+        CreateStatement(engine_, sql_, prototype_str_);
+    RETURN_IF_ERROR(stmt.status());
+    stmts_.push_back(std::move(stmt.value()));
+    return base::OkStatus();
+  }
+
+  void Reset(const std::string& sql) {
+    sql_ = sql;
+    stmts_.clear();
+  }
+
+  base::Status Enter() {
+    ++current_recursion_level_;
+    if (current_recursion_level_ > stmts_.size()) {
+      return PrepareStatement();
+    }
+    return base::OkStatus();
+  }
+
+  sqlite3_stmt* CurrentStatement() {
+    return stmts_[current_recursion_level_ - 1].get();
+  }
+
+  void Exit() {
+    if (current_recursion_level_ > stmts_.size()) {
+      // This is possible if we didn't prepare the statement and returned
+      // an error.
+      return;
+    }
+    sqlite3_reset(CurrentStatement());
+    sqlite3_clear_bindings(CurrentStatement());
+    --current_recursion_level_;
+  }
+
+ private:
+  SqliteEngine* engine_;
+  Prototype prototype_;
+  std::string prototype_str_;
+  sql_argument::Type return_type_;
+  std::string sql_;
+  // Perfetto SQL functions support recursion. Given that each function call in
+  // the stack requires a dedicated statement, we maintain a stack of prepared
+  // statements and use the top one for each new call (allocating a new one if
+  // needed).
+  std::vector<ScopedStmt> stmts_;
+  size_t current_recursion_level_ = 0;
+};
+
 base::Status CreatedFunction::Run(CreatedFunction::Context* ctx,
                                   size_t argc,
                                   sqlite3_value** argv,
                                   SqlValue& out,
                                   Destructors&) {
-  if (argc != ctx->prototype.arguments.size()) {
+  // Enter the function and ensure that we have a statement allocated.
+  RETURN_IF_ERROR(ctx->Enter());
+
+  if (argc != ctx->prototype().arguments.size()) {
     return base::ErrStatus(
         "%s: invalid number of args; expected %zu, received %zu",
-        ctx->prototype.function_name.c_str(), ctx->prototype.arguments.size(),
-        argc);
+        ctx->prototype().function_name.c_str(),
+        ctx->prototype().arguments.size(), argc);
   }
 
   // Type check all the arguments.
   for (size_t i = 0; i < argc; ++i) {
     sqlite3_value* arg = argv[i];
-    sql_argument::Type type = ctx->prototype.arguments[i].type();
+    sql_argument::Type type = ctx->prototype().arguments[i].type();
     base::Status status = sqlite_utils::TypeCheckSqliteValue(
         arg, sql_argument::TypeToSqlValueType(type),
         sql_argument::TypeToHumanFriendlyString(type));
     if (!status.ok()) {
       return base::ErrStatus("%s[arg=%s]: argument %zu %s",
-                             ctx->prototype.function_name.c_str(),
+                             ctx->prototype().function_name.c_str(),
                              sqlite3_value_text(arg), i, status.c_message());
     }
   }
@@ -77,8 +162,8 @@ base::Status CreatedFunction::Run(CreatedFunction::Context* ctx,
   PERFETTO_TP_TRACE(
       metatrace::Category::FUNCTION, "CREATE_FUNCTION",
       [ctx, argv](metatrace::Record* r) {
-        r->AddArg("Function", ctx->prototype.function_name.c_str());
-        for (uint32_t i = 0; i < ctx->prototype.arguments.size(); ++i) {
+        r->AddArg("Function", ctx->prototype().function_name.c_str());
+        for (uint32_t i = 0; i < ctx->prototype().arguments.size(); ++i) {
           std::string key = "Arg " + std::to_string(i);
           const char* value =
               reinterpret_cast<const char*>(sqlite3_value_text(argv[i]));
@@ -89,30 +174,30 @@ base::Status CreatedFunction::Run(CreatedFunction::Context* ctx,
 
   // Bind all the arguments to the appropriate places in the function.
   for (size_t i = 0; i < argc; ++i) {
-    RETURN_IF_ERROR(MaybeBindArgument(ctx->stmt.get(),
-                                      ctx->prototype.function_name,
-                                      ctx->prototype.arguments[i], argv[i]));
+    RETURN_IF_ERROR(MaybeBindArgument(ctx->CurrentStatement(),
+                                      ctx->prototype().function_name,
+                                      ctx->prototype().arguments[i], argv[i]));
   }
 
-  int ret = sqlite3_step(ctx->stmt.get());
-  RETURN_IF_ERROR(
-      SqliteRetToStatus(ctx->engine->db(), ctx->prototype.function_name, ret));
+  int ret = sqlite3_step(ctx->CurrentStatement());
+  RETURN_IF_ERROR(SqliteRetToStatus(ctx->engine()->db(),
+                                    ctx->prototype().function_name, ret));
   if (ret == SQLITE_DONE) {
     // No return value means we just return don't set |out|.
     return base::OkStatus();
   }
 
   PERFETTO_DCHECK(ret == SQLITE_ROW);
-  size_t col_count = static_cast<size_t>(sqlite3_column_count(ctx->stmt.get()));
+  size_t col_count =
+      static_cast<size_t>(sqlite3_column_count(ctx->CurrentStatement()));
   if (col_count != 1) {
     return base::ErrStatus(
         "%s: SQL definition should only return one column: returned %zu "
         "columns",
-        ctx->prototype.function_name.c_str(), col_count);
+        ctx->prototype().function_name.c_str(), col_count);
   }
-
   out = sqlite_utils::SqliteValueToSqlValue(
-      sqlite3_column_value(ctx->stmt.get(), 0));
+      sqlite3_column_value(ctx->CurrentStatement(), 0));
 
   // If we return a bytes type but have a null pointer, SQLite will convert this
   // to an SQL null. However, for proto build functions, we actively want to
@@ -126,23 +211,24 @@ base::Status CreatedFunction::Run(CreatedFunction::Context* ctx,
 }
 
 base::Status CreatedFunction::VerifyPostConditions(Context* ctx) {
-  int ret = sqlite3_step(ctx->stmt.get());
-  RETURN_IF_ERROR(
-      SqliteRetToStatus(ctx->engine->db(), ctx->prototype.function_name, ret));
+  int ret = sqlite3_step(ctx->CurrentStatement());
+  RETURN_IF_ERROR(SqliteRetToStatus(ctx->engine()->db(),
+                                    ctx->prototype().function_name, ret));
   if (ret == SQLITE_ROW) {
-    auto expanded_sql = sqlite_utils::ExpandedSqlForStmt(ctx->stmt.get());
+    auto expanded_sql =
+        sqlite_utils::ExpandedSqlForStmt(ctx->CurrentStatement());
     return base::ErrStatus(
         "%s: multiple values were returned when executing function body. "
         "Executed SQL was %s",
-        ctx->prototype.function_name.c_str(), expanded_sql.get());
+        ctx->prototype().function_name.c_str(), expanded_sql.get());
   }
   PERFETTO_DCHECK(ret == SQLITE_DONE);
   return base::OkStatus();
 }
 
 void CreatedFunction::Cleanup(CreatedFunction::Context* ctx) {
-  sqlite3_reset(ctx->stmt.get());
-  sqlite3_clear_bindings(ctx->stmt.get());
+  // Clear the statement.
+  ctx->Exit();
 }
 
 }  // namespace
@@ -210,62 +296,35 @@ base::Status CreateFunction::Run(SqliteEngine* engine,
         return_type_str.ToStdString().c_str());
   }
 
-  int created_argc = static_cast<int>(prototype.arguments.size());
-  auto* fn_ctx =
-      engine->GetFunctionContext(prototype.function_name, created_argc);
-  if (fn_ctx) {
-    // If the function already exists, just verify that the prototype, return
-    // type and SQL matches exactly with what we already had registered. By
-    // doing this, we can avoid the problem plaguing C++ macros where macro
-    // ordering determines which one gets run.
-    auto* created_ctx = static_cast<CreatedFunction::Context*>(fn_ctx);
-    if (created_ctx->prototype != prototype) {
-      return base::ErrStatus(
-          "CREATE_FUNCTION[prototype=%s]: function prototype changed",
-          prototype_str.ToStdString().c_str());
-    }
-
-    if (created_ctx->return_type != *opt_return_type) {
-      return base::ErrStatus(
-          "CREATE_FUNCTION[prototype=%s]: return type changed from %s to %s",
-          prototype_str.ToStdString().c_str(),
-          sql_argument::TypeToHumanFriendlyString(created_ctx->return_type),
-          return_type_str.ToStdString().c_str());
-    }
-
-    if (created_ctx->sql != sql_defn_str) {
-      return base::ErrStatus(
-          "CREATE_FUNCTION[prototype=%s]: function SQL changed from %s to %s",
-          prototype_str.ToStdString().c_str(), created_ctx->sql.c_str(),
-          sql_defn_str.c_str());
-    }
-    return base::OkStatus();
-  }
-
-  // Prepare the SQL definition as a statement using SQLite.
-  ScopedStmt stmt;
-  sqlite3_stmt* stmt_raw = nullptr;
-  int ret = sqlite3_prepare_v2(engine->db(), sql_defn_str.data(),
-                               static_cast<int>(sql_defn_str.size()), &stmt_raw,
-                               nullptr);
-  if (ret != SQLITE_OK) {
-    return base::ErrStatus(
-        "CREATE_FUNCTION[prototype=%s]: SQLite error when preparing "
-        "statement %s",
-        prototype_str.ToStdString().c_str(),
-        sqlite_utils::FormatErrorMessage(
-            stmt_raw, base::StringView(sql_defn_str), engine->db(), ret)
-            .c_message());
-  }
-  stmt.reset(stmt_raw);
-
+  // We register the function with SQLite before we prepare the statement so
+  // the statement can reference the function itself, enabling recursive calls.
   std::string function_name = prototype.function_name;
-  std::unique_ptr<CreatedFunction::Context> created_fn_ctx(
-      new CreatedFunction::Context{engine, std::move(prototype),
-                                   *opt_return_type, std::move(sql_defn_str),
-                                   std::move(stmt)});
-  RETURN_IF_ERROR(engine->RegisterSqlFunction<CreatedFunction>(
-      function_name.c_str(), created_argc, std::move(created_fn_ctx)));
+  int created_argc = static_cast<int>(prototype.arguments.size());
+
+  CreatedFunction::Context* ctx = static_cast<CreatedFunction::Context*>(
+      engine->GetFunctionContext(function_name.c_str(), created_argc));
+
+  if (!ctx) {
+    std::unique_ptr<CreatedFunction::Context> created_fn_ctx =
+        std::make_unique<CreatedFunction::Context>(
+            engine, std::move(prototype), prototype_str.ToStdString(),
+            *opt_return_type, std::move(sql_defn_str));
+    ctx = created_fn_ctx.get();
+    RETURN_IF_ERROR(engine->RegisterSqlFunction<CreatedFunction>(
+        function_name.c_str(), created_argc, std::move(created_fn_ctx)));
+  } else {
+    ctx->Reset(std::move(sql_defn_str));
+  }
+
+  base::Status statement_status = ctx->PrepareStatement();
+
+  if (!statement_status.ok()) {
+    // Ideally, we would unregister the function here, but SQLite doesn't allow
+    // unregistering functions inside active statements. So instead we'll just
+    // try to prepare the statement when calling this function, which will
+    // return an error.
+    return statement_status;
+  }
 
   // CREATE_FUNCTION doesn't have a return value so just don't sent |out|.
   return base::OkStatus();

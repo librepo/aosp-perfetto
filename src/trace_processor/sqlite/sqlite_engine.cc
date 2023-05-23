@@ -106,6 +106,19 @@ void SqliteEngine::RegisterTable(const Table& table,
   }
 }
 
+base::Status SqliteEngine::UnregisterSqlFunction(const std::string& name,
+                                                 int argc) {
+  int ret =
+      sqlite3_create_function_v2(db_.get(), name.c_str(), argc, SQLITE_UTF8,
+                                 nullptr, nullptr, nullptr, nullptr, nullptr);
+  if (ret != SQLITE_OK) {
+    return base::ErrStatus("Unable to unregister function with name %s: %s",
+                           name.c_str(), sqlite3_errmsg(db_.get()));
+  }
+  fn_ctx_.Erase(std::make_pair(name, argc));
+  return base::OkStatus();
+}
+
 void SqliteEngine::RegisterTableFunction(std::unique_ptr<TableFunction> fn) {
   std::string table_name = fn->TableName();
   DbSqliteTable::Context context{query_cache_.get(),

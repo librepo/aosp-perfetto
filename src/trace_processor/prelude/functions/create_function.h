@@ -31,11 +31,6 @@ namespace trace_processor {
 // See https://perfetto.dev/docs/analysis/metrics#metric-helper-functions for
 // usage of this function.
 struct CreateFunction : public SqlFunction {
-  struct PerFunctionState {
-    ScopedStmt stmt;
-    // void* to avoid leaking state.
-    void* created_functon_context;
-  };
   using Context = SqliteEngine;
 
   static constexpr bool kVoidReturn = true;
