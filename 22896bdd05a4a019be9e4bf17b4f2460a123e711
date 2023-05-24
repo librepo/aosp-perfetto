@@ -89,6 +89,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a983052_150736b6",
+        "filename": "src/trace_processor/sqlite/sqlite_tokenizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-24T13:50:05Z",
+      "side": 1,
+      "message": "Also, could we add comments here for better readability?\n\n(e.g. `TK_SEMI 1 // \u0027;\u0027)",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "22896bdd05a4a019be9e4bf17b4f2460a123e711",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a624147b_b163684c",
         "filename": "src/trace_processor/sqlite/sqlite_tokenizer.h",
         "patchSetId": 5
