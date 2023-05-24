@@ -37,5 +37,5 @@ perfetto_proto_library("@TYPE@") {
 perfetto_proto_library("winscope_descriptor") {
   proto_generators = [ "descriptor" ]
   generate_descriptor = "winscope.descriptor"
-  sources = [ "winscope.proto" ]
+  sources = [ "surfaceflinger_layers.proto", "surfaceflinger_transactions.proto", "surfaceflinger_common.proto" ]
 }

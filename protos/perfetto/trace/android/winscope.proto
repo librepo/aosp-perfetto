@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-syntax = "proto3";
+syntax = "proto2";
 
 package perfetto.protos;
 
@@ -24,8 +24,6 @@ import "protos/perfetto/trace/android/surfaceflinger_transactions.proto";
 // This file is used to generated descriptors for all the winscope protos.
 // Declare winscope trace messages here:
 message WinscopeTraceData {
-  oneof data {
-    LayersSnapshotProto layersSnapshot = 1;
-    TransactionTraceEntry transactions = 2;
-  }
+  optional LayersSnapshotProto layers_snapshot = 1;
+  optional TransactionTraceEntry transactions = 2;
 }
