@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36feff9f_5f2d3a5c",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T19:36:53Z",
+      "side": 1,
+      "message": "Please use sqlite_utils::PrepareStatement",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "52157d0c1a949440ab873620a99573bd85039c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92d3d5f_80f76740",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T19:36:53Z",
+      "side": 1,
+      "message": "not needed?",
+      "range": {
+        "startLine": 75,
+        "startChar": 19,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "revId": "52157d0c1a949440ab873620a99573bd85039c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "076e864c_52e93c68",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T19:36:53Z",
+      "side": 1,
+      "message": "nit: should be just before private",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 0
+      },
+      "revId": "52157d0c1a949440ab873620a99573bd85039c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7247ca91_d0be8bd4",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T19:36:53Z",
+      "side": 1,
+      "message": "PushStackEntry?",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 20
+      },
+      "revId": "52157d0c1a949440ab873620a99573bd85039c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edcaa24a_902e7680",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T19:36:53Z",
+      "side": 1,
+      "message": "PopStackEntry",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 11
+      },
+      "revId": "52157d0c1a949440ab873620a99573bd85039c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c027075_1e9013e9",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T19:36:53Z",
+      "side": 1,
+      "message": "Can we split the recursion tracking as a struct separate from the context + have some commentary on how/why it works. I understand only because we discussed this offline 😊",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 3
+      },
+      "revId": "52157d0c1a949440ab873620a99573bd85039c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d8be78_07bd235b",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T19:36:53Z",
+      "side": 1,
+      "message": "Please do not silently add overriding functions. I promise drop/create or replace is coming soon 😊",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 0
+      },
+      "revId": "52157d0c1a949440ab873620a99573bd85039c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "825b2b37_8147748c",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T19:36:53Z",
+      "side": 1,
+      "message": "RETURN_IF_ERROR?",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 3
+      },
+      "revId": "52157d0c1a949440ab873620a99573bd85039c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea18435b_6cfb708e",
+        "filename": "src/trace_processor/sqlite/sqlite_engine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T19:36:53Z",
+      "side": 1,
+      "message": "Please add comments similar to the others in the rest of this class.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 0
+      },
+      "revId": "52157d0c1a949440ab873620a99573bd85039c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
