@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660776d9_ad8b637d",
+        "filename": "src/trace_processor/db/overlays/null_overlay.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T17:40:18Z",
+      "side": 1,
+      "message": "This should never happen. You can DCHECK that t_range.start \u003c\u003d t_range.end",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "revId": "f353b218fb53d839d54a48cfb0a4653a67855f83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26c010bb_e021d858",
+        "filename": "src/trace_processor/db/overlays/null_overlay.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T17:40:18Z",
+      "side": 1,
+      "message": "I\u0027d just do CountSetBits here and not bother with this.",
+      "range": {
+        "startLine": 72,
+        "startChar": 35,
+        "endLine": 72,
+        "endChar": 58
+      },
+      "revId": "f353b218fb53d839d54a48cfb0a4653a67855f83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c535a225_e1506598",
+        "filename": "src/trace_processor/db/overlays/null_overlay.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T17:40:18Z",
+      "side": 1,
+      "message": "This should be BitVector* for now (eventually we will move this to BitVector but this needs to be a pointer for now).",
+      "range": {
+        "startLine": 46,
+        "startChar": 34,
+        "endLine": 47,
+        "endChar": 22
+      },
+      "revId": "f353b218fb53d839d54a48cfb0a4653a67855f83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
