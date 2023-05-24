@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0427092_dbc62ee4",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-24T16:17:34Z",
+      "side": 1,
+      "message": "Ah, good find! The debug track is using TracksV2, while the rest of the tracks haven\u0027t migrated yet (the weird colours also come from that). Let\u0027s file a bug for this.",
+      "parentUuid": "b021d2b7_92b602e3",
+      "range": {
+        "startLine": 252,
+        "startChar": 10,
+        "endLine": 252,
+        "endChar": 45
+      },
+      "revId": "06acb2dc33cac75c902e86fa893fba61ba4794e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc5dbff2_81dcdc41",
         "filename": "ui/src/tracks/scroll_jank/basic_details_tab.ts",
         "patchSetId": 2
