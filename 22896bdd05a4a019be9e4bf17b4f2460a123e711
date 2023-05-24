@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e430a7_fd42d469",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T18:21:50Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "22896bdd05a4a019be9e4bf17b4f2460a123e711",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "230f8f54_977d04ce",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-05-23T16:13:01Z",
       "side": 1,
       "message": "Typo",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "22896bdd05a4a019be9e4bf17b4f2460a123e711",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86dc2382_d7fa7854",
+        "filename": "src/trace_processor/sqlite/sqlite_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T18:21:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "230f8f54_977d04ce",
       "range": {
         "startLine": 29,
         "startChar": 3,
@@ -64,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f67059_eb0e3111",
+        "filename": "src/trace_processor/sqlite/sqlite_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T18:21:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ff2a100_c1524c84",
+      "range": {
+        "startLine": 30,
+        "startChar": 28,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "22896bdd05a4a019be9e4bf17b4f2460a123e711",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f083ce0_31def51d",
@@ -77,6 +142,30 @@
       "writtenOn": "2023-05-23T16:13:01Z",
       "side": 1,
       "message": "Additional line",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 2
+      },
+      "revId": "22896bdd05a4a019be9e4bf17b4f2460a123e711",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "052ba2ad_99723dc6",
+        "filename": "src/trace_processor/sqlite/sqlite_tokenizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T18:21:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f083ce0_31def51d",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -110,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "febff9f1_cc3062b3",
+        "filename": "src/trace_processor/sqlite/sqlite_tokenizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T18:21:50Z",
+      "side": 1,
+      "message": "Can we not? it\u0027 makes it harder to copy/paste and diff with SQlite.",
+      "parentUuid": "9a983052_150736b6",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "22896bdd05a4a019be9e4bf17b4f2460a123e711",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a624147b_b163684c",
@@ -133,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5f204c1_424e2714",
+        "filename": "src/trace_processor/sqlite/sqlite_tokenizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T18:21:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a624147b_b163684c",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "22896bdd05a4a019be9e4bf17b4f2460a123e711",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "283a72ee_65c9a87b",
@@ -146,6 +283,30 @@
       "writtenOn": "2023-05-24T00:07:33Z",
       "side": 1,
       "message": "nit: NextNonSpace or NextNonWhitespace?",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 89,
+        "endChar": 25
+      },
+      "revId": "22896bdd05a4a019be9e4bf17b4f2460a123e711",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f941d72f_8ceb961b",
+        "filename": "src/trace_processor/sqlite/sqlite_tokenizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T18:21:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "283a72ee_65c9a87b",
       "range": {
         "startLine": 89,
         "startChar": 8,
