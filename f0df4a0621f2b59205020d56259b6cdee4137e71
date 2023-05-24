@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a78af23_4ed702b4",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-05-24T13:42:32Z",
+      "side": 1,
+      "message": "+1, is it terribly difficult to make a stdlib version of the file then have the metric version just call that instead?\n\nI think its basicallyr just a copy paste right?",
+      "parentUuid": "07c78832_5d8929c2",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 64
+      },
+      "revId": "f0df4a0621f2b59205020d56259b6cdee4137e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6b82485_1ac74281",
         "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
         "patchSetId": 1

@@ -20,6 +20,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fce60872_017bd4e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-05-24T13:42:32Z",
+      "side": 1,
+      "message": "Top level I think just two tracks are needed: https://screenshot.googleplex.com/AViFYhqaaUborj7\n\nScroll Summary -\u003e this should have the Scroll ## top level and periods of jankiness\n\nScroll Jank Causes -\u003e this should have the name of the causes and a way to jump to the event latency.\n\nI\u0027ll review the code in more depth but coming back from OOO I\u0027m under a backlog so this is just my initial thought.",
+      "revId": "06acb2dc33cac75c902e86fa893fba61ba4794e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b021d2b7_92b602e3",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-05-24T13:42:32Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this is the right place but the text \"loading...\" while the track is loading is misaligned compared to the other tracks: https://screenshot.googleplex.com/5ejDrjgUwvib662\n\nNot sure which CSS value is missing but we should fix this (file a bug perhaps?)",
+      "range": {
+        "startLine": 252,
+        "startChar": 10,
+        "endLine": 252,
+        "endChar": 45
+      },
+      "revId": "06acb2dc33cac75c902e86fa893fba61ba4794e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc5dbff2_81dcdc41",
         "filename": "ui/src/tracks/scroll_jank/basic_details_tab.ts",
         "patchSetId": 2
@@ -59,6 +99,29 @@
         "startChar": 13,
         "endLine": 28,
         "endChar": 28
+      },
+      "revId": "06acb2dc33cac75c902e86fa893fba61ba4794e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7577e2e_0ab8dcbf",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-05-24T13:42:32Z",
+      "side": 1,
+      "message": "nit space here and below",
+      "range": {
+        "startLine": 76,
+        "startChar": 11,
+        "endLine": 76,
+        "endChar": 12
       },
       "revId": "06acb2dc33cac75c902e86fa893fba61ba4794e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
