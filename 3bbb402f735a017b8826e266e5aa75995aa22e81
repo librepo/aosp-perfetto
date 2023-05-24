@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b613d23_dffc211e",
+        "filename": "src/trace_processor/importers/common/parser_types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T17:35:43Z",
+      "side": 1,
+      "message": "Can you bump these down to uint16_t to preserve the 16 byte sizing of this struct?",
+      "range": {
+        "startLine": 37,
+        "startChar": 14,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "3bbb402f735a017b8826e266e5aa75995aa22e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a57dd8_0c6dd79f",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T17:35:43Z",
+      "side": 1,
+      "message": "It\u0027s a bit sad we have an if condition in the middle of a very hot loop. Ideally we would compute all the common flags in one go *before* this function and store it in a vector. Can we change to do that instead?",
+      "range": {
+        "startLine": 266,
+        "startChar": 26,
+        "endLine": 271,
+        "endChar": 5
+      },
+      "revId": "3bbb402f735a017b8826e266e5aa75995aa22e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
