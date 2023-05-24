@@ -16,6 +16,24 @@
       "message": "nit: private method or some namespaced helper function?",
       "revId": "07b41e140e08d802e4391df9a65542471e881d54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "696449de_54b93274",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-05-24T15:43:14Z",
+      "side": 1,
+      "message": "Made them private together with TraceForCategory*Body methods.",
+      "parentUuid": "2f8f020b_8ccbd1b3",
+      "revId": "07b41e140e08d802e4391df9a65542471e881d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
