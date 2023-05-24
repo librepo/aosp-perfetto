@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ff2a100_c1524c84",
+        "filename": "src/trace_processor/sqlite/sqlite_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-24T00:07:33Z",
+      "side": 1,
+      "message": "Might be a good idea to explicitly list the changed functions here for the ease of the future updates.",
+      "range": {
+        "startLine": 30,
+        "startChar": 28,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "22896bdd05a4a019be9e4bf17b4f2460a123e711",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f083ce0_31def51d",
         "filename": "src/trace_processor/sqlite/sqlite_tokenizer.h",
         "patchSetId": 5
@@ -59,6 +82,75 @@
         "startChar": 0,
         "endLine": 2,
         "endChar": 2
+      },
+      "revId": "22896bdd05a4a019be9e4bf17b4f2460a123e711",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a624147b_b163684c",
+        "filename": "src/trace_processor/sqlite/sqlite_tokenizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-24T00:07:33Z",
+      "side": 1,
+      "message": "Should we turn this into an enum / enum class?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "22896bdd05a4a019be9e4bf17b4f2460a123e711",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "283a72ee_65c9a87b",
+        "filename": "src/trace_processor/sqlite/sqlite_tokenizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-24T00:07:33Z",
+      "side": 1,
+      "message": "nit: NextNonSpace or NextNonWhitespace?",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 89,
+        "endChar": 25
+      },
+      "revId": "22896bdd05a4a019be9e4bf17b4f2460a123e711",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b91c29_827887dd",
+        "filename": "src/trace_processor/sqlite/sqlite_tokenizer_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-24T00:07:33Z",
+      "side": 1,
+      "message": "I\u0027d recommend adding a helper function + testing::ElementsAre here, so we can write something like:\n\n```\nASSERT_THAT(Tokenize(\"SELECT * FROM slice;\"), testing::ElementsAre({\n  {\"SELECT\", TK_GENERIC_KEYWORD},\n  ...\n});\n```",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 0
       },
       "revId": "22896bdd05a4a019be9e4bf17b4f2460a123e711",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
