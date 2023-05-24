@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dcfee46_7b39edd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-24T01:43:40Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "parentUuid": "228fb786_431d6c8a",
+      "revId": "3c82a54b88181a3d60c596992691cf706756778e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3828ef2_a7a29b5e",
@@ -66,6 +84,30 @@
       "writtenOn": "2023-05-23T09:33:29Z",
       "side": 1,
       "message": "Thinking about it you might want traced_perf also (stack sampling) but also if you want to wait until the time comes its not a big deal.",
+      "range": {
+        "startLine": 106,
+        "startChar": 25,
+        "endLine": 106,
+        "endChar": 38
+      },
+      "revId": "3c82a54b88181a3d60c596992691cf706756778e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df843654_c15588f9",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2023-05-24T01:43:40Z",
+      "side": 1,
+      "message": "Thanks for the suggestion.\n\nThat one gives some compilation errors on the host at the moment. It looks like for host compilation it\u0027s using the [glibc prebuilt kernel headers](https://cs.android.com/android/platform/superproject/+/master:prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8/sysroot/usr/include/linux/perf_event.h;l\u003d102;drc\u003dafe2b8609acebda9c5149c58631c097b893a13fc) while Android is using the [bionic kernel headers](https://cs.android.com/android/platform/superproject/+/refs/heads/master:bionic/libc/kernel/uapi/linux/perf_event.h;l\u003d69;drc\u003d7346c436e5a11ce08f6a80dcfeb8ef941ca30176). Since the glibc kernel headers are older they are missing some definitions, leading to errors like this:\n```\nexternal/perfetto/src/profiling/perf/event_config.cc:175:59: error: use of undeclared identifier \u0027PERF_COUNT_SW_DUMMY\u0027; did you mean \u0027PERF_COUNT_SW_MAX\u0027?\n          name, PerfEvents::SW_DUMMY, PERF_TYPE_SOFTWARE, PERF_COUNT_SW_DUMMY);\n                                                          ^~~~~~~~~~~~~~~~~~~\n                                                          PERF_COUNT_SW_MAX\nprebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8/sysroot/usr/include/linux/perf_event.h:113:2: note: \u0027PERF_COUNT_SW_MAX\u0027 declared here\n        PERF_COUNT_SW_MAX,                      /* non-ABI */\n        ^\nexternal/perfetto/src/profiling/perf/event_config.cc:456:6: error: no member named \u0027clockid\u0027 in \u0027perf_event_attr\u0027\n  pe.clockid \u003d ToClockId(pb_config.timebase().timestamp_clock());\n  ~~ ^\nexternal/perfetto/src/profiling/perf/event_config.cc:457:6: error: no member named \u0027use_clockid\u0027 in \u0027perf_event_attr\u0027\n  pe.use_clockid \u003d true;\n  ~~ ^\n\n```\nWill put this one off for now.",
+      "parentUuid": "c3828ef2_a7a29b5e",
       "range": {
         "startLine": 106,
         "startChar": 25,
