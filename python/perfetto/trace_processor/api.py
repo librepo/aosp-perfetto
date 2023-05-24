@@ -178,7 +178,7 @@ class TraceProcessor:
               row.append(self.__data_lists[col_type][col_index])
           rows.append(row)
 
-        df = pd.DataFrame(rows, columns=self.__column_names)
+        df = pd.DataFrame(rows, columns=list(self.__column_names))
         return df.astype(object).where(df.notnull(),
                                        None).reset_index(drop=True)
 
