@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eba402c_6bb053b8",
+        "filename": "include/perfetto/tracing/internal/data_source_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-05-24T19:11:39Z",
+      "side": 1,
+      "message": "FWIW could/should we consider PERFETTO_NO_INLINE for these?",
+      "revId": "be02471907727a9a6967039e629d7febf67c4785",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
