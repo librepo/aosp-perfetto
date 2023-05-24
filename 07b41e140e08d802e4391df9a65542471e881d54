@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f8f020b_8ccbd1b3",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-05-24T15:27:15Z",
+      "side": 1,
+      "message": "nit: private method or some namespaced helper function?",
+      "revId": "07b41e140e08d802e4391df9a65542471e881d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
