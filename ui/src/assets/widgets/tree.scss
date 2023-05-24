@@ -1,51 +1,267 @@
 @import "theme";
+@import "../typefaces";
 
 $indent: 20px;
 
-.pf-tree-left {
-  min-width: max-content;
-  padding: 2px 8px 2px 4px;
-  font-weight: 600;
+@mixin indentation($max, $level) {
+  @if $level <= $max {
+    .pf-tree-node {
+      .pf-tree-left {
+        margin-left: $level * $indent;
+      }
+      @include indentation($max, $level + 1);
+    }
+  }
 }
 
-.pf-tree-right {
-  padding: 2px 4px;
+@mixin tree-icon() {
+  @include icon;
+  font-size: inherit;
+  margin: 0 0px 0 0;
+  user-select: none;
+  float: left;
+  line-height: inherit;
+}
+
+@keyframes pf-spinner-rotation {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 // In tree mode, the values and keys are represented simply using a nested set
 // of divs, where each child is pushed in with a left margin which creates the
 // effect of indenting nested subtrees.
-.pf-ptree {
-  .pf-tree-children {
-    padding-left: $indent;
-    border-left: dotted 1px gray;
-  }
-
+.pf-tree {
+  font-family: $pf-font;
+  display: grid;
+  grid-template-columns: auto 1fr;
   .pf-tree-node {
-    display: grid;
-    width: max-content;
-    grid-template-columns: [left]auto [right]1fr;
-    border-radius: $pf-border-radius;
-
+    display: contents;
     &:hover {
-      background: lightgray;
+      background: rgba(128, 128, 128, 0.20);
     }
-
-    .pf-tree-left {
-      grid-column: left;
-      &:after {
-        content: ":";
-        font-weight: 600;
-        padding-left: 4px;
-        padding-right: 8px;
-      }
-    }
-
-    .pf-tree-right {
-      grid-column: right;
+  }
+  .pf-tree-left {
+    background: inherit;
+    padding: 0 2px;
+    margin: 1px 0;
+    min-width: max-content;
+    font-weight: bold;
+    border-radius: $pf-border-radius 0 0 $pf-border-radius;
+  }
+  .pf-tree-right {
+    background: inherit;
+    padding: 0 2px;
+    margin: 1px 0;
+    border-radius: 0 $pf-border-radius $pf-border-radius 0;
+  }
+  .pf-tree-leaf>.pf-tree-left>.pf-tree-gutter::before {
+    @include tree-icon;
+    content: 'expand_more';
+    visibility: hidden;
+  }
+  .pf-collapsed>.pf-tree-left>.pf-tree-gutter::before {
+    @include tree-icon;
+    content: 'expand_more';
+    rotate: -90deg;
+    transition: rotate $pf-anim-timing;
+    cursor: pointer;
+  }
+  .pf-expanded>.pf-tree-left>.pf-tree-gutter::before {
+    @include tree-icon;
+    content: 'expand_more';
+    transition: rotate $pf-anim-timing;
+    cursor: pointer;
+  }
+  .pf-loading>.pf-tree-left>.pf-tree-gutter::before {
+    @include tree-icon;
+    content: 'autorenew';
+    animation: pf-spinner-rotation 1s infinite linear;
+  }
+  .pf-collapsed>.pf-tree-node {
+    display: none;
+  }
+  @include indentation(200, 0);
+  &.pf-tree-hide-controls {
+    .pf-tree-gutter {
+      display: none;
     }
   }
 }
+
+  // .pf-tree-cell {
+  //   padding: 0 4px;
+  //   line-height: 1.5;
+  // }
+
+  // .pf-tree-left {
+  //   min-width: max-content;
+  //   font-weight: bold;
+  // }
+
+  // .pf-tree-icon {
+  //   margin: 0 6px 0 0;
+  //   user-select: none;
+  //   float: left;
+  //   line-height: inherit;
+  //   font-size: inherit;
+  //   // visibility: hidden;
+
+  //   @include icon;
+
+  //   &::after {
+  //     content: 'check_indeterminate_small';
+  //   }
+
+  //   &.pf-tree-chevron {
+  //     visibility: visible;
+  //     @include icon;
+  //     margin: 0 6px 0 0;
+  //     user-select: none;
+  //     float: left;
+  //     line-height: inherit;
+  //     font-size: inherit;
+  //     &::after {
+  //       content: 'expand_more';
+  //     }
+  //     cursor: pointer;
+  //     transition: rotate $pf-anim-timing;
+
+  //     &.pf-tree-chevron-collapsed {
+  //       rotate: -90deg;
+  //     }
+  //   }
+
+  //   &.pf-tree-icon-blank {
+  //     // visibility: hidden;
+  //   }
+  // }
+
+  // &.pf-tree-layout-tree {
+  //   .pf-tree-node {
+  //     display: grid;
+  //     width: max-content;
+  //     grid-template-columns: [left]auto [right]1fr;
+  //     border-radius: $pf-border-radius;
+
+  //     &:hover {
+  //       background: lightgray;
+  //     }
+
+  //     .pf-tree-left {
+  //       grid-column: left;
+  //       &:after {
+  //         content: ":";
+  //         font-weight: inherit;
+  //         padding-left: 2px;
+  //       }
+  //     }
+
+  //     .pf-tree-right {
+  //       grid-column: right;
+  //     }
+  //   }
+
+  //   // Indentation guides
+  //   .pf-tree-children {
+  //     padding-left: $indent;
+  //     border-left: dotted 1px gray;
+
+  //     &.pf-tree-children-collapsed {
+  //       display: none;
+  //     }
+  //   }
+  // }
+
+  // &.pf-tree-layout-grid {
+  //   display: grid;
+  //   grid-template-columns: [left]auto [right]1fr;
+  //   font-family: $pf-font;
+
+  //   .pf-tree-node {
+  //     display: contents;
+
+  //     &:hover {
+  //       background: lightgray;
+  //     }
+
+  //     .pf-tree-left {
+  //       background: inherit;
+  //       grid-column: left;
+  //       border-radius: $pf-border-radius 0 0 $pf-border-radius;
+  //     }
+
+  //     .pf-tree-right {
+  //       background: inherit;
+  //       grid-column: right;
+  //       border-radius: 0 $pf-border-radius $pf-border-radius 0;
+  //     }
+  //   }
+
+  //   .pf-tree-children {
+  //     display: contents;
+
+  //     &.pf-tree-children-collapsed {
+  //       display: none;
+  //     }
+  //   }
+
+    /*
+    Each left element should be indented by a fixed amount depending how deeply
+    it's nested in the tree. This indentation is handled with "hard coded" CSS
+    descendant selectors that match successively deepder nesting levels setting
+    successively larger left margins.
+
+    For example:
+    ```
+    .pf-tree-children .pf-tree-left {
+      margin-left: 20px;
+    }
+    .pf-tree-children .pf-tree-children .pf-tree-left {
+      margin-left: 40px;
+    }
+    .pf-tree-children .pf-tree-children .pf-tree-children .pf-tree-left {
+      margin-left: 60px;
+    }
+    ... etc ...
+    ```
+
+    This approach is necessary in order to keep all levels aligned to the grid,
+    without resorting to moving some of the indentation logic to Javascript, 
+    which we would like to avoid.
+    Note, if we could use subgrid (see above) we wouldn't have this problem.
+    However, this approach does mean that the max number of indenation levels
+    supported is limited to some predetermined value.
+    Sass appears to have a stack limit of 500 levels for mixins so we can't go
+    deeper than this using our current mixin approach.
+    In realilty we shouldn't specify too many levels as it blows up the size of
+    the CSS and it could have a detrimental performance impact on layout
+    changes, even though I haven't been able to measure any difference even
+    using 500 levels.
+
+    Thus, this setting is farly arbitrary, simply offering a value which feels 
+    "large enough" for most use cases, without blowing up the size of the css
+    file egregiously.
+
+    If you find yourself here in the future in need of more indentation levels,
+    check whether chrome supports subgrid first and switch to that if it does,
+    otherwise feel free to increase this number as it has no special
+    significance, but keep an eye on the resultant CSS file size.
+    */
+//     @include indentation(200, 1);
+//   }
+
+//   &.pf-tree-no-icons {
+//     .pf-tree-icon {
+//       display: none;
+//     }
+//   }
+// }
 
 // In grid mode, right elements should be horizontally aligned, regardless
 // of indentation level.
@@ -56,18 +272,10 @@ $indent: 20px;
 //
 // For future reference - this is what a subgrid implementation might look like:
 //
-// .pf-ptree-grid {
+// .pf-tree-layout-grid {
 //   display: grid;
 //   grid-template-columns: auto 1fr;
 //
-//   .pf-tree-children {
-//     display: grid;
-//     grid-column: span 2;
-//     grid-template-columns: subgrid;
-//     padding-left: $indent;
-//     border-left: dotted 1px gray;
-//   }
-
 //   .pf-tree-node {
 //     display: grid;
 //     grid-column: span 2;
@@ -79,48 +287,11 @@ $indent: 20px;
 //       background: lightgray;
 //     }
 //   }
+//   .pf-tree-children {
+//     display: grid;
+//     grid-column: span 2;
+//     grid-template-columns: subgrid;
+//     padding-left: $indent;
+//     border-left: dotted 1px gray;
+//   }
 // }
-
-@mixin indentation($max, $level) {
-  @if $level <= $max {
-    .pf-tree-children {
-      .pf-tree-left {
-        margin-left: $level * $indent;
-      }
-      @include indentation($max, $level + 1);
-    }
-  }
-}
-
-.pf-ptree-grid {
-  display: grid;
-  grid-template-columns: auto 1fr;
-
-  .pf-tree-children {
-    display: contents;
-  }
-
-  .pf-tree-node {
-    display: contents;
-
-    &:hover {
-      background: lightgray;
-    }
-
-    .pf-tree-left {
-      background: inherit;
-      border-radius: $pf-border-radius 0 0 $pf-border-radius;
-    }
-
-    .pf-tree-right {
-      background: inherit;
-      border-radius: 0 $pf-border-radius $pf-border-radius 0;
-    }
-  }
-
-  @include indentation(16, 1);
-}
-
-.pf-tree-children.pf-pgrid-hidden {
-  display: none;
-}
