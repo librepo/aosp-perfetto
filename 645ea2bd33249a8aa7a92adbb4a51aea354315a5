@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ec02dbb_8cfdeb07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T15:32:34Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "645ea2bd33249a8aa7a92adbb4a51aea354315a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a6850ca_f1667b5e",
+        "filename": "src/trace_processor/tables/sched_tables.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T15:32:34Z",
+      "side": 1,
+      "message": "nit: please add a trailing comma here which will improve the auto-formatting of this",
+      "range": {
+        "startLine": 162,
+        "startChar": 71,
+        "endLine": 162,
+        "endChar": 72
+      },
+      "revId": "645ea2bd33249a8aa7a92adbb4a51aea354315a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d75b39b_f647f412",
+        "filename": "src/trace_processor/tables/slice_tables.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-24T15:32:34Z",
+      "side": 1,
+      "message": "nit: please add a trailing comma here",
+      "range": {
+        "startLine": 286,
+        "startChar": 14,
+        "endLine": 286,
+        "endChar": 15
+      },
+      "revId": "645ea2bd33249a8aa7a92adbb4a51aea354315a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
