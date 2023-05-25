@@ -80,6 +80,30 @@
       },
       "revId": "97466adff9e502f096271148874a37879f367954",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f263d3d_48f8d595",
+        "filename": "test/trace_processor/diff_tests/chrome/tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-25T11:38:56Z",
+      "side": 1,
+      "message": "Probably not, good point (unless you count Ctrl-C / Ctrl-V as auto-updating)!\nBtw, do we have a way to autoupdate a test result?",
+      "parentUuid": "16130af7_bdd67366",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 0
+      },
+      "revId": "97466adff9e502f096271148874a37879f367954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
