@@ -93,6 +93,30 @@
       },
       "revId": "c8f3cbcf558b6fe35be19ecdde959effa4ed0098",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f2f325_54a2afc1",
+        "filename": "protos/perfetto/config/android/android_sdk_sysprop_guard_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-25T17:57:07Z",
+      "side": 1,
+      "message": "Aaaah there\u0027s always a catch. okay then",
+      "parentUuid": "5e216a3d_3091dc7d",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "c8f3cbcf558b6fe35be19ecdde959effa4ed0098",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
