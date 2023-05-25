@@ -113,6 +113,7 @@ perfetto_unittest_source_set("unittests") {
     "../../../src/protozero/filtering:bytecode_generator",
     "../../base",
     "../../base:test_support",
+    "../ipc:common",
     "../test:test_support",
   ]
 

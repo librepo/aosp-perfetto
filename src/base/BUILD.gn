@@ -154,6 +154,7 @@ source_set("test_support") {
   testonly = true
   deps = [
     ":base",
+    ":unix_socket",
     "../../gn:default_deps",
   ]
   sources = [

@@ -88,7 +88,17 @@ enum class SockPeerCredMode {
 // - @abstract_name  : for abstract AF_UNIX sockets.
 // - 1.2.3.4:8080    : for Inet sockets.
 // - [::1]:8080      : for Inet6 sockets.
+// - vsock://-1:3000 : for VM sockets.
 SockFamily GetSockFamily(const char* addr);
+
+// Returns whether inter-process shared memory is unsupported and emulated for
+// the socket.
+inline bool UseShmemEmulation(SockFamily sock_family) {
+  return sock_family != SockFamily::kUnspec && sock_family != SockFamily::kUnix;
+}
+inline bool UseShmemEmulation(const char* addr) {
+  return UseShmemEmulation(GetSockFamily(addr));
+}
 
 // UnixSocketRaw is a basic wrapper around sockets. It exposes wrapper
 // methods that take care of most common pitfalls (e.g., marking fd as

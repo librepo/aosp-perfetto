@@ -111,6 +111,7 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
   // SharedMemoryArbiter::CreateUnboundInstance().
   SharedMemoryArbiterImpl(void* start,
                           size_t size,
+                          bool use_shmem_emulation,
                           size_t page_size,
                           TracingService::ProducerEndpoint*,
                           base::TaskRunner*);
@@ -247,6 +248,10 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
 
   // Only accessed on |task_runner_| after the producer endpoint was bound.
   TracingService::ProducerEndpoint* producer_endpoint_ = nullptr;
+
+  // Set to true when this instance runs in a emulation mode for a producer
+  // endpoint that doesn't support shared memory (e.g. vsock).
+  bool use_shmem_emulation_ = false;
 
   // --- Begin lock-protected members ---
 

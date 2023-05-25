@@ -20,6 +20,7 @@
 #include <sys/types.h>
 #include <list>
 #include <thread>
+#include "src/base/test/utils.h"
 
 #if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include <sys/mman.h>
@@ -424,17 +425,17 @@ TEST_F(UnixSocketTest, ReleaseSocket) {
 
 TEST_F(UnixSocketTest, TcpStream) {
   char host_and_port[32];
-  int attempt = 0;
   std::unique_ptr<UnixSocket> srv;
 
   // Try listening on a random port. Some ports might be taken by other syste
   // services. Do a bunch of attempts on different ports before giving up.
-  do {
-    base::SprintfTrunc(host_and_port, sizeof(host_and_port), "127.0.0.1:%d",
-                       10000 + (rand() % 10000));
-    srv = UnixSocket::Listen(host_and_port, &event_listener_, &task_runner_,
-                             SockFamily::kInet, SockType::kStream);
-  } while ((!srv || !srv->is_listening()) && attempt++ < 10);
+  auto tcp_port = base::GetRandomUnusedTcpPort(10000, 20000, 10);
+  ASSERT_TRUE(!!tcp_port);
+
+  base::SprintfTrunc(host_and_port, sizeof(host_and_port), "127.0.0.1:%d",
+                     *tcp_port);
+  srv = UnixSocket::Listen(host_and_port, &event_listener_, &task_runner_,
+                           SockFamily::kInet, SockType::kStream);
   ASSERT_TRUE(srv->is_listening());
 
   constexpr size_t kNumClients = 3;
@@ -1079,6 +1080,21 @@ TEST_F(UnixSocketTest, GetSockFamily) {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   ASSERT_EQ(GetSockFamily("vsock://-1:10000"), SockFamily::kVsock);
+#endif
+}
+
+TEST_F(UnixSocketTest, ShmemSupported) {
+  ASSERT_EQ(UseShmemEmulation(""), false);
+  ASSERT_EQ(UseShmemEmulation("/path/to/sock"), false);
+  ASSERT_EQ(UseShmemEmulation("local_dir_sock"), false);
+  ASSERT_EQ(UseShmemEmulation("@abstract"), false);
+  ASSERT_EQ(UseShmemEmulation("0.0.0.0:80"), true);
+  ASSERT_EQ(UseShmemEmulation("127.0.0.1:80"), true);
+  ASSERT_EQ(UseShmemEmulation("[effe::acca]:1234"), true);
+  ASSERT_EQ(UseShmemEmulation("[::1]:123456"), true);
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  ASSERT_EQ(UseShmemEmulation("vsock://-1:10000"), true);
 #endif
 }
 
