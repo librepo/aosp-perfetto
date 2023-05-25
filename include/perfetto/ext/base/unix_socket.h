@@ -62,7 +62,7 @@ class TaskRunner;
 // assuming that these enum values match the sysroot's SOCK_xxx defines rather
 // than using MkSockType() / MkSockFamily().
 enum class SockType { kStream = 100, kDgram, kSeqPacket };
-enum class SockFamily { kUnspec = 0, kUnix = 200, kInet, kInet6 };
+enum class SockFamily { kUnspec = 0, kUnix = 200, kInet, kInet6, kVsock };
 
 // Controls the getsockopt(SO_PEERCRED) behavior, which allows to obtain the
 // peer credentials.
@@ -88,6 +88,7 @@ enum class SockPeerCredMode {
 // - @abstract_name  : for abstract AF_UNIX sockets.
 // - 1.2.3.4:8080    : for Inet sockets.
 // - [::1]:8080      : for Inet6 sockets.
+// - vsock://1:10000 : for VM sockets.
 SockFamily GetSockFamily(const std::string& addr);
 
 // UnixSocketRaw is a basic wrapper around sockets. It exposes wrapper
