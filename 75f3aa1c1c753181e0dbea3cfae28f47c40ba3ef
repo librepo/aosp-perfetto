@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8411b9f_dfdb0707",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-25T00:10:12Z",
+      "side": 1,
+      "message": "Can you do some gerrit magic so that we can see the changed files as a diff? You should be able to tell gerrit somehow that the file was renamed",
+      "revId": "75f3aa1c1c753181e0dbea3cfae28f47c40ba3ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae5bdadc_5209c475",
