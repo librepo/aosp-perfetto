@@ -124,7 +124,8 @@ bool ServiceIPCHostImpl::DoStart() {
   // Start() and checks that no spurious callbacks are issued.
   for (auto& producer_ipc_port : producer_ipc_ports_) {
     bool producer_service_exposed = producer_ipc_port->ExposeService(
-        std::unique_ptr<ipc::Service>(new ProducerIPCService(svc_.get())));
+        std::unique_ptr<ipc::Service>(new ProducerIPCService(
+            svc_.get(), producer_ipc_port->use_shmem_emulation())));
     PERFETTO_CHECK(producer_service_exposed);
   }
 

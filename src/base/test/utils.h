@@ -17,6 +17,7 @@
 #ifndef SRC_BASE_TEST_UTILS_H_
 #define SRC_BASE_TEST_UTILS_H_
 
+#include <optional>
 #include <string>
 
 #include "perfetto/base/logging.h"
@@ -51,6 +52,13 @@ namespace perfetto {
 namespace base {
 
 std::string GetTestDataPath(const std::string& path);
+
+// Randomly selects an unused TCP port in the given range with a maximum.
+// Returns the port number on success or std::nullopt on failure of |attempts|
+// times.
+std::optional<uint16_t> GetRandomUnusedTcpPort(uint16_t min,
+                                               uint16_t max,
+                                               int attempts);
 
 }  // namespace base
 }  // namespace perfetto

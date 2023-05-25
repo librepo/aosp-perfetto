@@ -47,6 +47,7 @@ class PERFETTO_EXPORT_COMPONENT SharedMemory {
 
   virtual void* start() const = 0;
   virtual size_t size() const = 0;
+  virtual bool use_shmem_emulation() const = 0;
 };
 
 }  // namespace perfetto

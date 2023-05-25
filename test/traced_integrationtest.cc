@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include <string>
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/file_utils.h"
@@ -511,6 +512,55 @@ TEST(PerfettoTracedIntegrationTest, TestMultipleProducerSockets) {
 
   for (const auto& sock_name : producer_socket_names)
     remove(sock_name.c_str());
+}
+
+TEST(PerfettoTracedIntegrationTest, TestShmemEmulation) {
+  base::TestTaskRunner task_runner;
+  auto temp_dir = base::TempDir::Create();
+
+  auto tcp_port = base::GetRandomUnusedTcpPort(10000, 20000, 10);
+  ASSERT_TRUE(!!tcp_port);
+  std::string producer_sock_name =
+      std::string("127.0.0.1:") + std::to_string(*tcp_port);
+  // We need to start the service thread for multiple producer sockets.
+  TestHelper helper(&task_runner, TestHelper::Mode::kStartDaemons,
+                    producer_sock_name.c_str());
+  ASSERT_EQ(helper.num_producers(), 1u);
+  helper.StartServiceIfRequired();
+  // Setup the 1st producer (default).
+  helper.ConnectFakeProducer();
+  helper.ConnectConsumer();
+  helper.WaitForConsumerConnect();
+
+  TraceConfig trace_config;
+  trace_config.add_buffers()->set_size_kb(1024);
+  trace_config.set_duration_ms(200);
+
+  static constexpr uint32_t kMsgSize = 1024;
+  static constexpr uint32_t kRandomSeed = 42;
+  // Enable the producer.
+  auto* ds_config = trace_config.add_data_sources()->mutable_config();
+  ds_config->set_name("android.perfetto.FakeProducer");
+  ds_config->set_target_buffer(0);
+  ds_config->mutable_for_testing()->set_seed(kRandomSeed);
+  ds_config->mutable_for_testing()->set_message_count(12);
+  ds_config->mutable_for_testing()->set_message_size(kMsgSize);
+  ds_config->mutable_for_testing()->set_send_batch_on_register(true);
+
+  helper.StartTracing(trace_config);
+  helper.WaitForTracingDisabled();
+
+  helper.ReadData();
+  helper.WaitForReadData();
+
+  const auto& packets = helper.trace();
+  ASSERT_EQ(packets.size(), 12u);
+
+  std::minstd_rand0 rnd_engine(kRandomSeed);
+  for (const auto& packet : packets) {
+    ASSERT_TRUE(packet.has_for_testing());
+    ASSERT_EQ(packet.for_testing().seq_value(), rnd_engine());
+  }
 }
 #endif
 

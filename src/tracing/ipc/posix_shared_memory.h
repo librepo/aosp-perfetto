@@ -63,6 +63,7 @@ class PosixSharedMemory : public SharedMemory {
   // SharedMemory implementation.
   void* start() const override { return start_; }
   size_t size() const override { return size_; }
+  bool use_shmem_emulation() const override { return false; }
 
  private:
   static std::unique_ptr<PosixSharedMemory> MapFD(base::ScopedFile, size_t);
