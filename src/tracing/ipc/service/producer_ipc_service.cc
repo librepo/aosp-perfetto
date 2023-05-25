@@ -39,8 +39,11 @@
 
 namespace perfetto {
 
-ProducerIPCService::ProducerIPCService(TracingService* core_service)
-    : core_service_(core_service), weak_ptr_factory_(this) {}
+ProducerIPCService::ProducerIPCService(TracingService* core_service,
+                                       bool is_shmem_supported)
+    : core_service_(core_service),
+      is_shmem_supported_(is_shmem_supported),
+      weak_ptr_factory_(this) {}
 
 ProducerIPCService::~ProducerIPCService() = default;
 
@@ -130,15 +133,19 @@ void ProducerIPCService::InitializeConnection(
   }
 
   bool using_producer_shmem =
+      is_shmem_supported_ &&
       producer->service_endpoint->IsShmemProvidedByProducer();
 
   producers_.emplace(ipc_client_id, std::move(producer));
   // Because of the std::move() |producer| is invalid after this point.
 
+  // TODO reject shmem if the underlying IPC channel doesn't support it.
   auto async_res =
       ipc::AsyncResult<protos::gen::InitializeConnectionResponse>::Create();
   async_res->set_using_shmem_provided_by_producer(using_producer_shmem);
   async_res->set_direct_smb_patching_supported(true);
+  if (!is_shmem_supported_)
+    async_res->set_smb_disabled_by_service(true);
   response.Resolve(std::move(async_res));
 }
 

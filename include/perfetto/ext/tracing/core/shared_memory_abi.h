@@ -176,6 +176,15 @@ class SharedMemoryABI {
   //  kChunkBeingRead                |
   //        |   (Service)            |
   //        +------------------------+
+  //
+  // Chunk stats and transitions for producer endpoints without shared memory:
+  //    kChunkFree  <----------------+
+  //         |  (Producer)           |
+  //         V                       |
+  //  kChunkBeingWritten             |
+  //         |  (Producer)           |
+  //         V                       |
+  //  kChunkComplete +---------------+
   enum ChunkState : uint32_t {
     // The Chunk is free. The Service shall never touch it, the Producer can
     // acquire it and transition it into kChunkBeingWritten.
@@ -536,6 +545,15 @@ class SharedMemoryABI {
                           uint32_t page_layout,
                           size_t chunk_idx);
 
+  // Creates a Chunk instance with the given buffer (|data| and |size|) and
+  // chunk index. This is used for chunk data passed over the wire (e.g. tcp or
+  // vsock).
+  Chunk GetChunkFromSerializedData(uint8_t* data,
+                                   uint16_t size,
+                                   uint8_t chunk_idx) {
+    return Chunk(data, size, chunk_idx);
+  }
+
   // Puts a chunk into the kChunkComplete state. Returns the page index.
   size_t ReleaseChunkAsComplete(Chunk chunk) {
     return ReleaseChunk(std::move(chunk), kChunkComplete);
@@ -544,6 +562,14 @@ class SharedMemoryABI {
   // Puts a chunk into the kChunkFree state. Returns the page index.
   size_t ReleaseChunkAsFree(Chunk chunk) {
     return ReleaseChunk(std::move(chunk), kChunkFree);
+  }
+
+  // Skips kChunkBeingRead and puts a chunk in the kChunkComlete state into the
+  // kChunkFree state. This is used in producer endpoints that don't support
+  // shared memory (e.g. vsock or tcp), where the service deserializes the chunk
+  // from the wire.
+  size_t ReleaseChunkAsFreeSkipReading(Chunk chunk) {
+    return ReleaseChunk(std::move(chunk), kChunkFree, true);
   }
 
   ChunkState GetChunkState(size_t page_idx, size_t chunk_idx) {
@@ -590,7 +616,7 @@ class SharedMemoryABI {
                         size_t chunk_idx,
                         ChunkState,
                         const ChunkHeader*);
-  size_t ReleaseChunk(Chunk chunk, ChunkState);
+  size_t ReleaseChunk(Chunk chunk, ChunkState, bool skip_reading = false);
 
   uint8_t* start_ = nullptr;
   size_t size_ = 0;

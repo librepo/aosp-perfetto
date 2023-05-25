@@ -49,9 +49,9 @@ class SharedMemoryArbiterImplTest : public AlignedBufferTest {
         SharedMemoryArbiterImpl::default_page_layout_for_testing();
     AlignedBufferTest::SetUp();
     task_runner_.reset(new base::TestTaskRunner());
-    arbiter_.reset(new SharedMemoryArbiterImpl(buf(), buf_size(), page_size(),
-                                               &mock_producer_endpoint_,
-                                               task_runner_.get()));
+    arbiter_.reset(new SharedMemoryArbiterImpl(
+        buf(), buf_size(), buf_is_fallback(), page_size(),
+        &mock_producer_endpoint_, task_runner_.get()));
   }
 
   bool IsArbiterFullyBound() { return arbiter_->fully_bound_; }
@@ -306,8 +306,8 @@ TEST_P(SharedMemoryArbiterImplTest, CreateUnboundAndBind) {
   auto checkpoint_flush = task_runner_->CreateCheckpoint("flush_completed");
 
   // Create an unbound arbiter and bind immediately.
-  arbiter_.reset(new SharedMemoryArbiterImpl(buf(), buf_size(), page_size(),
-                                             nullptr, nullptr));
+  arbiter_.reset(new SharedMemoryArbiterImpl(
+      buf(), buf_size(), buf_is_fallback(), page_size(), nullptr, nullptr));
   arbiter_->BindToProducerEndpoint(&mock_producer_endpoint_,
                                    task_runner_.get());
   EXPECT_TRUE(IsArbiterFullyBound());
@@ -338,8 +338,8 @@ class SharedMemoryArbiterImplStartupTracingTest
  public:
   void SetupArbiter(InitialBindingState initial_state) {
     if (initial_state == InitialBindingState::kUnbound) {
-      arbiter_.reset(new SharedMemoryArbiterImpl(buf(), buf_size(), page_size(),
-                                                 nullptr, nullptr));
+      arbiter_.reset(new SharedMemoryArbiterImpl(
+          buf(), buf_size(), buf_is_fallback(), page_size(), nullptr, nullptr));
       EXPECT_FALSE(IsArbiterFullyBound());
     } else {
       // A bound arbiter is already set up by the base class.

@@ -277,6 +277,14 @@ SockFamily GetSockFamily(const char* addr) {
   return SockFamily::kUnix;  // For anything else assume it's a linked AF_UNIX.
 }
 
+bool IsShmSupported(const char* addr) {
+  return IsShmSupported(GetSockFamily(addr));
+}
+
+bool IsShmSupported(SockFamily sock_family) {
+  return sock_family == SockFamily::kUnix;
+}
+
 // +-----------------------+
 // | UnixSocketRaw methods |
 // +-----------------------+

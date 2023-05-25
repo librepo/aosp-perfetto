@@ -48,6 +48,9 @@ class HostImpl : public Host, public base::UnixSocket::EventListener {
       base::ScopedSocketHandle,
       std::function<bool(int)> send_fd_cb) override;
   void SetSocketSendTimeoutMs(uint32_t timeout_ms) override;
+  bool is_shmem_supported() const override {
+    return base::IsShmSupported(sock()->family());
+  }
 
   // base::UnixSocket::EventListener implementation.
   void OnNewIncomingConnection(base::UnixSocket*,

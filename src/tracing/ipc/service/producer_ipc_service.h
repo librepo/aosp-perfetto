@@ -40,7 +40,8 @@ class Host;
 // on the IPC socket, through the methods overriddden from ProducerPort.
 class ProducerIPCService : public protos::gen::ProducerPort {
  public:
-  explicit ProducerIPCService(TracingService* core_service);
+  explicit ProducerIPCService(TracingService* core_service,
+                              bool is_shm_supported);
   ~ProducerIPCService() override;
 
   // ProducerPort implementation (from .proto IPC definition).
@@ -124,6 +125,8 @@ class ProducerIPCService : public protos::gen::ProducerPort {
   RemoteProducer* GetProducerForCurrentRequest();
 
   TracingService* const core_service_;
+
+  bool is_shmem_supported_ = true;
 
   // Maps IPC clients to ProducerEndpoint instances registered on the
   // |core_service_| business logic.
