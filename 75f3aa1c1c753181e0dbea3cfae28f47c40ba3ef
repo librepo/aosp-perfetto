@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8de59a6_ccc72a06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-25T12:17:09Z",
+      "side": 1,
+      "message": "I don\u0027t think so, unfortunately — the problem is that we need to keep `metrics/chrome_tasks.sql` around for compat reasons, as there are places which call it directly.",
+      "parentUuid": "c8411b9f_dfdb0707",
+      "revId": "75f3aa1c1c753181e0dbea3cfae28f47c40ba3ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae5bdadc_5209c475",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-05-23T13:30:26Z",
       "side": 1,
       "message": "2023",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "75f3aa1c1c753181e0dbea3cfae28f47c40ba3ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d33a5c_da4f9b9b",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_tasks.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-25T12:17:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae5bdadc_5209c475",
       "range": {
         "startLine": 2,
         "startChar": 13,
