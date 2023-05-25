@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c829f37_e8e784d5",
+        "filename": "src/trace_processor/importers/common/parser_types.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-05-25T09:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d56fb3b6_577bda2a",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 2
+      },
+      "revId": "95fbbfca085e0294b7d672f4044806c5b9d757a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fed8da4_1a40f8d0",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-05-25T09:22:57Z",
       "side": 1,
       "message": "nit: please put this at the bottom: generally we organize columns in tables by \"importance\" (i.e. how relevant the column is to *every* row.",
+      "range": {
+        "startLine": 176,
+        "startChar": 43,
+        "endLine": 177,
+        "endChar": 51
+      },
+      "revId": "95fbbfca085e0294b7d672f4044806c5b9d757a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85365ed3_563400b1",
+        "filename": "src/trace_processor/tables/slice_tables.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-05-25T09:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fed8da4_1a40f8d0",
       "range": {
         "startLine": 176,
         "startChar": 43,
