@@ -16,6 +16,24 @@
       "message": "This patch is not necessary: we already convert to a list in the constructor.",
       "revId": "36755f79149dcaceb43352b677ddbbe1f906f67b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b792b63_48cbf21a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2009831
+      },
+      "writtenOn": "2023-05-25T13:21:28Z",
+      "side": 1,
+      "message": "Do you know why I get that error?",
+      "parentUuid": "8aec3e87_72031485",
+      "revId": "36755f79149dcaceb43352b677ddbbe1f906f67b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
