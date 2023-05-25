@@ -70,6 +70,24 @@
       "parentUuid": "2b792b63_48cbf21a",
       "revId": "36755f79149dcaceb43352b677ddbbe1f906f67b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea4f3012_a710901f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-25T14:11:39Z",
+      "side": 1,
+      "message": "Just pushed a new release",
+      "parentUuid": "fc0ec1e6_ec7ab8d4",
+      "revId": "36755f79149dcaceb43352b677ddbbe1f906f67b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
