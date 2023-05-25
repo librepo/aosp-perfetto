@@ -56,6 +56,30 @@
       },
       "revId": "97466adff9e502f096271148874a37879f367954",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16130af7_bdd67366",
+        "filename": "test/trace_processor/diff_tests/chrome/tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-25T11:37:34Z",
+      "side": 1,
+      "message": "Does the auto update the expected result work on the inline version?",
+      "parentUuid": "1afd96cf_ffef960d",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 0
+      },
+      "revId": "97466adff9e502f096271148874a37879f367954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
