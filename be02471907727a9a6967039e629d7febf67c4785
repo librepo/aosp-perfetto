@@ -16,6 +16,24 @@
       "message": "FWIW could/should we consider PERFETTO_NO_INLINE for these?",
       "revId": "be02471907727a9a6967039e629d7febf67c4785",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56d12232_1b18bf36",
+        "filename": "include/perfetto/tracing/internal/data_source_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-05-25T11:31:46Z",
+      "side": 1,
+      "message": "I\u0027ll try that on a separate cl, thanks!",
+      "parentUuid": "5eba402c_6bb053b8",
+      "revId": "be02471907727a9a6967039e629d7febf67c4785",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
