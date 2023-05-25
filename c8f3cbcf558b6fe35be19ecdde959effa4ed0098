@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01ec307_d5a581b1",
+        "filename": "protos/perfetto/config/android/android_sdk_sysprop_guard_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-25T18:04:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "491974ce_e6f8cdfd",
+      "range": {
+        "startLine": 25,
+        "startChar": 49,
+        "endLine": 25,
+        "endChar": 50
+      },
+      "revId": "c8f3cbcf558b6fe35be19ecdde959effa4ed0098",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c6bac98_e40c990d",
@@ -108,6 +132,30 @@
       "writtenOn": "2023-05-25T17:57:07Z",
       "side": 1,
       "message": "Aaaah there\u0027s always a catch. okay then",
+      "parentUuid": "5e216a3d_3091dc7d",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "c8f3cbcf558b6fe35be19ecdde959effa4ed0098",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65bf1f9f_a9b75651",
+        "filename": "protos/perfetto/config/android/android_sdk_sysprop_guard_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-25T18:04:15Z",
+      "side": 1,
+      "message": "Aaah fair there\u0027s always something.",
       "parentUuid": "5e216a3d_3091dc7d",
       "range": {
         "startLine": 51,
