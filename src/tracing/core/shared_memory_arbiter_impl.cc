@@ -58,9 +58,9 @@ std::unique_ptr<SharedMemoryArbiter> SharedMemoryArbiter::CreateInstance(
     size_t page_size,
     TracingService::ProducerEndpoint* producer_endpoint,
     base::TaskRunner* task_runner) {
-  return std::unique_ptr<SharedMemoryArbiterImpl>(
-      new SharedMemoryArbiterImpl(shared_memory->start(), shared_memory->size(),
-                                  page_size, producer_endpoint, task_runner));
+  return std::unique_ptr<SharedMemoryArbiterImpl>(new SharedMemoryArbiterImpl(
+      shared_memory->start(), shared_memory->size(),
+      shared_memory->is_fallback(), page_size, producer_endpoint, task_runner));
 }
 
 // static
@@ -68,17 +68,20 @@ std::unique_ptr<SharedMemoryArbiter> SharedMemoryArbiter::CreateUnboundInstance(
     SharedMemory* shared_memory,
     size_t page_size) {
   return std::unique_ptr<SharedMemoryArbiterImpl>(new SharedMemoryArbiterImpl(
-      shared_memory->start(), shared_memory->size(), page_size,
+      shared_memory->start(), shared_memory->size(),
+      shared_memory->is_fallback(), page_size,
       /*producer_endpoint=*/nullptr, /*task_runner=*/nullptr));
 }
 
 SharedMemoryArbiterImpl::SharedMemoryArbiterImpl(
     void* start,
     size_t size,
+    bool is_fallback,
     size_t page_size,
     TracingService::ProducerEndpoint* producer_endpoint,
     base::TaskRunner* task_runner)
     : producer_endpoint_(producer_endpoint),
+      is_fallback_(is_fallback),
       task_runner_(task_runner),
       shmem_abi_(reinterpret_cast<uint8_t*>(start), size, page_size),
       active_writer_ids_(kMaxWriterID),
@@ -275,6 +278,16 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
       uint8_t chunk_idx = chunk.chunk_idx();
       bytes_pending_commit_ += chunk.size();
       size_t page_idx;
+
+      CommitDataRequest::ChunksToMove* ctm =
+          commit_data_req_->add_chunks_to_move();
+      if (is_fallback_) {
+        // This may stall the producer. Move this out of the lock scope.
+        // Note that this sends the chunk header over the wire without using the
+        // atomics. This is fine because the chunk is *not* shared with the
+        // service.
+        ctm->set_data(chunk.begin(), chunk.size());
+      }
       // If the chunk needs patching, it should not be marked as complete yet,
       // because this would indicate to the service that the producer will not
       // be writing to it anymore, while the producer might still apply patches
@@ -290,17 +303,22 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
            SharedMemoryABI::ChunkHeader::kChunkNeedsPatching)) {
         page_idx = shmem_abi_.GetPageAndChunkIndex(std::move(chunk)).first;
       } else {
-        // If the chunk doesn't need patching, we can mark it as complete
-        // immediately. This allows the service to read it in full while
-        // scraping, which would not be the case if the chunk was left in a
-        // kChunkBeingWritten state.
-        page_idx = shmem_abi_.ReleaseChunkAsComplete(std::move(chunk));
+        if (is_fallback_) {
+          // In fallback mode, the chunk skips the transitions made by the
+          // service and is marked free after the chunk data is serialized and
+          // sent over the wire.
+          page_idx = shmem_abi_.ReleaseChunkAsFreeSkipReading(std::move(chunk));
+        } else {
+          // If the chunk doesn't need patching, we can mark it as complete
+          // immediately. This allows the service to read it in full while
+          // scraping, which would not be the case if the chunk was left in a
+          // kChunkBeingWritten state.
+          page_idx = shmem_abi_.ReleaseChunkAsComplete(std::move(chunk));
+        }
       }
 
       // DO NOT access |chunk| after this point, it has been std::move()-d
       // above.
-      CommitDataRequest::ChunksToMove* ctm =
-          commit_data_req_->add_chunks_to_move();
       ctm->set_page(static_cast<uint32_t>(page_idx));
       ctm->set_chunk(chunk_idx);
       ctm->set_target_buffer(target_buffer);

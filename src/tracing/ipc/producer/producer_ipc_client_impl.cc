@@ -22,6 +22,8 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/task_runner.h"
+#include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/unix_socket.h"
 #include "perfetto/ext/base/version.h"
 #include "perfetto/ext/ipc/client.h"
 #include "perfetto/ext/tracing/core/commit_data_request.h"
@@ -31,6 +33,7 @@
 #include "perfetto/tracing/core/data_source_config.h"
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "perfetto/tracing/core/trace_config.h"
+#include "src/tracing/ipc/shared_memory_fallback.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include "src/tracing/ipc/shared_memory_windows.h"
@@ -119,6 +122,12 @@ ProducerIPCClientImpl::ProducerIPCClientImpl(
     // layout. The protocol doesn't allow the service to change the size and
     // layout when the SMB is provided by the producer.
     shared_buffer_page_size_kb_ = shared_memory_page_size_hint_bytes_ / 1024;
+  }
+
+  if (conn_args.socket_name) {
+    // If the connection is set up using socket name, check if shmem is
+    // supported.
+    is_shmem_supported_ = perfetto::base::IsShmSupported(conn_args.socket_name);
   }
 
   ipc_channel_->BindService(producer_port_->GetWeakPtr());
@@ -324,6 +333,10 @@ void ProducerIPCClientImpl::OnServiceRequest(
                                         /*require_seals_if_supported=*/false);
     }
 #endif
+    if (!is_shmem_supported_) {
+      PERFETTO_CHECK(!ipc_shared_memory);
+      ipc_shared_memory = SharedMemoryFallback::Create();
+    }
     if (ipc_shared_memory) {
       // This is the nominal case used in most configurations, where the service
       // provides the SMB.
