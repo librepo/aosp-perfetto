@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c3260a2_e700eb84",
+        "filename": "src/trace_processor/sqlite/perfetto_sql_engine.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-25T17:47:05Z",
+      "side": 1,
+      "message": "Hm, returning stmt here feels a bit odd. I wonder if we would eventually want to return an iterator here instead?\n\n(and move the iterator code into trace_processor/sqlite?)",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "d8860b1a992ae4411f85d24acd92ef18415867b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
