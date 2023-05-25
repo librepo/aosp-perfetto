@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "97466adff9e502f096271148874a37879f367954",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "093e2c63_ca5916c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-25T11:36:14Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "97466adff9e502f096271148874a37879f367954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1afd96cf_ffef960d",
+        "filename": "test/trace_processor/diff_tests/chrome/tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-25T11:36:14Z",
+      "side": 1,
+      "message": "nit, optional: I think that we can inline both the test and the output, given that they are quite small. This might make it easier to update the test later down the line.",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 0
+      },
+      "revId": "97466adff9e502f096271148874a37879f367954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
