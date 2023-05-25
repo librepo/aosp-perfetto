@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "216bce52_d0e283af",
+        "filename": "src/trace_processor/db/overlays/selector_overlay.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-25T14:56:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0ca36a6_05f8d990",
+      "range": {
+        "startLine": 28,
+        "startChar": 28,
+        "endLine": 28,
+        "endChar": 70
+      },
+      "revId": "288b0c873b126fdaf3e697800c4e323be8ba2196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa958d71_177a69ce",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d1eb67_8fa5fd3d",
+        "filename": "src/trace_processor/db/overlays/selector_overlay.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-25T14:56:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa958d71_177a69ce",
+      "range": {
+        "startLine": 33,
+        "startChar": 54,
+        "endLine": 40,
+        "endChar": 1
+      },
+      "revId": "288b0c873b126fdaf3e697800c4e323be8ba2196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76fce2e4_1301517d",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-25T14:10:53Z",
       "side": 1,
       "message": "Add:\n```\ns_iv.reserve(t_iv.indices.size());\n```",
+      "range": {
+        "startLine": 51,
+        "startChar": 47,
+        "endLine": 52,
+        "endChar": 29
+      },
+      "revId": "288b0c873b126fdaf3e697800c4e323be8ba2196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dbc5571_bf1823d1",
+        "filename": "src/trace_processor/db/overlays/selector_overlay.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-25T14:56:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76fce2e4_1301517d",
       "range": {
         "startLine": 51,
         "startChar": 47,
