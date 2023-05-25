@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d51dc0_4860779c",
+        "filename": "src/trace_processor/db/overlays/null_overlay.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-25T15:48:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff76cbea_6319933c",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 0
+      },
+      "revId": "12c6460ae841e0b6c17e42146d1dde571f36c131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccc333b6_8301f156",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-25T15:02:51Z",
       "side": 1,
       "message": "nit: add reserve for this",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 45
+      },
+      "revId": "12c6460ae841e0b6c17e42146d1dde571f36c131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cefc2ade_2223bb5d",
+        "filename": "src/trace_processor/db/overlays/null_overlay.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-05-25T15:48:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccc333b6_8301f156",
       "range": {
         "startLine": 65,
         "startChar": 0,
