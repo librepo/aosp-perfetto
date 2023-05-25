@@ -104,6 +104,30 @@
       },
       "revId": "97466adff9e502f096271148874a37879f367954",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa63625_915e1966",
+        "filename": "test/trace_processor/diff_tests/chrome/tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-25T15:04:45Z",
+      "side": 1,
+      "message": "Yes, you can run the diff_tests with a special flag that updates the expected result with what ever you got for that run.",
+      "parentUuid": "4f263d3d_48f8d595",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 0
+      },
+      "revId": "97466adff9e502f096271148874a37879f367954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
