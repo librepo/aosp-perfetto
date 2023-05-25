@@ -20,6 +20,7 @@
 #include <sys/types.h>
 #include <list>
 #include <thread>
+#include "src/base/test/utils.h"
 
 #if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include <sys/mman.h>
@@ -1156,6 +1157,21 @@ TEST_F(UnixSocketTest, GetSockFamily) {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   ASSERT_EQ(GetSockFamily("vsock://-1:10000"), SockFamily::kVsock);
+#endif
+}
+
+TEST_F(UnixSocketTest, ShmemSupported) {
+  ASSERT_EQ(SockShmemSupported(""), false);
+  ASSERT_EQ(SockShmemSupported("/path/to/sock"), false);
+  ASSERT_EQ(SockShmemSupported("local_dir_sock"), false);
+  ASSERT_EQ(SockShmemSupported("@abstract"), false);
+  ASSERT_EQ(SockShmemSupported("0.0.0.0:80"), true);
+  ASSERT_EQ(SockShmemSupported("127.0.0.1:80"), true);
+  ASSERT_EQ(SockShmemSupported("[effe::acca]:1234"), true);
+  ASSERT_EQ(SockShmemSupported("[::1]:123456"), true);
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  ASSERT_EQ(SockShmemSupported("vsock://-1:10000"), true);
 #endif
 }
 

@@ -75,6 +75,10 @@ class Host {
 
   // Overrides the default send timeout for the per-connection sockets.
   virtual void SetSocketSendTimeoutMs(uint32_t timeout_ms) = 0;
+
+  // If true, the underlying socket does NOT support shared memory
+  // and the protocol should use instead shmem-less data commits over IPC
+  virtual bool use_shmem_emulation() const = 0;
 };
 
 }  // namespace ipc
