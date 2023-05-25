@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e2a1ae6_43af8343",
+        "filename": "src/trace_processor/db/overlays/null_overlay.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-25T14:08:56Z",
+      "side": 1,
+      "message": "I insist that countsetbits will be faster and make this code simpler. Right now this is *very* inefficient when there are few rows in |t_iv_with_idx_in_storage|.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "c0253af52766393baf535d99ce054167017b37bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
