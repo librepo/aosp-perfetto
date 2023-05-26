@@ -36,6 +36,70 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a428d87c_bbfabebb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Wait it says here on my UI that src/trace_processor/metrics/sql/chrome/chrome_tasks_template.sql was deleted and src/trace_processor/stdlib/chrome/tasks.sql was added",
+      "parentUuid": "b8de59a6_ccc72a06",
+      "revId": "75f3aa1c1c753181e0dbea3cfae28f47c40ba3ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1201d165_7eec1026",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_base.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Just for my information what cool stuff is this?",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "75f3aa1c1c753181e0dbea3cfae28f47c40ba3ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8190de26_5a0b89e4",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_base.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Nit: USING (ID)",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "75f3aa1c1c753181e0dbea3cfae28f47c40ba3ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae5bdadc_5209c475",

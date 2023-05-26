@@ -1,0 +1,1171 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "266044f8_cefdf2b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "I hope I caught everything 😄\n\nI do realise that this is all mostly existing code. But we could use the chance to make some readability improvements",
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d343a16_14351991",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_base.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Enclosing suggest to me you are looking for a descendant, no an ancestor.",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 52
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "144a2e0a_9ebcf07c",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_base.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Would remove the aliases and just use the table name here. Makes it clearer you are not taking the acestor.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 6
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "861d3b18_802d34bc",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_base.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "You might need to order by something if you are only interested in the first one",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98605e1b_518810d7",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Nit: s. not needed, here and below, also remove table alias",
+      "range": {
+        "startLine": 32,
+        "startChar": 22,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d232fb7e_75891e62",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Should we filter out slices that have no mojo data?",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 11
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a58f6d5_6587555b",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Actually this made me think, category might be something like \u0027abc,ghi\u0027 right?\n\nSo a check category \u003d \u0027abc\u0027 is wrong. Just occurred to me. I wonder if we should have a helper\n\nCATEGORY_IN(category, \u0027toplevel\u0027, \u0027browser\u0027, \u0027bla\u0027)\n\n?\n\nMaybe another idea for a patch?",
+      "range": {
+        "startLine": 41,
+        "startChar": 22,
+        "endLine": 41,
+        "endChar": 46
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "637a3335_a4565b9a",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Nit: extra space",
+      "range": {
+        "startLine": 44,
+        "startChar": 10,
+        "endLine": 44,
+        "endChar": 11
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f3b5eda_4fd0bb7e",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Space",
+      "range": {
+        "startLine": 104,
+        "startChar": 53,
+        "endLine": 104,
+        "endChar": 54
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a35164_1acf5786",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Space",
+      "range": {
+        "startLine": 105,
+        "startChar": 14,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "368ad971_7bce7447",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Space",
+      "range": {
+        "startLine": 106,
+        "startChar": 41,
+        "endLine": 106,
+        "endChar": 42
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da6fc70e_2aeab58f",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Space",
+      "range": {
+        "startLine": 17,
+        "startChar": 32,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5069f1c_2cc086ac",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "This function is already defined in src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 26
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb0e30d6_92d28119",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Space",
+      "range": {
+        "startLine": 107,
+        "startChar": 10,
+        "endLine": 107,
+        "endChar": 11
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0763a744_28576155",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Don\u0027t understand this. What is the mojo IPC of a task? Do tasks have an IPC? is this an IPC sentÇ? is this the task that processes the IPC?",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c089912_a9b31cd1",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 26,
+        "startChar": 37,
+        "endLine": 26,
+        "endChar": 39
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ccef201_8dc401a8",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Can there be multiple?\n\nWhich made me think whether we need some sort of assert() funciton in SQL to make sure that invariants hold. Instead of just getting bogus results. (probably with an option to disable them). Something I had been thinking of for a while... maybe I shoudl put a patch together?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ded4b4b0_d830c7ac",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "not really needed.\nAlso for some args you use it for other you dont.",
+      "range": {
+        "startLine": 40,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 48
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "637a8a82_48b129f9",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "I wonder if we should a mojo prefix",
+      "range": {
+        "startLine": 56,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 23
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edd08a47_b59066ee",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Feels lik my CATEGORY_IN would be helpful here 😊",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 34
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f31246aa_488773cf",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Can you expand a bit more what this means?",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 45
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "476367f3_c70382fc",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "note needed,",
+      "range": {
+        "startLine": 135,
+        "startChar": 13,
+        "endLine": 135,
+        "endChar": 14
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beac7044_7373f79c",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 147,
+        "startChar": 13,
+        "endLine": 147,
+        "endChar": 14
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d11d2be_c1a918a2",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 162,
+        "startChar": 13,
+        "endLine": 162,
+        "endChar": 14
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed54122_270f4a85",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "range": {
+        "startLine": 213,
+        "startChar": 61,
+        "endLine": 213,
+        "endChar": 68
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78e0b58a_91b8d110",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "I would either add a comment or wrap into a function\n\nHAS_INTERESTING_JAVA_ANCESTOR_SLICE()",
+      "range": {
+        "startLine": 261,
+        "startChar": 7,
+        "endLine": 261,
+        "endChar": 21
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b39341fb_2b28ee86",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "I find using slice.* is much easier to follow",
+      "range": {
+        "startLine": 281,
+        "startChar": 2,
+        "endLine": 281,
+        "endChar": 4
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be68ad03_9cc8c143",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "java_view?",
+      "range": {
+        "startLine": 282,
+        "startChar": 32,
+        "endLine": 282,
+        "endChar": 34
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87141042_ab0a89c1",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Any reason this could not be lowercase? Could we aviod the extra conversion in INTERNAL_GET_JAVA_VIEWS_TASK_TYPE?",
+      "range": {
+        "startLine": 290,
+        "startChar": 3,
+        "endLine": 290,
+        "endChar": 16
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f186ab33_3e1804c2",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "AFAICT this finds tasks posted from ScheduledActionSendBeginMainFrame with a given name?",
+      "range": {
+        "startLine": 311,
+        "startChar": 2,
+        "endLine": 316,
+        "endChar": 36
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3860ce6_32e1c931",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "IS there a list of something of the allowed kinds? Before we had Choreographer and I was wondering about lower case... seeing this maybe that was not such a good idea, I though kind was something like an enum, with some predefined values. is that not the case? WHat is kind? Should we define it somewhere?",
+      "range": {
+        "startLine": 328,
+        "startChar": 45,
+        "endLine": 328,
+        "endChar": 50
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f48eb3_bbed6714",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "id, kind",
+      "range": {
+        "startLine": 349,
+        "startChar": 11,
+        "endLine": 349,
+        "endChar": 12
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0711a9b2_fcc6695d",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Are we sure there is no overlap between these two? Maybe a comment would be good. Maybe an assert would be better 😊",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 53
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e0f08f9_9b843f36",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Not needed",
+      "range": {
+        "startLine": 357,
+        "startChar": 13,
+        "endLine": 357,
+        "endChar": 21
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76cce59d_a0dadd2c",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "USING(id)",
+      "range": {
+        "startLine": 360,
+        "startChar": 39,
+        "endLine": 360,
+        "endChar": 55
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce562f48_291582d7",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "not needed if you apply all my suggested changes",
+      "range": {
+        "startLine": 366,
+        "startChar": 17,
+        "endLine": 366,
+        "endChar": 19
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfa56174_f62cef95",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 367,
+        "startChar": 47,
+        "endLine": 367,
+        "endChar": 49
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "937b502b_e7abcfc6",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 374,
+        "startChar": 10,
+        "endLine": 374,
+        "endChar": 12
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40add729_13588175",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "I think these two names should be consistent with eachother.\n\nIs this table returning slices?\nthen \n\nid\ntask_name\nname  (slice name, this table returns slices)\n\nIs this table returning tasks\n\nname\nslice_id\nslice_name\n\nOr IMHO less confusing\n\nLet this view just have \n\nslice_id\ntask_name\nposted_from\n\nEverything else can be joined as needed.",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 50
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22686c8b_25807a6f",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "as slice_id",
+      "range": {
+        "startLine": 400,
+        "startChar": 7,
+        "endLine": 400,
+        "endChar": 8
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2581359_ea58e0dd",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Why not these? Add comment please",
+      "range": {
+        "startLine": 431,
+        "startChar": 11,
+        "endLine": 431,
+        "endChar": 23
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eccbafc0_21cb7122",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Why do we need this table here?",
+      "range": {
+        "startLine": 442,
+        "startChar": 0,
+        "endLine": 442,
+        "endChar": 17
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "924bdaf5_42887e5c",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "For a given thread the returned tasks will not instersect",
+      "range": {
+        "startLine": 448,
+        "startChar": 43,
+        "endLine": 450,
+        "endChar": 2
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c454c50b_fb881e36",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 461,
+        "startChar": 22,
+        "endLine": 461,
+        "endChar": 23
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b84f1321_c3afd87a",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "slice.id",
+      "range": {
+        "startLine": 464,
+        "startChar": 44,
+        "endLine": 464,
+        "endChar": 48
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb0055f7_935329fa",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "ancestor",
+      "range": {
+        "startLine": 464,
+        "startChar": 50,
+        "endLine": 464,
+        "endChar": 52
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e80bac0a_6cea2362",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Note to self: CATEGORY_IN would be helpful",
+      "range": {
+        "startLine": 482,
+        "startChar": 12,
+        "endLine": 482,
+        "endChar": 72
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77c9097_0ca735b2",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "should this not be s2? BEtter naming would help a lot here",
+      "range": {
+        "startLine": 505,
+        "startChar": 4,
+        "endLine": 505,
+        "endChar": 9
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43d66ff9_c6007dfd",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Can we have better aliases eg top here",
+      "range": {
+        "startLine": 541,
+        "startChar": 36,
+        "endLine": 541,
+        "endChar": 38
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8e570ce_6b75f158",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "using-\u003e no need to qualify id anymore, which is good as it also tells you they are all the same",
+      "range": {
+        "startLine": 542,
+        "startChar": 41,
+        "endLine": 542,
+        "endChar": 57
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01d92f73_a981250f",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-26T14:40:51Z",
+      "side": 1,
+      "message": "Same comment as with internal_chrome_tasks, do we need all these extra columns? Can you not join as needed?",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 572,
+        "endChar": 55
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
