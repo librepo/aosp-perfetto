@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "657f342c_d81bc589",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_base.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Hm, I think about this as \"the chrome task which encloses the current slice\". Do you have any other names in mind?\n\nFor now, added a comment.",
+      "parentUuid": "4d343a16_14351991",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 52
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "144a2e0a_9ebcf07c",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_base.sql",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "Would remove the aliases and just use the table name here. Makes it clearer you are not taking the acestor.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 6
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4bbeb88_e4bb92d7",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_base.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "144a2e0a_9ebcf07c",
       "range": {
         "startLine": 38,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42b07aa1_01270c1e",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_base.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "It really needs to be a dcheck. For now, I want to `limit 1` to ensure that random code doesn\u0027t blow up somewhere.",
+      "parentUuid": "861d3b18_802d34bc",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98605e1b_518810d7",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64adf020_e3d6f560",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98605e1b_518810d7",
+      "range": {
+        "startLine": 32,
+        "startChar": 22,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d232fb7e_75891e62",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "Should we filter out slices that have no mojo data?",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 11
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f601ec6d_e910f2fc",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Ideally — yes. In practice it\u0027s filtered downstream (and this is not something I want to change in this patch).",
+      "parentUuid": "d232fb7e_75891e62",
       "range": {
         "startLine": 40,
         "startChar": 6,
@@ -158,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6d09bc4_3c92a0fb",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Yep, sounds like a good idea.\n\nIn practice, every combination of categories in Chrome needs to be allowlisted, so we don\u0027t have too many of those for now, so the priority might be not particularly high.",
+      "parentUuid": "9a58f6d5_6587555b",
+      "range": {
+        "startLine": 41,
+        "startChar": 22,
+        "endLine": 41,
+        "endChar": 46
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "637a3335_a4565b9a",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
         "patchSetId": 5
@@ -169,6 +313,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "Nit: extra space",
+      "range": {
+        "startLine": 44,
+        "startChar": 10,
+        "endLine": 44,
+        "endChar": 11
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e53410_5b90c97e",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "637a3335_a4565b9a",
       "range": {
         "startLine": 44,
         "startChar": 10,
@@ -202,6 +370,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74021b40_5b69c7c1",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f3b5eda_4fd0bb7e",
+      "range": {
+        "startLine": 104,
+        "startChar": 53,
+        "endLine": 104,
+        "endChar": 54
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75a35164_1acf5786",
@@ -215,6 +407,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "Space",
+      "range": {
+        "startLine": 105,
+        "startChar": 14,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b5cdd0_debd8af9",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75a35164_1acf5786",
       "range": {
         "startLine": 105,
         "startChar": 14,
@@ -248,6 +464,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e62579_9fa9abc8",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_long_tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "368ad971_7bce7447",
+      "range": {
+        "startLine": 106,
+        "startChar": 41,
+        "endLine": 106,
+        "endChar": 42
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da6fc70e_2aeab58f",
@@ -261,6 +501,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "Space",
+      "range": {
+        "startLine": 17,
+        "startChar": 32,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3441c66a_d11be207",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da6fc70e_2aeab58f",
       "range": {
         "startLine": 17,
         "startChar": 32,
@@ -294,6 +558,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e13a8f7_2f93d163",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5069f1c_2cc086ac",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 26
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb0e30d6_92d28119",
@@ -307,6 +595,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "Space",
+      "range": {
+        "startLine": 107,
+        "startChar": 10,
+        "endLine": 107,
+        "endChar": 11
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1103ff7f_2749ebbc",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb0e30d6_92d28119",
       "range": {
         "startLine": 107,
         "startChar": 10,
@@ -340,6 +652,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9242990e_5979fac6",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Fixed: it should be a mojo ipc hash.",
+      "parentUuid": "0763a744_28576155",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c089912_a9b31cd1",
@@ -353,6 +689,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "not needed",
+      "range": {
+        "startLine": 26,
+        "startChar": 37,
+        "endLine": 26,
+        "endChar": 39
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "def97497_0753a524",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c089912_a9b31cd1",
       "range": {
         "startLine": 26,
         "startChar": 37,
@@ -388,6 +748,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b864b928_ac6bb213",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Yep, I have been thinking about something similar myself — probably something similar to dcheck() or warning(). Let\u0027s put up a bug or a doc — I think this has enough nuance for us to get feedback on the design shape from Lalit.\n\nRe: multiple cases: There can be multiple cases with sync IPC calls (but given that it\u0027s a legacy message, we don\u0027t really care).",
+      "parentUuid": "9ccef201_8dc401a8",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ded4b4b0_d830c7ac",
         "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
         "patchSetId": 5
@@ -399,6 +783,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "not really needed.\nAlso for some args you use it for other you dont.",
+      "range": {
+        "startLine": 40,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 48
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c66041c4_7e3bfebe",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ded4b4b0_d830c7ac",
       "range": {
         "startLine": 40,
         "startChar": 37,
@@ -434,6 +842,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3723d7ae_53bf986a",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "WDYM — should do what with a prefix?",
+      "parentUuid": "637a8a82_48b129f9",
+      "range": {
+        "startLine": 56,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 23
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "edd08a47_b59066ee",
         "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
         "patchSetId": 5
@@ -445,6 +877,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "Feels lik my CATEGORY_IN would be helpful here 😊",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 34
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96af64ea_f6b83bfc",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Hm, I can\u0027t find it – do you have a link?",
+      "parentUuid": "edd08a47_b59066ee",
       "range": {
         "startLine": 89,
         "startChar": 3,
@@ -501,6 +957,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "053bf141_5cf90fd4",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "476367f3_c70382fc",
+      "range": {
+        "startLine": 135,
+        "startChar": 13,
+        "endLine": 135,
+        "endChar": 14
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "beac7044_7373f79c",
@@ -514,6 +994,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "not needed",
+      "range": {
+        "startLine": 147,
+        "startChar": 13,
+        "endLine": 147,
+        "endChar": 14
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17497cc4_64b966d4",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beac7044_7373f79c",
       "range": {
         "startLine": 147,
         "startChar": 13,
@@ -547,6 +1051,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a73f6d9_8783c11c",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d11d2be_c1a918a2",
+      "range": {
+        "startLine": 162,
+        "startChar": 13,
+        "endLine": 162,
+        "endChar": 14
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ed54122_270f4a85",
@@ -560,6 +1088,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "Why is this needed?",
+      "range": {
+        "startLine": 213,
+        "startChar": 61,
+        "endLine": 213,
+        "endChar": 68
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "181fdcbe_c43cd1ca",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Added a comment.",
+      "parentUuid": "4ed54122_270f4a85",
       "range": {
         "startLine": 213,
         "startChar": 61,
@@ -593,6 +1145,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20abbffd_ae0dda82",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Added a comment for now. I\u0027ll probably move it into a function when `create perfetto function` is available.",
+      "parentUuid": "78e0b58a_91b8d110",
+      "range": {
+        "startLine": 261,
+        "startChar": 7,
+        "endLine": 261,
+        "endChar": 21
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b39341fb_2b28ee86",
@@ -606,6 +1182,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "I find using slice.* is much easier to follow",
+      "range": {
+        "startLine": 281,
+        "startChar": 2,
+        "endLine": 281,
+        "endChar": 4
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a41f4895_40138a99",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b39341fb_2b28ee86",
       "range": {
         "startLine": 281,
         "startChar": 2,
@@ -639,6 +1239,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db26ab4d_1e84068e",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be68ad03_9cc8c143",
+      "range": {
+        "startLine": 282,
+        "startChar": 32,
+        "endLine": 282,
+        "endChar": 34
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87141042_ab0a89c1",
@@ -662,6 +1286,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83efd53_680b9841",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87141042_ab0a89c1",
+      "range": {
+        "startLine": 290,
+        "startChar": 3,
+        "endLine": 290,
+        "endChar": 16
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f186ab33_3e1804c2",
@@ -675,6 +1323,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "AFAICT this finds tasks posted from ScheduledActionSendBeginMainFrame with a given name?",
+      "range": {
+        "startLine": 311,
+        "startChar": 2,
+        "endLine": 316,
+        "endChar": 36
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75dbacc6_3f12ca80",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f186ab33_3e1804c2",
       "range": {
         "startLine": 311,
         "startChar": 2,
@@ -710,6 +1382,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "601eca6d_f6c0dbc9",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s a good question (and it would probably be best moved to a follow-up, given the scope of the changes).\n\nOriginally the idea was to describe different components which are involved in figuring out what a task is.\n\nNowadays I think it should work the same way `type` on `slice` does - by pointing to a table with more information (e.g. `chrome_scheduler_tasks`, which will also have priority column).",
+      "parentUuid": "c3860ce6_32e1c931",
+      "range": {
+        "startLine": 328,
+        "startChar": 45,
+        "endLine": 328,
+        "endChar": 50
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28f48eb3_bbed6714",
         "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
         "patchSetId": 5
@@ -721,6 +1417,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "id, kind",
+      "range": {
+        "startLine": 349,
+        "startChar": 11,
+        "endLine": 349,
+        "endChar": 12
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb047df_80433527",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28f48eb3_bbed6714",
       "range": {
         "startLine": 349,
         "startChar": 11,
@@ -754,6 +1474,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0256a93e_d9fb0238",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0711a9b2_fcc6695d",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 53
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e0f08f9_9b843f36",
@@ -767,6 +1511,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "Not needed",
+      "range": {
+        "startLine": 357,
+        "startChar": 13,
+        "endLine": 357,
+        "endChar": 21
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5407efe_e0b2f746",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6e0f08f9_9b843f36",
       "range": {
         "startLine": 357,
         "startChar": 13,
@@ -800,6 +1568,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46acbef6_bdb94cd1",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Unfortunately, s1 also has the |id| column.",
+      "parentUuid": "76cce59d_a0dadd2c",
+      "range": {
+        "startLine": 360,
+        "startChar": 39,
+        "endLine": 360,
+        "endChar": 55
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce562f48_291582d7",
@@ -813,6 +1605,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "not needed if you apply all my suggested changes",
+      "range": {
+        "startLine": 366,
+        "startChar": 17,
+        "endLine": 366,
+        "endChar": 19
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d9606d_2db44143",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "When joining the tables, I prefer to explicitly state which table each value is coming for better readability.\n\nOtherwise, it gets really tricky to deal with errors when adding new columns to the underlying tables.",
+      "parentUuid": "ce562f48_291582d7",
       "range": {
         "startLine": 366,
         "startChar": 17,
@@ -846,6 +1662,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a3ea30_834631af",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cfa56174_f62cef95",
+      "range": {
+        "startLine": 367,
+        "startChar": 47,
+        "endLine": 367,
+        "endChar": 49
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "937b502b_e7abcfc6",
@@ -859,6 +1699,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "not needed",
+      "range": {
+        "startLine": 374,
+        "startChar": 10,
+        "endLine": 374,
+        "endChar": 12
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "144ee6b4_9e64d984",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "937b502b_e7abcfc6",
       "range": {
         "startLine": 374,
         "startChar": 10,
@@ -892,6 +1756,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d8136ed_6e8d19e9",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "I originally had `task_name` / `full_name`, but decided to move away from it.\n\nIf folks are using this table, they are more interested in the name we have computed and we should give them that by default (e.g. `name`) — making accessing more useful thing less convenient isn\u0027t something we should do, IMO.\n\n\nAlso, slices do not exist: we are moving to a world where \"Slice\" is a type of a table (e.g. a table with the \"id\", \"name\", \"ts\", \"dur\") and we\u0027ll have many slice-like tables with arbitrary intersection with the built-in slice table.",
+      "parentUuid": "40add729_13588175",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 50
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22686c8b_25807a6f",
@@ -905,6 +1793,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "as slice_id",
+      "range": {
+        "startLine": 400,
+        "startChar": 7,
+        "endLine": 400,
+        "endChar": 8
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "087943e1_9514d8ec",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "22686c8b_25807a6f",
       "range": {
         "startLine": 400,
         "startChar": 7,
@@ -938,6 +1850,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c08f9421_ef9f8e0d",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2581359_ea58e0dd",
+      "range": {
+        "startLine": 431,
+        "startChar": 11,
+        "endLine": 431,
+        "endChar": 23
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eccbafc0_21cb7122",
@@ -951,6 +1887,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "Why do we need this table here?",
+      "range": {
+        "startLine": 442,
+        "startChar": 0,
+        "endLine": 442,
+        "endChar": 17
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf95a66_6fd131d0",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "We don\u0027t yet, but we\u0027ll need for a follow-up.",
+      "parentUuid": "eccbafc0_21cb7122",
       "range": {
         "startLine": 442,
         "startChar": 0,
@@ -984,6 +1944,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9dae670_64793635",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "924bdaf5_42887e5c",
+      "range": {
+        "startLine": 448,
+        "startChar": 43,
+        "endLine": 450,
+        "endChar": 2
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c454c50b_fb881e36",
@@ -997,6 +1981,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "remove",
+      "range": {
+        "startLine": 461,
+        "startChar": 22,
+        "endLine": 461,
+        "endChar": 23
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a3b76d7_e00cf0c8",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c454c50b_fb881e36",
       "range": {
         "startLine": 461,
         "startChar": 22,
@@ -1053,6 +2061,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab2e9eb_676a1229",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b84f1321_c3afd87a",
+      "range": {
+        "startLine": 464,
+        "startChar": 44,
+        "endLine": 464,
+        "endChar": 48
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a31f6b_79d1ad40",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb0055f7_935329fa",
+      "range": {
+        "startLine": 464,
+        "startChar": 50,
+        "endLine": 464,
+        "endChar": 52
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e80bac0a_6cea2362",
@@ -1066,6 +2122,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "Note to self: CATEGORY_IN would be helpful",
+      "range": {
+        "startLine": 482,
+        "startChar": 12,
+        "endLine": 482,
+        "endChar": 72
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e0c6b6_ba528c87",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e80bac0a_6cea2362",
       "range": {
         "startLine": 482,
         "startChar": 12,
@@ -1099,6 +2179,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d989a84_3d4bc30d",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e77c9097_0ca735b2",
+      "range": {
+        "startLine": 505,
+        "startChar": 4,
+        "endLine": 505,
+        "endChar": 9
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43d66ff9_c6007dfd",
@@ -1112,6 +2216,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "Can we have better aliases eg top here",
+      "range": {
+        "startLine": 541,
+        "startChar": 36,
+        "endLine": 541,
+        "endChar": 38
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e55b42_7c28480e",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43d66ff9_c6007dfd",
       "range": {
         "startLine": 541,
         "startChar": 36,
@@ -1158,6 +2286,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "Same comment as with internal_chrome_tasks, do we need all these extra columns? Can you not join as needed?",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 572,
+        "endChar": 55
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bab08264_078957d7",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "No, we want the optimise the ease-of-use, which includes the absence of joins for the common cases.",
+      "parentUuid": "01d92f73_a981250f",
       "range": {
         "startLine": 557,
         "startChar": 0,

@@ -77,6 +77,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b70dffd8_7cc97efe",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_base.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "This is the templates, where you can pass additional parameters to run_metric:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_template.sql;l\u003d23;drc\u003d277ea4fb37315e95ab71a8c6622d5e3b7f27c7d6\n\nWe shouldn\u0027t be using them.",
+      "parentUuid": "1201d165_7eec1026",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "75f3aa1c1c753181e0dbea3cfae28f47c40ba3ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8190de26_5a0b89e4",
@@ -90,6 +114,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "Nit: USING (ID)",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "75f3aa1c1c753181e0dbea3cfae28f47c40ba3ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a31303b7_56849b52",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_base.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T18:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8190de26_5a0b89e4",
       "range": {
         "startLine": 40,
         "startChar": 25,
