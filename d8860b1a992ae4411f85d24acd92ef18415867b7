@@ -22,6 +22,30 @@
       },
       "revId": "d8860b1a992ae4411f85d24acd92ef18415867b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c76dfb19_bd0d508f",
+        "filename": "src/trace_processor/sqlite/perfetto_sql_engine.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-26T00:31:54Z",
+      "side": 1,
+      "message": "We should definitely do this at some point, just not now. We have enough problems to solve and I feel this set of patches has moved us *significantly* in the right direction.",
+      "parentUuid": "2c3260a2_e700eb84",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "d8860b1a992ae4411f85d24acd92ef18415867b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
