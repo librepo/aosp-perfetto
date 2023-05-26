@@ -23,6 +23,7 @@
 #include <cstddef>
 #include <cstring>
 #include <optional>
+#include <string>
 #include <utility>
 
 #include "perfetto/base/logging.h"
@@ -140,80 +141,6 @@ inline void ReportSqlValue(
   }
 }
 
-inline ScopedSqliteString ExpandedSqlForStmt(sqlite3_stmt* stmt) {
-  return ScopedSqliteString(sqlite3_expanded_sql(stmt));
-}
-
-inline base::Status FormatErrorMessage(base::StringView sql,
-                                       sqlite3* db,
-                                       int error_code) {
-  uint32_t offset = static_cast<uint32_t>(sqlite3_error_offset(db));
-
-  auto error_opt = FindLineWithOffset(sql, offset);
-
-  if (!error_opt.has_value()) {
-    return base::ErrStatus("Error: %s (errcode: %d)", sqlite3_errmsg(db),
-                           error_code);
-  }
-
-  auto error = error_opt.value();
-
-  return base::ErrStatus(
-      "Error in line:%u, col: %u.\n"
-      "%s\n"
-      "%s^\n"
-      "%s (errcode: %d)",
-      error.line_num, error.line_offset + 1, error.line.ToStdString().c_str(),
-      std::string(error.line_offset, ' ').c_str(), sqlite3_errmsg(db),
-      error_code);
-}
-
-inline base::Status FormatErrorMessage(sqlite3_stmt* stmt,
-                                       std::optional<base::StringView> sql,
-                                       sqlite3* db,
-                                       int error_code) {
-  if (stmt) {
-    auto expanded_sql = ExpandedSqlForStmt(stmt);
-    PERFETTO_CHECK(expanded_sql);
-    return FormatErrorMessage(expanded_sql.get(), db, error_code);
-  }
-  PERFETTO_CHECK(sql.has_value());
-  return FormatErrorMessage(sql.value(), db, error_code);
-}
-
-inline base::Status PrepareStmt(sqlite3* db,
-                                const char* sql,
-                                ScopedStmt* stmt,
-                                const char** tail) {
-  sqlite3_stmt* raw_stmt = nullptr;
-  int err = sqlite3_prepare_v2(db, sql, -1, &raw_stmt, tail);
-  stmt->reset(raw_stmt);
-  if (err != SQLITE_OK)
-    return base::ErrStatus("%s", FormatErrorMessage(sql, db, err).c_message());
-  return base::OkStatus();
-}
-
-inline bool IsStmtDone(sqlite3_stmt* stmt) {
-  return !sqlite3_stmt_busy(stmt);
-}
-
-inline base::Status StepStmtUntilDone(sqlite3_stmt* stmt) {
-  PERFETTO_DCHECK(stmt);
-
-  if (IsStmtDone(stmt))
-    return base::OkStatus();
-
-  int err;
-  for (err = sqlite3_step(stmt); err == SQLITE_ROW; err = sqlite3_step(stmt)) {
-  }
-  if (err != SQLITE_DONE) {
-    auto db = sqlite3_db_handle(stmt);
-    return base::ErrStatus(
-        "%s", FormatErrorMessage(stmt, std::nullopt, db, err).c_message());
-  }
-  return base::OkStatus();
-}
-
 inline void SetSqliteError(sqlite3_context* ctx, const base::Status& status) {
   PERFETTO_CHECK(!status.ok());
   sqlite3_result_error(ctx, status.c_message(), -1);
@@ -224,6 +151,40 @@ inline void SetSqliteError(sqlite3_context* ctx,
                            const base::Status& status) {
   SetSqliteError(ctx, base::ErrStatus("%s: %s", function_name.c_str(),
                                       status.c_message()));
+}
+
+inline std::string SqlContextForErrorMessage(const std::string& sql,
+                                             std::optional<uint32_t> offset) {
+  size_t start_idx;
+  size_t end_idx;
+  size_t caret_pos;
+  if (offset) {
+    size_t prev_nl = sql.rfind('\n', *offset);
+    size_t next_nl = sql.find('\n', *offset);
+
+    start_idx = *offset - std::min<size_t>(32ul, *offset);
+    end_idx = std::min<size_t>(*offset + 32u, sql.size());
+
+    if (prev_nl != std::string::npos) {
+      start_idx = std::max(prev_nl, start_idx);
+    }
+    if (next_nl != std::string::npos) {
+      end_idx = std::min(next_nl, end_idx);
+    }
+    caret_pos = *offset - start_idx;
+  } else {
+    size_t new_line = sql.find('\n');
+    start_idx = 0;
+    end_idx = std::min<size_t>(64u, sql.size());
+    if (new_line != std::string::npos) {
+      end_idx = std::min<size_t>(new_line, end_idx);
+    }
+    caret_pos = 0;
+  }
+  std::string sql_segment = sql.substr(start_idx, end_idx - start_idx);
+  base::StackString<1024> err("%s\n%s%s", sql_segment.c_str(),
+                              std::string(caret_pos, ' ').c_str(), "^");
+  return err.ToStdString();
 }
 
 // Exracts the given type from the SqlValue if |value| can fit

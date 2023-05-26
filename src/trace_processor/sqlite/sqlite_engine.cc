@@ -16,11 +16,13 @@
 
 #include "src/trace_processor/sqlite/sqlite_engine.h"
 
+#include <optional>
 #include <utility>
 
 #include "perfetto/base/status.h"
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
 #include "src/trace_processor/sqlite/query_cache.h"
+#include "src/trace_processor/sqlite/scoped_db.h"
 #include "src/trace_processor/sqlite/sqlite_table.h"
 
 // In Android and Chromium tree builds, we don't have the percentile module.
@@ -84,6 +86,28 @@ SqliteEngine::~SqliteEngine() {
   fn_ctx_.Clear();
 }
 
+base::StatusOr<SqliteEngine::PreparedStatement> SqliteEngine::PrepareStatement(
+    const std::string& sql) {
+  PERFETTO_TP_TRACE(metatrace::Category::QUERY, "QUERY_PREPARE");
+
+  sqlite3_stmt* raw_stmt = nullptr;
+  int err = sqlite3_prepare_v2(db_.get(), sql.c_str(), -1, &raw_stmt, nullptr);
+  if (err != SQLITE_OK) {
+    const char* errmsg = sqlite3_errmsg(db_.get());
+    std::optional<uint32_t> error_offset = GetErrorOffset();
+    std::string context =
+        sqlite_utils::SqlContextForErrorMessage(sql, error_offset);
+    base::Status status =
+        base::ErrStatus("Error parsing SQL: %s\n%s", errmsg, context.c_str());
+    if (error_offset) {
+      status.SetPayload("perfetto.dev/sqlite_engine/error_offset",
+                        std::to_string(*error_offset));
+    }
+    return status;
+  }
+  return PreparedStatement{ScopedStmt(raw_stmt)};
+}
+
 base::Status SqliteEngine::RegisterFunction(const char* name,
                                             int argc,
                                             Fn* fn,
@@ -134,6 +158,70 @@ base::StatusOr<std::unique_ptr<SqliteTable>> SqliteEngine::RestoreSqliteTable(
 void* SqliteEngine::GetFunctionContext(const std::string& name, int argc) {
   auto* res = fn_ctx_.Find(std::make_pair(name, argc));
   return res ? *res : nullptr;
+}
+
+std::optional<uint32_t> SqliteEngine::GetErrorOffset() const {
+  int offset = sqlite3_error_offset(db_.get());
+  return offset == -1 ? std::nullopt
+                      : std::make_optional(static_cast<uint32_t>(offset));
+}
+
+SqliteEngine::PreparedStatement::PreparedStatement(ScopedStmt stmt)
+    : stmt_(std::move(stmt)) {}
+
+base::StatusOr<SqliteEngine::PreparedStatement::StepResult>
+SqliteEngine::PreparedStatement::Step() {
+  PERFETTO_TP_TRACE(metatrace::Category::TOPLEVEL, "STMT_STEP",
+                    [this](metatrace::Record* record) {
+                      record->AddArg("SQL", expanded_sql());
+                    });
+
+  // Now step once into |cur_stmt| so that when we prepare the next statment
+  // we will have executed any dependent bytecode in this one.
+  int err = sqlite3_step(stmt_.get());
+  if (err == SQLITE_ROW) {
+    return kRow;
+  }
+  if (err == SQLITE_DONE) {
+    return kDone;
+  }
+  return base::ErrStatus("Error %s",
+                         sqlite3_errmsg(sqlite3_db_handle(stmt_.get())));
+}
+
+base::Status SqliteEngine::PreparedStatement::StepUntilDone() {
+  if (IsDone()) {
+    return base::OkStatus();
+  }
+
+  PERFETTO_TP_TRACE(metatrace::Category::QUERY, "STMT_STEP_UNTIL_DONE",
+                    [this](metatrace::Record* record) {
+                      record->AddArg("SQL", expanded_sql());
+                    });
+
+  int err;
+  sqlite3_stmt* stmt = stmt_.get();
+  for (err = sqlite3_step(stmt); err == SQLITE_ROW; err = sqlite3_step(stmt)) {
+  }
+  if (err != SQLITE_DONE) {
+    return base::ErrStatus("Error %s", sqlite3_errmsg(sqlite3_db_handle(stmt)));
+  }
+  return base::OkStatus();
+}
+
+bool SqliteEngine::PreparedStatement::IsDone() const {
+  return !sqlite3_stmt_busy(stmt_.get());
+}
+
+const char* SqliteEngine::PreparedStatement::sql() const {
+  return sqlite3_sql(stmt_.get());
+}
+
+const char* SqliteEngine::PreparedStatement::expanded_sql() {
+  if (!expanded_sql_) {
+    expanded_sql_.reset(sqlite3_expanded_sql(stmt_.get()));
+  }
+  return expanded_sql_.get();
 }
 
 }  // namespace trace_processor
