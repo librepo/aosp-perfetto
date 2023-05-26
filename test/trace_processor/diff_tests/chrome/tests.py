@@ -261,6 +261,42 @@ class Chrome(TestSuite):
         """,
         out=Path('chrome_tasks.out'))
 
+  def test_chrome_tasks_parent_tasks(self):
+    return DiffTestBlueprint(
+      trace=DataPath(
+        'chrome_page_load_all_categories_not_extended.pftrace.gz'),
+      query="""
+      SELECT IMPORT('chrome.tasks');
+
+      SELECT CREATE_FUNCTION('first_did_finish_navigation_id()', 'INT',
+      '
+        SELECT INTERNAL_GET_ENCLOSING_CHROME_TASK((
+          SELECT id
+          FROM slice
+          WHERE name = "WebContentsImpl::DidFinishNavigation"
+          ORDER BY ts
+          LIMIT 1
+        ))
+      ');
+
+      SELECT
+        s2.name,
+        s2.thread_name
+      FROM CHROME_ANCESTOR_TASKS(first_did_finish_navigation_id()) s1
+      JOIN chrome_tasks s2 USING (id)
+      ORDER BY s1.depth;
+      """,
+      out=Csv("""
+        "name","thread_name"
+        "content.mojom.NavigationClient reply (hash=479951742)","CrBrowserMain"
+        "content.mojom.NavigationClient message (hash=479951742)","CrRendererMain"
+        "network.mojom.URLLoaderClient message (hash=374770486)","CrBrowserMain"
+        "RunTask(posted_from=content/browser/webui/web_ui_url_loader_factory.cc:DataAvailable)","ThreadPoolForegroundWorker"
+        "RunTask(posted_from=content/browser/webui/web_ui_data_source_impl.cc:GetDataResourceBytesOnWorkerThread)","ThreadPoolForegroundWorker"
+        "network.mojom.URLLoaderFactory message (hash=2397174083)","CrBrowserMain"
+        "Looper.dispatch: android.app.ActivityThread$H(null)","CrBrowserMain"
+      """));
+
   def test_top_level_java_choreographer_slices_top_level_java_chrome_tasks(
       self):
     return DiffTestBlueprint(
@@ -449,9 +485,9 @@ class Chrome(TestSuite):
         query="""
         SELECT IMPORT('chrome.histograms');
 
-        SELECT 
+        SELECT
           name,
-          count() as count 
+          count() as count
         FROM chrome_histograms
         GROUP BY name
         ORDER BY count DESC, name
