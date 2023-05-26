@@ -31,7 +31,7 @@ namespace trace_processor {
 class PerfettoSqlEngine {
  public:
   struct ExecutionResult {
-    ScopedStmt stmt;
+    SqliteEngine::PreparedStatement stmt;
     uint32_t column_count = 0;
     uint32_t statement_count = 0;
     uint32_t statement_count_with_output = 0;
