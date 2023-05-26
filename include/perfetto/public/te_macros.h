@@ -99,6 +99,19 @@
   int32_t perfetto_i_type = PERFETTO_TE_TYPE_SLICE_BEGIN;
 #define PERFETTO_I_TE_HL_SLICE_BEGIN_EXTRA(NAME, IDX) perfetto_i_name = (NAME)
 
+// SLICE_BEGIN_NO_INTERN macros
+
+#define PERFETTO_I_TE_HL_SLICE_BEGIN_NO_INTERN_DECLARE(NAME, IDX) \
+  struct PerfettoTeHlExtra perfetto_i_no_intern;                  \
+  int32_t perfetto_i_type = PERFETTO_TE_TYPE_SLICE_BEGIN;
+#define PERFETTO_I_TE_HL_SLICE_BEGIN_NO_INTERN_EXTRA(NAME, IDX)      \
+  do {                                                               \
+    perfetto_i_name = (NAME);                                        \
+    perfetto_i_no_intern.type = PERFETTO_TE_HL_EXTRA_TYPE_NO_INTERN; \
+    perfetto_i_no_intern.next = perfetto_i_extra_data;               \
+    perfetto_i_extra_data = &perfetto_i_no_intern;                   \
+  } while (0)
+
 // SLICE_END macros
 
 #define PERFETTO_I_TE_HL_SLICE_END_DECLARE(NAME, IDX) \
@@ -109,6 +122,19 @@
 #define PERFETTO_I_TE_HL_INSTANT_DECLARE(NAME, IDX) \
   int32_t perfetto_i_type = PERFETTO_TE_TYPE_INSTANT;
 #define PERFETTO_I_TE_HL_INSTANT_EXTRA(NAME, IDX) perfetto_i_name = (NAME)
+
+// INSTANT_NO_INTERN macros
+
+#define PERFETTO_I_TE_HL_INSTANT_NO_INTERN_DECLARE(NAME, IDX) \
+  struct PerfettoTeHlExtra perfetto_i_no_intern;              \
+  int32_t perfetto_i_type = PERFETTO_TE_TYPE_INSTANT;
+#define PERFETTO_I_TE_HL_INSTANT_NO_INTERN_EXTRA(NAME, IDX)          \
+  do {                                                               \
+    perfetto_i_name = (NAME);                                        \
+    perfetto_i_no_intern.type = PERFETTO_TE_HL_EXTRA_TYPE_NO_INTERN; \
+    perfetto_i_no_intern.next = perfetto_i_extra_data;               \
+    perfetto_i_extra_data = &perfetto_i_no_intern;                   \
+  } while (0)
 
 // TIMESTAMP macros
 
@@ -436,8 +462,20 @@
 
 #define PERFETTO_I_TE_LL_SLICE_BEGIN_OUTSIDE_FOR_DECL(NAME, IDX) \
   int32_t perfetto_i_type = PERFETTO_TE_TYPE_SLICE_BEGIN;        \
-  const char* perfetto_i_name = (NAME)
+  const char* perfetto_i_name = (NAME);                          \
+  uint64_t perfetto_i_name_iid;
+#define PERFETTO_I_TE_LL_SLICE_BEGIN_INTERN_CODE(NAME, IDX) \
+  perfetto_i_name_iid =                                     \
+      PerfettoTeLlInternEventName(&perfetto_i_intern_ctx, perfetto_i_name)
 #define PERFETTO_I_TE_LL_SLICE_BEGIN_TE_CODE(NAME, IDX) \
+  PerfettoTeLlWriteInternedEventName(&perfetto_i_te_msg, perfetto_i_name_iid)
+
+// SLICE_BEGIN_NO_INTERN macros
+
+#define PERFETTO_I_TE_LL_SLICE_BEGIN_NO_INTERN_OUTSIDE_FOR_DECL(NAME, IDX) \
+  int32_t perfetto_i_type = PERFETTO_TE_TYPE_SLICE_BEGIN;                  \
+  const char* perfetto_i_name = (NAME);
+#define PERFETTO_I_TE_LL_SLICE_BEGIN_NO_INTERN_TE_CODE(NAME, IDX) \
   PerfettoTeLlWriteEventName(&perfetto_i_te_msg, perfetto_i_name)
 
 // SLICE_END macros
@@ -449,8 +487,20 @@
 
 #define PERFETTO_I_TE_LL_INSTANT_OUTSIDE_FOR_DECL(NAME, IDX) \
   int32_t perfetto_i_type = PERFETTO_TE_TYPE_INSTANT;        \
-  const char* perfetto_i_name = (NAME)
+  const char* perfetto_i_name = (NAME);                      \
+  uint64_t perfetto_i_name_iid;
+#define PERFETTO_I_TE_LL_INSTANT_INTERN_CODE(NAME, IDX) \
+  perfetto_i_name_iid =                                 \
+      PerfettoTeLlInternEventName(&perfetto_i_intern_ctx, perfetto_i_name)
 #define PERFETTO_I_TE_LL_INSTANT_TE_CODE(NAME, IDX) \
+  PerfettoTeLlWriteInternedEventName(&perfetto_i_te_msg, perfetto_i_name_iid)
+
+// INSTANT_NO_INTERN macros
+
+#define PERFETTO_I_TE_LL_INSTANT_NO_INTERN_OUTSIDE_FOR_DECL(NAME, IDX) \
+  int32_t perfetto_i_type = PERFETTO_TE_TYPE_INSTANT;                  \
+  const char* perfetto_i_name = (NAME);
+#define PERFETTO_I_TE_LL_INSTANT_NO_INTERN_TE_CODE(NAME, IDX) \
   PerfettoTeLlWriteEventName(&perfetto_i_te_msg, perfetto_i_name)
 
 // ARG macros
@@ -803,12 +853,25 @@
    PERFETTO_I_NOP)
 
 // Begins a slice named `const char* NAME` on a track.
-#define PERFETTO_TE_SLICE_BEGIN(NAME)                                    \
-  (PERFETTO_I_TE_HL_REQ, NAME, PERFETTO_I_TE_HL_SLICE_BEGIN_DECLARE,     \
-   PERFETTO_I_TE_HL_SLICE_BEGIN_EXTRA,                                   \
-   PERFETTO_I_TE_LL_SLICE_BEGIN_OUTSIDE_FOR_DECL, PERFETTO_I_NOP,        \
-   PERFETTO_I_NOP, PERFETTO_I_NOP, PERFETTO_I_TE_LL_SLICE_BEGIN_TE_CODE, \
-   PERFETTO_I_NOP)
+//
+// Uses interning: the string `NAME` is emitted on the trace only once (a
+// mapping is stored in memory).
+#define PERFETTO_TE_SLICE_BEGIN(NAME)                                \
+  (PERFETTO_I_TE_HL_REQ, NAME, PERFETTO_I_TE_HL_SLICE_BEGIN_DECLARE, \
+   PERFETTO_I_TE_HL_SLICE_BEGIN_EXTRA,                               \
+   PERFETTO_I_TE_LL_SLICE_BEGIN_OUTSIDE_FOR_DECL, PERFETTO_I_NOP,    \
+   PERFETTO_I_NOP, PERFETTO_I_TE_LL_SLICE_BEGIN_INTERN_CODE,         \
+   PERFETTO_I_TE_LL_SLICE_BEGIN_TE_CODE, PERFETTO_I_NOP)
+
+// Begins a slice named `const char* NAME` on a track.
+//
+// Like PERFETTO_TE_SLICE_BEGIN, but does not use interning.
+#define PERFETTO_TE_SLICE_BEGIN_NO_INTERN(NAME)                                \
+  (PERFETTO_I_TE_HL_REQ, NAME, PERFETTO_I_TE_HL_SLICE_BEGIN_NO_INTERN_DECLARE, \
+   PERFETTO_I_TE_HL_SLICE_BEGIN_NO_INTERN_EXTRA,                               \
+   PERFETTO_I_TE_LL_SLICE_BEGIN_NO_INTERN_OUTSIDE_FOR_DECL, PERFETTO_I_NOP,    \
+   PERFETTO_I_NOP, PERFETTO_I_NOP,                                             \
+   PERFETTO_I_TE_LL_SLICE_BEGIN_NO_INTERN_TE_CODE, PERFETTO_I_NOP)
 
 // Ends the last slice opened on a track.
 #define PERFETTO_TE_SLICE_END()                                                \
@@ -817,12 +880,25 @@
    PERFETTO_I_NOP, PERFETTO_I_NOP, PERFETTO_I_NOP, PERFETTO_I_NOP,             \
    PERFETTO_I_NOP)
 
-// Reports an instant event named `const char* NAME`.
+// Reports an instant event named `const char* NAME` on a track.
+//
+// Uses interning: the string `NAME` is emitted on the trace only once (a
+// mapping is stored in memory).
 #define PERFETTO_TE_INSTANT(NAME)                                             \
   (PERFETTO_I_TE_HL_REQ, NAME, PERFETTO_I_TE_HL_INSTANT_DECLARE,              \
    PERFETTO_I_TE_HL_INSTANT_EXTRA, PERFETTO_I_TE_LL_INSTANT_OUTSIDE_FOR_DECL, \
-   PERFETTO_I_NOP, PERFETTO_I_NOP, PERFETTO_I_NOP,                            \
+   PERFETTO_I_NOP, PERFETTO_I_NOP, PERFETTO_I_TE_LL_INSTANT_INTERN_CODE,      \
    PERFETTO_I_TE_LL_INSTANT_TE_CODE, PERFETTO_I_NOP)
+
+// Reports an instant event named `const char* NAME` on a track.
+//
+// Like PERFETTO_TE_INSTANT, but does not use interning.
+#define PERFETTO_TE_INSTANT_NO_INTERN(NAME)                                    \
+  (PERFETTO_I_TE_HL_REQ, NAME, PERFETTO_I_TE_HL_INSTANT_NO_INTERN_DECLARE,     \
+   PERFETTO_I_TE_HL_INSTANT_NO_INTERN_EXTRA,                                   \
+   PERFETTO_I_TE_LL_INSTANT_NO_INTERN_OUTSIDE_FOR_DECL, PERFETTO_I_NOP,        \
+   PERFETTO_I_NOP, PERFETTO_I_NOP, PERFETTO_I_TE_LL_INSTANT_NO_INTERN_TE_CODE, \
+   PERFETTO_I_NOP)
 
 // Uses the timestamp `struct PerfettoTeTimestamp T` to report this event. If
 // this is not specified, PERFETTO_TE() reads the current timestamp with
@@ -872,7 +948,8 @@
    PERFETTO_I_TE_LL_ARG_INTERN, PERFETTO_I_TE_LL_ARG_BOOL_TE_CODE,             \
    PERFETTO_I_NOP)
 
-// Adds the debug annotation named `const char * NAME` with value `uint64_t VALUE`.
+// Adds the debug annotation named `const char * NAME` with value `uint64_t
+// VALUE`.
 #define PERFETTO_TE_ARG_UINT64(NAME, VALUE)                           \
   (PERFETTO_I_TE_HL_REQ, (NAME, VALUE), PERFETTO_I_TE_HL_ARG_DECLARE, \
    PERFETTO_I_TE_HL_ARG_UINT64_EXTRA,                                 \
@@ -880,7 +957,8 @@
    PERFETTO_I_NOP, PERFETTO_I_TE_LL_ARG_INTERN,                       \
    PERFETTO_I_TE_LL_ARG_UINT64_TE_CODE, PERFETTO_I_NOP)
 
-// Adds the debug annotation named `const char * NAME` with value `int64_t VALUE`.
+// Adds the debug annotation named `const char * NAME` with value `int64_t
+// VALUE`.
 #define PERFETTO_TE_ARG_INT64(NAME, VALUE)                            \
   (PERFETTO_I_TE_HL_REQ, (NAME, VALUE), PERFETTO_I_TE_HL_ARG_DECLARE, \
    PERFETTO_I_TE_HL_ARG_INT64_EXTRA,                                  \
@@ -888,7 +966,8 @@
    PERFETTO_I_NOP, PERFETTO_I_TE_LL_ARG_INTERN,                       \
    PERFETTO_I_TE_LL_ARG_INT64_TE_CODE, PERFETTO_I_NOP)
 
-// Adds the debug annotation named `const char * NAME` with value `double VALUE`.
+// Adds the debug annotation named `const char * NAME` with value `double
+// VALUE`.
 #define PERFETTO_TE_ARG_DOUBLE(NAME, VALUE)                           \
   (PERFETTO_I_TE_HL_REQ, (NAME, VALUE), PERFETTO_I_TE_HL_ARG_DECLARE, \
    PERFETTO_I_TE_HL_ARG_DOUBLE_EXTRA,                                 \
@@ -896,7 +975,8 @@
    PERFETTO_I_NOP, PERFETTO_I_TE_LL_ARG_INTERN,                       \
    PERFETTO_I_TE_LL_ARG_DOUBLE_TE_CODE, PERFETTO_I_NOP)
 
-// Adds the debug annotation named `const char * NAME` with value `const char* VALUE`.
+// Adds the debug annotation named `const char * NAME` with value `const char*
+// VALUE`.
 #define PERFETTO_TE_ARG_STRING(NAME, VALUE)                           \
   (PERFETTO_I_TE_HL_REQ, (NAME, VALUE), PERFETTO_I_TE_HL_ARG_DECLARE, \
    PERFETTO_I_TE_ARG_HL_STRING_EXTRA,                                 \
