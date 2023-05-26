@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "778ef95b_52c7b8ba",
+        "filename": "src/trace_processor/sqlite/perfetto_sql_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T22:56:40Z",
+      "side": 1,
+      "message": "Doesn\u0027t matter too much in this case, but TBH, I find it substantially harder to read than the classic iterators (i.e. `for (; it.valid(); it.next()) {}`)",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "bca919840c8eff46342e28cae072764dad3a2f44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfeaee0c_28eff8cd",
+        "filename": "src/trace_processor/sqlite/perfetto_sql_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-26T22:56:40Z",
+      "side": 1,
+      "message": "ultra-nit: SQLite.",
+      "range": {
+        "startLine": 49,
+        "startChar": 64,
+        "endLine": 49,
+        "endChar": 70
+      },
+      "revId": "bca919840c8eff46342e28cae072764dad3a2f44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
