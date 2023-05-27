@@ -31,9 +31,7 @@ class SqliteEngine;
 // See https://perfetto.dev/docs/analysis/metrics#metric-helper-functions for
 // usage of this function.
 struct CreateViewFunction : public SqlFunction {
-  struct Context {
-    sqlite3* db;
-  };
+  using Context = SqliteEngine;
 
   static constexpr bool kVoidReturn = true;
 

@@ -21,6 +21,7 @@
 #include <stdint.h>
 #include <functional>
 #include <memory>
+#include <optional>
 #include <type_traits>
 
 #include "perfetto/base/status.h"
@@ -33,6 +34,7 @@
 #include "src/trace_processor/sqlite/scoped_db.h"
 #include "src/trace_processor/sqlite/sqlite_table.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
+#include "src/trace_processor/tp_metatrace.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -50,8 +52,35 @@ class SqliteEngine {
   using Fn = void(sqlite3_context* ctx, int argc, sqlite3_value** argv);
   using FnCtxDestructor = void(void*);
 
+  struct PreparedStatement {
+   public:
+    enum StepResult {
+      kRow,
+      kDone,
+    };
+
+    PreparedStatement() = default;
+    base::StatusOr<StepResult> Step();
+    base::Status StepUntilDone();
+    bool IsDone() const;
+
+    sqlite3_stmt* sqlite_stmt() const { return stmt_.get(); }
+    const char* sql() const;
+    const char* expanded_sql();
+
+   private:
+    friend class SqliteEngine;
+
+    explicit PreparedStatement(ScopedStmt);
+
+    ScopedStmt stmt_;
+    ScopedSqliteString expanded_sql_;
+  };
+
   SqliteEngine();
   ~SqliteEngine();
+
+  base::StatusOr<PreparedStatement> PrepareStatement(const std::string& sql);
 
   // Registers a C++ function to be runnable from SQL.
   base::Status RegisterFunction(const char* name,
@@ -93,6 +122,11 @@ class SqliteEngine {
       return static_cast<size_t>(hasher.digest());
     }
   };
+
+  std::optional<uint32_t> GetErrorOffset() const;
+
+  SqliteEngine(SqliteEngine&&) noexcept = delete;
+  SqliteEngine& operator=(SqliteEngine&&) = delete;
 
   base::FlatHashMap<std::string, std::unique_ptr<SqliteTable>> saved_tables_;
   base::FlatHashMap<std::pair<std::string, int>, void*, FnHasher> fn_ctx_;
