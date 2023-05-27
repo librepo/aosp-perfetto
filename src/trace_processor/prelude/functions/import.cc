@@ -75,14 +75,15 @@ base::Status Import::Run(Import::Context* ctx,
     return base::OkStatus();
   }
 
-  auto import_iter = ctx->tp->ExecuteQuery(module_file->sql);
-  if (import_iter.StatementWithOutputCount() > 0)
-    return base::ErrStatus("IMPORT: Imported file returning values.");
-  {
-    auto status = import_iter.Status();
-    if (!status.ok())
-      return base::ErrStatus("SQLite error on IMPORT: %s", status.c_message());
+  auto import_iter = ctx->engine->Execute(module_file->sql);
+  if (!import_iter.ok()) {
+    return base::ErrStatus(
+        "  Module \"%s\"\n%s\n%s", import_key,
+        sqlite_utils::FormatSqlContextForPrinting(import_iter.status()).c_str(),
+        import_iter.status().c_message());
   }
+  if (import_iter->statement_count_with_output > 0)
+    return base::ErrStatus("IMPORT: Imported file returning values.");
 
   module_file->imported = true;
   return base::OkStatus();
