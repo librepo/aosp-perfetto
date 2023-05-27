@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64589be3_d6683269",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-27T00:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36feff9f_5f2d3a5c",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "52157d0c1a949440ab873620a99573bd85039c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e92d3d5f_80f76740",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-24T19:36:53Z",
       "side": 1,
       "message": "not needed?",
+      "range": {
+        "startLine": 75,
+        "startChar": 19,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "revId": "52157d0c1a949440ab873620a99573bd85039c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a747b564_346406f8",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-27T00:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e92d3d5f_80f76740",
       "range": {
         "startLine": 75,
         "startChar": 19,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f160ef9_36892eac",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-27T00:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "076e864c_52e93c68",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 0
+      },
+      "revId": "52157d0c1a949440ab873620a99573bd85039c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7247ca91_d0be8bd4",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a0296e_d2ff8e3f",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-27T00:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7247ca91_d0be8bd4",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 20
+      },
+      "revId": "52157d0c1a949440ab873620a99573bd85039c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edcaa24a_902e7680",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-05-24T19:36:53Z",
       "side": 1,
       "message": "PopStackEntry",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 11
+      },
+      "revId": "52157d0c1a949440ab873620a99573bd85039c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e633f0f_5e245b79",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-27T00:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edcaa24a_902e7680",
       "range": {
         "startLine": 108,
         "startChar": 7,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90b89427_7abaf421",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-27T00:37:38Z",
+      "side": 1,
+      "message": "I\u0027ve added some comments, but we can\u0027t separate recursion tracking into a separate struct easily, as recursion tracking needs to be able to allocate new statements, which requires access to pretty much the entire state of this function.",
+      "parentUuid": "6c027075_1e9013e9",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 3
+      },
+      "revId": "52157d0c1a949440ab873620a99573bd85039c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8d8be78_07bd235b",
         "filename": "src/trace_processor/prelude/functions/create_function.cc",
         "patchSetId": 1
@@ -152,6 +296,30 @@
       "writtenOn": "2023-05-24T19:36:53Z",
       "side": 1,
       "message": "Please do not silently add overriding functions. I promise drop/create or replace is coming soon 😊",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 0
+      },
+      "revId": "52157d0c1a949440ab873620a99573bd85039c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f491f9_af3d90b4",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-27T00:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8d8be78_07bd235b",
       "range": {
         "startLine": 306,
         "startChar": 0,
@@ -185,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c9b2ab_c520994d",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-27T00:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "825b2b37_8147748c",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 3
+      },
+      "revId": "52157d0c1a949440ab873620a99573bd85039c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea18435b_6cfb708e",
@@ -198,6 +390,30 @@
       "writtenOn": "2023-05-24T19:36:53Z",
       "side": 1,
       "message": "Please add comments similar to the others in the rest of this class.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 0
+      },
+      "revId": "52157d0c1a949440ab873620a99573bd85039c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a625639c_aeb4edeb",
+        "filename": "src/trace_processor/sqlite/sqlite_engine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-27T00:37:38Z",
+      "side": 1,
+      "message": "Actually I don\u0027t need it as we can\u0027t unregister functions from statements.",
+      "parentUuid": "ea18435b_6cfb708e",
       "range": {
         "startLine": 89,
         "startChar": 0,
