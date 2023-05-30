@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e96bf86b_51adf44a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-30T21:38:34Z",
+      "side": 1,
+      "message": "A few high-level thoughts:\n- I found it significantly harder to read the text compared to the ToT UI. I was surprised to find that the font size is actually the same and it\u0027s just the interline interval. As much I like the saving the vertical space, could we increase the interline internal by a tiny bit?\n\n- One optimisation the the current chrome_slice_panel is doing is that if there is a dictionary with one child (i.e { \"a\" : { \"b\": 1 } }), it\u0027s doing to be collapsed by joining the names into one, separated by a dot (so in the example above, it will render as {\"a.b\": 1}.\n\n- I noticed that the \"go to\" button is missing for some flows.\n\nOther (non-blocking comments):\n\n- Given that we have collapsing arguments (yay) we should implement the preview when they collapsed (i.e. for \n```\nrender_frame_host_id {\nprocess_id: 2,\nrouting_id: 1,\nfoo: \"a\",\nbar: \"b\"\n}\n```\n\nideally show `{ process_id: 2, routing_id: 1, ... (2 more items) }` as a preview.\nThis should also allow us to start with showing some portions of subtree as hidden by default.\n\n- We should turn \"flow\" sections into tables: by turning \"name\" / \"delay\" / \"process\" / \"thread\" into columns instead of rows, we should be able to save at least two rows.\n\n\nP. S. love the icons in the arguments context menu!",
+      "revId": "434cc8304e8dd3e39db144d4fda544e93a0ac227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
