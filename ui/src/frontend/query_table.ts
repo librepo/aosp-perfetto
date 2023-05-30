@@ -28,6 +28,7 @@ import {Panel} from './panel';
 import {Router} from './router';
 import {reveal} from './scroll_helper';
 import {Button} from './widgets/button';
+import {DetailsShell} from './widgets/details_shell';
 
 interface QueryTableRowAttrs {
   row: Row;
@@ -196,56 +197,46 @@ interface QueryTableAttrs {
 }
 
 export class QueryTable extends Panel<QueryTableAttrs> {
-  view(vnode: m.CVnode<QueryTableAttrs>) {
-    const resp = vnode.attrs.resp;
+  view({attrs}: m.CVnode<QueryTableAttrs>) {
+    const {resp, onClose, query, contextButtons} = attrs;
 
-    const header: m.Child[] = [
-      m('span',
-        resp ? `Query result - ${Math.round(resp.durationMs)} ms` :
-               `Query - running`),
-      m('span.code.text-select', vnode.attrs.query),
-      m('span.spacer'),
-      ...(vnode.attrs.contextButtons ?? []),
+    const title = resp ? `Query result - ${Math.round(resp.durationMs)} ms` :
+                         `Query - running`;
+    const subTitle = m('span.code.text-select', query);
+    const buttons = [
+      contextButtons,
       m(Button, {
         label: 'Copy query',
         minimal: true,
         onclick: () => {
-          copyToClipboard(vnode.attrs.query);
+          copyToClipboard(query);
         },
       }),
+      resp && (resp.error === undefined) && m(Button, {
+        label: 'Copy result (.tsv)',
+        minimal: true,
+        onclick: () => {
+          queryResponseToClipboard(resp);
+        },
+      }),
+      m(Button, {
+        label: 'Close',
+        minimal: true,
+        onclick: () => onClose(),
+      }),
     ];
-    if (resp) {
-      if (resp.error === undefined) {
-        header.push(m(Button, {
-          label: 'Copy result (.tsv)',
-          minimal: true,
-          onclick: () => {
-            queryResponseToClipboard(resp);
-          },
-        }));
-      }
-    }
-    header.push(m(Button, {
-      label: 'Close',
-      minimal: true,
-      onclick: () => vnode.attrs.onClose(),
-    }));
 
-    const headers = [m('header.overview', ...header)];
+    return m(
+        DetailsShell,
+        {title, subTitle, buttons},
+        resp && resp.statementWithOutputCount > 1 && this.renderWarning(resp),
+        resp && m(QueryTableContent, {resp}));
+  }
 
-    if (resp === undefined) {
-      return headers;
-    }
-
-    if (resp.statementWithOutputCount > 1) {
-      headers.push(
-          m('header.overview',
-            `${resp.statementWithOutputCount} out of ${resp.statementCount} ` +
-                `statements returned a result. Only the results for the last ` +
-                `statement are displayed in the table below.`));
-    }
-
-    return [...headers, m(QueryTableContent, {resp})];
+  private renderWarning(resp: QueryResponse) {
+    return `${resp.statementWithOutputCount} out of ${
+               resp.statementCount} statements returned a result. Only the ` +
+        `results for the last statement are displayed in the table below.`;
   }
 
   renderCanvas() {}
