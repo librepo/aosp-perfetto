@@ -6,6 +6,7 @@ import {globals} from '../globals';
 import {Button} from './button';
 import {Spinner} from './spinner';
 import {hasChildren} from './utils';
+import {ColumnType} from '../../common/query_result';
 
 export enum TreeLayout {
   // Classic heirachical tree layout with no columnar alignment.
@@ -148,6 +149,16 @@ export function dictToTree(dict: {[key: string]: m.Child}): m.Children {
     }));
   }
   return m(Tree, children);
+}
+
+export function SqlValueToString(val: ColumnType) {
+  if (val instanceof Uint8Array) {
+    return `<blob length=${val.length}>`;
+  }
+  if (val === null) {
+    return 'NULL';
+  }
+  return val.toString();
 }
 
 interface LazyTreeNodeAttrs {

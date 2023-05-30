@@ -64,11 +64,12 @@ import {
 import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary';
 import {
   ENABLE_SCROLL_JANK_PLUGIN_V2,
-  INPUT_LATENCY_TRACK,
+  INPUT_LATENCY_TRACK, loadScrollJankDataModels,
 } from '../tracks/scroll_jank';
 import {addLatenciesTrack} from '../tracks/scroll_jank/event_latency_track';
 import {addTopLevelScrollTrack} from '../tracks/scroll_jank/scroll_track';
 import {THREAD_STATE_TRACK_KIND} from '../tracks/thread_state';
+import {addTopLevelJankTrack} from '../tracks/scroll_jank/top_level_jank_track';
 
 const TRACKS_V2_FLAG = featureFlags.register({
   id: 'tracksV2.1',
@@ -243,15 +244,29 @@ class TrackDecider {
   }
 
   async addScrollJankTracks(engine: Engine): Promise<void> {
+    await loadScrollJankDataModels(engine);
+
+    const topLevelJanks = addTopLevelJankTrack(engine);
+    const topLevelJanksResult = await topLevelJanks;
+    let originalLength = this.tracksToAdd.length;
+    this.tracksToAdd.length += topLevelJanksResult.tracksToAdd.length;
+    for (let i = 0; i < topLevelJanksResult.tracksToAdd.length; ++i) {
+      this.tracksToAdd[i + originalLength] =
+          topLevelJanksResult.tracksToAdd[i];
+    }
+
     const topLevelScrolls = addTopLevelScrollTrack(engine);
     const topLevelScrollsResult = await topLevelScrolls;
-    let originalLength = this.tracksToAdd.length;
+    originalLength = this.tracksToAdd.length;
     this.tracksToAdd.length += topLevelScrollsResult.tracksToAdd.length;
     for (let i = 0; i < topLevelScrollsResult.tracksToAdd.length; ++i) {
       this.tracksToAdd[i + originalLength] =
           topLevelScrollsResult.tracksToAdd[i];
     }
 
+    // TODO(b/278844325): Top Level event latency summary is already rendered in
+    // the TopLevelJankTrack; this track should be rendered at a more
+    // intuitive location when the descendant slices are rendered.
     originalLength = this.tracksToAdd.length;
     const eventLatencies = addLatenciesTrack(engine);
     const eventLatencyResult = await eventLatencies;

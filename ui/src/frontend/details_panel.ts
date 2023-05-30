@@ -22,7 +22,6 @@ import {addSelectionChangeObserver} from '../common/selection_observer';
 import {Selection} from '../common/state';
 import {DebugSliceDetailsTab} from '../tracks/debug/details_tab';
 import {SCROLL_JANK_PLUGIN_ID} from '../tracks/scroll_jank';
-import {TOP_LEVEL_SCROLL_KIND} from '../tracks/scroll_jank/scroll_track';
 
 import {AggregationPanel} from './aggregation_panel';
 import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
@@ -230,7 +229,7 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
         },
       });
       break;
-    case TOP_LEVEL_SCROLL_KIND:
+    case 'SCROLL_JANK':
       pluginManager.onDetailsPanelSelectionChange(
           SCROLL_JANK_PLUGIN_ID, newSelection);
       break;

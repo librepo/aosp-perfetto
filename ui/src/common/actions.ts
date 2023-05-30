@@ -794,20 +794,22 @@ export const StateActions = {
     };
   },
 
-  selectTopLevelScrollSlice(state: StateDraft, args: {
+  selectScrollJankSlice(state: StateDraft, args: {
     id: number,
     sqlTableName: string,
     start: TPTime,
     duration: TPTime,
     trackId: string,
+    trackType: string,
   }): void {
     state.currentSelection = {
-      kind: 'TOP_LEVEL_SCROLL',
+      kind: 'SCROLL_JANK',
       id: args.id,
       sqlTableName: args.sqlTableName,
       start: args.start,
       duration: args.duration,
       trackId: args.trackId,
+      trackType: args.trackType,
     };
   },
 
