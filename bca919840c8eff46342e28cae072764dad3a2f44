@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bebb5cee_6a7a7d3d",
+        "filename": "src/trace_processor/sqlite/perfetto_sql_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-30T13:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "778ef95b_52c7b8ba",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "bca919840c8eff46342e28cae072764dad3a2f44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfeaee0c_28eff8cd",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-26T22:56:40Z",
       "side": 1,
       "message": "ultra-nit: SQLite.",
+      "range": {
+        "startLine": 49,
+        "startChar": 64,
+        "endLine": 49,
+        "endChar": 70
+      },
+      "revId": "bca919840c8eff46342e28cae072764dad3a2f44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b97ba47_85e9bcc2",
+        "filename": "src/trace_processor/sqlite/perfetto_sql_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-30T13:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfeaee0c_28eff8cd",
       "range": {
         "startLine": 49,
         "startChar": 64,
