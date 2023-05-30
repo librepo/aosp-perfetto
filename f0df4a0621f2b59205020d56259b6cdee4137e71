@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c6a113a_fe813e63",
+        "filename": "src/trace_processor/stdlib/android/battery_stats.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-30T22:09:26Z",
+      "side": 1,
+      "message": "Seems to be fixed now",
+      "parentUuid": "49657b37_165d99c6",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "f0df4a0621f2b59205020d56259b6cdee4137e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07c78832_5d8929c2",
@@ -95,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fecf6b66_71191167",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-30T22:09:26Z",
+      "side": 1,
+      "message": "It\u0027s a pretty simple copy paste but we\u0027ve got a few dependencies (vsync_intervals, jank_utilities, etc.); added both this file and the dependencies (and propagated changes in the metrics directory as needed).",
+      "parentUuid": "8a78af23_4ed702b4",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 64
+      },
+      "revId": "f0df4a0621f2b59205020d56259b6cdee4137e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6b82485_1ac74281",
@@ -108,6 +156,30 @@
       "writtenOn": "2023-05-19T10:48:22Z",
       "side": 1,
       "message": "This algorithm is non-trivial and it took me a while to grok it — let\u0027s add some comments explaining what we are doing here.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "f0df4a0621f2b59205020d56259b6cdee4137e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54ebae70_9a8c564b",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-30T22:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6b82485_1ac74281",
       "range": {
         "startLine": 54,
         "startChar": 0,
@@ -141,6 +213,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1fe0195_cb381508",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-30T22:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a81f361_bf10ce12",
+      "range": {
+        "startLine": 57,
+        "startChar": 22,
+        "endLine": 57,
+        "endChar": 39
+      },
+      "revId": "f0df4a0621f2b59205020d56259b6cdee4137e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb1140ed_19486bfd",
@@ -154,6 +250,30 @@
       "writtenOn": "2023-05-19T10:48:22Z",
       "side": 1,
       "message": "We should not add \"DROP IF EXISTS\" to stdlib, as it stdlib modules are imported only once (here and above).",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 47
+      },
+      "revId": "f0df4a0621f2b59205020d56259b6cdee4137e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cbc464d_6bbc3a7f",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-30T22:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb1140ed_19486bfd",
       "range": {
         "startLine": 70,
         "startChar": 0,
@@ -187,6 +307,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5983ee1_a80fa672",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-30T22:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18b1b01a_f9c1a5cb",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 43
+      },
+      "revId": "f0df4a0621f2b59205020d56259b6cdee4137e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dfc5d5b_515d1f7d",
@@ -200,6 +344,30 @@
       "writtenOn": "2023-05-19T10:48:22Z",
       "side": 1,
       "message": "Could we use this.tracksToAdd.push here?",
+      "range": {
+        "startLine": 251,
+        "startChar": 6,
+        "endLine": 251,
+        "endChar": 22
+      },
+      "revId": "f0df4a0621f2b59205020d56259b6cdee4137e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d695177_9d75a956",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-30T22:09:26Z",
+      "side": 1,
+      "message": "I\u0027ve deliberately opted for this mechanism rather than the push operator based on this comment on the previous patch - https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2551050/comment/3077caae_62c301ce/\n\nBasically, Hector recommended this implementation rather than push due to how js handles/mishandles the push operator.",
+      "parentUuid": "7dfc5d5b_515d1f7d",
       "range": {
         "startLine": 251,
         "startChar": 6,
@@ -233,6 +401,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4f1700c_d110408f",
+        "filename": "ui/src/frontend/widgets/tree.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-30T22:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eed23aed_6668f946",
+      "range": {
+        "startLine": 154,
+        "startChar": 16,
+        "endLine": 154,
+        "endChar": 32
+      },
+      "revId": "f0df4a0621f2b59205020d56259b6cdee4137e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de027c27_da96d30d",
@@ -246,6 +438,30 @@
       "writtenOn": "2023-05-19T10:48:22Z",
       "side": 1,
       "message": "We should not bake in ARG_PREFIX into the BasicDetailsTab – that bit is specific to how debug tracks operate (it\u0027s there to ensure that columns we create like `id` do not clash with the columns used as args).\n\nInstead, let\u0027s add an optional config specifying which columns to fetch?\n\nProbably something like: \n\n```\ninterface ColumnConfig {\n  displayName?: string;\n}\n\ntype Columns \u003d { [columnName: string]: ColumnConfig}\n\ninterface BasicDetailsTabConfig {\n  columns?: Columns;\n}\n```\n\nThen we if we don\u0027t have this config, then we\u0027ll fetch all columns and display them, otherwise we\u0027ll fetch the columns specified by the config.\n\nAlso I think that it will set up well for the future, allowing the users to manually specify columns and, in future, their types.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 57
+      },
+      "revId": "f0df4a0621f2b59205020d56259b6cdee4137e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f3f9bc_259021db",
+        "filename": "ui/src/tracks/scroll_jank/basic_details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-30T22:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de027c27_da96d30d",
       "range": {
         "startLine": 20,
         "startChar": 0,

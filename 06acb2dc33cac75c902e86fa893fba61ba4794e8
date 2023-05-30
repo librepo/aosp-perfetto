@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e65cdb1_61bab2d9",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-30T22:09:26Z",
+      "side": 1,
+      "message": "Created b/284996673 for handling styling here. It\u0027s specific to the scroll jank plugin rather than TracksV2, but can expand as needed.",
+      "parentUuid": "b0427092_dbc62ee4",
+      "range": {
+        "startLine": 252,
+        "startChar": 10,
+        "endLine": 252,
+        "endChar": 45
+      },
+      "revId": "06acb2dc33cac75c902e86fa893fba61ba4794e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc5dbff2_81dcdc41",
@@ -95,6 +119,30 @@
       "writtenOn": "2023-05-19T10:55:23Z",
       "side": 1,
       "message": "Small request: could we move this directory into tracks/chrome/scroll_jank to make it clear that we are talking about Chrome-related scroll jank here?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "06acb2dc33cac75c902e86fa893fba61ba4794e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d615544_a56573e1",
+        "filename": "ui/src/tracks/scroll_jank/basic_details_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-30T22:09:26Z",
+      "side": 1,
+      "message": "Doing this requires updating the perfetto [import script](https://cs.android.com/android/platform/superproject/+/master:external/perfetto/tools/gen_ui_imports;l\u003d1?q\u003dtools%2Fgen_ui_imports\u0026sq\u003d) called in [external/perfetto/ui/build.js](https://cs.android.com/android/platform/superproject/+/master:external/perfetto/ui/build.js;l\u003d239?q\u003dall_tracks.ts\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:external%2Fperfetto%2Fui%2F) code when generating all_tracks.ts. \n\nRight now it only traverses subdirectories of the track directory to import plugins  (i.e. it will generate \"import {plugin as chrome} from \u0027../tracks/chrome\u0027;\" rather than \"import {plugin as ...} from \u0027../tracks/chrome/scroll_jank\u0027;\"\n\nIt doesn\u0027t appear to be a large change to amend the build but I wanted to confirm if we\u0027re okay with changing the import script first.",
+      "parentUuid": "cc5dbff2_81dcdc41",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -128,6 +176,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcbd8c60_18f1512c",
+        "filename": "ui/src/tracks/scroll_jank/basic_details_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-30T22:09:26Z",
+      "side": 1,
+      "message": "Agreed, moved to a generic place.\n\nThis is meant to function as a temporary substitute for our custom-data details tab (implemented properly in another patch); as such I\u0027ve moved it to the same directory as details_panel.ts and slice_details_panel.ts, renamed it to custom_details_panel.ts.",
+      "parentUuid": "e2e23bfe_8b4b50f3",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "06acb2dc33cac75c902e86fa893fba61ba4794e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7577e2e_0ab8dcbf",
@@ -141,6 +213,30 @@
       "writtenOn": "2023-05-24T13:42:32Z",
       "side": 1,
       "message": "nit space here and below",
+      "range": {
+        "startLine": 76,
+        "startChar": 11,
+        "endLine": 76,
+        "endChar": 12
+      },
+      "revId": "06acb2dc33cac75c902e86fa893fba61ba4794e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c324d9_c6c20d59",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-30T22:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7577e2e_0ab8dcbf",
       "range": {
         "startLine": 76,
         "startChar": 11,
