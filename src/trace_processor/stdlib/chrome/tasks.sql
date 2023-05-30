@@ -680,6 +680,7 @@ SELECT CREATE_FUNCTION(
       ))
   '
 );
+SELECT EXPERIMENTAL_MEMOIZE('INTERNAL_GET_ENCLOSING_CHROME_TASK');
 
 -- Same as internal_chrome_tasks_step1, but with adding resolved parent task ids.
 CREATE TABLE internal_chrome_tasks AS
@@ -769,8 +770,32 @@ SELECT CREATE_VIEW_FUNCTION('CHROME_ANCESTOR_TASKS(slice_id INT)',
 -- @ret          INT  Id of the root task.
 SELECT CREATE_FUNCTION('CHROME_ROOT_TASK_ID(slice_id INT)', 'INT',
   '
-    SELECT id
-    FROM CHROME_ANCESTOR_TASKS($slice_id)
-    ORDER BY depth DESC
-    LIMIT 1
+    SELECT IIF(parent_task_id is NULL, id, CHROME_ROOT_TASK_ID(parent_task_id))
+    FROM chrome_tasks where id = INTERNAL_GET_ENCLOSING_CHROME_TASK($slice_id)
   ');
+SELECT EXPERIMENTAL_MEMOIZE('CHROME_ROOT_TASK_ID');
+
+-- Returns the number of descendant Chrome tasks for a given task.
+-- @arg task_id INT Chrome task id.
+-- @ret         INT Number of descendant tasks.
+SELECT CREATE_FUNCTION('CHROME_DESCENDANT_TASK_COUNT(task_id INT)', 'INT',
+ '
+  SELECT 1 + ifnull((
+    select sum(CHROME_DESCENDANT_TASK_COUNT(s1.id))
+    FROM chrome_tasks s1 WHERE s1.parent_task_id = $task_id
+  ), 0)
+ ');
+SELECT EXPERIMENTAL_MEMOIZE('CHROME_DESCENDANT_TASK_COUNT');
+
+-- Returns the total duration of descendant Chrome tasks for a given task.
+-- @arg task_id INT Chrome task id.
+-- @ret         INT Number of descendant tasks.
+SELECT CREATE_FUNCTION('CHROME_DESCENDANT_TASK_DUR(task_id INT)', 'INT',
+ '
+  SELECT max(s1.dur, 0) + ifnull((
+    select sum(CHROME_DESCENDANT_TASK_DUR(s2.id))
+    FROM chrome_tasks s2 WHERE s2.parent_task_id = $task_id
+  ), 0)
+  FROM slice s1 WHERE s1.id = $task_id
+ ');
+SELECT EXPERIMENTAL_MEMOIZE('CHROME_DESCENDANT_TASK_DUR');
