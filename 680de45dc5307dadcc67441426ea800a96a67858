@@ -22,6 +22,30 @@
       },
       "revId": "680de45dc5307dadcc67441426ea800a96a67858",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eacbec68_5c96b707",
+        "filename": "src/trace_processor/sqlite/perfetto_sql_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-30T14:30:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69c92249_005fd79c",
+      "range": {
+        "startLine": 68,
+        "startChar": 13,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "680de45dc5307dadcc67441426ea800a96a67858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
