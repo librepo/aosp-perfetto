@@ -101,8 +101,12 @@ HostImpl::HostImpl(base::ScopedSocketHandle socket_fd,
 HostImpl::HostImpl(const char* socket_name, base::TaskRunner* task_runner)
     : task_runner_(task_runner), weak_ptr_factory_(this) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  // Check if we can infer socket family from socket name first. This is
+  // supported for vsock now.
+  auto sock_family = base::UnixSocket::GetSocketFamily(socket_name);
+  auto host_sock_family = sock_family ? *sock_family : kHostSockFamily;
   sock_ = base::UnixSocket::Listen(socket_name, this, task_runner_,
-                                   kHostSockFamily, base::SockType::kStream);
+                                   host_sock_family, base::SockType::kStream);
   if (!sock_) {
     PERFETTO_PLOG("Failed to create %s", socket_name);
   }
