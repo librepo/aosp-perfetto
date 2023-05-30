@@ -64,6 +64,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00226b56_4d5bfc31",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_tasks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-30T16:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94d81800_819cf5f1",
+      "range": {
+        "startLine": 109,
+        "startChar": 14,
+        "endLine": 109,
+        "endChar": 15
+      },
+      "revId": "8449738943cec566c716d422d5de7ac394eed153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49221ff6_d20cb215",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_tasks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-30T16:33:00Z",
+      "side": 1,
+      "message": "I\u0027ve installed a VSCode plugin to deal with them once an for all :).",
+      "parentUuid": "eca215c7_27fe2e05",
+      "range": {
+        "startLine": 109,
+        "startChar": 14,
+        "endLine": 109,
+        "endChar": 15
+      },
+      "revId": "8449738943cec566c716d422d5de7ac394eed153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9ad6b02_50fa348b",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-05-26T14:51:38Z",
       "side": 1,
       "message": "task_poster_utid?",
+      "range": {
+        "startLine": 115,
+        "startChar": 21,
+        "endLine": 115,
+        "endChar": 35
+      },
+      "revId": "8449738943cec566c716d422d5de7ac394eed153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd4cb053_5313723c",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_tasks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-30T16:33:00Z",
+      "side": 1,
+      "message": "We use \"post task\" as a concept (in code and documentation and slice names), so I\u0027ll keep it as \"post_task_*\" for consistency.",
+      "parentUuid": "a9ad6b02_50fa348b",
       "range": {
         "startLine": 115,
         "startChar": 21,
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2fed335_2d185283",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_tasks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-30T16:33:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ee655bee_f13957f0",
+      "range": {
+        "startLine": 116,
+        "startChar": 21,
+        "endLine": 116,
+        "endChar": 42
+      },
+      "revId": "8449738943cec566c716d422d5de7ac394eed153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23833628_15f0e968",
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38633a93_3a00e610",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_tasks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-30T16:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23833628_15f0e968",
+      "range": {
+        "startLine": 123,
+        "startChar": 42,
+        "endLine": 123,
+        "endChar": 43
+      },
+      "revId": "8449738943cec566c716d422d5de7ac394eed153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32c882a6_421d3e72",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-05-26T14:51:38Z",
       "side": 1,
       "message": "Feels like I have seen this before? like 20 lines above",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 3
+      },
+      "revId": "8449738943cec566c716d422d5de7ac394eed153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e921e1_7bfb5493",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_tasks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-30T16:33:00Z",
+      "side": 1,
+      "message": "Merge conflicts are hard!",
+      "parentUuid": "32c882a6_421d3e72",
       "range": {
         "startLine": 143,
         "startChar": 0,
