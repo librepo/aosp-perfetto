@@ -48,7 +48,7 @@ class ChromeScrollJank(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('event_latency_with_args.perfetto-trace'),
         query="""
-        SELECT RUN_METRIC('chrome/event_latency_to_breakdowns.sql');
+        SELECT IMPORT('chrome.event_latency_to_breakdowns');
 
         SELECT
           event_latency_ts,
@@ -59,7 +59,7 @@ class ChromeScrollJank(TestSuite):
           BrowserMainToRendererCompositorNs,
           RendererCompositorQueueingDelayNs,
           unknown_stages_seen
-        FROM event_latency_to_breakdowns
+        FROM chrome_event_latency_to_breakdowns
         ORDER BY event_latency_id
         LIMIT 30;
         """,
@@ -69,7 +69,7 @@ class ChromeScrollJank(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('event_latency_with_args.perfetto-trace'),
         query="""
-        SELECT RUN_METRIC('chrome/event_latency_scroll_jank.sql');
+        SELECT IMPORT('chrome.event_latency_scroll_jank');
 
         SELECT
           jank,
@@ -84,7 +84,7 @@ class ChromeScrollJank(TestSuite):
           next_dur,
           prev_ts,
           prev_dur
-        FROM scroll_event_latency_jank
+        FROM chrome_scroll_event_latency_jank
         ORDER BY jank DESC
         LIMIT 10;
         """,
@@ -94,7 +94,7 @@ class ChromeScrollJank(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('event_latency_with_args.perfetto-trace'),
         query="""
-        SELECT RUN_METRIC('chrome/event_latency_scroll_jank_cause.sql');
+        SELECT IMPORT('chrome.event_latency_scroll_jank_cause');
 
         SELECT
           dur,
@@ -107,7 +107,7 @@ class ChromeScrollJank(TestSuite):
           cause_of_jank,
           max_delta_dur_ns,
           sub_cause_of_jank
-        FROM event_latency_scroll_jank_cause
+        FROM chrome_event_latency_scroll_jank_cause
         ORDER by ts;
         """,
         out=Path('event_latency_scroll_jank_cause.out'))
@@ -538,7 +538,28 @@ class ChromeScrollJank(TestSuite):
         "id","ts","dur","scroll_start_ts","scroll_end_ts"
         5678,0,55000000,0,45000000
         5679,60000000,40000000,60000000,90000000
-        5680,120000000,70000000,120000000,-1
+        5680,80000000,30000000,80000000,100000000
+        5681,120000000,70000000,120000000,-1
+        """))
+
+  def test_chrome_scroll_intervals(self):
+    return DiffTestBlueprint(
+        trace=Path('chrome_scroll_check.py'),
+        query="""
+        SELECT IMPORT('chrome.chrome_scrolls');
+
+        SELECT
+          id,
+          ts,
+          dur
+        FROM chrome_scrolling_intervals
+        ORDER by id;
+        """,
+        out=Csv("""
+        "id","ts","dur"
+        1,0,55000000
+        2,60000000,50000000
+        3,120000000,70000000
         """))
 
   def test_chrome_scroll_jank_v2(self):

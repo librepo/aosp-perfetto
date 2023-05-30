@@ -28,20 +28,11 @@ import {Timestamp} from '../../frontend/widgets/timestamp';
 import {dictToTree} from '../../frontend/widgets/tree';
 
 import {ARG_PREFIX} from './add_debug_track_menu';
+import {SqlValueToString} from '../../frontend/sql_utils';
 
 interface DebugSliceDetailsTabConfig {
   sqlTableName: string;
   id: number;
-}
-
-function SqlValueToString(val: ColumnType) {
-  if (val instanceof Uint8Array) {
-    return `<blob length=${val.length}>`;
-  }
-  if (val === null) {
-    return 'NULL';
-  }
-  return val.toString();
 }
 
 export class DebugSliceDetailsTab extends

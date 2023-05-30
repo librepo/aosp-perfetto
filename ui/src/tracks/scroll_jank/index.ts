@@ -18,14 +18,23 @@ import {Selection} from '../../common/state';
 import {CURRENT_SELECTION_TAG} from '../../frontend/details_panel';
 import {globals} from '../../frontend/globals';
 
-import {EventLatencyTrack} from './event_latency_track';
+import {addLatenciesTrack, EventLatencyTrack} from './event_latency_track';
 import {TopLevelScrollDetailsTab} from './scroll_details_tab';
 import {
+  addTopLevelScrollTrack,
   TOP_LEVEL_SCROLL_KIND,
   TopLevelScrollTrack,
 } from './scroll_track';
+import {Engine} from '../../common/engine';
+import {addTopLevelJankTrack, TOP_LEVEL_SCROLL_JANK_KIND, TopLevelJankTrack} from './top_level_jank_track';
+import {Columns, CustomDetailsTab} from '../../frontend/custom_details_panel';
+import {TPTime} from '../../common/time';
+import {AddTrackArgs} from '../../common/actions';
 
+// Constants for rendering plugin tracks.
 export const INPUT_LATENCY_TRACK = 'InputLatency::';
+
+// Constants for the plugin.
 export const SCROLL_JANK_PLUGIN_ID = 'perfetto.ScrollJank';
 export const ENABLE_SCROLL_JANK_PLUGIN_V2 = featureFlags.register({
   id: 'enableScrollJankPluginV2',
@@ -34,24 +43,98 @@ export const ENABLE_SCROLL_JANK_PLUGIN_V2 = featureFlags.register({
   defaultValue: false,
 });
 
+export interface ScrollJankSelection {
+  kind: 'SCROLL_JANK';
+  id: number;
+  sqlTableName: string;
+  start: TPTime;
+  duration: TPTime;
+  trackType: string;
+}
+
 function onDetailsPanelSelectionChange(newSelection?: Selection) {
   if (newSelection === undefined ||
-      newSelection.kind !== TOP_LEVEL_SCROLL_KIND) {
+      newSelection.kind !== 'SCROLL_JANK') {
     return;
   }
   const bottomTabList = globals.bottomTabList;
   if (!bottomTabList) return;
-  bottomTabList.addTab({
-    kind: TopLevelScrollDetailsTab.kind,
-    tag: CURRENT_SELECTION_TAG,
-    config: {
-      sqlTableName: newSelection.sqlTableName,
-      id: newSelection.id,
-    },
-  });
+  if (newSelection.trackType === TOP_LEVEL_SCROLL_KIND) {
+    bottomTabList.addTab({
+      kind: TopLevelScrollDetailsTab.kind,
+      tag: CURRENT_SELECTION_TAG,
+      config: {
+        sqlTableName: newSelection.sqlTableName,
+        id: newSelection.id,
+      },
+    });
+  } else if (newSelection.trackType === TOP_LEVEL_SCROLL_JANK_KIND) {
+    const columns : Columns = {};
+    columns['name'] = {};
+    columns['id'] = {displayName: 'Interval ID'};
+    columns['ts'] = {};
+    columns['dur'] = {};
+
+    bottomTabList.addTab({
+      kind: CustomDetailsTab.kind,
+      tag: CURRENT_SELECTION_TAG,
+      config: {
+        sqlTableName: newSelection.sqlTableName,
+        id: newSelection.id,
+        title: 'Scroll Jank Summary',
+        columns: columns,
+      },
+    });
+  }
+}
+
+export type ScrollJankTracks = {
+  tracksToAdd: AddTrackArgs[],
+};
+
+export async function getScrollJankTracks(
+    engine: Engine): Promise<ScrollJankTracks> {
+  const result: ScrollJankTracks = {
+    tracksToAdd: [],
+  };
+
+  await engine.query(`SELECT IMPORT('chrome.chrome_scrolls');`);
+  await engine.query(`SELECT IMPORT('chrome.chrome_scroll_janks');`);
+
+  const topLevelJanks = addTopLevelJankTrack(engine);
+  const topLevelJanksResult = await topLevelJanks;
+  let originalLength = result.tracksToAdd.length;
+  result.tracksToAdd.length += topLevelJanksResult.tracksToAdd.length;
+  for (let i = 0; i < topLevelJanksResult.tracksToAdd.length; ++i) {
+    result.tracksToAdd[i + originalLength] =
+        topLevelJanksResult.tracksToAdd[i];
+  }
+
+  const topLevelScrolls = addTopLevelScrollTrack(engine);
+  const topLevelScrollsResult = await topLevelScrolls;
+  originalLength = result.tracksToAdd.length;
+  result.tracksToAdd.length += topLevelScrollsResult.tracksToAdd.length;
+  for (let i = 0; i < topLevelScrollsResult.tracksToAdd.length; ++i) {
+    result.tracksToAdd[i + originalLength] =
+        topLevelScrollsResult.tracksToAdd[i];
+  }
+
+  // TODO(b/278844325): Top Level event latency summary is already rendered in
+  // the TopLevelJankTrack; this track should be rendered at a more
+  // intuitive location when the descendant slices are rendered.
+  originalLength = result.tracksToAdd.length;
+  const eventLatencies = addLatenciesTrack(engine);
+  const eventLatencyResult = await eventLatencies;
+  result.tracksToAdd.length += eventLatencyResult.tracksToAdd.length;
+  for (let i = 0; i < eventLatencyResult.tracksToAdd.length; ++i) {
+    result.tracksToAdd[i + originalLength] = eventLatencyResult.tracksToAdd[i];
+  }
+
+  return result;
 }
 
 function activate(ctx: PluginContext) {
+  ctx.registerTrack(TopLevelJankTrack);
   ctx.registerTrack(TopLevelScrollTrack);
   ctx.registerTrack(EventLatencyTrack);
   ctx.registerOnDetailsPanelSelectionChange(onDetailsPanelSelectionChange);

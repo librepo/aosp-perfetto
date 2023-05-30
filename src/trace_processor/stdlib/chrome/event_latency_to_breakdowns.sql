@@ -16,8 +16,7 @@
 -- Creates metric with info about breakdowns and jank for GestureScrollBegin and GestureScrollUpdate.
 
 -- Select EventLatency events.
-DROP VIEW IF EXISTS event_latency;
-CREATE VIEW event_latency
+CREATE VIEW chrome_event_latency
 AS
 SELECT
   *,
@@ -27,8 +26,7 @@ WHERE
   name = "EventLatency";
 
 -- Select breakdowns related to EventLatencies from `event_latency` table.
-DROP VIEW IF EXISTS event_latency_breakdowns;
-CREATE VIEW event_latency_breakdowns
+CREATE VIEW chrome_event_latency_breakdowns
 AS
 SELECT
   slice.id AS slice_id,
@@ -36,17 +34,17 @@ SELECT
   slice.dur AS dur,
   slice.track_id AS track_id,
   slice.ts AS ts,
-  event_latency.slice_id AS event_latency_id,
-  event_latency.track_id AS event_latency_track_id,
-  event_latency.ts AS event_latency_ts,
-  event_latency.dur AS event_latency_dur,
-  event_latency.event_type AS event_type
-FROM slice JOIN event_latency
-  ON slice.parent_id = event_latency.slice_id;
+  chrome_event_latency.slice_id AS event_latency_id,
+  chrome_event_latency.track_id AS event_latency_track_id,
+  chrome_event_latency.ts AS event_latency_ts,
+  chrome_event_latency.dur AS event_latency_dur,
+  chrome_event_latency.event_type AS event_type
+FROM slice JOIN chrome_event_latency
+  ON slice.parent_id = chrome_event_latency.slice_id;
 
 -- The function takes a breakdown name and checks if the breakdown name is known or not.
 SELECT CREATE_FUNCTION(
-  'InvalidNameOrNull(name STRING)',
+  'ChromeInvalidNameOrNull(name STRING)',
   -- Returns the input breakdown name if it's an unknown breakdown, NULL otherwise.
   'STRING',
   'SELECT
@@ -88,8 +86,7 @@ SELECT CREATE_FUNCTION(
 -- | event_latency_id | event_latency_ts | event_latency_dur | event_type       | GenerationToBrowserMainNs | BrowserMainToRendererCompositorNs |...|
 -- |------------------|------------------|-------------------|------------------|----------------------------|------------------------------------|---|
 -- | 123              | 1661947470       | 20                | 1234567          | 30                         | 50                                 |   |
-DROP VIEW IF EXISTS event_latency_to_breakdowns;
-CREATE VIEW event_latency_to_breakdowns
+CREATE VIEW chrome_event_latency_to_breakdowns
 AS
 SELECT
   event_latency_id,
@@ -135,6 +132,6 @@ SELECT
   max(CASE WHEN name = "Activation" THEN dur END) AS ActivationNs,
   -- This column indicates whether there are unknown breakdowns.
   -- Contains: NULL if there are no unknown breakdowns, otherwise a list of unknown breakdows.
-  group_concat(InvalidNameOrNull(name), ', ') AS unknown_stages_seen
-FROM event_latency_breakdowns
+  group_concat(ChromeInvalidNameOrNull(name), ', ') AS unknown_stages_seen
+FROM chrome_event_latency_breakdowns
 GROUP BY event_latency_id;

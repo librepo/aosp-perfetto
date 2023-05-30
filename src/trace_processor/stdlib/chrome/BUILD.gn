@@ -16,9 +16,15 @@ import("../../../../gn/perfetto_sql.gni")
 
 perfetto_sql_source_set("chrome_sql") {
   sources = [
+    "chrome_scroll_janks.sql",
     "chrome_scrolls.sql",
     "cpu_powerups.sql",
+    "event_latency_scroll_jank.sql",
+    "event_latency_scroll_jank_cause.sql",
+    "event_latency_to_breakdowns.sql",
     "histograms.sql",
+    "jank_utilities.sql",
     "speedometer.sql",
+    "vsync_intervals.sql",
   ]
 }
