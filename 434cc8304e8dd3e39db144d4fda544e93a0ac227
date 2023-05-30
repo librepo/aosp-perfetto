@@ -16,6 +16,75 @@
       "message": "A few high-level thoughts:\n- I found it significantly harder to read the text compared to the ToT UI. I was surprised to find that the font size is actually the same and it\u0027s just the interline interval. As much I like the saving the vertical space, could we increase the interline internal by a tiny bit?\n\n- One optimisation the the current chrome_slice_panel is doing is that if there is a dictionary with one child (i.e { \"a\" : { \"b\": 1 } }), it\u0027s doing to be collapsed by joining the names into one, separated by a dot (so in the example above, it will render as {\"a.b\": 1}.\n\n- I noticed that the \"go to\" button is missing for some flows.\n\nOther (non-blocking comments):\n\n- Given that we have collapsing arguments (yay) we should implement the preview when they collapsed (i.e. for \n```\nrender_frame_host_id {\nprocess_id: 2,\nrouting_id: 1,\nfoo: \"a\",\nbar: \"b\"\n}\n```\n\nideally show `{ process_id: 2, routing_id: 1, ... (2 more items) }` as a preview.\nThis should also allow us to start with showing some portions of subtree as hidden by default.\n\n- We should turn \"flow\" sections into tables: by turning \"name\" / \"delay\" / \"process\" / \"thread\" into columns instead of rows, we should be able to save at least two rows.\n\n\nP. S. love the icons in the arguments context menu!",
       "revId": "434cc8304e8dd3e39db144d4fda544e93a0ac227",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4975151_fb8ed7c2",
+        "filename": "ui/src/frontend/query_table.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-30T21:50:15Z",
+      "side": 1,
+      "message": "I\u0027d recommend leaving QueryTable modifications out of this patch — the rest looks fine UX-wise, while the QueryTable will require a bit more iteration.\n\n(e.g. we need to keep the column width variable; the new shell doesn\u0027t quite fit with the rest of the table, etc).",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 56
+      },
+      "revId": "434cc8304e8dd3e39db144d4fda544e93a0ac227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3336382_c2f41af9",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-30T21:50:15Z",
+      "side": 1,
+      "message": "nit: just \"Thread State\"?",
+      "range": {
+        "startLine": 70,
+        "startChar": 17,
+        "endLine": 70,
+        "endChar": 35
+      },
+      "revId": "434cc8304e8dd3e39db144d4fda544e93a0ac227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "924fd840_3712f270",
+        "filename": "ui/src/frontend/widgets/sql_ref.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-30T21:50:15Z",
+      "side": 1,
+      "message": "nit: SqlId?",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "434cc8304e8dd3e39db144d4fda544e93a0ac227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
