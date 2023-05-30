@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ad060d2_89aeab8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2023-05-30T19:04:39Z",
+      "side": 1,
+      "message": "Hello Alexander,\n\nCould you please take a look?\n\nThanks!",
+      "revId": "133828cf13c42c872ba1ed1a556c4eb9910e3977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
