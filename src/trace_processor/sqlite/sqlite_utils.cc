@@ -175,6 +175,81 @@ const char* SqliteTypeToFriendlyString(SqlValue::Type type) {
   PERFETTO_FATAL("For GCC");
 }
 
+void AddTracebackSqlContext(const std::string& sql,
+                            std::optional<uint32_t> offset,
+                            base::Status* status) {
+  size_t start_idx;
+  size_t end_idx;
+  size_t caret_pos;
+  if (offset) {
+    size_t prev_nl = sql.rfind('\n', *offset);
+    size_t next_nl = sql.find('\n', *offset);
+
+    start_idx = *offset - std::min<size_t>(32ul, *offset);
+    end_idx = std::min<size_t>(*offset + 32u, sql.size());
+
+    if (prev_nl != std::string::npos) {
+      start_idx = std::max(prev_nl + 1, start_idx);
+    }
+    if (next_nl != std::string::npos) {
+      end_idx = std::min(next_nl, end_idx);
+    }
+    caret_pos = *offset - start_idx;
+  } else {
+    size_t new_line = sql.find('\n');
+    start_idx = 0;
+    end_idx = std::min<size_t>(64u, sql.size());
+    if (new_line != std::string::npos) {
+      end_idx = std::min<size_t>(new_line, end_idx);
+    }
+    caret_pos = 0;
+  }
+  std::string sql_segment = sql.substr(start_idx, end_idx - start_idx);
+  status->SetPayload("perfetto.dev/engine/traceback_frame_sql", sql_segment);
+  status->SetPayload("perfetto.dev/engine/traceback_frame_caret",
+                     std::string(caret_pos, ' ') + "^");
+}
+
+base::Status AddTracebackFrame(const base::Status& status,
+                               const char* stack_type,
+                               const char* stack_name) {
+  if (status.ok()) {
+    return status;
+  }
+
+  std::string line_col;
+  auto opt_line = status.GetPayload("perfetto.dev/engine/traceback_frame_line");
+  if (opt_line) {
+    line_col.append(" line ").append(*opt_line);
+  }
+  auto opt_col =
+      status.GetPayload("perfetto.dev/engine/traceback_frame_column");
+  if (opt_col) {
+    line_col.append(" col ").append(*opt_col);
+  }
+
+  auto opt_context =
+      status.GetPayload("perfetto.dev/engine/traceback_frame_sql");
+  auto opt_caret =
+      status.GetPayload("perfetto.dev/engine/traceback_frame_caret");
+  std::string context(opt_context.value_or("Unknown source"));
+  std::string caret(opt_caret.value_or("^"));
+  return base::ErrStatus("  %s \"%s\"%s\n    %s\n    %s\n%s", stack_type,
+                         stack_name, line_col.c_str(), context.c_str(),
+                         caret.c_str(), status.c_message());
+}
+
+base::Status AddTopLevelTracebackFrame(const base::Status& status,
+                                       const char* stack_type,
+                                       const char* stack_name) {
+  if (status.ok()) {
+    return status;
+  }
+  base::Status res = AddTracebackFrame(status, stack_type, stack_name);
+  return base::ErrStatus("Traceback (most recent statement last):\n%s",
+                         res.c_message());
+}
+
 base::Status TypeCheckSqliteValue(sqlite3_value* value,
                                   SqlValue::Type expected_type) {
   return TypeCheckSqliteValue(value, expected_type,

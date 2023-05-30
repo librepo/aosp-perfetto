@@ -32,6 +32,7 @@
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/status.h"
 #include "src/trace_processor/sqlite/scoped_db.h"
+#include "src/trace_processor/sqlite/sqlite_engine.h"
 #include "src/trace_processor/sqlite/sqlite_table.h"
 
 namespace perfetto {
@@ -70,7 +71,7 @@ namespace trace_processor {
 // All other columns apart from timestamp (ts), duration (dur) and the join key
 // are passed through unchanged.
 class SpanJoinOperatorTable final
-    : public TypedSqliteTable<SpanJoinOperatorTable, const void*> {
+    : public TypedSqliteTable<SpanJoinOperatorTable, SqliteEngine*> {
  public:
   // Enum indicating whether the queries on the two inner tables should
   // emit shadows.
@@ -159,7 +160,7 @@ class SpanJoinOperatorTable final
       kEof,
     };
 
-    Query(SpanJoinOperatorTable*, const TableDefinition*, sqlite3* db);
+    Query(SpanJoinOperatorTable*, const TableDefinition*);
     virtual ~Query();
 
     Query(Query&&) noexcept = default;
@@ -278,20 +279,20 @@ class SpanJoinOperatorTable final
     int64_t CursorTs() const {
       PERFETTO_DCHECK(!cursor_eof_);
       auto ts_idx = static_cast<int>(defn_->ts_idx());
-      return sqlite3_column_int64(stmt_.get(), ts_idx);
+      return sqlite3_column_int64(stmt_.sqlite_stmt(), ts_idx);
     }
 
     int64_t CursorDur() const {
       PERFETTO_DCHECK(!cursor_eof_);
       auto dur_idx = static_cast<int>(defn_->dur_idx());
-      return sqlite3_column_int64(stmt_.get(), dur_idx);
+      return sqlite3_column_int64(stmt_.sqlite_stmt(), dur_idx);
     }
 
     int64_t CursorPartition() const {
       PERFETTO_DCHECK(!cursor_eof_);
       PERFETTO_DCHECK(defn_->IsPartitioned());
       auto partition_idx = static_cast<int>(defn_->partition_idx());
-      return sqlite3_column_int64(stmt_.get(), partition_idx);
+      return sqlite3_column_int64(stmt_.sqlite_stmt(), partition_idx);
     }
 
     State state_ = State::kMissingPartitionShadow;
@@ -309,17 +310,16 @@ class SpanJoinOperatorTable final
     int64_t missing_partition_end_ = 0;
 
     std::string sql_query_;
-    ScopedStmt stmt_;
+    SqliteEngine::PreparedStatement stmt_;
 
     const TableDefinition* defn_ = nullptr;
-    sqlite3* db_ = nullptr;
     SpanJoinOperatorTable* table_ = nullptr;
   };
 
   // Base class for a cursor on the span table.
   class Cursor final : public SqliteTable::BaseCursor {
    public:
-    Cursor(SpanJoinOperatorTable*, sqlite3* db);
+    explicit Cursor(SpanJoinOperatorTable*);
     ~Cursor() final;
 
     base::Status Filter(const QueryConstraints& qc,
@@ -348,10 +348,10 @@ class SpanJoinOperatorTable final
     // Only valid for kMixedPartition.
     int64_t last_mixed_partition_ = std::numeric_limits<int64_t>::min();
 
-    SpanJoinOperatorTable* table_;
+    SpanJoinOperatorTable* table_ = nullptr;
   };
 
-  SpanJoinOperatorTable(sqlite3*, const void*);
+  SpanJoinOperatorTable(sqlite3*, SqliteEngine*);
   ~SpanJoinOperatorTable() final;
 
   // Table implementation.
@@ -432,6 +432,7 @@ class SpanJoinOperatorTable final
   base::FlatHashMap<size_t, ColumnLocator> global_index_to_column_locator_;
 
   sqlite3* const db_;
+  SqliteEngine* const engine_;
 };
 
 }  // namespace trace_processor

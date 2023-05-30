@@ -31,13 +31,21 @@ namespace trace_processor {
 class PerfettoSqlEngine {
  public:
   struct ExecutionResult {
-    ScopedStmt stmt;
+    SqliteEngine::PreparedStatement stmt;
     uint32_t column_count = 0;
     uint32_t statement_count = 0;
     uint32_t statement_count_with_output = 0;
   };
 
   PerfettoSqlEngine();
+
+  // Executes all the statements in |sql| and returns a |ExecutionResult|
+  // object. The |ScopedStmt| be empty but the metadata will be for all
+  // statements executed.
+  //
+  // Returns an error if the execution of any statement failed or if there was
+  // no valid SQL to run.
+  base::StatusOr<ExecutionResult> Execute(const std::string& sql);
 
   // Executes all the statements in |sql| until the last one and returns a
   // |ExecutionResult| object containing a |ScopedStmt| for the final statement

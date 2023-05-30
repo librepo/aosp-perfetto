@@ -24,6 +24,8 @@
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
+#include "src/trace_processor/sqlite/perfetto_sql_engine.h"
+#include "src/trace_processor/sqlite/sqlite_engine.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
 #include "src/trace_processor/tp_metatrace.h"
 #include "src/trace_processor/util/descriptors.h"
@@ -650,16 +652,8 @@ base::Status RunMetric::Run(RunMetric::Context* ctx,
         "RUN_METRIC: Error when performing substitutions: %s",
         metric_it->sql.c_str());
   }
-
-  auto it = ctx->tp->ExecuteQuery(subbed_sql);
-  it.Next();
-
-  base::Status status = it.Status();
-  if (!status.ok()) {
-    return base::ErrStatus("RUN_METRIC: Error when running file %s: %s", path,
-                           status.c_message());
-  }
-  return base::OkStatus();
+  return sqlite_utils::AddTracebackFrame(
+      ctx->engine->Execute(subbed_sql).status(), "Metric file", path);
 }
 
 base::Status UnwrapMetricProto::Run(Context*,
@@ -708,7 +702,7 @@ base::Status UnwrapMetricProto::Run(Context*,
   return base::OkStatus();
 }
 
-base::Status ComputeMetrics(TraceProcessor* tp,
+base::Status ComputeMetrics(PerfettoSqlEngine* engine,
                             const std::vector<std::string> metrics_to_compute,
                             const std::vector<SqlMetricFile>& sql_metrics,
                             const DescriptorPool& pool,
@@ -726,9 +720,8 @@ base::Status ComputeMetrics(TraceProcessor* tp,
       return base::ErrStatus("Unknown metric %s", name.c_str());
 
     const auto& sql_metric = *metric_it;
-    auto prep_it = tp->ExecuteQuery(sql_metric.sql);
-    prep_it.Next();
-    RETURN_IF_ERROR(prep_it.Status());
+    RETURN_IF_ERROR(sqlite_utils::AddTopLevelTracebackFrame(
+        engine->Execute(sql_metric.sql).status(), "Metric", name.c_str()));
 
     auto output_query =
         "SELECT * FROM " + sql_metric.output_table_name.value() + ";";
@@ -736,37 +729,37 @@ base::Status ComputeMetrics(TraceProcessor* tp,
         metatrace::Category::QUERY, "COMPUTE_METRIC_QUERY",
         [&](metatrace::Record* r) { r->AddArg("SQL", output_query); });
 
-    auto it = tp->ExecuteQuery(output_query.c_str());
-    auto has_next = it.Next();
-    RETURN_IF_ERROR(it.Status());
+    auto stmt_or = engine->ExecuteUntilLastStatement(output_query);
+    RETURN_IF_ERROR(sqlite_utils::AddTopLevelTracebackFrame(
+        stmt_or.status(), "Metric", name.c_str()));
 
     // Allow the query to return no rows. This has the same semantic as an
     // empty proto being returned.
     const auto& field_name = sql_metric.proto_field_name.value();
-    if (!has_next) {
+    if (stmt_or->stmt.IsDone()) {
       metric_builder.AppendBytes(field_name, nullptr, 0);
       continue;
     }
 
-    if (it.ColumnCount() != 1) {
+    if (sqlite3_column_count(stmt_or->stmt.sqlite_stmt()) != 1) {
       return base::ErrStatus("Output table %s should have exactly one column",
                              sql_metric.output_table_name.value().c_str());
     }
 
-    SqlValue col = it.Get(0);
+    SqlValue col = sqlite_utils::SqliteValueToSqlValue(
+        sqlite3_column_value(stmt_or->stmt.sqlite_stmt(), 0));
     if (col.type != SqlValue::kBytes) {
       return base::ErrStatus("Output table %s column has invalid type",
                              sql_metric.output_table_name.value().c_str());
     }
     RETURN_IF_ERROR(metric_builder.AppendSqlValue(field_name, col));
 
-    has_next = it.Next();
-    if (has_next) {
+    auto res_or = stmt_or->stmt.Step();
+    RETURN_IF_ERROR(res_or.status());
+    if (res_or.value() != SqliteEngine::PreparedStatement::kDone) {
       return base::ErrStatus("Output table %s should have at most one row",
                              sql_metric.output_table_name.value().c_str());
     }
-
-    RETURN_IF_ERROR(it.Status());
   }
   *metrics_proto = metric_builder.SerializeRaw();
   return base::OkStatus();
