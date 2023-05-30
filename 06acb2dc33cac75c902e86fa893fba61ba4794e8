@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21ee4fbb_9e2a0b71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-05-30T22:25:13Z",
+      "side": 1,
+      "message": "From a performance standpoint - I think we\u0027re going to have to group our plugin tracks together, since custom data seems to slow down the UI. So our top-level may need to be pinned and displayed with the more detailed tracks (perhaps the detailed tracks can default to closed and allow the user to expand).\n\nRegarding the specific tracks: my initial plan is to have something as follows:\n* Top level (scrolling interval, janky interval, latencies)\n  * (Basic latencies in a separate track seems reasonable)\n  * Details panel to show metrics for scrolling and janky interval; basic linking via latencies\n  \n* Scrolling section\n  * Individual scrolls\n  * InputLatency::GestureScrollUpdate/GestureScrollBegin/GestureScrollEnd\n  \nEventLatency section\n  * Janky EventLatencies (including nested children) - linkable to process, thread, original slice\n  * All EventLatencies (including nested children) - linkable to original slice\n  \nOther sections (frame durations, etc.)",
+      "parentUuid": "fce60872_017bd4e5",
+      "revId": "06acb2dc33cac75c902e86fa893fba61ba4794e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b021d2b7_92b602e3",
         "filename": "ui/src/controller/track_decider.ts",
         "patchSetId": 2
