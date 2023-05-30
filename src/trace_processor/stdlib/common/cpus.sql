@@ -17,9 +17,9 @@
 CREATE TABLE internal_cpu_sizes AS
 SELECT 0 AS n, 'little' AS size
 UNION
-SELECT 1 AS n, 'big' AS size
+SELECT 1 AS n, 'mid' AS size
 UNION
-SELECT 2 AS n, 'huge' AS size;
+SELECT 2 AS n, 'big' AS size;
 
 CREATE TABLE internal_ranked_cpus AS
 SELECT
