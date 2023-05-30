@@ -150,7 +150,7 @@ export function dictToTree(dict: {[key: string]: m.Child}): m.Children {
   return m(Tree, children);
 }
 
-interface LazyTreeNodeAttrs {
+export interface LazyTreeNodeAttrs {
   // Same as TreeNode (see above).
   left?: m.Children;
   // Same as TreeNode (see above).
@@ -163,7 +163,7 @@ interface LazyTreeNodeAttrs {
   // The reason the promise must return a function rather than the actual
   // children is to avoid storing vnodes between render cycles, which is a bug
   // in Mithril.
-  fetchData: () => Promise<() => m.Children>;
+  fetchData?: () => Promise<() => m.Children>;
   // Whether to keep child nodes in memory after the node has been collapsed.
   // Defaults to true
   hoardData?: boolean;
@@ -188,6 +188,10 @@ export class LazyTreeNode implements m.ClassComponent<LazyTreeNodeAttrs> {
       fetchData,
       hoardData = true,
     } = attrs;
+
+    if (fetchData === undefined) {
+      return m(TreeNode, {left, right, summary});
+    }
 
     return m(
         TreeNode,

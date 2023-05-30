@@ -181,16 +181,29 @@ inline base::Status FormatErrorMessage(sqlite3_stmt* stmt,
   return FormatErrorMessage(sql.value(), db, error_code);
 }
 
-inline base::Status PrepareStmt(sqlite3* db,
-                                const char* sql,
-                                ScopedStmt* stmt,
-                                const char** tail) {
+inline base::StatusOr<ScopedStmt> PrepareStmt(sqlite3* db,
+                                              const char* sql,
+                                              const char** tail) {
+  ScopedStmt stmt;
   sqlite3_stmt* raw_stmt = nullptr;
   int err = sqlite3_prepare_v2(db, sql, -1, &raw_stmt, tail);
-  stmt->reset(raw_stmt);
+  stmt.reset(raw_stmt);
   if (err != SQLITE_OK)
     return base::ErrStatus("%s", FormatErrorMessage(sql, db, err).c_message());
-  return base::OkStatus();
+  return std::move(stmt);
+}
+
+inline base::StatusOr<ScopedStmt> PrepareStmt(sqlite3* db,
+                                              std::string_view sql) {
+  ScopedStmt stmt;
+  sqlite3_stmt* raw_stmt = nullptr;
+  int err = sqlite3_prepare_v2(db, sql.data(), static_cast<int>(sql.size()),
+                               &raw_stmt, nullptr);
+  stmt.reset(raw_stmt);
+  if (err != SQLITE_OK)
+    return base::ErrStatus("%s",
+                           FormatErrorMessage(sql.data(), db, err).c_message());
+  return std::move(stmt);
 }
 
 inline bool IsStmtDone(sqlite3_stmt* stmt) {
@@ -255,6 +268,27 @@ std::wstring SqliteValueToWString(sqlite3_value* value);
 // Given an SqlValue::Type, converts it to a human-readable string.
 // This should really only be used for debugging messages.
 const char* SqliteTypeToFriendlyString(SqlValue::Type type);
+
+// Verifies if |argc| matches |expected_argc| and returns an appropriate error
+// message if they don't match.
+base::Status CheckArgCount(const char* function_name,
+                           size_t argc,
+                           size_t expected_argc);
+
+// Type-safe helpers to extract an arg value from a sqlite3_value*, returning an
+// appropriate message if it fails.
+base::StatusOr<int64_t> ExtractIntArg(const char* function_name,
+                                      const char* arg_name,
+                                      sqlite3_value* value);
+base::StatusOr<double> ExtractDoubleArg(const char* function_name,
+                                        const char* arg_name,
+                                        sqlite3_value* value);
+base::StatusOr<std::string> ExtractStringArg(const char* function_name,
+                                             const char* arg_name,
+                                             sqlite3_value* value);
+base::StatusOr<std::vector<uint8_t>> ExtractBytesArg(const char* function_name,
+                                                     const char* arg_name,
+                                                     sqlite3_value* value);
 
 // Verifies if |value| has the type represented by |expected_type|.
 // Returns base::OkStatus if it does or an base::ErrStatus with an

@@ -24,14 +24,14 @@
 extern "C" {
 struct sqlite3;
 struct sqlite3_stmt;
-SQLITE_API extern int sqlite3_close(sqlite3*);
+SQLITE_API extern int sqlite3_close_v2(sqlite3*);
 SQLITE_API extern int sqlite3_finalize(sqlite3_stmt* pStmt);
 }
 
 namespace perfetto {
 namespace trace_processor {
 
-using ScopedDb = base::ScopedResource<sqlite3*, sqlite3_close, nullptr>;
+using ScopedDb = base::ScopedResource<sqlite3*, sqlite3_close_v2, nullptr>;
 using ScopedStmt = base::ScopedResource<sqlite3_stmt*,
                                         sqlite3_finalize,
                                         nullptr,
