@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {assertTrue} from '../base/logging';
-import {Arg, Args} from '../common/arg_types';
+import {Args} from '../common/arg_types';
 import {Engine} from '../common/engine';
 import {
   LONG,
@@ -39,9 +39,7 @@ import {
   publishSliceDetails,
   publishThreadStateDetails,
 } from '../frontend/publish';
-import {SLICE_TRACK_KIND} from '../tracks/chrome_slices';
 
-import {parseArgs} from './args_parser';
 import {Controller} from './controller';
 
 export interface SelectionControllerArgs {
@@ -214,7 +212,6 @@ export class SelectionController extends Controller<'main'> {
       }
     }
 
-    const argsTree = parseArgs(args);
     const selected: SliceDetails = {
       id: selectedId,
       ts,
@@ -225,7 +222,6 @@ export class SelectionController extends Controller<'main'> {
       name,
       category,
       args,
-      argsTree,
     };
 
     if (trackId !== undefined) {
@@ -273,7 +269,7 @@ export class SelectionController extends Controller<'main'> {
   }
 
   async getArgs(argId: number): Promise<Args> {
-    const args = new Map<string, Arg>();
+    const args = new Map<string, string>();
     const query = `
       select
         key AS name,
@@ -289,34 +285,9 @@ export class SelectionController extends Controller<'main'> {
     for (; it.valid(); it.next()) {
       const name = it.name;
       const value = it.value || 'NULL';
-      if (name === 'destination slice id' && !isNaN(Number(value))) {
-        const destTrackId = await this.getDestTrackId(value);
-        args.set(
-            'Destination Slice',
-            {kind: 'SLICE', trackId: destTrackId, sliceId: Number(value)});
-      } else {
-        args.set(name, value);
-      }
+      args.set(name, value);
     }
     return args;
-  }
-
-  async getDestTrackId(sliceId: string): Promise<string> {
-    const trackIdQuery = `select track_id as trackId from slice
-    where slice_id = ${sliceId}`;
-    const result = await this.args.engine.query(trackIdQuery);
-    const trackIdTp = result.firstRow({trackId: NUM}).trackId;
-    // TODO(hjd): If we had a consistent mapping from TP track_id
-    // UI track id for slice tracks this would be unnecessary.
-    let trackId = '';
-    for (const track of Object.values(globals.state.tracks)) {
-      if (track.kind === SLICE_TRACK_KIND &&
-          (track.config as {trackId: number}).trackId === Number(trackIdTp)) {
-        trackId = track.id;
-        break;
-      }
-    }
-    return trackId;
   }
 
   // TODO(altimin): We currently rely on the ThreadStateDetails for supporting
