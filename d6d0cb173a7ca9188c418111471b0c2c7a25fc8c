@@ -92,6 +92,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5129f44_c096838f",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-31T21:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2bffe9b_b37ec81e",
+      "range": {
+        "startLine": 184,
+        "startChar": 32,
+        "endLine": 184,
+        "endChar": 33
+      },
+      "revId": "d6d0cb173a7ca9188c418111471b0c2c7a25fc8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94be982f_3b525e16",
@@ -105,6 +129,30 @@
       "writtenOn": "2023-03-07T00:23:10Z",
       "side": 1,
       "message": "nit: \"the number of incomplete slices is smaller than the depth of the track and we expect it to be small\"?",
+      "range": {
+        "startLine": 487,
+        "startChar": 52,
+        "endLine": 488,
+        "endChar": 63
+      },
+      "revId": "d6d0cb173a7ca9188c418111471b0c2c7a25fc8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93fdac18_cedc5da0",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-31T21:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94be982f_3b525e16",
       "range": {
         "startLine": 487,
         "startChar": 52,
@@ -140,6 +188,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d43de9f7_6387c821",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-31T21:05:36Z",
+      "side": 1,
+      "message": "I think it\u0027s okay, lets land this then talk since I think this is an improvement in any case.",
+      "parentUuid": "645da8ce_d10fa513",
+      "range": {
+        "startLine": 496,
+        "startChar": 12,
+        "endLine": 496,
+        "endChar": 22
+      },
+      "revId": "d6d0cb173a7ca9188c418111471b0c2c7a25fc8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2ace008_50e1d9ca",
         "filename": "ui/src/frontend/base_slice_track.ts",
         "patchSetId": 2
@@ -151,6 +223,30 @@
       "writtenOn": "2023-03-07T00:23:10Z",
       "side": 1,
       "message": "I wonder if it would be a good idea to add a helper to sql_utils? I\u0027ve added one for where / group by / order part of the query and it seems that the columns would benefit from being able to write something like:\n\n```\n\n${sqlColumns(\n  \u0027ts as tsq\u0027,\n  \u0027ts as tsqEnd\u0027, \n  \u0027ts\u0027,\n  \u0027-1 as dur\u0027,\n  \u0027id\u0027,\n  this.depthColumn(), \n  ...extraCols)}\n```\n\nrather having to deal with the commas manually. Or we can even go and add a full helper for simple cases:\n\n```\nsimpleSqlQuery({\n  table: this.tableName,\n  columns: [...],\n  filters: [\u0027dur \u003d -1\u0027],\n})\n```",
+      "range": {
+        "startLine": 496,
+        "startChar": 12,
+        "endLine": 502,
+        "endChar": 47
+      },
+      "revId": "d6d0cb173a7ca9188c418111471b0c2c7a25fc8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1d3dcc1_df500ad2",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-31T21:05:36Z",
+      "side": 1,
+      "message": "I left this one for now but yes this would be neat.",
+      "parentUuid": "b2ace008_50e1d9ca",
       "range": {
         "startLine": 496,
         "startChar": 12,
@@ -184,6 +280,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebe8a4cf_49388a1f",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-31T21:05:36Z",
+      "side": 1,
+      "message": "Done (added support for groupBy)",
+      "parentUuid": "edfd1509_29f8e9cb",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 557,
+        "endChar": 61
+      },
+      "revId": "d6d0cb173a7ca9188c418111471b0c2c7a25fc8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c49535df_f7c226f1",
@@ -197,6 +317,30 @@
       "writtenOn": "2023-03-07T00:23:10Z",
       "side": 1,
       "message": "Could you help me understand when minDepth is not zero?\n\nI would generally expect isFlat to check for maxDepth \u003d\u003d\u003d minDepth \u003d\u003d\u003d 0 and given that it\u0027s not the case, it would be good to explain here why it\u0027s not the case.",
+      "range": {
+        "startLine": 672,
+        "startChar": 7,
+        "endLine": 672,
+        "endChar": 76
+      },
+      "revId": "d6d0cb173a7ca9188c418111471b0c2c7a25fc8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0965ce0_09f7bb58",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-05-31T21:05:36Z",
+      "side": 1,
+      "message": "Expanded this comment.",
+      "parentUuid": "c49535df_f7c226f1",
       "range": {
         "startLine": 672,
         "startChar": 7,
