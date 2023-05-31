@@ -19,43 +19,9 @@ import {
   generateSqlWithInternalLayout,
 } from '../../common/internal_layout_utils';
 import {PrimaryTrackSortKey, SCROLLING_TRACK_GROUP} from '../../common/state';
-import {
-  NamedSliceTrack,
-  NamedSliceTrackTypes,
-} from '../../frontend/named_slice_track';
-import {NewTrackArgs, Track} from '../../frontend/track';
+import {onNamedSliceClick} from '../../frontend/named_slice_track';
 import {DecideTracksResult} from '../chrome_scroll_jank';
-
-interface EventLatencyTrackTypes extends NamedSliceTrackTypes {}
-
-export class EventLatencyTrack extends NamedSliceTrack<EventLatencyTrackTypes> {
-  static readonly kind = 'org.chromium.ScrollJank.event_latencies';
-  createdModels = false;
-
-  static create(args: NewTrackArgs): Track {
-    return new EventLatencyTrack(args);
-  }
-
-  constructor(args: NewTrackArgs) {
-    super(args);
-  }
-
-  async initSqlTable(tableName: string) {
-    if (this.createdModels) {
-      return;
-    }
-    const sql = `CREATE VIEW ${tableName} AS ` + generateSqlWithInternalLayout({
-                  columns: ['id', 'ts', 'dur', 'track_id', 'name'],
-                  layoutParams: {ts: 'ts', dur: 'dur'},
-                  sourceTable: 'chrome_janky_event_latencies',
-                });
-    await this.engine.query(sql);
-    this.createdModels = true;
-  }
-
-  // At the moment we will just display the slice details. However, on select,
-  // this behavior should be customized to show jank-related data.
-}
+import {CustomDataTrack} from '../custom_data';
 
 export async function addLatenciesTrack(engine: Engine):
     Promise<DecideTracksResult> {
@@ -66,10 +32,18 @@ export async function addLatenciesTrack(engine: Engine):
   result.tracksToAdd.push({
     id: uuidv4(),
     engineId: engine.id,
-    kind: EventLatencyTrack.kind,
+    kind: CustomDataTrack.kind,
     trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
     name: 'Scroll Janks',
-    config: {},
+    config: {
+      trackType: 'JankyEventLatencyTrack',
+      tableDefSql: generateSqlWithInternalLayout({
+        columns: ['id', 'ts', 'dur', 'track_id', 'name'],
+        layoutParams: {ts: 'ts', dur: 'dur'},
+        sourceTable: 'chrome_janky_event_latencies',
+      }),
+      onSliceClickImpl: onNamedSliceClick,
+    },
     trackGroup: SCROLLING_TRACK_GROUP,
   });
 

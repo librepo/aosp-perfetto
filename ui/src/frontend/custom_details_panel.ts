@@ -19,13 +19,15 @@ import m from 'mithril';
 import {dictToTree} from './widgets/tree';
 import {SqlValueToString} from './sql_utils';
 
+export const CUSTOM_DETAILS_PANEL_TYPE = 'org.perfetto.BasicDetailsTab';
+
 export interface ColumnConfig {
   displayName?: string;
 }
 
 export type Columns = { [columnName: string]: ColumnConfig}
 
-interface CustomDetailsTabConfig {
+export interface CustomDetailsTabConfig {
   sqlTableName: string;
   id: number;
   title: string;

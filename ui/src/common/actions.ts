@@ -62,6 +62,7 @@ import {
   VisibleState,
 } from './state';
 import {TPDuration, TPTime} from './time';
+import {DetailsPanelConfig} from '../tracks/custom_data';
 
 export const DEBUG_SLICE_TRACK_KIND = 'DebugSliceTrack';
 
@@ -794,22 +795,22 @@ export const StateActions = {
     };
   },
 
-  selectScrollJankSlice(state: StateDraft, args: {
+  selectCustomDataSlice(state: StateDraft, args: {
     id: number,
     sqlTableName: string,
     start: TPTime,
     duration: TPTime,
-    trackId: string,
-    trackType: string,
+    trackType: string;
+    detailsPanel? : DetailsPanelConfig
   }): void {
     state.currentSelection = {
-      kind: 'SCROLL_JANK',
+      kind: 'CUSTOM_DATA',
       id: args.id,
       sqlTableName: args.sqlTableName,
       start: args.start,
       duration: args.duration,
-      trackId: args.trackId,
       trackType: args.trackType,
+      detailsPanel: args.detailsPanel,
     };
   },
 

@@ -14,22 +14,16 @@
 
 import {featureFlags} from '../../common/feature_flags';
 import {PluginContext} from '../../common/plugin_api';
-import {Selection} from '../../common/state';
-import {CURRENT_SELECTION_TAG} from '../../frontend/details_panel';
-import {globals} from '../../frontend/globals';
 
-import {addLatenciesTrack, EventLatencyTrack} from './event_latency_track';
-import {TopLevelScrollDetailsTab} from './scroll_details_tab';
+import {addLatenciesTrack} from './event_latency_track';
 import {
   addTopLevelScrollTrack,
-  TOP_LEVEL_SCROLL_KIND,
-  TopLevelScrollTrack,
 } from './scroll_track';
 import {Engine} from '../../common/engine';
-import {addTopLevelJankTrack, TOP_LEVEL_SCROLL_JANK_KIND, TopLevelJankTrack} from './top_level_jank_track';
-import {Columns, CustomDetailsTab} from '../../frontend/custom_details_panel';
+import {addTopLevelJankTrack} from './top_level_jank_track';
 import {TPTime} from '../../common/time';
 import {AddTrackArgs} from '../../common/actions';
+import {onDetailsPanelSelectionChange} from '../custom_data';
 
 // Constants for rendering plugin tracks.
 export const INPUT_LATENCY_TRACK = 'InputLatency::';
@@ -50,42 +44,6 @@ export interface ScrollJankSelection {
   start: TPTime;
   duration: TPTime;
   trackType: string;
-}
-
-function onDetailsPanelSelectionChange(newSelection?: Selection) {
-  if (newSelection === undefined ||
-      newSelection.kind !== 'SCROLL_JANK') {
-    return;
-  }
-  const bottomTabList = globals.bottomTabList;
-  if (!bottomTabList) return;
-  if (newSelection.trackType === TOP_LEVEL_SCROLL_KIND) {
-    bottomTabList.addTab({
-      kind: TopLevelScrollDetailsTab.kind,
-      tag: CURRENT_SELECTION_TAG,
-      config: {
-        sqlTableName: newSelection.sqlTableName,
-        id: newSelection.id,
-      },
-    });
-  } else if (newSelection.trackType === TOP_LEVEL_SCROLL_JANK_KIND) {
-    const columns : Columns = {};
-    columns['name'] = {};
-    columns['id'] = {displayName: 'Interval ID'};
-    columns['ts'] = {};
-    columns['dur'] = {};
-
-    bottomTabList.addTab({
-      kind: CustomDetailsTab.kind,
-      tag: CURRENT_SELECTION_TAG,
-      config: {
-        sqlTableName: newSelection.sqlTableName,
-        id: newSelection.id,
-        title: 'Scroll Jank Summary',
-        columns: columns,
-      },
-    });
-  }
 }
 
 export type ScrollJankTracks = {
@@ -134,9 +92,6 @@ export async function getScrollJankTracks(
 }
 
 function activate(ctx: PluginContext) {
-  ctx.registerTrack(TopLevelJankTrack);
-  ctx.registerTrack(TopLevelScrollTrack);
-  ctx.registerTrack(EventLatencyTrack);
   ctx.registerOnDetailsPanelSelectionChange(onDetailsPanelSelectionChange);
 }
 
