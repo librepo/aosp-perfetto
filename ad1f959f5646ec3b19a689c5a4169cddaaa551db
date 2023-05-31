@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "120b1f61_8df973ef",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_base.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-31T01:02:53Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it be encloser then?  Why not just first ancestor?",
+      "parentUuid": "657f342c_d81bc589",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 52
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "144a2e0a_9ebcf07c",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_base.sql",
         "patchSetId": 5
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "It really needs to be a dcheck. For now, I want to `limit 1` to ensure that random code doesn\u0027t blow up somewhere.",
       "parentUuid": "861d3b18_802d34bc",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f96c0fa_2725ba2f",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_base.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-31T01:02:53Z",
+      "side": 1,
+      "message": "At the very least I would order by depth",
+      "parentUuid": "42b07aa1_01270c1e",
       "range": {
         "startLine": 41,
         "startChar": 4,
@@ -864,6 +912,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76737a59_77094744",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-31T01:02:53Z",
+      "side": 1,
+      "message": "Never mind. I recall having discarded this comment half way through... seems I forgot to click save...",
+      "parentUuid": "3723d7ae_53bf986a",
+      "range": {
+        "startLine": 56,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 23
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edd08a47_b59066ee",
@@ -911,6 +983,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4747a9ad_0f5a219d",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-31T01:02:53Z",
+      "side": 1,
+      "message": "HAhaha I meant the function I proposed in a prev comment.",
+      "parentUuid": "96af64ea_f6b83bfc",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 34
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f31246aa_488773cf",
@@ -924,6 +1020,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "Can you expand a bit more what this means?",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 45
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0656731_b078fe6f",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-31T01:02:53Z",
+      "side": 1,
+      "message": "Not done",
+      "parentUuid": "f31246aa_488773cf",
       "range": {
         "startLine": 108,
         "startChar": 3,
@@ -1312,6 +1432,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b7c26fa_1989144a",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-31T01:02:53Z",
+      "side": 1,
+      "message": "Done?",
+      "parentUuid": "b83efd53_680b9841",
+      "range": {
+        "startLine": 290,
+        "startChar": 3,
+        "endLine": 290,
+        "endChar": 16
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f186ab33_3e1804c2",
         "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
         "patchSetId": 5
@@ -1394,6 +1538,30 @@
       "side": 1,
       "message": "Yeah, it\u0027s a good question (and it would probably be best moved to a follow-up, given the scope of the changes).\n\nOriginally the idea was to describe different components which are involved in figuring out what a task is.\n\nNowadays I think it should work the same way `type` on `slice` does - by pointing to a table with more information (e.g. `chrome_scheduler_tasks`, which will also have priority column).",
       "parentUuid": "c3860ce6_32e1c931",
+      "range": {
+        "startLine": 328,
+        "startChar": 45,
+        "endLine": 328,
+        "endChar": 50
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab42b47_49cf7135",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-31T01:02:53Z",
+      "side": 1,
+      "message": "Maybe leave a TODO?",
+      "parentUuid": "601eca6d_f6c0dbc9",
       "range": {
         "startLine": 328,
         "startChar": 45,
@@ -1547,6 +1715,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "826419bb_a3e568fd",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-31T01:02:53Z",
+      "side": 1,
+      "message": "Can we please have better alias names. s1 \u003d Root, s2 \u003d descandant, s3: java_view?",
+      "parentUuid": "a5407efe_e0b2f746",
+      "range": {
+        "startLine": 357,
+        "startChar": 13,
+        "endLine": 357,
+        "endChar": 21
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76cce59d_a0dadd2c",
         "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
         "patchSetId": 5
@@ -1629,6 +1821,30 @@
       "side": 1,
       "message": "When joining the tables, I prefer to explicitly state which table each value is coming for better readability.\n\nOtherwise, it gets really tricky to deal with errors when adding new columns to the underlying tables.",
       "parentUuid": "ce562f48_291582d7",
+      "range": {
+        "startLine": 366,
+        "startChar": 17,
+        "endLine": 366,
+        "endChar": 19
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9492bc83_0a9fe25a",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-31T01:02:53Z",
+      "side": 1,
+      "message": "Can we please have more readable alias names?",
+      "parentUuid": "e2d9606d_2db44143",
       "range": {
         "startLine": 366,
         "startChar": 17,
@@ -1770,6 +1986,30 @@
       "side": 1,
       "message": "I originally had `task_name` / `full_name`, but decided to move away from it.\n\nIf folks are using this table, they are more interested in the name we have computed and we should give them that by default (e.g. `name`) — making accessing more useful thing less convenient isn\u0027t something we should do, IMO.\n\n\nAlso, slices do not exist: we are moving to a world where \"Slice\" is a type of a table (e.g. a table with the \"id\", \"name\", \"ts\", \"dur\") and we\u0027ll have many slice-like tables with arbitrary intersection with the built-in slice table.",
       "parentUuid": "40add729_13588175",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 50
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35422492_8d0adc9a",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-31T01:02:53Z",
+      "side": 1,
+      "message": "Keeping name was one of my options, but I would then have slice_id, same way you have slice_name. \n\nSlices might not exist but this view refers a lot to them. slice.parent_id etc... In a world where anything can be a slice what is id then? how do you know you are joining with the right table?",
+      "parentUuid": "8d8136ed_6e8d19e9",
       "range": {
         "startLine": 382,
         "startChar": 0,
@@ -2310,6 +2550,30 @@
       "side": 1,
       "message": "No, we want the optimise the ease-of-use, which includes the absence of joins for the common cases.",
       "parentUuid": "01d92f73_a981250f",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 572,
+        "endChar": 55
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ce6bad_db714baa",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-31T01:02:53Z",
+      "side": 1,
+      "message": "does the common case need all these columns?",
+      "parentUuid": "bab08264_078957d7",
       "range": {
         "startLine": 557,
         "startChar": 0,
