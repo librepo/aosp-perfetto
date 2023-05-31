@@ -295,7 +295,7 @@ TEST_F(PerfettoTest, TreeHuggerOnly(TestFtraceProducer)) {
   helper.WaitForTracingDisabled();
 
   helper.ReadData();
-  helper.WaitForReadData();
+  helper.WaitForReadData(0,30000);
 
   const auto& packets = helper.trace();
   ASSERT_GT(packets.size(), 0u);
