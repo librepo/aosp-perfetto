@@ -21,12 +21,17 @@ import {EngineProxy} from '../common/engine';
 import {runQuery} from '../common/queries';
 import {TPDuration, tpDurationToSeconds, tpTimeToCode} from '../common/time';
 
+import {addTab} from './bottom_tab';
+import {ChromeTaskTab} from './chrome_task_tab';
 import {FlowPoint, globals, SliceDetails} from './globals';
 import {PanelSize} from './panel';
 import {PopupMenuButton, PopupMenuItem} from './popup_menu';
 import {runQueryInNewTab} from './query_result_tab';
 import {verticalScrollToTrack} from './scroll_helper';
 import {SlicePanel} from './slice_panel';
+import {Button} from './widgets/button';
+import {MenuItem, PopupMenu2} from './widgets/menu';
+import {PopupPosition} from './widgets/popup';
 
 interface ContextMenuItem {
   name: string;
@@ -286,6 +291,26 @@ class TableBuilder {
 export class ChromeSliceDetailsPanel extends SlicePanel {
   view() {
     const sliceInfo = globals.sliceDetails;
+    const contextButton = m(
+        PopupMenu2,
+        {
+          trigger: m(Button, {icon: 'add'}),
+          popupPosition: PopupPosition.Top,
+        },
+        m(
+            MenuItem,
+            {label: 'Chrome'},
+            m(MenuItem, {
+              label: 'Chrome Tasks',
+              onclick: () => addTab({
+                kind: ChromeTaskTab.kind,
+                config: {
+                  id: sliceInfo.id,
+                },
+              })
+            }),
+            ),
+    );
     if (sliceInfo.ts !== undefined && sliceInfo.dur !== undefined &&
         sliceInfo.name !== undefined) {
       const defaultBuilder = new TableBuilder();
@@ -334,7 +359,7 @@ export class ChromeSliceDetailsPanel extends SlicePanel {
       }
       return m(
           '.details-panel',
-          m('.details-panel-heading', m('h2', `Slice Details`)),
+          m('.details-panel-heading', m('h2', `Slice Details`, contextButton)),
           m('.details-table-multicolumn', [
             this.renderTable(defaultBuilder, '.half-width-panel'),
             this.renderRhs(sliceInfo),
@@ -346,6 +371,7 @@ export class ChromeSliceDetailsPanel extends SlicePanel {
             m(
                 'h2',
                 `Slice Details`,
+                contextButton,
                 )));
     }
   }

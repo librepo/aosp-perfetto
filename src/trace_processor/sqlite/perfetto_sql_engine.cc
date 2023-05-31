@@ -126,8 +126,9 @@ PerfettoSqlEngine::ExecuteUntilLastStatement(const std::string& sql) {
     {
       PERFETTO_TP_TRACE(metatrace::Category::QUERY, "QUERY_PREPARE");
       const char* tail = nullptr;
-      RETURN_IF_ERROR(
-          sqlite_utils::PrepareStmt(engine_.db(), rem_sql, &cur_stmt, &tail));
+      auto maybe_stmt = sqlite_utils::PrepareStmt(engine_.db(), rem_sql, &tail);
+      RETURN_IF_ERROR(maybe_stmt.status());
+      cur_stmt = std::move(*maybe_stmt);
       rem_sql = tail;
     }
 

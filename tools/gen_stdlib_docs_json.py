@@ -71,6 +71,8 @@ def main():
     import_key = path.split(".sql")[0].replace("/", ".")
 
     docs = parse_file_to_dict(path, sql)
+    if not isinstance(docs, dict):
+      raise RuntimeError(f"Errors while generating comments for {path}")
     assert isinstance(docs, dict)
     if not any(docs.values()):
       continue
