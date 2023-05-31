@@ -30,8 +30,8 @@
 -- Note: In traces without the "Java" category there will be no VSync
 --       TraceEvents and this table will be empty.
 
-SELECT RUN_METRIC('chrome/jank_utilities.sql');
-SELECT RUN_METRIC('chrome/vsync_intervals.sql');
+SELECT IMPORT('chrome.jank_utilities');
+SELECT IMPORT('chrome.vsync_intervals');
 
 -- Get all the "begin" and "end" events. We take their IDs to group them
 -- together into gestures later and the timestamp and duration to compute the
@@ -75,7 +75,7 @@ SELECT
   end.ts AS end_ts,
   end.ts + end.dur AS end_ts_and_dur,
   end.trace_id AS end_trace_id,
-  CalculateAvgVsyncInterval(begin.ts, end.ts) AS avg_vsync_interval
+  ChromeCalculateAvgVsyncInterval(begin.ts, end.ts) AS avg_vsync_interval
 FROM {{prefix}}_begin_and_end begin JOIN {{prefix}}_begin_and_end end ON
     begin.trace_id < end.trace_id
     AND begin.name = 'InputLatency::{{gesture_start}}'
@@ -206,10 +206,10 @@ DROP VIEW IF EXISTS {{prefix}}_jank_maybe_null_prev_and_next;
 CREATE VIEW {{prefix}}_jank_maybe_null_prev_and_next AS
 SELECT
   *,
-  IsJankyFrame({{id_field}}, prev_{{id_field}},
+  ChromeIsJankyFrame({{id_field}}, prev_{{id_field}},
     prev_ts, begin_ts, maybe_gesture_end,
     gesture_frames_exact, prev_gesture_frames_exact) AS prev_jank,
-  IsJankyFrame({{id_field}}, next_{{id_field}},
+  ChromeIsJankyFrame({{id_field}}, next_{{id_field}},
     next_ts, begin_ts, maybe_gesture_end,
     gesture_frames_exact, next_gesture_frames_exact) AS next_jank
 FROM {{prefix}}_jank_maybe_null_prev_and_next_without_precompute
@@ -233,7 +233,7 @@ SELECT
   (next_jank IS NOT NULL AND next_jank)
   OR (prev_jank IS NOT NULL AND prev_jank)
   AS jank,
-  JankBudget(gesture_frames_exact, prev_gesture_frames_exact,
+  ChromeJankBudget(gesture_frames_exact, prev_gesture_frames_exact,
     next_gesture_frames_exact) * avg_vsync_interval AS jank_budget,
   *
 FROM {{prefix}}_jank_maybe_null_prev_and_next

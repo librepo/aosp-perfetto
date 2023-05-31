@@ -24,7 +24,6 @@ import {
   SCROLLING_TRACK_GROUP,
   Selection,
 } from '../../common/state';
-import {TPTime} from '../../common/time';
 import {OnSliceClickArgs} from '../../frontend/base_slice_track';
 import {globals} from '../../frontend/globals';
 import {
@@ -35,14 +34,6 @@ import {NewTrackArgs, Track} from '../../frontend/track';
 import {DecideTracksResult} from '../chrome_scroll_jank';
 
 export const TOP_LEVEL_SCROLL_KIND = 'TOP_LEVEL_SCROLL';
-
-export interface TopLevelScrollSelection {
-  kind: 'TOP_LEVEL_SCROLL';
-  id: number;
-  sqlTableName: string;
-  start: TPTime;
-  duration: TPTime;
-}
 
 export {Data} from '../chrome_slices';
 
@@ -77,19 +68,21 @@ export class TopLevelScrollTrack extends
   }
 
   isSelectionHandled(selection: Selection) {
-    if (selection.kind !== 'TOP_LEVEL_SCROLL') {
+    if (selection.kind !== 'SCROLL_JANK' ||
+        selection.trackType !== TOP_LEVEL_SCROLL_KIND) {
       return false;
     }
     return selection.trackId === this.trackId;
   }
 
   onSliceClick(args: OnSliceClickArgs<TopLevelScrollTrackTypes['slice']>) {
-    globals.dispatch(Actions.selectTopLevelScrollSlice({
+    globals.dispatch(Actions.selectScrollJankSlice({
       id: args.slice.id,
       sqlTableName: this.tableName,
       start: args.slice.start,
       duration: args.slice.duration,
       trackId: this.trackId,
+      trackType: TOP_LEVEL_SCROLL_KIND,
     }));
   }
 }
@@ -99,8 +92,6 @@ export async function addTopLevelScrollTrack(engine: Engine):
   const result: DecideTracksResult = {
     tracksToAdd: [],
   };
-
-  await engine.query(`SELECT IMPORT('chrome.chrome_scrolls');`);
 
   result.tracksToAdd.push({
     id: uuidv4(),

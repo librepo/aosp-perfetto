@@ -1,10 +1,32 @@
+--
+-- Copyright 2023 The Android Open Source Project
+--
+-- Licensed under the Apache License, Version 2.0 (the "License");
+-- you may not use this file except in compliance with the License.
+-- You may obtain a copy of the License at
+--
+--     https://www.apache.org/licenses/LICENSE-2.0
+--
+-- Unless required by applicable law or agreed to in writing, software
+-- distributed under the License is distributed on an "AS IS" BASIS,
+-- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-- See the License for the specific language governing permissions and
+-- limitations under the License.
+
+DROP TABLE IF EXISTS chrome_vsync_intervals;
+
 -- A simple table that checks the time between VSync (this can be used to
 -- determine if we're refreshing at 90 FPS or 60 FPS).
 --
 -- Note: In traces without the "Java" category there will be no VSync
 --       TraceEvents and this table will be empty.
-DROP TABLE IF EXISTS vsync_intervals;
-CREATE TABLE vsync_intervals AS
+--
+-- @column slice_id      The slice id.
+-- @column ts            The start timestamp of the slice.
+-- @column dur           The duration of the slice.
+-- @column track_id      The track_id for the slice.
+-- @column time_to_next_vsync          The duration until the next vsync.
+CREATE TABLE chrome_vsync_intervals AS
 SELECT
   slice_id,
   ts,
@@ -25,7 +47,7 @@ SELECT CREATE_FUNCTION(
   --
   -- begin_ts: segment start time
   -- end_ts: segment end time
-  'CalculateAvgVsyncInterval(begin_ts LONG, end_ts LONG)',
+  'ChromeCalculateAvgVsyncInterval(begin_ts LONG, end_ts LONG)',
   -- Returns: the average Vysnc interval on this time segment
   -- or 1.6e+7, if trace doesn't contain the VSync TraceEvent.
   'FLOAT',
@@ -33,7 +55,7 @@ SELECT CREATE_FUNCTION(
     COALESCE((
       SELECT
         CAST(AVG(time_to_next_vsync) AS FLOAT)
-      FROM vsync_intervals in_query
+      FROM chrome_vsync_intervals in_query
       WHERE
         time_to_next_vsync IS NOT NULL AND
         in_query.ts > $begin_ts AND

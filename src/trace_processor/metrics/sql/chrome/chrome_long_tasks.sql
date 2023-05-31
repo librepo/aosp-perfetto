@@ -17,7 +17,7 @@
 --          active development and the values & meaning might change without
 --          notice.
 
-SELECT RUN_METRIC('chrome/jank_utilities.sql');
+SELECT IMPORT('chrome.jank_utilities');
 SELECT RUN_METRIC(
   'chrome/chrome_tasks_template.sql',
   'slice_table_name', 'slice',
@@ -28,6 +28,35 @@ SELECT CREATE_FUNCTION(
   'IS_LONG_CHOREOGRAPHER_TASK(dur LONG)',
   'BOOL',
   'SELECT $dur >= 4 * 1e6'
+);
+
+-- Extract mojo information for the long-task-tracking scenario for specific
+-- names. For example, LongTaskTracker slices may have associated IPC
+-- metadata, or InterestingTask slices for input may have associated IPC to
+-- determine whether the task is fling/etc.
+--
+-- @arg name        The name of the chrome task.
+--
+-- @column interface_name    Name of the IPC interface.
+-- @column ipc_hash          Hash of a message name.
+-- @column message_type      Either 'message' or 'reply'.
+-- @column id                Slice id.
+SELECT CREATE_VIEW_FUNCTION(
+  'SELECT_LONG_TASK_SLICES(name STRING)',
+  'interface_name STRING, ipc_hash INT, message_type STRING, id INT',
+  'SELECT
+      EXTRACT_ARG(s.arg_set_id, "chrome_mojo_event_info.mojo_interface_tag") AS interface_name,
+      EXTRACT_ARG(arg_set_id, "chrome_mojo_event_info.ipc_hash") AS ipc_hash,
+      CASE
+        WHEN EXTRACT_ARG(arg_set_id, "chrome_mojo_event_info.is_reply") THEN "reply"
+        ELSE "message"
+      END AS message_type,
+      s.id
+    FROM slice s
+    WHERE
+      category GLOB "*scheduler.long_tasks*"
+      AND name = $name
+  '
 );
 
 -- Note that not all slices will be mojo slices; filter on interface_name IS
