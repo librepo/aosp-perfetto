@@ -17,11 +17,15 @@
 #ifndef INCLUDE_PERFETTO_EXT_TRACING_IPC_DEFAULT_SOCKET_H_
 #define INCLUDE_PERFETTO_EXT_TRACING_IPC_DEFAULT_SOCKET_H_
 
+#include <string>
+#include <vector>
+
 #include "perfetto/base/export.h"
 
 namespace perfetto {
 
 PERFETTO_EXPORT_COMPONENT const char* GetConsumerSocket();
+PERFETTO_EXPORT_COMPONENT std::vector<std::string> GetProducerSockets();
 PERFETTO_EXPORT_COMPONENT const char* GetProducerSocket();
 
 }  // namespace perfetto

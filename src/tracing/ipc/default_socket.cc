@@ -18,6 +18,7 @@
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/ipc/basic_types.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
@@ -85,6 +86,15 @@ const char* GetProducerSocket() {
   }
   base::ignore_result(UseRunPerfettoBaseDir);  // Silence unused func warnings.
   return name;
+}
+
+// The multi-value version of GetProducerSocket() used by the service.
+std::vector<std::string> GetProducerSockets() {
+  std::vector<std::string> producer_sockets;
+  base::StringSplitter splitter(std::string(GetProducerSocket()), ' ');
+  while (splitter.Next())
+    producer_sockets.emplace_back(splitter.cur_token());
+  return producer_sockets;
 }
 
 const char* GetConsumerSocket() {
