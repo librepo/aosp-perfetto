@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20639603_97e40488",
+        "filename": "src/trace_processor/stdlib/sched/BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-05-31T20:30:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "216c0f8b_58af3d71",
+      "range": {
+        "startLine": 17,
+        "startChar": 25,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "f40c91cdcaeda809434c435746c0d4617a63d88d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35544925_fb1fac47",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-09T08:15:34Z",
       "side": 1,
       "message": "From what I understand, the notion of sched_span is not generally known. I\u0027d try to make naming more descriptive or really define somewhere what do you mean by sched_span.",
+      "range": {
+        "startLine": 91,
+        "startChar": 7,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "f40c91cdcaeda809434c435746c0d4617a63d88d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adacafa9_c67a6c72",
+        "filename": "src/trace_processor/stdlib/sched/sched_span.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-05-31T20:30:31Z",
+      "side": 1,
+      "message": "Changed to sched_wakeup and defined at the top of the file",
+      "parentUuid": "35544925_fb1fac47",
       "range": {
         "startLine": 91,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa09b106_183ef5b4",
+        "filename": "src/trace_processor/stdlib/sched/sched_span.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-05-31T20:30:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d52659a5_740d0f46",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 25
+      },
+      "revId": "f40c91cdcaeda809434c435746c0d4617a63d88d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc8efd58_5fb625eb",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-09T08:15:34Z",
       "side": 1,
       "message": "Can you use JOIN in place of INNER JOIN? It would make code more consistent.",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 10
+      },
+      "revId": "f40c91cdcaeda809434c435746c0d4617a63d88d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9938e5d8_0178b3c4",
+        "filename": "src/trace_processor/stdlib/sched/sched_span.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-05-31T20:30:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc8efd58_5fb625eb",
       "range": {
         "startLine": 378,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d54b89_768f6514",
+        "filename": "src/trace_processor/stdlib/sched/sched_span.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-05-31T20:30:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14c5aac6_b4a14018",
+      "range": {
+        "startLine": 496,
+        "startChar": 0,
+        "endLine": 496,
+        "endChar": 53
+      },
+      "revId": "f40c91cdcaeda809434c435746c0d4617a63d88d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acea7aa1_bf85745f",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "674a3c73_1752a92f",
+        "filename": "src/trace_processor/stdlib/sched/sched_span.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-05-31T20:30:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acea7aa1_bf85745f",
+      "range": {
+        "startLine": 542,
+        "startChar": 0,
+        "endLine": 543,
+        "endChar": 12
+      },
+      "revId": "f40c91cdcaeda809434c435746c0d4617a63d88d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a769e91_d7709307",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-02-09T08:15:34Z",
       "side": 1,
       "message": "The name should be more general - at this point you are not really talking about sched_spans. Also, the description should be a lot more descriptive so that other users can also use this function.",
+      "range": {
+        "startLine": 627,
+        "startChar": 31,
+        "endLine": 627,
+        "endChar": 44
+      },
+      "revId": "f40c91cdcaeda809434c435746c0d4617a63d88d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "642f7346_9123c463",
+        "filename": "src/trace_processor/stdlib/sched/sched_span.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-05-31T20:30:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a769e91_d7709307",
       "range": {
         "startLine": 627,
         "startChar": 31,
