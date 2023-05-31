@@ -16,6 +16,92 @@
       "message": "Primiano, can I have your early feedback with the direction of this CL that uses PERFETTO_PRODUCER_SOCK_NAME\u003d\u0027sock1 sock2 sock3\u0027 for multiple producer endpoints? I\u0027ll add testing later if we decide to take this route. Thanks.",
       "revId": "16c453492f7534f40acb21ba464682398339f22f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3088dc7c_eadd09a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-31T19:23:49Z",
+      "side": 1,
+      "message": "Thanks a lot.\nfew minor comments but overall the approach in service_ipc_host_impl.cc lgtm\n\n+Daniele FYI",
+      "revId": "16c453492f7534f40acb21ba464682398339f22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f27f4e4_3ccc2a54",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-31T19:23:49Z",
+      "side": 1,
+      "message": "wait I think this won\u0027t work for:\n\n1) The case of abstract sockets (which we support and use in tracebox) where they start with @\n\n2) The case of linked unix sockets where the file doesn\u0027t not exist yet\n\n\nlet\u0027s remove this from this cl (As it\u0027s technically not required in this one)  and move this discussion to the next CL.\n\nI think the proper way to fix this is to disambiguate with an prefixes like\n\n`!vsock_name` or similar (pick whatever character you feel best represents vms).\n\nWe do the same for abstract unix sockets where we use `@\u0027 as magic prefix",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "16c453492f7534f40acb21ba464682398339f22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c25c9075_61076138",
+        "filename": "src/tracing/ipc/default_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-31T19:23:49Z",
+      "side": 1,
+      "message": "not needed, this can be just a call to \n\n`base::SplitString(GetProducerSocket(), \" \")` using `perfetto/ext/base/string_utils.h`",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 56
+      },
+      "revId": "16c453492f7534f40acb21ba464682398339f22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1aba3a7_0c74129a",
+        "filename": "src/tracing/ipc/service/service_ipc_host_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-05-31T19:23:49Z",
+      "side": 1,
+      "message": "(e.g. for listening both on vsock for VMs and AF_UNIX for processes on the same machine)",
+      "range": {
+        "startLine": 61,
+        "startChar": 25,
+        "endLine": 61,
+        "endChar": 26
+      },
+      "revId": "16c453492f7534f40acb21ba464682398339f22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
