@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff9971f_fc1caf9c",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-31T01:17:47Z",
+      "side": 1,
+      "message": "depth is a bit confusing as depth usually refers to distance to root. Why not call it distance",
+      "range": {
+        "startLine": 746,
+        "startChar": 11,
+        "endLine": 746,
+        "endChar": 16
+      },
+      "revId": "38b45a6511d62fe4948dece3af0a38d6e9ff5e4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ecec4bc_40f28d8d",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-31T01:17:47Z",
+      "side": 1,
+      "message": "so this is really a child whose parent we look up in the next select, I would call this table child. Makes the where clause below more readable too\n\nFROM chrome_tasks parent\n    INNER JOIN child_task child\n      ON parent.id \u003d child.parent_task_id",
+      "range": {
+        "startLine": 751,
+        "startChar": 18,
+        "endLine": 751,
+        "endChar": 30
+      },
+      "revId": "38b45a6511d62fe4948dece3af0a38d6e9ff5e4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc89b28_d2eff48e",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-05-31T01:17:47Z",
+      "side": 1,
+      "message": "line too long",
+      "range": {
+        "startLine": 765,
+        "startChar": 100,
+        "endLine": 765,
+        "endChar": 111
+      },
+      "revId": "38b45a6511d62fe4948dece3af0a38d6e9ff5e4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
