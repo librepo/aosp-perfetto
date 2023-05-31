@@ -22,18 +22,18 @@
   background: $pf-primary-background;
   transition: background $pf-anim-timing, box-shadow $pf-anim-timing;
   border-radius: $pf-border-radius;
-  padding: 4px 8px;
+  padding: 2px 4px;
   white-space: nowrap;
   min-width: max-content;
 
   & > .pf-left-icon {
     float: left;
-    margin-right: 6px; // Make some room between the icon and label
+    margin-right: 2px; // Make some room between the icon and label
   }
 
   & > .pf-right-icon {
     float: right;
-    margin-left: 6px; // Make some room between the icon and label
+    margin-left: 2px; // Make some room between the icon and label
   }
 
   & > .material-icons {
@@ -86,7 +86,7 @@
 
   // Reduce padding when compact
   &.pf-compact {
-    padding: 2px 4px;
+    padding: 0px 2px;
   }
 
   // Reduce padding when we are icon-only
@@ -95,7 +95,7 @@
       margin: 0;
     }
 
-    padding: 4px 4px;
+    padding: 2px;
 
     &.pf-compact {
       padding: 0;

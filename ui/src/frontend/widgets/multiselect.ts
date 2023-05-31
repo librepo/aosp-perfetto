@@ -37,6 +37,7 @@ export interface MultiSelectDiff {
 
 export interface MultiSelectAttrs {
   icon?: string;
+  minimal?: boolean;
   label: string;
   options: Option[];
   onChange?: (diffs: MultiSelectDiff[]) => void;
@@ -58,12 +59,13 @@ export class MultiSelect implements m.ClassComponent<MultiSelectAttrs> {
     const {
       icon,
       popupPosition = PopupPosition.Auto,
+      minimal = false,
     } = attrs;
 
     return m(
         Popup,
         {
-          trigger: m(Button, {label: this.labelText(attrs), icon}),
+          trigger: m(Button, {label: this.labelText(attrs), icon, minimal}),
           position: popupPosition,
         },
         this.renderPopup(attrs),
