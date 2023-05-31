@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e4e459_6502f889",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-31T15:27:09Z",
+      "side": 1,
+      "message": "This is very sad and another reason to avoid the round trip through SQLite once we have the new syntax.",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 371,
+        "endChar": 47
+      },
+      "revId": "391080f68a62694699bc343205597268d7c22034",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
