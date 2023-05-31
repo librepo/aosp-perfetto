@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "920da9bb_b969d4e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-31T18:00:10Z",
+      "side": 1,
+      "message": "I think what would really help this CL is if you pick an example recursive query and throughout the unrolling code, explain how the codepath you are documenting corresponds to the example query. Right now, the code is a bit too abstract to reason on.",
+      "revId": "34f1ab7775a69231dfd189af21618a3bc8064a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe642931_f767c54b",
+        "filename": "include/perfetto/tracing/internal/data_source_type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-31T18:00:10Z",
+      "side": 1,
+      "message": "nit: revert?",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 18
+      },
+      "revId": "34f1ab7775a69231dfd189af21618a3bc8064a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c01e6b6_c066697a",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-31T18:00:10Z",
+      "side": 1,
+      "message": "nit: move this below as this doesn\u0027t seem \"important\" enough to be the first function.",
+      "range": {
+        "startLine": 136,
+        "startChar": 31,
+        "endLine": 140,
+        "endChar": 3
+      },
+      "revId": "34f1ab7775a69231dfd189af21618a3bc8064a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289221d7_f05858b9",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-31T18:00:10Z",
+      "side": 1,
+      "message": "as above.",
+      "range": {
+        "startLine": 143,
+        "startChar": 37,
+        "endLine": 143,
+        "endChar": 51
+      },
+      "revId": "34f1ab7775a69231dfd189af21618a3bc8064a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecfd55e2_2e04a507",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-31T18:00:10Z",
+      "side": 1,
+      "message": "Surely it would be just as cheap to do GetMemoizedValue().has_value()?",
+      "range": {
+        "startLine": 191,
+        "startChar": 7,
+        "endLine": 191,
+        "endChar": 23
+      },
+      "revId": "34f1ab7775a69231dfd189af21618a3bc8064a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37a875d_d623e782",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-31T18:00:10Z",
+      "side": 1,
+      "message": "Specifically, I\u0027d also note that we return an error. This is the only \"safe\" thing we are able to do.",
+      "range": {
+        "startLine": 221,
+        "startChar": 41,
+        "endLine": 224,
+        "endChar": 35
+      },
+      "revId": "34f1ab7775a69231dfd189af21618a3bc8064a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26724d0b_de1167f0",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-31T18:00:10Z",
+      "side": 1,
+      "message": "nit: spacing",
+      "range": {
+        "startLine": 221,
+        "startChar": 41,
+        "endLine": 227,
+        "endChar": 39
+      },
+      "revId": "34f1ab7775a69231dfd189af21618a3bc8064a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57cca038_d427a796",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-31T18:00:10Z",
+      "side": 1,
+      "message": "I\u0027m not understanding the reason for this. Can you provide an example where this would matter?",
+      "range": {
+        "startLine": 255,
+        "startChar": 36,
+        "endLine": 259,
+        "endChar": 36
+      },
+      "revId": "34f1ab7775a69231dfd189af21618a3bc8064a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aca8a5e2_fbbf3942",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-31T18:00:10Z",
+      "side": 1,
+      "message": "If we have the memoized value, why do we need to ignore it? Surely we can just use it and remove some recursion in the process?",
+      "range": {
+        "startLine": 262,
+        "startChar": 5,
+        "endLine": 265,
+        "endChar": 5
+      },
+      "revId": "34f1ab7775a69231dfd189af21618a3bc8064a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3db5837_69c809a3",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-31T18:00:10Z",
+      "side": 1,
+      "message": "When would you expect to be hit? Can you provide an example?",
+      "range": {
+        "startLine": 267,
+        "startChar": 16,
+        "endLine": 270,
+        "endChar": 7
+      },
+      "revId": "34f1ab7775a69231dfd189af21618a3bc8064a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09f862c3_16446634",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-31T18:00:10Z",
+      "side": 1,
+      "message": "Can you explain when this codepath would be called.",
+      "range": {
+        "startLine": 467,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 37
+      },
+      "revId": "34f1ab7775a69231dfd189af21618a3bc8064a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
