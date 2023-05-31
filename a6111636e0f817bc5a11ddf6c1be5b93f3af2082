@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48e1cd07_3c979cc1",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-31T15:35:15Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 24
+      },
+      "revId": "a6111636e0f817bc5a11ddf6c1be5b93f3af2082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e71c459_8649d267",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-31T15:35:15Z",
+      "side": 1,
+      "message": "Is there a reason for this restriction? Can we not just store a SqlValue instead and return that?",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 5
+      },
+      "revId": "a6111636e0f817bc5a11ddf6c1be5b93f3af2082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1cac211_3c9679c6",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-31T15:35:15Z",
+      "side": 1,
+      "message": "nit: Bypass",
+      "range": {
+        "startLine": 114,
+        "startChar": 7,
+        "endLine": 114,
+        "endChar": 33
+      },
+      "revId": "a6111636e0f817bc5a11ddf6c1be5b93f3af2082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d81d8eda_b57f7173",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-31T15:35:15Z",
+      "side": 1,
+      "message": "I would store the memoized state inside the Function context instead of the memoizer instead TBH. It makes more sense there.",
+      "range": {
+        "startLine": 332,
+        "startChar": 7,
+        "endLine": 332,
+        "endChar": 50
+      },
+      "revId": "a6111636e0f817bc5a11ddf6c1be5b93f3af2082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd2099d_280fdbf0",
+        "filename": "src/trace_processor/prelude/functions/create_function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-31T15:35:15Z",
+      "side": 1,
+      "message": "EXPERIMENTAL_MEMOIZE",
+      "range": {
+        "startLine": 48,
+        "startChar": 10,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "a6111636e0f817bc5a11ddf6c1be5b93f3af2082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bd4fab6_885bad40",
+        "filename": "src/trace_processor/prelude/functions/create_function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-31T15:35:15Z",
+      "side": 1,
+      "message": "Can you retain the Experimental prefix here too?",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 12
+      },
+      "revId": "a6111636e0f817bc5a11ddf6c1be5b93f3af2082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2725809b_d20d69b6",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-05-31T15:35:15Z",
+      "side": 1,
+      "message": "Can you use the ExtractFromSqlValue functions below after converting to an SqlValue?",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 0
+      },
+      "revId": "a6111636e0f817bc5a11ddf6c1be5b93f3af2082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
