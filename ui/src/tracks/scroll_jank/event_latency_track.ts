@@ -21,10 +21,11 @@ import {
 import {PrimaryTrackSortKey, SCROLLING_TRACK_GROUP} from '../../common/state';
 import {
   NamedSliceTrack,
-  NamedSliceTrackTypes,
+  NamedSliceTrackTypes, onNamedSliceClick,
 } from '../../frontend/named_slice_track';
 import {NewTrackArgs, Track} from '../../frontend/track';
 import {DecideTracksResult} from '../chrome_scroll_jank';
+import {CustomDataTrack} from '../custom_data';
 
 interface EventLatencyTrackTypes extends NamedSliceTrackTypes {}
 
@@ -66,10 +67,18 @@ export async function addLatenciesTrack(engine: Engine):
   result.tracksToAdd.push({
     id: uuidv4(),
     engineId: engine.id,
-    kind: EventLatencyTrack.kind,
+    kind: CustomDataTrack.kind,
     trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
     name: 'Scroll Janks',
-    config: {},
+    config: {
+      trackType: 'JankyEventLatencyTrack',
+      tableDefSql: generateSqlWithInternalLayout({
+        columns: ['id', 'ts', 'dur', 'track_id', 'name'],
+        layoutParams: {ts: 'ts', dur: 'dur'},
+        sourceTable: 'chrome_janky_event_latencies',
+      }),
+      onSliceClickImpl: onNamedSliceClick,
+    },
     trackGroup: SCROLLING_TRACK_GROUP,
   });
 

@@ -21,7 +21,6 @@ import {pluginManager} from '../common/plugins';
 import {addSelectionChangeObserver} from '../common/selection_observer';
 import {Selection} from '../common/state';
 import {DebugSliceDetailsTab} from '../tracks/debug/details_tab';
-import {SCROLL_JANK_PLUGIN_ID} from '../tracks/scroll_jank';
 
 import {AggregationPanel} from './aggregation_panel';
 import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
@@ -42,6 +41,7 @@ import {AnyAttrsVnode} from './panel_container';
 import {PivotTable} from './pivot_table';
 import {SliceDetailsPanel} from './slice_details_panel';
 import {ThreadStateTab} from './thread_state_tab';
+import {CUSTOM_DATA_PLUGIN_ID} from '../tracks/custom_data';
 
 const UP_ICON = 'keyboard_arrow_up';
 const DOWN_ICON = 'keyboard_arrow_down';
@@ -229,9 +229,9 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
         },
       });
       break;
-    case 'SCROLL_JANK':
+    case 'CUSTOM_DATA':
       pluginManager.onDetailsPanelSelectionChange(
-          SCROLL_JANK_PLUGIN_ID, newSelection);
+          CUSTOM_DATA_PLUGIN_ID, newSelection);
       break;
     default:
       bottomTabList.closeTabByTag(currentSelectionTag);

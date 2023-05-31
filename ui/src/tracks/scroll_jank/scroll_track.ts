@@ -14,7 +14,6 @@
 
 import {v4 as uuidv4} from 'uuid';
 
-import {Actions} from '../../common/actions';
 import {Engine} from '../../common/engine';
 import {
   generateSqlWithInternalLayout,
@@ -24,68 +23,13 @@ import {
   SCROLLING_TRACK_GROUP,
   Selection,
 } from '../../common/state';
-import {OnSliceClickArgs} from '../../frontend/base_slice_track';
-import {globals} from '../../frontend/globals';
-import {
-  NamedSliceTrack,
-  NamedSliceTrackTypes,
-} from '../../frontend/named_slice_track';
-import {NewTrackArgs, Track} from '../../frontend/track';
 import {DecideTracksResult} from '../chrome_scroll_jank';
+import {CustomDataTrack} from '../custom_data';
+import {Columns, CUSTOM_DETAILS_PANEL_TYPE} from '../../frontend/custom_details_panel';
 
 export const TOP_LEVEL_SCROLL_KIND = 'TOP_LEVEL_SCROLL';
 
 export {Data} from '../chrome_slices';
-
-interface TopLevelScrollTrackTypes extends NamedSliceTrackTypes {}
-
-export class TopLevelScrollTrack extends
-    NamedSliceTrack<TopLevelScrollTrackTypes> {
-  static readonly kind = 'org.chromium.TopLevelScrolls.scrolls';
-  createdModels = false;
-
-  static create(args: NewTrackArgs): Track {
-    return new TopLevelScrollTrack(args);
-  }
-
-  constructor(args: NewTrackArgs) {
-    super(args);
-  }
-
-  async initSqlTable(tableName: string) {
-    if (this.createdModels) {
-      return;
-    }
-    const sql =
-        `CREATE VIEW ${tableName} AS ` + generateSqlWithInternalLayout({
-          columns: [`printf("Scroll %s", CAST(id AS STRING)) AS name`, '*'],
-          layoutParams: {ts: 'ts', dur: 'dur'},
-          sourceTable: 'chrome_scrolls',
-          orderByClause: 'ts',
-        });
-    await this.engine.query(sql);
-    this.createdModels = true;
-  }
-
-  isSelectionHandled(selection: Selection) {
-    if (selection.kind !== 'SCROLL_JANK' ||
-        selection.trackType !== TOP_LEVEL_SCROLL_KIND) {
-      return false;
-    }
-    return selection.trackId === this.trackId;
-  }
-
-  onSliceClick(args: OnSliceClickArgs<TopLevelScrollTrackTypes['slice']>) {
-    globals.dispatch(Actions.selectScrollJankSlice({
-      id: args.slice.id,
-      sqlTableName: this.tableName,
-      start: args.slice.start,
-      duration: args.slice.duration,
-      trackId: this.trackId,
-      trackType: TOP_LEVEL_SCROLL_KIND,
-    }));
-  }
-}
 
 export async function addTopLevelScrollTrack(engine: Engine):
     Promise<DecideTracksResult> {
@@ -93,13 +37,38 @@ export async function addTopLevelScrollTrack(engine: Engine):
     tracksToAdd: [],
   };
 
+  const columns : Columns = {};
+  columns['id'] = {displayName: 'Scroll Id (gesture_scroll_id)'};
+  columns['ts'] = {displayName: 'Start Time'};
+  columns['dur'] = {displayName: 'duration'};
+
   result.tracksToAdd.push({
     id: uuidv4(),
     engineId: engine.id,
-    kind: TopLevelScrollTrack.kind,
+    kind: CustomDataTrack.kind,
     trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
     name: 'Top Level Scrolls',
-    config: {},
+    config: {
+      track_type: TOP_LEVEL_SCROLL_KIND,
+      tableDefSql: generateSqlWithInternalLayout({
+        columns: [`printf("Scroll %s", CAST(id AS STRING)) AS name`, '*'],
+        layoutParams: {ts: 'ts', dur: 'dur'},
+        sourceTable: 'chrome_scrolls',
+        orderByClause: 'ts',
+      }),
+      isSelectionHandledImpl: (selection: Selection, trackId?: string) => {
+        if (selection.kind !== 'CUSTOM_DATA' ||
+          selection.trackType !== TOP_LEVEL_SCROLL_KIND) {
+          return false;
+        }
+        return selection.trackId === trackId;
+      },
+      detailsPanel: {
+        detailsPanelKind: CUSTOM_DETAILS_PANEL_TYPE,
+        title: 'Current Chrome Scroll',
+        columns: columns,
+      },
+    },
     trackGroup: SCROLLING_TRACK_GROUP,
   });
 

@@ -250,7 +250,7 @@ function findTimeRangeOfSelection(): {startTs: TPTime, endTs: TPTime} {
     // TODO(hjd): Make focus selection work for logs.
   } else if (
       selection.kind === 'DEBUG_SLICE' ||
-      selection.kind === 'SCROLL_JANK') {
+      selection.kind === 'CUSTOM_DATA') {
     startTs = selection.start;
     if (selection.duration > 0) {
       endTs = startTs + selection.duration;
