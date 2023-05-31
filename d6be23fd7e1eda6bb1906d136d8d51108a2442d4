@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa8b5b67_f489969f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-05-31T16:45:16Z",
+      "side": 1,
+      "message": "Just fixed the disappearing anchor icons issue, and some CSS I\u0027d broken on the home screen.",
+      "revId": "d6be23fd7e1eda6bb1906d136d8d51108a2442d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
