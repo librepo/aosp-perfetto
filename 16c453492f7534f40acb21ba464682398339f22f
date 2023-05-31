@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88726a03_0555a580",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-05-31T09:36:45Z",
+      "side": 1,
+      "message": "Primiano, can I have your early feedback with the direction of this CL that uses PERFETTO_PRODUCER_SOCK_NAME\u003d\u0027sock1 sock2 sock3\u0027 for multiple producer endpoints? I\u0027ll add testing later if we decide to take this route. Thanks.",
+      "revId": "16c453492f7534f40acb21ba464682398339f22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
