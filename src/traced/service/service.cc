@@ -81,6 +81,16 @@ void SetSocketPermissions(const std::string& socket_name,
     PERFETTO_FATAL("Failed to chmod %s", socket_name.c_str());
   }
 }
+
+bool IsUnixDomainSocket(const std::string socket_name) {
+  struct stat st;
+  if (stat(socket_name.c_str(), &st) != 0)
+    return false;
+  if ((st.st_mode & S_IFMT) != S_IFSOCK)
+    return false;
+  return true;
+}
+
 #endif  // defined(PERFETTO_SET_SOCKET_PERMISSIONS)
 
 void PrintUsage(const char* prog_name) {
@@ -184,14 +194,20 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
     started = svc->Start(std::move(producer_fd), std::move(consumer_fd));
 #endif
   } else {
-    remove(GetProducerSocket());
+    auto producer_sockets = GetProducerSockets();
+    for (auto producer_socket : producer_sockets) {
+      if (IsUnixDomainSocket(producer_socket))
+        remove(producer_socket.c_str());
+    }
     remove(GetConsumerSocket());
-    started = svc->Start(GetProducerSocket(), GetConsumerSocket());
+    started = svc->Start(producer_sockets, GetConsumerSocket());
 
     if (!producer_socket_group.empty()) {
 #if defined(PERFETTO_SET_SOCKET_PERMISSIONS)
-      SetSocketPermissions(GetProducerSocket(), producer_socket_group,
-                           producer_socket_mode);
+      for (auto producer_socket : producer_sockets) {
+        SetSocketPermissions(producer_socket, producer_socket_group,
+                             producer_socket_mode);
+      }
       SetSocketPermissions(GetConsumerSocket(), consumer_socket_group,
                            consumer_socket_mode);
 #else
