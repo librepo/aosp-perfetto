@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b65c625_4285e3d9",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-31T19:20:06Z",
+      "side": 1,
+      "message": "nit: extra whitespace",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 2
+      },
+      "revId": "de7a618aea4b7d3421199c95db546950ab5a2a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db92ce85_56132f85",
+        "filename": "ui/src/assets/widgets/details_shell.scss",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-31T19:20:06Z",
+      "side": 1,
+      "message": "nit: whitespace (here and below).",
+      "range": {
+        "startLine": 34,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 25
+      },
+      "revId": "de7a618aea4b7d3421199c95db546950ab5a2a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76570d5a_ea905743",
+        "filename": "ui/src/assets/widgets/grid_layout.scss",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-31T19:20:06Z",
+      "side": 1,
+      "message": "Let\u0027s clean this up?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "de7a618aea4b7d3421199c95db546950ab5a2a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1311ac3_c6a693a3",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-31T19:20:06Z",
+      "side": 1,
+      "message": "Would be really nice to get rid of this logic and make it frontend-only. :)",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 0
+      },
+      "revId": "de7a618aea4b7d3421199c95db546950ab5a2a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2695c0b_fa9fedf1",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-31T19:20:06Z",
+      "side": 1,
+      "message": "nit: full stop at the end of a sentence (here and below).",
+      "range": {
+        "startLine": 205,
+        "startChar": 78,
+        "endLine": 205,
+        "endChar": 79
+      },
+      "revId": "de7a618aea4b7d3421199c95db546950ab5a2a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

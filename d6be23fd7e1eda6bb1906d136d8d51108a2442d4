@@ -16,6 +16,92 @@
       "message": "Just fixed the disappearing anchor icons issue, and some CSS I\u0027d broken on the home screen.",
       "revId": "d6be23fd7e1eda6bb1906d136d8d51108a2442d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f8e05c_408accdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-31T19:20:06Z",
+      "side": 1,
+      "message": "Let\u0027s ship it!",
+      "revId": "d6be23fd7e1eda6bb1906d136d8d51108a2442d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "949c8598_ec4021a3",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-31T19:20:06Z",
+      "side": 1,
+      "message": "Hm...\n\nIt\u0027s at least semi-intentional: in many cases, you want to be able to go over the flow and back without (substantial) changes in the viewport.\n\n...\n\nHowever, I just realised that [ / ] hotkeys go over next previous flow and do change the horizontal offset, so we are not particularly consistent here \u003d/.\n\nOverall it might be a good idea to implement something like \"if the previous event is outside of the viewport, change the horizontal offset of the viewport, otherwise  just scroll vertically\".",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 0
+      },
+      "revId": "d6be23fd7e1eda6bb1906d136d8d51108a2442d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a8e802_c2e7083e",
+        "filename": "ui/src/frontend/semantic_icons.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-31T19:20:06Z",
+      "side": 1,
+      "message": "I\u0027d make it \"null\".",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 72
+      },
+      "revId": "d6be23fd7e1eda6bb1906d136d8d51108a2442d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b26f2fe8_4fe5319d",
+        "filename": "ui/src/frontend/semantic_icons.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-31T19:20:06Z",
+      "side": 1,
+      "message": "Let\u0027s also add \"new track\"?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 50
+      },
+      "revId": "d6be23fd7e1eda6bb1906d136d8d51108a2442d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

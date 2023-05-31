@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53b5dbda_23d0e72a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-05-31T19:20:06Z",
+      "side": 1,
+      "message": "Re: collapsed args: I would think about this as a \"serialise the args subdictionary into a string of a limited length\", so I\u0027d attempt to generate stuff recursively and bail out as soon as the accumulated length becomes over a fixed length (20-30-40 chars, probably).",
+      "parentUuid": "2dcc6f4a_fa89e4e9",
+      "revId": "434cc8304e8dd3e39db144d4fda544e93a0ac227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4975151_fb8ed7c2",
         "filename": "ui/src/frontend/query_table.ts",
         "patchSetId": 3
