@@ -31,7 +31,7 @@ StorageRange SelectorOverlay::MapToStorageRange(TableRange t_range) const {
 
 TableBitVector SelectorOverlay::MapToTableBitVector(
     StorageBitVector s_bv) const {
-  PERFETTO_DCHECK(s_bv.bv.size() == selected_->size());
+  PERFETTO_DCHECK(selected_->size() >= s_bv.bv.size());
   BitVector res(selected_->CountSetBits());
   // TODO(b/283763282): Implement this variation of |UpdateSetBits| in
   // BitVector.
