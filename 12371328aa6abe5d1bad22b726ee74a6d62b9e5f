@@ -56,6 +56,30 @@
       },
       "revId": "12371328aa6abe5d1bad22b726ee74a6d62b9e5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "841cac68_0551e737",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-01T16:34:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "980f29d8_b0277189",
+      "range": {
+        "startLine": 60,
+        "startChar": 9,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "12371328aa6abe5d1bad22b726ee74a6d62b9e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
