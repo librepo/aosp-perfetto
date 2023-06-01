@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e88425_c8cec7f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-01T14:22:59Z",
+      "side": 1,
+      "message": "PTAL, thanks.\n\n@eseckler CC\u0027ing you because this CL allows you to copy the raw timestamp value from most (if not all) timestamps in the panels, and I remember this was a feature you mentioned a while ago.",
+      "revId": "f7321f41dd7f9599dd67ecfa45ab763126ad4b7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
