@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b478b0cc_df48581a",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-01T13:18:01Z",
+      "side": 1,
+      "message": "Please don\u0027t change UpdateSetBits. This will change other codepaths we do not want to touch.",
+      "range": {
+        "startLine": 200,
+        "startChar": 58,
+        "endLine": 201,
+        "endChar": 36
+      },
+      "revId": "2719adc27dfa5c61cdeb849a11bdbda83b4fd613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fe2d66_8a3de95b",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-01T13:18:01Z",
+      "side": 1,
+      "message": "nit: I\u0027d call this IndexFilterHelper or similar.",
+      "range": {
+        "startLine": 41,
+        "startChar": 7,
+        "endLine": 41,
+        "endChar": 14
+      },
+      "revId": "2719adc27dfa5c61cdeb849a11bdbda83b4fd613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b6c90b_aa4d994b",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-01T13:18:01Z",
+      "side": 1,
+      "message": "I think it would be cleaner if this was a static function which took an Indices as input and returned a pair of indices as output.",
+      "range": {
+        "startLine": 46,
+        "startChar": 26,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "2719adc27dfa5c61cdeb849a11bdbda83b4fd613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed667f32_79051807",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-01T13:18:01Z",
+      "side": 1,
+      "message": "nit: Please use an if condition. Ternaries should really only be used for expressions.",
+      "range": {
+        "startLine": 57,
+        "startChar": 32,
+        "endLine": 59,
+        "endChar": 77
+      },
+      "revId": "2719adc27dfa5c61cdeb849a11bdbda83b4fd613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bc09ac4_8ef40d4e",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-01T13:18:01Z",
+      "side": 1,
+      "message": "Instead of keeping track of this, the return value can just be current_.size() - `filter_nulls.CountSetBits()`.",
+      "range": {
+        "startLine": 69,
+        "startChar": 23,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "2719adc27dfa5c61cdeb849a11bdbda83b4fd613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ab921ae_bc08efac",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-01T13:18:01Z",
+      "side": 1,
+      "message": "I\u0027m not convinced by this algorithm tbh. Why are we not just removing elements from current_ and global_ instead?",
+      "range": {
+        "startLine": 68,
+        "startChar": 53,
+        "endLine": 75,
+        "endChar": 23
+      },
+      "revId": "2719adc27dfa5c61cdeb849a11bdbda83b4fd613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "158b016d_ed4fa514",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-01T13:18:01Z",
+      "side": 1,
+      "message": "Please make these private and add getters if you need them",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 32
+      },
+      "revId": "2719adc27dfa5c61cdeb849a11bdbda83b4fd613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0888ab4e_0e8be274",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-01T13:18:01Z",
+      "side": 1,
+      "message": "Please make this a variable. This is hard to read.",
+      "range": {
+        "startLine": 133,
+        "startChar": 9,
+        "endLine": 135,
+        "endChar": 71
+      },
+      "revId": "2719adc27dfa5c61cdeb849a11bdbda83b4fd613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2cffd06_8e226f9c",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-01T13:18:01Z",
+      "side": 1,
+      "message": "This was not the intended definition of this function. The idea was that you create all the structs to allow calling FilterColumn above...",
+      "range": {
+        "startLine": 199,
+        "startChar": 74,
+        "endLine": 200,
+        "endChar": 38
+      },
+      "revId": "2719adc27dfa5c61cdeb849a11bdbda83b4fd613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
