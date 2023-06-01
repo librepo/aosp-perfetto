@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3583883_f252d5ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-01T15:43:39Z",
+      "side": 1,
+      "message": "awesome, thanks!",
+      "revId": "9248aedcab03c86c5a9f92523788cce91eea054e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0118aae5_f48b8435",
+        "filename": "ui/src/frontend/semantic_icons.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-01T15:43:39Z",
+      "side": 1,
+      "message": "What does the `Could be \u0027foo\u0027` comments mean?",
+      "range": {
+        "startLine": 19,
+        "startChar": 55,
+        "endLine": 19,
+        "endChar": 75
+      },
+      "revId": "9248aedcab03c86c5a9f92523788cce91eea054e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
