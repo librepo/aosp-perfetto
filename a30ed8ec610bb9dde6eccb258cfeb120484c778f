@@ -723,6 +723,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f787c1f_d9dc3a27",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-01T14:37:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8ba1fd98_b0e2c97a",
+      "range": {
+        "startLine": 97,
+        "startChar": 24,
+        "endLine": 97,
+        "endChar": 26
+      },
+      "revId": "a30ed8ec610bb9dde6eccb258cfeb120484c778f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5626b488_9159739a",
