@@ -39,6 +39,30 @@
       },
       "revId": "9248aedcab03c86c5a9f92523788cce91eea054e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3a0339a_a0f0dba4",
+        "filename": "ui/src/frontend/semantic_icons.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-01T16:12:55Z",
+      "side": 1,
+      "message": "Simply more options @altimin and I have discussed.",
+      "parentUuid": "0118aae5_f48b8435",
+      "range": {
+        "startLine": 19,
+        "startChar": 55,
+        "endLine": 19,
+        "endChar": 75
+      },
+      "revId": "9248aedcab03c86c5a9f92523788cce91eea054e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
