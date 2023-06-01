@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bdbf896_468dde64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-06-01T00:17:36Z",
+      "side": 1,
+      "message": "Copying this doesn\u0027t seem great, but open_trace_in_ui doesn\u0027t go through the new amalgamation step currently. If you\u0027d rather, I can make open_trace_in_ui amalgamated and move the http server and open function to a shared code location instead?",
+      "revId": "288eb4d5a6b412d65b260c2012b229bcb42fd49c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
