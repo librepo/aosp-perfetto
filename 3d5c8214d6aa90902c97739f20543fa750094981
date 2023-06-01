@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "439c3cd5_eb994dac",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-01T13:08:55Z",
+      "side": 1,
+      "message": "Why do you need to do this? Can you not just go until `counts_.size()`?",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 44
+      },
+      "revId": "3d5c8214d6aa90902c97739f20543fa750094981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
