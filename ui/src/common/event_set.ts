@@ -12,53 +12,50 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// A single value. These are often retived from trace_processor so
-// need to map to the related sqlite type:
-// null = NULL, string = TEXT, number = INTEGER/REAL, boolean = INTEGER
-export type Primitive = null|string|boolean|number;
+import {intersect} from '../base/set_utils';
 
-export const NullType = null;
-export const NumType = 0 as const;
-export const StrType = 'str' as const;
-export const IdType = 'id' as const;
-export const BoolType = true as const;
+// Contents:
+// CORE_TYPES - The main types for using EventSet.
+// EVENT_SET_IMPLS - Impl of {Concreate, Empty, Sql, Naive{...}}EventSet
+// EXPR - Expression logic which can be lowered to either JS or SQL
+// STUPID_TYPE_MAGIC
+// HELPERS - Random helpers.
+
+// CORE_TYPES =========================================================
+
+// A single value. These are often retrieved from trace_processor so
+// need to map to the related sqlite type:
+// null = NULL, string = TEXT, number = INTEGER/REAL,
+// boolean = INTEGER, bigint = INTEGER
+export type Primitive = null|string|boolean|number|bigint;
+
+export const Null = 'null' as const;
+export const Num = 'num' as const;
+export const BigInt = 'bigint' as const;
+export const Str = 'str' as const;
+export const Id = 'id' as const;
+export const Bool = 'bool' as const;
 
 // Values may be of any of the above types:
-type KeyType =
-    typeof NumType|typeof StrType|typeof NullType|typeof IdType|typeof BoolType;
+export type KeyType =
+    typeof Num|typeof Str|typeof Null|typeof Id|typeof Bool|typeof BigInt;
 
 // KeySet is a specification for the key/value pairs on an Event.
 // - Every event must have a string ID.
 // - In addition Events may have 1 or more key/value pairs.
 // The *specification* for the key/value pair has to be *precisely* one
 // of the KeySet constants above. So:
-// const thisTypeChecks: KeySet = { id: IdType, foo: StrType };
-// const thisDoesNot: KeySet = { id: IdType, foo: "bar" };
-// Since although are is a string it's not a KeySet.
+// const thisTypeChecks: KeySet = { foo: Str };
+// const thisDoesNot: KeySet = { foo: "bar" };
+// Since although 'bar' is a string it's not a KeyType.
 export type KeySet = {
-  readonly id: typeof IdType,
   readonly [key: string]: KeyType,
 };
 
-export interface EmptyKeySet extends KeySet {
-  readonly id: typeof IdType;
-}
+// The empty keyset. Events from this KeySet will only have ids.
+export interface EmptyKeySet extends KeySet {}
 
-// A particular key/value pair on an Event matches the relevant entry
-// on the KeySet if the KeyType and the value type 'match':
-// IdType => string
-// StrType => string
-// BoolType => boolean
-// NullType => null
-// NumType => number
-type IsExactly<P, Q> = P extends Q ? (Q extends P ? any : never) : never;
-type IsId<T> = T extends IsExactly<T, typeof IdType>? string : never;
-type IsStr<T> = T extends IsExactly<T, typeof StrType>? string : never;
-type IsNum<T> = T extends IsExactly<T, typeof NumType>? number : never;
-type IsBool<T> = T extends IsExactly<T, typeof BoolType>? boolean : never;
-type IsNull<T> = T extends IsExactly<T, typeof NullType>? null : never;
-type MapType<T> = IsId<T>|IsStr<T>|IsNum<T>|IsBool<T>|IsNull<T>;
-type ConformingValue<T> = T extends MapType<T>? MapType<T>: void;
+export type UntypedKeySet = KeySet;
 
 // A single trace Event.
 // Events have:
@@ -73,10 +70,10 @@ export type UntypedEvent = {
 };
 
 export type Event<K extends KeySet> = {
-  [Property in keyof K]: ConformingValue<K[Property]>;
+  readonly[Property in Exclude<keyof K, 'id'>]: ConformingValue<K[Property]>;
+}&{
+  readonly id: string;
 };
-
-type KeyUnion<P, Q> = P&Q;
 
 // An EventSet is a:
 // - ordered
@@ -85,26 +82,50 @@ type KeyUnion<P, Q> = P&Q;
 // of events in the trace.
 export interface EventSet<P extends KeySet> {
   // All possible keys for Events in this EventSet.
-  readonly keys: KeySet;
+  readonly keys: P;
 
   // Methods for refining the set.
   // Note: these are all synchronous - we expect the cost (and hence
   // any asynchronous queries) to be deferred to analysis time.
   filter(...filters: Filter[]): EventSet<P>;
   sort(...sorts: Sort[]): EventSet<P>;
-  union<Q extends KeySet>(other: EventSet<Q>): EventSet<KeyUnion<P, Q>>;
-  intersect<Q extends KeySet>(other: EventSet<Q>): EventSet<KeyUnion<P, Q>>;
+  union<Q extends KeySet>(other: EventSet<Q>): Merged<P, Q>;
+  intersect<Q extends KeySet>(other: EventSet<Q>): Merged<P, Q>;
 
   // Methods for analysing the set.
   // Note: these are all asynchronous - it's expected that these will
   // often have to do queries.
   count(): Promise<number>;
   isEmpty(): Promise<boolean>;
-  materialise<T extends P>(keys: T, offset?: number, limit?: number):
-      Promise<ConcreteEventSet<T>>;
+  materialise<T extends KeySet>(keys: T, offset?: number, limit?: number):
+      Promise<Materialised<T, P>>;
 }
 
-export type UntypedEventSet = EventSet<KeySet>;
+export interface UnionEventSet<T extends KeySet> extends EventSet<T> {
+  readonly parents: EventSet<KeySet>[];
+  readonly isUnion: true;
+  create(...selections: EventSet<KeySet>[]): UnionEventSet<T>;
+}
+
+export interface IntersectionEventSet<T extends KeySet> extends EventSet<T> {
+  readonly parents: EventSet<KeySet>[];
+  readonly isIntersection: true;
+  create(...selections: EventSet<KeySet>[]): IntersectionEventSet<T>;
+}
+
+export interface FilterEventSet<T extends KeySet> extends EventSet<T> {
+  readonly parent: EventSet<T>;
+  readonly filters: Filter[];
+  readonly isFilter: true;
+}
+
+export interface SortEventSet<T extends KeySet> extends EventSet<T> {
+  readonly parent: EventSet<T>;
+  readonly sorts: Sort[];
+  readonly isSort: true;
+}
+
+export type UntypedEventSet = EventSet<any>;
 
 // An expression that operates on an Event and produces a Primitive as
 // output. Expressions have to work both in JavaScript and in SQL.
@@ -125,8 +146,8 @@ export interface Expr {
 
   // Returns the set of keys used in this expression.
   // For example in an expression representing `(foo + 4) * bar`
-  // freeVariables would return the set {'foo', 'bar'}.
-  freeVariables(): Set<string>;
+  // freeVariables would return the set {foo: Num, bar: Num}.
+  freeVariables(): KeySet;
 }
 
 // A filter is a (normally boolean) expression.
@@ -144,9 +165,707 @@ export interface Sort {
   expression: Expr;
 }
 
-// An EventSet where the Event are accesible synchronously.
-interface ConcreteEventSet<T extends KeySet> extends EventSet<T> {
-  readonly events: Event<T>[];
+// EVENT_SET_IMPLS ====================================================
+
+// OptimisingEventSet is what makes it a) tractable to write EventSet
+// implementations and b) have those implementations be fast.
+//
+export abstract class OptimisingEventSet<P extends KeySet> implements
+    EventSet<P> {
+  abstract readonly keys: P;
+
+  // OptimisingEventSet provides the synchronous refinement methods.
+  // The basic pattern is to construct a 'NaiveFoo' EventSet which will
+  // do the the given operation (filter, sort, union, intersection) in
+  // JavaScript then call optimise(). Optimse then tries to improve the
+  // EventSet tree - and avoid having to use the fallback naive
+  // implementaion.
+
+  filter(...filters: Filter[]): EventSet<P> {
+    const result = new NaiveFilterEventSet(this, filters);
+    const optimised = optimise(result);
+    return optimised;
+  }
+
+  sort(...sorts: Sort[]): EventSet<P> {
+    const result = new NaiveSortEventSet(this, sorts);
+    const optimised = optimise(result);
+    return optimised;
+  }
+
+  union<Q extends KeySet>(other: EventSet<Q>): Merged<P, Q> {
+    const merged = mergeKeys(this.keys, other.keys);
+    const result = new NaiveUnionEventSet<MergedKeys<P, Q>>(
+        merged, this as UntypedEventSet, other as UntypedEventSet);
+    const optimised = optimise(result);
+    return optimised;
+  }
+
+  intersect<Q extends KeySet>(other: EventSet<Q>): Merged<P, Q> {
+    const merged = mergeKeys(this.keys, other.keys);
+    const result = new NaiveIntersectionEventSet<MergedKeys<P, Q>>(
+        merged, this as UntypedEventSet, other as UntypedEventSet);
+    const optimised = optimise(result);
+    return optimised;
+  }
+
+  // Analysis methods are abstract and must be implemented by the
+  // subclass.
+  abstract count(): Promise<number>;
+  abstract isEmpty(): Promise<boolean>;
+  abstract materialise<Q extends KeySet>(
+      keys: Q, offset?: number, limit?: number): Promise<Materialised<Q, P>>;
 }
 
-export type UntypedConcreteEventSet = ConcreteEventSet<KeySet>;
+class NaiveFilterEventSet<P extends KeySet> extends
+    OptimisingEventSet<P> implements FilterEventSet<P> {
+  readonly isFilter = true;
+  readonly parent: EventSet<P>;
+  readonly filters: Filter[];
+  readonly keys: P;
+
+  constructor(parent: EventSet<P>, filters: Filter[]) {
+    super();
+    this.parent = parent;
+    this.keys = this.parent.keys;
+    this.filters = filters;
+  }
+
+  async count(): Promise<number> {
+    const keys = freeVariablesFromFilters(this.filters);
+    const concreteParent = await this.parent.materialise(keys);
+    const events = concreteParent.events;
+    let total = 0;
+    for (const e of events) {
+      if (this.filters.every((f) => f.execute(e))) {
+        total += 1;
+      }
+    }
+    return total;
+  }
+
+  async isEmpty(): Promise<boolean> {
+    const keys = freeVariablesFromFilters(this.filters);
+    const concreateParent = await this.parent.materialise(keys);
+    const events = concreateParent.events;
+    for (const e of events) {
+      if (this.filters.every((f) => f.execute(e))) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  async materialise<Q extends KeySet>(keys: Q, offset?: number, limit?: number):
+      Promise<Materialised<Q, P>> {
+    const combined = freeVariablesFromFilters(this.filters, keys);
+    const concreateParent = await this.parent.materialise(combined);
+    let events = concreateParent.events;
+    for (const filter of this.filters) {
+      events = events.filter((e) => filter.execute(e));
+    }
+    return (new ConcreteEventSet(combined, events))
+        .materialise(keys, offset, limit);
+  }
+}
+
+class NaiveSortEventSet<P extends KeySet> extends
+    OptimisingEventSet<P> implements SortEventSet<P> {
+  readonly isSort = true;
+  readonly parent: EventSet<P>;
+  readonly sorts: Sort[];
+  readonly keys: P;
+
+  constructor(parent: EventSet<P>, sorts: Sort[]) {
+    super();
+    this.parent = parent;
+    this.keys = this.parent.keys;
+    this.sorts = sorts;
+  }
+
+  async count(): Promise<number> {
+    return this.parent.count();
+  }
+
+  async isEmpty(): Promise<boolean> {
+    return this.parent.isEmpty();
+  }
+
+  async materialise<Q extends KeySet>(keys: Q, offset?: number, limit?: number):
+      Promise<Materialised<Q, P>> {
+    const combined = freeVariablesFromSorts(this.sorts, keys);
+    const concreateParent = await this.parent.materialise(combined);
+    let events = concreateParent.events;
+    for (const filter of this.filters) {
+      events = events.filter((e) => filter.execute(e));
+    }
+    return (new ConcreteEventSet(combined, events))
+        .materialise(keys, offset, limit);
+  }
+}
+
+
+export class NaiveUnionEventSet<T extends KeySet> extends
+    OptimisingEventSet<T> implements UnionEventSet<T> {
+  readonly isUnion = true;
+  readonly parents: EventSet<T>[];
+  readonly keys: T;
+
+  constructor(keys: T, ...parents: EventSet<T>[]) {
+    super();
+    this.keys = keys;
+    this.parents = parents;
+  }
+
+  create(...parents: EventSet<T>[]): NaiveUnionEventSet<T> {
+    return new NaiveUnionEventSet(this.keys, ...parents);
+  }
+
+  async count(): Promise<number> {
+    // TODO(hjd): We don't need to materialise everything here.
+    const materialised = await this.materialise({});
+    return await materialised.count();
+  }
+
+  async isEmpty(): Promise<boolean> {
+    const promises = this.parents.map((p) => p.isEmpty());
+    const isEmpties = await Promise.all(promises);
+    for (const empty of isEmpties) {
+      if (!empty) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  async materialise<Q extends KeySet>(keys: Q, offset?: number, limit?: number):
+      Promise<Materialised<Q, T>> {
+    const promises = this.parents.map((p) => p.materialise(keys));
+    const materialisedParents =
+        await Promise.all(promises) as ConcreteEventSet<Q>[];
+    const seen = new Set<string>();
+    let events = [];
+
+    // TODO(hjd): There are various options for doing this in faster
+    // way and we should do one of them.
+    for (const parent of materialisedParents) {
+      for (const e of parent.events) {
+        if (!seen.has(e.id)) {
+          events.push(e);
+          seen.add(e.id);
+        }
+      }
+    }
+
+    events = applyLimitOffset(events, limit, offset);
+    return ConcreteEventSet.from(keys, events) as unknown as Materialised<Q, T>;
+  }
+}
+
+export class NaiveIntersectionEventSet<T extends KeySet> extends
+    OptimisingEventSet<T> implements IntersectionEventSet<T> {
+  readonly isIntersection = true;
+  readonly parents: EventSet<T>[];
+  readonly keys: T;
+
+  constructor(keys: T, ...parents: EventSet<T>[]) {
+    super();
+    this.keys = keys;
+    this.parents = parents;
+  }
+
+  create(...parents: EventSet<T>[]): NaiveIntersectionEventSet<T> {
+    return new NaiveIntersectionEventSet(this.keys, ...parents);
+  }
+
+  async count(): Promise<number> {
+    // TODO(hjd): We don't need to materialise everything here.
+    const materialised = await this.materialise({});
+    return await materialised.count();
+  }
+
+  async isEmpty(): Promise<boolean> {
+    const promises = this.parents.map((p) => p.isEmpty());
+    const isEmpties = await Promise.all(promises);
+    for (const empty of isEmpties) {
+      if (empty) {
+        return true;
+      }
+    }
+    const materialised = await this.materialise({});
+    return materialised.isEmpty();
+  }
+
+  async materialise<Q extends KeySet>(keys: Q, offset?: number, limit?: number):
+      Promise<Materialised<Q, T>> {
+    if (this.parents.length === 0) {
+      return ConcreteEventSet.from(keys, []) as Materialised<Q, T>;
+    }
+
+    const parents = this.parents.slice();
+    const firstParent = parents.pop()!;
+
+    const promises = parents.map((p) => p.materialise({}));
+    const firstPromise =
+        firstParent.materialise(keys) as unknown as ConcreteEventSet<Q>;
+
+    const materialised = await Promise.all(promises);
+    const firstMaterialised = await firstPromise;
+
+    let ids = new Set<string>();
+    for (const e of firstMaterialised.events) {
+      ids.add(e.id);
+    }
+    for (const m of materialised) {
+      const newIds = new Set<string>();
+      for (const e of m.events) {
+        newIds.add(e.id);
+      }
+      ids = intersect(ids, newIds);
+    }
+
+    let events = firstMaterialised.events.filter((e) => ids.has(e.id));
+    events = applyLimitOffset(events, limit, offset);
+    return ConcreteEventSet.from(keys, events) as unknown as Materialised<Q, T>;
+  }
+}
+
+// A completely empty EventSet.
+export class EmptyEventSet<T extends KeySet> extends
+    OptimisingEventSet<T> implements EventSet<T> {
+  readonly isEmptyEventSet = true;
+  readonly keys: T;
+
+  constructor(keys: T) {
+    super();
+    this.keys = keys;
+  }
+
+  static get(): EmptyEventSet<EmptyKeySet> {
+    return new EmptyEventSet<EmptyKeySet>({});
+  }
+
+  count(): Promise<number> {
+    return Promise.resolve(0);
+  }
+
+  isEmpty(): Promise<boolean> {
+    return Promise.resolve(true);
+  }
+
+  async materialise<Q extends KeySet>(
+      keys: Q, _offset?: number, _limit?: number): Promise<Materialised<Q, T>> {
+    return Promise.resolve(
+        new ConcreteEventSet<Q>(keys, []) as unknown as Materialised<Q, T>);
+  }
+}
+
+
+export class ConcreteEventSet<P extends KeySet> extends
+    OptimisingEventSet<P> implements EventSet<P> {
+  readonly isConcreteEventSet = true;
+  readonly events: Event<P>[];
+  readonly keys: P;
+
+  static from<Q extends KeySet>(keys: Q, events: Event<Q>[]):
+      ConcreteEventSet<Q> {
+    return new ConcreteEventSet<Q>(keys, events);
+  }
+
+  constructor(keys: P, events: Event<P>[]) {
+    super();
+    // TODO(hjd): Add some paranoid mode where we crash here if
+    // `events` and `keys` missmatch?
+    this.events = events;
+    this.keys = keys;
+  }
+
+  count(): Promise<number> {
+    return Promise.resolve(this.events.length);
+  }
+
+  isEmpty(): Promise<boolean> {
+    return Promise.resolve(this.events.length === 0);
+  }
+
+  materialise<Q extends KeySet>(keys: Q, offset?: number, limit?: number):
+      Promise<Materialised<Q, P>> {
+    const actualOffset = offset === undefined ? 0 : offset;
+    const actualEnd =
+        limit === undefined ? this.events.length : actualOffset + limit;
+
+    const shouldFilter = !isEqualKeySet(keys, this.keys);
+    const shouldSlice = actualOffset !== 0 || actualEnd !== this.events.length;
+
+    if (!shouldFilter && !shouldSlice) {
+      return Promise.resolve(this as unknown as Materialised<Q, P>);
+    }
+
+    let events = this.events as Event<Q>[];
+
+    if (shouldFilter) {
+      events = events.map((e) => {
+        const result: UntypedEvent = {
+          id: e.id,
+        };
+        for (const [k, v] of Object.entries(keys)) {
+          // While the static typing prevents folks from doing hitting
+          // this in the common case people can still on purpose pass
+          // keysets and lie about the types.
+          result[k] = (e as UntypedEvent)[k] ?? getKeyDefault(k, v);
+        }
+        return result as Event<Q>;
+      });
+    }
+
+    if (shouldSlice) {
+      events = events.slice(actualOffset, actualEnd);
+    }
+
+    return Promise.resolve(
+        new ConcreteEventSet<Q>(keys, events) as unknown as Materialised<Q, P>);
+  }
+}
+
+// Optimse:
+// We have a couple major kinds of optimisation:
+// 1. Pushing down filters.
+// 2. Set optimisations (e.g union(empty, A) == A)
+// 3. Merging EventSets of the same kind
+export function optimise<T extends KeySet>(events: EventSet<T>): EventSet<T> {
+  // TODO(hjd): Re-add the optimisations from the prototype.
+  return events;
+}
+
+// EXPR ===============================================================
+
+abstract class BinOp implements Expr {
+  readonly left: Expr;
+  readonly right: Expr;
+
+  constructor(left: Expr, right: Expr) {
+    this.left = left;
+    this.right = right;
+  }
+
+  buildQueryFragment(binding: Map<string, string>): string {
+    const a = this.left.buildQueryFragment(binding);
+    const b = this.right.buildQueryFragment(binding);
+    const op = this.sqlOp();
+    return `(${a} ${op} ${b})`;
+  }
+
+  execute(event: UntypedEvent): Primitive {
+    const a = this.left.execute(event);
+    const b = this.right.execute(event);
+    return this.evaluate(a, b);
+  }
+
+  freeVariables(): KeySet {
+    const a = this.left.freeVariables();
+    const b = this.right.freeVariables();
+    return mergeKeys(a, b);
+  }
+
+  abstract sqlOp(): string;
+  abstract evaluate(lhs: Primitive, rhs: Primitive): Primitive;
+}
+
+class Le extends BinOp implements Expr {
+  sqlOp(): string {
+    return '<=';
+  }
+
+  evaluate(lhs: Primitive, rhs: Primitive): Primitive {
+    return lhs! <= rhs!;
+  }
+}
+
+class Lt extends BinOp implements Expr {
+  sqlOp(): string {
+    return '<';
+  }
+
+  evaluate(lhs: Primitive, rhs: Primitive): Primitive {
+    return lhs! < rhs!;
+  }
+}
+
+class Ge extends BinOp implements Expr {
+  sqlOp(): string {
+    return '>=';
+  }
+
+  evaluate(lhs: Primitive, rhs: Primitive): Primitive {
+    return lhs! >= rhs!;
+  }
+}
+
+class Gt extends BinOp implements Expr {
+  sqlOp(): string {
+    return '>';
+  }
+
+  evaluate(lhs: Primitive, rhs: Primitive): Primitive {
+    return lhs! > rhs!;
+  }
+}
+
+class Eq extends BinOp implements Expr {
+  sqlOp(): string {
+    return '=';
+  }
+
+  evaluate(lhs: Primitive, rhs: Primitive): Primitive {
+    return lhs === rhs;
+  }
+}
+
+class And extends BinOp implements Expr {
+  sqlOp(): string {
+    return 'AND';
+  }
+
+  evaluate(lhs: Primitive, rhs: Primitive): Primitive {
+    return lhs && rhs;
+  }
+}
+
+class Or extends BinOp implements Expr {
+  sqlOp(): string {
+    return 'OR';
+  }
+
+  evaluate(lhs: Primitive, rhs: Primitive): Primitive {
+    return lhs || rhs;
+  }
+}
+
+class Ne extends BinOp implements Expr {
+  sqlOp(): string {
+    return '!=';
+  }
+
+  evaluate(lhs: Primitive, rhs: Primitive): Primitive {
+    return lhs !== rhs;
+  }
+}
+
+class Var implements Expr {
+  readonly name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  buildQueryFragment(binding: Map<string, string>): string {
+    // TODO(hjd): wrap in tray catch?
+    return binding.get(this.name)!;
+  }
+
+  execute(event: UntypedEvent): Primitive {
+    return event[this.name]!;
+  }
+
+  freeVariables(): KeySet {
+    return {
+      [this.name]: Null,
+    };
+  }
+}
+
+class Constant implements Expr {
+  readonly value: Primitive;
+
+  constructor(value: Primitive) {
+    this.value = value;
+  }
+
+  buildQueryFragment(_: Map<string, string>): string {
+    const value = this.value;
+    if (value === null) {
+      return 'NULL';
+    } else if (typeof value === 'string') {
+      return `'${value}'`;
+    } else if (typeof value === 'boolean') {
+      return value ? 'TRUE' : 'FALSE';
+    } else {
+      return `${value}`;
+    }
+  }
+
+  execute(_: UntypedEvent): Primitive {
+    return this.value;
+  }
+
+  freeVariables(): EmptyKeySet {
+    return {};
+  }
+}
+
+export function eq(left: Expr, right: Expr): Eq {
+  return new Eq(left, right);
+}
+export function ne(left: Expr, right: Expr): Ne {
+  return new Ne(left, right);
+}
+
+export function gt(left: Expr, right: Expr): Gt {
+  return new Gt(left, right);
+}
+
+export function ge(left: Expr, right: Expr): Ge {
+  return new Ge(left, right);
+}
+
+export function lt(left: Expr, right: Expr): Lt {
+  return new Lt(left, right);
+}
+
+export function le(left: Expr, right: Expr): Le {
+  return new Le(left, right);
+}
+
+export function and(left: Expr, right: Expr): And {
+  return new And(left, right);
+}
+
+export function or(left: Expr, right: Expr): Or {
+  return new Or(left, right);
+}
+
+export function c(value: Primitive): Constant {
+  return new Constant(value);
+}
+
+export function v(name: string): Var {
+  return new Var(name);
+}
+
+// Type guards:
+export function isEmptyEventSet<T extends KeySet>(
+    s: EventSet<T>|EmptyEventSet<T>): s is EmptyEventSet<T> {
+  return !!((s as EmptyEventSet<T>).isEmptyEventSet);
+}
+
+export function isConcreteEventSet<T extends KeySet>(
+    s: EventSet<T>|ConcreteEventSet<T>): s is ConcreteEventSet<T> {
+  return !!((s as ConcreteEventSet<T>).isConcreteEventSet);
+}
+
+export function isUnionEventSet<T extends KeySet>(
+    s: EventSet<T>|UnionEventSet<T>): s is UnionEventSet<T> {
+  return (s as UnionEventSet<T>).isUnion &&
+      Array.isArray((s as UnionEventSet<T>).parents);
+}
+
+export function isIntersectionEventSet<T extends KeySet>(
+    s: EventSet<T>|IntersectionEventSet<T>): s is IntersectionEventSet<T> {
+  return (s as IntersectionEventSet<T>).isIntersection &&
+      Array.isArray((s as IntersectionEventSet<T>).parents);
+}
+
+export function isFilterEventSet<T extends KeySet>(
+    s: EventSet<T>|FilterEventSet<T>): s is FilterEventSet<T> {
+  return (s as FilterEventSet<T>).isFilter &&
+      Array.isArray((s as FilterEventSet<T>).filters);
+}
+
+export function isSortEventSet(s: EventSet|FilterEventSet): s is SortEventSet {
+  return (s as SortEventSet).isSort && Array.isArray((s as SortEventSet).sorts);
+}
+
+// STUPID_TYPE_MAGIC ==================================================
+type ErrorBrand<T extends string> = {
+  [k in T]: void
+};
+
+// A particular key/value pair on an Event matches the relevant entry
+// on the KeySet if the KeyType and the value type 'match':
+// Id => string
+// Str => string
+// Bool => boolean
+// Null => null
+// Num => number
+type KeyToType = {
+  'num': number,
+  'str': string,
+  'bool': boolean,
+  'null': null,
+  'bigint': bigint,
+  'id': string,
+};
+
+type ConformingValue<T> = T extends keyof KeyToType ? KeyToType[T] : void;
+
+type Materialised<Concrete extends KeySet, Parent extends KeySet> =
+    Parent extends Concrete ? (ConcreteEventSet<Concrete>) :
+                              (ErrorBrand<`Very bad!`>);
+
+type MergedKeys<Left extends KeySet, Right extends KeySet> = Left&Right;
+
+type Merged<Left extends KeySet, Right extends KeySet> =
+    EventSet<MergedKeys<Left, Right>>;
+
+// HELPERS ============================================================
+function applyLimitOffset<T>(arr: T[], limit?: number, offset?: number): T[] {
+  const actualOffset = offset === undefined ? 0 : offset;
+  const actualEnd = limit === undefined ? arr.length : actualOffset + limit;
+  const shouldSlice = actualOffset !== 0 || actualEnd !== arr.length;
+  return shouldSlice ? arr.slice(actualOffset, actualEnd) : arr;
+}
+
+function mergeKeys<P extends KeySet, Q extends KeySet>(
+    left: P, right: Q): MergedKeys<P, Q> {
+  return Object.assign({}, left, right);
+}
+
+function getKeyDefault(keyName: string, keyType: KeyType): Primitive {
+  switch (keyType) {
+    case Id:
+      throw new Error(
+          `Can't create default for key '${keyName}' with type '${keyType}'`);
+    case Num:
+      return 0;
+    case Null:
+      return null;
+    case Str:
+      return '';
+    case Bool:
+      return false;
+    case BigInt:
+      return 0n;
+    default:
+      const _exhaustiveCheck: never = keyType;
+      return _exhaustiveCheck;
+  }
+}
+
+function isEqualKeySet(a: UntypedKeySet, b: UntypedKeySet): boolean {
+  for (const k in a) {
+    if (a[k] !== b[k]) {
+      return false;
+    }
+  }
+  for (const k in b) {
+    if (b[k] !== a[k]) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function freeVariablesFromFilters(
+    filters: Filter[], initialKeySet?: KeySet): KeySet {
+  let result = {};
+
+  if (initialKeySet !== undefined) {
+    result = mergeKeys(result, initialKeySet);
+  }
+
+  for (const filter of filters) {
+    result = mergeKeys(result, filter.freeVariables());
+  }
+
+  return result;
+}
