@@ -1499,6 +1499,7 @@ TEST(CpuReaderTest, MAYBE_SysExitEvent) {
   EXPECT_EQ(event.ret(), kFd);
   EXPECT_THAT(metadata.fds, Contains(std::make_pair(kPid, kFd)));
 }
+#endif  // OS_LINUX || OS_ANDROID
 
 TEST(CpuReaderTest, TaskRenameEvent) {
   BundleProvider bundle_provider(base::kPageSize);
