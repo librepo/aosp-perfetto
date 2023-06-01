@@ -285,6 +285,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "630ef254_6e1b9afa",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-01T16:01:49Z",
+      "side": 1,
+      "message": "```\nuint32_t i \u003d 0;\nauto current_it \u003d std::remove_if(current_.begin(), current_.end(), [\u0026i, \u0026filter_nulls]() {\n  return !filter_nulls.IsSet(i++);\n});\ncurrent_.erase(current_it, current_.end());\ni \u003d 0;\nauto global_it \u003d std::remove_if(global_.begin(), global_.end(), [\u0026i, \u0026filter_nulls]() {\n  return !filter_nulls.IsSet(i++);\n});\nglobal_.erase(global_it, global_.end());\n```",
+      "parentUuid": "db639320_0928d1af",
+      "range": {
+        "startLine": 68,
+        "startChar": 53,
+        "endLine": 75,
+        "endChar": 23
+      },
+      "revId": "2719adc27dfa5c61cdeb849a11bdbda83b4fd613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "158b016d_ed4fa514",
         "filename": "src/trace_processor/db/query_executor.cc",
         "patchSetId": 3
