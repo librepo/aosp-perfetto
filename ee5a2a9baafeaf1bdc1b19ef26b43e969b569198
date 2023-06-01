@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e9e5e1f_6393a6e4",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4752,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-01T09:31:36Z",
+      "side": 1,
+      "message": "@lalitm@google.com this is probably not what we want? I only need these protos for my winscope definitions:\nprotos/perfetto/trace/android/winscope.proto\",\n\"protos/perfetto/trace/android/surfaceflinger_common.proto\",\n\"protos/perfetto/trace/android/surfaceflinger_layers.proto\",\n\"protos/perfetto/trace/android/surfaceflinger_transactions.proto\",\n\nam I doing something wrong in the BUILD.gn?",
+      "revId": "ee5a2a9baafeaf1bdc1b19ef26b43e969b569198",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
