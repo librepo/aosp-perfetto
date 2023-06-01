@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "66b0dbee_abb9d104",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-01T12:59:16Z",
+      "side": 1,
+      "message": "\u003e @ looks a reasonable choice as it\u0027s what we see in abstract sockets from `cat /proc/net/unix`.\n\nbut @ is already used for abstract sockets, we cannot use it  for vsock as it will be ambiguous right? We need some other character. I\u0027d probably use + as it won\u0027t mess up with bash (And require quotes)\n\n\u003e \n\u003e It\u0027s hard to choose a good separator. Env variables can have : as the separator, but it\u0027s a bad choice because tcp socket address uses it. Is comma being used for unix socket names? If not we may use it and implement escaping like \\, if it necessary.\n\nI think \u0027,\u0027 is a pragmatic choice. If anybody tries to create a file with \u0027,\u0027 they should learn how to figure out escaping.\nIt also makes using this variable from bash (and other shells) easier as you can do ENV\u003dfoo,bar without quotes (otherwise if you use space you have to remember to do ENV\u003d\"foo bar\"",
+      "parentUuid": "204ffc47_95ca2b5d",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "16c453492f7534f40acb21ba464682398339f22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "88726a03_0555a580",
