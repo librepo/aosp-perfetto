@@ -212,6 +212,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b72710a1_21d1e53f",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-01T21:19:50Z",
+      "side": 1,
+      "message": "SGTM. Just wondering if it warrants a TODO.",
+      "parentUuid": "d43de9f7_6387c821",
+      "range": {
+        "startLine": 496,
+        "startChar": 12,
+        "endLine": 496,
+        "endChar": 22
+      },
+      "revId": "d6d0cb173a7ca9188c418111471b0c2c7a25fc8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2ace008_50e1d9ca",
         "filename": "ui/src/frontend/base_slice_track.ts",
         "patchSetId": 2
