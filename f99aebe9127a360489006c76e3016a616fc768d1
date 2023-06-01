@@ -64,6 +64,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "745f629b_567fb5b8",
+        "filename": "ui/src/frontend/sql/slice.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-01T14:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cddcdea_27424577",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "f99aebe9127a360489006c76e3016a616fc768d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb85b668_9c29b815",
@@ -81,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a3a54ae_59380611",
+        "filename": "ui/src/frontend/sql/slice.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-01T14:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb85b668_9c29b815",
+      "revId": "f99aebe9127a360489006c76e3016a616fc768d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "819a6ba8_0e40287c",
@@ -94,6 +136,30 @@
       "writtenOn": "2023-05-05T16:10:33Z",
       "side": 1,
       "message": "Same here - please use conversion functions rather than inline type assertions",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 31
+      },
+      "revId": "f99aebe9127a360489006c76e3016a616fc768d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c55dda0_068a2d45",
+        "filename": "ui/src/frontend/sql/slice.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-01T14:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "819a6ba8_0e40287c",
       "range": {
         "startLine": 115,
         "startChar": 1,
@@ -140,6 +206,24 @@
       "writtenOn": "2023-05-05T16:10:33Z",
       "side": 1,
       "message": "You\u0027ll need to convert this to `import m from \u0027mithril\u0027;` since aosp/2524677",
+      "revId": "f99aebe9127a360489006c76e3016a616fc768d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38a331c_68b9f619",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-01T14:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daa02f8b_a041a41e",
       "revId": "f99aebe9127a360489006c76e3016a616fc768d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -213,6 +297,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92319ab9_7159fae3",
+        "filename": "ui/src/tracks/debug/details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-01T14:30:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "59d06072_51e24bc3",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 10
+      },
+      "revId": "f99aebe9127a360489006c76e3016a616fc768d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44d4b50e_e4699f03",
@@ -226,6 +334,30 @@
       "writtenOn": "2023-05-05T16:10:33Z",
       "side": 1,
       "message": "`left` here confused me for a bit - how about `children`?",
+      "range": {
+        "startLine": 222,
+        "startChar": 10,
+        "endLine": 222,
+        "endChar": 14
+      },
+      "revId": "f99aebe9127a360489006c76e3016a616fc768d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75953bd7_d4bff8ec",
+        "filename": "ui/src/tracks/debug/details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-01T14:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44d4b50e_e4699f03",
       "range": {
         "startLine": 222,
         "startChar": 10,
