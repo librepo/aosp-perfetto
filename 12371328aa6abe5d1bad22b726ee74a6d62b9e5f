@@ -16,6 +16,46 @@
       "message": "PTAL, thanks.",
       "revId": "12371328aa6abe5d1bad22b726ee74a6d62b9e5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ebb6ff_964ec112",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-01T13:12:58Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "12371328aa6abe5d1bad22b726ee74a6d62b9e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "980f29d8_b0277189",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-01T13:12:58Z",
+      "side": 1,
+      "message": "I think this is the same as `ns \u003d ns % val;` (or `ns %\u003d val;`) in integer math which might be a little more clear but up to you.",
+      "range": {
+        "startLine": 60,
+        "startChar": 9,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "12371328aa6abe5d1bad22b726ee74a6d62b9e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
