@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daaecfe4_9fc01997",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-01T08:54:29Z",
+      "side": 1,
+      "message": "Somehow I managed to mess up the array length check in a previous bugfix - might need to cherry pick this one onto canary.",
+      "revId": "7bf2fe7b3a2077f9ad78671d51f932b27b19a971",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
