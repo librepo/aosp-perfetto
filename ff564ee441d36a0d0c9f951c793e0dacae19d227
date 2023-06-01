@@ -33,6 +33,75 @@
       "message": "The API of this is not actually right. Will resend when I\u0027ve figured it out.",
       "revId": "ff564ee441d36a0d0c9f951c793e0dacae19d227",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7462087e_fb7b4e8c",
+        "filename": "include/perfetto/ext/base/source_location.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-01T10:12:06Z",
+      "side": 1,
+      "message": "purpose",
+      "range": {
+        "startLine": 76,
+        "startChar": 25,
+        "endLine": 76,
+        "endChar": 33
+      },
+      "revId": "ff564ee441d36a0d0c9f951c793e0dacae19d227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7c4f43e_4f4a62a5",
+        "filename": "src/base/source_location_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-01T10:12:06Z",
+      "side": 1,
+      "message": "I would make this a non empty string, to test that the everything propagates it correctly instead of initializing an empty one.",
+      "range": {
+        "startLine": 25,
+        "startChar": 36,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "ff564ee441d36a0d0c9f951c793e0dacae19d227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ea5ea1_accf7f0b",
+        "filename": "src/base/source_location_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-01T10:12:06Z",
+      "side": 1,
+      "message": "Nit: all of these should be EXPECT",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 8
+      },
+      "revId": "ff564ee441d36a0d0c9f951c793e0dacae19d227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
