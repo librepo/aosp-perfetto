@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a58e4c5_3d7c38d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-01T11:09:24Z",
+      "side": 1,
+      "message": "This prevents paths with a space from being used (they might be used in testing).\n\nDifferent idea: how about we use a new variable with a new URL scheme?\n\nPERFETTO_PRODUCER_SOCKETS\u003d\u0027unix:///run/perfetto%20sockets/perfetto-producer.sock unix-abstract://perfetto vsock://id\u0027\n\nThe old variable can preserve the previous behavior.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "16c453492f7534f40acb21ba464682398339f22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "88726a03_0555a580",
@@ -31,6 +54,23 @@
       "writtenOn": "2023-05-31T19:23:49Z",
       "side": 1,
       "message": "Thanks a lot.\nfew minor comments but overall the approach in service_ipc_host_impl.cc lgtm\n\n+Daniele FYI",
+      "revId": "16c453492f7534f40acb21ba464682398339f22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4190019b_2e5c425c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-01T11:09:24Z",
+      "side": 1,
+      "message": "How about an integration test to check that we can two producers over two different host sockets?\n\nSomething like `src/tracing/test/tracing_integration_test.cc`, but with real sockets?",
       "revId": "16c453492f7534f40acb21ba464682398339f22f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
