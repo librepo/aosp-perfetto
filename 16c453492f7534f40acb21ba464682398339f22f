@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "543cdb99_3a6208ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-01T11:51:30Z",
+      "side": 1,
+      "message": "\u003e This prevents paths with a space from being used (they might be used in testing).\n\nOh fair, maybe let-s use a comma\n\n\u003e Different idea: how about we use a new variable with a new URL scheme?\n\nSo it\u0027s interesting, I was thinking the same.\nBut then the awkward part is that for backward compat we\u0027ll have to support both the old scheme (without unix://) and the new one.\nThe issue is that then somebody will see some newer documentation that says unix:// and try to use it on older version of perfetto, and that won\u0027t work, and they\u0027ll be puzzled.\n\nIn other words, I think it\u0027s a great idea, just too late. now it risks to just create too much ambiguity and chaos. I think it\u0027s more pragmatic to stick with what we have and use a character prefix :(",
+      "parentUuid": "8a58e4c5_3d7c38d1",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "16c453492f7534f40acb21ba464682398339f22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "88726a03_0555a580",
