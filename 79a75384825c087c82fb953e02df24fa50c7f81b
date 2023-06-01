@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7ca24193_f61f1dfe",
+        "filename": "src/trace_processor/db/overlays/null_overlay.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-01T18:06:13Z",
+      "side": 1,
+      "message": "BitVector::Or has a dcheck for equality of |this.size_| and |sec.size()|. It is broken as update set bits sometimes returns BitVector()",
+      "parentUuid": "c6e8bedf_d87f8a60",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "79a75384825c087c82fb953e02df24fa50c7f81b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "493d0b52_4d827a18",
         "filename": "src/trace_processor/db/query_executor.cc",
         "patchSetId": 5
@@ -60,6 +84,30 @@
       "writtenOn": "2023-06-01T16:01:49Z",
       "side": 1,
       "message": "KeepAtSet is cleaner.",
+      "range": {
+        "startLine": 71,
+        "startChar": 11,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "79a75384825c087c82fb953e02df24fa50c7f81b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b090a15_caa95476",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-01T18:06:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "119d80c7_df2156d8",
       "range": {
         "startLine": 71,
         "startChar": 11,
