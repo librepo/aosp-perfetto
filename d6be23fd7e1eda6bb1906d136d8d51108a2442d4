@@ -81,6 +81,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5432a3cc_980ef4b7",
+        "filename": "ui/src/frontend/semantic_icons.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-01T06:01:12Z",
+      "side": 1,
+      "message": "Undefined can be used directly in most widgets.",
+      "parentUuid": "20a8e802_c2e7083e",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 72
+      },
+      "revId": "d6be23fd7e1eda6bb1906d136d8d51108a2442d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b26f2fe8_4fe5319d",
@@ -94,6 +118,30 @@
       "writtenOn": "2023-05-31T19:20:06Z",
       "side": 1,
       "message": "Let\u0027s also add \"new track\"?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 50
+      },
+      "revId": "d6be23fd7e1eda6bb1906d136d8d51108a2442d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd6564e_bb45220f",
+        "filename": "ui/src/frontend/semantic_icons.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-01T06:01:12Z",
+      "side": 1,
+      "message": "Sure, but I\u0027m not particularly sold on `query_stats` for this though, I feel like \"new track\" should have a plus sign in it. WDYT about `magnify_fullscreen`?",
+      "parentUuid": "b26f2fe8_4fe5319d",
       "range": {
         "startLine": 19,
         "startChar": 0,

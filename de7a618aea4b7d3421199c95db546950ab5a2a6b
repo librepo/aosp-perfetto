@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8cc2151_72416e86",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-01T06:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b65c625_4285e3d9",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 2
+      },
+      "revId": "de7a618aea4b7d3421199c95db546950ab5a2a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db92ce85_56132f85",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f346cb76_6624b20d",
+        "filename": "ui/src/assets/widgets/details_shell.scss",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-01T06:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db92ce85_56132f85",
+      "range": {
+        "startLine": 34,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 25
+      },
+      "revId": "de7a618aea4b7d3421199c95db546950ab5a2a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76570d5a_ea905743",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-31T19:20:06Z",
       "side": 1,
       "message": "Let\u0027s clean this up?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "de7a618aea4b7d3421199c95db546950ab5a2a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e4d4f8_b115c4d8",
+        "filename": "ui/src/assets/widgets/grid_layout.scss",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-01T06:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76570d5a_ea905743",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -106,6 +178,30 @@
       "writtenOn": "2023-05-31T19:20:06Z",
       "side": 1,
       "message": "nit: full stop at the end of a sentence (here and below).",
+      "range": {
+        "startLine": 205,
+        "startChar": 78,
+        "endLine": 205,
+        "endChar": 79
+      },
+      "revId": "de7a618aea4b7d3421199c95db546950ab5a2a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b490c30_ee0ab6aa",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-01T06:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2695c0b_fa9fedf1",
       "range": {
         "startLine": 205,
         "startChar": 78,
