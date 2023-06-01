@@ -645,6 +645,17 @@ TEST(BitVectorUnittest, Not) {
   EXPECT_EQ(not_bv.CountSetBits(), 9u);
 }
 
+TEST(BitVectorUnittest, Or) {
+  BitVector bv_one{1, 1, 0, 0};
+  BitVector bv_second{1, 0, 1, 0};
+  BitVector bv_or = bv_one.Or(bv_second);
+
+  ASSERT_EQ(bv_or.CountSetBits(), 3u);
+  ASSERT_TRUE(bv_or.Set(0));
+  ASSERT_TRUE(bv_or.Set(1));
+  ASSERT_TRUE(bv_or.Set(2));
+}
+
 TEST(BitVectorUnittest, QueryStressTest) {
   BitVector bv;
   std::vector<bool> bool_vec;

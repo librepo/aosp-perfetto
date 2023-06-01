@@ -189,6 +189,15 @@ BitVector BitVector::Not() const {
   return std::move(builder).Build();
 }
 
+BitVector BitVector::Or(BitVector& sec) const {
+  PERFETTO_CHECK(size_ == sec.size());
+  BitVector res = Copy();
+  for (uint32_t i = 0; i < words_.size(); ++i) {
+    BitWord(&res.words_[i]).Or(sec.words_[i]);
+  }
+  return res;
+}
+
 void BitVector::UpdateSetBits(const BitVector& update) {
   if (update.CountSetBits() == 0 || CountSetBits() == 0) {
     *this = BitVector();
