@@ -198,7 +198,7 @@ void BitVector::Or(BitVector& sec) {
 
 void BitVector::UpdateSetBits(const BitVector& update) {
   if (update.CountSetBits() == 0 || CountSetBits() == 0) {
-    *this = BitVector();
+    *this = BitVector(size_, false);
     return;
   }
   PERFETTO_DCHECK(update.size() <= CountSetBits());
