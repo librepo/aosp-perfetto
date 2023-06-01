@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "204ffc47_95ca2b5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-06-01T12:53:40Z",
+      "side": 1,
+      "message": "@ looks a reasonable choice as it\u0027s what we see in abstract sockets from `cat /proc/net/unix`.\n\nIt\u0027s hard to choose a good separator. Env variables can have : as the separator, but it\u0027s a bad choice because tcp socket address uses it. Is comma being used for unix socket names? If not we may use it and implement escaping like \\, if it necessary.",
+      "parentUuid": "543cdb99_3a6208ab",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "16c453492f7534f40acb21ba464682398339f22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "88726a03_0555a580",
@@ -101,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c7177bf_b1db076a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-06-01T12:53:40Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. I\u0027ll do it in the next patchset.",
+      "parentUuid": "4190019b_2e5c425c",
+      "revId": "16c453492f7534f40acb21ba464682398339f22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f27f4e4_3ccc2a54",
         "filename": "src/traced/service/service.cc",
         "patchSetId": 2
@@ -112,6 +154,30 @@
       "writtenOn": "2023-05-31T19:23:49Z",
       "side": 1,
       "message": "wait I think this won\u0027t work for:\n\n1) The case of abstract sockets (which we support and use in tracebox) where they start with @\n\n2) The case of linked unix sockets where the file doesn\u0027t not exist yet\n\n\nlet\u0027s remove this from this cl (As it\u0027s technically not required in this one)  and move this discussion to the next CL.\n\nI think the proper way to fix this is to disambiguate with an prefixes like\n\n`!vsock_name` or similar (pick whatever character you feel best represents vms).\n\nWe do the same for abstract unix sockets where we use `@\u0027 as magic prefix",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "16c453492f7534f40acb21ba464682398339f22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0da99d8_d1ada5fe",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-06-01T12:53:40Z",
+      "side": 1,
+      "message": "This function is used to check if we should call SetSocketPermissions() (maybe better to rename because of abstract socket) and it should work if the socket is bound to a filesystem path name. But yes we can move this into next CL and don\u0027t have it block this CL.",
+      "parentUuid": "7f27f4e4_3ccc2a54",
       "range": {
         "startLine": 87,
         "startChar": 0,
