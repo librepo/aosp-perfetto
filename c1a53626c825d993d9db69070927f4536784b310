@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec733aeb_54d643c1",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-02T16:30:40Z",
+      "side": 1,
+      "message": "Do we need to move it to the second pass stack? Why not just output the value directly?",
+      "range": {
+        "startLine": 243,
+        "startChar": 49,
+        "endLine": 245,
+        "endChar": 41
+      },
+      "revId": "c1a53626c825d993d9db69070927f4536784b310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d23a3cb9_b3e9ec98",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-02T16:30:40Z",
+      "side": 1,
+      "message": "nit: I\u0027d invert the if condition to reduce indentation.",
+      "range": {
+        "startLine": 289,
+        "startChar": 5,
+        "endLine": 302,
+        "endChar": 52
+      },
+      "revId": "c1a53626c825d993d9db69070927f4536784b310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
