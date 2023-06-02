@@ -235,6 +235,7 @@ void TypedIndexSearch(T typed_val,
 BitVector NumericStorage::LinearSearch(FilterOp op,
                                        SqlValue sql_val,
                                        RowMap::Range range) const {
+  PERFETTO_ELOG("range.start %u", range.start);
   std::optional<NumericValue> val = GetNumericTypeVariant(type_, sql_val);
   if (op == FilterOp::kIsNotNull)
     return BitVector(size(), true);

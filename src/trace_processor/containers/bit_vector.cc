@@ -189,10 +189,22 @@ BitVector BitVector::Not() const {
   return std::move(builder).Build();
 }
 
-void BitVector::Or(BitVector& sec) {
+void BitVector::Or(const BitVector& sec) {
   PERFETTO_CHECK(size_ == sec.size());
   for (uint32_t i = 0; i < words_.size(); ++i) {
     BitWord(&words_[i]).Or(sec.words_[i]);
+  }
+
+  for (uint32_t i = 1; i < counts_.size(); ++i) {
+    counts_[i] = counts_[i - 1] +
+                 ConstBlock(&words_[Block::kWords * (i - 1)]).CountSetBits();
+  }
+}
+
+void BitVector::And(const BitVector& sec) {
+  Resize(std::min(size_, sec.size_));
+  for (uint32_t i = 0; i < words_.size(); ++i) {
+    BitWord(&words_[i]).And(sec.words_[i]);
   }
 
   for (uint32_t i = 1; i < counts_.size(); ++i) {
@@ -295,46 +307,41 @@ void BitVector::UpdateSetBits(const BitVector& update) {
   PERFETTO_DCHECK(update.CountSetBits() == CountSetBits());
 }
 
-BitVector BitVector::IntersectRange(uint32_t range_start,
-                                    uint32_t range_end) const {
-  uint32_t total_set_bits = CountSetBits();
-  if (total_set_bits == 0 || range_start >= range_end)
-    return BitVector();
-
+BitVector BitVector::IntersectRange(uint32_t, uint32_t) const {
   // We should skip all bits until the index of first set bit bigger than
   // |range_start|.
-  uint32_t start_idx = std::max(range_start, IndexOfNthSet(0));
-  uint32_t end_idx = std::min(range_end, size());
+  return Copy();
+  // uint32_t end_idx = std::min(range_end, size());
 
-  if (start_idx >= end_idx)
-    return BitVector();
+  // if (range_start >= end_idx)
+  //   return BitVector();
 
-  Builder builder(end_idx);
+  // Builder builder(end_idx);
 
-  // All bits before start should be empty.
-  builder.Skip(start_idx);
+  // // All bits before start should be empty.
+  // builder.Skip(range_start);
 
-  uint32_t front_bits = builder.BitsUntilWordBoundaryOrFull();
-  uint32_t cur_index = start_idx;
-  for (uint32_t i = 0; i < front_bits; ++i, ++cur_index) {
-    builder.Append(IsSet(cur_index));
-  }
+  // uint32_t front_bits = builder.BitsUntilWordBoundaryOrFull();
+  // uint32_t cur_index = range_start;
+  // for (uint32_t i = 0; i < front_bits; ++i, ++cur_index) {
+  //   builder.Append(IsSet(cur_index));
+  // }
 
-  PERFETTO_DCHECK(cur_index == end_idx || cur_index % BitWord::kBits == 0);
-  uint32_t cur_words = cur_index / BitWord::kBits;
-  uint32_t full_words = builder.BitsInCompleteWordsUntilFull() / BitWord::kBits;
-  uint32_t total_full_words = cur_words + full_words;
-  for (; cur_words < total_full_words; ++cur_words) {
-    builder.AppendWord(words_[cur_words]);
-  }
+  // PERFETTO_DCHECK(cur_index == end_idx || cur_index % BitWord::kBits == 0);
+  // uint32_t cur_words = cur_index / BitWord::kBits;
+  // uint32_t full_words = builder.BitsInCompleteWordsUntilFull() /
+  // BitWord::kBits; uint32_t total_full_words = cur_words + full_words; for (;
+  // cur_words < total_full_words; ++cur_words) {
+  //   builder.AppendWord(words_[cur_words]);
+  // }
 
-  uint32_t last_bits = builder.BitsUntilFull();
-  cur_index += full_words * BitWord::kBits;
-  for (uint32_t i = 0; i < last_bits; ++i, ++cur_index) {
-    builder.Append(IsSet(cur_index));
-  }
+  // uint32_t last_bits = builder.BitsUntilFull();
+  // cur_index += full_words * BitWord::kBits;
+  // for (uint32_t i = 0; i < last_bits; ++i, ++cur_index) {
+  //   builder.Append(IsSet(cur_index));
+  // }
 
-  return std::move(builder).Build();
+  // return std::move(builder).Build();
 }
 
 }  // namespace trace_processor
