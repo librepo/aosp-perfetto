@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3200ab7_f6a49b9e",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-02T14:20:18Z",
+      "side": 1,
+      "message": "Thanks for confirming, will leave this portion as is.",
+      "parentUuid": "f574ce34_3164c280",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "a8fa362c48a4bcc538eb00fc67fe1c99108db209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2988579_9c44f805",
@@ -78,6 +102,30 @@
       "writtenOn": "2023-06-02T13:35:15Z",
       "side": 1,
       "message": "nit: `chrome_event_latency_scroll_janks` name is quite likely to clash with something that we will at some point at to stdlib, so we would want to make the tables created by the UI have \"opaque\" names.\n\nI see two ways here: a) generate an UUID at runtime and use it, b) generate an UUID as a one-off and bake it into the UI and c) prefix this table with a unique prefix (either something like `_perfetto_ui_impl_` or just a random UUID as well.",
+      "range": {
+        "startLine": 67,
+        "startChar": 28,
+        "endLine": 67,
+        "endChar": 61
+      },
+      "revId": "a8fa362c48a4bcc538eb00fc67fe1c99108db209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bbd4f73_a4f4d3f9",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-02T14:20:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2988579_9c44f805",
       "range": {
         "startLine": 67,
         "startChar": 28,
