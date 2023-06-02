@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0146c96_a3fb0a36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-02T13:12:03Z",
+      "side": 1,
+      "message": "Updated to create tables prior to initSqlTable",
+      "revId": "a8fa362c48a4bcc538eb00fc67fe1c99108db209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
