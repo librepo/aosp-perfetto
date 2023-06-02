@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e54575a_007a6dc5",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T14:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48e1cd07_3c979cc1",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 24
+      },
+      "revId": "a6111636e0f817bc5a11ddf6c1be5b93f3af2082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e71c459_8649d267",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-31T15:35:15Z",
       "side": 1,
       "message": "Is there a reason for this restriction? Can we not just store a SqlValue instead and return that?",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 5
+      },
+      "revId": "a6111636e0f817bc5a11ddf6c1be5b93f3af2082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c34a47_223a7874",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T14:20:08Z",
+      "side": 1,
+      "message": "The problem is, of course, memory management — SqlValue for string / bytes doesn\u0027t own the underlying value, so it can\u0027t be stored. \n\nThis is something that I would want to support, but I would prefer to do it in a separate patch.",
+      "parentUuid": "7e71c459_8649d267",
       "range": {
         "startLine": 76,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9221de27_717ea336",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T14:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1cac211_3c9679c6",
+      "range": {
+        "startLine": 114,
+        "startChar": 7,
+        "endLine": 114,
+        "endChar": 33
+      },
+      "revId": "a6111636e0f817bc5a11ddf6c1be5b93f3af2082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d81d8eda_b57f7173",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-05-31T15:35:15Z",
       "side": 1,
       "message": "I would store the memoized state inside the Function context instead of the memoizer instead TBH. It makes more sense there.",
+      "range": {
+        "startLine": 332,
+        "startChar": 7,
+        "endLine": 332,
+        "endChar": 50
+      },
+      "revId": "a6111636e0f817bc5a11ddf6c1be5b93f3af2082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c7d1cb6_b04f3125",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T14:20:08Z",
+      "side": 1,
+      "message": "You mean, whether we should bypass post conditions due to memoization? Yep.\n\nHowever, I\u0027m simplifying how VerifyPostConditions in the subsequent patch, so I\u0027ll avoid making changes in this one to avoid churn, if you don\u0027t mind.",
+      "parentUuid": "d81d8eda_b57f7173",
       "range": {
         "startLine": 332,
         "startChar": 7,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db34af4_d607ce67",
+        "filename": "src/trace_processor/prelude/functions/create_function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T14:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbd2099d_280fdbf0",
+      "range": {
+        "startLine": 48,
+        "startChar": 10,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "a6111636e0f817bc5a11ddf6c1be5b93f3af2082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bd4fab6_885bad40",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d449f2_5fb66887",
+        "filename": "src/trace_processor/prelude/functions/create_function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T14:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bd4fab6_885bad40",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 12
+      },
+      "revId": "a6111636e0f817bc5a11ddf6c1be5b93f3af2082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2725809b_d20d69b6",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-05-31T15:35:15Z",
       "side": 1,
       "message": "Can you use the ExtractFromSqlValue functions below after converting to an SqlValue?",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 0
+      },
+      "revId": "a6111636e0f817bc5a11ddf6c1be5b93f3af2082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43bff184_58809651",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T14:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2725809b_d20d69b6",
       "range": {
         "startLine": 187,
         "startChar": 0,
