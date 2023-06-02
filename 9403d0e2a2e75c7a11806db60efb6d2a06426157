@@ -16,6 +16,23 @@
       "message": "Friendly ping 😊",
       "revId": "9403d0e2a2e75c7a11806db60efb6d2a06426157",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "181c925d_8e1f1519",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2023-06-02T19:34:07Z",
+      "side": 1,
+      "message": "thanks for the reviewing. I don\u0027t seem to have the permission to merge this diff. can anyone help me to merge this? thank you!",
+      "revId": "9403d0e2a2e75c7a11806db60efb6d2a06426157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
