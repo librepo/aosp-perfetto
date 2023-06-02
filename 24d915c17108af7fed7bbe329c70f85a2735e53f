@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f947679e_20ac91f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T12:43:13Z",
+      "side": 1,
+      "message": "Left the comments on the UI part of this, will take a look at stdlib / SQL part now.\n\nA couple of quick comments on stdlib after a very brief skim:\n- stdlib API surface is supposed to be stable, so we should put more thought into what we should expose and hide the rest into \"internal_\".\n- I have been thinking about readability of our SQL quite a lot and currently I\u0027m thinking that it\u0027s something that should be improved. I would want to use moving our metrics to stdlib as a chance of a more thorough review and cleanup of the code, so I would probably recommend finding a way to avoid moving all of this SQL code into stdlib at once, even if it means that we would temporary call run_metric from stdlib. (more opinions after I take a look at the SQL code)",
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d31376c3_d125a40b",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T12:43:13Z",
+      "side": 1,
+      "message": "nit: ChromeScrollJank.",
+      "range": {
+        "startLine": 797,
+        "startChar": 8,
+        "endLine": 797,
+        "endChar": 18
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a86b5f_c0f41a63",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T12:43:13Z",
+      "side": 1,
+      "message": "CHROME_SCROLL_JANK.",
+      "range": {
+        "startLine": 806,
+        "startChar": 13,
+        "endLine": 806,
+        "endChar": 24
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d2809e_23889e16",
+        "filename": "ui/src/common/internal_layout_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T12:43:13Z",
+      "side": 1,
+      "message": "It feels that it would be less hassle to remove `terminateStatement` and just have callsites append `;` manually if they need it.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f1ac115_64f227d3",
+        "filename": "ui/src/frontend/custom_details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T12:43:13Z",
+      "side": 1,
+      "message": "WDYT about BasicDetailsTab / SqlObjectDetailsTab / BasicSqlObjectDetailsTab?\n\nAlso, let\u0027s add a comment:\n\n\"Displays the details of an object corresponding to a row in a given SQL table\".",
+      "range": {
+        "startLine": 35,
+        "startChar": 13,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25794e52_72062b4e",
+        "filename": "ui/src/frontend/custom_details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T12:43:13Z",
+      "side": 1,
+      "message": "We would probably want to handle the case when the object doesn\u0027t exist here, given that it\u0027s a generic one.",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c7f798_cd8b5145",
+        "filename": "ui/src/frontend/custom_details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T12:43:13Z",
+      "side": 1,
+      "message": "Steve has just landed the change making all details panel use new widgets, so let\u0027s use it here as well:\n\n```\n    return m(\n        DetailsShell,\n        {\n          title: this.config.title,\n        },\n        m(\n            GridLayout,\n            m(\n                Section,\n                {title: \u0027Details\u0027}, dictToTree(args))\n                ),\n            m(Section, {title: \u0027Arguments\u0027}, dictToTree(args)),\n            ),\n       );\n```",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 53
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ff16f3_1d93d6c5",
+        "filename": "ui/src/frontend/custom_details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T12:43:13Z",
+      "side": 1,
+      "message": "Not for this patch, following-up from our conversation yesterday: WDYT if instead of requiring defining a static \"create\" method, we would require passing a callback to register, e.g.:\n\n```\n\nbottomTabRegistry.register(CustomDetailsTab.kind, (args) \u003d\u003e new CustomDetailsTab(args));\n```\n\n(both here and for tracks).\n\nWould it alleviate your concerns w.r.t. subclassing tracks and associated boilerplate?",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 45
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbef253f_868ac9ad",
+        "filename": "ui/src/tracks/scroll_jank/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T12:43:13Z",
+      "side": 1,
+      "message": "Let\u0027s pass `bottomTabKind` instead of `trackType` here. Together with the config it should allow us to get rid of the statement switch here.\n\nInstead the current code in details_panel.ts:\n\n```\ncase \u0027DEBUG_SLICE\u0027:\n      bottomTabList.addTab({\n        kind: DebugSliceDetailsTab.kind,\n        tag: currentSelectionTag,\n        config: {\n          sqlTableName: newSelection.sqlTableName,\n          id: newSelection.id,\n        },\n      });\n      break;\n    case \u0027SCROLL_JANK\u0027:\n      pluginManager.onDetailsPanelSelectionChange(\n          SCROLL_JANK_PLUGIN_ID, newSelection);\n      break;\n    default:\n      bottomTabList.closeTabByTag(currentSelectionTag);\n```\n \n \nI would like to be able to have something like that:\n\n\n```\ncase \u0027BASIC_SQL_OBJECT\u0027:\n  bottomTabList.addTab({\n    kind: selection.bottomTabKind,\n    tag: currentSelectionTag,\n    config: {\n      sqlTableName: selection.sqlTableName,\n      id: selection.id,\n      ts: selection.ts,\n      dur: selection.dur,\n      ...selection.bottomTabConfig,\n    },\n  });\n```",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 20
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0119b65_644c0ada",
+        "filename": "ui/src/tracks/scroll_jank/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T12:43:13Z",
+      "side": 1,
+      "message": "Imports are cached, so no need to run them advance — we can just prepend them to the queries are are going to run.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 64
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f4998d_55bbd1d5",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T12:43:13Z",
+      "side": 1,
+      "message": "Out of curiosity, could we drop this bit, as well as TopLevelJankTrackTypes?\n\nI don\u0027t think we need it if we don\u0027t declare any new types.",
+      "range": {
+        "startLine": 30,
+        "startChar": 54,
+        "endLine": 30,
+        "endChar": 78
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
