@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8495c5f_bad02c71",
+        "filename": "src/trace_processor/stdlib/experimental/sched_wakeup.sql",
+        "patchSetId": 42
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T15:46:37Z",
+      "side": 1,
+      "message": "Could we add a disclaimer about the interrupts and what we should look out for when looking at traces from older versions of Android?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "f0091c1eaa9f04df04b3e1955b24ad29b8008185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "919146fa_8d9e2bc1",
         "filename": "src/trace_processor/stdlib/experimental/sched_wakeup.sql",
         "patchSetId": 42
