@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25f9840b_c16481c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-02T16:09:47Z",
+      "side": 1,
+      "message": "Overall looks reasonable to me. Please do add tests though!",
+      "revId": "f0091c1eaa9f04df04b3e1955b24ad29b8008185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8495c5f_bad02c71",
