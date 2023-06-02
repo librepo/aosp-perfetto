@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f4043f_ec913d47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-02T23:19:46Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "ca41360b8a4c836bfb309cf500c093b1f8654a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f3389fc_2f8ab6b8",
+        "filename": "src/trace_processor/sqlite/scoped_db.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-02T23:19:46Z",
+      "side": 1,
+      "message": "Please try and keep it as close or leave a TODO for me to switch this back.",
+      "range": {
+        "startLine": 36,
+        "startChar": 45,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "ca41360b8a4c836bfb309cf500c093b1f8654a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
