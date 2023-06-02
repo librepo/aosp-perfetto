@@ -54,7 +54,8 @@ class BitVector {
   class Builder {
    public:
     // Creates a Builder for building a BitVector of |size| bits.
-    explicit Builder(uint32_t size) : words_(WordCount(size)), size_(size) {}
+    explicit Builder(uint32_t size)
+        : words_(BlockCount(size) * Block::kWords), size_(size) {}
 
     // Skips forward |n| bits leaving them as zeroed.
     void Skip(uint32_t n) {
@@ -87,12 +88,9 @@ class BitVector {
       if (size_ == 0)
         return BitVector();
 
-      Address addr = IndexToAddress(size_ - 1);
-      uint32_t no_blocks = addr.block_idx + 1;
-      std::vector<uint32_t> counts(no_blocks);
-
       // Calculate counts only for full blocks.
-      for (uint32_t i = 1; i < no_blocks; ++i) {
+      std::vector<uint32_t> counts(words_.size() / Block::kWords);
+      for (uint32_t i = 1; i < counts.size(); ++i) {
         counts[i] = counts[i - 1] +
                     ConstBlock(&words_[Block::kWords * (i - 1)]).CountSetBits();
       }

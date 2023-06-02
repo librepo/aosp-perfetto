@@ -18,6 +18,7 @@
 
 #include <limits>
 
+#include "perfetto/base/logging.h"
 #include "src/trace_processor/containers/bit_vector_iterators.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_X64_CPU_OPT)
@@ -83,9 +84,7 @@ BitVector::BitVector(std::vector<uint64_t> words,
                      std::vector<uint32_t> counts,
                      uint32_t size)
     : size_(size), counts_(std::move(counts)), words_(std::move(words)) {
-  uint32_t words_size = static_cast<uint32_t>(words_.size());
-  if (words_size % Block::kWords != 0)
-    words_.resize(words_.size() + 8 - (words_.size() % 8u));
+  PERFETTO_DCHECK(words_.size() % Block::kWords == 0);
 }
 
 void BitVector::Resize(uint32_t new_size, bool filler) {
@@ -307,41 +306,39 @@ void BitVector::UpdateSetBits(const BitVector& update) {
   PERFETTO_DCHECK(update.CountSetBits() == CountSetBits());
 }
 
-BitVector BitVector::IntersectRange(uint32_t, uint32_t) const {
-  // We should skip all bits until the index of first set bit bigger than
-  // |range_start|.
-  return Copy();
-  // uint32_t end_idx = std::min(range_end, size());
+BitVector BitVector::IntersectRange(uint32_t range_start,
+                                    uint32_t range_end) const {
+  uint32_t end_idx = std::min(range_end, size());
 
-  // if (range_start >= end_idx)
-  //   return BitVector();
+  if (range_start >= end_idx)
+    return BitVector();
 
-  // Builder builder(end_idx);
+  Builder builder(end_idx);
 
-  // // All bits before start should be empty.
-  // builder.Skip(range_start);
+  // All bits before start should be empty.
+  builder.Skip(range_start);
 
-  // uint32_t front_bits = builder.BitsUntilWordBoundaryOrFull();
-  // uint32_t cur_index = range_start;
-  // for (uint32_t i = 0; i < front_bits; ++i, ++cur_index) {
-  //   builder.Append(IsSet(cur_index));
-  // }
+  uint32_t front_bits = builder.BitsUntilWordBoundaryOrFull();
+  uint32_t cur_index = range_start;
+  for (uint32_t i = 0; i < front_bits; ++i, ++cur_index) {
+    builder.Append(IsSet(cur_index));
+  }
 
-  // PERFETTO_DCHECK(cur_index == end_idx || cur_index % BitWord::kBits == 0);
-  // uint32_t cur_words = cur_index / BitWord::kBits;
-  // uint32_t full_words = builder.BitsInCompleteWordsUntilFull() /
-  // BitWord::kBits; uint32_t total_full_words = cur_words + full_words; for (;
-  // cur_words < total_full_words; ++cur_words) {
-  //   builder.AppendWord(words_[cur_words]);
-  // }
+  PERFETTO_DCHECK(cur_index == end_idx || cur_index % BitWord::kBits == 0);
+  uint32_t cur_words = cur_index / BitWord::kBits;
+  uint32_t full_words = builder.BitsInCompleteWordsUntilFull() / BitWord::kBits;
+  uint32_t total_full_words = cur_words + full_words;
+  for (; cur_words < total_full_words; ++cur_words) {
+    builder.AppendWord(words_[cur_words]);
+  }
 
-  // uint32_t last_bits = builder.BitsUntilFull();
-  // cur_index += full_words * BitWord::kBits;
-  // for (uint32_t i = 0; i < last_bits; ++i, ++cur_index) {
-  //   builder.Append(IsSet(cur_index));
-  // }
+  uint32_t last_bits = builder.BitsUntilFull();
+  cur_index += full_words * BitWord::kBits;
+  for (uint32_t i = 0; i < last_bits; ++i, ++cur_index) {
+    builder.Append(IsSet(cur_index));
+  }
 
-  // return std::move(builder).Build();
+  return std::move(builder).Build();
 }
 
 }  // namespace trace_processor

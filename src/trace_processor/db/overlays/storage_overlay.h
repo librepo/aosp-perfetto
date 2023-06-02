@@ -44,7 +44,13 @@ class StorageOverlay {
   // For this reason, we use the defined wrapper structs which "tag" the data
   // structure with the semantics.
 
+  StorageOverlay() = default;
   virtual ~StorageOverlay();
+
+  StorageOverlay(const StorageOverlay&) = delete;
+  StorageOverlay& operator=(const StorageOverlay&) = delete;
+  StorageOverlay(StorageOverlay&&) = default;
+  StorageOverlay& operator=(StorageOverlay&&) = default;
 
   // Maps a range of indices in table space to an equivalent range of
   // indices in the storage space.

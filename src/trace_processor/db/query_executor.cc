@@ -18,14 +18,19 @@
 #include <cstddef>
 #include <memory>
 #include <numeric>
+#include <optional>
 #include <vector>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/small_vector.h"
 #include "perfetto/ext/base/status_or.h"
+#include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/overlays/null_overlay.h"
 #include "src/trace_processor/db/overlays/storage_overlay.h"
 #include "src/trace_processor/db/query_executor.h"
 #include "src/trace_processor/db/storage/numeric_storage.h"
+#include "src/trace_processor/db/storage/storage.h"
 #include "src/trace_processor/db/table.h"
 
 namespace perfetto {
@@ -126,24 +131,27 @@ void QueryExecutor::FilterColumn(const Constraint& c,
   if (rm->empty())
     return;
 
-  uint32_t rm_first = rm->Get(0);
-  uint32_t rm_last = rm->Get(rm->size() - 1);
-  uint32_t range_size = rm_last - rm_first;
-  // If the range is less than 50% full and size() < 1024, choose the index
-  // algorithm.
-  // TODO(b/283763282):Use Overlay estimations.
-  if (rm->size() < 1024 &&
-      (static_cast<double>(rm->size()) / range_size < 0.5)) {
+  // If there are fewer than 2048 elements, prefer using indexed filtering (this
+  // matches the legacy logic in RowMap::FilterInto).
+  // TODO(b/283763282): Use Overlay estimations.
+  if (rm->size() <= 32 || rm->IsIndexVector()) {
     *rm = IndexedColumnFilter(c, col, rm);
     return;
   }
-  rm->Intersect(BoundedColumnFilter(c, col, rm));
+
+  BitVector bv = BoundedColumnFilter(c, col, rm);
+  if (rm->IsRange()) {
+    *rm = RowMap(std::move(bv));
+  } else if (rm->IsBitVector()) {
+    rm->Intersect(RowMap(std::move(bv)));
+  } else {
+    PERFETTO_FATAL("Should not happen");
+  }
 }
 
-RowMap QueryExecutor::BoundedColumnFilter(const Constraint& c,
-                                          const SimpleColumn& col,
-                                          RowMap* rm) {
-  PERFETTO_ELOG("Bounds");
+BitVector QueryExecutor::BoundedColumnFilter(const Constraint& c,
+                                             const SimpleColumn& col,
+                                             RowMap* rm) {
   // TODO(b/283763282): We should align these to word boundaries.
   TableRange table_range{Range(rm->Get(0), rm->Get(rm->size() - 1) + 1)};
   base::SmallVector<Range, kMaxOverlayCount> overlay_bounds;
@@ -164,13 +172,12 @@ RowMap QueryExecutor::BoundedColumnFilter(const Constraint& c,
         std::move(filtered_storage), overlays::FilterOpToOverlayOp(c.op));
     filtered_storage = StorageBitVector({std::move(mapped_to_table.bv)});
   }
-  return RowMap(std::move(filtered_storage.bv));
+  return std::move(filtered_storage.bv);
 }
 
 RowMap QueryExecutor::IndexedColumnFilter(const Constraint& c,
                                           const SimpleColumn& col,
                                           RowMap* rm) {
-  PERFETTO_ELOG("Index");
   // Create outmost TableIndexVector.
   std::vector<uint32_t> table_indices;
   table_indices.reserve(rm->size());
@@ -231,8 +238,18 @@ RowMap QueryExecutor::IndexedColumnFilter(const Constraint& c,
 
 RowMap QueryExecutor::FilterLegacy(const Table* table,
                                    const std::vector<Constraint>& c_vec) {
-  std::vector<std::unique_ptr<storage::Storage>> storages;
-  std::vector<std::unique_ptr<overlays::StorageOverlay>> null_overlays;
+  static bool kUseDbv1Filtering = false;
+  RowMap rm(0, table->row_count());
+  if (kUseDbv1Filtering) {
+    for (const auto& c : c_vec) {
+      const Column& col = table->columns()[c.col_idx];
+      col.FilterInto(c.op, c.value, &rm);
+    }
+    return rm;
+  }
+
+  base::SmallVector<std::optional<storage::NumericStorage>, 16> storages;
+  base::SmallVector<std::optional<overlays::NullOverlay>, 16> null_overlays;
 
   for (const auto& col : table->columns()) {
     bool invalid_col_type = col.col_type() == ColumnType::kString ||
@@ -246,43 +263,36 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
 
     const void* s_data = col.storage_base().data();
     uint32_t s_size = col.storage_base().size();
-    auto storage = std::make_unique<storage::NumericStorage>(s_data, s_size,
-                                                             col.col_type());
-    storages.emplace_back(std::move(storage));
+    storages.emplace_back(
+        storage::NumericStorage(s_data, s_size, col.col_type()));
 
     if (col.IsNullable()) {
-      auto null_overlay =
-          std::make_unique<overlays::NullOverlay>(col.storage_base().bv());
-      null_overlays.emplace_back(std::move(null_overlay));
+      null_overlays.emplace_back(col.storage_base().bv());
     } else {
       null_overlays.emplace_back();
     }
   }
 
-  // std::vector<std::unique_ptr<overlays::StorageOverlay>> selector_overlays;
-  // for (const auto& overlay : table->overlays()) {
-  // if (overlay.)
-  // }
-
-  RowMap rm(0, table->row_count());
-  for (auto c : c_vec) {
+  for (const auto& c : c_vec) {
     const Column& col = table->columns()[c.col_idx];
     bool mismatched_col_type = col.type() != c.value.type;
     bool has_selector =
         !storages[c.col_idx] ||
         col.overlay().row_map().size() != col.storage_base().size();
     PERFETTO_DCHECK(!col.overlay().row_map().IsIndexVector());
-    if (!storages[c.col_idx] || mismatched_col_type || has_selector) {
+    if (!storages[c.col_idx] || mismatched_col_type || has_selector ||
+        rm.size() == 1) {
       col.FilterInto(c.op, c.value, &rm);
       continue;
     }
 
-    SimpleColumn s_col{OverlaysVec(), storages[c.col_idx].get()};
-
+    SimpleColumn s_col{OverlaysVec(), &*storages[c.col_idx]};
     if (null_overlays[c.col_idx])
-      s_col.overlays.emplace_back(null_overlays[c.col_idx].get());
+      s_col.overlays.emplace_back(&*null_overlays[c.col_idx]);
 
+    uint32_t pre_count = rm.size();
     FilterColumn(c, s_col, &rm);
+    PERFETTO_CHECK(rm.size() <= pre_count);
   }
   return rm;
 }

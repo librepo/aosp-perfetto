@@ -18,6 +18,7 @@
 #define INCLUDE_PERFETTO_EXT_BASE_SMALL_VECTOR_H_
 
 #include <algorithm>
+#include <memory>
 #include <type_traits>
 #include <utility>
 
@@ -151,6 +152,16 @@ class SmallVector {
     PERFETTO_DCHECK(!empty());
     back().~T();
     --end_;
+  }
+
+  void resize(size_t s) {
+    size_t size_before = size();
+    for (size_t i = size_before; i < s; ++i) {
+      emplace_back();
+    }
+    for (size_t i = s; i < size_before; ++i) {
+      pop_back();
+    }
   }
 
   // Clear without reverting back to inline storage.

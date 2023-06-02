@@ -25,6 +25,7 @@
 #include <vector>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/small_vector.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/column.h"
 #include "src/trace_processor/db/column_storage_overlay.h"
@@ -92,8 +93,6 @@ class Table {
     std::vector<Column> columns;
   };
 
-  static bool kUseFilterV2;
-
   Table();
   virtual ~Table();
 
@@ -117,15 +116,8 @@ class Table {
   // post filter.
   RowMap FilterToRowMap(
       const std::vector<Constraint>& cs,
-      RowMap::OptimizeFor optimize_for = RowMap::OptimizeFor::kMemory) const {
-    if (kUseFilterV2)
-      return QueryExecutor::FilterLegacy(this, cs);
-
-    RowMap rm(0, row_count_, optimize_for);
-    for (const Constraint& c : cs) {
-      columns_[c.col_idx].FilterInto(c.op, c.value, &rm);
-    }
-    return rm;
+      RowMap::OptimizeFor = RowMap::OptimizeFor::kMemory) const {
+    return QueryExecutor::FilterLegacy(this, cs);
   }
 
   // Applies the given RowMap to the current table by picking out the rows
@@ -135,7 +127,7 @@ class Table {
   Table Apply(RowMap rm) const {
     Table table = CopyExceptOverlays();
     table.row_count_ = rm.size();
-    table.overlays_.reserve(overlays_.size());
+    // table.overlays_.reserve(overlays_.size());
     for (const ColumnStorageOverlay& map : overlays_) {
       table.overlays_.emplace_back(map.SelectRows(rm));
       PERFETTO_DCHECK(table.overlays_.back().size() == table.row_count());
@@ -207,10 +199,10 @@ class Table {
 
   uint32_t row_count() const { return row_count_; }
   StringPool* string_pool() const { return string_pool_; }
-  const std::vector<ColumnStorageOverlay>& overlays() const {
+  const base::SmallVector<ColumnStorageOverlay, 16>& overlays() const {
     return overlays_;
   }
-  const std::vector<Column>& columns() const { return columns_; }
+  const base::SmallVector<Column, 16>& columns() const { return columns_; }
 
  protected:
   explicit Table(StringPool* pool);
@@ -223,8 +215,8 @@ class Table {
     return rm;
   }
 
-  std::vector<ColumnStorageOverlay> overlays_;
-  std::vector<Column> columns_;
+  base::SmallVector<ColumnStorageOverlay, 16> overlays_;
+  base::SmallVector<Column, 16> columns_;
   uint32_t row_count_ = 0;
 
   StringPool* string_pool_ = nullptr;

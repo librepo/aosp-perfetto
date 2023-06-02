@@ -75,7 +75,7 @@ class QueryExecutor {
   static RowMap BoundedColumnFilterForTesting(const Constraint& c,
                                               const SimpleColumn& col,
                                               RowMap* rm) {
-    return BoundedColumnFilter(c, col, rm);
+    return RowMap(BoundedColumnFilter(c, col, rm));
   }
 
   // Used only in unittests. Exposes private function.
@@ -84,16 +84,15 @@ class QueryExecutor {
                                               RowMap* rm) {
     return IndexedColumnFilter(c, col, rm);
   }
-
- private:
   // Updates RowMap with result of filtering single column using the Constraint.
   static void FilterColumn(const Constraint&, const SimpleColumn&, RowMap*);
 
+ private:
   // Filters the column using Range algorithm - tries to find the smallest Range
   // to filter the storage with.
-  static RowMap BoundedColumnFilter(const Constraint&,
-                                    const SimpleColumn&,
-                                    RowMap*);
+  static BitVector BoundedColumnFilter(const Constraint&,
+                                       const SimpleColumn&,
+                                       RowMap*);
 
   // Filters the column using Index algorithm - finds the indices to filter the
   // storage with.

@@ -19,8 +19,6 @@
 namespace perfetto {
 namespace trace_processor {
 
-bool Table::kUseFilterV2 = true;
-
 Table::Table() = default;
 Table::~Table() = default;
 

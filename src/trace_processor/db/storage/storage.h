@@ -28,7 +28,13 @@ namespace storage {
 // Backing storage for columnar tables.
 class Storage {
  public:
+  Storage() = default;
   virtual ~Storage();
+
+  Storage(const Storage&) = delete;
+  Storage& operator=(const Storage&) = delete;
+  Storage(Storage&&) = default;
+  Storage& operator=(Storage&&) = default;
 
   // Searches for elements which match |op| and |value| between |range.start|
   // and |range.end|.
