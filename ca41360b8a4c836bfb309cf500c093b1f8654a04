@@ -39,6 +39,30 @@
       },
       "revId": "ca41360b8a4c836bfb309cf500c093b1f8654a04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d22d023_bdc94d56",
+        "filename": "src/trace_processor/sqlite/scoped_db.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T23:53:37Z",
+      "side": 1,
+      "message": "Thanks. I couldn\u0027t find an easy and robust way to drop all virtual tables, so added a TODO for now.",
+      "parentUuid": "0f3389fc_2f8ab6b8",
+      "range": {
+        "startLine": 36,
+        "startChar": 45,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "ca41360b8a4c836bfb309cf500c093b1f8654a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
