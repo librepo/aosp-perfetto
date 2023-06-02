@@ -127,6 +127,92 @@ struct CreatedFunction : public SqlFunction {
   static void Cleanup(Context*);
 };
 
+struct StoredSqlValue {
+  using Type = SqlValue::Type;
+
+  StoredSqlValue(SqlValue value) : type(value.type) {
+    switch (type) {
+      case Type::kNull:
+        break;
+      case Type::kLong:
+        long_value = value.long_value;
+        break;
+      case Type::kDouble:
+        double_value = value.double_value;
+        break;
+      case Type::kString:
+        string_value = std::make_unique<std::string>(value.string_value);
+        break;
+      case Type::kBytes:
+        const uint8_t* bytes = static_cast<const uint8_t*>(value.bytes_value);
+        bytes_value = std::make_unique<std::vector<uint8_t>>(
+            bytes, bytes + value.bytes_count);
+        break;
+    }
+  }
+
+  ~StoredSqlValue() {
+    // Explicitly run destructions for non-trivially destructible types.
+    if (type == Type::kString) {
+      string_value.~unique_ptr();
+    } else if (type == Type::kBytes) {
+      bytes_value.~unique_ptr();
+    }
+  }
+
+  StoredSqlValue(StoredSqlValue&& other) { *this = std::move(other); }
+
+  StoredSqlValue& operator=(StoredSqlValue&& other) {
+    this->~StoredSqlValue();
+
+    type = other.type;
+    switch (type) {
+      case Type::kNull:
+        break;
+      case Type::kLong:
+        long_value = other.long_value;
+        break;
+      case Type::kDouble:
+        double_value = other.double_value;
+        break;
+      case Type::kString:
+        string_value = std::move(other.string_value);
+        break;
+      case Type::kBytes:
+        bytes_value = std::move(other.bytes_value);
+        break;
+    }
+    return *this;
+  }
+
+  SqlValue AsSqlValue() {
+    switch (type) {
+      case Type::kNull:
+        return SqlValue();
+      case Type::kLong:
+        return SqlValue::Long(long_value);
+      case Type::kDouble:
+        return SqlValue::Double(double_value);
+      case Type::kString:
+        return SqlValue::String(string_value->c_str());
+      case Type::kBytes:
+        return SqlValue::Bytes(bytes_value->data(), bytes_value->size());
+    }
+    // GCC doesn't realize that the switch is exhaustive.
+    PERFETTO_CHECK(false);
+    return SqlValue();
+  }
+
+  union {
+    int64_t long_value;
+    double double_value;
+    std::unique_ptr<std::string> string_value;
+    std::unique_ptr<std::vector<uint8_t>> bytes_value;
+  };
+
+  Type type = Type::kNull;
+};
+
 class Memoizer {
  public:
   // Supported arguments. For now, only functions with a single int argument are
@@ -135,18 +221,12 @@ class Memoizer {
 
   // Enables memoization.
   // Only functions with a single int argument returning ints are supported.
-  base::Status EnableMemoization(const Prototype& prototype,
-                                 sql_argument::Type return_type) {
+  base::Status EnableMemoization(const Prototype& prototype) {
     if (prototype.arguments.size() != 1 ||
         TypeToSqlValueType(prototype.arguments[0].type()) !=
             SqlValue::Type::kLong) {
       return base::ErrStatus(
           "EXPERIMENTAL_MEMOIZE: Function %s should take one int argument",
-          prototype.function_name.c_str());
-    }
-    if (TypeToSqlValueType(return_type) != SqlValue::Type::kLong) {
-      return base::ErrStatus(
-          "EXPERIMENTAL_MEMOIZE: Function %s should return an int",
           prototype.function_name.c_str());
     }
     enabled_ = true;
@@ -158,11 +238,11 @@ class Memoizer {
     if (!enabled_) {
       return std::nullopt;
     }
-    int64_t* value = memoized_values_.Find(args);
+    StoredSqlValue* value = memoized_values_.Find(args);
     if (!value) {
       return std::nullopt;
     }
-    return SqlValue::Long(*value);
+    return value->AsSqlValue();
   }
 
   bool HasMemoizedValue(MemoizedArgs args) {
@@ -174,7 +254,7 @@ class Memoizer {
     if (!enabled_ || !IsSupportedReturnType(value)) {
       return;
     }
-    memoized_values_.Insert(args, value.AsLong());
+    memoized_values_.Insert(args, StoredSqlValue(value));
   }
 
   static bool IsSupportedReturnType(const SqlValue& value) {
@@ -198,7 +278,7 @@ class Memoizer {
 
  private:
   bool enabled_ = false;
-  base::FlatHashMap<MemoizedArgs, int64_t> memoized_values_;
+  base::FlatHashMap<MemoizedArgs, StoredSqlValue> memoized_values_;
 };
 
 // A helper to unroll recursive calls: to minimise the amount of stack space
@@ -516,7 +596,7 @@ class CreatedFunction::Context {
   bool is_in_recursive_call() const { return current_recursion_level_ > 1; }
 
   base::Status EnableMemoization() {
-    return memoizer_.EnableMemoization(prototype_, return_type_);
+    return memoizer_.EnableMemoization(prototype_);
   }
 
   PerfettoSqlEngine* engine() const { return engine_; }
