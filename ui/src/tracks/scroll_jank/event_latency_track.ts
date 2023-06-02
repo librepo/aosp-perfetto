@@ -44,7 +44,8 @@ export class EventLatencyTrack extends NamedSliceTrack<EventLatencyTrackTypes> {
     if (this.createdModels) {
       return;
     }
-    const sql = `CREATE VIEW ${tableName} AS ` + generateSqlWithInternalLayout({
+    const sql = `CREATE TABLE ${tableName} AS ` +
+        generateSqlWithInternalLayout({
                   columns: ['id', 'ts', 'dur', 'track_id', 'name'],
                   layoutParams: {ts: 'ts', dur: 'dur'},
                   sourceTable: 'slice',

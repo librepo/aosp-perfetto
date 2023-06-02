@@ -66,7 +66,7 @@ export class TopLevelScrollTrack extends
       return;
     }
     const sql =
-        `CREATE VIEW ${tableName} AS ` + generateSqlWithInternalLayout({
+        `CREATE TABLE ${tableName} AS ` + generateSqlWithInternalLayout({
           columns: [`printf("Scroll %s", CAST(id AS STRING)) AS name`, '*'],
           layoutParams: {ts: 'ts', dur: 'dur'},
           sourceTable: 'chrome_scrolls',
