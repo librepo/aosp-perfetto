@@ -16,6 +16,29 @@
       "message": "Updated to create tables prior to initSqlTable",
       "revId": "a8fa362c48a4bcc538eb00fc67fe1c99108db209",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3750a31a_c7e7b33c",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-02T13:18:24Z",
+      "side": 1,
+      "message": "Do we want the stdlib to create a table by default? or just the stuff the UI is using? I.E. should the UI create this table as\n\n```\nCREATE TABLE chrome_scrolls_table AS SELECT * FROM chrome_scrolls;\n```\n\nThis is becuase its the UI that knows it will want this over and over again.",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "a8fa362c48a4bcc538eb00fc67fe1c99108db209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
