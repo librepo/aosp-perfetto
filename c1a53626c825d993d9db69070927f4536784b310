@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f9bff1_6a353918",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T16:36:50Z",
+      "side": 1,
+      "message": "Discussed offline: we could do this, but it would require separate tracking of whether we had recursive calls, which wouldn\u0027t give us much, but would add extra complexity.",
+      "parentUuid": "ec733aeb_54d643c1",
+      "range": {
+        "startLine": 243,
+        "startChar": 49,
+        "endLine": 245,
+        "endChar": 41
+      },
+      "revId": "c1a53626c825d993d9db69070927f4536784b310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d23a3cb9_b3e9ec98",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "That was the previous attempt and we found that the\n\n```\nif (memoizer_.HasMemoizedValue(args)) {\n  return FunctionCallState::kIgnoreDueToFirstPass;\n}\n```\n\nis confusing: https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2607131/comment/aca8a5e2_fbbf3942/",
       "parentUuid": "d23a3cb9_b3e9ec98",
+      "range": {
+        "startLine": 289,
+        "startChar": 5,
+        "endLine": 302,
+        "endChar": 52
+      },
+      "revId": "c1a53626c825d993d9db69070927f4536784b310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a6929e1_ef673b57",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T16:36:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "315e2d22_6f35c704",
       "range": {
         "startLine": 289,
         "startChar": 5,
