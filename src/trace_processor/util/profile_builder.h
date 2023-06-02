@@ -65,7 +65,7 @@ class GProfileBuilder {
 
   // Returns false if the operation fails (e.g callsite_id was not found)
   bool AddSample(const protos::pbzero::Stack_Decoder& stack,
-                 const protozero::PackedVarInt& values);
+                 const std::vector<int64_t>& values);
 
   // Finalizes the profile and returns the serialized proto. Can be called
   // multiple times but after the first invocation `AddSample` calls will have
@@ -253,6 +253,17 @@ class GProfileBuilder {
     }
   };
 
+  class SampleAggregator {
+   public:
+    bool AddSample(const protozero::PackedVarInt& location_ids,
+                   const std::vector<int64_t>& values);
+
+    void WriteTo(third_party::perftools::profiles::pbzero::Profile& profile);
+
+   private:
+    std::unordered_map<std::string, std::vector<int64_t>> samples_;
+  };
+
   const protozero::PackedVarInt& GetLocationIdsForCallsite(
       const CallsiteId& callsite_id,
       bool annotated);
@@ -309,9 +320,6 @@ class GProfileBuilder {
   // most likely main binary.
   std::optional<uint64_t> GuessMainBinary() const;
 
-  bool AddSample(const protozero::PackedVarInt& location_ids,
-                 const protozero::PackedVarInt& values);
-
   // Profile proto being serialized.
   protozero::HeapBuffered<third_party::perftools::profiles::pbzero::Profile>
       result_;
@@ -363,6 +371,7 @@ class GProfileBuilder {
   std::unordered_map<Function, uint64_t, Function::Hash> functions_;
   // Staging area for Mappings. mapping_id - 1 = index in the vector.
   std::vector<Mapping> mappings_;
+  SampleAggregator samples_;
 };
 
 }  // namespace trace_processor
