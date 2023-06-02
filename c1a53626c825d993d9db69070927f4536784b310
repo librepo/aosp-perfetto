@@ -45,6 +45,30 @@
       },
       "revId": "c1a53626c825d993d9db69070927f4536784b310",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "315e2d22_6f35c704",
+        "filename": "src/trace_processor/prelude/functions/create_function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-02T16:35:39Z",
+      "side": 1,
+      "message": "That was the previous attempt and we found that the\n\n```\nif (memoizer_.HasMemoizedValue(args)) {\n  return FunctionCallState::kIgnoreDueToFirstPass;\n}\n```\n\nis confusing: https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2607131/comment/aca8a5e2_fbbf3942/",
+      "parentUuid": "d23a3cb9_b3e9ec98",
+      "range": {
+        "startLine": 289,
+        "startChar": 5,
+        "endLine": 302,
+        "endChar": 52
+      },
+      "revId": "c1a53626c825d993d9db69070927f4536784b310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
