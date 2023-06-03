@@ -201,7 +201,7 @@ size_t HttpServer::ParseOneHttpRequest(HttpServerConnection* conn) {
       } else if (hdr_name.CaseInsensitiveEq("connection")) {
         conn->keepalive_ = hdr_value.CaseInsensitiveEq("keep-alive");
         http_req.is_websocket_handshake =
-            hdr_value.CaseInsensitiveEq("upgrade");
+            (hdr_value.CaseInsensitiveFind("upgrade") != StringView::npos);
       }
     }
   }

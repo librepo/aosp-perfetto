@@ -89,6 +89,17 @@ class StringView {
     return pos + str.size() <= size() ? pos : npos;
   }
 
+  size_t CaseInsensitiveFind(const StringView& str,
+                             size_t start_pos = 0) const {
+    if (start_pos > size())
+      return npos;
+    auto it = std::search(
+        begin() + start_pos, end(), str.begin(), str.end(),
+        [](char l, char r) { return std::toupper(l) == std::toupper(r); });
+    size_t pos = static_cast<size_t>(it - begin());
+    return pos + str.size() <= size() ? pos : npos;
+  }
+
   size_t find(const char* str, size_t start_pos = 0) const {
     return find(StringView(str), start_pos);
   }
