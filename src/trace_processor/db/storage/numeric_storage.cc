@@ -180,7 +180,7 @@ void TypedLinearSearch(T typed_val,
     uint64_t word = 0;
     // This part should be optimised by SIMD and is expected to be fast.
     for (uint32_t k = 0; k < BitVector::kBitsInWord; ++k) {
-      bool comp_result = comparator(start[i + k], typed_val);
+      bool comp_result = comparator(ptr[i + k], typed_val);
       word |= static_cast<uint64_t>(comp_result) << k;
     }
     builder.AppendWord(word);
@@ -191,6 +191,33 @@ void TypedLinearSearch(T typed_val,
   uint32_t back_elements = builder.BitsUntilFull();
   for (uint32_t i = 0; i < back_elements; ++i) {
     builder.Append(comparator(ptr[i], typed_val));
+  }
+}
+
+template <typename T>
+void TypedLinearSearch(T typed_val,
+                       const T* start,
+                       FilterOp op,
+                       BitVector::Builder& builder) {
+  switch (op) {
+    case FilterOp::kEq:
+      return TypedLinearSearch(typed_val, start, std::equal_to<T>(), builder);
+    case FilterOp::kNe:
+      return TypedLinearSearch(typed_val, start, std::not_equal_to<T>(),
+                               builder);
+    case FilterOp::kLe:
+      return TypedLinearSearch(typed_val, start, std::less_equal<T>(), builder);
+    case FilterOp::kLt:
+      return TypedLinearSearch(typed_val, start, std::less<T>(), builder);
+    case FilterOp::kGt:
+      return TypedLinearSearch(typed_val, start, std::greater<T>(), builder);
+    case FilterOp::kGe:
+      return TypedLinearSearch(typed_val, start, std::greater_equal<T>(),
+                               builder);
+    case FilterOp::kGlob:
+    case FilterOp::kIsNotNull:
+    case FilterOp::kIsNull:
+      PERFETTO_DFATAL("Illegal argument");
   }
 }
 
@@ -235,7 +262,6 @@ void TypedIndexSearch(T typed_val,
 BitVector NumericStorage::LinearSearch(FilterOp op,
                                        SqlValue sql_val,
                                        RowMap::Range range) const {
-  PERFETTO_ELOG("range.start %u", range.start);
   std::optional<NumericValue> val = GetNumericTypeVariant(type_, sql_val);
   if (op == FilterOp::kIsNotNull)
     return BitVector(size(), true);
@@ -245,17 +271,21 @@ BitVector NumericStorage::LinearSearch(FilterOp op,
 
   BitVector::Builder builder(range.end);
   builder.Skip(range.start);
-  std::visit(
-      [this, range, op, &builder](auto val) {
-        using T = decltype(val);
-        auto* start = static_cast<const T*>(data_) + range.start;
-        std::visit(
-            [start, val, &builder](auto comparator) {
-              TypedLinearSearch(val, start, comparator, builder);
-            },
-            GetFilterOpVariant<T>(op));
-      },
-      *val);
+  if (const auto* u32 = std::get_if<uint32_t>(&*val)) {
+    auto* start = static_cast<const uint32_t*>(data_) + range.start;
+    TypedLinearSearch(*u32, start, op, builder);
+  } else if (const auto* i64 = std::get_if<int64_t>(&*val)) {
+    auto* start = static_cast<const int64_t*>(data_) + range.start;
+    TypedLinearSearch(*i64, start, op, builder);
+  } else if (const auto* i32 = std::get_if<int32_t>(&*val)) {
+    auto* start = static_cast<const int32_t*>(data_) + range.start;
+    TypedLinearSearch(*i32, start, op, builder);
+  } else if (const auto* db = std::get_if<double>(&*val)) {
+    auto* start = static_cast<const double*>(data_) + range.start;
+    TypedLinearSearch(*db, start, op, builder);
+  } else {
+    PERFETTO_DFATAL("Invalid");
+  }
   return std::move(builder).Build();
 }
 
