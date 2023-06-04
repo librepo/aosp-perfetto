@@ -42,7 +42,7 @@ using StorageBitVector = overlays::StorageBitVector;
 // IndexedColumnFilter.
 struct IndexFilterHelper {
   explicit IndexFilterHelper(std::vector<uint32_t> indices)
-      : IndexFilterHelper(indices, std::move(indices)) {}
+      : IndexFilterHelper(indices, indices) {}
 
   // Removes pairs of elements that are not set in the |bv| and returns
   // Indices made of them.
