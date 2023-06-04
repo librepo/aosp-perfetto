@@ -137,6 +137,7 @@ source_set("export_json") {
 if (enable_perfetto_trace_processor_sqlite) {
   source_set("lib") {
     sources = [
+      "basic_types.cc",
       "iterator_impl.cc",
       "iterator_impl.h",
       "read_trace.cc",

@@ -27,6 +27,7 @@
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/trace_processor/demangle.h"
+#include "protos/third_party/pprof/profile.pbzero.h"
 #include "src/trace_processor/containers/null_term_string_view.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/storage/trace_storage.h"
@@ -38,6 +39,8 @@ namespace trace_processor {
 namespace {
 
 using protos::pbzero::Stack;
+using third_party::perftools::profiles::pbzero::Profile;
+using third_party::perftools::profiles::pbzero::Sample;
 
 base::StringView ToString(CallsiteAnnotation annotation) {
   switch (annotation) {
@@ -195,13 +198,45 @@ int64_t GProfileBuilder::Mapping::ComputeMainBinaryScore() const {
   return score;
 }
 
+bool GProfileBuilder::SampleAggregator::AddSample(
+    const protozero::PackedVarInt& location_ids,
+    const std::vector<int64_t>& values) {
+  std::string key(reinterpret_cast<const char*>(location_ids.data()),
+                  location_ids.size());
+  auto it = samples_.find(key);
+  if (it == samples_.end()) {
+    samples_.emplace(std::move(key), values);
+    return true;
+  }
+  if (values.size() != it->second.size()) {
+    return false;
+  }
+  std::transform(values.begin(), values.end(), it->second.begin(),
+                 it->second.begin(), std::plus<int64_t>());
+  return true;
+}
+
+void GProfileBuilder::SampleAggregator::WriteTo(Profile& profile) {
+  protozero::PackedVarInt values;
+  for (const auto& s : samples_) {
+    values.Reset();
+    for (int64_t value : s.second) {
+      values.Append(value);
+    }
+    Sample* sample = profile.add_sample();
+    sample->set_value(values);
+    sample->AppendBytes(Sample::kLocationIdFieldNumber, s.first.data(),
+                        s.first.size());
+  }
+}
+
 GProfileBuilder::GProfileBuilder(const TraceProcessorContext* context,
                                  const std::vector<ValueType>& sample_types)
     : context_(*context),
       string_table_(&result_, &context->storage->string_pool()),
       annotations_(context) {
-  // Make sure the empty function always gets id 0 which will be ignored when
-  // writing the proto file.
+  // Make sure the empty function always gets id 0 which will be ignored
+  // when writing the proto file.
   functions_.insert(
       {Function{kEmptyStringIndex, kEmptyStringIndex, kEmptyStringIndex},
        kNullFunctionId});
@@ -218,28 +253,16 @@ void GProfileBuilder::WriteSampleTypes(
         string_table_.InternString(base::StringView(value_type.type));
     int64_t unit =
         string_table_.InternString(base::StringView(value_type.unit));
-    // Add message later, remember protozero does not allow you to interleave
-    // these write calls.
+    // Add message later, remember protozero does not allow you to
+    // interleave these write calls.
     auto* sample_type = result_->add_sample_type();
     sample_type->set_type(type);
     sample_type->set_unit(unit);
   }
 }
 
-bool GProfileBuilder::AddSample(const protozero::PackedVarInt& location_ids,
-                                const protozero::PackedVarInt& values) {
-  PERFETTO_CHECK(!finalized_);
-  if (location_ids.size() == 0) {
-    return false;
-  }
-  auto* sample = result_->add_sample();
-  sample->set_value(values);
-  sample->set_location_id(location_ids);
-  return true;
-}
-
 bool GProfileBuilder::AddSample(const Stack::Decoder& stack,
-                                const protozero::PackedVarInt& values) {
+                                const std::vector<int64_t>& values) {
   PERFETTO_CHECK(!finalized_);
 
   auto it = stack.entries();
@@ -256,7 +279,7 @@ bool GProfileBuilder::AddSample(const Stack::Decoder& stack,
       uint32_t callsite_id = entry.has_callsite_id()
                                  ? entry.callsite_id()
                                  : entry.annotated_callsite_id();
-      return AddSample(
+      return samples_.AddSample(
           GetLocationIdsForCallsite(CallsiteId(callsite_id), annotated),
           values);
     }
@@ -288,7 +311,7 @@ bool GProfileBuilder::AddSample(const Stack::Decoder& stack,
                                                 CallsiteAnnotation::kNone));
     }
   }
-  return AddSample(location_ids, values);
+  return samples_.AddSample(location_ids, values);
 }
 
 void GProfileBuilder::Finalize() {
@@ -298,6 +321,7 @@ void GProfileBuilder::Finalize() {
   WriteMappings();
   WriteFunctions();
   WriteLocations();
+  samples_.WriteTo(*result_.get());
   finalized_ = true;
 }
 
@@ -599,8 +623,8 @@ void GProfileBuilder::WriteMapping(uint64_t mapping_id) {
 }
 
 void GProfileBuilder::WriteMappings() {
-  // The convention in pprof files is to write the mapping for the main binary
-  // first. So lets do just that.
+  // The convention in pprof files is to write the mapping for the main
+  // binary first. So lets do just that.
   std::optional<uint64_t> main_mapping_id = GuessMainBinary();
   if (main_mapping_id) {
     WriteMapping(*main_mapping_id);

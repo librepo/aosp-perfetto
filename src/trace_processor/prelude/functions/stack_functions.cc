@@ -102,7 +102,7 @@ struct CatStacksFunction : public SqlFunction {
         case SqlValue::kLong:
         case SqlValue::kDouble:
           return sqlite_utils::InvalidArgumentTypeError(
-              "entry", arg_index, value.type, SqlValue::kBytes,
+              "entry", arg_index, value, SqlValue::kBytes,
               SqlValue::kString, SqlValue::kNull);
       }
     }

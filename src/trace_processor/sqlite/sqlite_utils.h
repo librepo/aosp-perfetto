@@ -181,16 +181,29 @@ inline base::Status FormatErrorMessage(sqlite3_stmt* stmt,
   return FormatErrorMessage(sql.value(), db, error_code);
 }
 
-inline base::Status PrepareStmt(sqlite3* db,
-                                const char* sql,
-                                ScopedStmt* stmt,
-                                const char** tail) {
+inline base::StatusOr<ScopedStmt> PrepareStmt(sqlite3* db,
+                                              const char* sql,
+                                              const char** tail) {
+  ScopedStmt stmt;
   sqlite3_stmt* raw_stmt = nullptr;
   int err = sqlite3_prepare_v2(db, sql, -1, &raw_stmt, tail);
-  stmt->reset(raw_stmt);
+  stmt.reset(raw_stmt);
   if (err != SQLITE_OK)
     return base::ErrStatus("%s", FormatErrorMessage(sql, db, err).c_message());
-  return base::OkStatus();
+  return std::move(stmt);
+}
+
+inline base::StatusOr<ScopedStmt> PrepareStmt(sqlite3* db,
+                                              std::string_view sql) {
+  ScopedStmt stmt;
+  sqlite3_stmt* raw_stmt = nullptr;
+  int err = sqlite3_prepare_v2(db, sql.data(), static_cast<int>(sql.size()),
+                               &raw_stmt, nullptr);
+  stmt.reset(raw_stmt);
+  if (err != SQLITE_OK)
+    return base::ErrStatus("%s",
+                           FormatErrorMessage(sql.data(), db, err).c_message());
+  return std::move(stmt);
 }
 
 inline bool IsStmtDone(sqlite3_stmt* stmt) {
@@ -304,18 +317,18 @@ base::StatusOr<SqlValue> ExtractArgument(size_t argc,
                                          ExpectedTypesSet expected_types);
 base::Status InvalidArgumentTypeError(const char* argument_name,
                                       size_t arg_index,
-                                      SqlValue::Type actual_type,
+                                      SqlValue value,
                                       ExpectedTypesSet expected_types);
 }  // namespace internal
 
 template <typename... args>
 base::Status InvalidArgumentTypeError(const char* argument_name,
                                       size_t arg_index,
-                                      SqlValue::Type actual_type,
+                                      SqlValue value,
                                       SqlValue::Type expected_type,
                                       args... expected_type_args) {
   return internal::InvalidArgumentTypeError(
-      argument_name, arg_index, actual_type,
+      argument_name, arg_index, value,
       internal::ToExpectedTypesSet(expected_type, expected_type_args...));
 }
 
