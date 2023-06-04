@@ -46,13 +46,14 @@ std::string ToExpectedTypesString(ExpectedTypesSet expected_types) {
 
 base::Status InvalidArgumentTypeError(const char* argument_name,
                                       size_t arg_index,
-                                      SqlValue::Type actual_type,
+                                      SqlValue value,
                                       ExpectedTypesSet expected_types) {
   return ToInvalidArgumentError(
       argument_name, arg_index,
-      base::ErrStatus("does not have expected type. Expected %s but found %s",
+      base::ErrStatus("(%s) does not have expected type. Expected %s but found %s",
+                      value.DebugString().c_str(),
                       ToExpectedTypesString(expected_types).c_str(),
-                      SqliteTypeToFriendlyString(actual_type)));
+                      SqliteTypeToFriendlyString(value.type)));
 }
 
 base::StatusOr<SqlValue> ExtractArgument(size_t argc,
@@ -67,7 +68,7 @@ base::StatusOr<SqlValue> ExtractArgument(size_t argc,
   SqlValue value = sqlite_utils::SqliteValueToSqlValue(argv[arg_index]);
 
   if (!expected_types.test(value.type)) {
-    return InvalidArgumentTypeError(argument_name, arg_index, value.type,
+    return InvalidArgumentTypeError(argument_name, arg_index, value,
                                     expected_types);
   }
 

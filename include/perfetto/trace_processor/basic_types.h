@@ -214,6 +214,8 @@ struct PERFETTO_EXPORT_COMPONENT SqlValue {
 
   bool is_null() const { return type == Type::kNull; }
 
+  std::string DebugString();
+
   // Up to 1 of these fields can be accessed depending on |type|.
   union {
     // This string will be owned by the iterator that returned it and is valid

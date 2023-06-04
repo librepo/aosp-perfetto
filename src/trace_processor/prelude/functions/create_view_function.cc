@@ -51,8 +51,7 @@ class CreatedViewFunction final
     base::Status Column(sqlite3_context* context, int N);
 
    private:
-    ScopedStmt scoped_stmt_;
-    sqlite3_stmt* stmt_ = nullptr;
+    ScopedStmt stmt_;
     CreatedViewFunction* table_ = nullptr;
     bool is_eof_ = false;
     int next_call_count_ = 0;
@@ -65,8 +64,13 @@ class CreatedViewFunction final
   std::unique_ptr<SqliteTable::BaseCursor> CreateCursor() final;
   int BestIndex(const QueryConstraints& qc, BestIndexInfo* info) final;
 
+  base::StatusOr<ScopedStmt> GetOrCreateStatement();
+  void ReturnStatementForReuse(ScopedStmt stmt);
+
  private:
   Schema CreateSchema();
+
+  base::StatusOr<ScopedStmt> CreateStatement();
 
   bool IsReturnValueColumn(size_t i) const {
     PERFETTO_DCHECK(i < schema().columns().size());
@@ -91,6 +95,9 @@ class CreatedViewFunction final
 
   std::string prototype_str_;
   std::string sql_defn_str_;
+
+  // A prepared statement to be reused across function invocations.
+  std::optional<ScopedStmt> prepared_stmt_;
 };
 
 CreatedViewFunction::CreatedViewFunction(sqlite3* db, void*) : db_(db) {}
@@ -132,30 +139,17 @@ base::Status CreatedViewFunction::Init(int argc,
   }
 
   // Verify that the provided SQL prepares to a statement correctly.
-  ScopedStmt stmt;
-  sqlite3_stmt* raw_stmt = nullptr;
-  int ret = sqlite3_prepare_v2(db_, sql_defn_str_.data(),
-                               static_cast<int>(sql_defn_str_.size()),
-                               &raw_stmt, nullptr);
-  stmt.reset(raw_stmt);
-  if (ret != SQLITE_OK) {
-    return base::ErrStatus(
-        "%s: Failed to prepare SQL statement for function. "
-        "Check the SQL defintion this function for syntax errors.\n%s",
-        prototype_.function_name.c_str(),
-        sqlite_utils::FormatErrorMessage(
-            raw_stmt, base::StringView(sql_defn_str_), db_, ret)
-            .c_message());
-  }
+  base::StatusOr<ScopedStmt> stmt = CreateStatement();
+  RETURN_IF_ERROR(stmt.status());
 
   // Verify that every argument name in the function appears in the
   // argument list.
   //
   // We intentionally loop from 1 to |used_param_count| because SQL
   // parameters are 1-indexed *not* 0-indexed.
-  int used_param_count = sqlite3_bind_parameter_count(stmt.get());
+  int used_param_count = sqlite3_bind_parameter_count(*stmt.value());
   for (int i = 1; i <= used_param_count; ++i) {
-    const char* name = sqlite3_bind_parameter_name(stmt.get(), i);
+    const char* name = sqlite3_bind_parameter_name(*stmt.value(), i);
 
     if (!name) {
       return base::ErrStatus(
@@ -187,7 +181,8 @@ base::Status CreatedViewFunction::Init(int argc,
 
   // Verify that the prepared statement column count matches the return
   // count.
-  uint32_t col_count = static_cast<uint32_t>(sqlite3_column_count(stmt.get()));
+  uint32_t col_count =
+      static_cast<uint32_t>(sqlite3_column_count(*stmt.value()));
   if (col_count != return_values_.size()) {
     return base::ErrStatus(
         "%s: number of return values %u does not match SQL statement column "
@@ -197,7 +192,7 @@ base::Status CreatedViewFunction::Init(int argc,
 
   // Verify that the return names matches the prepared statment column names.
   for (uint32_t i = 0; i < col_count; ++i) {
-    const char* name = sqlite3_column_name(stmt.get(), static_cast<int>(i));
+    const char* name = sqlite3_column_name(*stmt.value(), static_cast<int>(i));
     if (name != return_values_[i].name()) {
       return base::ErrStatus(
           "%s: column %s at index %u does not match return value name %s.",
@@ -205,6 +200,8 @@ base::Status CreatedViewFunction::Init(int argc,
           return_values_[i].name().c_str());
     }
   }
+
+  ReturnStatementForReuse(std::move(stmt.value()));
 
   // Now we've parsed prototype and return values, create the schema.
   *schema = CreateSchema();
@@ -268,10 +265,48 @@ int CreatedViewFunction::BestIndex(const QueryConstraints& qc,
   return SQLITE_OK;
 }
 
+base::StatusOr<ScopedStmt> CreatedViewFunction::GetOrCreateStatement() {
+  if (prepared_stmt_) {
+    auto stmt = std::move(*prepared_stmt_);
+    prepared_stmt_.reset();
+    return std::move(stmt);
+  }
+  return CreateStatement();
+}
+
+base::StatusOr<ScopedStmt> CreatedViewFunction::CreateStatement() {
+  PERFETTO_TP_TRACE(metatrace::Category::FUNCTION, "CreatedViewFunction::CreateStatement", [&](metatrace::Record* r) {
+    r->AddArg("Function", prototype_.function_name);
+  });
+  auto stmt_or_error = sqlite_utils::PrepareStmt(db_, sql_defn_str_);
+  if (!stmt_or_error.ok()) {
+    return base::ErrStatus(
+        "%s: Failed to prepare SQL statement for function. "
+        "Check the SQL defintion this function for syntax errors.\n%s",
+        prototype_.function_name.c_str(), stmt_or_error.status().c_message());
+  }
+  return std::move(stmt_or_error.value());
+}
+
+void CreatedViewFunction::ReturnStatementForReuse(ScopedStmt stmt) {
+  PERFETTO_TP_TRACE(metatrace::Category::FUNCTION, "CreatedViewFunction::ReturnStatementForReuse", [&](metatrace::Record* r) {
+    r->AddArg("Function", prototype_.function_name);
+    r->AddArg("statement_valid", std::to_string(!!stmt));
+  });
+  if (!stmt) {
+    return;
+  }
+  sqlite3_reset(stmt.get());
+  sqlite3_clear_bindings(stmt.get());
+  prepared_stmt_ = std::move(stmt);
+}
+
 CreatedViewFunction::Cursor::Cursor(CreatedViewFunction* table)
     : SqliteTable::BaseCursor(table), table_(table) {}
 
-CreatedViewFunction::Cursor::~Cursor() = default;
+CreatedViewFunction::Cursor::~Cursor() {
+  table_->ReturnStatementForReuse(std::move(stmt_));
+}
 
 base::Status CreatedViewFunction::Cursor::Filter(const QueryConstraints& qc,
                                                  sqlite3_value** argv,
@@ -281,6 +316,8 @@ base::Status CreatedViewFunction::Cursor::Filter(const QueryConstraints& qc,
                       r->AddArg("Function",
                                 table_->prototype_.function_name.c_str());
                     });
+
+  table_->ReturnStatementForReuse(std::move(stmt_));
 
   auto col_to_arg_idx = [this](int col) {
     return static_cast<uint32_t>(col) -
@@ -316,7 +353,7 @@ base::Status CreatedViewFunction::Cursor::Filter(const QueryConstraints& qc,
     seen_argument_constraints++;
   }
 
-  // Verify that we saw one valid constriant for every input argument.
+  // Verify that we saw one valid constraint for every input argument.
   if (seen_argument_constraints < table_->prototype_.arguments.size()) {
     return base::ErrStatus(
         "%s: missing value for input argument. Saw %zu arguments but expected "
@@ -326,15 +363,11 @@ base::Status CreatedViewFunction::Cursor::Filter(const QueryConstraints& qc,
   }
 
   // Prepare the SQL definition as a statement using SQLite.
-  // TODO(lalitm): see if we can reuse this prepared statement rather than
-  // creating it very time.
   // TODO(lalitm): measure and implement whether it would be a good idea to
   // forward constraints here when we build the nested query.
-  int ret = sqlite3_prepare_v2(table_->db_, table_->sql_defn_str_.data(),
-                               static_cast<int>(table_->sql_defn_str_.size()),
-                               &stmt_, nullptr);
-  scoped_stmt_.reset(stmt_);
-  PERFETTO_CHECK(ret == SQLITE_OK);
+  auto stmt = table_->GetOrCreateStatement();
+  RETURN_IF_ERROR(stmt.status());
+  stmt_ = std::move(*stmt);
 
   // Bind all the arguments to the appropriate places in the function.
   for (size_t i = 0; i < qc.constraints().size(); ++i) {
@@ -351,7 +384,7 @@ base::Status CreatedViewFunction::Cursor::Filter(const QueryConstraints& qc,
     PERFETTO_DCHECK(index < table_->prototype_.arguments.size());
 
     const auto& arg = table_->prototype_.arguments[index];
-    auto status = MaybeBindArgument(stmt_, table_->prototype_.function_name,
+    auto status = MaybeBindArgument(*stmt_, table_->prototype_.function_name,
                                     arg, argv[i]);
     RETURN_IF_ERROR(status);
   }
@@ -363,15 +396,22 @@ base::Status CreatedViewFunction::Cursor::Filter(const QueryConstraints& qc,
 }
 
 base::Status CreatedViewFunction::Cursor::Next() {
-  int ret = sqlite3_step(stmt_);
+  PERFETTO_TP_TRACE(metatrace::Category::FUNCTION, "CreatedViewFunction::Cursor::Next");
+  if (is_eof_) {
+    return base::OkStatus();
+  }
+  int ret = sqlite3_step(*stmt_);
   is_eof_ = ret == SQLITE_DONE;
   next_call_count_++;
   if (ret != SQLITE_ROW && ret != SQLITE_DONE) {
     return base::ErrStatus(
         "%s: SQLite error while stepping statement: %s",
         table_->prototype_.function_name.c_str(),
-        sqlite_utils::FormatErrorMessage(stmt_, std::nullopt, table_->db_, ret)
+        sqlite_utils::FormatErrorMessage(*stmt_, std::nullopt, table_->db_, ret)
             .c_message());
+  }
+  if (is_eof_) {
+    table_->ReturnStatementForReuse(std::move(stmt_));
   }
   return base::OkStatus();
 }
@@ -383,7 +423,7 @@ bool CreatedViewFunction::Cursor::Eof() {
 base::Status CreatedViewFunction::Cursor::Column(sqlite3_context* ctx, int i) {
   size_t idx = static_cast<size_t>(i);
   if (table_->IsReturnValueColumn(idx)) {
-    sqlite3_result_value(ctx, sqlite3_column_value(stmt_, i));
+    sqlite3_result_value(ctx, sqlite3_column_value(*stmt_, i));
   } else if (table_->IsArgumentColumn(idx)) {
     // TODO(lalitm): it may be more appropriate to keep a note of the arguments
     // which we passed in and return them here. Not doing this to because it

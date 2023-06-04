@@ -104,3 +104,15 @@ SELECT CREATE_FUNCTION(
   'INT',
   'SELECT COUNT(1) FROM slice WHERE name GLOB $slice_glob;'
 );
+
+SELECT CREATE_FUNCTION('SLICE_SELF_DUR(id INT)', 'INT',
+'
+ SELECT
+   current.dur - IFNULL((
+    SELECT sum(child.dur)
+    FROM descendant_slice(current.id) child
+    WHERE child.depth = current.depth + 1
+  ), 0)
+ FROM SLICE current
+ WHERE current.id = $id
+');
