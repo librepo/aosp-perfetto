@@ -25,6 +25,7 @@
 
 #include "src/protozero/filtering/filter_bytecode_parser.h"
 #include "src/protozero/filtering/message_tokenizer.h"
+#include "src/protozero/filtering/string_rewriter.h"
 
 namespace protozero {
 
@@ -88,6 +89,9 @@ class MessageFilter {
   // In order for this to succeed all the fields in the path must be allowed
   // in the filter and must be a nested message type.
   bool SetFilterRoot(const uint32_t* field_ids, size_t num_fields);
+
+  // Sets the string rewriter.
+  void SetStringRewriter(StringRewriter rewriter);
 
   // Takes an input message, fragmented in arbitrary slices, and returns a
   // filtered message in output.
@@ -181,11 +185,29 @@ class MessageFilter {
     uint8_t* size_field = nullptr;
     uint32_t size_field_len = 0;
 
-    // When true the next |eat_next_bytes| are copied as-is in output.
-    // It seems that keeping this field at the end rather than next to
-    // |eat_next_bytes| makes the filter a little (but measurably) faster.
-    // (likely something related with struct layout vs cache sizes).
-    bool passthrough_eaten_bytes = false;
+    // The pointer to the size field used to update the size of the string if
+    // the string is rewritten. As most strings will not be rewritten, we
+    // speculate on this fact and attempt to simply copy the string as-is to the
+    // ouput. When we reach the end of the string, we see if a rewrite was
+    // required and if so, we will overwrite the bytes and update the size of
+    // the string and the output pointer.
+    uint8_t* string_rewrite_size_field = nullptr;
+    uint32_t string_rewrite_size_field_len = 0;
+
+    // The pointer to the start of the string to update the string if it is
+    // rewritten. See the comment on |string_rewrite_size_field| above.
+    uint8_t* string_rewrite_ptr = nullptr;
+
+    // How |eat_next_bytes| should be handled. It seems that keeping this field
+    // at the end rather than next to |eat_next_bytes| makes the filter a little
+    // (but measurably) faster. (likely something related with struct layout vs
+    // cache sizes).
+    enum EatenBytesHandling {
+      kPassthrough,
+      kRewriteString,
+      kDrop,
+    };
+    EatenBytesHandling eaten_bytes_handling = EatenBytesHandling::kDrop;
   };
 
   uint32_t out_written() { return static_cast<uint32_t>(out_ - &out_buf_[0]); }
@@ -196,6 +218,7 @@ class MessageFilter {
   uint32_t root_msg_index_ = 0;
 
   FilterBytecodeParser filter_;
+  StringRewriter string_rewriter_;
   MessageTokenizer tokenizer_;
   std::vector<StackState> stack_;
 

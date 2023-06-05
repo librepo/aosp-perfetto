@@ -103,15 +103,29 @@ bool FilterBytecodeParser::LoadInternal(const uint8_t* bytecode_data,
     }
 
     if (opcode == kFilterOpcode_SimpleField ||
-        opcode == kFilterOpcode_NestedField) {
+        opcode == kFilterOpcode_NestedField ||
+        opcode == kFilterOpcode_RewriteString) {
       // Field words are organized as follow:
-      // MSB: 1 if allowed, 0 if not allowed.
+      // B31: 1 if allowed, 0 if not allowed.
+      // B30: 1 if string rewrite is required, 0 if otherwise.
       // Remaining bits:
       //   Message index in the case of nested (non-simple) messages.
-      //   0x7f..f in the case of simple messages.
-      uint32_t msg_id;
+      //   Chain index in the case of string rewrite.
+      //   0x3f..f in the case of simple messages.
+      uint32_t field_state;
       if (opcode == kFilterOpcode_SimpleField) {
-        msg_id = kSimpleField;
+        field_state = kSimpleField;
+      } else if (opcode == kFilterOpcode_RewriteString) {
+        // The next word in the bytecode contains the chain id.
+        if (!has_next_word) {
+          PERFETTO_DLOG(
+              "bytecode error @ word %zu: unterminated string rewrite", i);
+          return false;
+        }
+        uint32_t chain_id = words[++i];
+        field_state = kRewriteString | words[++i];
+        max_string_rewrite_chain_id_ =
+            std::max(max_string_rewrite_chain_id_.value_or(0), chain_id);
       } else {  // FILTER_OPCODE_NESTED_FIELD
         // The next word in the bytecode contains the message index.
         if (!has_next_word) {
@@ -119,17 +133,17 @@ bool FilterBytecodeParser::LoadInternal(const uint8_t* bytecode_data,
                         i);
           return false;
         }
-        msg_id = words[++i];
-        max_msg_index = std::max(max_msg_index, msg_id);
+        field_state = words[++i];
+        max_msg_index = std::max(max_msg_index, field_state);
       }
 
       if (field_id < kDirectlyIndexLimit) {
-        add_directly_indexed_field(field_id, msg_id);
+        add_directly_indexed_field(field_id, field_state);
       } else {
         // In the case of a large field id (rare) we waste an extra word and
         // represent it as a range. Doesn't make sense to introduce extra
         // complexity to deal with rare cases like this.
-        add_range(field_id, field_id + 1, msg_id);
+        add_range(field_id, field_id + 1, field_state);
       }
     } else if (opcode == kFilterOpcode_SimpleFieldRange) {
       if (!has_next_word) {
@@ -189,7 +203,7 @@ bool FilterBytecodeParser::LoadInternal(const uint8_t* bytecode_data,
 FilterBytecodeParser::QueryResult FilterBytecodeParser::Query(
     uint32_t msg_index,
     uint32_t field_id) {
-  FilterBytecodeParser::QueryResult res{false, 0u};
+  FilterBytecodeParser::QueryResult res{0u, false, false, false};
   if (static_cast<uint64_t>(msg_index) + 1 >=
       static_cast<uint64_t>(message_offset_.size())) {
     return res;
@@ -223,9 +237,11 @@ FilterBytecodeParser::QueryResult FilterBytecodeParser::Query(
   }    // if (field_id >= num_directly_indexed)
 
   res.allowed = (field_state & kAllowed) != 0;
-  res.nested_msg_index = field_state & ~kAllowed;
-  PERFETTO_DCHECK(res.simple_field() ||
-                  res.nested_msg_index < message_offset_.size() - 1);
+  res.rewrite_string = (field_state & kRewriteString) != 0;
+  res.nested_message = !res.rewrite_string && field_state != kSimpleField;
+  res.arg = field_state & ~kAllowed & ~kRewriteString;
+  PERFETTO_DCHECK(!res.nested_message ||
+                  res.nested_msg_index() < message_offset_.size() - 1);
   return res;
 }
 

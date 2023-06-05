@@ -3167,7 +3167,36 @@ message TraceConfig {
   // Introduced in Android S, but it was broken (b/195065199). Reintroduced in
   // Android T with a different field number.
   message TraceFilter {
+    //=========================
+    // Filter bytecode.
+    //=========================
+
+    // The bytecode as implemented in Android T.
     optional bytes bytecode = 1;
+
+    // The bytecode as implemented in Android U. Adds support for string
+    // rewriting.
+    optional bytes bytecode_v2 = 2;
+
+    //=========================
+    // String rewriting
+    //=========================
+
+    // How strings should be rewritten.
+    enum StringRewritePolicy {
+      UNSPECIFIED = 0;
+      REPLACE = 1;
+      GLOBAL_REPLACE = 2;
+      STOP_ON_MATCH = 3;
+      STOP_ON_PARTIAL_MATCH = 4;
+    }
+    message StringRewriteRule {
+      optional StringRewritePolicy policy = 1;
+      optional string search_pattern = 2;
+      optional string rewrite_pattern = 3;
+    }
+    message StringRewriteChain { repeated StringRewriteRule rules = 1; }
+    repeated StringRewriteChain string_rewrite_chains = 4;
   }
   // old field number for trace_filter
   reserved 32;

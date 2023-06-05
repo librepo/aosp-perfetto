@@ -19,8 +19,10 @@
 
 #include <stddef.h>
 #include <stdint.h>
-
+#include <optional>
 #include <vector>
+
+#include "perfetto/base/logging.h"
 
 namespace protozero {
 
@@ -44,17 +46,28 @@ class FilterBytecodeParser {
  public:
   // Result of a Query() operation
   struct QueryResult {
-    bool allowed;  // Whether the field is allowed at all or no.
+    uint32_t arg;  // A varidiac field whose value depends on the other fields.
+    bool allowed;  // Whether the field is allowed.
+    bool nested_message;  // Whether the field is a nested message.
+    bool rewrite_string;  // Whether the field is a string to be rewritten.
 
-    // If |allowed|==true && simple_field()==false, this tells the message index
-    // of the nested field that should be used when recursing in the parser.
-    uint32_t nested_msg_index;
+    // If |allowed|==true && =simple_field()==false, this tells the message
+    // index of the nested field that should be used when recursing in the
+    // parser.
+    uint32_t nested_msg_index() const {
+      PERFETTO_DCHECK(allowed && nested_message && !rewrite_string);
+      return arg;
+    }
 
-    // If |allowed|==true, specifies if the field is of a simple type (varint,
-    // fixed32/64, string or byte) or a nested field that needs recursion.
-    // In the latter case the caller is expected to use |nested_msg_index| for
-    // the next Query() calls.
-    bool simple_field() const { return nested_msg_index == kSimpleField; }
+    // If |allowed|==kAllowNestedMessage, this tells the message index of the
+    // nested field that should be used when recursing in the parser.
+    uint32_t string_rewrite_chain() const {
+      PERFETTO_DCHECK(allowed && !nested_message && rewrite_string);
+      return arg;
+    }
+  };
+
+  // Arguments for loading a filter.
   };
 
   // Loads a filter. The filter data consists of a sequence of varints which
@@ -69,9 +82,15 @@ class FilterBytecodeParser {
   void Reset();
   void set_suppress_logs_for_fuzzer(bool x) { suppress_logs_for_fuzzer_ = x; }
 
+  // Returns the maximum chain id seen for string rewrites.
+  std::optional<uint32_t> max_string_rewrite_chain_id() const {
+    return max_string_rewrite_chain_id_;
+  }
+
  private:
   static constexpr uint32_t kDirectlyIndexLimit = 128;
   static constexpr uint32_t kAllowed = 1u << 31u;
+  static constexpr uint32_t kRewriteString = 1u << 30u;
   static constexpr uint32_t kSimpleField = 0x7fffffff;
 
   bool LoadInternal(const uint8_t* filter_data, size_t len);
@@ -97,16 +116,21 @@ class FilterBytecodeParser {
   // [N + 6] -> Field state for fields in range 2 (below)
 
   // The "field state" word is as follows:
-  // Bit 31: 0 if the field is disallowed, 1 if allowed.
+  // Bit 31: 1 if the field is allowed, 0 if disallowed.
   //         Only directly indexed fields can be 0 (it doesn't make sense to add
   //         a range and then say "btw it's NOT allowed".. don't add it then.
   //         0 is only used for filling gaps in the directly indexed bucket.
-  // Bits [30..0] (only when MSB == allowed):
-  //  0x7fffffff: The field is "simple" (varint, fixed32/64, string, bytes) and
+  // Bit 30: 1 if the field is a string field to be rewritten, 0 otherwise
+  // Bits [29..0] (only when MSB == allowed):
+  //  0x3fffffff: The field is "simple" (varint, fixed32/64, string, bytes) and
   //      can be directly passed through in output. No recursion is needed.
-  //  [0, 7ffffffe]: The field is a nested submessage. The value is the index
-  //     that must be passed as first argument to the next Query() calls.
-  //     Note that the message index is purely a monotonic counter in the
+  //  [0, 3ffffffe]:
+  //     b) If bit 30 is 1: the field is a string to be rewritten. The value is
+  //     the index of the string rewrite chain which should be passed to
+  //     StringRewriter::Query().
+  //     b) If bit 30 is 0: the field is a nested submessage. The value is
+  //     the index that must be passed as first argument to the next Query()
+  //     calls. Note that the message index is purely a monotonic counter in the
   //     filter bytecode, has no proto-equivalent match (unlike field ids).
   std::vector<uint32_t> words_;
 
@@ -115,6 +139,9 @@ class FilterBytecodeParser {
   // Nth message start.
   // message_offset_.size() - 2 == the max message id that can be parsed.
   std::vector<uint32_t> message_offset_;
+
+  // The largest seen chain id for string rewrites in the bytecode.
+  std::optional<uint32_t> max_string_rewrite_chain_id_;
 
   bool suppress_logs_for_fuzzer_ = false;
 };
