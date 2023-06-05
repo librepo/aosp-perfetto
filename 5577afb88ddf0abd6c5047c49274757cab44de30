@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d43fa45_2b863b4b",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-05T16:56:22Z",
+      "side": 1,
+      "message": "This should probably be in the perfetto stdlib not a metric. has a number of advantages (only gets run once) doesn\u0027t imply that there should be a proto etc.\n\nMight live in Chrome one day soon.",
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d25a3a8_74f971c2",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-05T16:56:22Z",
+      "side": 1,
+      "message": "Why are we using LatencyInfo and not EventLatency? event_latency_scroll_jank_cause already filters to coalesced events why are we doing it again?\n\nIs this just for trace_id? LatencyInfo is deprecated so ideally we wouldn\u0027t rely on it.",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e5d35a2_94936a52",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-05T16:56:22Z",
+      "side": 1,
+      "message": "nit: remove spaces",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d4d417_a65742b5",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-05T16:56:22Z",
+      "side": 1,
+      "message": "latency_info_end_ts?\n\npresentation_timestamp \u003d\u003d end_ts?",
+      "range": {
+        "startLine": 55,
+        "startChar": 87,
+        "endLine": 55,
+        "endChar": 93
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0315849_22c89b81",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-05T16:56:22Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 60,
+        "startChar": 57,
+        "endLine": 60,
+        "endChar": 58
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dad60c2e_c4810dda",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-05T16:56:22Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 1
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a91506c5_c086566b",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-05T16:56:22Z",
+      "side": 1,
+      "message": "This only determines the cause for V2 version of jank, if they aren\u0027t janky in v2 but janky in v3 we won\u0027t have a cause here for example.\n\nThis also means this metric has to compute the whole V2 logic to just get causes. Could we refactor this so that event_latency_scroll_jank_cause is in the stdlib and we just change which table of EventLatencies are considered \"janky\"",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "110ccb90_f6335828",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-05T16:56:22Z",
+      "side": 1,
+      "message": "nit: tab character",
+      "range": {
+        "startLine": 127,
+        "startChar": 85,
+        "endLine": 127,
+        "endChar": 86
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306010b3_0b3f0e1d",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-05T16:56:22Z",
+      "side": 1,
+      "message": "Vsync\u0027s aren\u0027t constant, some devices dynamically change their refresh rate. I\u0027m not sure how common that is during scrolling but this might not be correct in those cases. Is the vsync rate not visible in the trace in some other way (vsync calls or frame reporter should know)",
+      "range": {
+        "startLine": 153,
+        "startChar": 7,
+        "endLine": 153,
+        "endChar": 34
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e8db33_64657073",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-05T16:56:22Z",
+      "side": 1,
+      "message": "What is this cause for except for a mismatch between V2 \u0026 v3 cause analysis?",
+      "range": {
+        "startLine": 172,
+        "startChar": 92,
+        "endLine": 172,
+        "endChar": 115
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "934c4c09_1e447771",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-05T16:56:22Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be restricted to Gesture_Scroll_Update (and others)? Otherwise TouchStart frames might be counted as well?\n\nI.E. frames outside of the scroll.",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 27
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8db411ba_9972dc22",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-05T16:56:22Z",
+      "side": 1,
+      "message": "Missed frames / missed frames + unique frames presented.\n\nDon\u0027t unique frames presented + missed frames have overlap? So the denominator is larger than it should be?",
+      "range": {
+        "startLine": 190,
+        "startChar": 21,
+        "endLine": 190,
+        "endChar": 53
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
