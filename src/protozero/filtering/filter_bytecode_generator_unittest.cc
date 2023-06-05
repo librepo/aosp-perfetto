@@ -109,9 +109,9 @@ TEST(FilterBytecodeGeneratorTest, Nested) {
 
   // Check root message.
   EXPECT_TRUE(parser.Query(0, 1).allowed);
-  EXPECT_TRUE(parser.Query(0, 1).simple_field());
+  EXPECT_FALSE(parser.Query(0, 1).nested_msg_field());
   EXPECT_TRUE(parser.Query(0, 10).allowed);
-  EXPECT_TRUE(parser.Query(0, 10).simple_field());
+  EXPECT_FALSE(parser.Query(0, 10).nested_msg_field());
   EXPECT_TRUE(parser.Query(0, 11).allowed);
   EXPECT_EQ(parser.Query(0, 11).nested_msg_index, 3u);
   EXPECT_TRUE(parser.Query(0, 12).allowed);
@@ -130,13 +130,13 @@ TEST(FilterBytecodeGeneratorTest, Nested) {
   // Check message 2.
   EXPECT_FALSE(parser.Query(2, 11).allowed);
   EXPECT_TRUE(parser.Query(2, 21).allowed);
-  EXPECT_TRUE(parser.Query(2, 21).simple_field());
+  EXPECT_FALSE(parser.Query(2, 21).nested_msg_field());
 
   // Check message 3.
   EXPECT_TRUE(parser.Query(3, 1).allowed);
   EXPECT_EQ(parser.Query(3, 1).nested_msg_index, 0u);
   EXPECT_TRUE(parser.Query(3, 31).allowed);
-  EXPECT_TRUE(parser.Query(3, 31).simple_field());
+  EXPECT_FALSE(parser.Query(3, 31).nested_msg_field());
 }
 
 }  // namespace
