@@ -80,7 +80,7 @@ class PERFETTO_EXPORT_COMPONENT Message {
   // partial size that lies in the last chunk has to be backfilled.
   void inc_size_already_written(uint32_t sz) { size_already_written_ += sz; }
 
-  Message* nested_message() { return nested_message_; }
+  Message* nested_msg_field() { return nested_message_; }
 
   bool is_finalized() const { return finalized_; }
 
