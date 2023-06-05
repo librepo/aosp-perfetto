@@ -639,10 +639,10 @@ TEST(BitVectorUnittest, BuilderStressTest) {
 TEST(BitVectorUnittest, Not) {
   BitVector bv(10);
   bv.Set(2);
+  bv.Not();
 
-  BitVector not_bv = bv.Not();
-  EXPECT_FALSE(not_bv.IsSet(2));
-  EXPECT_EQ(not_bv.CountSetBits(), 9u);
+  EXPECT_FALSE(bv.IsSet(2));
+  EXPECT_EQ(bv.CountSetBits(), 9u);
 }
 
 TEST(BitVectorUnittest, Or) {
