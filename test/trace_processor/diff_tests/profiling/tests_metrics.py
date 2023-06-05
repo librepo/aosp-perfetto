@@ -109,3 +109,9 @@ class ProfilingMetrics(TestSuite):
         trace=Path('heap_graph.textproto'),
         query=Metric('java_heap_histogram'),
         out=Path('java_heap_histogram.out'))
+
+  def test_java_heap_histogram_tags(self):
+    return DiffTestBlueprint(
+        trace=Path('heap_class_tags.py'),
+        query=Metric('java_heap_histogram'),
+        out=Path('heap_class_tags.out'))

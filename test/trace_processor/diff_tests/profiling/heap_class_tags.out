@@ -1,0 +1,120 @@
+java_heap_histogram {
+  instance_stats {
+    upid: 2
+    process {
+      name: "system_server"
+      pid: 2
+    }
+    samples {
+      ts: 10
+      type_count {
+      type_name: "java.lang.Class<android.app.Activity>"
+        obj_count: 1
+        reachable_obj_count: 0
+        size_kb: 0
+        reachable_size_kb: 0
+        native_size_kb: 0
+        reachable_native_size_kb: 0
+      }
+      type_count {
+        type_name: "java.lang.Class<ChildOfActivity>"
+        obj_count: 1
+        reachable_obj_count: 0
+        size_kb: 0
+        reachable_size_kb: 0
+        native_size_kb: 0
+        reachable_native_size_kb: 0
+      }
+      type_count {
+        type_name: "java.lang.Class<GrandchildOfActivity>"
+        obj_count: 1
+        reachable_obj_count: 0
+        size_kb: 0
+        reachable_size_kb: 0
+        native_size_kb: 0
+        reachable_native_size_kb: 0
+      }
+      type_count {
+        type_name: "GrandchildOfActivity"
+        obj_count: 1
+        reachable_obj_count: 0
+        category: "android.app.Activity"
+        size_kb: 0
+        reachable_size_kb: 0
+        native_size_kb: 0
+        reachable_native_size_kb: 0
+        tag: "android.app.Activity"
+      }
+      type_count {
+        type_name: "java.lang.Class<android.os.Binder>"
+        obj_count: 1
+        reachable_obj_count: 0
+        size_kb: 0
+        reachable_size_kb: 0
+        native_size_kb: 0
+        reachable_native_size_kb: 0
+      }
+      type_count {
+        type_name: "java.lang.Class<ChildOfBinder>"
+        obj_count: 1
+        reachable_obj_count: 0
+        size_kb: 0
+        reachable_size_kb: 0
+        native_size_kb: 0
+        reachable_native_size_kb: 0
+      }
+      type_count {
+        type_name: "ChildOfBinder"
+        obj_count: 1
+        reachable_obj_count: 1
+        category: "android.os.Binder"
+        size_kb: 0
+        reachable_size_kb: 0
+        native_size_kb: 0
+        reachable_native_size_kb: 0
+        tag: "ROOT_JNI_GLOBAL"
+        tag: "android.os.Binder"
+      }
+      type_count {
+        type_name: "java.lang.ref.WeakReference"
+        obj_count: 1
+        reachable_obj_count: 1
+        size_kb: 0
+        reachable_size_kb: 0
+        native_size_kb: 0
+        reachable_native_size_kb: 0
+        tag: "ROOT_JNI_GLOBAL"
+      }
+      type_count {
+        type_name: "android.os.BinderProxy"
+        obj_count: 1
+        reachable_obj_count: 0
+        category: "android.os.BinderProxy"
+        size_kb: 0
+        reachable_size_kb: 0
+        native_size_kb: 0
+        reachable_native_size_kb: 0
+        tag: "android.os.BinderProxy"
+      }
+      type_count {
+        type_name: "aa.SomeListener$Stub$Proxy"
+        obj_count: 2
+        reachable_obj_count: 0
+        size_kb: 1
+        reachable_size_kb: 0
+        native_size_kb: 0
+        reachable_native_size_kb: 0
+        tag: "binder_proxy"
+      }
+      type_count {
+        type_name: "IHappenToOwnABinderProxy"
+        obj_count: 1
+        reachable_obj_count: 0
+        size_kb: 2
+        reachable_size_kb: 0
+        native_size_kb: 0
+        reachable_native_size_kb: 0
+      }
+    }
+  }
+}

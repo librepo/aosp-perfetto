@@ -35,21 +35,44 @@ WITH RECURSIVE cls_visitor(cls_id, category) AS (
 )
 SELECT * FROM cls_visitor;
 
+DROP TABLE IF EXISTS heap_binder_proxy_children;
+CREATE TABLE heap_binder_proxy_children AS
+SELECT o.id
+FROM heap_graph_object o JOIN android_special_classes special ON o.type_id = special.cls_id
+WHERE special.category = "android.os.BinderProxy";
+
+DROP TABLE IF EXISTS heap_binder_proxy_classes;
+CREATE TABLE heap_binder_proxy_classes AS
+SELECT DISTINCT o.type_id
+FROM (
+  SELECT DISTINCT r.owner_id as id
+  FROM heap_binder_proxy_children o JOIN heap_graph_reference r ON o.id = r.owned_id
+) p JOIN heap_graph_object o ON p.id = o.id JOIN heap_graph_class c ON o.type_id = c.id
+WHERE IFNULL(c.deobfuscated_name, c.name) GLOB "*$Stub$Proxy";
+
 DROP TABLE IF EXISTS heap_obj_histograms;
 CREATE TABLE heap_obj_histograms AS
 SELECT
   o.upid,
   o.graph_sample_ts,
   o.type_id AS cls_id,
+  (
+    SELECT o.root_type
+    WHERE o.root_type IN ("ROOT_JNI_GLOBAL", "ROOT_JNI_LOCAL")
+  ) as root_type,
+  (
+    SELECT "binder_proxy"
+    WHERE b.type_id is NOT NULL
+  ) as binder_proxy_tag,
   COUNT(1) AS obj_count,
   SUM(IIF(o.reachable, 1, 0)) AS reachable_obj_count,
   SUM(self_size) / 1024 AS size_kb,
   SUM(IIF(o.reachable, self_size, 0)) / 1024 AS reachable_size_kb,
   SUM(native_size) / 1024 AS native_size_kb,
   SUM(IIF(o.reachable, native_size, 0)) / 1024 AS reachable_native_size_kb
-FROM heap_graph_object o
-GROUP BY 1, 2, 3
-ORDER BY 1, 2, 3;
+FROM heap_graph_object o LEFT JOIN heap_binder_proxy_classes b on o.type_id = b.type_id
+GROUP BY 1, 2, 3, 4, 5
+ORDER BY 1, 2, 3, 4, 5;
 
 DROP VIEW IF EXISTS java_heap_histogram_output;
 CREATE VIEW java_heap_histogram_output AS
@@ -67,7 +90,18 @@ heap_obj_histogram_count_protos AS (
       'size_kb', size_kb,
       'reachable_size_kb', reachable_size_kb,
       'native_size_kb', native_size_kb,
-      'reachable_native_size_kb', reachable_native_size_kb
+      'reachable_native_size_kb', reachable_native_size_kb,
+      'tag', (
+        SELECT RepeatedField(tag)
+        FROM (
+          SELECT root_type as tag
+          UNION ALL
+          SELECT category as tag
+          UNION ALL
+          SELECT binder_proxy_tag as tag
+        )
+        WHERE tag IS NOT NULL
+      )
     )) AS count_protos
   FROM heap_obj_histograms hist
   JOIN heap_graph_class c ON hist.cls_id = c.id

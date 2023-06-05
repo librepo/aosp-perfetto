@@ -777,6 +777,11 @@ class Trace(object):
     event = packet.frame_timeline_event.frame_end
     event.cookie = cookie
 
+  def add_heap_graph(self, ts):
+    packet = self.add_packet()
+    packet.timestamp = ts
+    return packet.heap_graph
+
 
 def read_descriptor(file_name):
   with open(file_name, 'rb') as f:
