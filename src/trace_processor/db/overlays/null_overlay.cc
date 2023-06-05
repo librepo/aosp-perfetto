@@ -15,7 +15,9 @@
  */
 
 #include "src/trace_processor/db/overlays/null_overlay.h"
+#include <utility>
 #include "perfetto/ext/base/flat_hash_map.h"
+#include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/db/overlays/types.h"
 
 namespace perfetto {
@@ -36,13 +38,15 @@ TableBitVector NullOverlay::MapToTableBitVector(StorageBitVector s_bv,
   BitVector res = non_null_->Copy();
   res.UpdateSetBits(s_bv.bv);
 
+  BitVector not_non_null = non_null_->Copy();
+  not_non_null.Not();
+
   if (op != OverlayOp::kIsNull)
     return {std::move(res)};
 
   if (res.CountSetBits() == 0)
-    return {non_null_->Not()};
+    return {std::move(not_non_null)};
 
-  BitVector not_non_null = non_null_->Not();
   res.Or(not_non_null);
   return {std::move(res)};
 }
