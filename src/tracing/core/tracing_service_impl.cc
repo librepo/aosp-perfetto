@@ -22,7 +22,9 @@
 
 #include <cinttypes>
 #include <regex>
+#include <string>
 #include <unordered_set>
+#include "src/protozero/filtering/filter_bytecode_parser.h"
 
 #if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) && \
     !PERFETTO_BUILDFLAG(PERFETTO_OS_NACL)
@@ -789,9 +791,27 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
   std::unique_ptr<protozero::MessageFilter> trace_filter;
   if (cfg.has_trace_filter()) {
     const auto& filt = cfg.trace_filter();
-    const std::string& bytecode = filt.bytecode();
+    const std::string& bytecode_v1 = filt.bytecode();
+    const std::string& bytecode_v2 = filt.bytecode_v2();
+    const std::string& bytecode_v1_v2_patch = filt.bytecode_patch_v1_to_v2();
+
+    bool invalid_fields = !bytecode_v1.empty() && !bytecode_v2.empty();
+    invalid_fields |= !bytecode_v2.empty() && !bytecode_v1_v2_patch.empty();
+    invalid_fields |= bytecode_v1.empty() && !bytecode_v1_v2_patch.empty();
+    if (invalid_fields) {
+      MaybeLogUploadEvent(
+          cfg, uuid, PerfettoStatsdAtom::kTracedEnableTracingInvalidFilter);
+      return PERFETTO_SVC_ERR(
+          "Trace filter bytecode invalid fields specified, aborting");
+    }
+
+    const std::string& bytecode =
+        bytecode_v1.empty() ? bytecode_v2 : bytecode_v1;
+    protozero::FilterBytecodeParser::Patch bytecode_patch{
+        bytecode_v1_v2_patch.data(), bytecode_v1_v2_patch.size()};
     trace_filter.reset(new protozero::MessageFilter());
-    if (!trace_filter->LoadFilterBytecode(bytecode.data(), bytecode.size())) {
+    if (!trace_filter->LoadFilterBytecode(bytecode.data(), bytecode.size(),
+                                          bytecode_patch)) {
       MaybeLogUploadEvent(
           cfg, uuid, PerfettoStatsdAtom::kTracedEnableTracingInvalidFilter);
       return PERFETTO_SVC_ERR("Trace filter bytecode invalid, aborting");

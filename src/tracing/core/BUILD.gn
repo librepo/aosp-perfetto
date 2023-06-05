@@ -55,6 +55,7 @@ source_set("service") {
   deps = [
     ":core",
     "../../../gn:default_deps",
+    "../../../gn:re2",
     "../../../include/perfetto/tracing",
     "../../../protos/perfetto/common:zero",
     "../../../protos/perfetto/config:zero",

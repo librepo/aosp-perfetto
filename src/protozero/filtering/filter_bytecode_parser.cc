@@ -24,6 +24,63 @@
 #include "src/protozero/filtering/filter_bytecode_common.h"
 
 namespace protozero {
+namespace {
+
+using Decoder =
+    PackedRepeatedFieldIterator<proto_utils::ProtoWireType::kVarInt, uint32_t>;
+
+std::vector<uint32_t> PatchBytecode(std::vector<uint32_t> raw_words,
+                                    FilterBytecodeParser::Patch patch) {
+  if (patch.len == 0) {
+    return raw_words;
+  }
+
+  uint32_t take_words = 0;
+  uint32_t p_take_words = 0;
+
+  const uint8_t* data = static_cast<const uint8_t*>(patch.data);
+  bool packed_parse_err = false;
+
+  const uint32_t* raw_ptr = raw_words.data();
+  const uint32_t* raw_ptr_end = raw_words.data() + raw_words.size();
+
+  // An overestimation, but avoids reallocations.
+  std::vector<uint32_t> words;
+  words.reserve(raw_words.size() + patch.len);
+  for (Decoder it(data, patch.len, &packed_parse_err); it; ++it) {
+    // The first word will be the number of bytes to take from the bytecode.
+    uint32_t take = *it++;
+    if (!it || raw_ptr_end - raw_ptr < take)
+      return {};
+    take_words += take;
+    words.insert(words.end(), raw_ptr, raw_ptr + take);
+    raw_ptr += take;
+
+    // The next word will be the number of bytes to skip from the bytecode.
+    uint32_t skip = *it++;
+    if (!it || raw_ptr_end - raw_ptr < skip)
+      return {};
+    raw_ptr += skip;
+
+    // The next word will be the number of bytes to add from the patch.
+    uint32_t added = *it++;
+    for (uint32_t i = 0; i < added; ++i) {
+      if (!it)
+        return {};
+      words.emplace_back(*it++);
+    }
+    p_take_words += added;
+  }
+  // Verify that the number of words matches the counts which were totalled up.
+  PERFETTO_DCHECK(words.size() == take_words + p_take_words);
+
+  // We should have consumed all the bytes in the bytecode.
+  if (packed_parse_err || words.empty() || raw_ptr != raw_ptr_end)
+    return {};
+  return words;
+}
+
+}  // namespace
 
 void FilterBytecodeParser::Reset() {
   bool suppress = suppress_logs_for_fuzzer_;
@@ -31,9 +88,11 @@ void FilterBytecodeParser::Reset() {
   suppress_logs_for_fuzzer_ = suppress;
 }
 
-bool FilterBytecodeParser::Load(const void* filter_data, size_t len) {
+bool FilterBytecodeParser::Load(const void* filter_data,
+                                size_t len,
+                                Patch patch) {
   Reset();
-  bool res = LoadInternal(static_cast<const uint8_t*>(filter_data), len);
+  bool res = LoadInternal(static_cast<const uint8_t*>(filter_data), len, patch);
   // If load fails, don't leave the parser in a half broken state.
   if (!res)
     Reset();
@@ -41,19 +100,22 @@ bool FilterBytecodeParser::Load(const void* filter_data, size_t len) {
 }
 
 bool FilterBytecodeParser::LoadInternal(const uint8_t* bytecode_data,
-                                        size_t len) {
+                                        size_t len,
+                                        Patch patch) {
   // First unpack the varints into a plain uint32 vector, so it's easy to
   // iterate through them and look ahead.
-  std::vector<uint32_t> words;
+  std::vector<uint32_t> raw_words;
   bool packed_parse_err = false;
-  words.reserve(len);  // An overestimation, but avoids reallocations.
-  using BytecodeDecoder =
-      PackedRepeatedFieldIterator<proto_utils::ProtoWireType::kVarInt,
-                                  uint32_t>;
-  for (BytecodeDecoder it(bytecode_data, len, &packed_parse_err); it; ++it)
-    words.emplace_back(*it);
+  // An overestimation, but avoids reallocations.
+  raw_words.reserve(len);
+  for (Decoder it(bytecode_data, len, &packed_parse_err); it; ++it) {
+    raw_words.emplace_back(*it);
+  }
+  if (packed_parse_err || raw_words.empty())
+    return false;
 
-  if (packed_parse_err || words.empty())
+  std::vector<uint32_t> words = PatchBytecode(std::move(raw_words), patch);
+  if (words.empty())
     return false;
 
   perfetto::base::Hasher hasher;

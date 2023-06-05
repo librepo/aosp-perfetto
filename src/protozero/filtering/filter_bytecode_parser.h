@@ -67,9 +67,18 @@ class FilterBytecodeParser {
     }
   };
 
+  // Arguments for loading a filter.
+  struct Patch {
+    // The patch data consists of a sequence of varints which specify how
+    // filter_data should be patched. Can be nullptr.G
+    const void* data;
+    size_t len;
+  };
+
   // Loads a filter. The filter data consists of a sequence of varints which
-  // contains the filter opcodes and a final checksum.
-  bool Load(const void* filter_data, size_t len);
+  // contains the filter opcodes and a final checksum. Optionally a patch can
+  // also be specified which will rewrite the filter data.
+  bool Load(const void* filter_data, size_t len, Patch = Patch());
 
   // Checks wheter a given field is allowed or not.
   // msg_index = 0 is the index of the root message, where all queries should
@@ -90,7 +99,7 @@ class FilterBytecodeParser {
   static constexpr uint32_t kRewriteString = 1u << 30u;
   static constexpr uint32_t kSimpleField = 0x7fffffff;
 
-  bool LoadInternal(const uint8_t* filter_data, size_t len);
+  bool LoadInternal(const uint8_t* filter_data, size_t len, Patch = Patch());
 
   // The state of all fields for all messages is stored in one contiguous array.
   // This is to avoid memory fragmentation and allocator overhead.

@@ -74,7 +74,9 @@ class MessageFilter {
   // message. Must be called before the first call to FilterMessage*().
   // |filter_data| must point to a byte buffer for a proto-encoded ProtoFilter
   // message (see proto_filter.proto).
-  bool LoadFilterBytecode(const void* filter_data, size_t len);
+  bool LoadFilterBytecode(const void* filter_data,
+                          size_t len,
+                          FilterBytecodeParser::Patch = {});
 
   // This affects the filter starting point of the subsequent FilterMessage*()
   // calls. By default the filtering process starts from the message @ index 0,

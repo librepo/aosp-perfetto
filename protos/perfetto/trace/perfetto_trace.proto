@@ -3178,6 +3178,27 @@ message TraceConfig {
     // rewriting.
     optional bytes bytecode_v2 = 2;
 
+    // As the bytecode is not backwards compatible, we need some way of
+    // introducing new opcodes while making the bytecode work on old versions of
+    // Android.
+    //
+    // We solve this problem by using the bytecode field compatible with the
+    // lowest targetted version of Android and defining patches which "rewrite"
+    // the bytecode on newer versions.
+    //
+    // The EBNF for patch fields is as follows:
+    // take-len      := varint  ; number of varints to take from the bytecode
+    // skip-len      := varint  ; number of varints to skip from the bytecode
+    // p-take-len    := varint  ; number of varints to take from the patch
+    // p-take-varint := varint* ; add-len varints to take from the patch
+    //
+    // patch         := take-len skip-len p-take-len p-take-varint
+    // patch-field   := patch+
+
+    // Rewrites v1 bytecode to v2 bytecode (i.e. introduces string rewrites
+    // for selected string fields).
+    optional bytes bytecode_patch_v1_to_v2 = 3;
+
     //=========================
     // String rewriting
     //=========================
