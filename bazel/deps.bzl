@@ -67,6 +67,13 @@ def perfetto_deps():
     )
 
     _add_repo_if_not_existing(
+        new_git_repository,
+        name = "perfetto_dep_re2",
+        remote = "https://code.googlesource.com/re2.git",
+        commit = "c9cba76063cf4235c1a15dd14a24a4ef8d623761",
+    )
+
+    _add_repo_if_not_existing(
         http_archive,
         name = "perfetto_dep_zlib",
         url = "https://storage.googleapis.com/perfetto/zlib-6d3f6aa0f87c9791ca7724c279ef61384f331dfd.tar.gz",

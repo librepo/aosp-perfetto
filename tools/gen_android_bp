@@ -354,6 +354,10 @@ def enable_zlib(module):
     module.shared_libs.add('libz')
 
 
+def enable_re2(module):
+  module.shared_libs.add('regex-re2')
+
+
 def enable_uapi_headers(module):
   module.include_dirs.add('bionic/libc/kernel')
 
@@ -385,6 +389,8 @@ builtin_deps = {
         enable_protoc_lib,
     '//gn:libunwindstack':
         enable_libunwindstack,
+    '//gn:re2':
+        enable_re2,
     '//gn:sqlite':
         enable_sqlite,
     '//gn:zlib':

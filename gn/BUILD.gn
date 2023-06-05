@@ -347,6 +347,14 @@ config("sqlite_third_party_include_path") {
   }
 }
 
+group("re2") {
+  if (perfetto_root_path == "//") {
+    public_deps = [ "//buildtools:re2" ]
+  } else {
+    public_deps = [ "//third_party/re2" ]
+  }
+}
+
 if (enable_perfetto_trace_processor_json) {
   group("jsoncpp") {
     if (perfetto_root_path == "//") {
