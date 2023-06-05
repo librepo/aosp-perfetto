@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16bc7f03_9074898b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-05T08:16:47Z",
+      "side": 1,
+      "message": "From offline discussions with Alexander - I will revert the changes to merge all of the event latency SQL to stdlib in this patch since we want to think carefully about what we include in stdlib, how to make things more readable, etc.\n\nI will also remove the event latency cause slices (but not duration) from the top level track since jank duration metrics are moving to V3.\n\nFinally, I\u0027ll be making some revisions to the common details panel; custom track implementation will be in a separate patch https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2609113.",
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d31376c3_d125a40b",
