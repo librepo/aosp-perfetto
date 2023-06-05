@@ -62,6 +62,7 @@ import {
   VisibleState,
 } from './state';
 import {TPDuration, TPTime} from './time';
+import {BasicSqlObjectDetailsTabConfig} from '../frontend/basic_sql_object_details_tab';
 
 export const DEBUG_SLICE_TRACK_KIND = 'DebugSliceTrack';
 
@@ -814,20 +815,22 @@ export const StateActions = {
     };
   },
 
-  selectTopLevelScrollSlice(state: StateDraft, args: {
+  selectChromeScrollJankSlice(state: StateDraft, args: {
     id: number,
     sqlTableName: string,
     start: TPTime,
-    duration: TPTime,
+    duration: TPDuration,
     trackId: string,
+    detailsPanelConfig: BasicSqlObjectDetailsTabConfig,
   }): void {
     state.currentSelection = {
-      kind: 'TOP_LEVEL_SCROLL',
+      kind: 'CHROME_SCROLL_JANK',
       id: args.id,
       sqlTableName: args.sqlTableName,
       start: args.start,
       duration: args.duration,
       trackId: args.trackId,
+      detailsPanelConfig: args.detailsPanelConfig,
     };
   },
 
