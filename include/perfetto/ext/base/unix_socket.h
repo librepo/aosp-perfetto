@@ -21,6 +21,7 @@
 #include <sys/types.h>
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <utility>
 
@@ -62,7 +63,7 @@ class TaskRunner;
 // assuming that these enum values match the sysroot's SOCK_xxx defines rather
 // than using GetSockType() / GetSockFamily().
 enum class SockType { kStream = 100, kDgram, kSeqPacket };
-enum class SockFamily { kUnix = 200, kInet, kInet6 };
+enum class SockFamily { kUnix = 200, kInet, kInet6, kVsock };
 
 // Controls the getsockopt(SO_PEERCRED) behavior, which allows to obtain the
 // peer credentials.
@@ -258,6 +259,11 @@ class PERFETTO_EXPORT_COMPONENT UnixSocket {
     kConnected,   // After a successful Connect().
     kListening    // After Listen(), until Shutdown().
   };
+
+  // Returns the socket family from the given socket name in the format of
+  // socket_family://socket_family-dependent address.
+  static std::optional<SockFamily> GetSocketFamily(
+      const std::string& socket_name);
 
   // Creates a socket and starts listening. If SockFamily::kUnix and
   // |socket_name| starts with a '@', an abstract UNIX dmoain socket will be
