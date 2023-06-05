@@ -133,6 +133,7 @@ external_deps = {
     '//gn:base_platform': ['PERFETTO_CONFIG.deps.base_platform'],
     '//gn:jsoncpp': ['PERFETTO_CONFIG.deps.jsoncpp'],
     '//gn:linenoise': ['PERFETTO_CONFIG.deps.linenoise'],
+    '//gn:re2': ['PERFETTO_CONFIG.deps.re2'],
     '//gn:protobuf_full': ['PERFETTO_CONFIG.deps.protobuf_full'],
     '//gn:protobuf_lite': ['PERFETTO_CONFIG.deps.protobuf_lite'],
     '//gn:protoc_lib': ['PERFETTO_CONFIG.deps.protoc_lib'],

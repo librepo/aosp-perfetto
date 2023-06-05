@@ -288,6 +288,11 @@ BUILD_DEPS_HOST = [
         'https://storage.googleapis.com/perfetto/bloaty-1.1-b3b829de35babc2fe831b9488ad2e50bca939412-mac.zip',
         '2d301bd72a20e3f42888c9274ceb4dca76c103608053572322412c2c65ab8cb8',
         'darwin', 'all'),
+
+    # re2: keep this synced with Chromium.
+    # If updating the version, also update bazel/deps.bzl.
+    Dependency('buildtools/re2', 'https://code.googlesource.com/re2.git',
+               'c9cba76063cf4235c1a15dd14a24a4ef8d623761', 'all', 'all'),
 ]
 
 # Dependencies required to build Android code.
