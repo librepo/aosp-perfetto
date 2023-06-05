@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f681623_012d6786",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-05T10:58:00Z",
+      "side": 1,
+      "message": "The uploader was complaining about formatting issues on any new branch I tried to upload. This CL is just the result of running the formatter over what\u0027s on the master branch - should be a no-op.",
+      "revId": "bcbe569710dbd97b0d7d9e95d87e93be7d1f8065",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
