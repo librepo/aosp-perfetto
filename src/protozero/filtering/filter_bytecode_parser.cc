@@ -231,9 +231,11 @@ FilterBytecodeParser::QueryResult FilterBytecodeParser::Query(
   }    // if (field_id >= num_directly_indexed)
 
   res.allowed = (field_state & kAllowed) != 0;
-  res.nested_msg_index = field_state & ~kAllowed;
-  PERFETTO_DCHECK(res.simple_field() ||
-                  res.nested_msg_index < message_offset_.size() - 1);
+  res.rewrite_string = (field_state & kRewriteString) != 0;
+  res.nested_message = !res.rewrite_string && field_state != kSimpleField;
+  res.arg = field_state & ~kAllowed & ~kRewriteString;
+  PERFETTO_DCHECK(!res.nested_message ||
+                  res.nested_msg_index() < message_offset_.size() - 1);
   return res;
 }
 

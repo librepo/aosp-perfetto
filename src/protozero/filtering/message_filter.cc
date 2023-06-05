@@ -90,9 +90,9 @@ bool MessageFilter::SetFilterRoot(const uint32_t* field_ids,
   for (const uint32_t* it = field_ids; it < field_ids + num_fields; ++it) {
     uint32_t field_id = *it;
     auto res = filter_.Query(root_msg_idx, field_id);
-    if (!res.allowed || res.simple_field())
+    if (!res.allowed || !res.nested_message)
       return false;
-    root_msg_idx = res.nested_msg_index;
+    root_msg_idx = res.nested_msg_index();
   }
   root_msg_index_ = root_msg_idx;
   return true;
@@ -168,16 +168,16 @@ void MessageFilter::FilterOneByte(uint8_t octet) {
       auto filter = filter_.Query(state->msg_index, token.field_id);
       switch (token.type) {
         case proto_utils::ProtoWireType::kVarInt:
-          if (filter.allowed && filter.simple_field())
+          if (filter.allowed && !filter.nested_message)
             AppendVarInt(token.field_id, token.value, &out_);
           break;
         case proto_utils::ProtoWireType::kFixed32:
-          if (filter.allowed && filter.simple_field())
+          if (filter.allowed && !filter.nested_message)
             AppendFixed(token.field_id, static_cast<uint32_t>(token.value),
                         &out_);
           break;
         case proto_utils::ProtoWireType::kFixed64:
-          if (filter.allowed && filter.simple_field())
+          if (filter.allowed && !filter.nested_message)
             AppendFixed(token.field_id, static_cast<uint64_t>(token.value),
                         &out_);
           break;
@@ -199,7 +199,7 @@ void MessageFilter::FilterOneByte(uint8_t octet) {
             return SetUnrecoverableErrorState();
           }
 
-          if (filter.allowed && !filter.simple_field() && submessage_len > 0) {
+          if (filter.allowed && filter.nested_message && submessage_len > 0) {
             // submessage_len == 0 is the edge case of a message with a 0-len
             // (but present) submessage. In this case, if allowed, we don't want
             // to push any further state (doing so would desync the FSM) but we
@@ -215,7 +215,7 @@ void MessageFilter::FilterOneByte(uint8_t octet) {
                 AppendLenDelim(token.field_id, submessage_len, &out_);
             push_next_state = true;
             next_state.field_id = token.field_id;
-            next_state.msg_index = filter.nested_msg_index;
+            next_state.msg_index = filter.nested_msg_index();
             next_state.in_bytes_limit = submessage_len;
             next_state.size_field = size_field.first;
             next_state.size_field_len = size_field.second;

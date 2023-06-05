@@ -22,6 +22,8 @@
 
 #include <vector>
 
+#include "perfetto/base/logging.h"
+
 namespace protozero {
 
 // Loads the proto-encoded bytecode in memory and allows fast lookups for tuples
@@ -44,17 +46,17 @@ class FilterBytecodeParser {
  public:
   // Result of a Query() operation
   struct QueryResult {
-    bool allowed;  // Whether the field is allowed at all or no.
+    uint32_t arg;  // A varidiac field whose value depends on the other fields.
+    bool allowed;  // Whether the field is allowed.
+    bool nested_message;  // Whether the field is a nested message.
 
-    // If |allowed|==true && simple_field()==false, this tells the message index
-    // of the nested field that should be used when recursing in the parser.
-    uint32_t nested_msg_index;
-
-    // If |allowed|==true, specifies if the field is of a simple type (varint,
-    // fixed32/64, string or byte) or a nested field that needs recursion.
-    // In the latter case the caller is expected to use |nested_msg_index| for
-    // the next Query() calls.
-    bool simple_field() const { return nested_msg_index == kSimpleField; }
+    // If |allowed|==true && |nested_message|==false, this specifies the message
+    // index of the nested field that should be used when recursing in the
+    // parser.
+    uint32_t nested_msg_index() const {
+      PERFETTO_DCHECK(allowed && nested_message);
+      return arg;
+    }
   };
 
   // Loads a filter. The filter data consists of a sequence of varints which
