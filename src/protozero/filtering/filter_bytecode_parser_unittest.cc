@@ -72,7 +72,7 @@ TEST(FilterBytecodeParserTest, ParserSimpleFields) {
   EXPECT_FALSE(parser.Query(0, 0).allowed);
   EXPECT_FALSE(parser.Query(0, 1).allowed);
   EXPECT_TRUE(parser.Query(0, 2).allowed);
-  EXPECT_TRUE(parser.Query(0, 2).simple_field());
+  EXPECT_FALSE(parser.Query(0, 2).nested_message);
   EXPECT_TRUE(parser.Query(0, 2).allowed);
   EXPECT_FALSE(parser.Query(0, 3).allowed);
   EXPECT_FALSE(parser.Query(1, 1).allowed);
@@ -141,7 +141,7 @@ TEST(FilterBytecodeParserTest, ParserSimpleRanges) {
   EXPECT_FALSE(parser.Query(0, 0).allowed);
   EXPECT_FALSE(parser.Query(0, 1).allowed);
   EXPECT_TRUE(parser.Query(0, 2).allowed);
-  EXPECT_TRUE(parser.Query(0, 2).simple_field());
+  EXPECT_FALSE(parser.Query(0, 2).nested_message);
   EXPECT_FALSE(parser.Query(0, 3).allowed);
   EXPECT_FALSE(parser.Query(0, 9).allowed);
   for (uint32_t i = 10; i <= 14; ++i)
@@ -222,38 +222,108 @@ TEST(FilterBytecodeParserTest, ParserNestedMessages) {
   // Query message 0 fields.
   EXPECT_TRUE(parser.Query(0, 1).allowed);
   EXPECT_TRUE(parser.Query(0, 2).allowed);
-  EXPECT_TRUE(parser.Query(0, 2).simple_field());
+  EXPECT_FALSE(parser.Query(0, 2).nested_message);
   EXPECT_TRUE(parser.Query(0, 4).allowed);
-  EXPECT_FALSE(parser.Query(0, 4).simple_field());
-  EXPECT_EQ(parser.Query(0, 4).nested_msg_index, 3u);
+  EXPECT_TRUE(parser.Query(0, 4).nested_message);
+  EXPECT_EQ(parser.Query(0, 4).nested_msg_index(), 3u);
   EXPECT_TRUE(parser.Query(0, 10).allowed);
-  EXPECT_TRUE(parser.Query(0, 10).simple_field());
+  EXPECT_FALSE(parser.Query(0, 10).nested_message);
   EXPECT_TRUE(parser.Query(0, 127).allowed);
-  EXPECT_EQ(parser.Query(0, 127).nested_msg_index, 1u);
+  EXPECT_EQ(parser.Query(0, 127).nested_msg_index(), 1u);
   EXPECT_TRUE(parser.Query(0, 128).allowed);
-  EXPECT_EQ(parser.Query(0, 128).nested_msg_index, 2u);
+  EXPECT_EQ(parser.Query(0, 128).nested_msg_index(), 2u);
   EXPECT_FALSE(parser.Query(0, 129).allowed);
 
   // Query message 1 fields.
   EXPECT_FALSE(parser.Query(1, 1).allowed);
   EXPECT_TRUE(parser.Query(1, 2).allowed);
-  EXPECT_EQ(parser.Query(1, 2).nested_msg_index, 1u);
+  EXPECT_EQ(parser.Query(1, 2).nested_msg_index(), 1u);
   EXPECT_FALSE(parser.Query(1, 3).allowed);
   EXPECT_TRUE(parser.Query(1, 11).allowed);
-  EXPECT_TRUE(parser.Query(1, 11).simple_field());
+  EXPECT_FALSE(parser.Query(1, 11).nested_message);
 
   // Query message 2 fields.
   EXPECT_FALSE(parser.Query(2, 0).allowed);
   EXPECT_FALSE(parser.Query(2, 1).allowed);
   EXPECT_TRUE(parser.Query(2, 2).allowed);
-  EXPECT_EQ(parser.Query(2, 2).nested_msg_index, 3u);
+  EXPECT_EQ(parser.Query(2, 2).nested_msg_index(), 3u);
   EXPECT_FALSE(parser.Query(2, 4).allowed);
 
   // Query message 3 fields.
   EXPECT_FALSE(parser.Query(3, 0).allowed);
   EXPECT_FALSE(parser.Query(3, 1).allowed);
   EXPECT_TRUE(parser.Query(3, 2).allowed);
-  EXPECT_EQ(parser.Query(3, 2).nested_msg_index, 2u);
+  EXPECT_EQ(parser.Query(3, 2).nested_msg_index(), 2u);
+  EXPECT_FALSE(parser.Query(3, 4).allowed);
+}
+
+TEST(FilterBytecodeParserTest, ParseRewriteStrings) {
+  FilterBytecodeParser parser;
+
+  // An invalid bytecode where the string rewrite field does not specify the
+  // chain id.
+  EXPECT_FALSE(
+      LoadBytecode(&parser, {
+                                kFilterOpcode_RewriteString | (10u << 3),
+                                kFilterOpcode_EndOfMessage,
+                            }));
+
+  // A valid bytecode consisting of multiple messages with string rewrites
+  // throughout.
+  EXPECT_TRUE(
+      LoadBytecode(&parser, {
+                                // Message 0 (root).
+                                kFilterOpcode_SimpleFieldRange | (1u << 3),
+                                2u,  // [1,2]
+                                kFilterOpcode_RewriteString | (10u << 3),
+                                0u,
+                                kFilterOpcode_NestedField | (127u << 3),
+                                1u,  // message index
+                                kFilterOpcode_EndOfMessage,
+
+                                // Message 1.
+                                kFilterOpcode_NestedField | (2u << 3),
+                                1u,  // message index (recurse onto itself),
+                                kFilterOpcode_RewriteString | (11u << 3),
+                                2u,
+                                kFilterOpcode_EndOfMessage,
+                            }));
+
+  // Query message 0 fields.
+  EXPECT_TRUE(parser.Query(0, 1).allowed);
+  EXPECT_TRUE(parser.Query(0, 2).allowed);
+  EXPECT_FALSE(parser.Query(0, 2).nested_message);
+  EXPECT_TRUE(parser.Query(0, 4).allowed);
+  EXPECT_TRUE(parser.Query(0, 4).nested_message);
+  EXPECT_EQ(parser.Query(0, 4).nested_msg_index(), 3u);
+  EXPECT_TRUE(parser.Query(0, 10).allowed);
+  EXPECT_FALSE(parser.Query(0, 10).nested_message);
+  EXPECT_TRUE(parser.Query(0, 127).allowed);
+  EXPECT_EQ(parser.Query(0, 127).nested_msg_index(), 1u);
+  EXPECT_TRUE(parser.Query(0, 128).allowed);
+  EXPECT_EQ(parser.Query(0, 128).nested_msg_index(), 2u);
+  EXPECT_FALSE(parser.Query(0, 129).allowed);
+
+  // Query message 1 fields.
+  EXPECT_FALSE(parser.Query(1, 1).allowed);
+  EXPECT_TRUE(parser.Query(1, 2).allowed);
+  EXPECT_EQ(parser.Query(1, 2).nested_msg_index(), 1u);
+  EXPECT_FALSE(parser.Query(1, 3).allowed);
+  EXPECT_TRUE(parser.Query(1, 11).allowed);
+  EXPECT_FALSE(parser.Query(1, 11).nested_message);
+
+  // Query message 2 fields.
+  EXPECT_FALSE(parser.Query(2, 0).allowed);
+  EXPECT_FALSE(parser.Query(2, 1).allowed);
+  EXPECT_TRUE(parser.Query(2, 2).allowed);
+  EXPECT_EQ(parser.Query(2, 2).nested_msg_index(), 3u);
+  EXPECT_FALSE(parser.Query(2, 4).allowed);
+
+  // Query message 3 fields.
+  EXPECT_FALSE(parser.Query(3, 0).allowed);
+  EXPECT_FALSE(parser.Query(3, 1).allowed);
+  EXPECT_TRUE(parser.Query(3, 2).allowed);
+  EXPECT_EQ(parser.Query(3, 2).nested_msg_index(), 2u);
   EXPECT_FALSE(parser.Query(3, 4).allowed);
 }
 

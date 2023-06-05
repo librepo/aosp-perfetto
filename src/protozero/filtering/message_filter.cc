@@ -81,7 +81,12 @@ MessageFilter::MessageFilter(const MessageFilter& other)
 MessageFilter::~MessageFilter() = default;
 
 bool MessageFilter::LoadFilterBytecode(const void* filter_data, size_t len) {
-  return filter_.Load(filter_data, len);
+  bool success = filter_.Load(filter_data, len);
+  if (!success) {
+    return false;
+  }
+  uint32_t max_chain_id = filter_.max_string_rewrite_chain_id().value_or(0);
+  return max_chain_id < string_rewriter_.chain_count();
 }
 
 bool MessageFilter::SetFilterRoot(const uint32_t* field_ids,
@@ -90,9 +95,9 @@ bool MessageFilter::SetFilterRoot(const uint32_t* field_ids,
   for (const uint32_t* it = field_ids; it < field_ids + num_fields; ++it) {
     uint32_t field_id = *it;
     auto res = filter_.Query(root_msg_idx, field_id);
-    if (!res.allowed || res.simple_field())
+    if (!res.allowed || !res.nested_message)
       return false;
-    root_msg_idx = res.nested_msg_index;
+    root_msg_idx = res.nested_msg_index();
   }
   root_msg_index_ = root_msg_idx;
   return true;
@@ -154,11 +159,17 @@ void MessageFilter::FilterOneByte(uint8_t octet) {
   if (state->eat_next_bytes > 0) {
     // This is the case where the previous tokenizer_.Push() call returned a
     // length delimited message which is NOT a submessage (a string or a bytes
-    // field). We just want to consume it, and pass it through in output
+    // field). We just want to consume it, and pass it through/rewrite strings
     // if the field was allowed.
     --state->eat_next_bytes;
-    if (state->passthrough_eaten_bytes)
+    if (state->eaten_bytes_handling == StackState::kPassthrough) {
       *(out_++) = octet;
+    } else if (state->eaten_bytes_handling == StackState::kRewriteString) {
+      *(out_++) = octet;
+      if (state->eat_next_bytes == 0) {
+        // TODO(lalitm): do the rewrite.
+      }
+    }
   } else {
     MessageTokenizer::Token token = tokenizer_.Push(octet);
     // |token| will not be valid() in most cases and this is WAI. When pushing
@@ -168,16 +179,16 @@ void MessageFilter::FilterOneByte(uint8_t octet) {
       auto filter = filter_.Query(state->msg_index, token.field_id);
       switch (token.type) {
         case proto_utils::ProtoWireType::kVarInt:
-          if (filter.allowed && filter.simple_field())
+          if (filter.allowed && !filter.nested_message)
             AppendVarInt(token.field_id, token.value, &out_);
           break;
         case proto_utils::ProtoWireType::kFixed32:
-          if (filter.allowed && filter.simple_field())
+          if (filter.allowed && !filter.nested_message)
             AppendFixed(token.field_id, static_cast<uint32_t>(token.value),
                         &out_);
           break;
         case proto_utils::ProtoWireType::kFixed64:
-          if (filter.allowed && filter.simple_field())
+          if (filter.allowed && !filter.nested_message)
             AppendFixed(token.field_id, static_cast<uint64_t>(token.value),
                         &out_);
           break;
@@ -199,7 +210,7 @@ void MessageFilter::FilterOneByte(uint8_t octet) {
             return SetUnrecoverableErrorState();
           }
 
-          if (filter.allowed && !filter.simple_field() && submessage_len > 0) {
+          if (filter.allowed && filter.nested_message && submessage_len > 0) {
             // submessage_len == 0 is the edge case of a message with a 0-len
             // (but present) submessage. In this case, if allowed, we don't want
             // to push any further state (doing so would desync the FSM) but we
@@ -215,7 +226,7 @@ void MessageFilter::FilterOneByte(uint8_t octet) {
                 AppendLenDelim(token.field_id, submessage_len, &out_);
             push_next_state = true;
             next_state.field_id = token.field_id;
-            next_state.msg_index = filter.nested_msg_index;
+            next_state.msg_index = filter.nested_msg_index();
             next_state.in_bytes_limit = submessage_len;
             next_state.size_field = size_field.first;
             next_state.size_field_len = size_field.second;
@@ -223,9 +234,19 @@ void MessageFilter::FilterOneByte(uint8_t octet) {
           } else {
             // A string or bytes field, or a 0 length submessage.
             state->eat_next_bytes = submessage_len;
-            state->passthrough_eaten_bytes = filter.allowed;
-            if (filter.allowed)
+            if (filter.allowed && filter.rewrite_string) {
+              state->eaten_bytes_handling = StackState::kRewriteString;
+              auto size_field =
+                  AppendLenDelim(token.field_id, submessage_len, &out_);
+              state->string_rewrite_size_field = size_field.first;
+              state->string_rewrite_size_field_len = size_field.second;
+              state->string_rewrite_ptr = out_;
+            } else if (filter.allowed) {
+              state->eaten_bytes_handling = StackState::kPassthrough;
               AppendLenDelim(token.field_id, submessage_len, &out_);
+            } else {
+              state->eaten_bytes_handling = StackState::kDrop;
+            }
           }
           break;
       }  // switch(type)
@@ -277,7 +298,7 @@ void MessageFilter::SetUnrecoverableErrorState() {
   auto& state = stack_[0];
   state.eat_next_bytes = UINT32_MAX;
   state.in_bytes_limit = UINT32_MAX;
-  state.passthrough_eaten_bytes = false;
+  state.eaten_bytes_handling = StackState::kDrop;
   out_ = out_buf_.get();  // Reset the write pointer.
 }
 

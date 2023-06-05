@@ -25,6 +25,7 @@ source_set("message_filter") {
   ]
   deps = [
     ":bytecode_parser",
+    ":string_rewriter",
     "..:protozero",
     "../../../gn:default_deps",
     "../../base",
@@ -58,6 +59,19 @@ source_set("bytecode_generator") {
     ":bytecode_common",
     "..:protozero",
     "../../../gn:default_deps",
+    "../../base",
+  ]
+}
+
+source_set("string_rewriter") {
+  sources = [
+    "string_rewriter.cc",
+    "string_rewriter.h",
+  ]
+  deps = [
+    "..:protozero",
+    "../../../gn:default_deps",
+    "../../../gn:re2",
     "../../base",
   ]
 }
