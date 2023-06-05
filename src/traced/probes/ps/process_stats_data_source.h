@@ -112,10 +112,10 @@ class ProcessStatsDataSource : public ProbesDataSource {
 
   // Functions for snapshotting process/thread long-term info and relationships.
   void WriteProcess(int32_t pid, const std::string& proc_status);
-  void WriteThread(int32_t tid,
-                   int32_t tgid,
-                   const char* optional_name,
-                   const std::string& proc_status);
+  void WriteThread(int32_t tid, int32_t tgid);
+  void WriteDetailedThread(int32_t tid,
+                           int32_t tgid,
+                           const std::string& proc_status);
   void WriteProcessOrThread(int32_t pid);
   std::string ReadProcStatusEntry(const std::string& buf, const char* key);
 
@@ -166,6 +166,7 @@ class ProcessStatsDataSource : public ProbesDataSource {
   bool dump_all_procs_on_start_ = false;
   bool resolve_process_fds_ = false;
   bool scan_smaps_rollup_ = false;
+  bool record_namespace_pids_ = false;
 
   // This set contains PIDs as per the Linux kernel notion of a PID (which is
   // really a TID). In practice this set will contain all TIDs for all processes

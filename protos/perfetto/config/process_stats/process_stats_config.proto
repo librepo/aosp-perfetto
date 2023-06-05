@@ -74,4 +74,14 @@ message ProcessStatsConfig {
   // If enabled memory stats from /proc/pid/smaps_rollup will be included
   // in process stats.
   optional bool scan_smaps_rollup = 10;
+
+  // If true, record the list of per-namespace pids for processes and threads
+  // that are in at least one pid namespace. If false, only the root pid is
+  // written. Enabling this option will cause extra syscalls to parse procfs
+  // entries for each thread (not normally necessary), which might have a
+  // noticeable performance impact on some platforms.
+  // Backwards compatibility: namespace pids were always included between
+  // perfetto v24 (initial PID namespace support) until the addition of this
+  // option (v35).
+  optional bool record_namespace_pids = 11;
 }

@@ -97,6 +97,7 @@ ProcessStatsDataSource::ProcessStatsDataSource(
   dump_all_procs_on_start_ = cfg.scan_all_processes_on_start();
   resolve_process_fds_ = cfg.resolve_process_fds();
   scan_smaps_rollup_ = cfg.scan_smaps_rollup();
+  record_namespace_pids_ = cfg.record_namespace_pids();
 
   enable_on_demand_dumps_ = true;
   for (auto quirk = cfg.quirks(); quirk; ++quirk) {
@@ -157,15 +158,11 @@ void ProcessStatsDataSource::WriteAllProcesses() {
     while (int32_t tid = ReadNextNumericDir(*task_dir)) {
       if (tid == pid)
         continue;
-      if (record_thread_names_) {
-        WriteProcessOrThread(tid);
-      } else {
-        // If we are not interested in thread names, there is no need to open
-        // a proc file for each thread. We can save time and directly write the
-        // thread record. Note that we still read proc_status for recording
-        // NSpid entries.
+      if (record_thread_names_ || record_namespace_pids_) {
         std::string proc_status = ReadProcPidFile(tid, "status");
-        WriteThread(tid, pid, /*optional_name=*/nullptr, proc_status);
+        WriteDetailedThread(tid, pid, proc_status);
+      } else {
+        WriteThread(tid, pid);
       }
     }
 
@@ -267,11 +264,7 @@ void ProcessStatsDataSource::WriteProcessOrThread(int32_t pid) {
   }
   if (pid != tgid) {
     PERFETTO_DCHECK(!seen_pids_.count(pid));
-    std::string thread_name;
-    if (record_thread_names_)
-      thread_name = ReadProcStatusEntry(proc_status, "Name:");
-    WriteThread(pid, tgid, thread_name.empty() ? nullptr : thread_name.c_str(),
-                proc_status);
+    WriteDetailedThread(pid, tgid, proc_status);
   }
 }
 
@@ -315,13 +308,14 @@ void ProcessStatsDataSource::WriteProcess(int32_t pid,
   // Uid will have multiple entries, only return first (real uid).
   proc->set_uid(ToInt(ReadProcStatusEntry(proc_status, "Uid:")));
 
-  // Optionally write namespace-local PIDs.
-  TidArray nspids = {};
-  ReadNamespacedTids(pid, proc_status, nspids);
-  for (auto nspid : nspids) {
-    if (nspid == 0)  // No more elements.
-      break;
-    proc->add_nspid(nspid);
+  if (record_namespace_pids_) {
+    TidArray nspids = {};
+    ReadNamespacedTids(pid, proc_status, nspids);
+    for (auto nspid : nspids) {
+      if (nspid == 0)  // No more elements.
+        break;
+      proc->add_nspid(nspid);
+    }
   }
 
   std::string cmdline = ReadProcPidFile(pid, "cmdline");
@@ -340,23 +334,36 @@ void ProcessStatsDataSource::WriteProcess(int32_t pid,
   seen_pids_.insert({pid, pid});
 }
 
-void ProcessStatsDataSource::WriteThread(int32_t tid,
-                                         int32_t tgid,
-                                         const char* optional_name,
-                                         const std::string& proc_status) {
+void ProcessStatsDataSource::WriteThread(int32_t tid, int32_t tgid) {
   auto* thread = GetOrCreatePsTree()->add_threads();
   thread->set_tid(tid);
   thread->set_tgid(tgid);
-  if (optional_name)
-    thread->set_name(optional_name);
+  seen_pids_.insert({tid, tgid});
+}
 
-  // Optionally write namespace-local TIDs.
-  TidArray nstids = {};
-  ReadNamespacedTids(tid, proc_status, nstids);
-  for (auto nstid : nstids) {
-    if (nstid == 0)  // No more elements.
-      break;
-    thread->add_nstid(nstid);
+// Emit thread proto that requires /proc/tid/status contents. May also be called
+// from places where the proc status contents are already available (but might
+// be unused).
+void ProcessStatsDataSource::WriteDetailedThread(
+    int32_t tid,
+    int32_t tgid,
+    const std::string& proc_status) {
+  auto* thread = GetOrCreatePsTree()->add_threads();
+  thread->set_tid(tid);
+  thread->set_tgid(tgid);
+
+  if (record_thread_names_) {
+    std::string thread_name = ReadProcStatusEntry(proc_status, "Name:");
+    thread->set_name(thread_name.c_str());
+  }
+  if (record_namespace_pids_) {
+    TidArray nstids = {};
+    ReadNamespacedTids(tid, proc_status, nstids);
+    for (auto nstid : nstids) {
+      if (nstid == 0)  // No more elements.
+        break;
+      thread->add_nstid(nstid);
+    }
   }
   seen_pids_.insert({tid, tgid});
 }
