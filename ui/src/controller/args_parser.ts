@@ -24,11 +24,13 @@ export interface Argument<T> {
 // Converts a flats sequence of key-value pairs into a JSON-like nested
 // structure. Dots in keys are used to create a nested dictionary, indices in
 // brackets used to create nested array.
-export function convertArgsToTree<T>(input: Map<string, T>): Argument<T>[] {
+export function convertArgsToTree<T extends {key: string}>(input: T[]):
+    Argument<T>[] {
   const result: Argument<T>[] = [];
-  for (const [path, value] of input.entries()) {
-    const nestedKey = getNestedKey(path);
-    insert(result, nestedKey, path, value);
+  for (const arg of input) {
+    const {key} = arg;
+    const nestedKey = getNestedKey(key);
+    insert(result, nestedKey, key, arg);
   }
   return result;
 }
