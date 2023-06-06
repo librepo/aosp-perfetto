@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e0055f_db24c878",
+        "filename": "src/trace_processor/db/query_executor_benchmark.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-06T15:44:55Z",
+      "side": 1,
+      "message": "That was Example because of ExampleAndroidTrace, but you are right",
+      "parentUuid": "46694192_256efbe7",
+      "range": {
+        "startLine": 93,
+        "startChar": 7,
+        "endLine": 93,
+        "endChar": 24
+      },
+      "revId": "34cfe5583ed9ce83d1c9e40ce2e3ed9b95d1bc82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19e9062b_0b284ab3",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-06T12:47:47Z",
       "side": 1,
       "message": "Please just inline this. It\u0027s duplication but it makes the test clearer and it\u0027s not worth the indirection.",
+      "range": {
+        "startLine": 106,
+        "startChar": 42,
+        "endLine": 114,
+        "endChar": 58
+      },
+      "revId": "34cfe5583ed9ce83d1c9e40ce2e3ed9b95d1bc82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62d0bc2c_a1369127",
+        "filename": "src/trace_processor/db/query_executor_benchmark.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-06T15:44:55Z",
+      "side": 1,
+      "message": "I don\u0027t agree. I think benchmarks are quite unreadable in general and a lot of duplicated code will hide the place where important stuff is happening even more. I\u0027m happy to refactor the function to make it more readable though.",
+      "parentUuid": "19e9062b_0b284ab3",
       "range": {
         "startLine": 106,
         "startChar": 42,
