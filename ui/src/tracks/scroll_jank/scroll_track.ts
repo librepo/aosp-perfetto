@@ -24,7 +24,6 @@ import {
   SCROLLING_TRACK_GROUP,
   Selection,
 } from '../../common/state';
-import {TPTime} from '../../common/time';
 import {OnSliceClickArgs} from '../../frontend/base_slice_track';
 import {globals} from '../../frontend/globals';
 import {
@@ -33,23 +32,11 @@ import {
 } from '../../frontend/named_slice_track';
 import {NewTrackArgs, Track} from '../../frontend/track';
 import {DecideTracksResult} from '../chrome_scroll_jank';
-
-export const TOP_LEVEL_SCROLL_KIND = 'TOP_LEVEL_SCROLL';
-
-export interface TopLevelScrollSelection {
-  kind: 'TOP_LEVEL_SCROLL';
-  id: number;
-  sqlTableName: string;
-  start: TPTime;
-  duration: TPTime;
-}
+import {BasicSqlObjectDetailsTab, Columns} from '../../frontend/basic_sql_object_details_tab';
 
 export {Data} from '../chrome_slices';
 
-interface TopLevelScrollTrackTypes extends NamedSliceTrackTypes {}
-
-export class TopLevelScrollTrack extends
-    NamedSliceTrack<TopLevelScrollTrackTypes> {
+export class TopLevelScrollTrack extends NamedSliceTrack {
   static readonly kind = 'org.chromium.TopLevelScrolls.scrolls';
   createdModels = false;
 
@@ -77,19 +64,35 @@ export class TopLevelScrollTrack extends
   }
 
   isSelectionHandled(selection: Selection) {
-    if (selection.kind !== 'TOP_LEVEL_SCROLL') {
+    if (selection.kind !== 'BASIC_SQL_OBJECT') {
       return false;
     }
     return selection.trackId === this.trackId;
   }
 
-  onSliceClick(args: OnSliceClickArgs<TopLevelScrollTrackTypes['slice']>) {
-    globals.dispatch(Actions.selectTopLevelScrollSlice({
+  onSliceClick(args: OnSliceClickArgs<NamedSliceTrackTypes['slice']>) {
+    const columns : Columns = {};
+    columns['id'] = {displayName: 'Scroll Id (gesture_scroll_id)'};
+    columns['ts'] = {displayName: 'Start Time'};
+    columns['dur'] = {displayName: 'Duration'};
+
+    const title = 'Current Chrome Scroll';
+
+    globals.dispatch(Actions.selectBasicSqlObjectSlice({
       id: args.slice.id,
       sqlTableName: this.tableName,
       start: args.slice.start,
       duration: args.slice.duration,
       trackId: this.trackId,
+      detailsPanelConfig: {
+        kind: BasicSqlObjectDetailsTab.kind,
+        config: {
+          id: args.slice.id,
+          sqlTableName: this.tableName,
+          title: title,
+          columns: columns,
+        },
+      },
     }));
   }
 }
