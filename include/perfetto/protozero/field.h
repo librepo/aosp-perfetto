@@ -56,7 +56,7 @@ struct ConstChars {
 class Field {
  public:
   bool valid() const { return id_ != 0; }
-  uint16_t id() const { return id_; }
+  uint32_t id() const { return id_; }
   explicit operator bool() const { return valid(); }
 
   proto_utils::ProtoWireType type() const {
@@ -152,7 +152,7 @@ class Field {
 
   uint64_t raw_int_value() const { return int_value_; }
 
-  void initialize(uint16_t id,
+  void initialize(uint32_t id,
                   uint8_t type,
                   uint64_t int_value,
                   uint32_t size) {
@@ -191,6 +191,7 @@ class Field {
   // to |dst|. |dst| is resized accordingly.
   void SerializeAndAppendTo(std::vector<uint8_t>* dst) const;
 
+  static constexpr uint32_t kMaxId = (1 << 24) - 1;  // See id_ : 24 below.
  private:
   template <typename Container>
   void SerializeAndAppendToInternal(Container* dst) const;
@@ -200,10 +201,9 @@ class Field {
 
   uint64_t int_value_;  // In kLengthDelimited this contains the data() addr.
   uint32_t size_;       // Only valid when when type == kLengthDelimited.
-  uint16_t id_;         // Proto field ordinal.
+  uint32_t id_ : 24;    // Proto field ordinal.
   uint8_t type_;        // proto_utils::ProtoWireType.
 };
-
 // The Field struct is used in a lot of perf-sensitive contexts.
 static_assert(sizeof(Field) == 16, "Field struct too big");
 
