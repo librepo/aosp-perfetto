@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f9af122_3dc0bd9e",
+        "filename": "src/trace_processor/metrics/sql/android/java_heap_histogram.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2023-06-06T14:02:48Z",
+      "side": 1,
+      "message": "I see that we want to track number of binder proxy owner objects instead. Just want to clarify the kind of metric rows we want to get after executing this script: \n\nSuppose we have a class \"PartTimeBPOwner\" that has 5 objects in total, 2 of those own (have reference to) \"android.os.BinderProxy\" objects, and the remaining 3 don\u0027t. In the result of this script, do we want\n\n1. Exclude tagged count from overall obj_count of type, like:\n\n| type_name       | tag                      | obj_count |\n|:--------------- |:------------------------ | ---------:|\n| PartTimeBPOwner | [binder_proxy_owner]     | 2         |\n| PartTimeBPOwner | []                       | 3         |\n\nor\n\n2. Include tagged count from overall obj_count of type, like:\n\n| type_name       | tag                      | obj_count |\n|:--------------- |:------------------------ | ---------:|\n| PartTimeBPOwner | [binder_proxy_owner]     | 2         |\n| PartTimeBPOwner | []                       | 5         |\n\n?\n\nThere is also the question of how to account for combination of tags, for example one class (call it \"OneClass\") may have 4 \"kind\" of objects:\n1. not a binder proxy owner, not a root (say there are 3 of those)\n2. is a binder proxy owner, but not a root (say there are 4 of those)\n3. not a binder proxy owner, but is a ROOT_JNI_GLOBAL (say there are 5 of those)\n4. is a binder proxy owner and is ROOT_JNI_GLOBAL (say there are 6 of those)\n\nThen should the final result the following, or something else?\n\n| type_name  | tag                                   | obj_count |\n|:---------- |:------------------------------------- | ---------:|\n| OneClass   | [binder_proxy_owner, ROOT_JNI_GLOBAL] | 6         |\n| OneClass   | [ROOT_JNI_GLOBAL]                     | 5         |\n| OneClass   | [binder_proxy_owner]                  | 4         |\n| OneClass   | []                                    | 3         |\n\nNote that we don\u0027t have this problem with the category (special class) tags as those are annotations on classes, not objects.",
+      "parentUuid": "71e5c446_30bb177f",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 62
+      },
+      "revId": "b6c1371a3dd27a520c7bd67abca188199008892a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "280cdfb7_58fe805f",
         "filename": "src/trace_processor/metrics/sql/android/java_heap_histogram.sql",
         "patchSetId": 1
