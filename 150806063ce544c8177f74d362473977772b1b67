@@ -39,6 +39,30 @@
       },
       "revId": "150806063ce544c8177f74d362473977772b1b67",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e734a3_a34937a8",
+        "filename": "ui/src/chrome_extension/manifest.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-06-06T11:43:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3be10648_22c6800a",
+      "range": {
+        "startLine": 23,
+        "startChar": 56,
+        "endLine": 23,
+        "endChar": 57
+      },
+      "revId": "150806063ce544c8177f74d362473977772b1b67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
