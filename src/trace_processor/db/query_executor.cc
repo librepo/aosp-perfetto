@@ -22,10 +22,13 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/status_or.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/db/overlays/null_overlay.h"
 #include "src/trace_processor/db/overlays/storage_overlay.h"
+#include "src/trace_processor/db/overlays/types.h"
 #include "src/trace_processor/db/query_executor.h"
 #include "src/trace_processor/db/storage/numeric_storage.h"
+#include "src/trace_processor/db/storage/types.h"
 #include "src/trace_processor/db/table.h"
 
 namespace perfetto {
@@ -249,8 +252,9 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     use_legacy = use_legacy || col.col_type() == ColumnType::kString ||
                  col.col_type() == ColumnType::kDummy ||
                  col.col_type() == ColumnType::kId;
-    use_legacy = use_legacy ||
-                 (col.type() != SqlValue::kNull && col.type() != c.value.type);
+    use_legacy = use_legacy || (overlays::FilterOpToOverlayOp(c.op) ==
+                                    overlays::OverlayOp::kOther &&
+                                col.type() != c.value.type);
     use_legacy = use_legacy ||
                  col.overlay().row_map().size() != col.storage_base().size();
     use_legacy = use_legacy || col.IsSorted() || col.IsDense() || col.IsSetId();

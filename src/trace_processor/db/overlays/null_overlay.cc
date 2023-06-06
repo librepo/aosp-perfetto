@@ -15,7 +15,9 @@
  */
 
 #include "src/trace_processor/db/overlays/null_overlay.h"
+#include <utility>
 #include "perfetto/ext/base/flat_hash_map.h"
+#include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/db/overlays/types.h"
 
 namespace perfetto {
