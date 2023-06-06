@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10959398_3e3dcea9",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-06T14:09:55Z",
+      "side": 1,
+      "message": "Let\u0027s get this merged, then I\u0027ll move this script and it\u0027s dependencies to stdlib right after?",
+      "parentUuid": "4d43fa45_2b863b4b",
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d25a3a8_74f971c2",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-05T16:56:22Z",
       "side": 1,
       "message": "Why are we using LatencyInfo and not EventLatency? event_latency_scroll_jank_cause already filters to coalesced events why are we doing it again?\n\nIs this just for trace_id? LatencyInfo is deprecated so ideally we wouldn\u0027t rely on it.",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1492bb04_8471fcf1",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-06T14:09:55Z",
+      "side": 1,
+      "message": "Yes, I do need trace_id for linking deltas to their scrolls for the detailed view.",
+      "parentUuid": "7d25a3a8_74f971c2",
       "range": {
         "startLine": 28,
         "startChar": 25,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b55fbcb_31d26259",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-06T14:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e5d35a2_94936a52",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87d4d417_a65742b5",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-06-05T16:56:22Z",
       "side": 1,
       "message": "latency_info_end_ts?\n\npresentation_timestamp \u003d\u003d end_ts?",
+      "range": {
+        "startLine": 55,
+        "startChar": 87,
+        "endLine": 55,
+        "endChar": 93
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc890e79_670f6966",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-06T14:09:55Z",
+      "side": 1,
+      "message": "I modified end_ts to be input_latency_end_ts, but let\u0027s leave presentation_timestamp because this is used in the final table and the name is more descriptive than end_ts",
+      "parentUuid": "87d4d417_a65742b5",
       "range": {
         "startLine": 55,
         "startChar": 87,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bebac0f_7f0587ca",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-06T14:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0315849_22c89b81",
+      "range": {
+        "startLine": 60,
+        "startChar": 57,
+        "endLine": 60,
+        "endChar": 58
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dad60c2e_c4810dda",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-06-05T16:56:22Z",
       "side": 1,
       "message": "nit: space",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 1
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46a84b29_b0b4253c",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-06T14:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dad60c2e_c4810dda",
       "range": {
         "startLine": 86,
         "startChar": 0,
@@ -158,6 +296,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f815915f_3d015ab7",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-06T14:09:55Z",
+      "side": 1,
+      "message": "I have not seen the cases where v2 metric has a false negative yet in traces so it\u0027s pretty rare as v2 is more sensitive latency changes, also the V2 cause is pretty useful in v3, and helped us flush GPU problems we\u0027re currently investigating!\n\nIt would be easier to get this merged, then move both to stdlib in a single CL, as I don\u0027t want to couple both changes!",
+      "parentUuid": "a91506c5_c086566b",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "110ccb90_f6335828",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
         "patchSetId": 1
@@ -169,6 +331,30 @@
       "writtenOn": "2023-06-05T16:56:22Z",
       "side": 1,
       "message": "nit: tab character",
+      "range": {
+        "startLine": 127,
+        "startChar": 85,
+        "endLine": 127,
+        "endChar": 86
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcacc234_ad73551f",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-06T14:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "110ccb90_f6335828",
       "range": {
         "startLine": 127,
         "startChar": 85,
@@ -204,6 +390,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b783e37_a65f9e72",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-06T14:09:55Z",
+      "side": 1,
+      "message": "Vsync calls happen at vsync intervals, so if the device changes it\u0027s frame rate, the vsync call interval won\u0027t be helpful here.\n\nAlternatively we can emit vsync interval from reporter in the PresentedFrameInformation and use that, but that\u0027s a lot more information in traces for a pretty rare case ( I haven\u0027t seen frame rate change during scrolls before)",
+      "parentUuid": "306010b3_0b3f0e1d",
+      "range": {
+        "startLine": 153,
+        "startChar": 7,
+        "endLine": 153,
+        "endChar": 34
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4e8db33_64657073",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
         "patchSetId": 1
@@ -215,6 +425,30 @@
       "writtenOn": "2023-06-05T16:56:22Z",
       "side": 1,
       "message": "What is this cause for except for a mismatch between V2 \u0026 v3 cause analysis?",
+      "range": {
+        "startLine": 172,
+        "startChar": 92,
+        "endLine": 172,
+        "endChar": 115
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "990ebcf3_56e32d94",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-06T14:09:55Z",
+      "side": 1,
+      "message": "Removed it, there shouldn\u0027t be a mismatch.",
+      "parentUuid": "a4e8db33_64657073",
       "range": {
         "startLine": 172,
         "startChar": 92,
@@ -248,6 +482,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7500e50_4d9b6b91",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-06T14:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "934c4c09_1e447771",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 27
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8db411ba_9972dc22",
@@ -261,6 +519,30 @@
       "writtenOn": "2023-06-05T16:56:22Z",
       "side": 1,
       "message": "Missed frames / missed frames + unique frames presented.\n\nDon\u0027t unique frames presented + missed frames have overlap? So the denominator is larger than it should be?",
+      "range": {
+        "startLine": 190,
+        "startChar": 21,
+        "endLine": 190,
+        "endChar": 53
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b272842b_4f93f8eb",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-06T14:09:55Z",
+      "side": 1,
+      "message": "Well I thought of it differently, 5 delayed frames means in a single second we presented 55 frames instead of 60, so the lag is 5/60.\n\nThe actual computation is not accurate because it always assumes we miss just 1 frame, but this the case in more than 90% of frame misses, happy to change if that to actual_delay / vsync_interval, or the way you computed it if you have preferences.",
+      "parentUuid": "8db411ba_9972dc22",
       "range": {
         "startLine": 190,
         "startChar": 21,
