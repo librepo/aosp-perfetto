@@ -68,19 +68,23 @@ export class DebugTrackV2 extends NamedSliceTrack<DebugTrackV2Types> {
   }
 
   isSelectionHandled(selection: Selection) {
-    if (selection.kind !== 'DEBUG_SLICE') {
+    if (selection.kind !== 'BASIC_SQL_OBJECT') {
       return false;
     }
     return selection.sqlTableName === this.config.sqlTableName;
   }
 
   onSliceClick(args: OnSliceClickArgs<DebugTrackV2Types['slice']>) {
-    globals.dispatch(Actions.selectDebugSlice({
+    globals.dispatch(Actions.selectBasicSqlObjectSlice({
       id: args.slice.id,
       sqlTableName: this.config.sqlTableName,
       start: args.slice.start,
       duration: args.slice.duration,
       trackId: this.trackId,
+      detailsPanelConfig: {
+        id: args.slice.id,
+        sqlTableName: this.tableName,
+      },
     }));
   }
 

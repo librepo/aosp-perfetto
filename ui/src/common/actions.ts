@@ -62,7 +62,7 @@ import {
   VisibleState,
 } from './state';
 import {TPDuration, TPTime} from './time';
-import {BasicSqlObjectDetailsTabConfig} from '../frontend/basic_sql_object_details_tab';
+import {SqlObjectDetailsTabConfig} from '../frontend/details_panel';
 
 export const DEBUG_SLICE_TRACK_KIND = 'DebugSliceTrack';
 
@@ -798,30 +798,13 @@ export const StateActions = {
         state.pendingScrollId = args.scroll ? args.id : undefined;
       },
 
-  selectDebugSlice(state: StateDraft, args: {
-    id: number,
-    sqlTableName: string,
-    start: TPTime,
-    duration: TPDuration,
-    trackId: string,
-  }): void {
-    state.currentSelection = {
-      kind: 'DEBUG_SLICE',
-      id: args.id,
-      sqlTableName: args.sqlTableName,
-      start: args.start,
-      duration: args.duration,
-      trackId: args.trackId,
-    };
-  },
-
   selectBasicSqlObjectSlice(state: StateDraft, args: {
     id: number,
     sqlTableName: string,
     start: TPTime,
     duration: TPDuration,
     trackId: string,
-    detailsPanelConfig: BasicSqlObjectDetailsTabConfig,
+    detailsPanelConfig: SqlObjectDetailsTabConfig,
   }): void {
     state.currentSelection = {
       kind: 'BASIC_SQL_OBJECT',

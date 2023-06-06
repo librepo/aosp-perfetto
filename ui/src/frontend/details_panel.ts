@@ -19,7 +19,7 @@ import {isEmptyData} from '../common/aggregation_data';
 import {LogExists, LogExistsKey} from '../common/logs';
 import {addSelectionChangeObserver} from '../common/selection_observer';
 import {Selection} from '../common/state';
-import {DebugSliceDetailsTab} from '../tracks/debug/details_tab';
+import {DebugSliceDetailsTabConfig} from '../tracks/debug/details_tab';
 
 import {AggregationPanel} from './aggregation_panel';
 import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
@@ -40,13 +40,16 @@ import {AnyAttrsVnode} from './panel_container';
 import {PivotTable} from './pivot_table';
 import {SliceDetailsPanel} from './slice_details_panel';
 import {ThreadStateTab} from './thread_state_tab';
-import {BasicSqlObjectDetailsTab} from './basic_sql_object_details_tab';
+import {BasicSqlObjectDetailsTab, BasicSqlObjectDetailsTabConfig} from './basic_sql_object_details_tab';
 
 const UP_ICON = 'keyboard_arrow_up';
 const DOWN_ICON = 'keyboard_arrow_down';
 const DRAG_HANDLE_HEIGHT_PX = 28;
 
 export const CURRENT_SELECTION_TAG = 'current_selection';
+
+export type SqlObjectDetailsTabConfig = (DebugSliceDetailsTabConfig|
+    BasicSqlObjectDetailsTabConfig);
 
 function getDetailsHeight() {
   // This needs to be a function instead of a const to ensure the CSS constants
@@ -218,26 +221,12 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
         },
       });
       break;
-    case 'DEBUG_SLICE':
-      bottomTabList.addTab({
-        kind: DebugSliceDetailsTab.kind,
-        tag: currentSelectionTag,
-        config: {
-          sqlTableName: newSelection.sqlTableName,
-          id: newSelection.id,
-        },
-      });
-      break;
     case 'BASIC_SQL_OBJECT':
       bottomTabList.addTab({
+        // TODO - select the correct detailsPanelConfig kind
         kind: BasicSqlObjectDetailsTab.kind,
         tag: currentSelectionTag,
-        config: {
-          sqlTableName: newSelection.sqlTableName,
-          id: newSelection.id,
-          title: newSelection.detailsPanelConfig.title,
-          columns: newSelection.detailsPanelConfig.columns,
-        },
+        config: newSelection.detailsPanelConfig,
       });
       break;
     default:
