@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7620da44_96364b20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-06T14:08:58Z",
+      "side": 1,
+      "message": "I guess technically this is a breaking change, but I don\u0027t see a better solution and I don\u0027t think anybody else is going to be impacted. LGTM, thanks!",
+      "revId": "b9a94e9c80561bdae52201f81a7a478a3c3081fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7ee26f7_51ad1cf3",
+        "filename": "include/perfetto/protozero/field.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-06T14:08:58Z",
+      "side": 1,
+      "message": "This is not guaranteed by the standard to be placed right after `id_` without padding.\n\nWe discovered in aosp/2469380 that clang-cl on windows actually likes to place stuff like this on another word.\n\nThe solution is to use the same type as the previous bitfield, i.e. `uint32_t type_ : 8;`. Otherwise the static_assert will fail on windows. Still not standard, but at least it works clang-cl.",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 16
+      },
+      "revId": "b9a94e9c80561bdae52201f81a7a478a3c3081fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
