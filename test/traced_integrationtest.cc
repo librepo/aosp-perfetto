@@ -452,4 +452,61 @@ TEST(PerfettoTracedIntegrationTest, TraceFilterLargePackets) {
                     Property(&protos::gen::TestEvent::str, SizeIs(kMsgSize)))));
 }
 
+TEST(PerfettoTracedIntegrationTest, TestMultipleProducerSockets) {
+  base::TestTaskRunner task_runner;
+
+  TestEnvCleaner env_cleaner{"PERFETTO_PRODUCER_SOCK_NAME"};
+  const char* producer_sock_name =
+      "@traced_producer_sock_1,@traced_producer_sock_2";
+  base::SetEnv("PERFETTO_PRODUCER_SOCK_NAME", producer_sock_name);
+  // Make sure the test uses |producer_sock_name| in this test.
+  if (TestHelper::kDefaultMode != TestHelper::Mode::kStartDaemons ||
+      TestHelper::GetDefaultModeProducerSocketName() !=
+          std::string(producer_sock_name))
+    GTEST_SKIP() << "Test of multiple producer sockets skipped";
+
+  TestHelper helper(&task_runner, TestHelper::Mode::kStartDaemons);
+  ASSERT_EQ(helper.num_producers(), 2u);
+  helper.StartServiceIfRequired();
+  // Setup the 1st producer (default).
+  helper.ConnectFakeProducer();
+  // Setup the 2ns producer.
+  helper.ConnectFakeProducer(1);
+  helper.ConnectConsumer();
+  helper.WaitForConsumerConnect();
+
+  TraceConfig trace_config;
+  trace_config.add_buffers()->set_size_kb(1024);
+  trace_config.set_duration_ms(200);
+
+  static constexpr uint32_t kMsgSize = 1024;
+  // Enable the 1st producer.
+  auto* ds_config = trace_config.add_data_sources()->mutable_config();
+  ds_config->set_name("android.perfetto.FakeProducer");
+  ds_config->set_target_buffer(0);
+  ds_config->mutable_for_testing()->set_message_count(12);
+  ds_config->mutable_for_testing()->set_message_size(kMsgSize);
+  ds_config->mutable_for_testing()->set_send_batch_on_register(true);
+  // Enable the 2nd producer.
+  ds_config = trace_config.add_data_sources()->mutable_config();
+  ds_config->set_name("android.perfetto.FakeProducer.1");
+  ds_config->set_target_buffer(0);
+  ds_config->mutable_for_testing()->set_message_count(24);
+  ds_config->mutable_for_testing()->set_message_size(kMsgSize);
+  ds_config->mutable_for_testing()->set_send_batch_on_register(true);
+
+  helper.StartTracing(trace_config);
+  helper.WaitForTracingDisabled();
+
+  helper.ReadData();
+  helper.WaitForReadData();
+
+  const auto& packets = helper.trace();
+  ASSERT_EQ(packets.size(), 36u);
+
+  for (const auto& packet : packets) {
+    ASSERT_TRUE(packet.has_for_testing());
+  }
+}
+
 }  // namespace perfetto
