@@ -36,7 +36,13 @@ enum FilterOpcode : uint32_t {
   // (without any shifting) is the index of the filter that should be used to
   // recurse into the nested message.
   kFilterOpcode_NestedField = 3,
+
+  // The immediate value is the id of the string field to rewrite. The next word
+  // (without any shifting) is the index of the chain that should be used to
+  // rewrite the string.
+  kFilterOpcode_RewriteString = 4,
 };
+
 }  // namespace protozero
 
 #endif  // SRC_PROTOZERO_FILTERING_FILTER_BYTECODE_COMMON_H_
