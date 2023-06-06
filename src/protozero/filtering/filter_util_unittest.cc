@@ -35,7 +35,7 @@ perfetto::base::TempFile MkTemp(const char* str) {
 }
 
 std::string FilterToText(FilterUtil& filter,
-                         std::optional<std::string> bytecode = {}) {
+                         std::optional<std::string> bytecode = {`}) {
   perfetto::base::TempFile tmp = perfetto::base::TempFile::Create();
   {
     perfetto::base::ScopedFstream tmp_stream(fopen(tmp.path().c_str(), "w"));
