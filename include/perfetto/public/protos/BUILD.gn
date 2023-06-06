@@ -20,5 +20,6 @@ source_set("protos") {
     "trace/test_event.pzc.h",
     "trace/trace.pzc.h",
     "trace/trace_packet.pzc.h",
+    "trace/trigger.pzc.h",
   ]
 }
