@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "540af6f3_8f873ebf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T11:38:55Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "150806063ce544c8177f74d362473977772b1b67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3be10648_22c6800a",
+        "filename": "ui/src/chrome_extension/manifest.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T11:38:55Z",
+      "side": 1,
+      "message": "nit: extra \".\".",
+      "range": {
+        "startLine": 23,
+        "startChar": 56,
+        "endLine": 23,
+        "endChar": 57
+      },
+      "revId": "150806063ce544c8177f74d362473977772b1b67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
