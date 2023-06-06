@@ -12,19 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {NamedSliceTrack, NamedSliceTrackTypes} from '../../frontend/named_slice_track';
 import {NewTrackArgs, Track} from '../../frontend/track';
 import {generateSqlWithInternalLayout} from '../../common/internal_layout_utils';
-import {PrimaryTrackSortKey, SCROLLING_TRACK_GROUP, Selection} from '../../common/state';
-import {OnSliceClickArgs} from '../../frontend/base_slice_track';
-import {globals} from '../../frontend/globals';
-import {Actions} from '../../common/actions';
+import {PrimaryTrackSortKey, SCROLLING_TRACK_GROUP} from '../../common/state';
 import {Engine} from '../../common/engine';
 import {DecideTracksResult} from '../chrome_scroll_jank';
 import {v4 as uuidv4} from 'uuid';
 import {BasicSqlObjectDetailsTab, Columns} from '../../frontend/basic_sql_object_details_tab';
+import {CustomSqlTrack} from '../../frontend/custom_sql_track';
 
-export class TopLevelJankTrack extends NamedSliceTrack {
+export class TopLevelJankTrack extends CustomSqlTrack {
   static readonly kind = 'org.chromium.ScrollJank.top_level_jank';
   createdModels = false;
 
@@ -37,16 +34,29 @@ export class TopLevelJankTrack extends NamedSliceTrack {
   }
 
   async initSqlTable(tableName: string) {
-    if (this.createdModels) {
-      return;
-    }
-    const sql = `CREATE VIEW ${tableName} AS
-    WITH janks_with_depth AS (` +
-        generateSqlWithInternalLayout({
-                  columns: ['ts', 'dur', 'cause_of_jank AS name'],
-                  layoutParams: {ts: 'ts', dur: 'dur'},
-                  sourceTable: 'chrome_janky_event_latencies',
-                }) + `), ` +
+    await super.initSqlTable(tableName);
+  }
+}
+
+export async function addTopLevelJankTrack(engine: Engine):
+    Promise<DecideTracksResult> {
+  const result: DecideTracksResult = {
+    tracksToAdd: [],
+  };
+
+  const columns : Columns = {};
+  columns['name'] = {};
+  columns['id'] = {displayName: 'Interval ID'};
+  columns['ts'] = {displayName: 'Start Time'};
+  columns['dur'] = {displayName: 'Duration'};
+
+  const title = 'Scroll Jank Summary';
+
+  const tableDefSql = `WITH janks_with_depth AS (` +
+    generateSqlWithInternalLayout({
+      columns: ['ts', 'dur', 'cause_of_jank AS name'],
+      sourceTable: 'chrome_janky_event_latencies',
+    }) + `), ` +
     `unioned_data AS (
       SELECT
         "Scrolling" AS name,
@@ -67,52 +77,6 @@ export class TopLevelJankTrack extends NamedSliceTrack {
        *
      FROM unioned_data
     `;
-    await this.engine.query(sql);
-    this.createdModels = true;
-  }
-
-  isSelectionHandled(selection: Selection) {
-    if (selection.kind !== 'BASIC_SQL_OBJECT') {
-      return false;
-    }
-    return selection.trackId === this.trackId;
-  }
-
-  onSliceClick(args: OnSliceClickArgs<NamedSliceTrackTypes['slice']>) {
-    const columns : Columns = {};
-    columns['name'] = {};
-    columns['id'] = {displayName: 'Interval ID'};
-    columns['ts'] = {displayName: 'Start Time'};
-    columns['dur'] = {displayName: 'Duration'};
-
-    const title = 'Scroll Jank Summary';
-
-    globals.dispatch(Actions.selectBasicSqlObjectSlice({
-      id: args.slice.id,
-      sqlTableName: this.tableName,
-      start: args.slice.start,
-      duration: args.slice.duration,
-      trackId: this.trackId,
-      detailsPanelConfig: {
-        kind: BasicSqlObjectDetailsTab.kind,
-        config: {
-          id: args.slice.id,
-          sqlTableName: this.tableName,
-          title: title,
-          columns: columns,
-        },
-      },
-    }));
-  }
-}
-
-export async function addTopLevelJankTrack(engine: Engine):
-    Promise<DecideTracksResult> {
-  const result: DecideTracksResult = {
-    tracksToAdd: [],
-  };
-
-  await engine.query(`SELECT IMPORT('chrome.chrome_scroll_janks');`);
 
   result.tracksToAdd.push({
     id: uuidv4(),
@@ -120,7 +84,21 @@ export async function addTopLevelJankTrack(engine: Engine):
     kind: TopLevelJankTrack.kind,
     trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
     name: 'Scroll Jank Summary',
-    config: {},
+    config: {
+      tableDefConfig: {
+        imports: ['chrome.chrome_scroll_janks'],
+        sql: tableDefSql,
+      },
+      detailsPanelConfig: {
+        kind: BasicSqlObjectDetailsTab.kind,
+        config: {
+          id: -1, // arbitrary ID, as we don't know the slice just yet.
+          sqlTableName: '',
+          title: title,
+          columns: columns,
+        },
+      },
+    },
     trackGroup: SCROLLING_TRACK_GROUP,
   });
 
