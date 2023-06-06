@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a6155b1_0b5330bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T11:14:42Z",
+      "side": 1,
+      "message": "Thanks! LGTM % comments.",
+      "revId": "6f50af20b814fd1b070621684bc89e760f161369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d4c9e3e_5f092664",
+        "filename": "src/trace_processor/util/profile_builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T11:14:42Z",
+      "side": 1,
+      "message": "Should we resize it if necessary here?",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 0
+      },
+      "revId": "6f50af20b814fd1b070621684bc89e760f161369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b0c1bc_507a7d01",
+        "filename": "src/trace_processor/util/profile_builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T11:14:42Z",
+      "side": 1,
+      "message": "I have a bit of a trouble understanding why it actually works — it is because those are packed varints? We should document this very explicitly.",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 0
+      },
+      "revId": "6f50af20b814fd1b070621684bc89e760f161369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a7c4793_d222ebf7",
+        "filename": "src/trace_processor/util/profile_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T11:14:42Z",
+      "side": 1,
+      "message": "Let\u0027s add a brief comment?",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 26
+      },
+      "revId": "6f50af20b814fd1b070621684bc89e760f161369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9566a4e_7f761fe5",
+        "filename": "src/trace_processor/util/profile_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T11:14:42Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment that this is the serialized contents of the sample?\n(std::vector\u003cuint8_t\u003e might also make it a bit clear, but not sure if it\u0027s worth the fuss)",
+      "range": {
+        "startLine": 264,
+        "startChar": 23,
+        "endLine": 264,
+        "endChar": 34
+      },
+      "revId": "6f50af20b814fd1b070621684bc89e760f161369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1140aed9_dca1f268",
+        "filename": "src/trace_processor/util/profile_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T11:14:42Z",
+      "side": 1,
+      "message": "base::FlatHashMap?",
+      "range": {
+        "startLine": 264,
+        "startChar": 4,
+        "endLine": 264,
+        "endChar": 22
+      },
+      "revId": "6f50af20b814fd1b070621684bc89e760f161369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e95a4a_6700acb6",
+        "filename": "test/trace_processor/diff_tests/functions/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T11:14:42Z",
+      "side": 1,
+      "message": "nit: whitespaces.",
+      "range": {
+        "startLine": 378,
+        "startChar": 14,
+        "endLine": 378,
+        "endChar": 15
+      },
+      "revId": "6f50af20b814fd1b070621684bc89e760f161369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
