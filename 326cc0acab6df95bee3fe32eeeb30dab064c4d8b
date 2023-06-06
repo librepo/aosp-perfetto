@@ -1,0 +1,245 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ef8e1a_e36c5827",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-06T17:00:35Z",
+      "side": 1,
+      "message": "Some overall comments but so far looks good",
+      "revId": "326cc0acab6df95bee3fe32eeeb30dab064c4d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e0e912_4fb57245",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-06T17:00:35Z",
+      "side": 1,
+      "message": "micro-nit: space between // and \u003d (sorry could not un-see it after I saw it :D)\nsame below.\n\nBut also the whole banner might be a bit excessive here. Just the comment might be enough",
+      "range": {
+        "startLine": 492,
+        "startChar": 6,
+        "endLine": 492,
+        "endChar": 7
+      },
+      "revId": "326cc0acab6df95bee3fe32eeeb30dab064c4d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc1fb444_7bab7bab",
+        "filename": "src/protozero/filtering/filter_bytecode_common.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-06T17:00:35Z",
+      "side": 1,
+      "message": "I\u0027d say: This is like kFilterOpcode_SimpleField, with the further semantic that the field is a string and needs to be processed using the regex rules specified in proto_field_name",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "326cc0acab6df95bee3fe32eeeb30dab064c4d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c33d88_65410dd7",
+        "filename": "src/protozero/filtering/filter_bytecode_common.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-06T17:00:35Z",
+      "side": 1,
+      "message": "FilterString rather than rewrite? IIRC the filter chain can just pass through the string without rewriting no?",
+      "range": {
+        "startLine": 43,
+        "startChar": 16,
+        "endLine": 43,
+        "endChar": 24
+      },
+      "revId": "326cc0acab6df95bee3fe32eeeb30dab064c4d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d14933_444f0b80",
+        "filename": "src/protozero/filtering/filter_bytecode_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-06T17:00:35Z",
+      "side": 1,
+      "message": "+ \"that needs further processing\"\notherwise feels all string fields will have this",
+      "range": {
+        "startLine": 114,
+        "startChar": 41,
+        "endLine": 114,
+        "endChar": 47
+      },
+      "revId": "326cc0acab6df95bee3fe32eeeb30dab064c4d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e15b0e_5c385d1c",
+        "filename": "src/protozero/filtering/filter_bytecode_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-06T17:00:35Z",
+      "side": 1,
+      "message": "nit keep a \\n between C and C++ includes",
+      "revId": "326cc0acab6df95bee3fe32eeeb30dab064c4d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1b6d805_4ff82e8e",
+        "filename": "src/protozero/filtering/filter_bytecode_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-06T17:00:35Z",
+      "side": 1,
+      "message": "stale comment",
+      "range": {
+        "startLine": 116,
+        "startChar": 6,
+        "endLine": 122,
+        "endChar": 30
+      },
+      "revId": "326cc0acab6df95bee3fe32eeeb30dab064c4d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39139192_e5408ccd",
+        "filename": "src/protozero/filtering/message_filter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-06T17:00:35Z",
+      "side": 1,
+      "message": "just to check, this one will go and is only temporary right?",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 24
+      },
+      "revId": "326cc0acab6df95bee3fe32eeeb30dab064c4d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad8e6e5_da416b55",
+        "filename": "src/protozero/filtering/message_filter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-06T17:00:35Z",
+      "side": 1,
+      "message": "swap the order of this and previous line (for consistency with whatever the code above was doing)",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 69
+      },
+      "revId": "326cc0acab6df95bee3fe32eeeb30dab064c4d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9cdcd6d_bebb6ec5",
+        "filename": "src/protozero/filtering/message_filter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-06T17:00:35Z",
+      "side": 1,
+      "message": "just FilterAction :)",
+      "range": {
+        "startLine": 192,
+        "startChar": 9,
+        "endLine": 192,
+        "endChar": 27
+      },
+      "revId": "326cc0acab6df95bee3fe32eeeb30dab064c4d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94755201_51d6be43",
+        "filename": "src/protozero/filtering/message_filter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-06T17:00:35Z",
+      "side": 1,
+      "message": "action",
+      "range": {
+        "startLine": 197,
+        "startChar": 23,
+        "endLine": 197,
+        "endChar": 43
+      },
+      "revId": "326cc0acab6df95bee3fe32eeeb30dab064c4d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
