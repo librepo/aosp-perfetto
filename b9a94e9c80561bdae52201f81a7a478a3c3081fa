@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff4847b7_ea8cec81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-06T16:15:32Z",
+      "side": 1,
+      "message": "A much smaller breakage, I meant that some source code could depend on the fact that `protozero::Field::id()` returns `uint16_t`",
+      "parentUuid": "05baeb09_034de596",
+      "revId": "b9a94e9c80561bdae52201f81a7a478a3c3081fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7ee26f7_51ad1cf3",
