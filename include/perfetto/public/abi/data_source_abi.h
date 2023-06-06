@@ -191,6 +191,10 @@ enum PerfettoDsBufferExhaustedPolicy {
   // it will stall, retry and eventually abort if a free chunk is not acquired
   // after a while.
   PERFETTO_DS_BUFFER_EXHAUSTED_POLICY_STALL_AND_ABORT = 1,
+  // If the data source runs out of space when trying to acquire a new chunk,
+  // it will stall, retry and eventually drop data if a free chunk is not
+  // acquired after a while.
+  PERFETTO_DS_BUFFER_EXHAUSTED_POLICY_STALL_AND_DROP = 2,
 };
 
 // If the data source doesn't find an empty chunk when trying to emit tracing
