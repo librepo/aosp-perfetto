@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce2fc85_72485a7c",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-06T15:22:44Z",
+      "side": 1,
+      "message": "Acknowledged Lets have a bug for it? Fixit perhaps?",
+      "parentUuid": "10959398_3e3dcea9",
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d25a3a8_74f971c2",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "Yes, I do need trace_id for linking deltas to their scrolls for the detailed view.",
       "parentUuid": "7d25a3a8_74f971c2",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b2cc661_61429cd7",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-06T15:22:44Z",
+      "side": 1,
+      "message": "We have a bug to add trace id to EventLatency? Lets link it here.",
+      "parentUuid": "1492bb04_8471fcf1",
       "range": {
         "startLine": 28,
         "startChar": 25,
@@ -320,6 +362,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f58c32b6_e7e7b459",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-06T15:22:44Z",
+      "side": 1,
+      "message": "Yeah my point is we shouldn\u0027t really need to spend the time (these metrics are already slow in the UI on large traces) to compute V2 definition of scroll jank then compute V3 but only use the cause based assignment of V2 (which we could have done based on the V3 definition).\n\nNot saying the cause isn\u0027t useful, but the computation of the cause is basically \"give me a list of EventLatencies which are janky, and I\u0027ll compare them to their neighbors and tell you the cause\"\n\nWe don\u0027t need to compute V2 to tell which are janky anymore is the optimization here.\n\nSo I would invert this.\n\nI would have a stdlib function which computes the EventLatency janky/notjanky based on V3\n\nThen I would have the event_latency_scroll_jank_cause to run that function rather than the V2 metric and volia you now aren\u0027t computing V2.\n\nI.E. I would separate the definition of jank from this CL and instead just compute which EventLatencies are janky/non-janky and then we could add the cause based ones.\n\nIf you don\u0027t want to do this now (for velocity sake) I would still separate this.\n\nHave one that computes the V3 EventLatencies that are janky. And then a separate metric that computes both the V3 and the V2 causes and joins them so that not all users need to pay the price.",
+      "parentUuid": "f815915f_3d015ab7",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "110ccb90_f6335828",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
         "patchSetId": 1
@@ -402,6 +468,30 @@
       "side": 1,
       "message": "Vsync calls happen at vsync intervals, so if the device changes it\u0027s frame rate, the vsync call interval won\u0027t be helpful here.\n\nAlternatively we can emit vsync interval from reporter in the PresentedFrameInformation and use that, but that\u0027s a lot more information in traces for a pretty rare case ( I haven\u0027t seen frame rate change during scrolls before)",
       "parentUuid": "306010b3_0b3f0e1d",
+      "range": {
+        "startLine": 153,
+        "startChar": 7,
+        "endLine": 153,
+        "endChar": 34
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6764e8_d25a0f24",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-06T15:22:44Z",
+      "side": 1,
+      "message": "I presume usually as scrolling start the frame rate would be boosted up to max so it is probably a pretty small edge case probably.\n\nShould we do anything so we can detect it when we\u0027re wrong? Check the average VSync (like we compute in V2 metric using the VSync java events) and see that it aligns with the vsync_interval (with some tolerance) that we expect? Then we could create some alert on it if this isn\u0027t the case.\n\nI presume the UMA metrics know EXACTLY what the vsync is right? Ideally the metric should never disagree with the UMA implementation. So if we need extra data we need extra data.",
+      "parentUuid": "2b783e37_a65f9e72",
       "range": {
         "startLine": 153,
         "startChar": 7,
@@ -548,6 +638,53 @@
         "startChar": 21,
         "endLine": 190,
         "endChar": 53
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b80a9917_89a06075",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-06T15:22:44Z",
+      "side": 1,
+      "message": "I think the key here is that this doesn\u0027t seem to match our UMA implementation\u0027s computation of percentage. Ideally we shouldn\u0027t be getting a different answer from one implementation to another (and ideally we would be able to verify that in perf benchmarks).",
+      "parentUuid": "b272842b_4f93f8eb",
+      "range": {
+        "startLine": 190,
+        "startChar": 21,
+        "endLine": 190,
+        "endChar": 53
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9407dbc_dbcaef8f",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-06T15:22:44Z",
+      "side": 1,
+      "message": "Should this be called the same as our UMA metric? Or not because its across the trace rather the buckets of 64 frames?",
+      "range": {
+        "startLine": 191,
+        "startChar": 128,
+        "endLine": 191,
+        "endChar": 151
       },
       "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
