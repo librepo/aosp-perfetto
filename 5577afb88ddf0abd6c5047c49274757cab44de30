@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ba6522b_8864e4cb",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T16:10:51Z",
+      "side": 1,
+      "message": "Merging this as a metric and moving it to stdlib later sgtm!",
+      "parentUuid": "10959398_3e3dcea9",
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d25a3a8_74f971c2",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
         "patchSetId": 1
