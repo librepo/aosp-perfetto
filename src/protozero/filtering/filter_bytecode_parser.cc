@@ -197,7 +197,7 @@ bool FilterBytecodeParser::LoadInternal(const uint8_t* bytecode_data,
 FilterBytecodeParser::QueryResult FilterBytecodeParser::Query(
     uint32_t msg_index,
     uint32_t field_id) {
-  FilterBytecodeParser::QueryResult res{false, 0u};
+  FilterBytecodeParser::QueryResult res{0u, false};
   if (static_cast<uint64_t>(msg_index) + 1 >=
       static_cast<uint64_t>(message_offset_.size())) {
     return res;
@@ -232,7 +232,7 @@ FilterBytecodeParser::QueryResult FilterBytecodeParser::Query(
 
   res.allowed = (field_state & kAllowed) != 0;
   res.nested_msg_index = field_state & ~kAllowed;
-  PERFETTO_DCHECK(res.simple_field() ||
+  PERFETTO_DCHECK(!res.nested_msg_field() ||
                   res.nested_msg_index < message_offset_.size() - 1);
   return res;
 }

@@ -65,11 +65,11 @@ TEST(SchemaParserTest, SchemaToBytecode_Simple) {
   FilterBytecodeParser fbp;
   ASSERT_TRUE(fbp.Load(bytecode.data(), bytecode.size()));
   EXPECT_TRUE(fbp.Query(0, 13).allowed);
-  EXPECT_TRUE(fbp.Query(0, 13).simple_field());
+  EXPECT_FALSE(fbp.Query(0, 13).nested_msg_field());
   EXPECT_TRUE(fbp.Query(0, 5).allowed);
-  EXPECT_TRUE(fbp.Query(0, 5).simple_field());
+  EXPECT_FALSE(fbp.Query(0, 5).nested_msg_field());
   EXPECT_TRUE(fbp.Query(0, 71).allowed);
-  EXPECT_TRUE(fbp.Query(0, 71).simple_field());
+  EXPECT_FALSE(fbp.Query(0, 71).nested_msg_field());
   EXPECT_FALSE(fbp.Query(0, 1).allowed);
   EXPECT_FALSE(fbp.Query(0, 12).allowed);
   EXPECT_FALSE(fbp.Query(0, 70).allowed);
@@ -93,17 +93,17 @@ TEST(SchemaParserTest, SchemaToBytecode_Nested) {
   FilterBytecodeParser fbp;
   ASSERT_TRUE(fbp.Load(bytecode.data(), bytecode.size()));
   EXPECT_TRUE(fbp.Query(0, 1).allowed);
-  EXPECT_TRUE(fbp.Query(0, 1).simple_field());
+  EXPECT_FALSE(fbp.Query(0, 1).nested_msg_field());
   EXPECT_TRUE(fbp.Query(0, 2).allowed);
-  EXPECT_FALSE(fbp.Query(0, 2).simple_field());
+  EXPECT_TRUE(fbp.Query(0, 2).nested_msg_field());
   // False as those fields exist only in Child, not in the root (0).
   EXPECT_FALSE(fbp.Query(0, 3).allowed);
   EXPECT_FALSE(fbp.Query(0, 4).allowed);
 
   EXPECT_TRUE(fbp.Query(1, 3).allowed);
-  EXPECT_TRUE(fbp.Query(1, 3).simple_field());
+  EXPECT_FALSE(fbp.Query(1, 3).nested_msg_field());
   EXPECT_TRUE(fbp.Query(1, 4).allowed);
-  EXPECT_FALSE(fbp.Query(1, 4).simple_field());
+  EXPECT_TRUE(fbp.Query(1, 4).nested_msg_field());
   EXPECT_EQ(fbp.Query(1, 4).nested_msg_index, 1u);  // Self
 }
 
@@ -141,15 +141,15 @@ TEST(SchemaParserTest, SchemaToBytecode_Dedupe) {
 
   // 0: Root
   EXPECT_TRUE(fbp.Query(0, 1).allowed);
-  EXPECT_FALSE(fbp.Query(0, 1).simple_field());
+  EXPECT_TRUE(fbp.Query(0, 1).nested_msg_field());
 
   // 1: Nested
   EXPECT_TRUE(fbp.Query(1, 1).allowed);
-  EXPECT_FALSE(fbp.Query(1, 1).simple_field());
+  EXPECT_TRUE(fbp.Query(1, 1).nested_msg_field());
   EXPECT_TRUE(fbp.Query(1, 2).allowed);
-  EXPECT_FALSE(fbp.Query(1, 2).simple_field());
+  EXPECT_TRUE(fbp.Query(1, 2).nested_msg_field());
   EXPECT_TRUE(fbp.Query(1, 3).allowed);
-  EXPECT_FALSE(fbp.Query(1, 3).simple_field());
+  EXPECT_TRUE(fbp.Query(1, 3).nested_msg_field());
 
   // Check deduping.
   // Fields chld1 and chld2 should point to the same sub-filter because they
