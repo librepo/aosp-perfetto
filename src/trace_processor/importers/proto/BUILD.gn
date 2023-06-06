@@ -143,6 +143,8 @@ source_set("full") {
     "vulkan_memory_tracker.h",
     "winscope/surfaceflinger_layers_parser.cc",
     "winscope/surfaceflinger_layers_parser.h",
+    "winscope/surfaceflinger_transactions_parser.cc",
+    "winscope/surfaceflinger_transactions_parser.h",
     "winscope/winscope_args_parser.h",
     "winscope/winscope_args_parser.cc",
     "winscope/winscope_module.cc",
