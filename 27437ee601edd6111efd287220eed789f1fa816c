@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9add435_ed273472",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-06T16:16:39Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "27437ee601edd6111efd287220eed789f1fa816c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e16ae6_9921cabf",
+        "filename": "test/cts/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-06T16:16:39Z",
+      "side": 1,
+      "message": "why this condition? it\u0027s not obvious to me why a protozero dep should be in only if we build traaced_probes. can we just add this dep all the time?",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "27437ee601edd6111efd287220eed789f1fa816c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
