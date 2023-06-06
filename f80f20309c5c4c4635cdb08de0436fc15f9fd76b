@@ -1,0 +1,429 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "426523ad_57809ebd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "Thanks! A bunch of comments, mostly minor or follow-up suggestions.",
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf23b456_93a6b7bb",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "Could we add a TODO to move these dependencies to stdlib?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 64
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4711b06a_bb45dd7c",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "Probably is worth highlighting that this is the from the old (v2) metric, both in the comment and in the view name (as the stdlib views / tables are a stable API, we won\u0027t be able to change this easily).",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 70
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f4025a_240f7c27",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "Could we add type annotations to these columns?",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 13
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891a2fac_34cd9160",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "Oh, this two-pass calculation is really neat! Could we describe it explicitly in a comment (that we do a two-pass calculation to calculate the first event in the group, which is the case if all events which started before the current one finished before the current one) — it will be quite useful to have a high-level description without having go through a few SQL tables which are used to implement it.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 81
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a843df_19a6962e",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "Let\u0027s mention if this id has a different meaning?",
+      "range": {
+        "startLine": 73,
+        "startChar": 25,
+        "endLine": 73,
+        "endChar": 69
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "672a1dca_fcf83ec1",
+        "filename": "ui/src/frontend/basic_sql_object_details_tab.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "Let\u0027s check with Hector and Steve tomorrow, but I vote for GenericSliceDetailsTab!",
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0169c858_94301dbe",
+        "filename": "ui/src/frontend/basic_sql_object_details_tab.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "Let\u0027s add a brief comment to this class?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb14c653_38516ab9",
+        "filename": "ui/src/frontend/basic_sql_object_details_tab.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "Let\u0027s keep \"kind\" in sync with the class name?",
+      "range": {
+        "startLine": 40,
+        "startChar": 39,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6676e67f_e0c29b77",
+        "filename": "ui/src/frontend/basic_sql_object_details_tab.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 52,
+        "startChar": 57,
+        "endLine": 52,
+        "endChar": 58
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65441404_42ae6503",
+        "filename": "ui/src/frontend/basic_sql_object_details_tab.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "Could we get an undefined here?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eda1db7_40de7a9d",
+        "filename": "ui/src/frontend/basic_sql_object_details_tab.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "Are we showing `args` twice? :)",
+      "range": {
+        "startLine": 91,
+        "startChar": 35,
+        "endLine": 94,
+        "endChar": 63
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5ce7b6b_0b274f26",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "It it possible for the `initSqlTable` to be called multiple times?",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da101012_365d1d9c",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "This is really hard to read. Let\u0027s use inline formatting and separate complex statements into separate strings:\n\n```\n\nconst base_table \u003d generateSqlWithInternalLayout(\n  columns: [\u0027ts\u0027, \u0027dur\u0027, \u0027cause_of_jank AS name\u0027],\n  layoutParams: {ts: \u0027ts\u0027, dur: \u0027dur\u0027},\n  sourceTable: \u0027chrome_janky_event_latencies\u0027,\n});\n\nconst sql \u003d `\nCREATE VIEW ${tableName} AS\nWITH janks_with_depth AS (\n  ${base_table}\n),\nunioned_data AS (\n...\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 32,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b35a27d_697b703f",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "(for a follow-up) I look at this statement and I think we can (and should) make this a bit simpler, especially as far as depth computation is concerned: I think we should completely offload from the user.\n\nThe option I\u0027m thinking about is have the user specify just the tables / select statements and compute the rest inside.\n\n\nWe probably should aim at the minimal API, which will probably look like as follows: \n```\nconst sql \u003d somethingsomethingSliceTrackData({\n  table: `chrome_scrolling_intervals`,\n}, {\n  table: `chrome_scroll_jank_intervals`,\n  name: \u0027Janky Scrolling Time\u0027,\n}, {\n  table: `chrome_janky_event_latencies`,\n  nameColumn: `cause_of_jank`,\n});\n```\n\n(we can compute depth ourselves, assuming that these tables form visual rows and running generateSqlWithInternalLayout inside the function; if the columns are not specified explicitly we can assume that they are `ts`, `dur`, `name`, we can compute ids inside the function as well).",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 6
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd8f003_4bb05488",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "Let\u0027s display it as a SqlRef, together with the table name: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/frontend/widgets/sql_ref.ts;l\u003d33;drc\u003dca6f431b0fe10ee6a9240f2de1111f7097bb3569",
+      "range": {
+        "startLine": 84,
+        "startChar": 35,
+        "endLine": 84,
+        "endChar": 47
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d733a11d_3be260c8",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "nit: \"Start time\" (for consistency with other panels).",
+      "range": {
+        "startLine": 85,
+        "startChar": 35,
+        "endLine": 85,
+        "endChar": 45
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4da4b6c_9431ff83",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "(for a follow-up): Could we pass type (e.g. \"timestamp\") here to make it render nicely (e.g. using Timestamp widget for timestamps: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/frontend/widgets/timestamp.ts;l\u003d32;drc\u003d9248aedcab03c86c5a9f92523788cce91eea054e)",
+      "range": {
+        "startLine": 85,
+        "startChar": 47,
+        "endLine": 85,
+        "endChar": 48
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77bcf0c0_d815e10b",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "It should be either \"Object\" or \"Slice\".\n\nI\u0027m wondering whether \"GenericSlice\" would actually work here (we have GenericSliceTrack, but we might actually want to turn it into the class we might want to turn into our base one).\n\nI prefer \"slice\" over \"object\" as it allows us to be a bit more opinionated about the columns, i.e. requiring GenericSliceDetailsTab to require name / ts / dur in its config and require columns config only for the extra columns.",
+      "range": {
+        "startLine": 90,
+        "startChar": 43,
+        "endLine": 90,
+        "endChar": 54
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -55,6 +55,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d5ebdce_d999f4a7",
+        "filename": "src/trace_processor/stdlib/chrome/vsync_intervals.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "This table doesn\u0027t contain vsync intervals (which is the time range between one vsync and the next one), but just the Chrome VSync slices — let\u0027s make it clear?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39afe2d5_dba49687",
+        "filename": "src/trace_processor/stdlib/chrome/vsync_intervals.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "I would add a disclaimer that it doesn\u0027t work for Chrome-on-non-Android platforms currently (as they have their own sources of vsync).",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "418f5476_9a2db927",
+        "filename": "src/trace_processor/stdlib/chrome/vsync_intervals.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "s/gesture/time interval/, as this doesn\u0027t have any gesture-specific logic.",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 12
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3585df9d_bdf88f12",
+        "filename": "src/trace_processor/stdlib/chrome/vsync_intervals.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-06T22:47:22Z",
+      "side": 1,
+      "message": "nit, style: CHROME_CALCULATE_AVG_VSYNC_INTERVAL",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d31376c3_d125a40b",
         "filename": "ui/src/common/actions.ts",
         "patchSetId": 5
