@@ -143,6 +143,13 @@ inline void ValidateEventNameType() {
       "track-events#dynamic-event-names");
 }
 
+inline bool UnorderedEqual(std::vector<std::string> vec1,
+                           std::vector<std::string> vec2) {
+  std::sort(vec1.begin(), vec1.end());
+  std::sort(vec2.begin(), vec2.end());
+  return vec1 == vec2;
+}
+
 }  // namespace
 
 inline ::perfetto::DynamicString DecayEventNameType(
@@ -266,6 +273,41 @@ class TrackEventDataSource
   void WillClearIncrementalState(
       const DataSourceBase::ClearIncrementalStateArgs& args) override {
     TrackEventInternal::WillClearIncrementalState(*Registry, args);
+  }
+
+  bool StartupConfigsCompatible(const DataSourceConfig& config1,
+                                const DataSourceConfig& config2) override {
+    if (config1.track_event_config_raw().empty() ||
+        config2.track_event_config_raw().empty())
+      return false;
+
+    protos::gen::TrackEventConfig te_cfg1;
+    te_cfg1.ParseFromString(config1.track_event_config_raw());
+    protos::gen::TrackEventConfig te_cfg2;
+    te_cfg2.ParseFromString(config2.track_event_config_raw());
+
+    if (!UnorderedEqual(te_cfg1.enabled_categories(),
+                        te_cfg2.enabled_categories())) {
+      return false;
+    }
+    if (!UnorderedEqual(te_cfg1.disabled_categories(),
+                        te_cfg2.disabled_categories())) {
+      return false;
+    }
+    if (!UnorderedEqual(te_cfg1.enabled_tags(), te_cfg2.enabled_tags()))
+      return false;
+    if (!UnorderedEqual(te_cfg1.disabled_tags(), te_cfg2.disabled_tags()))
+      return false;
+    if (te_cfg1.filter_debug_annotations() !=
+        te_cfg2.filter_debug_annotations()) {
+      return false;
+    }
+    if (te_cfg1.filter_dynamic_event_names() !=
+        te_cfg2.filter_dynamic_event_names()) {
+      return false;
+    }
+
+    return true;
   }
 
   static void Flush() {

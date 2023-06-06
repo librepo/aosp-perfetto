@@ -158,6 +158,11 @@ class PERFETTO_EXPORT_COMPONENT DataSourceBase {
   // to tell other threads to flush their TraceContext for this data source
   // (the library cannot execute code on all the threads on its own).
   virtual void OnFlush(const FlushArgs&);
+
+  // Determines whether a startup session can be adopted by a non-startup
+  // tracing session.
+  virtual bool StartupConfigsCompatible(const DataSourceConfig&,
+                                        const DataSourceConfig&);
 };
 
 struct DefaultDataSourceTraits {
