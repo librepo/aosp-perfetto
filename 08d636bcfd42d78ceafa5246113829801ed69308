@@ -22,6 +22,30 @@
       },
       "revId": "08d636bcfd42d78ceafa5246113829801ed69308",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79af2cc7_9b6dc0e4",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-06T15:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7accc131_13f885e0",
+      "range": {
+        "startLine": 179,
+        "startChar": 33,
+        "endLine": 180,
+        "endChar": 77
+      },
+      "revId": "08d636bcfd42d78ceafa5246113829801ed69308",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
