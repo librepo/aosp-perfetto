@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f8f5910_7391184a",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-06-06T12:40:48Z",
+      "side": 1,
+      "message": "nit: AreStartupConfigsCompatible .. or CanAdoptStartupSession or similar?\n\n(maybe also name the params as active_config and candidate_config or similar)",
+      "range": {
+        "startLine": 164,
+        "startChar": 15,
+        "endLine": 164,
+        "endChar": 39
+      },
+      "revId": "48ad591dff7cd84bca99b3c3a864f9a565e9cb02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b317c06c_41338fc3",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-06-06T12:40:48Z",
+      "side": 1,
+      "message": "WDYT about adding a comment why we are choosing an inclusion vs. exclusion of field approach here, and maybe mentioning which fields we are ignoring (and why, i.e. that chrome can\u0027t propagate them to child processes)?\n\nMaybe we could even add a TODO to add them back once chrome can... not sure.",
+      "revId": "48ad591dff7cd84bca99b3c3a864f9a565e9cb02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
