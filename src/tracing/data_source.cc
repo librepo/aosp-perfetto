@@ -16,6 +16,7 @@
 
 #include "perfetto/tracing/data_source.h"
 #include "perfetto/base/logging.h"
+#include "protos/perfetto/config/data_source_config.gen.h"
 
 namespace perfetto {
 
@@ -28,6 +29,33 @@ void DataSourceBase::OnStop(const StopArgs&) {}
 void DataSourceBase::WillClearIncrementalState(
     const ClearIncrementalStateArgs&) {}
 void DataSourceBase::OnFlush(const FlushArgs&) {}
+
+bool DataSourceBase::StartupConfigsCompatible(const DataSourceConfig& config1,
+                                              const DataSourceConfig& config2) {
+  // Clear target buffer and tracing-service provided fields for comparison of
+  // configs for startup tracing, since these fields are not available when
+  // setting up data sources for startup tracing.
+  DataSourceConfig stripped_config1 = config1;
+  DataSourceConfig stripped_config2 = config2;
+
+  stripped_config1.set_target_buffer(0);
+  stripped_config1.set_tracing_session_id(0);
+  stripped_config1.set_session_initiator(
+      DataSourceConfig::SESSION_INITIATOR_UNSPECIFIED);
+  stripped_config1.set_trace_duration_ms(0);
+  stripped_config1.set_stop_timeout_ms(0);
+  stripped_config1.set_enable_extra_guardrails(false);
+
+  stripped_config2.set_target_buffer(0);
+  stripped_config2.set_tracing_session_id(0);
+  stripped_config2.set_session_initiator(
+      DataSourceConfig::SESSION_INITIATOR_UNSPECIFIED);
+  stripped_config2.set_trace_duration_ms(0);
+  stripped_config2.set_stop_timeout_ms(0);
+  stripped_config2.set_enable_extra_guardrails(false);
+
+  return stripped_config1 == stripped_config2;
+}
 
 namespace internal {
 
