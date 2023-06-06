@@ -451,6 +451,16 @@ class RowMap {
     NoVariantMatched();
   }
 
+  // Returns the data in RowMap() as a BitVector. Only works if the RowMap mode
+  // is BitVector.
+  BitVector TakeAsBitVector() const {
+    auto* bv = std::get_if<BitVector>(&data_);
+    if (bv) {
+      return bv->Copy();
+    }
+    PERFETTO_FATAL("RowMap is not a BitVector.");
+  }
+
   // Returns the iterator over the rows in this RowMap.
   Iterator IterateRows() const { return Iterator(this); }
 

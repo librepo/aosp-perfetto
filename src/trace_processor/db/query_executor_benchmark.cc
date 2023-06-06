@@ -90,6 +90,46 @@ std::vector<SliceTable::Row> LoadRowsFromCSVToSliceTable(
   return rows;
 }
 
+std::vector<SliceTable::Row> LoadRowsFromCSVToThreadTrackTable(
+    benchmark::State& state) {
+  std::vector<SliceTable::Row> rows;
+  std::string table_csv;
+  static const char kTestTrace[] =
+      "test/data/example_android_trace_30s_thread_track.csv";
+  perfetto::base::ReadFile(perfetto::base::GetTestDataPath(kTestTrace),
+                           &table_csv);
+  if (table_csv.empty()) {
+    state.SkipWithError(
+        "Test strings missing. Googlers: download "
+        "go/perfetto-benchmark-trace-strings and save into /tmp/trace_strings");
+    return {};
+  }
+  PERFETTO_CHECK(!table_csv.empty());
+
+  std::vector<std::string> rows_strings = base::SplitString(table_csv, "\n");
+  for (size_t i = 1; i < rows_strings.size(); ++i) {
+    std::vector<std::string> row_vec = SplitCSVLine(rows_strings[i]);
+    SliceTable::Row row;
+    PERFETTO_CHECK(row_vec.size() >= 12);
+    row.ts = *base::StringToInt64(row_vec[2]);
+    row.dur = *base::StringToInt64(row_vec[3]);
+    row.track_id =
+        tables::ThreadTrackTable::Id(*base::StringToUInt32(row_vec[4]));
+    row.depth = *base::StringToUInt32(row_vec[7]);
+    row.stack_id = *base::StringToInt32(row_vec[8]);
+    row.parent_stack_id = *base::StringToInt32(row_vec[9]);
+    row.parent_id = base::StringToUInt32(row_vec[11]).has_value()
+                        ? std::make_optional<SliceTable::Id>(
+                              *base::StringToUInt32(row_vec[11]))
+                        : std::nullopt;
+    row.arg_set_id = *base::StringToUInt32(row_vec[11]);
+    row.thread_ts = base::StringToInt64(row_vec[12]);
+    row.thread_dur = base::StringToInt64(row_vec[13]);
+    rows.emplace_back(row);
+  }
+  return rows;
+}
+
 struct ExampleSliceTable {
   explicit ExampleSliceTable(benchmark::State& state) : table_{&pool_} {
     auto rows = LoadRowsFromCSVToSliceTable(state);
