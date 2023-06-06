@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9129ea77_e8347bcc",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-06T16:33:49Z",
+      "side": 1,
+      "message": "nit: for consistency with other methods, please move this below the other for loop.",
+      "range": {
+        "startLine": 173,
+        "startChar": 23,
+        "endLine": 176,
+        "endChar": 3
+      },
+      "revId": "5f45fbb1540a87f879349586bcb45503f8dd62a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
