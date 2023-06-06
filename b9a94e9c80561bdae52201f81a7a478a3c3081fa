@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05baeb09_034de596",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-06T16:12:19Z",
+      "side": 1,
+      "message": "Why breaking out of curiosity? We parse now more fields than before. Would break only if somebody was relying on skipping fields \u003e 0xffff right?",
+      "parentUuid": "7620da44_96364b20",
+      "revId": "b9a94e9c80561bdae52201f81a7a478a3c3081fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7ee26f7_51ad1cf3",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-06T14:08:58Z",
       "side": 1,
       "message": "This is not guaranteed by the standard to be placed right after `id_` without padding.\n\nWe discovered in aosp/2469380 that clang-cl on windows actually likes to place stuff like this on another word.\n\nThe solution is to use the same type as the previous bitfield, i.e. `uint32_t type_ : 8;`. Otherwise the static_assert will fail on windows. Still not standard, but at least it works clang-cl.",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 16
+      },
+      "revId": "b9a94e9c80561bdae52201f81a7a478a3c3081fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bea656c_980a6c6e",
+        "filename": "include/perfetto/protozero/field.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-06T16:12:19Z",
+      "side": 1,
+      "message": "\u003e This is not guaranteed by the standard to be placed right after `id_` without padding.\n\nIf that\u0027s the case the static_assert below should shout.\n\n\u003e \n\u003e We discovered in aosp/2469380 that clang-cl on windows actually likes to place stuff like this on another word.\n\nYeah once I land this I\u0027ll kick of a Windows build job on Luci and see if we hit the asser.\n\n\u003e \n\u003e The solution is to use the same type as the previous bitfield, i.e. `uint32_t type_ : 8;`. Otherwise the static_assert will fail on windows. Still not standard, but at least it works clang-cl.\n\n\nOooh so are you saying that you expect this to  fail and should make the type uint32? Fine then, TIL :D\n\nEDIT: you are right even MSVC fails apparently: https://godbolt.org/z/hY4YEefn9",
+      "parentUuid": "f7ee26f7_51ad1cf3",
       "range": {
         "startLine": 205,
         "startChar": 2,
