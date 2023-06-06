@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ef25ba3_b0e52333",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-06T15:42:27Z",
+      "side": 1,
+      "message": "Please write a test with a non-trivial (i.e. multi-block) bitvector for this to see why this will not give the correct answer.",
+      "range": {
+        "startLine": 174,
+        "startChar": 49,
+        "endLine": 175,
+        "endChar": 47
+      },
+      "revId": "318d75297a42506a322fe079f4a9bdb460b624da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
