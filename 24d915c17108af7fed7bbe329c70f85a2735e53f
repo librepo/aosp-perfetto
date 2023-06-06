@@ -431,6 +431,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1744e856_becbc408",
+        "filename": "ui/src/tracks/scroll_jank/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-06T08:07:49Z",
+      "side": 1,
+      "message": "Updated this patch to utilize BASIC_SQL_OBJECT here, with a separate patch for updating for the DebugTrack. https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2616530.\n\nThe patch is WIP but we can iterate on the common selection/details panel design more there without stopping us getting this new track on the UI.",
+      "parentUuid": "46a9907e_12287d2c",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 20
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0119b65_644c0ada",
         "filename": "ui/src/tracks/scroll_jank/index.ts",
         "patchSetId": 5
