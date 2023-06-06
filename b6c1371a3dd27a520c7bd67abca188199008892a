@@ -113,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10506cd0_3dcfcd82",
+        "filename": "src/trace_processor/metrics/sql/android/java_heap_histogram.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2023-06-06T14:11:08Z",
+      "side": 1,
+      "message": "On the other hand the representation here actually doesn\u0027t really matter as long as we know the semantics and can interpret them correctly in our pipelines (and frontend), so I am more inclined to keep the counts \"exclusive\" like in the final table in the above comment, because its more straightforward to understand.",
+      "parentUuid": "8f9af122_3dc0bd9e",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 62
+      },
+      "revId": "b6c1371a3dd27a520c7bd67abca188199008892a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "280cdfb7_58fe805f",
         "filename": "src/trace_processor/metrics/sql/android/java_heap_histogram.sql",
         "patchSetId": 1
