@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94aae6d_53d43695",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-06T10:42:01Z",
+      "side": 1,
+      "message": "From our offline discussion - we can iterate a bit more on the BASIC_SQL_OBJECT selection type here. I updated the details panel config to be use a more generic bottom tab \"kind\" as requested.\n\n@altimin: Could you let me know if this config will work? Thanks!",
+      "revId": "818c3ba0c4240f78f94c489a0ce20afba05c00bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

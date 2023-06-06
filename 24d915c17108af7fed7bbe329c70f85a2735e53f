@@ -455,6 +455,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef072fdf_62c2f7c3",
+        "filename": "ui/src/tracks/scroll_jank/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-06T10:42:01Z",
+      "side": 1,
+      "message": "Per our offline discussion, I\u0027ve updated this further so we can specify the tab kind (not just default to the BasicSqlObjectTab); initially this was done in the patch linked in the previous comment. \n\nLater on we can merge DebugTracks details panel/selection functionality with this if we choose without having the churn of changing the functionality here.",
+      "parentUuid": "1744e856_becbc408",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 20
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0119b65_644c0ada",
         "filename": "ui/src/tracks/scroll_jank/index.ts",
         "patchSetId": 5
