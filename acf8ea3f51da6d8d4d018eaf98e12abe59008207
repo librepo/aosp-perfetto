@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b8ae9ff_f2b57425",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:09:14Z",
+      "side": 1,
+      "message": "nit: s.ts + s.dur.\n\nAlso, s.ts + s.dur worries me as dur might be -1 — let\u0027s return NULL in that case?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "acf8ea3f51da6d8d4d018eaf98e12abe59008207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb76b75_59a9164d",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:09:14Z",
+      "side": 1,
+      "message": "Let\u0027s move this to stdlib/chrome/hardware.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "acf8ea3f51da6d8d4d018eaf98e12abe59008207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c5968f_7fc11853",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:09:14Z",
+      "side": 1,
+      "message": "I would recommend creating a parent \"chrome_event_latencies\" view, as we\u0027ll have to query other event latencies as well.\n\nAlso it would make even this code easier to read by splitting `EXTRACT_ARG(a.arg_set_id, \u0027event_latency.event_type\u0027)\nin (\"GESTURE_SCROLL_UPDATE\",\"FIRST_GESTURE_SCROLL_UPDATE\", \"INERTIAL_GESTURE_SCROLL_UPDATE\")` into two statements (`EXTRACT_ARG(a.arg_set_id, \u0027event_latency.event_type\u0027) as event_type` and `event_type in (\"GESTURE_SCROLL_UPDATE\",\"FIRST_GESTURE_SCROLL_UPDATE\", \"INERTIAL_GESTURE_SCROLL_UPDATE\")`.",
+      "range": {
+        "startLine": 74,
+        "startChar": 20,
+        "endLine": 74,
+        "endChar": 57
+      },
+      "revId": "acf8ea3f51da6d8d4d018eaf98e12abe59008207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55670006_54ca3c5b",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:09:14Z",
+      "side": 1,
+      "message": "nit: FROM slice\n\nAlso, let\u0027s either use no alias or a semantically meaningful alias.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 12
+      },
+      "revId": "acf8ea3f51da6d8d4d018eaf98e12abe59008207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cae75b43_f9760718",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:09:14Z",
+      "side": 1,
+      "message": "Let\u0027s add `HAS_DESCENDANT_SLICE_WITH_NAME` to common/slices (we already have `HAS_PARENT_SLICE_WITH_NAME` there).",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 108
+      },
+      "revId": "acf8ea3f51da6d8d4d018eaf98e12abe59008207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc5e3ffa_ca9f60ec",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:09:14Z",
+      "side": 1,
+      "message": "format: split into multiple lines.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 100
+      },
+      "revId": "acf8ea3f51da6d8d4d018eaf98e12abe59008207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a652ade_fed7d832",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:09:14Z",
+      "side": 1,
+      "message": "nit: format",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 126
+      },
+      "revId": "acf8ea3f51da6d8d4d018eaf98e12abe59008207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b2e18d7_69ec4a4f",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:09:14Z",
+      "side": 1,
+      "message": "nit: format.",
+      "revId": "acf8ea3f51da6d8d4d018eaf98e12abe59008207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "356673a9_7a47ca64",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:09:14Z",
+      "side": 1,
+      "message": "Let\u0027s keep the field name simpler and reflect it in the comment, explicitly specifying that it\u0027s the name of the histogram.",
+      "range": {
+        "startLine": 212,
+        "startChar": 69,
+        "endLine": 212,
+        "endChar": 103
+      },
+      "revId": "acf8ea3f51da6d8d4d018eaf98e12abe59008207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

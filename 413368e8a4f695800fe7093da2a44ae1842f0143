@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f01df80_1b384c9b",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:09:14Z",
+      "side": 1,
+      "message": "Yep, sg.",
+      "parentUuid": "583a1ffc_fe866d9f",
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4955dead_9de10784",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
         "patchSetId": 3
@@ -102,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40ef431a_82fb1f14",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:09:14Z",
+      "side": 1,
+      "message": "Yep, for the unfinished events.",
+      "parentUuid": "380346eb_bc465d97",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 8
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbc27411_dfb055d9",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
         "patchSetId": 3
@@ -137,6 +179,30 @@
       "side": 1,
       "message": "I see scroll_id already being used for something else here https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/stdlib/chrome/chrome_scrolls.sql;l\u003d37;bpv\u003d0;bpt\u003d0 :)\n\nI\u0027ll rename it to gesture_trace_id, as trace_id as been historically used to link async slices to non async ones within the trace.",
       "parentUuid": "fbc27411_dfb055d9",
+      "range": {
+        "startLine": 28,
+        "startChar": 59,
+        "endLine": 28,
+        "endChar": 67
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9025b69_90c78b8a",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:09:14Z",
+      "side": 1,
+      "message": "Yeah, \"scroll_id\" refers to the entire scroll, so I that\u0027s why I mentioned \"scroll_update_id\" as the \"scroll update\" is the common terminology to refer to a singular update.\n\nRe: trace_id: I know that we have used `trace_id` field on chrome_latency_info. I don\u0027t like it (as we have so many ids in traces), so I would recommend changing the underlying name (especially in the new metrics we will be adding) rather than propagating the legacy name into our forward-looking plans.",
+      "parentUuid": "744b4880_c2fc7f6d",
       "range": {
         "startLine": 28,
         "startChar": 59,
