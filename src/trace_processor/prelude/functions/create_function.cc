@@ -37,17 +37,15 @@ namespace {
 base::StatusOr<ScopedStmt> CreateStatement(PerfettoSqlEngine* engine,
                                            const std::string& sql,
                                            const std::string& prototype) {
-  ScopedStmt stmt;
-  const char* tail = nullptr;
-  base::Status status = sqlite_utils::PrepareStmt(engine->sqlite_engine()->db(),
-                                                  sql.c_str(), &stmt, &tail);
-  if (!status.ok()) {
+  base::StatusOr<ScopedStmt> stmt =
+      sqlite_utils::PrepareStmt(engine->sqlite_engine()->db(), sql);
+  if (!stmt.ok()) {
     return base::ErrStatus(
         "CREATE_FUNCTION[prototype=%s]: SQLite error when preparing "
         "statement %s",
-        prototype.c_str(), status.message().c_str());
+        prototype.c_str(), stmt.status().c_message());
   }
-  return std::move(stmt);
+  return std::move(stmt.value());
 }
 
 base::Status CheckNoMoreRows(sqlite3_stmt* stmt,
