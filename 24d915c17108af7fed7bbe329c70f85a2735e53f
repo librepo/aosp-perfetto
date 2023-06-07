@@ -569,6 +569,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48ca963_699f3d45",
+        "filename": "ui/src/tracks/scroll_jank/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T10:25:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef072fdf_62c2f7c3",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 20
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0119b65_644c0ada",

@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9343838a_0104bd65",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T10:25:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf23b456_93a6b7bb",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 64
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4711b06a_bb45dd7c",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-06T22:47:22Z",
       "side": 1,
       "message": "Probably is worth highlighting that this is the from the old (v2) metric, both in the comment and in the view name (as the stdlib views / tables are a stable API, we won\u0027t be able to change this easily).",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 70
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa00ae4c_7b59e3b8",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T10:25:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4711b06a_bb45dd7c",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46dde1af_99875d27",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T10:25:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43f4025a_240f7c27",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 13
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "891a2fac_34cd9160",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed3da36a_15a1dcf5",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T10:25:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "891a2fac_34cd9160",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 81
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44a843df_19a6962e",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-06-06T22:47:22Z",
       "side": 1,
       "message": "Let\u0027s mention if this id has a different meaning?",
+      "range": {
+        "startLine": 73,
+        "startChar": 25,
+        "endLine": 73,
+        "endChar": 69
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b36d00e_d0761b21",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T10:25:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44a843df_19a6962e",
       "range": {
         "startLine": 73,
         "startChar": 25,
@@ -173,6 +293,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18897d66_c15c03f7",
+        "filename": "ui/src/frontend/basic_sql_object_details_tab.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T10:25:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0169c858_94301dbe",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb14c653_38516ab9",
@@ -186,6 +330,30 @@
       "writtenOn": "2023-06-06T22:47:22Z",
       "side": 1,
       "message": "Let\u0027s keep \"kind\" in sync with the class name?",
+      "range": {
+        "startLine": 40,
+        "startChar": 39,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ffa009f_35fae64b",
+        "filename": "ui/src/frontend/basic_sql_object_details_tab.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T10:25:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb14c653_38516ab9",
       "range": {
         "startLine": 40,
         "startChar": 39,
@@ -219,6 +387,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "700261d6_de84e860",
+        "filename": "ui/src/frontend/basic_sql_object_details_tab.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T10:25:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6676e67f_e0c29b77",
+      "range": {
+        "startLine": 52,
+        "startChar": 57,
+        "endLine": 52,
+        "endChar": 58
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65441404_42ae6503",
@@ -232,6 +424,30 @@
       "writtenOn": "2023-06-06T22:47:22Z",
       "side": 1,
       "message": "Could we get an undefined here?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6afba1cb_66308df9",
+        "filename": "ui/src/frontend/basic_sql_object_details_tab.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T10:25:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65441404_42ae6503",
       "range": {
         "startLine": 54,
         "startChar": 0,
@@ -265,6 +481,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97634d63_4f85f610",
+        "filename": "ui/src/frontend/basic_sql_object_details_tab.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T10:25:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eda1db7_40de7a9d",
+      "range": {
+        "startLine": 91,
+        "startChar": 35,
+        "endLine": 94,
+        "endChar": 63
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5ce7b6b_0b274f26",
@@ -288,6 +528,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb18abb_2ca72db7",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T10:25:46Z",
+      "side": 1,
+      "message": "Yes, when navigating between ui pages (e.g. every time we reload the tracks page). However this was more of an issue when I wasn\u0027t using stdlib and was creating slower tables. Removed accordingly.",
+      "parentUuid": "e5ce7b6b_0b274f26",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da101012_365d1d9c",
@@ -301,6 +565,30 @@
       "writtenOn": "2023-06-06T22:47:22Z",
       "side": 1,
       "message": "This is really hard to read. Let\u0027s use inline formatting and separate complex statements into separate strings:\n\n```\n\nconst base_table \u003d generateSqlWithInternalLayout(\n  columns: [\u0027ts\u0027, \u0027dur\u0027, \u0027cause_of_jank AS name\u0027],\n  layoutParams: {ts: \u0027ts\u0027, dur: \u0027dur\u0027},\n  sourceTable: \u0027chrome_janky_event_latencies\u0027,\n});\n\nconst sql \u003d `\nCREATE VIEW ${tableName} AS\nWITH janks_with_depth AS (\n  ${base_table}\n),\nunioned_data AS (\n...\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 32,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "565dde68_5b31617a",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T10:25:46Z",
+      "side": 1,
+      "message": "Turns out this wasn\u0027t needed for the remaining SQL so I\u0027ve removed it.",
+      "parentUuid": "da101012_365d1d9c",
       "range": {
         "startLine": 44,
         "startChar": 32,
@@ -336,6 +624,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de395d85_603c9012",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T10:25:46Z",
+      "side": 1,
+      "message": "Ack, will need to think about how to implement this for the follow-up. Leaving as unresolved.",
+      "parentUuid": "7b35a27d_697b703f",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 6
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfd8f003_4bb05488",
         "filename": "ui/src/tracks/scroll_jank/top_level_jank_track.ts",
         "patchSetId": 8
@@ -347,6 +659,30 @@
       "writtenOn": "2023-06-06T22:47:22Z",
       "side": 1,
       "message": "Let\u0027s display it as a SqlRef, together with the table name: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/frontend/widgets/sql_ref.ts;l\u003d33;drc\u003dca6f431b0fe10ee6a9240f2de1111f7097bb3569",
+      "range": {
+        "startLine": 84,
+        "startChar": 35,
+        "endLine": 84,
+        "endChar": 47
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58441e32_c6cd76b7",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T10:25:46Z",
+      "side": 1,
+      "message": "Done. Implemented this without introducing types to columns, can rework as a follow-up if needed.",
+      "parentUuid": "dfd8f003_4bb05488",
       "range": {
         "startLine": 84,
         "startChar": 35,
@@ -405,6 +741,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cd73bad_da21980b",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T10:25:46Z",
+      "side": 1,
+      "message": "Yes this was one of my planned next steps - to make the details panel render based on column type. Leaving unresolved to track necessary follow-ups.",
+      "parentUuid": "b4da4b6c_9431ff83",
+      "range": {
+        "startLine": 85,
+        "startChar": 47,
+        "endLine": 85,
+        "endChar": 48
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "216a9f07_73e23404",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T10:25:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d733a11d_3be260c8",
+      "range": {
+        "startLine": 85,
+        "startChar": 35,
+        "endLine": 85,
+        "endChar": 45
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77bcf0c0_d815e10b",
         "filename": "ui/src/tracks/scroll_jank/top_level_jank_track.ts",
         "patchSetId": 8
@@ -416,6 +800,30 @@
       "writtenOn": "2023-06-06T22:47:22Z",
       "side": 1,
       "message": "It should be either \"Object\" or \"Slice\".\n\nI\u0027m wondering whether \"GenericSlice\" would actually work here (we have GenericSliceTrack, but we might actually want to turn it into the class we might want to turn into our base one).\n\nI prefer \"slice\" over \"object\" as it allows us to be a bit more opinionated about the columns, i.e. requiring GenericSliceDetailsTab to require name / ts / dur in its config and require columns config only for the extra columns.",
+      "range": {
+        "startLine": 90,
+        "startChar": 43,
+        "endLine": 90,
+        "endChar": 54
+      },
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "718dc165_d0e38f54",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T10:25:46Z",
+      "side": 1,
+      "message": "Opted for slice; as we will be discussing GenericSlice, we can refactor/etc in a follow-up.",
+      "parentUuid": "77bcf0c0_d815e10b",
       "range": {
         "startLine": 90,
         "startChar": 43,

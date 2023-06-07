@@ -189,6 +189,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0322ecee_001b4fb4",
+        "filename": "ui/src/tracks/scroll_jank/basic_details_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T10:25:46Z",
+      "side": 1,
+      "message": "Marking as resolved, as I won\u0027t be making any changes to the build in this patch.",
+      "parentUuid": "8d615544_a56573e1",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "06acb2dc33cac75c902e86fa893fba61ba4794e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2e23bfe_8b4b50f3",
