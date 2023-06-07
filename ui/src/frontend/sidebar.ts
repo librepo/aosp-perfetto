@@ -830,8 +830,18 @@ const ServiceWorkerWidget: m.Component = {
   },
 };
 
+
 const SidebarFooter: m.Component = {
   view() {
+    const storedTheme = localStorage.getItem('theme');
+    if (!storedTheme) {
+      const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+      globals.isDarkMode = prefersDarkScheme.matches;
+    } else if (storedTheme === 'dark') {
+      globals.isDarkMode = true;
+    } else {
+      globals.isDarkMode = false;
+    }
     return m(
         '.sidebar-footer',
         m('button',
@@ -853,6 +863,22 @@ const SidebarFooter: m.Component = {
               },
               `${VERSION.substr(0, 11)}`),
             ),
+        m('button',
+              {
+                onclick: ()=>{
+                  globals.isDarkMode = !globals.isDarkMode;
+                  localStorage.setItem('theme', globals.isDarkMode?
+                  'dark':
+                  'light');
+                  globals.rafScheduler.scheduleFullRedraw();
+                },
+              },
+              m('i.material-icons',
+              {title: 'Theme Toggle'},
+              globals.isDarkMode?
+                 'dark_mode':
+                 'light_mode'),
+        ),
     );
   },
 };

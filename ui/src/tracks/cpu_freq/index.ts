@@ -30,7 +30,7 @@ import {TrackController} from '../../controller/track_controller';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
 import {NewTrackArgs, Track} from '../../frontend/track';
-
+import {getCssStr} from '../../frontend/css_constants';
 
 export const CPU_FREQ_TRACK_KIND = 'CpuFreqTrack';
 
@@ -374,7 +374,7 @@ class CpuFreqTrack extends Track<Config, Data> {
     ctx.stroke();
 
     // Draw CPU idle rectangles that overlay the CPU freq graph.
-    ctx.fillStyle = `rgba(240, 240, 240, 1)`;
+    ctx.fillStyle = getCssStr('--alt-background-color');
 
     for (let i = 0; i < data.lastIdleValues.length; i++) {
       if (data.lastIdleValues[i] < 0) {

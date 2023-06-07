@@ -246,6 +246,7 @@ class Globals {
   private _router?: Router = undefined;
   private _embeddedMode?: boolean = undefined;
   private _hideSidebar?: boolean = undefined;
+  private _isDarkMode?: boolean = undefined;
   private _ftraceCounters?: FtraceStat[] = undefined;
   private _ftracePanelData?: FtracePanelData = undefined;
 
@@ -293,6 +294,7 @@ class Globals {
     this._threadStateDetails = {};
     this._flamegraphDetails = {};
     this._cpuProfileDetails = {};
+    this._isDarkMode=false;
     this.engines.clear();
   }
 
@@ -522,6 +524,24 @@ class Globals {
 
   set hideSidebar(value: boolean) {
     this._hideSidebar = value;
+  }
+
+  get isDarkMode(): boolean {
+    if (this._isDarkMode) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  set isDarkMode(value: boolean) {
+    if (value) {
+      this._isDarkMode = true;
+      document.documentElement.classList.add('dark-theme');
+    } else {
+      this._isDarkMode = false;
+      document.documentElement.classList.remove('dark-theme');
+    }
   }
 
   setBufferUsage(bufferUsage: number) {
