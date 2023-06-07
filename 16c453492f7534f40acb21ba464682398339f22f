@@ -98,6 +98,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9d2f2666_5941f648",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-06-07T07:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66b0dbee_abb9d104",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "16c453492f7534f40acb21ba464682398339f22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "88726a03_0555a580",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -165,6 +189,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57a79d7_3e6e5484",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-06-07T07:20:54Z",
+      "side": 1,
+      "message": "Added PerfettoTracedIntegrationTest.TestMultipleProducerSockets.",
+      "parentUuid": "1c7177bf_b1db076a",
+      "revId": "16c453492f7534f40acb21ba464682398339f22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f27f4e4_3ccc2a54",
@@ -212,6 +254,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40062fd_34769e48",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-06-07T07:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0da99d8_d1ada5fe",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "16c453492f7534f40acb21ba464682398339f22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c25c9075_61076138",
@@ -235,6 +301,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53e54707_9e61371a",
+        "filename": "src/tracing/ipc/default_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-06-07T07:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c25c9075_61076138",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 56
+      },
+      "revId": "16c453492f7534f40acb21ba464682398339f22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1aba3a7_0c74129a",
@@ -248,6 +338,30 @@
       "writtenOn": "2023-05-31T19:23:49Z",
       "side": 1,
       "message": "(e.g. for listening both on vsock for VMs and AF_UNIX for processes on the same machine)",
+      "range": {
+        "startLine": 61,
+        "startChar": 25,
+        "endLine": 61,
+        "endChar": 26
+      },
+      "revId": "16c453492f7534f40acb21ba464682398339f22f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "803570e3_36aaf8f0",
+        "filename": "src/tracing/ipc/service/service_ipc_host_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-06-07T07:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1aba3a7_0c74129a",
       "range": {
         "startLine": 61,
         "startChar": 25,
