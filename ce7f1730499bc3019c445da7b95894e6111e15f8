@@ -81,6 +81,30 @@
       },
       "revId": "ce7f1730499bc3019c445da7b95894e6111e15f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f02b7574_9bc81c4d",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T13:29:38Z",
+      "side": 1,
+      "message": "I would recommend putting it next to the Chrome browser process and make it very clear that it\u0027s \"Chrome Scroll Jank\", otherwise it can get quite confusing in a system trace.",
+      "parentUuid": "2e85ab83_051a82d8",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 48
+      },
+      "revId": "ce7f1730499bc3019c445da7b95894e6111e15f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

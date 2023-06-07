@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e7ff6d_ddb1b690",
+        "filename": "ui/src/frontend/generic_slice_details_tab.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T13:29:38Z",
+      "side": 1,
+      "message": "Let\u0027s add a mention that we will render all columns if |columns| is undefined.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "42b5abc2b1f6e2ea8912a70b99df83f6f09aa9df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af86eb94_4885d532",
+        "filename": "ui/src/frontend/generic_slice_details_tab.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T13:29:38Z",
+      "side": 1,
+      "message": "```suggestion\n// A details tab, which fetches slice-like object from a given SQL table by id\n// and renders it according to the provided config, specifying which columns\n// need to be rendered and how.\nexport class GenericSliceDetailsTab extends\n```",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "42b5abc2b1f6e2ea8912a70b99df83f6f09aa9df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
