@@ -27,7 +27,7 @@ import {
   PivotTableResult,
   SortDirection,
 } from '../common/state';
-import {tpTimeToCode} from '../common/time';
+import {formatDuration} from '../common/time';
 
 import {globals} from './globals';
 import {Panel} from './panel';
@@ -199,7 +199,7 @@ export class PivotTable extends Panel<PivotTableAttrs> {
     if (column.kind === 'regular' &&
         (column.column === 'dur' || column.column === 'thread_dur')) {
       if (typeof value === 'bigint') {
-        return tpTimeToCode(value);
+        return formatDuration(value, {mode: 'full'});
       }
     }
     return `${value}`;
