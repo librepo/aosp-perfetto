@@ -39,6 +39,30 @@
       },
       "revId": "ce7f1730499bc3019c445da7b95894e6111e15f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e85ab83_051a82d8",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T11:15:56Z",
+      "side": 1,
+      "message": "Agreed. In general I\u0027m looking to move everything scroll-jank related in a nested track-group widget similar to this mock:\n\nhttps://docs.google.com/presentation/d/1y9eJ27RdNCpa2_ERs9KiEfqjzQphZaCknloB6PJHNkE/edit?usp\u003dsharing\u0026resourcekey\u003d0-KEtHi5pELzpW4eXBTe85iQ\n\nI\u0027m thinking to include tracks like InputLatency::GestureScrollUpdate or EventLatency in those drop-downs as well (a copy linkable to the actual non-plugin track).",
+      "parentUuid": "d3b095cf_53d18bdb",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 48
+      },
+      "revId": "ce7f1730499bc3019c445da7b95894e6111e15f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
