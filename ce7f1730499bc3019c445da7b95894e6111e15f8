@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01769641_8845e685",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-07T11:04:20Z",
+      "side": 1,
+      "message": "Top level comment about the plugin from just playing around with it: https://screenshot.googleplex.com/3KW7LkJ6TzvEXq9\n\nI think that the top level scrolls track can be removed in favour of a \"Chrome Scroll Summary\" which has the scrolling period (but we need to add the ID there as well) and the janky period.\n\nAlso didn\u0027t dive deep in any implementation leaving that to Alex ;) just playing around with the prototype.",
+      "revId": "ce7f1730499bc3019c445da7b95894e6111e15f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3b095cf_53d18bdb",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-07T11:04:20Z",
+      "side": 1,
+      "message": "For the EventLatencies causes track I think it makes more sense to put it in the renderer next to the EventLatencies it is derived from is that possible? (fine as a bug/followup of course)",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 48
+      },
+      "revId": "ce7f1730499bc3019c445da7b95894e6111e15f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
