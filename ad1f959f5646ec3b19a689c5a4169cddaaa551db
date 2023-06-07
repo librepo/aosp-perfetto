@@ -1054,6 +1054,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b2dacb_f2803d4f",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T21:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0656731_b078fe6f",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 45
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "476367f3_c70382fc",
@@ -1454,6 +1478,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "968b7145_577104bf",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T21:14:43Z",
+      "side": 1,
+      "message": "Done and reverted — no, we use it as a part of the name for Choreographer slices a bit down the line. It\u0027s a bit of a mess, but I don\u0027t want to get further into this right now, given that it\u0027s the existing code.",
+      "parentUuid": "2b7c26fa_1989144a",
+      "range": {
+        "startLine": 290,
+        "startChar": 3,
+        "endLine": 290,
+        "endChar": 16
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f186ab33_3e1804c2",
@@ -1562,6 +1610,30 @@
       "side": 1,
       "message": "Maybe leave a TODO?",
       "parentUuid": "601eca6d_f6c0dbc9",
+      "range": {
+        "startLine": 328,
+        "startChar": 45,
+        "endLine": 328,
+        "endChar": 50
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dff5aa7_7f1e8a9e",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T21:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ab42b47_49cf7135",
       "range": {
         "startLine": 328,
         "startChar": 45,
@@ -1737,6 +1809,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f790e88_b6f9a880",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T21:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "826419bb_a3e568fd",
+      "range": {
+        "startLine": 357,
+        "startChar": 13,
+        "endLine": 357,
+        "endChar": 21
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76cce59d_a0dadd2c",
@@ -1845,6 +1941,30 @@
       "side": 1,
       "message": "Can we please have more readable alias names?",
       "parentUuid": "e2d9606d_2db44143",
+      "range": {
+        "startLine": 366,
+        "startChar": 17,
+        "endLine": 366,
+        "endChar": 19
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "538244e2_eaf3c84f",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T21:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9492bc83_0a9fe25a",
       "range": {
         "startLine": 366,
         "startChar": 17,
@@ -2503,6 +2623,30 @@
       "writtenOn": "2023-05-26T14:40:51Z",
       "side": 1,
       "message": "using-\u003e no need to qualify id anymore, which is good as it also tells you they are all the same",
+      "range": {
+        "startLine": 542,
+        "startChar": 41,
+        "endLine": 542,
+        "endChar": 57
+      },
+      "revId": "ad1f959f5646ec3b19a689c5a4169cddaaa551db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcf9708b_8c990c85",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T21:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8e570ce_6b75f158",
       "range": {
         "startLine": 542,
         "startChar": 41,

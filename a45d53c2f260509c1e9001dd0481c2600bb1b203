@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89e40fc_e452a58d",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T21:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b5f5fd4_c0753588",
+      "range": {
+        "startLine": 266,
+        "startChar": 58,
+        "endLine": 266,
+        "endChar": 59
+      },
+      "revId": "a45d53c2f260509c1e9001dd0481c2600bb1b203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44756ec6_7e2f4b77",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-31T01:02:53Z",
       "side": 1,
       "message": "nit spaces here and below",
+      "range": {
+        "startLine": 438,
+        "startChar": 9,
+        "endLine": 438,
+        "endChar": 10
+      },
+      "revId": "a45d53c2f260509c1e9001dd0481c2600bb1b203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d29281b_e057f230",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T21:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44756ec6_7e2f4b77",
       "range": {
         "startLine": 438,
         "startChar": 9,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c996f6d2_697511c3",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T21:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb1731b6_9d6ce23e",
+      "range": {
+        "startLine": 461,
+        "startChar": 35,
+        "endLine": 461,
+        "endChar": 37
+      },
+      "revId": "a45d53c2f260509c1e9001dd0481c2600bb1b203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29853a83_a39f8b32",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6cf5b79_1c8fe560",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T21:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29853a83_a39f8b32",
+      "range": {
+        "startLine": 483,
+        "startChar": 57,
+        "endLine": 483,
+        "endChar": 58
+      },
+      "revId": "a45d53c2f260509c1e9001dd0481c2600bb1b203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24e33820_8424c0b2",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-05-31T01:02:53Z",
       "side": 1,
       "message": "space, alsp below",
+      "range": {
+        "startLine": 562,
+        "startChar": 29,
+        "endLine": 562,
+        "endChar": 30
+      },
+      "revId": "a45d53c2f260509c1e9001dd0481c2600bb1b203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b0ffad_c357dce7",
+        "filename": "src/trace_processor/stdlib/chrome/tasks.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T21:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24e33820_8424c0b2",
       "range": {
         "startLine": 562,
         "startChar": 29,
