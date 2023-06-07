@@ -12,23 +12,30 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {exists} from '../frontend/widgets/utils';
+
 export type Key = string|number;
 
-export interface Argument<T> {
+export interface ArgNode<T> {
   key: Key;
-  path?: string;
   value?: T;
-  children?: Argument<T>[];
+  children?: ArgNode<T>[];
 }
 
-// Converts a flats sequence of key-value pairs into a JSON-like nested
-// structure. Dots in keys are used to create a nested dictionary, indices in
-// brackets used to create nested array.
-export function convertArgsToTree<T>(input: Map<string, T>): Argument<T>[] {
-  const result: Argument<T>[] = [];
-  for (const [path, value] of input.entries()) {
-    const nestedKey = getNestedKey(path);
-    insert(result, nestedKey, path, value);
+// Arranges a flat list of arg-like objects (objects with a string "key" value
+// indicating their path) into a tree.
+//
+// This process if forgiving, allowing nodes with both values and child nodes,
+// as well as children with mixed key types in the same node.
+//
+// If you want a POJO, try convertArgsToObject().
+export function convertArgsToTree<T extends {key: string}>(input: T[]):
+    ArgNode<T>[] {
+  const result: ArgNode<T>[] = [];
+  for (const arg of input) {
+    const {key} = arg;
+    const nestedKey = getNestedKey(key);
+    insert(result, nestedKey, key, arg);
   }
   return result;
 }
@@ -44,7 +51,7 @@ function getNestedKey(key: string): Key[] {
 }
 
 function insert<T>(
-    args: Argument<T>[], keys: Key[], path: string, value: T): void {
+    args: ArgNode<T>[], keys: Key[], path: string, value: T): void {
   const currentKey = keys.shift()!;
   let node = args.find((x) => x.key === currentKey);
   if (!node) {
@@ -57,7 +64,44 @@ function insert<T>(
     }
     insert(node.children, keys, path, value);
   } else {
-    node.path = path;
     node.value = value;
+  }
+}
+
+type ArgLike<T> = {
+  key: string,
+  value: T
+};
+type ObjectType<T> = T|ObjectType<T>[]|{[key: string]: ObjectType<T>};
+
+export function convertArgsToObject<A extends ArgLike<T>, T>(input: A[]):
+    ObjectType<T> {
+  const nested = convertArgsToTree(input);
+  return parseNodes(nested);
+}
+
+function parseNodes<A extends ArgLike<T>, T>(nodes: ArgNode<A>[]):
+    ObjectType<T> {
+  if (nodes.every(({key}) => typeof key === 'string')) {
+    const dict: ObjectType<T> = {};
+    for (const node of nodes) {
+      dict[node.key] = parseNode(node);
+    }
+    return dict;
+  } else if (nodes.every(({key}) => typeof key === 'number')) {
+    return nodes.map((node) => parseNode(node));
+  } else {
+    throw new Error('Invalid mix of node key types');
+  }
+}
+
+function parseNode<A extends ArgLike<T>, T>({value, children}: ArgNode<A>):
+    ObjectType<T> {
+  if (exists(value) && !exists(children)) {
+    return value.value;
+  } else if (!exists(value) && exists(children)) {
+    return parseNodes(children);
+  } else {
+    throw new Error('Invalid node type');
   }
 }
