@@ -17,9 +17,7 @@ import m from 'mithril';
 import {Actions} from '../common/actions';
 import {randomColor} from '../common/colorizer';
 import {AreaNote, Note} from '../common/state';
-import {
-  tpTimeToString,
-} from '../common/time';
+import {formatTimestamp} from '../common/time';
 
 import {
   BottomTab,
@@ -325,12 +323,12 @@ export class NotesEditorTab extends BottomTab<NotesEditorTabConfig> {
     if (note === undefined) {
       return m('.', `No Note with id ${this.config.id}`);
     }
-    const startTime = getStartTimestamp(note) - globals.state.traceTime.start;
+    const startTime = getStartTimestamp(note);
     return m(
         '.notes-editor-panel',
         m('.notes-editor-panel-heading-bar',
           m('.notes-editor-panel-heading',
-            `Annotation at ${tpTimeToString(startTime)}`),
+            `Annotation at ${formatTimestamp(startTime)}`),
           m('input[type=text]', {
             onkeydown: (e: Event) => {
               e.stopImmediatePropagation();

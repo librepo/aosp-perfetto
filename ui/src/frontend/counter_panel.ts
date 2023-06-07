@@ -14,8 +14,7 @@
 
 import m from 'mithril';
 
-import {tpTimeToCode} from '../common/time';
-
+import {formatDuration} from '../common/time';
 import {globals} from './globals';
 import {asTPTimestamp} from './sql_types';
 import {DetailsShell} from './widgets/details_shell';
@@ -56,7 +55,9 @@ export class CounterDetailsPanel implements m.ClassComponent {
                     }),
                     m(TreeNode, {
                       left: 'Duration',
-                      right: `${tpTimeToCode(counterInfo.duration)}`,
+                      right: `${formatDuration(counterInfo.duration, {
+                        mode: 'full',
+                      })}`,
                     }),
                     ),
                 )),

@@ -14,15 +14,13 @@
 
 import m from 'mithril';
 
-import {
-  tpTimeToSeconds,
-  tpTimeToString,
-} from '../common/time';
+import {formatTimestamp, formatTimestampRaw} from '../common/time';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
 import {
   getMaxMajorTicks,
+  MIN_PX_PER_STEP,
   TickGenerator,
   TickType,
   timeScaleForVisibleWindow,
@@ -39,8 +37,9 @@ export class TimeAxisPanel extends Panel {
     ctx.font = '10px Roboto Condensed';
     ctx.textAlign = 'left';
 
-    const startTime = tpTimeToString(globals.state.traceTime.start);
-    ctx.fillText(startTime + ' +', 6, 11);
+    const traceStartTime = globals.state.traceTime.start;
+    const startTimeStr = formatTimestamp(traceStartTime, {domain: 'absolute'});
+    ctx.fillText(`${startTimeStr} +`, 6, 11);
 
     ctx.save();
     ctx.beginPath();
@@ -52,14 +51,18 @@ export class TimeAxisPanel extends Panel {
     if (size.width > TRACK_SHELL_WIDTH && span.duration > 0n) {
       const maxMajorTicks = getMaxMajorTicks(size.width - TRACK_SHELL_WIDTH);
       const map = timeScaleForVisibleWindow(TRACK_SHELL_WIDTH, size.width);
-      const tickGen =
-          new TickGenerator(span, maxMajorTicks, globals.state.traceTime.start);
+      const tickGen = new TickGenerator(span, maxMajorTicks, traceStartTime);
       for (const {type, time} of tickGen) {
-        const position = Math.floor(map.tpTimeToPx(time));
-        const sec = tpTimeToSeconds(time - globals.state.traceTime.start);
         if (type === TickType.MAJOR) {
+          const position = Math.floor(map.tpTimeToPx(time));
+          const [hhmmss, subseconds] = formatTimestampRaw(time);
           ctx.fillRect(position, 0, 1, size.height);
-          ctx.fillText(sec.toFixed(tickGen.digits) + ' s', position + 5, 10);
+          ctx.font = '11px Roboto Condensed';
+          ctx.fillText(hhmmss, position + 5, 10, MIN_PX_PER_STEP);
+          if (subseconds) {
+            ctx.font = '10px Roboto Condensed';
+            ctx.fillText(subseconds, position + 5, 20, MIN_PX_PER_STEP);
+          }
         }
       }
     }

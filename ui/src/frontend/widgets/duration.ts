@@ -14,14 +14,28 @@
 
 import m from 'mithril';
 
-import {TPDuration, tpTimeToCode} from '../../common/time';
+import {formatDurationRaw, SPACE, TPDuration} from '../../common/time';
 
 interface DurationAttrs {
   dur: TPDuration;
 }
 
 export class Duration implements m.ClassComponent<DurationAttrs> {
-  view(vnode: m.Vnode<DurationAttrs>) {
-    return tpTimeToCode(vnode.attrs.dur);
+  view({attrs}: m.Vnode<DurationAttrs>) {
+    const {dur} = attrs;
+    const [first, second] = formatDurationRaw(dur);
+    if (second) {
+      const [mm, uu, nn] = second.split(SPACE);
+      return m(
+          'span.pf-time',
+          m('span.pf-time-hms', first),
+          '.',
+          m('span.pf-time-millis', mm),
+          m('span.pf-time-micros', uu),
+          m('span.pf-time-nanos', nn),
+      );
+    } else {
+      return null;
+    }
   }
 }
