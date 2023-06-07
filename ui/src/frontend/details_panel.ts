@@ -25,7 +25,7 @@ import {SCROLL_JANK_PLUGIN_ID} from '../tracks/scroll_jank';
 import {TOP_LEVEL_SCROLL_KIND} from '../tracks/scroll_jank/scroll_track';
 
 import {AggregationPanel} from './aggregation_panel';
-import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
+import {ChromeSliceDetailsTab} from './chrome_slice_panel';
 import {CounterDetailsPanel} from './counter_panel';
 import {CpuProfileDetailsPanel} from './cpu_profile_panel';
 import {DEFAULT_DETAILS_CONTENT_HEIGHT} from './css_constants';
@@ -234,6 +234,16 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
       pluginManager.onDetailsPanelSelectionChange(
           SCROLL_JANK_PLUGIN_ID, newSelection);
       break;
+    case 'CHROME_SLICE':
+      bottomTabList.addTab({
+        kind: ChromeSliceDetailsTab.kind,
+        tag: currentSelectionTag,
+        config: {
+          id: newSelection.id,
+          table: newSelection.table,
+        },
+      });
+      break;
     default:
       bottomTabList.closeTabByTag(currentSelectionTag);
   }
@@ -310,13 +320,6 @@ export class DetailsPanel implements m.ClassComponent {
             vnode: m(CpuProfileDetailsPanel, {
               key: 'cpu_profile_sample',
             }),
-          });
-          break;
-        case 'CHROME_SLICE':
-          detailsPanels.push({
-            key: 'current_selection',
-            name: 'Current Selection',
-            vnode: m(ChromeSliceDetailsPanel, {key: 'chrome_slice'}),
           });
           break;
         default:

@@ -16,12 +16,23 @@ import m from 'mithril';
 
 import {Actions} from '../../common/actions';
 import {EngineProxy} from '../../common/engine';
-import {LONG, NUM, STR} from '../../common/query_result';
-import {TPDuration} from '../../common/time';
+import {
+  LONG,
+  LONG_NULL,
+  NUM,
+  NUM_NULL,
+  STR,
+  STR_NULL,
+} from '../../common/query_result';
+import {TPDuration, TPTime} from '../../common/time';
 import {Anchor} from '../anchor';
 import {globals} from '../globals';
 import {focusHorizontalRange, verticalScrollToTrack} from '../scroll_helper';
 import {
+  ArgSetId,
+  ArgsId,
+  asArgId,
+  asArgSetId,
   asSliceSqlId,
   asUpid,
   asUtid,
@@ -38,15 +49,99 @@ import {
   ProcessInfo,
   ThreadInfo,
 } from '../thread_and_process_info';
+import {exists} from '../widgets/utils';
+
+export type ArgValue = bigint|string|number|boolean|null;
+type ArgValueType = 'int'|'uint'|'string'|'bool'|'real'|'null';
+
+export interface Arg {
+  id: ArgsId;
+  type: string;
+  flatKey: string;
+  key: string;
+  value: ArgValue;
+  displayValue: string;
+}
+
+async function getArgs(
+    engine: EngineProxy, argSetId: ArgSetId): Promise<Arg[]> {
+  const query = await engine.query(`
+    SELECT
+      id,
+      type,
+      flat_key as flatKey,
+      key,
+      int_value as intValue,
+      string_value as stringValue,
+      real_value as realValue,
+      value_type as valueType,
+      display_value as displayValue
+    FROM args
+    WHERE arg_set_id = ${argSetId}`);
+  const it = query.iter({
+    id: NUM,
+    type: STR,
+    flatKey: STR,
+    key: STR,
+    intValue: LONG_NULL,
+    stringValue: STR_NULL,
+    realValue: NUM_NULL,
+    valueType: STR,
+    displayValue: STR,
+  });
+
+  const result: Arg[] = [];
+  for (; it.valid(); it.next()) {
+    const value = parseValue(it.valueType as ArgValueType, it);
+    result.push({
+      id: asArgId(it.id),
+      type: it.type,
+      flatKey: it.flatKey,
+      key: it.key,
+      value,
+      displayValue: it.displayValue,
+    });
+  }
+
+  return result;
+}
+
+function parseValue(valueType: ArgValueType, value: {
+  intValue: bigint|null,
+  stringValue: string|null,
+  realValue: number|null
+}): ArgValue {
+  switch (valueType) {
+    case 'int':
+    case 'uint':
+      return value.intValue;
+    case 'string':
+      return value.stringValue;
+    case 'bool':
+      return !!value.intValue;
+    case 'real':
+      return value.realValue;
+    case 'null':
+      return null;
+    default:
+      const x: number = valueType;
+      throw new Error(`Unable to process arg of type ${x}`);
+  }
+}
 
 export interface SliceDetails {
   id: SliceSqlId;
   name: string;
   ts: TPTimestamp;
+  absTime?: string;
   dur: TPDuration;
   sqlTrackId: number;
   thread?: ThreadInfo;
   process?: ProcessInfo;
+  threadTs?: TPTime;
+  threadDur?: TPDuration;
+  category?: string;
+  args?: Arg[];
 }
 
 async function getUtidAndUpid(engine: EngineProxy, sqlTrackId: number):
@@ -99,7 +194,12 @@ async function getSliceFromConstraints(
       name,
       ts,
       dur,
-      track_id as trackId
+      track_id as trackId,
+      thread_dur as threadDur,
+      thread_ts as threadTs,
+      category,
+      arg_set_id as argSetId,
+      ABS_TIME_STR(ts) as absTime
     FROM slice
     ${constraintsToQueryFragment(constraints)}`);
   const it = query.iter({
@@ -108,6 +208,11 @@ async function getSliceFromConstraints(
     ts: LONG,
     dur: LONG,
     trackId: NUM,
+    threadDur: LONG_NULL,
+    threadTs: LONG_NULL,
+    category: STR_NULL,
+    argSetId: NUM,
+    absTime: STR_NULL,
   });
 
   const result: SliceDetails[] = [];
@@ -128,6 +233,11 @@ async function getSliceFromConstraints(
       sqlTrackId: it.trackId,
       thread,
       process,
+      threadDur: it.threadDur ?? undefined,
+      threadTs: exists(it.threadTs) ? it.threadTs : undefined,
+      category: it.category ?? undefined,
+      args: await getArgs(engine, asArgSetId(it.argSetId)),
+      absTime: it.absTime ?? undefined,
     });
   }
   return result;
