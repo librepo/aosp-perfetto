@@ -72,14 +72,19 @@ export abstract class NamedSliceTrack<
   }
 
   onSliceClick(args: OnSliceClickArgs<T['slice']>) {
-    globals.makeSelection(Actions.selectChromeSlice({
+    onNamedSliceClick(args, this.trackId);
+  }
+}
+
+export function onNamedSliceClick(
+    args: OnSliceClickArgs<NamedSliceTrackTypes['slice']>, trackId: string) {
+  globals.makeSelection(Actions.selectChromeSlice({
       id: args.slice.id,
-      trackId: this.trackId,
+      trackId: trackId,
 
       // |table| here can be either 'slice' or 'annotation'. The
       // AnnotationSliceTrack overrides the onSliceClick and sets this to
       // 'annotation'
       table: 'slice',
     }));
-  }
 }
