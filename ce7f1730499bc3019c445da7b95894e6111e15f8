@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e1b31ca_072e2344",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T12:18:39Z",
+      "side": 1,
+      "message": "Regarding the top-level scrolls vs top-level jank tracks:\n\nThe scrolling interval vs the scroll slice is slightly different in that the scrolling interval may overlap multiple scrolls - each slice is the total time a user was scrolling nonstop. https://screenshot.googleplex.com/9bVmAkZjV9Ty7uB from a real trace where this occurred (shown with debug tracks). \n\nMy general thinking is that if we include individual scrolls at the top level, then \"janky duration\" immediately underneath, it\u0027s a bit more cluttered. It also makes some of the depth calculations at bit more convoluted.",
+      "parentUuid": "01769641_8845e685",
+      "revId": "ce7f1730499bc3019c445da7b95894e6111e15f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3b095cf_53d18bdb",
         "filename": "ui/src/controller/track_decider.ts",
         "patchSetId": 9
