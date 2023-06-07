@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddef30a3_0e1cce29",
+        "filename": "src/trace_processor/stdlib/experimental/sched_wakeup.sql",
+        "patchSetId": 42
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-07T09:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8495c5f_bad02c71",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "f0091c1eaa9f04df04b3e1955b24ad29b8008185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "919146fa_8d9e2bc1",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-02T15:39:55Z",
       "side": 1,
       "message": "Could we add brief comments to internal_ views / tables as well, as otherwise it can be non-trivial to digest 10-30 lines of SQL quickly.",
+      "range": {
+        "startLine": 21,
+        "startChar": 12,
+        "endLine": 21,
+        "endChar": 35
+      },
+      "revId": "f0091c1eaa9f04df04b3e1955b24ad29b8008185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "230438c6_632df507",
+        "filename": "src/trace_processor/stdlib/experimental/sched_wakeup.sql",
+        "patchSetId": 42
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-07T09:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "919146fa_8d9e2bc1",
       "range": {
         "startLine": 21,
         "startChar": 12,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffbe8483_f6210afb",
+        "filename": "src/trace_processor/stdlib/experimental/sched_wakeup.sql",
+        "patchSetId": 42
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-07T09:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6f7b082_1ee9aafe",
+      "range": {
+        "startLine": 44,
+        "startChar": 44,
+        "endLine": 44,
+        "endChar": 48
+      },
+      "revId": "f0091c1eaa9f04df04b3e1955b24ad29b8008185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdc52fa8_7c8d696a",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-06-02T15:39:55Z",
       "side": 1,
       "message": "Could we make this table public? I\u0027m interested in querying the parents / descendants directly, in addition to recursive functions.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 34
+      },
+      "revId": "f0091c1eaa9f04df04b3e1955b24ad29b8008185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07d05dec_97eb66cb",
+        "filename": "src/trace_processor/stdlib/experimental/sched_wakeup.sql",
+        "patchSetId": 42
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-07T09:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdc52fa8_7c8d696a",
       "range": {
         "startLine": 108,
         "startChar": 0,
