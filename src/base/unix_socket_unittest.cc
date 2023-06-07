@@ -27,6 +27,11 @@
 #include <sys/un.h>
 #endif
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+#include <sys/utsname.h>
+#endif
+
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/file_utils.h"
@@ -1013,6 +1018,66 @@ TEST_F(UnixSocketTest, Sockaddr_AbstractUnix) {
       __builtin_offsetof(sockaddr_un, sun_path) + sock_name.len());
   ASSERT_EQ(0, connect(cli.fd(), reinterpret_cast<struct sockaddr*>(&addr),
                        addr_len));
+}
+
+bool VsockLoopBackAddrSupported() {
+  // Check kernel version supports VMADDR_CID_LOCAL for testing.
+  constexpr int kRequiredMajor = 5;
+  constexpr int kRequiredMinor = 6;
+  utsname uts;
+  int major, minor;
+  if (uname(&uts) == 0 && strcmp(uts.sysname, "Linux") == 0 &&
+      sscanf(uts.release, "%d.%d", &major, &minor) == 2 &&
+      ((major < kRequiredMajor ||
+        (major == kRequiredMajor && minor < kRequiredMinor)))) {
+    return false;
+  }
+  return true;
+}
+
+TEST_F(UnixSocketTest, VSockStream) {
+  if (!VsockLoopBackAddrSupported())
+    GTEST_SKIP() << "vsock testing requires kernel version >= 5.6.";
+
+  // Use the loopback CID (1) and a random unprileged port number.
+  StackString<128> sock_name("vsock://1:%d", 1024 + rand() % 10000);
+
+  // Set up the server.
+  auto srv =
+      UnixSocket::Listen(sock_name.ToStdString(), &event_listener_,
+                         &task_runner_, SockFamily::kVsock, SockType::kStream);
+  ASSERT_TRUE(srv && srv->is_listening());
+
+  std::unique_ptr<UnixSocket> prod;
+  EXPECT_CALL(event_listener_, OnNewIncomingConnection(srv.get(), _))
+      .WillOnce(Invoke([&](UnixSocket*, UnixSocket* s) {
+        // OnDisconnect() might spuriously happen depending on the dtor order.
+        EXPECT_CALL(event_listener_, OnDisconnect(s)).Times(AtLeast(0));
+        EXPECT_CALL(event_listener_, OnDataAvailable(s))
+            .WillRepeatedly(Invoke([](UnixSocket* prod_sock) {
+              prod_sock->ReceiveString();  // Read connection EOF;
+            }));
+        ASSERT_TRUE(s->SendStr("welcome"));
+      }));
+
+  // Set up the client.
+  prod =
+      UnixSocket::Connect(sock_name.ToStdString(), &event_listener_,
+                          &task_runner_, SockFamily::kVsock, SockType::kStream);
+  auto checkpoint = task_runner_.CreateCheckpoint("prod_connected");
+  EXPECT_CALL(event_listener_, OnDisconnect(prod.get())).Times(AtLeast(0));
+  EXPECT_CALL(event_listener_, OnConnect(prod.get(), true));
+  EXPECT_CALL(event_listener_, OnDataAvailable(prod.get()))
+      .WillRepeatedly(Invoke([checkpoint](UnixSocket* s) {
+        auto str = s->ReceiveString();
+        if (str == "")
+          return;  // Connection EOF.
+        ASSERT_EQ("welcome", str);
+        checkpoint();
+      }));
+
+  task_runner_.RunUntilCheckpoint("prod_connected");
+  ASSERT_TRUE(Mock::VerifyAndClearExpectations(prod.get()));
 }
 #endif  // OS_LINUX || OS_ANDROID
 
