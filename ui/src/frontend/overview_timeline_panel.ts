@@ -25,6 +25,7 @@ import {
   OVERVIEW_TIMELINE_NON_VISIBLE_COLOR,
   SIDEBAR_WIDTH,
   TRACK_SHELL_WIDTH,
+  getCssStr,
 } from './css_constants';
 import {BorderDragStrategy} from './drag/border_drag_strategy';
 import {DragStrategy} from './drag/drag_strategy';
@@ -52,18 +53,14 @@ export class OverviewTimelinePanel extends Panel {
     this.width = dom.getBoundingClientRect().width;
     this.traceTime = globals.stateTraceTimeTP();
     const traceTime = globals.stateTraceTime();
-    if (this.width > TRACK_SHELL_WIDTH) {
-      const pxSpan = new PxSpan(TRACK_SHELL_WIDTH, this.width);
-      this.timeScale = TimeScale.fromHPTimeSpan(traceTime, pxSpan);
-      if (this.gesture === undefined) {
-        this.gesture = new DragGestureHandler(
-            dom as HTMLElement,
-            this.onDrag.bind(this),
-            this.onDragStart.bind(this),
-            this.onDragEnd.bind(this));
-      }
-    } else {
-      this.timeScale = undefined;
+    const pxSpan = new PxSpan(TRACK_SHELL_WIDTH, this.width);
+    this.timeScale = TimeScale.fromHPTimeSpan(traceTime, pxSpan);
+    if (this.gesture === undefined) {
+      this.gesture = new DragGestureHandler(
+          dom as HTMLElement,
+          this.onDrag.bind(this),
+          this.onDragStart.bind(this),
+          this.onDragEnd.bind(this));
     }
   }
 
@@ -93,10 +90,16 @@ export class OverviewTimelinePanel extends Panel {
       const maxMajorTicks = getMaxMajorTicks(this.width - TRACK_SHELL_WIDTH);
       const tickGen = new TickGenerator(
           this.traceTime, maxMajorTicks, globals.state.traceTime.start);
-
+      // Set a background of color --perfetto-overview-background
+      ctx.fillStyle = getCssStr('--overview-background-color');
+      ctx.fillRect(TRACK_SHELL_WIDTH,
+         headerHeight,
+         this.width,
+         size.height - headerHeight,
+      );
       // Draw time labels on the top header.
       ctx.font = '10px Roboto Condensed';
-      ctx.fillStyle = '#999';
+      ctx.fillStyle = getCssStr('--main-foreground-color');
       for (const {type, time} of tickGen) {
         const xPos = Math.floor(this.timeScale.tpTimeToPx(time));
         if (xPos <= 0) continue;
@@ -133,7 +136,7 @@ export class OverviewTimelinePanel extends Panel {
     }
 
     // Draw bottom border.
-    ctx.fillStyle = '#dadada';
+    ctx.fillStyle = getCssStr('--main-foreground-color');
     ctx.fillRect(0, size.height - 1, this.width, 1);
 
     // Draw semi-opaque rects that occlude the non-visible time range.
@@ -149,7 +152,7 @@ export class OverviewTimelinePanel extends Panel {
     ctx.fillRect(vizEndPx, headerHeight, this.width - vizEndPx, tracksHeight);
 
     // Draw brushes.
-    ctx.fillStyle = '#999';
+    ctx.fillStyle = getCssStr('--main-foreground-color');
     ctx.fillRect(vizStartPx - 1, headerHeight, 1, tracksHeight);
     ctx.fillRect(vizEndPx, headerHeight, 1, tracksHeight);
 

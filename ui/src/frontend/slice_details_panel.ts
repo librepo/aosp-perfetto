@@ -69,6 +69,9 @@ export class SliceDetailsPanel extends SlicePanel {
             '.slice-details-latency-panel',
             m('img.slice-details-image', {
               src: `${globals.root}assets/scheduling_latency.png`,
+              style: globals.isDarkMode?
+               'filter: invert(100%)':
+               'filter: invert(0%)',
             }),
             this.renderWakeupText(sliceInfo),
             this.renderDisplayLatencyText(sliceInfo),
