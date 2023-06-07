@@ -317,6 +317,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07feca09_1ab33740",
+        "filename": "ui/src/frontend/basic_sql_object_details_tab.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T13:44:22Z",
+      "side": 1,
+      "message": "Marking as resolved due to the stdlib migration not happening as part of this work. Comment is noted on b/286187288.",
+      "parentUuid": "672a1dca_fcf83ec1",
+      "revId": "f80f20309c5c4c4635cdb08de0436fc15f9fd76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb14c653_38516ab9",

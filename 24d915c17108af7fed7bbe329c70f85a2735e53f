@@ -76,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "981ab672_8b48a7f2",
+        "filename": "src/trace_processor/stdlib/chrome/vsync_intervals.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T13:44:22Z",
+      "side": 1,
+      "message": "This comment, along with the others, will be referenced in b/286187288. Marking as resolved as the migration will not happen in this patch.",
+      "parentUuid": "2d5ebdce_d999f4a7",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39afe2d5_dba49687",
@@ -89,6 +113,30 @@
       "writtenOn": "2023-06-06T22:47:22Z",
       "side": 1,
       "message": "I would add a disclaimer that it doesn\u0027t work for Chrome-on-non-Android platforms currently (as they have their own sources of vsync).",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76189b3d_71013c07",
+        "filename": "src/trace_processor/stdlib/chrome/vsync_intervals.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T13:44:22Z",
+      "side": 1,
+      "message": "Marking as resolved due to the stdlib migration not happening as part of this work. Comment is noted on b/286187288.",
+      "parentUuid": "39afe2d5_dba49687",
       "range": {
         "startLine": 21,
         "startChar": 0,
@@ -122,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5ba8fd0_93850afd",
+        "filename": "src/trace_processor/stdlib/chrome/vsync_intervals.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T13:44:22Z",
+      "side": 1,
+      "message": "Marking as resolved due to the stdlib migration not happening as part of this work. Comment is noted on b/286187288.",
+      "parentUuid": "418f5476_9a2db927",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 12
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3585df9d_bdf88f12",
@@ -135,6 +207,30 @@
       "writtenOn": "2023-06-06T22:47:22Z",
       "side": 1,
       "message": "nit, style: CHROME_CALCULATE_AVG_VSYNC_INTERVAL",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "24d915c17108af7fed7bbe329c70f85a2735e53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6736a94_0e46419d",
+        "filename": "src/trace_processor/stdlib/chrome/vsync_intervals.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-07T13:44:22Z",
+      "side": 1,
+      "message": "Marking as resolved due to the stdlib migration not happening as part of this work. Comment is noted on b/286187288.",
+      "parentUuid": "3585df9d_bdf88f12",
       "range": {
         "startLine": 50,
         "startChar": 3,
