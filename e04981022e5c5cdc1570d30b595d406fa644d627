@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fddc8e6_55b5add7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-07T06:16:23Z",
+      "side": 1,
+      "message": "I think everything makes sense to me, but it looks like I\u0027m getting some build errors.",
+      "revId": "e04981022e5c5cdc1570d30b595d406fa644d627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cdc1a07_da8c27a4",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-07T06:16:23Z",
+      "side": 1,
+      "message": "Extreme nit: arbitrary",
+      "range": {
+        "startLine": 178,
+        "startChar": 52,
+        "endLine": 178,
+        "endChar": 60
+      },
+      "revId": "e04981022e5c5cdc1570d30b595d406fa644d627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
