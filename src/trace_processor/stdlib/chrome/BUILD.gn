@@ -21,5 +21,6 @@ perfetto_sql_source_set("chrome_sql") {
     "cpu_powerups.sql",
     "histograms.sql",
     "speedometer.sql",
+    "tasks.sql",
   ]
 }
