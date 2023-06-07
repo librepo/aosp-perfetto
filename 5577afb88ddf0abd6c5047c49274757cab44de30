@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c23dce_f0c9274b",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "I\u0027ll do it today/tomorrow as soon as we merge, no need 😊",
+      "parentUuid": "fce2fc85_72485a7c",
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d25a3a8_74f971c2",
@@ -133,6 +151,30 @@
       "side": 1,
       "message": "We have a bug to add trace id to EventLatency? Lets link it here.",
       "parentUuid": "1492bb04_8471fcf1",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4dfd4cc_d520681c",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b2cc661_61429cd7",
       "range": {
         "startLine": 28,
         "startChar": 25,
@@ -404,6 +446,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5927101a_83b0e7d6",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "I will disentangle the EventLatency jank calculation logic in the root script then use it in this one, created a bug for that, very good suggestion.",
+      "parentUuid": "f58c32b6_e7e7b459",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "110ccb90_f6335828",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
         "patchSetId": 1
@@ -510,6 +576,30 @@
       "side": 1,
       "message": "I presume usually as scrolling start the frame rate would be boosted up to max so it is probably a pretty small edge case probably.\n\nShould we do anything so we can detect it when we\u0027re wrong? Check the average VSync (like we compute in V2 metric using the VSync java events) and see that it aligns with the vsync_interval (with some tolerance) that we expect? Then we could create some alert on it if this isn\u0027t the case.\n\nI presume the UMA metrics know EXACTLY what the vsync is right? Ideally the metric should never disagree with the UMA implementation. So if we need extra data we need extra data.",
       "parentUuid": "2b783e37_a65f9e72",
+      "range": {
+        "startLine": 153,
+        "startChar": 7,
+        "endLine": 153,
+        "endChar": 34
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77cbac8_a2d0b439",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "I think min vsync is more accurate than average vsync because of two reasons:\n\n1- Sometimes the BeginFrame itself is delayed when SurfaceFlinger is busy.\n\n2- I assume the ramp up happens on touch start or something because I have looked at a lot of traces recently and I haven\u0027t seen the frame rate changing during a scroll before.\n\nI created a bug b/286222128 to emit this from Chrome for more accurate data, but we still need to add it to proto etc...",
+      "parentUuid": "6e6764e8_d25a0f24",
       "range": {
         "startLine": 153,
         "startChar": 7,
@@ -685,6 +775,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a30386c1_56ba41f3",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b80a9917_89a06075",
+      "range": {
+        "startLine": 190,
+        "startChar": 21,
+        "endLine": 190,
+        "endChar": 53
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9407dbc_dbcaef8f",
@@ -698,6 +812,30 @@
       "writtenOn": "2023-06-06T15:22:44Z",
       "side": 1,
       "message": "Should this be called the same as our UMA metric? Or not because its across the trace rather the buckets of 64 frames?",
+      "range": {
+        "startLine": 191,
+        "startChar": 128,
+        "endLine": 191,
+        "endChar": 151
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d32bfc81_2d07b037",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "I think it should be fine, easier to reason with for sure, Done.",
+      "parentUuid": "f9407dbc_dbcaef8f",
       "range": {
         "startLine": 191,
         "startChar": 128,

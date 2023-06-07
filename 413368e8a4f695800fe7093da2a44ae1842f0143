@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "583a1ffc_fe866d9f",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "a) done\n\nb) let\u0027s do that once we move do stdlib so I could reuse https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/stdlib/chrome/chrome_scrolls.sql;l\u003d37;bpv\u003d0;bpt\u003d0 for example and maybe add more headers?",
+      "parentUuid": "8af55ad5_56850159",
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4955dead_9de10784",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
         "patchSetId": 3
@@ -48,6 +66,30 @@
       "writtenOn": "2023-06-06T16:10:51Z",
       "side": 1,
       "message": "What happens if dur \u003d\u003d -1?",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 8
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380346eb_bc465d97",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "Is that possible? I added a guard in WHERE clause",
+      "parentUuid": "4955dead_9de10784",
       "range": {
         "startLine": 26,
         "startChar": 5,
@@ -83,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "744b4880_c2fc7f6d",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "I see scroll_id already being used for something else here https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/stdlib/chrome/chrome_scrolls.sql;l\u003d37;bpv\u003d0;bpt\u003d0 :)\n\nI\u0027ll rename it to gesture_trace_id, as trace_id as been historically used to link async slices to non async ones within the trace.",
+      "parentUuid": "fbc27411_dfb055d9",
+      "range": {
+        "startLine": 28,
+        "startChar": 59,
+        "endLine": 28,
+        "endChar": 67
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e016aa3_3fd511a1",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
         "patchSetId": 3
@@ -94,6 +160,30 @@
       "writtenOn": "2023-06-06T16:10:51Z",
       "side": 1,
       "message": "nit: one indentation level between SELECT and FROM.",
+      "range": {
+        "startLine": 25,
+        "startChar": 15,
+        "endLine": 29,
+        "endChar": 77
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d949183_d282c1de",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "Done, here and below.",
+      "parentUuid": "1e016aa3_3fd511a1",
       "range": {
         "startLine": 25,
         "startChar": 15,
@@ -127,6 +217,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08759c17_85dc5faa",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64e63f0a_4bf6b38e",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27c9a3d1_08fa9ac3",
@@ -150,6 +264,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46d96f9c_3979c904",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27c9a3d1_08fa9ac3",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 108
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d971726_d264e345",
@@ -163,6 +301,30 @@
       "writtenOn": "2023-06-06T16:10:51Z",
       "side": 1,
       "message": "This as well.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 131
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e88298_22ea98b3",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d971726_d264e345",
       "range": {
         "startLine": 56,
         "startChar": 0,
@@ -198,6 +360,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f44850ef_edd2a124",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "I\u0027ll modify the name of this view to ```chrome_gesture_scroll_event_latencies``` , but won\u0027t create the chrome_event_latencies view here, as this is common between this script and bunch of other scripts like the \njank cause breakdown, and I would rather have it in the commons file in stdlib when I move them after merging this cl, this will be a bigger refactor in a separate CL.",
+      "parentUuid": "445f1014_f803c0e5",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 0
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62377836_dbbd08ae",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
         "patchSetId": 3
@@ -209,6 +395,30 @@
       "writtenOn": "2023-06-06T16:10:51Z",
       "side": 1,
       "message": "Should it be `chrome_gesture_scroll_updates`?",
+      "range": {
+        "startLine": 69,
+        "startChar": 20,
+        "endLine": 69,
+        "endChar": 42
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb8b3af5_1163afed",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "hmm I think this includes extra information like deltas, presentation_timestamp, event_latency_id, and information you wouldn\u0027t normally expect in a gesture_scroll_update table, I will think about renaming those tables and re-using common views when moving to stdlib.",
+      "parentUuid": "62377836_dbbd08ae",
       "range": {
         "startLine": 69,
         "startChar": 20,
@@ -244,6 +454,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7948267_602656e8",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "Done.\n\nFrom readability standpoint, I have always found shorter aliases more readable, I see your point in those letters not being meaningful, but then why am I aliasing in the first place? I feel from ```chrome_event_latencies``` to ```event_latency``` did not achieve much here.",
+      "parentUuid": "fae3c8ad_609663ca",
+      "range": {
+        "startLine": 82,
+        "startChar": 28,
+        "endLine": 82,
+        "endChar": 29
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f74db034_7b839890",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
         "patchSetId": 3
@@ -255,6 +489,30 @@
       "writtenOn": "2023-06-06T16:10:51Z",
       "side": 1,
       "message": "Should it be \"LEFT JOIN\" to ensure that we are still seeing rows for scroll updates we have partial visibility for?",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 4
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b246f54a_2cda80bd",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "Why would we have partial visibility here? each gesture_scroll_update should have a delta associated with it.",
+      "parentUuid": "f74db034_7b839890",
       "range": {
         "startLine": 83,
         "startChar": 0,
@@ -288,6 +546,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b8421d_17b9961b",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbf2a152_e69a20cd",
+      "range": {
+        "startLine": 96,
+        "startChar": 32,
+        "endLine": 96,
+        "endChar": 33
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b457746_639f1350",
@@ -301,6 +583,30 @@
       "writtenOn": "2023-06-06T16:10:51Z",
       "side": 1,
       "message": "I don\u0027t think that \"_info\" adds too much information to the name, so \"chrome_vsyncs\"?",
+      "range": {
+        "startLine": 151,
+        "startChar": 20,
+        "endLine": 151,
+        "endChar": 30
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7158df42_1a8f690e",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b457746_639f1350",
       "range": {
         "startLine": 151,
         "startChar": 20,
@@ -334,6 +640,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8b06e82_91fc67ac",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3732c2ff_31a4203c",
+      "range": {
+        "startLine": 162,
+        "startChar": 20,
+        "endLine": 162,
+        "endChar": 52
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e687134_e9faf51e",
@@ -357,6 +687,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c701b7_408f8853",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "This has been key in my investigations in the final view, because there are problems associated with hardware classes, like when DrDc is disabled for example.\n\nIt also aids trace selection to bias analysis in BTP towards higher end devices.\n\nI created a function for it.",
+      "parentUuid": "3e687134_e9faf51e",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 83
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a5fdf83_b41bdb53",
@@ -370,6 +724,30 @@
       "writtenOn": "2023-06-06T16:10:51Z",
       "side": 1,
       "message": "I think I have seen this somewhere above — might be an opportunity to use a view here.",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 0
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfbcbc41_0785e62e",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-07T15:23:15Z",
+      "side": 1,
+      "message": "You are right, done.",
+      "parentUuid": "5a5fdf83_b41bdb53",
       "range": {
         "startLine": 181,
         "startChar": 0,
