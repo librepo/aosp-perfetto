@@ -20,10 +20,10 @@ import {ArgValue} from '../common/arg_types';
 import {EngineProxy} from '../common/engine';
 import {runQuery} from '../common/queries';
 import {
+  formatDuration,
   TPDuration,
   tpDurationToSeconds,
   TPTime,
-  tpTimeToCode,
 } from '../common/time';
 import {Argument, convertArgsToTree, Key} from '../controller/args_parser';
 
@@ -316,9 +316,9 @@ function getDisplayName(name: string|undefined, id: number|undefined): string|
   }
 }
 
-function computeDuration(ts: TPTime, dur: TPDuration): string {
+function computeDuration(ts: TPTime, dur: TPDuration): m.Children {
   return dur === -1n ? `${globals.state.traceTime.end - ts} (Did not end)` :
-                       tpTimeToCode(dur);
+                       formatDuration(dur, {mode: 'full'});
 }
 
 export class ChromeSliceDetailsPanel implements m.ClassComponent {
@@ -486,7 +486,7 @@ export class ChromeSliceDetailsPanel implements m.ClassComponent {
         TreeNode,
         {left: 'Flow'},
         m(TreeNode, {left: 'Slice', right: sliceLink}),
-        m(TreeNode, {left: 'Delay', right: tpTimeToCode(dur)}),
+        m(TreeNode, {left: 'Delay', right: formatDuration(dur)}),
         m(TreeNode, {left: 'Thread', right: threadName}),
     );
   }

@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {TPTime, tpTimeToCode} from '../common/time';
+import {formatDuration, TPTime} from '../common/time';
 
 import {Anchor} from './anchor';
 import {BottomTab, bottomTabRegistry, NewBottomTabArgs} from './bottom_tab';
@@ -100,7 +100,7 @@ export class ThreadStateTab extends BottomTab<ThreadStateTabConfig> {
         }),
         m(TreeNode, {
           left: 'Duration',
-          right: tpTimeToCode(state.dur),
+          right: formatDuration(state.dur, {mode: 'full'}),
         }),
         m(TreeNode, {
           left: 'State',

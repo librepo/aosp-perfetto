@@ -16,7 +16,7 @@ import m from 'mithril';
 
 import {Actions} from '../common/actions';
 import {translateState} from '../common/thread_state';
-import {formatTime, tpTimeToCode} from '../common/time';
+import {formatDuration, formatTimestamp, TPDuration} from '../common/time';
 
 import {Anchor} from './anchor';
 import {globals, SliceDetails, ThreadDesc} from './globals';
@@ -24,6 +24,7 @@ import {scrollToTrackAndTs} from './scroll_helper';
 import {SlicePanel} from './slice_panel';
 import {asTPTimestamp} from './sql_types';
 import {DetailsShell} from './widgets/details_shell';
+import {Duration} from './widgets/duration';
 import {GridLayout} from './widgets/grid_layout';
 import {Section} from './widgets/section';
 import {SqlRef} from './widgets/sql_ref';
@@ -84,7 +85,7 @@ export class SliceDetailsPanel extends SlicePanel {
     if (!threadInfo) {
       return null;
     }
-    const timestamp = formatTime(sliceInfo.wakeupTs!);
+    const timestamp = formatTimestamp(sliceInfo.wakeupTs!);
     return m(
         '.slice-details-wakeup-text',
         m('', `Wakeup @ ${timestamp} on CPU ${sliceInfo.wakerCpu} by`),
@@ -98,7 +99,8 @@ export class SliceDetailsPanel extends SlicePanel {
       return null;
     }
 
-    const latency = tpTimeToCode(sliceInfo.ts - sliceInfo.wakeupTs);
+    const latency =
+        formatDuration(sliceInfo.ts - sliceInfo.wakeupTs, {mode: 'full'});
     return m(
         '.slice-details-latency-text',
         m('', `Scheduling latency: ${latency}`),
@@ -122,6 +124,14 @@ export class SliceDetailsPanel extends SlicePanel {
       });
     } else {
       return null;
+    }
+  }
+
+  private renderDuration(dur: TPDuration): m.Children {
+    if (dur === -1n) {
+      return '(Did not end)';
+    } else {
+      return m(Duration, {dur});
     }
   }
 
@@ -166,7 +176,7 @@ export class SliceDetailsPanel extends SlicePanel {
         }),
         m(TreeNode, {
           left: 'Duration',
-          right: this.computeDuration(sliceInfo.ts, sliceInfo.dur),
+          right: this.renderDuration(sliceInfo.dur),
         }),
         this.renderThreadDuration(sliceInfo),
         m(TreeNode, {
