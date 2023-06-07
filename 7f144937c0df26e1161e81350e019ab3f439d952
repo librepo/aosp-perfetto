@@ -16,6 +16,207 @@
       "message": "PTAL, thanks!",
       "revId": "7f144937c0df26e1161e81350e019ab3f439d952",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78fcb1ec_afc4be0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:36:13Z",
+      "side": 1,
+      "message": "Should we nuke some code from selection_controller as well?",
+      "revId": "7f144937c0df26e1161e81350e019ab3f439d952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3fbfde2_5957c704",
+        "filename": "ui/src/controller/args_parser.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:36:13Z",
+      "side": 1,
+      "message": "nit: fields",
+      "range": {
+        "startLine": 86,
+        "startChar": 3,
+        "endLine": 86,
+        "endChar": 9
+      },
+      "revId": "7f144937c0df26e1161e81350e019ab3f439d952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3e023a5_9c71e2c5",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:36:13Z",
+      "side": 1,
+      "message": "Should we rename this file to chrome_slice_details_tab?",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "7f144937c0df26e1161e81350e019ab3f439d952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3decf78e_46d7fa64",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:36:13Z",
+      "side": 1,
+      "message": "nit: full stop at the end of a sentence.",
+      "range": {
+        "startLine": 161,
+        "startChar": 64,
+        "endLine": 161,
+        "endChar": 65
+      },
+      "revId": "7f144937c0df26e1161e81350e019ab3f439d952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09c85e0_fe355be3",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:36:13Z",
+      "side": 1,
+      "message": "I\u0027m not sure whether anyone is actually using it — would be nice to try to kill it and see if someone complains :).",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 3
+      },
+      "revId": "7f144937c0df26e1161e81350e019ab3f439d952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8704d614_1e1f905a",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:36:13Z",
+      "side": 1,
+      "message": "Is it actually being used? If no, can we remove it? If yes, can we use m(SliceRef, ...) instead?",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 0
+      },
+      "revId": "7f144937c0df26e1161e81350e019ab3f439d952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36a7b168_88f386f6",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:36:13Z",
+      "side": 1,
+      "message": "`global.state.uiTrackIdByTraceTrackId`?",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 0
+      },
+      "revId": "7f144937c0df26e1161e81350e019ab3f439d952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4feb269_319d9dae",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:36:13Z",
+      "side": 1,
+      "message": "TBH, a much simpler solution right now would be to just kick off annotation slices into their own track and details panel.\n\nGenericSliceDetailsTab Harkiran just added in aosp/2596131 should be a good fit.",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 0
+      },
+      "revId": "7f144937c0df26e1161e81350e019ab3f439d952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242b1668_dc082a63",
+        "filename": "ui/src/frontend/sql/slice.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:36:13Z",
+      "side": 1,
+      "message": "I have been thinking whether we should collect all of the args-related stuff and kick off into sql/args.ts. WDYT?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 0
+      },
+      "revId": "7f144937c0df26e1161e81350e019ab3f439d952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
