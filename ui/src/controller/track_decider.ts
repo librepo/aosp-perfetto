@@ -743,19 +743,13 @@ class TrackDecider {
     }
   }
 
-  async addFtraceTrack(engine: EngineProxy): Promise<void> {
-    const query = `select distinct cpu
-          from ftrace_event
-          where cpu + 1 > 1 or utid + 1 > 1`;
-
-    const result = await engine.query(query);
-    const it = result.iter({cpu: NUM});
+  async addFtraceTracks(): Promise<void> {
+    const cpus = await this.engine.getCpus();
 
     let groupUuid = undefined;
     let summaryTrackId = undefined;
 
-    // use the first one as the summary track
-    for (let row = 0; it.valid(); it.next(), row++) {
+    for (const cpu of cpus) {
       if (groupUuid === undefined) {
         groupUuid = 'ftrace-track-group';
         summaryTrackId = uuidv4();
@@ -773,9 +767,9 @@ class TrackDecider {
         engineId: this.engineId,
         kind: FTRACE_RAW_TRACK_KIND,
         trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
-        name: `Ftrace Events Cpu ${it.cpu}`,
+        name: `Ftrace Events Cpu ${cpu}`,
         trackGroup: groupUuid,
-        config: {cpu: it.cpu},
+        config: {cpu},
       });
     }
 
@@ -1760,8 +1754,7 @@ class TrackDecider {
 
     // Add first the global tracks that don't require per-process track groups.
     await this.addCpuSchedulingTracks();
-    await this.addFtraceTrack(
-        this.engine.getProxy('TrackDecider::addFtraceTrack'));
+    await this.addFtraceTracks();
     await this.addCpuFreqTracks(
         this.engine.getProxy('TrackDecider::addCpuFreqTracks'));
     await this.addGlobalAsyncTracks(
