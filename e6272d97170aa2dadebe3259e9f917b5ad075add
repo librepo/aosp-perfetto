@@ -16,6 +16,52 @@
       "message": "PTAL, thanks.",
       "revId": "e6272d97170aa2dadebe3259e9f917b5ad075add",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8062d6b1_617de042",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:11:16Z",
+      "side": 1,
+      "message": "Could we move getCpus to EngineProxy instead? EngineProxy adds the annotations to all queries it issues, which is helpful when chasing how the slow queries.",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 747,
+        "endChar": 45
+      },
+      "revId": "e6272d97170aa2dadebe3259e9f917b5ad075add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac4f5001_786598ec",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-07T19:11:16Z",
+      "side": 1,
+      "message": "Does it work when the trace doesn\u0027t have any `sched` events and only random ftrace ones?",
+      "range": {
+        "startLine": 747,
+        "startChar": 35,
+        "endLine": 747,
+        "endChar": 42
+      },
+      "revId": "e6272d97170aa2dadebe3259e9f917b5ad075add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
