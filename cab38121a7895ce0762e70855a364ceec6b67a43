@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0fb7acd_ee281147",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T14:52:26Z",
+      "side": 1,
+      "message": "Makes sense, moved it to commons.",
+      "parentUuid": "020c2067_72efe5f4",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "cab38121a7895ce0762e70855a364ceec6b67a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75af1622_304fd44a",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-08T13:24:45Z",
       "side": 1,
       "message": "nit: space",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "cab38121a7895ce0762e70855a364ceec6b67a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b2f095_4d8f8e3f",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T14:52:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75af1622_304fd44a",
       "range": {
         "startLine": 33,
         "startChar": 19,
@@ -93,6 +141,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b8fa4a_0734a015",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T14:52:26Z",
+      "side": 1,
+      "message": "I modified it for s.dr is -1",
+      "parentUuid": "449ce992_7a625481",
+      "range": {
+        "startLine": 33,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "cab38121a7895ce0762e70855a364ceec6b67a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c11858c4_42a1c196",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T14:52:26Z",
+      "side": 1,
+      "message": "I intended to check for -1 and ended up checking for null lol, modified it.",
+      "parentUuid": "2e7c32ec_05eeb32a",
+      "range": {
+        "startLine": 34,
+        "startChar": 30,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "cab38121a7895ce0762e70855a364ceec6b67a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9805cda6_09757877",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-06-08T13:24:45Z",
       "side": 1,
       "message": "This is not the only definition that we use, we also require that we have the GPU_SWAPPED condition\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/metrics/sql/chrome/gesture_jank.sql;l\u003d119;drc\u003d1999e1fcd45707d52c7c4d964e3fbd6a5bab7a80",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 71
+      },
+      "revId": "cab38121a7895ce0762e70855a364ceec6b67a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54c08c84_f2cfe0c7",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T14:52:26Z",
+      "side": 1,
+      "message": "I will migrate it to this when moving to stdlib https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/stdlib/chrome/chrome_scrolls.sql;l\u003d29?q\u003dchrome_scrolls.sql.\n\nProbably the other script should be migrated too.",
+      "parentUuid": "9805cda6_09757877",
       "range": {
         "startLine": 56,
         "startChar": 0,
@@ -162,6 +282,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bd12f8e_c62436b2",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T14:52:26Z",
+      "side": 1,
+      "message": "This is to view the entire frame list, along side jank information *if it exists*, it\u0027s like the old view we used to run the older jan investigation, where we see deltas for all frames, alongside jank cause on the right where there is any.\n\nMove it to right join, no opinion here.",
+      "parentUuid": "7662bb21_d9242b72",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 11
+      },
+      "revId": "cab38121a7895ce0762e70855a364ceec6b67a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "318b8e90_86d22dff",
@@ -175,6 +319,30 @@
       "writtenOn": "2023-06-08T13:24:45Z",
       "side": 1,
       "message": "nit: space",
+      "range": {
+        "startLine": 231,
+        "startChar": 11,
+        "endLine": 231,
+        "endChar": 12
+      },
+      "revId": "cab38121a7895ce0762e70855a364ceec6b67a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f90758a_f651707a",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T14:52:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "318b8e90_86d22dff",
       "range": {
         "startLine": 231,
         "startChar": 11,
