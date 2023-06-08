@@ -23,7 +23,6 @@ import {
   TPDuration,
   tpDurationToSeconds,
   TPTime,
-  tpTimeToCode,
 } from '../common/time';
 import {Argument, convertArgsToTree, Key} from '../controller/args_parser';
 
@@ -35,6 +34,7 @@ import {Icons} from './semantic_icons';
 import {asTPTimestamp} from './sql_types';
 import {Button} from './widgets/button';
 import {DetailsShell} from './widgets/details_shell';
+import {Duration} from './widgets/duration';
 import {Column, GridLayout} from './widgets/grid_layout';
 import {MenuItem, PopupMenu2} from './widgets/menu';
 import {Section} from './widgets/section';
@@ -316,9 +316,9 @@ function getDisplayName(name: string|undefined, id: number|undefined): string|
   }
 }
 
-function computeDuration(ts: TPTime, dur: TPDuration): string {
+function renderDuration(ts: TPTime, dur: TPDuration): m.Children {
   return dur === -1n ? `${globals.state.traceTime.end - ts} (Did not end)` :
-                       tpTimeToCode(dur);
+                       m(Duration, {dur});
 }
 
 export class ChromeSliceDetailsPanel implements m.ClassComponent {
@@ -379,7 +379,7 @@ export class ChromeSliceDetailsPanel implements m.ClassComponent {
               m(TreeNode, {left: 'Absolute Time', right: slice.absTime}),
           m(TreeNode, {
             left: 'Duration',
-            right: computeDuration(slice.ts, slice.dur),
+            right: renderDuration(slice.ts, slice.dur),
           }),
           this.renderThreadDuration(slice),
           Array.from(this.getProcessThreadDetails(slice))
@@ -420,8 +420,10 @@ export class ChromeSliceDetailsPanel implements m.ClassComponent {
           sliceInfo.threadDur === -1n ? '' : ` (${(ratio * 100).toFixed(2)}%)`;
       return m(TreeNode, {
         left: 'Thread duration',
-        right: computeDuration(sliceInfo.threadTs, sliceInfo.threadDur) +
-            threadDurFractionSuffix,
+        right: [
+          renderDuration(sliceInfo.threadTs, sliceInfo.threadDur),
+          threadDurFractionSuffix,
+        ],
       });
     } else {
       return undefined;
@@ -486,7 +488,7 @@ export class ChromeSliceDetailsPanel implements m.ClassComponent {
         TreeNode,
         {left: 'Flow'},
         m(TreeNode, {left: 'Slice', right: sliceLink}),
-        m(TreeNode, {left: 'Delay', right: tpTimeToCode(dur)}),
+        m(TreeNode, {left: 'Delay', right: m(Duration, {dur})}),
         m(TreeNode, {left: 'Thread', right: threadName}),
     );
   }
