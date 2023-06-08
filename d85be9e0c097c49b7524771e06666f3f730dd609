@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193115d9_ed39bebb",
+        "filename": "protos/perfetto/metrics/chrome/all_chrome_metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-08T13:26:42Z",
+      "side": 0,
+      "message": "Please replace with \n`reserved 1005; // BlinkGcMetric removed in aosp/2617418`",
+      "revId": "d85be9e0c097c49b7524771e06666f3f730dd609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
