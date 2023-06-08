@@ -306,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc3b80b_d4cefb8e",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-08T15:08:02Z",
+      "side": 1,
+      "message": "I thought mysql that trace processor used didn\u0027t have a RIGHT JOIN (you have to express everything as a LEFT JOIN) today I learned.\n\nSeems better to express it as the more limited join (more clear and should be better performance)",
+      "parentUuid": "4bd12f8e_c62436b2",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 11
+      },
+      "revId": "cab38121a7895ce0762e70855a364ceec6b67a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "318b8e90_86d22dff",
