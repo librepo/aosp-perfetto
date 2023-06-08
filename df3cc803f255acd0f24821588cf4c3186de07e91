@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33231ab2_63ce6462",
+        "filename": "ui/src/frontend/custom_sql_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T17:35:41Z",
+      "side": 1,
+      "message": "It should go into src/tracks.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "df3cc803f255acd0f24821588cf4c3186de07e91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebb22917_ba6de087",
+        "filename": "ui/src/frontend/custom_sql_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T17:35:41Z",
+      "side": 1,
+      "message": "We expect this to be customised by the subclasses, right? I wonder if we should move some of them to be methods that the subclass can override.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "df3cc803f255acd0f24821588cf4c3186de07e91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7bd536f_8d18c116",
+        "filename": "ui/src/frontend/custom_sql_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T17:35:41Z",
+      "side": 1,
+      "message": "I wonder if we should just merge it with the `GenericSliceTrack`?\n\n+@hjd for thoughts.",
+      "range": {
+        "startLine": 40,
+        "startChar": 13,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "df3cc803f255acd0f24821588cf4c3186de07e91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "270cb858_a76c6caa",
+        "filename": "ui/src/frontend/custom_sql_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T17:35:41Z",
+      "side": 1,
+      "message": "Do we need it?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "df3cc803f255acd0f24821588cf4c3186de07e91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72fb869_7283d900",
+        "filename": "ui/src/frontend/custom_sql_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T17:35:41Z",
+      "side": 1,
+      "message": "Should it be GENERIC_SLICE?",
+      "range": {
+        "startLine": 69,
+        "startChar": 28,
+        "endLine": 69,
+        "endChar": 44
+      },
+      "revId": "df3cc803f255acd0f24821588cf4c3186de07e91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

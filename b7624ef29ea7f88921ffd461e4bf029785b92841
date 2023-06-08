@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "686e9fcb_bbb9bc08",
+        "filename": "ui/src/frontend/custom_sql_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T17:35:41Z",
+      "side": 1,
+      "message": "Could we make it table name + a config for the names of the key columns (ts / dur / name) (+ maybe filters for sqlTrackId support)?\n\nI don\u0027t think that we should support passing arbitrary complex sql in the config (as it will be serialised and shared in the UI state, which is not ideal).",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "b7624ef29ea7f88921ffd461e4bf029785b92841",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d618909_d713a556",
+        "filename": "ui/src/frontend/custom_sql_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T17:35:41Z",
+      "side": 1,
+      "message": "`selectGenericSlice`?",
+      "range": {
+        "startLine": 81,
+        "startChar": 29,
+        "endLine": 81,
+        "endChar": 48
+      },
+      "revId": "b7624ef29ea7f88921ffd461e4bf029785b92841",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
