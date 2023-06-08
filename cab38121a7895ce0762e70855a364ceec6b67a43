@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "020c2067_72efe5f4",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-08T13:24:45Z",
+      "side": 1,
+      "message": "Should a version of this be in [stdlib/common/slices.sql](https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/stdlib/common/slices.sql;l\u003d86;drc\u003d12779bb2135a5008b9b2387a08b28d3394164ca2)\n\nSeems generic enough for common.\n\nEND_TS_FOR_CHILD perhaps? (or DESCENDANT)\n\nI see you added a similar one in this CL HAS_DESCENDANT_SLICE_WITH_NAME.",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "cab38121a7895ce0762e70855a364ceec6b67a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75af1622_304fd44a",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-08T13:24:45Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "cab38121a7895ce0762e70855a364ceec6b67a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "449ce992_7a625481",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-08T13:24:45Z",
+      "side": 1,
+      "message": "If s.dur is NULL then the slice doesn\u0027t exist right? in which case s.ts + s.dur is also NULL do we need this case?",
+      "range": {
+        "startLine": 33,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "cab38121a7895ce0762e70855a364ceec6b67a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7c32ec_05eeb32a",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-08T13:24:45Z",
+      "side": 1,
+      "message": "What about unfinished events s.ts + s.dur will be s.ts - 1 should probably return -1 in that case. (this matters probably not for your script but for moving it into the stdlib as a free function.",
+      "range": {
+        "startLine": 34,
+        "startChar": 30,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "cab38121a7895ce0762e70855a364ceec6b67a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9805cda6_09757877",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-08T13:24:45Z",
+      "side": 1,
+      "message": "This is not the only definition that we use, we also require that we have the GPU_SWAPPED condition\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/metrics/sql/chrome/gesture_jank.sql;l\u003d119;drc\u003d1999e1fcd45707d52c7c4d964e3fbd6a5bab7a80",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 71
+      },
+      "revId": "cab38121a7895ce0762e70855a364ceec6b67a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "618ac5c4_698249fb",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-08T13:24:45Z",
+      "side": 1,
+      "message": "One day we should look at delta_x\u0027s lol",
+      "range": {
+        "startLine": 66,
+        "startChar": 70,
+        "endLine": 66,
+        "endChar": 71
+      },
+      "revId": "cab38121a7895ce0762e70855a364ceec6b67a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7662bb21_d9242b72",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-08T13:24:45Z",
+      "side": 1,
+      "message": "Why do we need a full outer join rather than just a join? Is this to surface if there is ever a frame without a cause? or vice versa?\n\nSeems like frames is a super set so if you list it first you can just LEFT JOIN causes on right?\n\n(basically not sure the performance implications of requesting a full outer join if we don\u0027t need it).",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 11
+      },
+      "revId": "cab38121a7895ce0762e70855a364ceec6b67a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318b8e90_86d22dff",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-08T13:24:45Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 231,
+        "startChar": 11,
+        "endLine": 231,
+        "endChar": 12
+      },
+      "revId": "cab38121a7895ce0762e70855a364ceec6b67a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
