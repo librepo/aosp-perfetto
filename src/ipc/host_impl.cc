@@ -49,14 +49,17 @@ uid_t GetPosixPeerUid(base::UnixSocket* sock) {
   // Unsupported. Must be != kInvalidUid or the PacketValidator will fail.
   return 0;
 #else
-  return sock->peer_uid_posix();
+  if (sock->family() == base::SockFamily::kUnix)
+    return sock->peer_uid_posix();
+  return base::kInvalidUid;
 #endif
 }
 
 pid_t GetLinuxPeerPid(base::UnixSocket* sock) {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
-  return sock->peer_pid_linux();
+  if (sock->family() == base::SockFamily::kUnix)
+    return sock->peer_pid_linux();
 #else
   base::ignore_result(sock);
   return base::kInvalidPid;  // Unsupported.
@@ -102,7 +105,8 @@ HostImpl::HostImpl(const char* socket_name, base::TaskRunner* task_runner)
     : task_runner_(task_runner), weak_ptr_factory_(this) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   sock_ = base::UnixSocket::Listen(socket_name, this, task_runner_,
-                                   kHostSockFamily, base::SockType::kStream);
+                                   base::GetSockFamily(socket_name),
+                                   base::SockType::kStream);
   if (!sock_) {
     PERFETTO_PLOG("Failed to create %s", socket_name);
   }
