@@ -150,3 +150,10 @@ message Callstack {
   // Frames of this callstack. Bottom frame first.
   repeated uint64 frame_ids = 2;
 }
+
+message AdditionalPerfCounter {
+  optional uint64 iid = 1;
+  optional uint32 type = 2;
+  optional uint64 config = 3;
+  optional string name = 4;
+}
