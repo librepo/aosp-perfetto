@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea5ae40_0d3f72f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-08T12:17:57Z",
+      "side": 1,
+      "message": "Can we rebase this on top of aosp/2619610\n\nI like where this is going but I\u0027d prefer at this point to make it so we always detect the family from the address, rather than doing only in the vm case.",
+      "revId": "1647483762a8e6200f7bdddf1aff343050255cc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cac1bd84_c98804ab",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-08T12:17:57Z",
+      "side": 1,
+      "message": "can we not just leverage the return below if !\u003d kUnix?",
+      "range": {
+        "startLine": 856,
+        "startChar": 0,
+        "endLine": 860,
+        "endChar": 3
+      },
+      "revId": "1647483762a8e6200f7bdddf1aff343050255cc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e034fbe_8355af5f",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-08T12:17:57Z",
+      "side": 1,
+      "message": "can we just try to create a socket() pointing at a CID_LOCAL addr and see if it fails, rather than guessing from kernel version?",
+      "range": {
+        "startLine": 1024,
+        "startChar": 0,
+        "endLine": 1035,
+        "endChar": 14
+      },
+      "revId": "1647483762a8e6200f7bdddf1aff343050255cc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
