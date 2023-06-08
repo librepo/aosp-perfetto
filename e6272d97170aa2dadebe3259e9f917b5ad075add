@@ -62,6 +62,54 @@
       },
       "revId": "e6272d97170aa2dadebe3259e9f917b5ad075add",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6985195a_562529e2",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-08T19:14:38Z",
+      "side": 1,
+      "message": "That\u0027s a really good point. I\u0027ve reverted the change, just removing the pointless where clause which saves a few %.",
+      "parentUuid": "ac4f5001_786598ec",
+      "range": {
+        "startLine": 747,
+        "startChar": 35,
+        "endLine": 747,
+        "endChar": 42
+      },
+      "revId": "e6272d97170aa2dadebe3259e9f917b5ad075add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc4a313_d704c583",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-08T19:14:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8062d6b1_617de042",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 747,
+        "endChar": 45
+      },
+      "revId": "e6272d97170aa2dadebe3259e9f917b5ad075add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
