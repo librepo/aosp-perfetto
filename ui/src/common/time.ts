@@ -12,13 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {BigintMath} from '../base/bigint_math';
 import {assertTrue} from '../base/logging';
 import {asTPTimestamp, toTraceTime} from '../frontend/sql_types';
 
 import {ColumnType} from './query_result';
 
-// TODO(hjd): Combine with timeToCode.
-export function tpTimeToString(time: TPTime) {
+// Print a duration using a handful of significant figures.
+// Use this when readability is more desireable than precision.
+// Examples: 1234 -> 1.23ns
+//           123456789 -> 123ms
+//           123,123,123,123,123 -> 34h 12m
+//           1,000,000,023 -> 1 s
+//           1,230,000,023 -> 1.2 s
+export function formatDuration(time: TPTime) {
   const sec = tpTimeToSeconds(time);
   const units = ['s', 'ms', 'us', 'ns'];
   const sign = Math.sign(sec);
@@ -31,60 +38,70 @@ export function tpTimeToString(time: TPTime) {
   return `${sign < 0 ? '-' : ''}${Math.round(n * 10) / 10} ${units[u]}`;
 }
 
-// 1000000023ns -> "1.000 000 023"
-export function formatTPTime(time: TPTime) {
-  const strTime = time.toString().padStart(10, '0');
+// Default space char is a thin space
+export const SPACE = '\u2009';
 
-  const nanos = strTime.slice(-3);
-  const micros = strTime.slice(-6, -3);
-  const millis = strTime.slice(-9, -6);
-  const seconds = strTime.slice(0, -9);
-
-  return `${seconds}.${millis} ${micros} ${nanos}`;
+// This class takes a time and provides accessor methods for the various
+// components of a timecode string with consistient formatting.
+export class Timecode {
+  private time: TPTime;
+  private signStr: string;
+  constructor(time: TPTime) {
+    this.time = BigintMath.abs(time);
+    this.signStr = time < 0 ? '-' : '';
+  }
+  get days(): string {
+    const days = (this.time / 86_400_000_000_000n);
+    return days.toString();
+  }
+  get hours(): string {
+    const hours = (this.time / 3_600_000_000_000n) % 24n;
+    return hours.toString().padStart(2, '0');
+  }
+  get minutes(): string {
+    const minutes = (this.time / 60_000_000_000n) % 60n;
+    return minutes.toString().padStart(2, '0');
+  }
+  get seconds(): string {
+    const seconds = (this.time / 1_000_000_000n) % 60n;
+    return seconds.toString().padStart(2, '0');
+  }
+  get millis(): string {
+    const millis = (this.time / 1_000_000n) % 1_000n;
+    return millis.toString().padStart(3, '0');
+  }
+  get micros(): string {
+    const micros = (this.time / 1_000n) % 1_000n;
+    return micros.toString().padStart(3, '0');
+  }
+  get nanos(): string {
+    const nanos = this.time % 1_000n;
+    return nanos.toString().padStart(3, '0');
+  }
+  get sign(): string {
+    return this.signStr;
+  }
+  get dhhmmss(): string {
+    const days = this.days === '0' ? '' : `${this.days}d`;
+    return `${this.sign}${days}${this.hours}:${this.minutes}:${this.seconds}`;
+  }
+  subsec(spaceChar: string = SPACE): string {
+    return `${this.millis}${spaceChar}${this.micros}${spaceChar}${this.nanos}`;
+  }
+  toString(spaceChar: string = SPACE): string {
+    return `${this.dhhmmss}.${this.subsec(spaceChar)}`;
+  }
 }
 
-// TODO(hjd): Rename to formatTimestampWithUnits
-// 1000000023ns -> "1s 23ns"
-export function tpTimeToCode(time: TPTime): string {
-  let result = '';
-  if (time < 1) return '0s';
-  const unitAndValue: [string, bigint][] = [
-    ['m', 60000000000n],
-    ['s', 1000000000n],
-    ['ms', 1000000n],
-    ['us', 1000n],
-    ['ns', 1n],
-  ];
-  unitAndValue.forEach(([unit, unitSize]) => {
-    if (time >= unitSize) {
-      const unitCount = time / unitSize;
-      result += unitCount.toLocaleString() + unit + ' ';
-      time %= unitSize;
-    }
-  });
-  return result.slice(0, -1);
+// Single entry point where timestamps can be converted to the globally
+// configured domain.
+// In the future this will be configurable.
+export function toDomainTime(time: TPTime): TPTime {
+  return toTraceTime(asTPTimestamp(time));
 }
 
 export function toNs(seconds: number) {
   return Math.round(seconds * 1e9);
-}
-
-// Given an absolute time in TP units, print the time from the start of the
-// trace as a string.
-// Going forward this shall be the universal timestamp printing function
-// superseding all others, with options to customise formatting and the domain.
-// If minimal is true, the time will be printed without any units and in a
-// minimal but still readable format, otherwise the time will be printed with
-// units on each group of digits. Use minimal in places like tables and
-// timelines where there are likely to be multiple timestamps in one place, and
-// use the normal formatting in places that have one-off timestamps.
-export function formatTime(time: TPTime, minimal: boolean = false): string {
-  const relTime = toTraceTime(asTPTimestamp(time));
-  if (minimal) {
-    return formatTPTime(relTime);
-  } else {
-    return tpTimeToCode(relTime);
-  }
 }
 
 export function currentDateHourAndMinute(): string {
