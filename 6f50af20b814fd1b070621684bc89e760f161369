@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c6f43c_7890c236",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-06-08T06:10:37Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "6f50af20b814fd1b070621684bc89e760f161369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d4c9e3e_5f092664",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-06-06T11:14:42Z",
       "side": 1,
       "message": "Should we resize it if necessary here?",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 0
+      },
+      "revId": "6f50af20b814fd1b070621684bc89e760f161369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4269a771_dd552574",
+        "filename": "src/trace_processor/util/profile_builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-06-08T06:10:37Z",
+      "side": 1,
+      "message": "No, all samples should have the same number of values. Added comment.",
+      "parentUuid": "5d4c9e3e_5f092664",
       "range": {
         "startLine": 211,
         "startChar": 0,
@@ -64,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d16e2b42_c65f7259",
+        "filename": "src/trace_processor/util/profile_builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-06-08T06:10:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89b0c1bc_507a7d01",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 0
+      },
+      "revId": "6f50af20b814fd1b070621684bc89e760f161369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a7c4793_d222ebf7",
@@ -77,6 +142,30 @@
       "writtenOn": "2023-06-06T11:14:42Z",
       "side": 1,
       "message": "Let\u0027s add a brief comment?",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 26
+      },
+      "revId": "6f50af20b814fd1b070621684bc89e760f161369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b46a1f8_b4adf928",
+        "filename": "src/trace_processor/util/profile_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-06-08T06:10:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a7c4793_d222ebf7",
       "range": {
         "startLine": 256,
         "startChar": 0,
@@ -133,6 +222,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a69c2b3_5454a4fd",
+        "filename": "src/trace_processor/util/profile_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-06-08T06:10:37Z",
+      "side": 1,
+      "message": "Done. But given all the extra code (hasher etc) I don\u0027t know if it is any clearer.",
+      "parentUuid": "f9566a4e_7f761fe5",
+      "range": {
+        "startLine": 264,
+        "startChar": 23,
+        "endLine": 264,
+        "endChar": 34
+      },
+      "revId": "6f50af20b814fd1b070621684bc89e760f161369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "592cacf6_a409ed82",
+        "filename": "src/trace_processor/util/profile_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-06-08T06:10:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1140aed9_dca1f268",
+      "range": {
+        "startLine": 264,
+        "startChar": 4,
+        "endLine": 264,
+        "endChar": 22
+      },
+      "revId": "6f50af20b814fd1b070621684bc89e760f161369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34e95a4a_6700acb6",
@@ -146,6 +283,30 @@
       "writtenOn": "2023-06-06T11:14:42Z",
       "side": 1,
       "message": "nit: whitespaces.",
+      "range": {
+        "startLine": 378,
+        "startChar": 14,
+        "endLine": 378,
+        "endChar": 15
+      },
+      "revId": "6f50af20b814fd1b070621684bc89e760f161369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "098b9663_3b480281",
+        "filename": "test/trace_processor/diff_tests/functions/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-06-08T06:10:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34e95a4a_6700acb6",
       "range": {
         "startLine": 378,
         "startChar": 14,
