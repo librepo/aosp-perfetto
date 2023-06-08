@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62a7645d_4f0fb0b4",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T12:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40ef431a_82fb1f14",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 8
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbc27411_dfb055d9",
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "Yeah, \"scroll_id\" refers to the entire scroll, so I that\u0027s why I mentioned \"scroll_update_id\" as the \"scroll update\" is the common terminology to refer to a singular update.\n\nRe: trace_id: I know that we have used `trace_id` field on chrome_latency_info. I don\u0027t like it (as we have so many ids in traces), so I would recommend changing the underlying name (especially in the new metrics we will be adding) rather than propagating the legacy name into our forward-looking plans.",
       "parentUuid": "744b4880_c2fc7f6d",
+      "range": {
+        "startLine": 28,
+        "startChar": 59,
+        "endLine": 28,
+        "endChar": 67
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "151991a7_6413c73c",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T12:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9025b69_90c78b8a",
       "range": {
         "startLine": 28,
         "startChar": 59,
@@ -566,6 +614,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed075723_35dfaa03",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T12:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15db5db6_673881fb",
+      "range": {
+        "startLine": 82,
+        "startChar": 28,
+        "endLine": 82,
+        "endChar": 29
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f74db034_7b839890",
@@ -627,6 +699,30 @@
       "side": 1,
       "message": "they are reported separately in the trace (also probably separate categories) which means thread loss/trace ends could cause them to not both be reported HOWEVER can we meaningfully report anything if we don\u0027t have the delta?\n\nI would presume we can report the V3 jank metrics but not the scroll predictor metrics right?",
       "parentUuid": "b246f54a_2cda80bd",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 4
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e9f47a_6baddb21",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T12:51:16Z",
+      "side": 1,
+      "message": "That is correct, I\u0027m not reporting the predictor metrics here, it was just helpful to have them in a debugging view because this helps have a bigger picture of how deltas were during a scroll, moved it to a LEFT join.",
+      "parentUuid": "479ff89c_d9d6aee1",
       "range": {
         "startLine": 83,
         "startChar": 0,

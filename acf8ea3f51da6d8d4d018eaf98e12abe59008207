@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d7666c6_b5735336",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T12:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b8ae9ff_f2b57425",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "acf8ea3f51da6d8d4d018eaf98e12abe59008207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fb76b75_59a9164d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-07T19:09:14Z",
       "side": 1,
       "message": "Let\u0027s move this to stdlib/chrome/hardware.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "acf8ea3f51da6d8d4d018eaf98e12abe59008207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f03191f_2f925b27",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T12:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fb76b75_59a9164d",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05003890_f5330e31",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T12:51:16Z",
+      "side": 1,
+      "message": "chrome_event_latencies separate view makes sense in stdlib for re-usability rather than this script, I will create it in stdlib as part of breakdown/v3_metric refactor better than creating it inside this script. wdyt?\n\nSplit done.",
+      "parentUuid": "06c5968f_7fc11853",
+      "range": {
+        "startLine": 74,
+        "startChar": 20,
+        "endLine": 74,
+        "endChar": 57
+      },
+      "revId": "acf8ea3f51da6d8d4d018eaf98e12abe59008207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55670006_54ca3c5b",
         "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
         "patchSetId": 4
@@ -83,6 +155,30 @@
       "writtenOn": "2023-06-07T19:09:14Z",
       "side": 1,
       "message": "nit: FROM slice\n\nAlso, let\u0027s either use no alias or a semantically meaningful alias.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 12
+      },
+      "revId": "acf8ea3f51da6d8d4d018eaf98e12abe59008207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b53d119_c890c5d6",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T12:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55670006_54ca3c5b",
       "range": {
         "startLine": 82,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bf5bae2_c391fe19",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T12:51:16Z",
+      "side": 1,
+      "message": "Much cleaner, thanks for the suggestion, Done.",
+      "parentUuid": "cae75b43_f9760718",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 108
+      },
+      "revId": "acf8ea3f51da6d8d4d018eaf98e12abe59008207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc5e3ffa_ca9f60ec",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-06-07T19:09:14Z",
       "side": 1,
       "message": "format: split into multiple lines.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 100
+      },
+      "revId": "acf8ea3f51da6d8d4d018eaf98e12abe59008207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dace57c_6de623a2",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T12:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc5e3ffa_ca9f60ec",
       "range": {
         "startLine": 108,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ac049b_deda6bf9",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T12:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a652ade_fed7d832",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 126
+      },
+      "revId": "acf8ea3f51da6d8d4d018eaf98e12abe59008207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b2e18d7_69ec4a4f",
@@ -179,6 +347,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a31f8d2_fdbc3774",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T12:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b2e18d7_69ec4a4f",
+      "revId": "acf8ea3f51da6d8d4d018eaf98e12abe59008207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "356673a9_7a47ca64",
@@ -192,6 +378,30 @@
       "writtenOn": "2023-06-07T19:09:14Z",
       "side": 1,
       "message": "Let\u0027s keep the field name simpler and reflect it in the comment, explicitly specifying that it\u0027s the name of the histogram.",
+      "range": {
+        "startLine": 212,
+        "startChar": 69,
+        "endLine": 212,
+        "endChar": 103
+      },
+      "revId": "acf8ea3f51da6d8d4d018eaf98e12abe59008207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c190101d_f43e60db",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-08T12:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "356673a9_7a47ca64",
       "range": {
         "startLine": 212,
         "startChar": 69,
