@@ -14,7 +14,7 @@
 
 import {NamedSliceTrack, NamedSliceTrackTypes} from '../../frontend/named_slice_track';
 import {NewTrackArgs, Track} from '../../frontend/track';
-import {PrimaryTrackSortKey, SCROLLING_TRACK_GROUP, Selection} from '../../common/state';
+import {PrimaryTrackSortKey, Selection} from '../../common/state';
 import {OnSliceClickArgs} from '../../frontend/base_slice_track';
 import {globals} from '../../frontend/globals';
 import {Actions} from '../../common/actions';
@@ -94,7 +94,7 @@ export class TopLevelJankTrack extends NamedSliceTrack {
   }
 }
 
-export async function addTopLevelJankTrack(engine: Engine):
+export async function addTopLevelJankTrack(engine: Engine, groupUuid: string):
     Promise<DecideTracksResult> {
   const result: DecideTracksResult = {
     tracksToAdd: [],
@@ -106,10 +106,10 @@ export async function addTopLevelJankTrack(engine: Engine):
     id: uuidv4(),
     engineId: engine.id,
     kind: TopLevelJankTrack.kind,
-    trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
-    name: 'Scroll Jank Summary',
+    trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
+    name: 'Chrome Scroll Summary',
     config: {},
-    trackGroup: SCROLLING_TRACK_GROUP,
+    trackGroup: groupUuid,
   });
 
   return result;

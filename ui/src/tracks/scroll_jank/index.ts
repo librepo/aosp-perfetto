@@ -23,9 +23,8 @@ import {
 import {Engine} from '../../common/engine';
 import {addTopLevelJankTrack, TopLevelJankTrack} from './top_level_jank_track';
 import {AddTrackArgs} from '../../common/actions';
-
-// Constants for rendering plugin tracks.
-export const INPUT_LATENCY_TRACK = 'InputLatency::';
+import {NULL_TRACK_KIND} from '../null_track';
+import {PrimaryTrackSortKey} from '../../common/state';
 
 // Constants for the plugin.
 export const SCROLL_JANK_PLUGIN_ID = 'perfetto.ScrollJank';
@@ -41,12 +40,23 @@ export type ScrollJankTracks = {
 };
 
 export async function getScrollJankTracks(
-    engine: Engine): Promise<ScrollJankTracks> {
+    engine: Engine, groupUuid: string, summaryTrackId: string):
+    Promise<ScrollJankTracks> {
   const result: ScrollJankTracks = {
     tracksToAdd: [],
   };
 
-  const topLevelJanks = addTopLevelJankTrack(engine);
+  result.tracksToAdd.push({
+    engineId: engine.id,
+    kind: NULL_TRACK_KIND,
+    trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
+    name: `Chrome Scroll Jank`,
+    trackGroup: undefined,
+    config: {},
+    id: summaryTrackId,
+  });
+
+  const topLevelJanks = addTopLevelJankTrack(engine, groupUuid);
   const topLevelJanksResult = await topLevelJanks;
   let originalLength = result.tracksToAdd.length;
   result.tracksToAdd.length += topLevelJanksResult.tracksToAdd.length;
@@ -55,7 +65,7 @@ export async function getScrollJankTracks(
         topLevelJanksResult.tracksToAdd[i];
   }
 
-  const topLevelScrolls = addTopLevelScrollTrack(engine);
+  const topLevelScrolls = addTopLevelScrollTrack(engine, groupUuid);
   const topLevelScrollsResult = await topLevelScrolls;
   originalLength = result.tracksToAdd.length;
   result.tracksToAdd.length += topLevelScrollsResult.tracksToAdd.length;
@@ -68,7 +78,7 @@ export async function getScrollJankTracks(
   // the TopLevelJankTrack; this track should be rendered at a more
   // intuitive location when the descendant slices are rendered.
   originalLength = result.tracksToAdd.length;
-  const eventLatencies = addLatenciesTrack(engine);
+  const eventLatencies = addLatenciesTrack(engine, groupUuid);
   const eventLatencyResult = await eventLatencies;
   result.tracksToAdd.length += eventLatencyResult.tracksToAdd.length;
   for (let i = 0; i < eventLatencyResult.tracksToAdd.length; ++i) {

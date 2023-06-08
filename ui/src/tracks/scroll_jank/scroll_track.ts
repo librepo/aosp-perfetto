@@ -21,7 +21,6 @@ import {
 } from '../../common/internal_layout_utils';
 import {
   PrimaryTrackSortKey,
-  SCROLLING_TRACK_GROUP,
   Selection,
 } from '../../common/state';
 import {OnSliceClickArgs} from '../../frontend/base_slice_track';
@@ -92,7 +91,7 @@ export class TopLevelScrollTrack extends NamedSliceTrack {
   }
 }
 
-export async function addTopLevelScrollTrack(engine: Engine):
+export async function addTopLevelScrollTrack(engine: Engine, groupUuid: string):
     Promise<DecideTracksResult> {
   const result: DecideTracksResult = {
     tracksToAdd: [],
@@ -105,9 +104,9 @@ export async function addTopLevelScrollTrack(engine: Engine):
     engineId: engine.id,
     kind: TopLevelScrollTrack.kind,
     trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
-    name: 'Top Level Scrolls',
+    name: 'Top level Scrolls',
     config: {},
-    trackGroup: SCROLLING_TRACK_GROUP,
+    trackGroup: groupUuid,
   });
 
   return result;
