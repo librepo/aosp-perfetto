@@ -15,9 +15,6 @@
 import {v4 as uuidv4} from 'uuid';
 
 import {Engine} from '../../common/engine';
-import {
-  generateSqlWithInternalLayout,
-} from '../../common/internal_layout_utils';
 import {PrimaryTrackSortKey, SCROLLING_TRACK_GROUP} from '../../common/state';
 import {NamedSliceTrack} from '../../frontend/named_slice_track';
 import {NewTrackArgs, Track} from '../../frontend/track';
@@ -35,13 +32,52 @@ export class EventLatencyTrack extends NamedSliceTrack {
   }
 
   async initSqlTable(tableName: string) {
-    const sql =
-      `CREATE VIEW ${tableName} AS ` +
-      generateSqlWithInternalLayout({
-        columns: ['id', 'ts', 'dur', 'track_id', 'cause_of_jank AS name'],
-        layoutParams: {ts: 'ts', dur: 'dur'},
-        sourceTable: 'chrome_janky_event_latencies_v2',
-      }) + `;`;
+    const sql = `CREATE VIEW ${tableName} AS
+      WITH tbl AS (
+      SELECT
+        id,
+        ts,
+        dur,
+        name AS name,
+        (internal_layout(ts, dur) OVER (
+          ORDER BY ts
+          ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)) *  3 AS depth,
+        cause_of_jank,
+        sub_cause_of_jank
+      FROM chrome_janky_event_latencies_v2
+    ), latency_slices AS (
+      SELECT
+        d.id,
+        d.ts,
+        d.dur,
+        d.track_id,
+        d.name,
+        d.depth,
+        min(a.id) AS parent_id
+      FROM slice
+        JOIN descendant_slice(slice.id) d
+        JOIN ancestor_slice(d.id) a
+      WHERE slice.id IN (SELECT id FROM tbl)
+      GROUP BY d.id, d.ts, d.dur, d.track_id, d.name, d.parent_id, d.depth)
+    SELECT
+      id,
+      ts,
+      dur,
+      name,
+      depth,
+      cause_of_jank,
+      sub_cause_of_jank
+    FROM tbl
+    UNION ALL
+    SELECT
+      ls.id,
+      ls.ts,
+      ls.dur,
+      ls.name,
+      depth + (SELECT depth FROM tbl WHERE id = ls.parent_id LIMIT 1) AS depth,
+      (SELECT cause_of_jank FROM tbl WHERE id = ls.parent_id LIMIT 1) AS cause_of_jank,
+      (SELECT sub_cause_of_jank FROM tbl WHERE id = ls.parent_id LIMIT 1) AS sub_cause_of_jank
+    FROM latency_slices ls;`;
 
     await this.engine.query(sql);
   }
