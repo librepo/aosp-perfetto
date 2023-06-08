@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53d85e57_f7bcdbd7",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-06-08T12:53:38Z",
+      "side": 1,
+      "message": "Will do. Thanks for the heads up.",
+      "parentUuid": "cac1bd84_c98804ab",
+      "range": {
+        "startLine": 856,
+        "startChar": 0,
+        "endLine": 860,
+        "endChar": 3
+      },
+      "revId": "1647483762a8e6200f7bdddf1aff343050255cc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e034fbe_8355af5f",
         "filename": "src/base/unix_socket_unittest.cc",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-08T12:17:57Z",
       "side": 1,
       "message": "can we just try to create a socket() pointing at a CID_LOCAL addr and see if it fails, rather than guessing from kernel version?",
+      "range": {
+        "startLine": 1024,
+        "startChar": 0,
+        "endLine": 1035,
+        "endChar": 14
+      },
+      "revId": "1647483762a8e6200f7bdddf1aff343050255cc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd8b567d_2b82adf7",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-06-08T12:53:38Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "5e034fbe_8355af5f",
       "range": {
         "startLine": 1024,
         "startChar": 0,
