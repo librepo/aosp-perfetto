@@ -1,0 +1,285 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ca2580_f65f758e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T21:38:05Z",
+      "side": 1,
+      "message": "d",
+      "revId": "5a5bdff22f5f90dc9107617cff8a2a6a863189e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6c48a23_694ccc4e",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T21:38:05Z",
+      "side": 1,
+      "message": "ultra-nit: s/gestures_scrolls/gesture_scrolls/.",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 53
+      },
+      "revId": "5a5bdff22f5f90dc9107617cff8a2a6a863189e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e9957b7_350dc35d",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T21:38:05Z",
+      "side": 1,
+      "message": "nit: formatting:\n\n```suggestion\nAND event_type in (\n   \"GESTURE_SCROLL_UPDATE\",\n   \"FIRST_GESTURE_SCROLL_UPDATE\", \n   \"INERTIAL_GESTURE_SCROLL_UPDATE\")\n```",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 107
+      },
+      "revId": "5a5bdff22f5f90dc9107617cff8a2a6a863189e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f49eb97_78230d62",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T21:38:05Z",
+      "side": 1,
+      "message": "nit: add offset for the clause (here and below)",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 0
+      },
+      "revId": "5a5bdff22f5f90dc9107617cff8a2a6a863189e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "525fe510_eb64878f",
+        "filename": "src/trace_processor/stdlib/chrome/hardware_class.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T21:38:05Z",
+      "side": 1,
+      "message": "Thinking more about this: we probably would have more metadata-related stuff in the future, so chrome/metadata.sql?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 49
+      },
+      "revId": "5a5bdff22f5f90dc9107617cff8a2a6a863189e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c62cadc9_12178dc7",
+        "filename": "src/trace_processor/stdlib/chrome/hardware_class.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T21:38:05Z",
+      "side": 1,
+      "message": "Also, let\u0027s add a test for this?",
+      "revId": "5a5bdff22f5f90dc9107617cff8a2a6a863189e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab3b2ed_03fcbdc0",
+        "filename": "src/trace_processor/stdlib/chrome/hardware_class.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T21:38:05Z",
+      "side": 1,
+      "message": "Hm, I\u0027m surprised that the tools/check_sql_modules.py doesn\u0027t complain about the lack of comments and formatting — did you bypass checks?\n\nIn any case, let\u0027s add a comment similar to all other functions in stdlib.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "5a5bdff22f5f90dc9107617cff8a2a6a863189e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9213688a_fc014ba9",
+        "filename": "src/trace_processor/stdlib/chrome/hardware_class.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T21:38:05Z",
+      "side": 1,
+      "message": "`CHROME_HARDWARE_CLASS` (all functions in stdlib should be prefixed with module name, i.e. `CHROME_` in this case).",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "5a5bdff22f5f90dc9107617cff8a2a6a863189e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14d1ce74_d7819c52",
+        "filename": "src/trace_processor/stdlib/common/slices.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T21:38:05Z",
+      "side": 1,
+      "message": "Could we add tests for both of these functions?",
+      "revId": "5a5bdff22f5f90dc9107617cff8a2a6a863189e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b42a13fb_bc4480d3",
+        "filename": "src/trace_processor/stdlib/common/slices.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T21:38:05Z",
+      "side": 1,
+      "message": "Could we align the start of the comments here and below (see above for an example).\n\nSame applied to below.",
+      "range": {
+        "startLine": 99,
+        "startChar": 28,
+        "endLine": 99,
+        "endChar": 30
+      },
+      "revId": "5a5bdff22f5f90dc9107617cff8a2a6a863189e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4975b3b3_bac53e8e",
+        "filename": "src/trace_processor/stdlib/common/slices.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T21:38:05Z",
+      "side": 1,
+      "message": "nit: Returns\n\nAlso, let\u0027s expand the comment a bit:\n```\nFinds the end timestamp for a given slice\u0027s descendant with a given name.\nIf there are multiple descendants with a given name, the function will fail,\nso it\u0027s most useful when working with a timeline broken down into phases, where\neach subphase can happen only once.\n```",
+      "range": {
+        "startLine": 127,
+        "startChar": 3,
+        "endLine": 127,
+        "endChar": 10
+      },
+      "revId": "5a5bdff22f5f90dc9107617cff8a2a6a863189e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea09f79_a4e2793a",
+        "filename": "src/trace_processor/stdlib/common/slices.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T21:38:05Z",
+      "side": 1,
+      "message": "DESCENDANT_SLICE_END?",
+      "range": {
+        "startLine": 132,
+        "startChar": 3,
+        "endLine": 132,
+        "endChar": 19
+      },
+      "revId": "5a5bdff22f5f90dc9107617cff8a2a6a863189e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b2a8e8_01152370",
+        "filename": "src/trace_processor/stdlib/common/slices.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-08T21:38:05Z",
+      "side": 1,
+      "message": "What happens if we have multiple descendants with the same name? The current function will fail, which is probably fine, but we probably should add a comment about it.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 0
+      },
+      "revId": "5a5bdff22f5f90dc9107617cff8a2a6a863189e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
