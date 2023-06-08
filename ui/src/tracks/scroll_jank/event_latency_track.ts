@@ -18,7 +18,7 @@ import {Engine} from '../../common/engine';
 import {
   generateSqlWithInternalLayout,
 } from '../../common/internal_layout_utils';
-import {PrimaryTrackSortKey, SCROLLING_TRACK_GROUP} from '../../common/state';
+import {PrimaryTrackSortKey} from '../../common/state';
 import {NamedSliceTrack} from '../../frontend/named_slice_track';
 import {NewTrackArgs, Track} from '../../frontend/track';
 import {DecideTracksResult} from '../chrome_scroll_jank';
@@ -50,7 +50,7 @@ export class EventLatencyTrack extends NamedSliceTrack {
   // this behavior should be customized to show jank-related data.
 }
 
-export async function addLatenciesTrack(engine: Engine):
+export async function addLatenciesTrack(engine: Engine, groupUuid: string):
     Promise<DecideTracksResult> {
   const result: DecideTracksResult = {
     tracksToAdd: [],
@@ -62,10 +62,10 @@ export async function addLatenciesTrack(engine: Engine):
     id: uuidv4(),
     engineId: engine.id,
     kind: EventLatencyTrack.kind,
-    trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
+    trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
     name: 'Scroll Janks',
     config: {},
-    trackGroup: SCROLLING_TRACK_GROUP,
+    trackGroup: groupUuid,
   });
 
   return result;
