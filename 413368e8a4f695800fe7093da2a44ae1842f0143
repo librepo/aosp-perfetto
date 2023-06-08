@@ -544,6 +544,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15db5db6_673881fb",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-08T10:40:33Z",
+      "side": 1,
+      "message": "frames\nevents\ndeltas\n\nare shorter and readable its a balance IMO",
+      "parentUuid": "d7948267_602656e8",
+      "range": {
+        "startLine": 82,
+        "startChar": 28,
+        "endLine": 82,
+        "endChar": 29
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f74db034_7b839890",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
         "patchSetId": 3
@@ -579,6 +603,30 @@
       "side": 1,
       "message": "Why would we have partial visibility here? each gesture_scroll_update should have a delta associated with it.",
       "parentUuid": "f74db034_7b839890",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 4
+      },
+      "revId": "413368e8a4f695800fe7093da2a44ae1842f0143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "479ff89c_d9d6aee1",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-08T10:40:33Z",
+      "side": 1,
+      "message": "they are reported separately in the trace (also probably separate categories) which means thread loss/trace ends could cause them to not both be reported HOWEVER can we meaningfully report anything if we don\u0027t have the delta?\n\nI would presume we can report the V3 jank metrics but not the scroll predictor metrics right?",
+      "parentUuid": "b246f54a_2cda80bd",
       "range": {
         "startLine": 83,
         "startChar": 0,

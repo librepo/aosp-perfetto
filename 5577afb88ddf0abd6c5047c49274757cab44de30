@@ -468,6 +468,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e191c1c_a806f654",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-08T10:40:33Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "5927101a_83b0e7d6",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "110ccb90_f6335828",
@@ -600,6 +624,30 @@
       "side": 1,
       "message": "I think min vsync is more accurate than average vsync because of two reasons:\n\n1- Sometimes the BeginFrame itself is delayed when SurfaceFlinger is busy.\n\n2- I assume the ramp up happens on touch start or something because I have looked at a lot of traces recently and I haven\u0027t seen the frame rate changing during a scroll before.\n\nI created a bug b/286222128 to emit this from Chrome for more accurate data, but we still need to add it to proto etc...",
       "parentUuid": "6e6764e8_d25a0f24",
+      "range": {
+        "startLine": 153,
+        "startChar": 7,
+        "endLine": 153,
+        "endChar": 34
+      },
+      "revId": "5577afb88ddf0abd6c5047c49274757cab44de30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab8eef26_bb156829",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_frames_with_missed_vsyncs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-08T10:40:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d77cbac8_a2d0b439",
       "range": {
         "startLine": 153,
         "startChar": 7,
