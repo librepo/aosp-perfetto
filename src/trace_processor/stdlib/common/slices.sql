@@ -95,6 +95,24 @@ SELECT
   '
 );
 
+-- Checks if slice has a descendant with provided name.
+-- @arg id INT              Id of the slice to check descendants of.
+-- @arg descendant_name STRING  Name of potential descendant slice.
+-- @ret BOOL                Whether `descendant_name` is a name of an descendant slice.
+SELECT
+  CREATE_FUNCTION(
+    'HAS_DESCENDANT_SLICE_WITH_NAME(id INT, descendant_name STRING)',
+    'BOOL',
+    '
+    SELECT EXISTS(
+      SELECT 1
+      FROM descendant_slice($id)
+      WHERE name = $descendant_name
+      LIMIT 1
+    );
+  '
+);
+
 -- Count slices with specified name.
 --
 -- @arg slice_glob STRING Name of the slices to counted.
