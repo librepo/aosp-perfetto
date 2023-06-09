@@ -71,14 +71,13 @@ BitVector SelectorOverlay::IndexSearch(OverlayOp,
 
 CostEstimatePerRow SelectorOverlay::EstimateCostPerRow(OverlayOp) const {
   CostEstimatePerRow estimate;
-  // Cost of two |IndexOfNthSet|
+  // Cost of std::min and std::max
   estimate.to_storage_range = 20;
-  // Cost of iterating over all selected bits and calling |IsSet| each time (and
-  // |Set| if true)
-  estimate.to_table_bit_vector = 100;
+  // Free
+  estimate.to_table_bit_vector = 0;
   // Cost of creating trivial vector of 1s
   estimate.is_storage_search_required = 0;
-  // Cost of |IndexOfNthSet| for each row
+  // Cost of a lookup inside |arrangement_|
   estimate.map_to_storage_index_vector = 10;
   // Shouldn't be called
   estimate.index_search = 0;
