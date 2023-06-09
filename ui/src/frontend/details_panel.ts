@@ -22,7 +22,7 @@ import {Selection} from '../common/state';
 import {DebugSliceDetailsTab} from '../tracks/debug/details_tab';
 
 import {AggregationPanel} from './aggregation_panel';
-import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
+import {ChromeSliceDetailsTab} from './chrome_slice_details_tab';
 import {CounterDetailsPanel} from './counter_panel';
 import {CpuProfileDetailsPanel} from './cpu_profile_panel';
 import {DEFAULT_DETAILS_CONTENT_HEIGHT} from './css_constants';
@@ -33,6 +33,7 @@ import {
   FlowEventsPanel,
 } from './flow_events_panel';
 import {FtracePanel} from './ftrace_panel';
+import {GenericSliceDetailsTabConfig} from './generic_slice_details_tab';
 import {globals} from './globals';
 import {LogPanel} from './logs_panel';
 import {NotesEditorTab} from './notes_panel';
@@ -40,7 +41,6 @@ import {AnyAttrsVnode} from './panel_container';
 import {PivotTable} from './pivot_table';
 import {SliceDetailsPanel} from './slice_details_panel';
 import {ThreadStateTab} from './thread_state_tab';
-import {GenericSliceDetailsTabConfig} from './generic_slice_details_tab';
 
 const UP_ICON = 'keyboard_arrow_up';
 const DOWN_ICON = 'keyboard_arrow_down';
@@ -237,6 +237,16 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
         config: newSelection.detailsPanelConfig.config,
       });
       break;
+    case 'CHROME_SLICE':
+      bottomTabList.addTab({
+        kind: ChromeSliceDetailsTab.kind,
+        tag: currentSelectionTag,
+        config: {
+          id: newSelection.id,
+          table: newSelection.table,
+        },
+      });
+      break;
     default:
       bottomTabList.closeTabByTag(currentSelectionTag);
   }
@@ -313,13 +323,6 @@ export class DetailsPanel implements m.ClassComponent {
             vnode: m(CpuProfileDetailsPanel, {
               key: 'cpu_profile_sample',
             }),
-          });
-          break;
-        case 'CHROME_SLICE':
-          detailsPanels.push({
-            key: 'current_selection',
-            name: 'Current Selection',
-            vnode: m(ChromeSliceDetailsPanel, {key: 'chrome_slice'}),
           });
           break;
         default:

@@ -18,6 +18,7 @@ import {LONG, NUM, STR_NULL} from '../common/query_result';
 import {Area} from '../common/state';
 import {Flow, globals} from '../frontend/globals';
 import {publishConnectedFlows, publishSelectedFlows} from '../frontend/publish';
+import {asSliceSqlId, asTPTimestamp} from '../frontend/sql_types';
 import {
   ACTUAL_FRAMES_SLICE_TRACK_KIND,
   Config as ActualConfig,
@@ -150,24 +151,24 @@ export class FlowEventsController extends Controller<'main'> {
           id,
           begin: {
             trackId: beginTrackId,
-            sliceId: beginSliceId,
+            sliceId: asSliceSqlId(beginSliceId),
             sliceName: beginSliceName,
             sliceChromeCustomName: beginSliceChromeCustomName,
             sliceCategory: beginSliceCategory,
-            sliceStartTs: beginSliceStartTs,
-            sliceEndTs: beginSliceEndTs,
+            sliceStartTs: asTPTimestamp(beginSliceStartTs),
+            sliceEndTs: asTPTimestamp(beginSliceEndTs),
             depth: beginDepth,
             threadName: beginThreadName,
             processName: beginProcessName,
           },
           end: {
             trackId: endTrackId,
-            sliceId: endSliceId,
+            sliceId: asSliceSqlId(endSliceId),
             sliceName: endSliceName,
             sliceChromeCustomName: endSliceChromeCustomName,
             sliceCategory: endSliceCategory,
-            sliceStartTs: endSliceStartTs,
-            sliceEndTs: endSliceEndTs,
+            sliceStartTs: asTPTimestamp(endSliceStartTs),
+            sliceEndTs: asTPTimestamp(endSliceEndTs),
             depth: endDepth,
             threadName: endThreadName,
             processName: endProcessName,

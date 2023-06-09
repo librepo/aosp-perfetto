@@ -43,6 +43,8 @@ import {FrontendLocalState} from './frontend_local_state';
 import {RafScheduler} from './raf_scheduler';
 import {Router} from './router';
 import {ServiceWorkerController} from './service_worker_controller';
+import {SliceSqlId} from './sql_types';
+import {TPTimestamp} from './sql_types';
 import {PxSpan, TimeScale} from './time_scale';
 
 type Dispatch = (action: DeferredAction) => void;
@@ -84,9 +86,9 @@ export interface FlowPoint {
 
   sliceName: string;
   sliceCategory: string;
-  sliceId: number;
-  sliceStartTs: TPTime;
-  sliceEndTs: TPTime;
+  sliceId: SliceSqlId;
+  sliceStartTs: TPTimestamp;
+  sliceEndTs: TPTimestamp;
   // Thread and process info. Only set in sliceSelected not in areaSelected as
   // the latter doesn't display per-flow info and it'd be a waste to join
   // additional tables for undisplayed info in that case. Nothing precludes
@@ -579,8 +581,8 @@ class Globals {
     // A new selection should cancel the current search selection.
     globals.dispatch(Actions.setSearchIndex({index: -1}));
     const tab = action.type === 'deselect' ? undefined : tabToOpen;
-    globals.dispatch(Actions.setCurrentTab({tab}));
     globals.dispatch(action);
+    globals.dispatch(Actions.setCurrentTab({tab}));
   }
 
   resetForTesting() {
