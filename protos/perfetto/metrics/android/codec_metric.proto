@@ -1,0 +1,60 @@
+/*
+ * Copyright (C) 2023 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package perfetto.protos;
+
+import "protos/perfetto/metrics/android/cpu_metric.proto";
+
+message AndroidCodecMetric {
+
+  // Traces can indicate buffer-allocation latency
+  // buffer-packing, buffer-preprocess, buffer post-process
+  // latency etc. These metrics are monitored to track quality.
+  // Some metric like "queue" can potentially give info when
+  // analyzed across metric collection.
+  message TraceStats {
+    // varience of this trace
+    optional double trace_var = 3;
+    // avg: of this trace
+    optional double trace_avg = 4;
+  }
+
+  message CodecTrace {
+    // trace string
+    optional string trace_string = 1;
+    // trace statistics
+    optional TraceStats trace_stats = 2;
+  }
+
+  message CpuUsage {
+    // name of process using codec framework
+    optional string process_name = 1;
+    // name of the codec thread
+    optional string thread_name = 2;
+    // cpu usage (in %) of the codec thread
+    optional int64 cpu_usage_percent = 3;
+    // can be number of codec framework threads
+    optional uint32 num_threads = 4;
+    // core type data info used by codec thread
+    repeated AndroidCpuMetric.CoreTypeData core_data = 5;
+  }
+
+  repeated CpuUsage cpu_usage = 1;
+  repeated CodecTrace trace = 2;
+
+}
