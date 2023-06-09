@@ -33,6 +33,24 @@
       "message": "Thanks, looks very nice! Special thanks to you and Primiano for iterating on the displaying the duration :). \n\nTwo comments from my side:\nAs far as details panel is concerned:\n1a. the fact that the seconds and nanoseconds seem to use different font seems a bit weird. I wonder if it would look better if we were to use the same one for the details panels?\n\n1b. Could we remove the space between the value and the unit in the details panel? (e.g. show `5.1s` instead of `5.1 s` — I find that making it suffix looks a bit better). ((also, can we add a space between the time value and \"did not end\" part?))\n\n2. https://screenshot.googleplex.com/7fbyQm9XdCiVoLK\n\nI feel the lines on the time axis panel should tell us what the current zoom level is. The new version works great for the higher zoom levels (e.g. if the delta is \"seconds\", it\u0027s very easy to read).\n\nIf it\u0027s \"50us\", however, it can be a bit hard to scan. I wonder if we could show an explicit delta from the first brush line on all subsequent brush lines (e.g. +50us, +100us, +150us, etc)?\n\n(this doesn\u0027t really work in the present version, so please feel free to ignore)",
       "revId": "3027def0b032d929e659d1c8bc3e501a1dd2ec39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7afffac_aa24b346",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-09T16:39:26Z",
+      "side": 1,
+      "message": "1a. They\u0027re just different sizes of the same font. I think it\u0027s a nice way to distinguish between the different parts of the timestamp, otherwise it\u0027s just a jumble of digits.\n\n1b. Done\n\n2. I see what you mean, and agree. I do think this should be another CL however.",
+      "parentUuid": "42fc91bc_4db8256e",
+      "revId": "3027def0b032d929e659d1c8bc3e501a1dd2ec39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
