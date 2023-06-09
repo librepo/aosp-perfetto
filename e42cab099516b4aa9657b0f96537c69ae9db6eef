@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00b784f5_92904113",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-09T13:46:45Z",
+      "side": 1,
+      "message": "+lalitm@ in case there is a way to specify reserved in an extension proto syntax. I didn\u0027t know it wasn\u0027t allowed.",
+      "revId": "e42cab099516b4aa9657b0f96537c69ae9db6eef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

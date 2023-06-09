@@ -52,6 +52,24 @@
       "parentUuid": "bbac885d_e12c422a",
       "revId": "d85be9e0c097c49b7524771e06666f3f730dd609",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d02adacf_d848e18a",
+        "filename": "protos/perfetto/metrics/chrome/all_chrome_metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-09T13:46:45Z",
+      "side": 0,
+      "message": "Yeah if it isn\u0027t allowed it isn\u0027t allowed (though that is new to me), but a comment saying `// reserved 1005 was BlinkGCMetric removed in aosp/2617418` should function similarly.",
+      "parentUuid": "ee469891_9176ef83",
+      "revId": "d85be9e0c097c49b7524771e06666f3f730dd609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
