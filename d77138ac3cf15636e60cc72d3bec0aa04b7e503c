@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9c3ec2b_470f618d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-09T10:43:56Z",
+      "side": 1,
+      "message": "One more thing that we need to take care of here: currently, the slice details tab will use the \u0027current_selection\u0027 as a tab id. The new BottomTab-based ones use a unique ids and \u0027current_selection\u0027 as a tag.\n\nThe problem is that makeSelection explicitly switches to the tab with the \u0027current_tab\u0027, which would now break: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/frontend/globals.ts;l\u003d582;drc\u003dca6f431b0fe10ee6a9240f2de1111f7097bb3569\n\nThe key journey where it matters is that if you run `select * from slice limit 100` and click on the rows of the table, you don\u0027t want to switch tabs.",
+      "revId": "d77138ac3cf15636e60cc72d3bec0aa04b7e503c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bffad642_f49d0786",
         "filename": "ui/src/frontend/chrome_slice_details_tab.ts",
         "patchSetId": 6
