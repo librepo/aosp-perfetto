@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e45935_ec34efc1",
+        "filename": "ui/src/controller/args_parser.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-09T09:43:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3fbfde2_5957c704",
+      "range": {
+        "startLine": 86,
+        "startChar": 3,
+        "endLine": 86,
+        "endChar": 9
+      },
+      "revId": "7f144937c0df26e1161e81350e019ab3f439d952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3e023a5_9c71e2c5",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-06-07T19:36:13Z",
       "side": 1,
       "message": "Should we rename this file to chrome_slice_details_tab?",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "7f144937c0df26e1161e81350e019ab3f439d952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c013ee9_8e24a24e",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-09T09:43:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3e023a5_9c71e2c5",
       "range": {
         "startLine": 7,
         "startChar": 12,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0f2a60_3d38ca8d",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-09T09:43:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3decf78e_46d7fa64",
+      "range": {
+        "startLine": 161,
+        "startChar": 64,
+        "endLine": 161,
+        "endChar": 65
+      },
+      "revId": "7f144937c0df26e1161e81350e019ab3f439d952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f09c85e0_fe355be3",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-06-07T19:36:13Z",
       "side": 1,
       "message": "I\u0027m not sure whether anyone is actually using it — would be nice to try to kill it and see if someone complains :).",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 3
+      },
+      "revId": "7f144937c0df26e1161e81350e019ab3f439d952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63e1bc0d_79ae3835",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-09T09:43:24Z",
+      "side": 1,
+      "message": "Fair enough, it\u0027s gone!",
+      "parentUuid": "f09c85e0_fe355be3",
       "range": {
         "startLine": 209,
         "startChar": 2,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f947a83_33d6dcdc",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-09T09:43:24Z",
+      "side": 1,
+      "message": "AFAICT `SqlRef` requires a `ts` and `dur` at render time which we don\u0027t currently have. I guess we could look them up, or even have an async `SliceRef` that just takes an ID and looks up the rest of the details when it\u0027s created...\n\nI think I\u0027ll leave this for the time being, and tackle it in another CL.\n\nThe comments were pretty mangled though so I tidied them up a bit.",
+      "parentUuid": "8704d614_1e1f905a",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 0
+      },
+      "revId": "7f144937c0df26e1161e81350e019ab3f439d952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36a7b168_88f386f6",
@@ -163,6 +283,30 @@
       "writtenOn": "2023-06-07T19:36:13Z",
       "side": 1,
       "message": "`global.state.uiTrackIdByTraceTrackId`?",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 0
+      },
+      "revId": "7f144937c0df26e1161e81350e019ab3f439d952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f12f94a_05db7f99",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-09T09:43:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "36a7b168_88f386f6",
       "range": {
         "startLine": 320,
         "startChar": 0,
@@ -196,6 +340,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46a4d4b7_999792b9",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-09T09:43:24Z",
+      "side": 1,
+      "message": "It looks like the `GenericSliceDetailTab` doesn\u0027t support specifying Mithril components in column descriptors yet, so I think I\u0027ll tackle this in a new CL once this feature exists. I don\u0027t want to lose the timestamp and slice id components for annotations.",
+      "parentUuid": "e4feb269_319d9dae",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 0
+      },
+      "revId": "7f144937c0df26e1161e81350e019ab3f439d952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "242b1668_dc082a63",
@@ -209,6 +377,30 @@
       "writtenOn": "2023-06-07T19:36:13Z",
       "side": 1,
       "message": "I have been thinking whether we should collect all of the args-related stuff and kick off into sql/args.ts. WDYT?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 0
+      },
+      "revId": "7f144937c0df26e1161e81350e019ab3f439d952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e51f6951_8fad9431",
+        "filename": "ui/src/frontend/sql/slice.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-09T09:43:24Z",
+      "side": 1,
+      "message": "Sure, makes sense to me!",
+      "parentUuid": "242b1668_dc082a63",
       "range": {
         "startLine": 54,
         "startChar": 0,
