@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "993c2b1b_009bb071",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-09T17:00:22Z",
+      "side": 1,
+      "message": "minor comments but overall lg.",
+      "revId": "2ebb365faaee14265ced40e8e8b8e86a3cf8b86c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88a45d3b_4f52f879",
+        "filename": "ui/src/base/bigint_math.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-09T17:00:22Z",
+      "side": 1,
+      "message": "-1n, just for consistency with few lines above where you use 1n.\nI\u0027m fine with either but let\u0027s be consistent 😊",
+      "range": {
+        "startLine": 108,
+        "startChar": 19,
+        "endLine": 108,
+        "endChar": 29
+      },
+      "revId": "2ebb365faaee14265ced40e8e8b8e86a3cf8b86c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938f610f_109efbc2",
+        "filename": "ui/src/base/bigint_math.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-09T17:00:22Z",
+      "side": 1,
+      "message": "0n (not sure if it makes a big difference but should avoid some cycles to skip coercion)",
+      "range": {
+        "startLine": 108,
+        "startChar": 15,
+        "endLine": 108,
+        "endChar": 16
+      },
+      "revId": "2ebb365faaee14265ced40e8e8b8e86a3cf8b86c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41481e98_ef6f49f2",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-09T17:00:22Z",
+      "side": 1,
+      "message": "isn\u0027t this going to create funny problems if people copy-paste this into an editor and all of a sudden end up with unicode chars in their code/comments for things that looks like just a space? (in some languages the compiler fails if you have non-ascii chars)\n\nAlso I thought this doesn\u0027t matter as we use css for spacing in most use cases?",
+      "range": {
+        "startLine": 42,
+        "startChar": 23,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "2ebb365faaee14265ced40e8e8b8e86a3cf8b86c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08011907_d7af43b0",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-09T17:00:22Z",
+      "side": 1,
+      "message": "not sure how how expensive are modulo operations in bigint if the bigint is big (and escapes the fastpaths). Maybe safer (And also less code overall if you make all these readonly props) if you compute all these in the constructor by doing divisions and subtractions ?\n\n```\nthis.days \u003d time / 86_400_000_000_000n;\ntime -\u003d this.days * 86_400_000_000_000n \n\nthis.hours \u003d time / 3_600_000_000_000n\ntime -\u003d this.hours * 3_600_000_000_000n; \n\nand so on\n```",
+      "range": {
+        "startLine": 58,
+        "startChar": 51,
+        "endLine": 58,
+        "endChar": 56
+      },
+      "revId": "2ebb365faaee14265ced40e8e8b8e86a3cf8b86c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc80b961_c91f2707",
+        "filename": "ui/src/frontend/time_axis_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-09T17:00:22Z",
+      "side": 1,
+      "message": "pro-tip: state changes in canvas are expensive.\nIt\u0027s fine here as we have a limited number of ticks, but in future remember that it\u0027s faster to \n\n- set the first font\n- draw all the first line entries with that font\n- set the second font\n- draw all the second line entires with that font\n\nI don\u0027t think it\u0027s worth to do here as we have few labels on the ticks, but keep in mind for future.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 37
+      },
+      "revId": "2ebb365faaee14265ced40e8e8b8e86a3cf8b86c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
