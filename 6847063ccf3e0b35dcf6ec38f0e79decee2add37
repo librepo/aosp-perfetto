@@ -22,6 +22,30 @@
       },
       "revId": "6847063ccf3e0b35dcf6ec38f0e79decee2add37",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b673d3b_4f363028",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-09T15:08:58Z",
+      "side": 1,
+      "message": "Oh I must have accidentally removed last minute. It\u0027s how intended it (otherwise local tests would have nver passed) but somehow I accidentally remove it XD.\nGood thing I wrote a test.",
+      "parentUuid": "0ec5cd37_66d44f7a",
+      "range": {
+        "startLine": 228,
+        "startChar": 26,
+        "endLine": 228,
+        "endChar": 30
+      },
+      "revId": "6847063ccf3e0b35dcf6ec38f0e79decee2add37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
