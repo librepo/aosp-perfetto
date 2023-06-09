@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "595179dd_abcdf152",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-09T15:45:19Z",
+      "side": 1,
+      "message": "Thanks!\n\nMy preference would be to define a new more flexible env variable with socat style URLs, but if we don\u0027t want to go there, LGTM, thanks!",
+      "revId": "db22cf70b8285d57ff8ac835f374c119b5d2d79e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "003c7ce7_045e79ae",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-09T15:45:19Z",
+      "side": 1,
+      "message": "Nit: std::string_view? Only if you need a new patch",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 43
+      },
+      "revId": "db22cf70b8285d57ff8ac835f374c119b5d2d79e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
