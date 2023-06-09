@@ -33,6 +33,7 @@ from diff_tests.android.tests_surfaceflinger_transactions import SurfaceFlingerT
 from diff_tests.atrace.tests import Atrace
 from diff_tests.atrace.tests_error_handling import AtraceErrorHandling
 from diff_tests.camera.tests import Camera
+from diff_tests.codecs.tests import Codecs
 from diff_tests.chrome.tests import Chrome
 from diff_tests.chrome.tests_args import ChromeArgs
 from diff_tests.chrome.tests_memory_snapshots import ChromeMemorySnapshots
@@ -103,6 +104,7 @@ def fetch_all_diff_tests(index_path: str) -> List['testing.TestCase']:
       *Atrace(index_path, 'atrace', 'Atrace').fetch(),
       *AtraceErrorHandling(index_path, 'atrace', 'AtraceErrorHandling').fetch(),
       *Camera(index_path, 'camera', 'Camera').fetch(),
+      *Codecs(index_path, 'codecs', 'Codecs').fetch(),
       *ChromeScrollJank(index_path, 'chrome', 'ChromeScrollJank').fetch(),
       *ChromeTouchGesture(index_path, 'chrome', 'ChromeTouchGesture').fetch(),
       *ChromeMemorySnapshots(index_path, 'chrome',
