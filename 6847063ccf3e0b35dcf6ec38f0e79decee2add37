@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec5cd37_66d44f7a",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-06-09T04:17:25Z",
+      "side": 1,
+      "message": "addr.rfind(\u0027:\u0027) or this will match the :: of [aaaa::bbbb]:1000 and fail the test.",
+      "range": {
+        "startLine": 228,
+        "startChar": 26,
+        "endLine": 228,
+        "endChar": 30
+      },
+      "revId": "6847063ccf3e0b35dcf6ec38f0e79decee2add37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
