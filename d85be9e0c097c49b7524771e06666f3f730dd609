@@ -34,6 +34,24 @@
       "parentUuid": "193115d9_ed39bebb",
       "revId": "d85be9e0c097c49b7524771e06666f3f730dd609",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee469891_9176ef83",
+        "filename": "protos/perfetto/metrics/chrome/all_chrome_metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 2012235
+      },
+      "writtenOn": "2023-06-09T13:16:26Z",
+      "side": 0,
+      "message": "It seems that `reserved` is not allowed in extensions.\n(I\u0027m not really familiar with protobuf syntax.)\nWould just a comment here suffice or is there some other recommended way?",
+      "parentUuid": "bbac885d_e12c422a",
+      "revId": "d85be9e0c097c49b7524771e06666f3f730dd609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
