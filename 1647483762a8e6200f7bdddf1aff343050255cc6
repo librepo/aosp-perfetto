@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7450b339_2c88e856",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-06-09T09:08:04Z",
+      "side": 1,
+      "message": "I think this was added originally because it\u0027ll fail if the OS supports peer credentials but we didn\u0027t set it, but this is no longer true. Removed in the latest patchset.",
+      "parentUuid": "53d85e57_f7bcdbd7",
+      "range": {
+        "startLine": 856,
+        "startChar": 0,
+        "endLine": 860,
+        "endChar": 3
+      },
+      "revId": "1647483762a8e6200f7bdddf1aff343050255cc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e034fbe_8355af5f",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Will do.",
       "parentUuid": "5e034fbe_8355af5f",
+      "range": {
+        "startLine": 1024,
+        "startChar": 0,
+        "endLine": 1035,
+        "endChar": 14
+      },
+      "revId": "1647483762a8e6200f7bdddf1aff343050255cc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7514a442_e86a731a",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-06-09T09:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd8b567d_2b82adf7",
       "range": {
         "startLine": 1024,
         "startChar": 0,
