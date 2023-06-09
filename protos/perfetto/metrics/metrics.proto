@@ -21,6 +21,7 @@ package perfetto.protos;
 import "protos/perfetto/metrics/android/android_frame_timeline_metric.proto";
 import "protos/perfetto/metrics/android/batt_metric.proto";
 import "protos/perfetto/metrics/android/android_blocking_calls_cuj_metric.proto";
+import "protos/perfetto/metrics/android/codec_metric.proto";
 import "protos/perfetto/metrics/android/cpu_metric.proto";
 import "protos/perfetto/metrics/android/camera_metric.proto";
 import "protos/perfetto/metrics/android/camera_unagg_metric.proto";
@@ -238,6 +239,8 @@ message TraceMetrics {
   optional AndroidBlockingCallsCujMetric android_blocking_calls_cuj_metric = 49;
 
   optional AndroidMonitorContentionMetric android_monitor_contention = 50;
+
+  optional AndroidCodecMetric codec_metric = 51;
 
   // Demo extensions.
   extensions 450 to 499;
