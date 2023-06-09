@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bffad642_f49d0786",
+        "filename": "ui/src/frontend/chrome_slice_details_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-09T09:56:29Z",
+      "side": 1,
+      "message": "Are we actually using this function anywhere nowadays? Seems that the answer is no, so let\u0027s remove it to ensure that all future callers will go through SliceRef?",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 0
+      },
+      "revId": "d77138ac3cf15636e60cc72d3bec0aa04b7e503c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
