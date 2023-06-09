@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70805e81_255074f8",
+        "filename": "src/ipc/client_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-09T16:25:12Z",
+      "side": 1,
+      "message": "No. this is the case where we inherit the FDs from init and we don\u0027t know the address, because init does the listen. in that case we have to know somehow the family. BUt it\u0027s so niche that doesn\u0027t matter (As it\u0027s always a unix socket really)",
+      "parentUuid": "75a3b504_7146a84d",
+      "range": {
+        "startLine": 61,
+        "startChar": 60,
+        "endLine": 61,
+        "endChar": 77
+      },
+      "revId": "6847063ccf3e0b35dcf6ec38f0e79decee2add37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "952ade48_aedf71d0",
@@ -94,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebe877ce_c2f96791",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-09T16:25:12Z",
+      "side": 1,
+      "message": "Yeah but in those cases they don\u0027t use kUnix.\nActually I\u0027m not sure about fuchsia, let me be conservative and put back a (positive) ifdef",
+      "parentUuid": "952ade48_aedf71d0",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 31
+      },
+      "revId": "6847063ccf3e0b35dcf6ec38f0e79decee2add37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01853aba_4765cfb2",
@@ -107,6 +155,30 @@
       "writtenOn": "2023-06-09T15:45:19Z",
       "side": 1,
       "message": "Do we need to do anything differently here?",
+      "range": {
+        "startLine": 95,
+        "startChar": 35,
+        "endLine": 95,
+        "endChar": 50
+      },
+      "revId": "6847063ccf3e0b35dcf6ec38f0e79decee2add37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e42da0_8a37ce22",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-09T16:25:12Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "01853aba_4765cfb2",
       "range": {
         "startLine": 95,
         "startChar": 35,

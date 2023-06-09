@@ -39,6 +39,30 @@
       },
       "revId": "db22cf70b8285d57ff8ac835f374c119b5d2d79e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d996aa4_511a5582",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-09T16:25:12Z",
+      "side": 1,
+      "message": "I made it a `const char*`. Internally i\u0027m using CStringToInt32 to detect the port, but that takes a const char* that must be nul-terminated. stringviews are not guaranteed to be null terminated.",
+      "parentUuid": "003c7ce7_045e79ae",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 43
+      },
+      "revId": "db22cf70b8285d57ff8ac835f374c119b5d2d79e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
