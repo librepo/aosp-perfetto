@@ -129,6 +129,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adb93d8e_a28ed094",
+        "filename": "src/trace_processor/stdlib/chrome/hardware_class.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-09T09:50:19Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "525fe510_eb64878f",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 49
+      },
+      "revId": "5a5bdff22f5f90dc9107617cff8a2a6a863189e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c62cadc9_12178dc7",
         "filename": "src/trace_processor/stdlib/chrome/hardware_class.sql",
         "patchSetId": 6
@@ -289,6 +313,30 @@
       "writtenOn": "2023-06-08T21:38:05Z",
       "side": 1,
       "message": "What happens if we have multiple descendants with the same name? The current function will fail, which is probably fine, but we probably should add a comment about it.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 0
+      },
+      "revId": "5a5bdff22f5f90dc9107617cff8a2a6a863189e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "151831b0_0455d73a",
+        "filename": "src/trace_processor/stdlib/common/slices.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-09T09:50:19Z",
+      "side": 1,
+      "message": "Probably just make it select the first, and when someone hits it they can add a DESCENDANT_SLICE_END_N(id, name, N)",
+      "parentUuid": "22b2a8e8_01152370",
       "range": {
         "startLine": 139,
         "startChar": 0,
