@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee03949_6e5351a8",
+        "filename": "protos/perfetto/metrics/android/codec_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-09T11:08:29Z",
+      "side": 1,
+      "message": "Can you add a comment? You can take a look at analogues `.proto` files",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 28
+      },
+      "revId": "f19bdea4f24c893ce1711df0fa161170b345bc21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ae1c77b_76aef909",
+        "filename": "protos/perfetto/metrics/android/codec_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-09T11:08:29Z",
+      "side": 1,
+      "message": "Please add comments to all messages and non obvious fields.",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "f19bdea4f24c893ce1711df0fa161170b345bc21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9abff2d2_d8e91565",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-09T11:08:29Z",
+      "side": 1,
+      "message": "End sentence with dot.",
+      "range": {
+        "startLine": 243,
+        "startChar": 28,
+        "endLine": 243,
+        "endChar": 37
+      },
+      "revId": "f19bdea4f24c893ce1711df0fa161170b345bc21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ffb7f03_d5bcaf18",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metric.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-09T11:08:29Z",
+      "side": 1,
+      "message": "Just join. Here and below",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 10
+      },
+      "revId": "f19bdea4f24c893ce1711df0fa161170b345bc21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f241dee_b7100034",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metric.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-09T11:08:29Z",
+      "side": 1,
+      "message": "Please use glob",
+      "range": {
+        "startLine": 90,
+        "startChar": 11,
+        "endLine": 90,
+        "endChar": 15
+      },
+      "revId": "f19bdea4f24c893ce1711df0fa161170b345bc21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
