@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae6182e_5760ed24",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-12T10:53:12Z",
+      "side": 1,
+      "message": "Same as the other file; these need to be views due to the DROP VIEW call when the track is removed.",
+      "parentUuid": "bb0a96be_9a030be9",
+      "range": {
+        "startLine": 49,
+        "startChar": 24,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "f022237dd2e8364cd689f7cfef32495f3805a95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81eab3ab_c1e2d3e9",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-08T16:22:52Z",
       "side": 1,
       "message": "Rather than a separate track of EventLatencies why not make the Janky ones just be coloured differently by changing the slice names?\n\nI.E\n\n`CASE WHEN jank THEN \"Janky EventLatency\" ELSE \"EventLatency\" END`\n\nI think that would not take up extra vertical space, while also causing the UI to colour them distinctively (we already have top level jank cause telling you the individual janks so jumping down to event latencies where they are with all the scrolling EventLatencies and coloured differently if janky should stick out enough.\n\nhttps://screenshot.googleplex.com/43DQDg6xs5xzLGy",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 5
+      },
+      "revId": "f022237dd2e8364cd689f7cfef32495f3805a95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a59e2a9_62edddb2",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-12T10:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81eab3ab_c1e2d3e9",
       "range": {
         "startLine": 97,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2428f84b_639d3f44",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-12T10:53:12Z",
+      "side": 1,
+      "message": "Current upload incorporates scroll event latencies that are presented but not coalesced. \n\nJumping functionality will either be uploaded subsequently here or in a separate patch (this might need to integrate with the generic details panel - asop/2596131 or the debug panel).",
+      "parentUuid": "d10385ad_59cb7941",
+      "range": {
+        "startLine": 117,
+        "startChar": 21,
+        "endLine": 117,
+        "endChar": 55
+      },
+      "revId": "f022237dd2e8364cd689f7cfef32495f3805a95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54bf5a2b_94468fd7",
         "filename": "ui/src/tracks/scroll_jank/top_level_janky_event_latencies.ts",
         "patchSetId": 9
@@ -83,6 +155,30 @@
       "writtenOn": "2023-06-08T16:22:52Z",
       "side": 1,
       "message": "Should this be a table?",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 18
+      },
+      "revId": "f022237dd2e8364cd689f7cfef32495f3805a95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aba479e_bedef9b6",
+        "filename": "ui/src/tracks/scroll_jank/top_level_janky_event_latencies.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-12T10:53:12Z",
+      "side": 1,
+      "message": "This has to be a view due to \"DROP VIEW {table_name}\" being called the track is destroyed.",
+      "parentUuid": "54bf5a2b_94468fd7",
       "range": {
         "startLine": 43,
         "startChar": 14,
