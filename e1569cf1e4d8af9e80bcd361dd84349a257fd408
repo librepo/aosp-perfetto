@@ -22,6 +22,30 @@
       },
       "revId": "e1569cf1e4d8af9e80bcd361dd84349a257fd408",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b95629_add537fd",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-12T21:43:59Z",
+      "side": 1,
+      "message": "Yeah we have a bunch of tracing_mark_write already https://screenshot.googleplex.com/AdmvWy5CYXtqbjt\n\n`mdss` was actually first which is why it managed to get the super generic name.\nEveryone else fails at `ftrace_proto_gen` time and has to add themselves to the this list: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/tools/ftrace_proto_gen/ftrace_proto_gen.cc;l\u003d61?q\u003dftrace_proto_gen%2Fftrace_proto_gen.cc\n\nMost ftrace events are already named with the group e.g. `sched/sched_switch` the `tracing_mark_write` cases are an unfortunate edge case you actually needed to name them *without* the group to make systrace/Catapult import the textual format correctly (you are basically pretending a \u0027real\u0027 kernel event is a atrace event written via `trace_marker`). The group is not printed in the textual output so `foo/tracing_mark_write` ends up looking like: `tracing_mark_write` in the textual format.",
+      "parentUuid": "398c52c8_282cc0b6",
+      "range": {
+        "startLine": 1033,
+        "startChar": 24,
+        "endLine": 1033,
+        "endChar": 52
+      },
+      "revId": "e1569cf1e4d8af9e80bcd361dd84349a257fd408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
