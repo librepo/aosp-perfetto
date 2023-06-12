@@ -46,6 +46,30 @@
       },
       "revId": "e1569cf1e4d8af9e80bcd361dd84349a257fd408",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae93bbb_971eb8fe",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 2005646
+      },
+      "writtenOn": "2023-06-12T21:49:24Z",
+      "side": 1,
+      "message": "I noticed that too -- the naming is unfortunate (in most cases it\u0027s based just on the trace event name and not the group name in `EventNameToProtoFieldName()`), but I was hesitant to make any changes to .proto files in order to keep this CL simple.\n\nI think adding a new special case to `ftrace_proto_gen.cc` would be sufficient; would you like me to do it as part of this CL?",
+      "parentUuid": "398c52c8_282cc0b6",
+      "range": {
+        "startLine": 1033,
+        "startChar": 24,
+        "endLine": 1033,
+        "endChar": 52
+      },
+      "revId": "e1569cf1e4d8af9e80bcd361dd84349a257fd408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
