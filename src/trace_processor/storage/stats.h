@@ -253,7 +253,8 @@ namespace stats {
       "The corresponding timestamp_nanos entry for a StatsdAtom was "          \
       "missing. Defaulted to inaccurate packet timestamp."),                   \
   F(atom_unknown,                         kSingle,  kInfo,     kAnalysis,      \
-      "Unknown statsd atom. Atom descriptor may need to be updated")
+      "Unknown statsd atom. Atom descriptor may need to be updated"),          \
+  F(winscope_sf_layers_parse_errors,      kSingle,  kInfo,     kAnalysis, "")
 // clang-format on
 
 enum Type {
