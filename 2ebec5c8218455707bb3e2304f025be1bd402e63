@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b34ab31a_9e4c20b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-12T13:05:57Z",
+      "side": 1,
+      "message": "I\u0027ve tried generalizing the code with std::enable_if for std::is_integer instead of listing all the sized types, but I think it\u0027s less readable.\n\nEric, do you think there\u0027s going to be any problem (for arbitrary proto fields) with expanding all integers to 64-bit?",
+      "revId": "2ebec5c8218455707bb3e2304f025be1bd402e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
