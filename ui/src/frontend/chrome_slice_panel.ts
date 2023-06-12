@@ -28,10 +28,13 @@ import {
 import {Argument, convertArgsToTree, Key} from '../controller/args_parser';
 
 import {Anchor} from './anchor';
+import {addTab} from './bottom_tab';
 import {FlowPoint, globals, SliceDetails} from './globals';
 import {runQueryInNewTab} from './query_result_tab';
 import {verticalScrollToTrack} from './scroll_helper';
 import {Icons} from './semantic_icons';
+import {SqlTableTab} from './sql_table/tab';
+import {SqlTables} from './sql_table/well_known_tables';
 import {asTPTimestamp} from './sql_types';
 import {Button} from './widgets/button';
 import {DetailsShell} from './widgets/details_shell';
@@ -364,7 +367,28 @@ export class ChromeSliceDetailsPanel implements m.ClassComponent {
         Section,
         {title: 'Details'},
         m(Tree,
-          m(TreeNode, {left: 'Name', right: slice.name}),
+          m(TreeNode, {
+            left: 'Name',
+            right: m(
+                PopupMenu2,
+                {
+                  trigger: m(Anchor, {icon: Icons.ContextMenu}, slice.name),
+                },
+                m(MenuItem, {
+                  label: 'Slices with the same name',
+                  onclick: () => {
+                    addTab({
+                      kind: SqlTableTab.kind,
+                      config: {
+                        table: SqlTables.slice,
+                        displayName: 'slice',
+                        filters: [`name = ${sqliteString(slice.name)}`],
+                      },
+                    });
+                  },
+                }),
+                ),
+          }),
           m(TreeNode, {
             left: 'Category',
             right: !slice.category || slice.category === '[NULL]' ?
