@@ -26,6 +26,7 @@ import {
 import {NewTrackArgs} from '../../frontend/track';
 import {TrackButton, TrackButtonAttrs} from '../../frontend/track_panel';
 import {ARG_PREFIX} from './add_debug_track_menu';
+import {DebugSliceDetailsTab} from './details_tab';
 
 // Names of the columns of the underlying view to be used as ts / dur / name.
 export interface SliceColumns {
@@ -68,19 +69,26 @@ export class DebugTrackV2 extends NamedSliceTrack<DebugTrackV2Types> {
   }
 
   isSelectionHandled(selection: Selection) {
-    if (selection.kind !== 'DEBUG_SLICE') {
+    if (selection.kind !== 'BASIC_SQL_OBJECT') {
       return false;
     }
     return selection.sqlTableName === this.config.sqlTableName;
   }
 
   onSliceClick(args: OnSliceClickArgs<DebugTrackV2Types['slice']>) {
-    globals.dispatch(Actions.selectDebugSlice({
+    globals.dispatch(Actions.selectBasicSqlSlice({
       id: args.slice.id,
       sqlTableName: this.config.sqlTableName,
       start: args.slice.start,
       duration: args.slice.duration,
       trackId: this.trackId,
+      detailsPanelConfig: {
+        kind: DebugSliceDetailsTab.kind,
+        config: {
+          id: args.slice.id,
+          sqlTableName: this.config.sqlTableName,
+        },
+      },
     }));
   }
 

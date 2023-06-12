@@ -19,7 +19,7 @@ import {isEmptyData} from '../common/aggregation_data';
 import {LogExists, LogExistsKey} from '../common/logs';
 import {addSelectionChangeObserver} from '../common/selection_observer';
 import {Selection} from '../common/state';
-import {DebugSliceDetailsTab} from '../tracks/debug/details_tab';
+import {DebugSliceDetailsTabConfig} from '../tracks/debug/details_tab';
 
 import {AggregationPanel} from './aggregation_panel';
 import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
@@ -48,7 +48,8 @@ const DRAG_HANDLE_HEIGHT_PX = 28;
 
 export const CURRENT_SELECTION_TAG = 'current_selection';
 
-export type SqlObjectDetailsTabConfig = (GenericSliceDetailsTabConfig);
+export type SqlObjectDetailsTabConfig = (DebugSliceDetailsTabConfig|
+    GenericSliceDetailsTabConfig);
 
 function getDetailsHeight() {
   // This needs to be a function instead of a const to ensure the CSS constants
@@ -216,16 +217,6 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
         kind: ThreadStateTab.kind,
         tag: currentSelectionTag,
         config: {
-          id: newSelection.id,
-        },
-      });
-      break;
-    case 'DEBUG_SLICE':
-      bottomTabList.addTab({
-        kind: DebugSliceDetailsTab.kind,
-        tag: currentSelectionTag,
-        config: {
-          sqlTableName: newSelection.sqlTableName,
           id: newSelection.id,
         },
       });
