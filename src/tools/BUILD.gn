@@ -36,6 +36,9 @@ group("tools") {
       "skippy",
     ]
   }
+  if (enable_perfetto_traced_perf) {
+    deps += [ "perf" ]
+  }
 }
 
 if (is_linux && enable_perfetto_heapprofd) {
