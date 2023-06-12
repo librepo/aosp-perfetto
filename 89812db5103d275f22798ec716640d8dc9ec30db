@@ -398,6 +398,30 @@
       },
       "revId": "89812db5103d275f22798ec716640d8dc9ec30db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4e0feb2_5fc008a1",
+        "filename": "src/trace_processor/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 48
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-12T22:33:05Z",
+      "side": 1,
+      "message": "I don\u0027t quite get this comment, but the query seems quite fast regardless (~30ms). I can look into this if you run into performance issues with it.",
+      "parentUuid": "1d19ce61_37124214",
+      "range": {
+        "startLine": 480,
+        "startChar": 0,
+        "endLine": 492,
+        "endChar": 0
+      },
+      "revId": "89812db5103d275f22798ec716640d8dc9ec30db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
