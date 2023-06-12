@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b9539d_78940ddf",
+        "filename": "protos/perfetto/config/android/surfaceflinger_layers_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-12T13:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6da7f1f_1700b9fb",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f98b0d50_be5728dc",
@@ -111,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4271b2af_07539c27",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_layers.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-12T13:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f65155f_78c85716",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 59
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cee29dbe_8881625e",
@@ -124,6 +172,30 @@
       "writtenOn": "2023-04-27T13:55:24Z",
       "side": 1,
       "message": "Please move this above the `for_testing` method and use id 93, incrementing `// Next id: 93.`  comment above.",
+      "range": {
+        "startLine": 220,
+        "startChar": 32,
+        "endLine": 223,
+        "endChar": 61
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4bea3ba_601fb184",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-12T13:15:44Z",
+      "side": 1,
+      "message": "Done in thic CL:\n\n2619614: Add SurfaceFlinger custom data sources | https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2619614",
+      "parentUuid": "cee29dbe_8881625e",
       "range": {
         "startLine": 220,
         "startChar": 32,
@@ -157,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4d8ed5_7b2db43b",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_layers_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-12T13:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec99eedb_e6e714e5",
+      "range": {
+        "startLine": 142,
+        "startChar": 13,
+        "endLine": 142,
+        "endChar": 28
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "526bc064_c04b4e3b",
@@ -170,6 +266,30 @@
       "writtenOn": "2023-04-27T13:55:24Z",
       "side": 1,
       "message": "protos::pbzero::LayersSnapshotProto::Decoder decoder(blob.data, blob.size)",
+      "range": {
+        "startLine": 141,
+        "startChar": 68,
+        "endLine": 143,
+        "endChar": 73
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1a321ab_f6c27e8e",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_layers_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-12T13:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "526bc064_c04b4e3b",
       "range": {
         "startLine": 141,
         "startChar": 68,
@@ -203,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ea0698_4a045c71",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_layers_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-12T13:15:44Z",
+      "side": 1,
+      "message": "Done. With a heavy heart though. Those detailed error messages have been very useful.",
+      "parentUuid": "01335393_384f3b8e",
+      "range": {
+        "startLine": 155,
+        "startChar": 75,
+        "endLine": 160,
+        "endChar": 3
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddc32d6f_0eb9b829",
@@ -216,6 +360,30 @@
       "writtenOn": "2023-04-27T13:55:24Z",
       "side": 1,
       "message": "nit: *it",
+      "range": {
+        "startLine": 165,
+        "startChar": 15,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "477ea1c3_225e9352",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_layers_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-12T13:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddc32d6f_0eb9b829",
       "range": {
         "startLine": 165,
         "startChar": 15,
@@ -249,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34bd025_3465286e",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_layers_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-12T13:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d886af1b_ffc2f135",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 34
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8f5de61_4f2ab153",
@@ -262,6 +454,30 @@
       "writtenOn": "2023-04-27T13:55:24Z",
       "side": 1,
       "message": "nit: ArgsWriter writer(inserter, *context_-\u003estorage);",
+      "range": {
+        "startLine": 179,
+        "startChar": 61,
+        "endLine": 180,
+        "endChar": 63
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c34573_c5d4f0b2",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_layers_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-12T13:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8f5de61_4f2ab153",
       "range": {
         "startLine": 179,
         "startChar": 61,
@@ -295,6 +511,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b10140fb_e4683bbb",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_layers_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-12T13:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b1f4afe_d0238013",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 12
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e74e72f_d29811ab",
@@ -308,6 +548,30 @@
       "writtenOn": "2023-04-27T13:55:24Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 183,
+        "startChar": 21,
+        "endLine": 185,
+        "endChar": 53
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac92e47d_9ec839a4",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_layers_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-12T13:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e74e72f_d29811ab",
       "range": {
         "startLine": 183,
         "startChar": 21,
@@ -341,6 +605,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7579640f_b5785c00",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-12T13:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "343b675c_1391a099",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44c7f635_dd4714cf",
@@ -354,6 +642,30 @@
       "writtenOn": "2023-04-27T13:55:24Z",
       "side": 1,
       "message": "Please add a comment here describing the table.",
+      "range": {
+        "startLine": 30,
+        "startChar": 22,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "168db2f1_4f74bf84",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-12T13:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44c7f635_dd4714cf",
       "range": {
         "startLine": 30,
         "startChar": 22,
@@ -387,6 +699,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4077d27_d87adce4",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-12T13:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bb13e67_9949069b",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5836cc8_ec4cbd77",
@@ -400,6 +736,30 @@
       "writtenOn": "2023-04-27T13:55:24Z",
       "side": 1,
       "message": "Please add comments here and below.",
+      "range": {
+        "startLine": 46,
+        "startChar": 22,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "0b3302d9a9e89d7f41b965a22e31d5097d522d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5886e918_9249592b",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-12T13:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5836cc8_ec4cbd77",
       "range": {
         "startLine": 46,
         "startChar": 22,
