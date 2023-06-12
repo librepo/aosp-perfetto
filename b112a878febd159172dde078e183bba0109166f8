@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a8568d_38abf239",
+        "filename": "protos/perfetto/trace/android/winscope.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-12T13:15:24Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "fc3112e2_9fd06615",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "b112a878febd159172dde078e183bba0109166f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0abfc1e8_84674962",
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "Unfortunately trace processor\u0027s API surface has gotten quite large these days and this is one of the parts I have not had as much insight into (as this code originated from track_event parsing). I agree that it would be best if we had a one blessed implementation of this. If you want to go ahead and do that, I\u0027d be very happy to do so.",
       "parentUuid": "be8e9983_f2f354b6",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 2
+      },
+      "revId": "b112a878febd159172dde078e183bba0109166f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8158d2a9_dab32eb1",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_transactions_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-12T13:15:24Z",
+      "side": 1,
+      "message": "factored out a WinscopeArgsParser class",
+      "parentUuid": "3061a51f_fc439952",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -202,6 +250,30 @@
       "side": 1,
       "message": "Depends on how much code you are planning to add. If just these two CLs, I don\u0027t see the benefit in separating tbh. But if a lot more, sure splitting is fine by me. But also I would consider creating your own subfolder if you are going to add \u003e4 classes.",
       "parentUuid": "33e6d0c0_bc728511",
+      "range": {
+        "startLine": 37,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "b112a878febd159172dde078e183bba0109166f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b03b1af0_0e7e2356",
+        "filename": "src/trace_processor/importers/proto/winscope_module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-12T13:15:24Z",
+      "side": 1,
+      "message": "Yes we are going to see ~10 classes in the future, so I added a `winscope` subdir",
+      "parentUuid": "f98dbf1f_e14dba03",
       "range": {
         "startLine": 37,
         "startChar": 21,
