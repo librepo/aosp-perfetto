@@ -2238,11 +2238,13 @@ perfetto_filegroup(
 perfetto_filegroup(
     name = "src_trace_processor_stdlib_common_common",
     srcs = [
+        "src/trace_processor/stdlib/common/args.sql",
         "src/trace_processor/stdlib/common/counters.sql",
         "src/trace_processor/stdlib/common/cpus.sql",
         "src/trace_processor/stdlib/common/metadata.sql",
         "src/trace_processor/stdlib/common/percentiles.sql",
         "src/trace_processor/stdlib/common/slices.sql",
+        "src/trace_processor/stdlib/common/thread_states.sql",
         "src/trace_processor/stdlib/common/timestamps.sql",
     ],
 )
@@ -2254,6 +2256,7 @@ perfetto_filegroup(
         "src/trace_processor/stdlib/experimental/android_broadcast.sql",
         "src/trace_processor/stdlib/experimental/proto_path.sql",
         "src/trace_processor/stdlib/experimental/slices.sql",
+        "src/trace_processor/stdlib/experimental/thread_states.sql",
     ],
 )
 

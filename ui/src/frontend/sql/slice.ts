@@ -31,7 +31,7 @@ import {
   Utid,
 } from '../sql_types';
 import {asTPTimestamp} from '../sql_types';
-import {constraintsToQueryFragment, SQLConstraints} from '../sql_utils';
+import {constraintsToQuerySuffix, SQLConstraints} from '../sql_utils';
 import {
   getProcessInfo,
   getThreadInfo,
@@ -101,7 +101,7 @@ async function getSliceFromConstraints(
       dur,
       track_id as trackId
     FROM slice
-    ${constraintsToQueryFragment(constraints)}`);
+    ${constraintsToQuerySuffix(constraints)}`);
   const it = query.iter({
     id: NUM,
     name: STR,
@@ -153,6 +153,11 @@ interface SliceRefAttrs {
   readonly ts: TPTimestamp;
   readonly dur: TPDuration;
   readonly sqlTrackId: number;
+
+  // Whether clicking on the reference should change the current tab
+  // to "current selection" tab in addition to updating the selection
+  // and changing the viewport. True by default.
+  readonly switchToCurrentSelectionTab?: boolean;
 }
 
 export class SliceRef implements m.ClassComponent<SliceRefAttrs> {
@@ -168,8 +173,14 @@ export class SliceRef implements m.ClassComponent<SliceRefAttrs> {
             verticalScrollToTrack(uiTrackId, true);
             focusHorizontalRange(
                 vnode.attrs.ts, vnode.attrs.ts + vnode.attrs.dur);
-            globals.makeSelection(Actions.selectChromeSlice(
-                {id: vnode.attrs.id, trackId: uiTrackId, table: 'slice'}));
+            const tabToOpen =
+                (vnode.attrs.switchToCurrentSelectionTab ?? true) ?
+                'current_selection' :
+                null;
+            globals.makeSelection(
+                Actions.selectChromeSlice(
+                    {id: vnode.attrs.id, trackId: uiTrackId, table: 'slice'}),
+                tabToOpen);
           },
         },
         vnode.attrs.name);
