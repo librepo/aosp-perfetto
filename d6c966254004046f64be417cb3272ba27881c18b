@@ -16,6 +16,24 @@
       "message": "Lets add a comment here about why we need to generate the ID (or should we have a function that computes the unique name of the table we want to reference).",
       "revId": "d6c966254004046f64be417cb3272ba27881c18b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25727d45_11a183ca",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-12T15:57:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbbf06af_79b5458c",
+      "revId": "d6c966254004046f64be417cb3272ba27881c18b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
