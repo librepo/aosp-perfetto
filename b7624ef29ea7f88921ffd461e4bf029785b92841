@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "138c819a_ab867844",
+        "filename": "ui/src/frontend/custom_sql_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-12T09:32:01Z",
+      "side": 1,
+      "message": "Implemented this way, but it\u0027s not super supportive of WITH clauses in the initSqlTable.",
+      "parentUuid": "686e9fcb_bbb9bc08",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "b7624ef29ea7f88921ffd461e4bf029785b92841",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d618909_d713a556",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-08T17:35:41Z",
       "side": 1,
       "message": "`selectGenericSlice`?",
+      "range": {
+        "startLine": 81,
+        "startChar": 29,
+        "endLine": 81,
+        "endChar": 48
+      },
+      "revId": "b7624ef29ea7f88921ffd461e4bf029785b92841",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c14e575f_7fe65863",
+        "filename": "ui/src/frontend/custom_sql_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-12T09:32:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d618909_d713a556",
       "range": {
         "startLine": 81,
         "startChar": 29,
