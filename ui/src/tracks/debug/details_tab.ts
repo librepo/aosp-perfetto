@@ -56,7 +56,7 @@ import {
 import {ARG_PREFIX} from './add_debug_track_menu';
 import {sqlValueToString} from '../../frontend/sql_utils';
 
-interface DebugSliceDetailsTabConfig {
+export interface DebugSliceDetailsTabConfig {
   sqlTableName: string;
   id: number;
 }

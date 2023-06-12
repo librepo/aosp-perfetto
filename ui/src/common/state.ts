@@ -311,14 +311,6 @@ export interface SliceSelection {
   id: number;
 }
 
-export interface DebugSliceSelection {
-  kind: 'DEBUG_SLICE';
-  id: number;
-  sqlTableName: string;
-  start: TPTime;
-  duration: TPDuration;
-}
-
 export interface CounterSelection {
   kind: 'COUNTER';
   leftTs: TPTime;
@@ -394,8 +386,8 @@ export interface BasicSqlObjectSelection {
 export type Selection =
     (NoteSelection|SliceSelection|CounterSelection|HeapProfileSelection|
      CpuProfileSampleSelection|ChromeSliceSelection|ThreadStateSelection|
-     AreaSelection|PerfSamplesSelection|LogSelection|DebugSliceSelection|
-     BasicSqlObjectSelection)&{trackId?: string};
+     AreaSelection|PerfSamplesSelection|LogSelection|BasicSqlObjectSelection)
+    &{trackId?: string};
 export type SelectionKind = Selection['kind'];  // 'THREAD_STATE' | 'SLICE' ...
 
 export interface Pagination {

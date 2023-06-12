@@ -73,7 +73,7 @@ export class TopLevelScrollTrack extends NamedSliceTrack {
 
     const title = 'Current Chrome Scroll';
 
-    globals.dispatch(Actions.selectBasicSqlSlice({
+    globals.dispatch(Actions.selectBasicSqlObjectSlice({
       id: args.slice.id,
       sqlTableName: this.tableName,
       start: args.slice.start,

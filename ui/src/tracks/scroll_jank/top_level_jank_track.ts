@@ -75,7 +75,7 @@ export class TopLevelJankTrack extends NamedSliceTrack {
 
     const title = 'Scroll Jank Summary';
 
-    globals.dispatch(Actions.selectBasicSqlSlice({
+    globals.dispatch(Actions.selectBasicSqlObjectSlice({
       id: args.slice.id,
       sqlTableName: this.tableName,
       start: args.slice.start,
