@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a5122ed_7c43921a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-06-12T17:58:14Z",
+      "side": 1,
+      "message": "Ah saw this thread now in my inbox 😊\n\nI think it could potentially be problematic, if you were trying to set a uint32 proto field like this:\n\n  TRACE_EVENT(\"cat\", \"name\", protos::MyProto::kMyUint32Field, some_uint32);\n\nWould of course be nice to keep that working. Would it break with this? Maybe we can work around this in the argument-writing templates if so ...",
+      "parentUuid": "b34ab31a_9e4c20b4",
+      "revId": "2ebec5c8218455707bb3e2304f025be1bd402e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc72847c_16931d03",
