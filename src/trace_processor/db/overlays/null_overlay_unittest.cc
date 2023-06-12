@@ -40,6 +40,26 @@ TEST(NullOverlay, MapToStorageRangeOnBoundary) {
   ASSERT_EQ(r.range.end, 4u);
 }
 
+TEST(NullOverlay, MapToTableRangeOutsideBoundary) {
+  BitVector bv{0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0};
+  NullOverlay overlay(&bv);
+  TableRange r =
+      overlay.MapToTableRange({RowMap::Range(1, 3)}, OverlayOp::kOther);
+
+  ASSERT_EQ(r.range.start, 3u);
+  ASSERT_EQ(r.range.end, 5u);
+}
+
+TEST(NullOverlay, MapToTableRangeOnBoundary) {
+  BitVector bv{0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0};
+  NullOverlay overlay(&bv);
+  TableRange r =
+      overlay.MapToTableRange({RowMap::Range(0, 5)}, OverlayOp::kOther);
+
+  ASSERT_EQ(r.range.start, 1u);
+  ASSERT_EQ(r.range.end, 9u);
+}
+
 TEST(NullOverlay, MapToTableBitVector) {
   BitVector bv{0, 1, 1, 0, 0, 1, 1, 0};
   NullOverlay overlay(&bv);

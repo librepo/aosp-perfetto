@@ -31,6 +31,11 @@ StorageRange NullOverlay::MapToStorageRange(TableRange t_range) const {
   return StorageRange({Range(start, end)});
 }
 
+TableRange NullOverlay::MapToTableRange(StorageRange s_range, OverlayOp) const {
+  return TableRange{Range(non_null_->IndexOfNthSet(s_range.range.start),
+                          non_null_->IndexOfNthSet(s_range.range.end - 1) + 1)};
+}
+
 TableBitVector NullOverlay::MapToTableBitVector(StorageBitVector s_bv,
                                                 OverlayOp op) const {
   BitVector res = non_null_->Copy();

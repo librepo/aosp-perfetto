@@ -40,6 +40,26 @@ TEST(SelectorOverlay, MapToStorageRangeSecond) {
   ASSERT_EQ(r.range.end, 7u);
 }
 
+TEST(SelectorOverlay, MapToTableRangeFirst) {
+  BitVector selector{0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1};
+  SelectorOverlay overlay(&selector);
+  TableRange r =
+      overlay.MapToTableRange({RowMap::Range(2, 5)}, OverlayOp::kOther);
+
+  ASSERT_EQ(r.range.start, 1u);
+  ASSERT_EQ(r.range.end, 3u);
+}
+
+TEST(SelectorOverlay, MapToTableRangeSecond) {
+  BitVector selector{0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0};
+  SelectorOverlay overlay(&selector);
+  TableRange r =
+      overlay.MapToTableRange({RowMap::Range(0, 10)}, OverlayOp::kOther);
+
+  ASSERT_EQ(r.range.start, 0u);
+  ASSERT_EQ(r.range.end, 6u);
+}
+
 TEST(SelectorOverlay, MapToTableBitVector) {
   BitVector selector{0, 1, 1, 0, 0, 1, 1, 0};
   SelectorOverlay overlay(&selector);

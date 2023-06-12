@@ -30,6 +30,14 @@ StorageRange SelectorOverlay::MapToStorageRange(TableRange t_range) const {
             selected_->IndexOfNthSet(t_range.range.end - 1) + 1)};
 }
 
+TableRange SelectorOverlay::MapToTableRange(StorageRange s_range,
+                                            OverlayOp) const {
+  uint32_t start = selected_->CountSetBits(s_range.range.start);
+  uint32_t end = selected_->CountSetBits(s_range.range.end);
+
+  return TableRange({Range(start, end)});
+}
+
 TableBitVector SelectorOverlay::MapToTableBitVector(StorageBitVector s_bv,
                                                     OverlayOp) const {
   PERFETTO_DCHECK(selected_->size() >= s_bv.bv.size());

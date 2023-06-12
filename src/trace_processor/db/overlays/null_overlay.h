@@ -31,6 +31,8 @@ class NullOverlay : public StorageOverlay {
 
   StorageRange MapToStorageRange(TableRange) const override;
 
+  TableRange MapToTableRange(StorageRange, OverlayOp) const override;
+
   TableBitVector MapToTableBitVector(StorageBitVector,
                                      OverlayOp) const override;
 
