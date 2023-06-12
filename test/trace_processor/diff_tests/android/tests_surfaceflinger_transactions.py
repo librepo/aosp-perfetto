@@ -79,3 +79,48 @@ class SurfaceFlingerTransactions(TestSuite):
         "transactions[0].vsync_id","24769"
         "vsync_id","24776"
         """))
+
+  def test_transaction_view(self):
+    return DiffTestBlueprint(
+        trace=Path('surfaceflinger_transactions.textproto'),
+        query="""
+        SELECT IMPORT('android.winscope');
+        SELECT
+          *
+        FROM sf_transaction
+        WHERE trace_entry_id = 1
+        ORDER BY key;
+        """,
+        out=Csv("""
+        "ts","trace_entry_id","key","value","value_type"
+        2749555538126,1,"displays_changed","false","bool"
+        2749555538126,1,"elapsed_realtime_nanos","2749555538126","int"
+        2749555538126,1,"transactions[0].input_event_id","0","int"
+        2749555538126,1,"transactions[0].layer_changes[0].auto_refresh","false","bool"
+        2749555538126,1,"transactions[0].layer_changes[0].buffer_crop.bottom","0","int"
+        2749555538126,1,"transactions[0].layer_changes[0].buffer_crop.left","0","int"
+        2749555538126,1,"transactions[0].layer_changes[0].buffer_crop.right","0","int"
+        2749555538126,1,"transactions[0].layer_changes[0].buffer_crop.top","0","int"
+        2749555538126,1,"transactions[0].layer_changes[0].buffer_data.buffer_id","10518374907908","uint"
+        2749555538126,1,"transactions[0].layer_changes[0].buffer_data.cached_buffer_id","10518374907908","uint"
+        2749555538126,1,"transactions[0].layer_changes[0].buffer_data.flags","7","uint"
+        2749555538126,1,"transactions[0].layer_changes[0].buffer_data.frame_number","294","uint"
+        2749555538126,1,"transactions[0].layer_changes[0].buffer_data.height","2400","uint"
+        2749555538126,1,"transactions[0].layer_changes[0].buffer_data.pixel_format","PIXEL_FORMAT_RGBA_8888","string"
+        2749555538126,1,"transactions[0].layer_changes[0].buffer_data.usage","2816","uint"
+        2749555538126,1,"transactions[0].layer_changes[0].buffer_data.width","1080","uint"
+        2749555538126,1,"transactions[0].layer_changes[0].destination_frame.bottom","2400","int"
+        2749555538126,1,"transactions[0].layer_changes[0].destination_frame.left","0","int"
+        2749555538126,1,"transactions[0].layer_changes[0].destination_frame.right","1080","int"
+        2749555538126,1,"transactions[0].layer_changes[0].destination_frame.top","0","int"
+        2749555538126,1,"transactions[0].layer_changes[0].layer_id","100","uint"
+        2749555538126,1,"transactions[0].layer_changes[0].transform","0","uint"
+        2749555538126,1,"transactions[0].layer_changes[0].transform_to_display_inverse","false","bool"
+        2749555538126,1,"transactions[0].layer_changes[0].what","17631439233024","uint"
+        2749555538126,1,"transactions[0].pid","0","int"
+        2749555538126,1,"transactions[0].post_time","2749535528319","int"
+        2749555538126,1,"transactions[0].transaction_id","10518374908658","uint"
+        2749555538126,1,"transactions[0].uid","10238","int"
+        2749555538126,1,"transactions[0].vsync_id","24784","int"
+        2749555538126,1,"vsync_id","24805","int"
+        """))
