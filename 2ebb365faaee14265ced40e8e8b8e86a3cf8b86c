@@ -64,6 +64,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f48d70d_21f6b397",
+        "filename": "ui/src/base/bigint_math.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-12T08:18:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88a45d3b_4f52f879",
+      "range": {
+        "startLine": 108,
+        "startChar": 19,
+        "endLine": 108,
+        "endChar": 29
+      },
+      "revId": "2ebb365faaee14265ced40e8e8b8e86a3cf8b86c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bd1590e_15eca95f",
+        "filename": "ui/src/base/bigint_math.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-12T08:18:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "938f610f_109efbc2",
+      "range": {
+        "startLine": 108,
+        "startChar": 15,
+        "endLine": 108,
+        "endChar": 16
+      },
+      "revId": "2ebb365faaee14265ced40e8e8b8e86a3cf8b86c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41481e98_ef6f49f2",
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bedcc838_a877db85",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-12T08:18:58Z",
+      "side": 1,
+      "message": "This is only really used by canvas printing functions where you can\u0027t copy-paste anyway.\n\nWhile it\u0027s possible to print each block of digits with separate `fillText()` calls, managing the spacing manually using offsets, it\u0027s messier and involves more cavas calls.\n\nIt\u0027s probably in the wrong place though. This information doesn\u0027t belong in time.ts as it\u0027s rather canvas specific, so I moved it out into the caller and used a normal space as the default `spaceChar`.",
+      "parentUuid": "41481e98_ef6f49f2",
+      "range": {
+        "startLine": 42,
+        "startChar": 23,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "2ebb365faaee14265ced40e8e8b8e86a3cf8b86c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08011907_d7af43b0",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-06-09T17:00:22Z",
       "side": 1,
       "message": "not sure how how expensive are modulo operations in bigint if the bigint is big (and escapes the fastpaths). Maybe safer (And also less code overall if you make all these readonly props) if you compute all these in the constructor by doing divisions and subtractions ?\n\n```\nthis.days \u003d time / 86_400_000_000_000n;\ntime -\u003d this.days * 86_400_000_000_000n \n\nthis.hours \u003d time / 3_600_000_000_000n\ntime -\u003d this.hours * 3_600_000_000_000n; \n\nand so on\n```",
+      "range": {
+        "startLine": 58,
+        "startChar": 51,
+        "endLine": 58,
+        "endChar": 56
+      },
+      "revId": "2ebb365faaee14265ced40e8e8b8e86a3cf8b86c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e64c04f_2f40f587",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-12T08:18:58Z",
+      "side": 1,
+      "message": "It seems modulo is pretty efficient actually https://jsbench.me/37lisisz2q/1. Agreed this should go in the constructor as the Timecode object is immutable after creation.",
+      "parentUuid": "08011907_d7af43b0",
       "range": {
         "startLine": 58,
         "startChar": 51,
