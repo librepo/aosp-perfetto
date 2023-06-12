@@ -68,6 +68,24 @@
       "parentUuid": "bc72847c_16931d03",
       "revId": "2ebec5c8218455707bb3e2304f025be1bd402e63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb47dcbf_29a94668",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-12T15:23:26Z",
+      "side": 1,
+      "message": "Yeah, I tested it as well and it doesn\u0027t appear to make a huge difference. Thanks for the suggestion though!",
+      "parentUuid": "6bb2125a_1736e271",
+      "revId": "2ebec5c8218455707bb3e2304f025be1bd402e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
