@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d81dc9e_c0e8f25e",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-06-12T03:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "078d45d3_d32ee6bf",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "070b7d4a56dcf948b4663aba5c120d7755801907",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f916ffe_10915232",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-09T15:11:39Z",
       "side": 1,
       "message": "nit: 2023",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "070b7d4a56dcf948b4663aba5c120d7755801907",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "521c268e_6f5e4695",
+        "filename": "src/base/vm_sockets.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-06-12T03:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f916ffe_10915232",
       "range": {
         "startLine": 2,
         "startChar": 17,
