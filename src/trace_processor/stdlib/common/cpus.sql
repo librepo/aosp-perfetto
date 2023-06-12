@@ -58,3 +58,60 @@ SELECT CREATE_FUNCTION(
   WHERE cpu = $cpu_index;
   '
 );
+
+-- TODO(altimin): this should be a view, but currently LIMIT 1 is too slow
+-- for Perfetto tables.
+
+-- A view of the of the CPU frequency counter tracks.
+-- @column id INT           Alias of `counter.id`.
+-- @column type STRING      Alias of `counter.type`.
+-- @column ts LONG          Alias of `counter.ts`.
+-- @column dur LONG         Duration for this counter.
+-- @column freq DOUBLE      CPU frequency, alias of `counter.value`.
+-- @column cpu INT          Alias of `cpu_counter_track.cpu`.
+CREATE TABLE cpu_frequency AS
+SELECT
+  counter.id,
+  counter.type,
+  counter.ts,
+  (LEAD(ts) OVER (PARTITION BY cpu ORDER BY ts) -  ts) as dur,
+  counter.value as freq,
+  track.cpu
+FROM cpu_counter_track track
+JOIN counter ON track.id = counter.track_id
+WHERE track.name = "cpufreq";
+
+CREATE INDEX cpu_frequency_idx ON cpu_frequency(cpu, ts);
+
+-- Compute the average CPU frequency for a given range for a given CPU.
+-- @arg cpu_index INT   Index of the CPU whose frequency we will compute.
+-- @arg ts LONG         Start of the range.
+-- @arg dur LONG        Duration of the range.
+-- @ret DOUBLE          Average frequency for the range.
+SELECT CREATE_FUNCTION(
+'AVERAGE_CPU_FREQUENCY_FOR_RANGE(cpu_index INT, ts LONG, dur LONG)',
+'DOUBLE',
+'
+-- Select all of the relevant counters: all ones which start in the range,
+-- plus the last one which started before the range.
+WITH
+potentially_affected_counters AS (
+  SELECT * FROM cpu_frequency
+  WHERE cpu = $cpu_index AND ts >= $ts AND ts <= ($ts + $dur)
+  UNION ALL
+  SELECT * FROM cpu_frequency
+  WHERE cpu = $cpu_index AND ts < $ts
+  ORDER BY ts DESC
+  LIMIT 1
+),
+affected_counters AS (
+  SELECT
+    freq,
+    SPANS_OVERLAPPING_DUR(ts, dur, $ts, $dur) AS dur
+  FROM potentially_affected_counters
+)
+SELECT
+  sum(freq * dur) / sum(dur)
+FROM affected_counters
+');
+

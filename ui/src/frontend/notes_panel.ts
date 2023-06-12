@@ -16,12 +16,13 @@ import m from 'mithril';
 
 import {Actions} from '../common/actions';
 import {randomColor} from '../common/colorizer';
-import {AreaNote, Note} from '../common/state';
+import {AreaNote, Note, TrackState} from '../common/state';
 import {
   tpTimeToString,
 } from '../common/time';
 
 import {
+  addTab,
   BottomTab,
   bottomTabRegistry,
   NewBottomTabArgs,
@@ -37,6 +38,11 @@ import {
 } from './gridline_helper';
 import {Panel, PanelSize} from './panel';
 import {isTraceLoaded} from './sidebar';
+import {SqlTableTab} from './sql_table/tab';
+import {SqlTables} from './sql_table/well_known_tables';
+import {asUtid, Utid} from './sql_types';
+import {Button} from './widgets/button';
+import {Err} from './widgets/error';
 
 const FLAG_WIDTH = 16;
 const AREA_TRIANGLE_WIDTH = 10;
@@ -320,18 +326,14 @@ export class NotesEditorTab extends BottomTab<NotesEditorTabConfig> {
     return 'Current Selection';
   }
 
-  viewTab() {
-    const note = globals.state.notes[this.config.id];
-    if (note === undefined) {
-      return m('.', `No Note with id ${this.config.id}`);
-    }
+  renderHeadingBar(note: AreaNote|Note) {
     const startTime = getStartTimestamp(note) - globals.state.traceTime.start;
     return m(
-        '.notes-editor-panel',
-        m('.notes-editor-panel-heading-bar',
-          m('.notes-editor-panel-heading',
-            `Annotation at ${tpTimeToString(startTime)}`),
-          m('input[type=text]', {
+        '.notes-editor-panel-heading-bar',
+        m('.notes-editor-panel-heading',
+          `Annotation at ${tpTimeToString(startTime)}`),
+        m('input[type=text]',
+          {
             onkeydown: (e: Event) => {
               e.stopImmediatePropagation();
             },
@@ -344,7 +346,8 @@ export class NotesEditorTab extends BottomTab<NotesEditorTabConfig> {
               }));
             },
           }),
-          m('span.color-change', `Change color: `, m('input[type=color]', {
+        m(
+            'span.color-change', `Change color: `, m('input[type=color]', {
               value: note.color,
               onchange: (e: Event) => {
                 const newColor = (e.target as HTMLInputElement).value;
@@ -354,15 +357,78 @@ export class NotesEditorTab extends BottomTab<NotesEditorTabConfig> {
                 }));
               },
             })),
-          m('button',
-            {
-              onclick: () => {
-                globals.dispatch(Actions.removeNote({id: this.config.id}));
-                globals.dispatch(Actions.setCurrentTab({tab: undefined}));
-                globals.rafScheduler.scheduleFullRedraw();
-              },
+        m('button',
+          {
+            onclick: () => {
+              globals.dispatch(Actions.removeNote({id: this.config.id}));
+              globals.dispatch(Actions.setCurrentTab({tab: undefined}));
+              globals.rafScheduler.scheduleFullRedraw();
             },
-            'Remove')),
+          },
+          'Remove'));
+  }
+
+  renderAreaDetails(note: AreaNote): m.Children {
+    const area = globals.state.areas[note.areaId];
+    if (area === undefined) {
+      return m(Err, 'Area not found');
+    }
+    const tracks: TrackState[] = [];
+    for (const trackId of area.tracks) {
+      const track = globals.state.tracks[trackId];
+      if (track !== undefined) tracks.push(track);
+    }
+    const utids: Utid[] = [];
+    for (const track of tracks) {
+      const utid = (track.trackSortKey as {utid?: number})?.utid;
+      if (utid !== undefined) {
+        utids.push(asUtid(utid));
+      }
+    }
+    const utidFilter =
+        utids.length > 0 ? `utid in (${utids.join(', ')})` : undefined;
+    const filters = utidFilter && [
+      utidFilter,
+      `ts + dur >= ${area.start}`,
+      `ts <= ${area.end}`,
+    ];
+    return [
+      utidFilter && m(Button, {
+        label: 'View thread states',
+        onclick: () => {
+          addTab({
+            kind: SqlTableTab.kind,
+            config: {
+              table: SqlTables.thread_state,
+              filters,
+            },
+          });
+        },
+      }),
+      utidFilter && m(Button, {
+        label: 'View slices',
+        onclick: () => {
+          addTab({
+            kind: SqlTableTab.kind,
+            config: {
+              table: SqlTables.slice,
+              filters,
+            },
+          });
+        },
+      }),
+    ]
+  }
+
+  viewTab() {
+    const note = globals.state.notes[this.config.id];
+    if (note === undefined) {
+      return m('.', `No Note with id ${this.config.id}`);
+    }
+    return m(
+        '.notes-editor-panel',
+        this.renderHeadingBar(note),
+        note.noteType === 'AREA' ? this.renderAreaDetails(note) : null,
     );
   }
 }
