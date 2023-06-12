@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef662ca_f92ebaf6",
+        "filename": "src/trace_processor/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 48
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-12T22:19:03Z",
+      "side": 1,
+      "message": "Expanded the documentation up top",
+      "parentUuid": "06fead1c_e70560df",
+      "range": {
+        "startLine": 42,
+        "startChar": 73,
+        "endLine": 42,
+        "endChar": 79
+      },
+      "revId": "89812db5103d275f22798ec716640d8dc9ec30db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18d94210_9552cf81",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-12T21:43:56Z",
       "side": 1,
       "message": "A minor question: running this query (selecting state transitions) \n```\nselect \n  prev.state as prev_state,\n  next.state as next_state,\n  count() as count\nfrom thread_state prev \njoin thread_state next\n  on prev.utid \u003d next.utid\n  and prev.ts + prev.dur \u003d next.ts\nwhere prev_state in (\u0027S\u0027, \u0027D\u0027)\ngroup by 1, 2\norder by 3 desc\n```\n\nproduces the following:\n\n```\nprev_state\tnext_state\tcount\nS\tR\t80947\nD\tR\t4274\nS\tRunning\t118\nD\tRunning\t28\nS\tS\t1\n```\n\nThat means that there a bunch of S \u003d\u003e Running / D \u003d\u003e Running transitions. I wonder if we would eventually need to account for this case as well?",
+      "range": {
+        "startLine": 88,
+        "startChar": 45,
+        "endLine": 88,
+        "endChar": 48
+      },
+      "revId": "89812db5103d275f22798ec716640d8dc9ec30db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f3591e_a83da7fa",
+        "filename": "src/trace_processor/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 48
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-12T22:19:03Z",
+      "side": 1,
+      "message": "That\u0027s interesting. We can\u0027t really do much with S/D-\u003eRunning anyways, since there\u0027s no wakeup info. It would fall within a thread_executing_span. Nevertheless, I\u0027ll look into what\u0027s going on there. TIL.",
+      "parentUuid": "18d94210_9552cf81",
       "range": {
         "startLine": 88,
         "startChar": 45,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ddf409_495112d7",
+        "filename": "src/trace_processor/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 48
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-12T22:19:03Z",
+      "side": 1,
+      "message": "Interesting",
+      "parentUuid": "848fda06_dc96b166",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 90
+      },
+      "revId": "89812db5103d275f22798ec716640d8dc9ec30db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "702652df_85fdd4ae",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-06-12T21:43:56Z",
       "side": 1,
       "message": "nit: formatting?",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 0
+      },
+      "revId": "89812db5103d275f22798ec716640d8dc9ec30db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc22ca5_8690921a",
+        "filename": "src/trace_processor/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 48
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-12T22:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "702652df_85fdd4ae",
       "range": {
         "startLine": 226,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f7e64a_d0088c6f",
+        "filename": "src/trace_processor/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 48
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-12T22:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de102ce0_1af275ad",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 4
+      },
+      "revId": "89812db5103d275f22798ec716640d8dc9ec30db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df676f76_141b44f0",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-06-12T21:43:56Z",
       "side": 1,
       "message": "LEFT JOIN?\n\nI expect that for slices in the beginning of a trace we might not have a waker.",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 4
+      },
+      "revId": "89812db5103d275f22798ec716640d8dc9ec30db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c84bb71_750fffbf",
+        "filename": "src/trace_processor/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 48
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-12T22:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df676f76_141b44f0",
       "range": {
         "startLine": 282,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0764d653_1cde7fbf",
+        "filename": "src/trace_processor/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 48
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-12T22:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b06a723_5992cc43",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 4
+      },
+      "revId": "89812db5103d275f22798ec716640d8dc9ec30db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13225f05_c4d5fecb",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-06-12T21:43:56Z",
       "side": 1,
       "message": "nit: format",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 0
+      },
+      "revId": "89812db5103d275f22798ec716640d8dc9ec30db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc536571_c7eb9127",
+        "filename": "src/trace_processor/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 48
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-12T22:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13225f05_c4d5fecb",
       "range": {
         "startLine": 469,
         "startChar": 0,
