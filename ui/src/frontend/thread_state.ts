@@ -33,7 +33,7 @@ import {
   Utid,
 } from './sql_types';
 import {
-  constraintsToQueryFragment,
+  constraintsToQuerySuffix,
   fromNumNull,
   SQLConstraints,
 } from './sql_utils';
@@ -84,7 +84,7 @@ export async function getThreadStateFromConstraints(
       thread_state.utid as utid,
       waker_utid as wakerUtid
     FROM thread_state
-    ${constraintsToQueryFragment(constraints)}`);
+    ${constraintsToQuerySuffix(constraints)}`);
   const it = query.iter({
     threadStateSqlId: NUM,
     schedSqlId: NUM_NULL,
@@ -158,6 +158,11 @@ interface ThreadStateRefAttrs {
   utid: Utid;
   // If not present, a placeholder name will be used.
   name?: string;
+
+  // Whether clicking on the reference should change the current tab
+  // to "current selection" tab in addition to updating the selection
+  // and changing the viewport. True by default.
+  readonly switchToCurrentSelectionTab?: boolean;
 }
 
 export class ThreadStateRef implements m.ClassComponent<ThreadStateRefAttrs> {
@@ -176,10 +181,16 @@ export class ThreadStateRef implements m.ClassComponent<ThreadStateRefAttrs> {
             }
 
             if (trackId) {
-              globals.makeSelection(Actions.selectThreadState({
-                id: vnode.attrs.id,
-                trackId: trackId.toString(),
-              }));
+              const tabToOpen =
+                  (vnode.attrs.switchToCurrentSelectionTab ?? true) ?
+                  'current_selection' :
+                  null;
+              globals.makeSelection(
+                  Actions.selectThreadState({
+                    id: vnode.attrs.id,
+                    trackId: trackId.toString(),
+                  }),
+                  tabToOpen);
 
               scrollToTrackAndTs(trackId, vnode.attrs.ts, true);
             }
