@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398c52c8_282cc0b6",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-12T21:16:39Z",
+      "side": 1,
+      "message": "This is unrelated with your CL, which looks good, but I just noticed some odd thing here \nhow come the translated field for `events/mdss/tracing_mark_write` at the proto level becomes just \n```\nMdpSsppChangeFtraceEvent mdp_sspp_change \u003d 79;\nTracingMarkWriteFtraceEvent tracing_mark_write \u003d 80;\nMdpCmdPingpongDoneFtraceEvent mdp_cmd_pingpong_done \u003d 81;\n``` \n\nfeels like we are doomed to have collisions on this as this is not the only ftrace event named tracing_mark_write\n\n+hjd / +ddiproietto thoughts?",
+      "range": {
+        "startLine": 1033,
+        "startChar": 24,
+        "endLine": 1033,
+        "endChar": 52
+      },
+      "revId": "e1569cf1e4d8af9e80bcd361dd84349a257fd408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
