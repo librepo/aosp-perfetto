@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5faad27_76a6e717",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-12T10:58:57Z",
+      "side": 1,
+      "message": "Slow to load, may be beneficial to put this data into a table.",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "0f3e5560fcad999ffbc424cf11889b2e690e02f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
