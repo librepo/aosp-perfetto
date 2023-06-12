@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0524a963_35ee6a9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-12T09:00:42Z",
+      "side": 1,
+      "message": "PTAL? 😊\n\nIt does what it says on the tin, I promise!",
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
