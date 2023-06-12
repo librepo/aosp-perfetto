@@ -248,8 +248,7 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     const Column& col = table->columns()[c.col_idx];
     bool use_legacy = rm.size() == 1;
     use_legacy = use_legacy || col.col_type() == ColumnType::kString ||
-                 col.col_type() == ColumnType::kDummy ||
-                 col.col_type() == ColumnType::kId;
+                 col.col_type() == ColumnType::kDummy;
     use_legacy = use_legacy || (overlays::FilterOpToOverlayOp(c.op) ==
                                     overlays::OverlayOp::kOther &&
                                 col.type() != c.value.type);
