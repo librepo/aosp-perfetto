@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06fead1c_e70560df",
+        "filename": "src/trace_processor/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 48
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-12T21:43:56Z",
+      "side": 1,
+      "message": "Might be worth briefly mentioning why we need this.",
+      "range": {
+        "startLine": 42,
+        "startChar": 73,
+        "endLine": 42,
+        "endChar": 79
+      },
+      "revId": "89812db5103d275f22798ec716640d8dc9ec30db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d94210_9552cf81",
+        "filename": "src/trace_processor/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 48
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-12T21:43:56Z",
+      "side": 1,
+      "message": "A minor question: running this query (selecting state transitions) \n```\nselect \n  prev.state as prev_state,\n  next.state as next_state,\n  count() as count\nfrom thread_state prev \njoin thread_state next\n  on prev.utid \u003d next.utid\n  and prev.ts + prev.dur \u003d next.ts\nwhere prev_state in (\u0027S\u0027, \u0027D\u0027)\ngroup by 1, 2\norder by 3 desc\n```\n\nproduces the following:\n\n```\nprev_state\tnext_state\tcount\nS\tR\t80947\nD\tR\t4274\nS\tRunning\t118\nD\tRunning\t28\nS\tS\t1\n```\n\nThat means that there a bunch of S \u003d\u003e Running / D \u003d\u003e Running transitions. I wonder if we would eventually need to account for this case as well?",
+      "range": {
+        "startLine": 88,
+        "startChar": 45,
+        "endLine": 88,
+        "endChar": 48
+      },
+      "revId": "89812db5103d275f22798ec716640d8dc9ec30db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848fda06_dc96b166",
+        "filename": "src/trace_processor/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 48
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-12T21:43:56Z",
+      "side": 1,
+      "message": "A horrible truth: it is possible to do this if you export thread_state into sqlite: (`create table thread_state_copy as select * from thread_state`).\n\nThen you can do things like \n\n```\nselect \n  *\nfrom thread_state\nwhere ts \u003c $ts and utid \u003d $utid \norder by ts desc\nlimit 1\n```\n\nwhich are fast.\n\nUnfortunately, it\u0027s not possible in Perfetto due to b/285752025).",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 90
+      },
+      "revId": "89812db5103d275f22798ec716640d8dc9ec30db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "702652df_85fdd4ae",
+        "filename": "src/trace_processor/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 48
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-12T21:43:56Z",
+      "side": 1,
+      "message": "nit: formatting?",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 0
+      },
+      "revId": "89812db5103d275f22798ec716640d8dc9ec30db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de102ce0_1af275ad",
+        "filename": "src/trace_processor/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 48
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-12T21:43:56Z",
+      "side": 1,
+      "message": "LEFT JOIN (there are some threads which don\u0027t have processes, apparently)",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 4
+      },
+      "revId": "89812db5103d275f22798ec716640d8dc9ec30db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df676f76_141b44f0",
+        "filename": "src/trace_processor/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 48
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-12T21:43:56Z",
+      "side": 1,
+      "message": "LEFT JOIN?\n\nI expect that for slices in the beginning of a trace we might not have a waker.",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 4
+      },
+      "revId": "89812db5103d275f22798ec716640d8dc9ec30db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b06a723_5992cc43",
+        "filename": "src/trace_processor/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 48
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-12T21:43:56Z",
+      "side": 1,
+      "message": "nit: LEFT JOIN here as well.",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 4
+      },
+      "revId": "89812db5103d275f22798ec716640d8dc9ec30db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13225f05_c4d5fecb",
+        "filename": "src/trace_processor/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 48
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-12T21:43:56Z",
+      "side": 1,
+      "message": "nit: format",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 0
+      },
+      "revId": "89812db5103d275f22798ec716640d8dc9ec30db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d19ce61_37124214",
+        "filename": "src/trace_processor/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 48
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-12T21:43:56Z",
+      "side": 1,
+      "message": "How fast does this query run? E.g. what would be the performance if I call it for every EXPERIMENTAL_THREAD_EXECUTING_SPAN_ID_FROM_THREAD_STATE_ID?\n\nI suspect that it\u0027s slow and I would recommend doing the trick that I mentioned above: find the last one which starts before $ts and then check whether it matches or not.",
+      "range": {
+        "startLine": 480,
+        "startChar": 0,
+        "endLine": 492,
+        "endChar": 0
+      },
+      "revId": "89812db5103d275f22798ec716640d8dc9ec30db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
