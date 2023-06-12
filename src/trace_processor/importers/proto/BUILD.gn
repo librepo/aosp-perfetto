@@ -141,11 +141,18 @@ source_set("full") {
     "translation_table_module.h",
     "vulkan_memory_tracker.cc",
     "vulkan_memory_tracker.h",
+    "winscope/surfaceflinger_layers_parser.cc",
+    "winscope/surfaceflinger_layers_parser.h",
+    "winscope/winscope_args_parser.h",
+    "winscope/winscope_args_parser.cc",
+    "winscope/winscope_module.cc",
+    "winscope/winscope_module.h",
   ]
   deps = [
     ":gen_cc_config_descriptor",
     ":gen_cc_statsd_atoms_descriptor",
     ":gen_cc_trace_descriptor",
+    ":gen_cc_winscope_descriptor",
     ":minimal",
     "../../../../gn:default_deps",
     "../../../../include/perfetto/ext/traced:sys_stats_counters",
@@ -228,6 +235,11 @@ perfetto_cc_proto_descriptor("gen_cc_chrome_track_event_descriptor") {
 perfetto_cc_proto_descriptor("gen_cc_config_descriptor") {
   descriptor_name = "config.descriptor"
   descriptor_target = "../../../../protos/perfetto/config:descriptor"
+}
+
+perfetto_cc_proto_descriptor("gen_cc_winscope_descriptor") {
+  descriptor_name = "winscope.descriptor"
+  descriptor_target = "../../../../protos/perfetto/trace/android:winscope_descriptor"
 }
 
 source_set("unittests") {
