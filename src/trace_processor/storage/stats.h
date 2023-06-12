@@ -248,7 +248,8 @@ namespace stats {
       "missing some arguments. You may need a newer version of trace "         \
       "processor to parse them."),                                             \
   F(network_trace_intern_errors,          kSingle,  kInfo,     kAnalysis, ""), \
-  F(network_trace_parse_errors,           kSingle,  kInfo,     kAnalysis, "")
+  F(network_trace_parse_errors,           kSingle,  kInfo,     kAnalysis, ""), \
+  F(winscope_sf_layers_parse_errors,      kSingle,  kInfo,     kAnalysis, "")
 // clang-format on
 
 enum Type {

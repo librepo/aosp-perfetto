@@ -21,7 +21,8 @@ package perfetto.protos;
 // Custom configuration for the "android.surfaceflinger.layers" data source.
 message SurfaceFlingerLayersConfig {
   enum Mode {
-    // Trace layers snapshots. A snapshot is taken every time a layers change occurs.
+    // Trace layers snapshots. A snapshot is taken every time a layers change
+    // occurs.
     ACTIVE = 0;
 
     // Generate layers snapshots from the transactions kept in the
