@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10c1d661_9d69e439",
+        "filename": "protos/perfetto/metrics/android/codec_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-12T08:28:17Z",
+      "side": 1,
+      "message": "Please, can you stick to the `//` comment type? It\u0027s the style we use in this folder.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 4
+      },
+      "revId": "90925074bc9c2acfa3919b80356fc876ad3f697f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab00cf4_98e467ca",
+        "filename": "protos/perfetto/metrics/android/codec_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-12T08:28:17Z",
+      "side": 1,
+      "message": "trace_string?",
+      "range": {
+        "startLine": 34,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "90925074bc9c2acfa3919b80356fc876ad3f697f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78751e8d_6b7631c0",
+        "filename": "protos/perfetto/metrics/android/codec_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-12T08:28:17Z",
+      "side": 1,
+      "message": "Why not `buffer_time`?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "90925074bc9c2acfa3919b80356fc876ad3f697f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85386e64_7efc2993",
+        "filename": "protos/perfetto/metrics/android/codec_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-12T08:28:17Z",
+      "side": 1,
+      "message": "So why not `delay`?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "90925074bc9c2acfa3919b80356fc876ad3f697f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b3f8ef7_84421123",
+        "filename": "protos/perfetto/metrics/android/codec_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-12T08:28:17Z",
+      "side": 1,
+      "message": "\"where process use the codec framework\"?",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 48,
+        "endChar": 34
+      },
+      "revId": "90925074bc9c2acfa3919b80356fc876ad3f697f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ae9ea4_8dcb4f84",
+        "filename": "protos/perfetto/metrics/android/codec_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-12T08:28:17Z",
+      "side": 1,
+      "message": "Something is off with the comment alignment",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 41
+      },
+      "revId": "90925074bc9c2acfa3919b80356fc876ad3f697f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b914a650_30b9cac5",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metric.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-12T08:28:17Z",
+      "side": 1,
+      "message": "This doesn\u0027t add readability and should be inlined, at list as long as there is not a very big list of those.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 48
+      },
+      "revId": "90925074bc9c2acfa3919b80356fc876ad3f697f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
