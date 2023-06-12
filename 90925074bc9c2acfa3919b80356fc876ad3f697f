@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62c6432f_9c3ebb25",
+        "filename": "protos/perfetto/metrics/android/codec_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-12T11:24:21Z",
+      "side": 1,
+      "message": "Can you rephrase this sentence? I have difficulties understanding what you mean",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "90925074bc9c2acfa3919b80356fc876ad3f697f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10c1d661_9d69e439",
         "filename": "protos/perfetto/metrics/android/codec_metric.proto",
         "patchSetId": 3
