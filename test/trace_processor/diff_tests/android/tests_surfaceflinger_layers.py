@@ -81,3 +81,38 @@ class SurfaceFlingerLayers(TestSuite):
         3,1,"surfaceflinger_layer"
         """))
 
+  def test_layer_view(self):
+    return DiffTestBlueprint(
+        trace=Path('surfaceflinger_layers.textproto'),
+        query="""
+        SELECT IMPORT('android.winscope');
+        SELECT
+          *
+        FROM sf_layer
+        WHERE snapshot_id = 0 AND layer_id = 4
+        ORDER BY layer_id, key
+        LIMIT 20;
+        """,
+        out=Csv("""
+        "ts","snapshot_id","layer_id","layer_name","key","value","value_type"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","background_blur_radius","0","int"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","bounds.bottom","24000.0","real"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","bounds.left","-10800.0","real"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","bounds.right","10800.0","real"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","bounds.top","-24000.0","real"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","children[0]","5","int"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","children[1]","13","int"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","children[2]","16","int"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","children[3]","20","int"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","children[4]","23","int"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","children[5]","27","int"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","children[6]","28","int"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","color.a","1.0","real"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","color.b","-1.0","real"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","color.g","-1.0","real"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","color.r","-1.0","real"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","corner_radius","0.0","real"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","curr_frame","0","uint"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","dataspace","BT709 sRGB Full range","string"
+        2748300281655,0,4,"WindowedMagnification:0:31#4","destination_frame.bottom","-1","int"
+        """))
