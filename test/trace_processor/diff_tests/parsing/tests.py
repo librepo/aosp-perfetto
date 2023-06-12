@@ -1172,3 +1172,42 @@ class Parsing(TestSuite):
         "waker_utid"
         1
         """))
+
+  # Parsing of mdss/tracing_mark_write events
+  def test_slice_mdss_tracing_mark_write(self):
+    return DiffTestBlueprint(
+        trace=TextProto(r"""
+        packet {
+          ftrace_events {
+            cpu: 0
+            event {
+              timestamp: 100
+              pid: 584
+              tracing_mark_write {
+                pid: 584
+                trace_name: "test_event"
+                trace_begin: 1
+              }
+            }
+            event {
+              timestamp: 200
+              pid: 584
+              tracing_mark_write {
+                pid: 584
+                trace_name: "test_event"
+                trace_begin: 0
+              }
+            }
+          }
+        }
+        """),
+        query="""
+        SELECT s.name, dur, tid
+        FROM slice s
+        JOIN thread_track t ON s.track_id = t.id
+        JOIN thread USING(utid)
+        """,
+        out=Csv("""
+        "name","dur","tid"
+        "test_event",100,584
+        """))
