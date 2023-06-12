@@ -106,7 +106,6 @@ on property:persist.mm_events.enabled=false
 # into a trigger, and then check whether we should start tracing when the
 # trigger fires.
 on perfetto_maybe_trace_on_boot && property:persist.debug.perfetto.boottrace=1 && property:persist.traced.enable=1
-    setprop persist.debug.perfetto.boottrace ""
     rm /data/misc/perfetto-traces/boottrace.perfetto-trace
     # Set by traced after listen()ing on the consumer socket. Without this,
     # perfetto could try to connect to traced before traced is ready to listen.
@@ -128,4 +127,8 @@ service perfetto_trace_on_boot /system/bin/perfetto -c /data/misc/perfetto-confi
 # Then create a new config which contains `activate_triggers: <trigger name>` where <trigger name> is
 # the name specified in configuration used in perfetto_trace_on_boot.
 on property:sys.boot_completed=1
+    # To not wait for post boot tracing, create an empty file
+    # /data/misc/perfetto-configs/dont_wait_for_post_boot_tracing
+    wait /data/misc/perfetto-configs/dont_wait_for_post_boot_tracing 15
+    setprop persist.debug.perfetto.boottrace ""
     exec -- /system/bin/perfetto -c /data/misc/perfetto-configs/stopboottracetrigger.pbtxt --txt
