@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6161dd54_91511486",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-12T11:56:04Z",
+      "side": 1,
+      "message": "If they are presented they are not coalesced (so I think this current patch is good)\n\nThis is much more visible: https://screenshot.googleplex.com/P6WHBcmn4pKpnXu\n\nThough once we have control of the colour would be nice to make the janky EventLatency red or something rather than Green.",
+      "parentUuid": "2428f84b_639d3f44",
+      "range": {
+        "startLine": 117,
+        "startChar": 21,
+        "endLine": 117,
+        "endChar": 55
+      },
+      "revId": "f022237dd2e8364cd689f7cfef32495f3805a95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54bf5a2b_94468fd7",
