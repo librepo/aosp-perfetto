@@ -34,6 +34,24 @@
       "parentUuid": "00b784f5_92904113",
       "revId": "e42cab099516b4aa9657b0f96537c69ae9db6eef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16072974_27e6296e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2012235
+      },
+      "writtenOn": "2023-06-12T14:32:20Z",
+      "side": 1,
+      "message": "I\u0027m marking this as resolved, for this to land.",
+      "parentUuid": "232a993f_5cdefe4f",
+      "revId": "e42cab099516b4aa9657b0f96537c69ae9db6eef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
