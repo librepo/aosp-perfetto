@@ -379,7 +379,7 @@ export interface LogSelection {
 }
 
 export interface BasicSqlObjectSelection {
-  kind: 'BASIC_SQL_OBJECT';
+  kind: 'GENERIC_SLICE';
   id: number;
   sqlTableName: string;
   start: TPTime;

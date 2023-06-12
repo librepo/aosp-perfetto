@@ -12,18 +12,19 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {NamedSliceTrack, NamedSliceTrackTypes} from '../../frontend/named_slice_track';
-import {NewTrackArgs, Track} from '../../frontend/track';
-import {PrimaryTrackSortKey, SCROLLING_TRACK_GROUP, Selection} from '../../common/state';
-import {OnSliceClickArgs} from '../../frontend/base_slice_track';
-import {globals} from '../../frontend/globals';
-import {Actions} from '../../common/actions';
-import {Engine} from '../../common/engine';
-import {DecideTracksResult} from '../chrome_scroll_jank';
 import {v4 as uuidv4} from 'uuid';
-import {GenericSliceDetailsTab, Columns} from '../../frontend/generic_slice_details_tab';
 
-export class TopLevelJankTrack extends NamedSliceTrack {
+import {Engine} from '../../common/engine';
+import {PrimaryTrackSortKey, SCROLLING_TRACK_GROUP} from '../../common/state';
+import {CustomSqlTrack} from '../custom_sql';
+import {
+  Columns,
+  GenericSliceDetailsTab,
+} from '../../frontend/generic_slice_details_tab';
+import {NewTrackArgs, Track} from '../../frontend/track';
+import {DecideTracksResult} from '../chrome_scroll_jank';
+
+export class TopLevelJankTrack extends CustomSqlTrack {
   static readonly kind = 'org.chromium.ScrollJank.top_level_jank';
 
   static create(args: NewTrackArgs): Track {
@@ -35,8 +36,28 @@ export class TopLevelJankTrack extends NamedSliceTrack {
   }
 
   async initSqlTable(tableName: string) {
-    const sql = `CREATE VIEW ${tableName} AS
-    WITH unioned_data AS (
+    await super.initSqlTable(tableName);
+  }
+}
+
+export async function addTopLevelJankTrack(engine: Engine):
+    Promise<DecideTracksResult> {
+  const result: DecideTracksResult = {
+    tracksToAdd: [],
+  };
+
+  const columns: Columns = {};
+  columns['name'] = {};
+  columns['id'] = {displayName: 'Interval ID'};
+  columns['ts'] = {displayName: 'Start time'};
+  columns['dur'] = {displayName: 'Duration'};
+
+  const title = 'Scroll Jank Summary';
+
+  const viewName = `view_${uuidv4().split('-').join('_')}_top_level_scrolls_jank_summary`;
+  const viewDefSql =
+      `CREATE VIEW ${viewName} AS 
+      WITH unioned_data AS (
       SELECT
         "Scrolling" AS name,
         ts,
@@ -54,53 +75,10 @@ export class TopLevelJankTrack extends NamedSliceTrack {
      SELECT
        ROW_NUMBER() OVER(ORDER BY ts) AS id,
        *
-     FROM unioned_data
-    `;
-    await this.engine.query(sql);
-  }
+     FROM unioned_data;`;
 
-  isSelectionHandled(selection: Selection) {
-    if (selection.kind !== 'BASIC_SQL_OBJECT') {
-      return false;
-    }
-    return selection.trackId === this.trackId;
-  }
-
-  onSliceClick(args: OnSliceClickArgs<NamedSliceTrackTypes['slice']>) {
-    const columns : Columns = {};
-    columns['name'] = {};
-    columns['id'] = {displayName: 'Interval ID'};
-    columns['ts'] = {displayName: 'Start time'};
-    columns['dur'] = {displayName: 'Duration'};
-
-    const title = 'Scroll Jank Summary';
-
-    globals.dispatch(Actions.selectBasicSqlSlice({
-      id: args.slice.id,
-      sqlTableName: this.tableName,
-      start: args.slice.start,
-      duration: args.slice.duration,
-      trackId: this.trackId,
-      detailsPanelConfig: {
-        kind: GenericSliceDetailsTab.kind,
-        config: {
-          id: args.slice.id,
-          sqlTableName: this.tableName,
-          title: title,
-          columns: columns,
-        },
-      },
-    }));
-  }
-}
-
-export async function addTopLevelJankTrack(engine: Engine):
-    Promise<DecideTracksResult> {
-  const result: DecideTracksResult = {
-    tracksToAdd: [],
-  };
-
-  await engine.query(`SELECT IMPORT('chrome.chrome_scroll_janks');`);
+  await engine.query(`SELECT IMPORT('chrome.chrome_scroll_janks')`);
+  await engine.query(viewDefSql);
 
   result.tracksToAdd.push({
     id: uuidv4(),
@@ -108,10 +86,22 @@ export async function addTopLevelJankTrack(engine: Engine):
     kind: TopLevelJankTrack.kind,
     trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
     name: 'Scroll Jank Summary',
-    config: {},
+    config: {
+      tableDefConfig: {
+        sqlTableName: viewName,
+      },
+      detailsPanelConfig: {
+        kind: GenericSliceDetailsTab.kind,
+        config: {
+          id: -1,  // arbitrary ID, as we don't know the slice just yet.
+          sqlTableName: '',
+          title: title,
+          columns: columns,
+        },
+      },
+    },
     trackGroup: SCROLLING_TRACK_GROUP,
   });
 
   return result;
 }
-
