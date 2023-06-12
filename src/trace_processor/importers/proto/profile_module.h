@@ -17,11 +17,14 @@
 #ifndef SRC_TRACE_PROCESSOR_IMPORTERS_PROTO_PROFILE_MODULE_H_
 #define SRC_TRACE_PROCESSOR_IMPORTERS_PROTO_PROFILE_MODULE_H_
 
+#include <cstdint>
+#include <unordered_map>
 #include "perfetto/protozero/field.h"
 #include "src/trace_processor/importers/proto/proto_importer_module.h"
 #include "src/trace_processor/importers/proto/proto_incremental_state.h"
 
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
+#include "src/trace_processor/storage/trace_storage.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -76,6 +79,10 @@ class ProfileModule : public ProtoImporterModule {
   void ParseSmapsPacket(int64_t ts, protozero::ConstBytes);
 
   TraceProcessorContext* context_;
+  std::unordered_map<
+      uint64_t,
+      std::unordered_map<uint32_t, std::unordered_map<uint64_t, TrackId>>>
+      additional_counter_tracks_;
 };
 
 }  // namespace trace_processor

@@ -1,0 +1,305 @@
+/*
+ * Copyright (C) 2023 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package perfetto.tools.perf.protos;
+
+message Section {
+  optional uint64 offset = 1;
+  optional uint64 size = 2;
+}
+
+enum FeatureId {
+  FEATURE_RESERVED = 0;
+  FEATURE_TRACING_DATA = 1;
+  FEATURE_BUILD_ID = 2;
+  FEATURE_HOSTNAME = 3;
+  FEATURE_OS_RELEASE = 4;
+  FEATURE_VERSION = 5;
+  FEATURE_ARCH = 6;
+  FEATURE_NR_CPUS = 7;
+  FEATURE_CPU_DESC = 8;
+  FEATURE_CPU_ID = 9;
+  FEATURE_TOTAL_MEM = 10;
+  FEATURE_CMD_LINE = 11;
+  FEATURE_EVENT_DESC = 12;
+  FEATURE_CPU_TOPOLOGY = 13;
+  FEATURE_NUMA_TOPOLOGY = 14;
+  FEATURE_BRANCH_STACK = 15;
+  FEATURE_PMU_MAPPINGS = 16;
+  FEATURE_GROUP_DESC = 17;
+  FEATURE_AUX_TRACE = 18;
+  FEATURE_STAT = 19;
+  FEATURE_CACHE = 20;
+  FEATURE_SAMPLE_TIME = 21;
+  FEATURE_SAMPLE_TOPOLOGY = 22;
+  FEATURE_CLOCK_ID = 23;
+  FEATURE_DIR_FORMAT = 24;
+  FEATURE_BPF_PROG_INFO = 25;
+  FEATURE_BPF_BTF = 26;
+  FEATURE_COMPRESSED = 27;
+  FEATURE_CPU_PUM_CAPS = 28;
+  FEATURE_CLOCK_DATA = 29;
+  FEATURE_HYBRID_TOPOLOGY = 30;
+  FEATURE_PMU_CAPS = 31;
+  FEATURE_SIMPLEPERF_META_INFO = 129;
+  FEATURE_UNKNOWN = 256;
+}
+
+message FeatureHeader {
+  optional FeatureId id = 1;
+  optional Section section = 2;
+}
+
+message FileHeader {
+  optional string magic = 1;
+  optional uint64 header_size = 2;
+  optional uint64 attr_size = 3;
+  optional Section attrs_section = 4;
+  optional Section data_section = 5;
+  optional Section event_types_section = 6;
+  repeated FeatureHeader feature_header = 7;
+}
+
+enum PerfType {
+  PERF_TYPE_HARDWARE = 0;
+  PERF_TYPE_SOFTWARE = 1;
+  PERF_TYPE_TRACEPOINT = 2;
+  PERF_TYPE_HW_CACHE = 3;
+  PERF_TYPE_RAW = 4;
+  PERF_TYPE_BREAK_POINT = 5;
+  PERF_TYPE_UNKNOWN = 6;
+}
+
+enum PerfEventSampleFormat {
+  PERF_SAMPLE_IP = 0;
+  PERF_SAMPLE_TID = 1;
+  PERF_SAMPLE_TIME = 2;
+  PERF_SAMPLE_ADDR = 3;
+  PERF_SAMPLE_READ = 4;
+  PERF_SAMPLE_CALLCHAIN = 5;
+  PERF_SAMPLE_ID = 6;
+  PERF_SAMPLE_CPU = 7;
+  PERF_SAMPLE_PERIOD = 8;
+  PERF_SAMPLE_STREAM_ID = 9;
+  PERF_SAMPLE_RAW = 10;
+  PERF_SAMPLE_BRANCH_STACK = 11;
+  PERF_SAMPLE_REGS_USER = 12;
+  PERF_SAMPLE_STACK_USER = 13;
+  PERF_SAMPLE_WEIGHTS = 14;
+  PERF_SAMPLE_DATA_SRC = 15;
+  PERF_SAMPLE_IDENTIFIER = 16;
+  PERF_SAMPLE_TRANSACTION = 17;
+  PERF_SAMPLE_REGS_INTR = 18;
+  PERF_SAMPLE_PHYS_ADDR = 19;
+  PERF_SAMPLE_AUX = 20;
+  PERF_SAMPLE_CGROUP = 21;
+  PERF_SAMPLE_DATA_PAGE_SIZE = 22;
+  PERF_SAMPLE_CODE_PAGE_SIZE = 23;
+  PERF_SAMPLE_WEIGHT_STRUCT = 24;
+  PERF_SAMPLE_UNKNOWN = 25;
+}
+
+enum PerfEventReadFormat {
+  PERF_FORMAT_TOTAL_TIME_ENABLED = 0;
+  PERF_FORMAT_TOTAL_TIME_RUNNING = 1;
+  PERF_FORMAT_ID = 2;
+  PERF_FORMAT_GROUP = 3;
+  PERF_FORMAT_LOST = 4;
+  PERF_FORMAT_UNKNOWN = 5;
+}
+
+message PerfEventAttr {
+  optional PerfType type = 1;
+  optional uint32 size = 2;
+  optional uint64 config = 3;
+
+  oneof period_or_frequency {
+    uint64 sample_period = 4;
+    uint64 sample_freq = 5;
+  }
+
+  repeated PerfEventSampleFormat sample_type = 6;
+  repeated PerfEventReadFormat read_format = 7;
+
+  // TODO: Create nice enums
+  optional uint64 bits = 8;
+
+  oneof wakeup {
+    uint32 wakeup_events = 9;
+    uint32 wakeup_watermark = 10;
+  }
+
+  optional uint32 bp_type = 11;
+
+  oneof opt_1 {
+    uint64 bp_addr = 12;
+    uint64 kprobe_func = 13;
+    uint64 uprobe_path = 14;
+    uint64 config1 = 15;
+  }
+
+  oneof opt_2 {
+    uint64 bp_len = 16;
+    uint64 kprobe_addr = 17;
+    uint64 probe_offset = 18;
+    uint64 config2 = 19;
+  };
+
+  optional uint64 branch_sample_type = 20;
+  optional uint64 sample_regs_user = 21;
+  optional uint32 sample_stack_user = 22;
+  optional sint32 clockid = 23;
+  optional uint64 sample_regs_intr = 24;
+  optional uint32 aux_watermark = 25;
+  // Actually a uint16 but that does not exist for proto
+  optional uint32 sample_max_stack = 26;
+  optional uint32 aux_sample_size = 27;
+  optional uint64 sig_data = 28;
+}
+
+message PerfEventAttrWithIds {
+  optional PerfEventAttr attr = 1;
+  repeated uint64 id = 2;
+}
+
+message PerfSample {
+  message Read {
+    message ValueAndId {
+      optional uint64 value = 1;
+      optional uint64 id = 2;
+    }
+    message GroupWithIds { repeated ValueAndId value = 1; }
+    message Group { repeated uint64 value = 1; }
+    optional uint64 total_time_enabled = 1;
+    optional uint64 total_time_running = 2;
+    oneof group_or_id {
+      GroupWithIds group_with_ids = 3;
+      Group group = 4;
+      uint64 id = 5;
+    }
+  }
+  message PerfBranchEntry {}
+  message Registers {
+    optional uint64 abi = 1;
+    repeated uint64 regs = 2;
+  }
+  message StackUser {
+    optional bytes data = 1;
+    optional uint64 dyn_size = 2;
+  }
+
+  optional uint64 sample_id = 1;
+  optional uint64 ip = 2;
+  optional uint32 pid = 3;
+  optional uint32 tid = 4;
+  optional uint64 time = 5;
+  optional uint64 addr = 6;
+  optional uint64 id = 7;
+  optional uint64 stream_id = 8;
+  optional uint32 cpu = 9;
+  optional uint64 period = 10;
+  optional Read read = 11;
+  repeated uint64 ips = 12;
+  optional bytes raw = 13;
+  repeated PerfBranchEntry lbr = 14;
+  optional Registers regs_user = 15;
+  optional StackUser stack_user = 16;
+  optional uint64 weight = 17;
+  optional uint64 data_src = 18;
+  optional uint64 transaction = 19;
+  optional Registers regs_intr = 20;
+  optional uint64 phys_addr = 21;
+  optional uint64 cgroup = 22;
+}
+
+message Mmap {
+  optional uint32 pid = 1;
+  optional uint32 tid = 2;
+  optional uint64 addr = 3;
+  optional uint64 len = 4;
+  optional uint64 pgoff = 5;
+  optional string filename = 6;
+};
+
+message Mmap2 {
+  optional uint32 pid = 1;
+  optional uint32 tid = 2;
+  optional uint64 addr = 3;
+  optional uint64 len = 4;
+  optional uint64 pgoff = 5;
+  optional uint32 maj = 6;
+  optional uint32 min = 7;
+  optional uint64 ino = 8;
+  optional uint64 ino_generation = 9;
+  optional uint32 prot = 10;
+  optional uint32 flags = 11;
+  optional string filename = 12;
+}
+
+message DataRecord {
+  oneof record {
+    PerfSample perf_sample = 1;
+    Mmap mmap = 2;
+    Mmap2 mmap2 = 3;
+  }
+}
+
+message HeaderBuildId {
+  message Event {
+    optional int32 pid = 1;
+    optional bytes build_id = 2;
+    optional string filename = 3;
+  }
+  repeated Event event = 1;
+}
+
+message HeaderEventDescriptor {
+  message Event {
+    optional PerfEventAttr attr = 1;
+    optional string event_string = 2;
+    repeated uint64 id = 3;
+  }
+  repeated Event event = 1;
+}
+
+message SimpleperfMetaInfo {
+  message EventTypeInfo {
+    optional uint32 type = 1;
+    optional uint64 config = 2;
+    optional string name = 3;
+  }
+  message Entry {
+    optional string key = 1;
+    optional string value = 2;
+  }
+  repeated EventTypeInfo event_type_info = 1;
+  repeated Entry entry = 2;
+}
+
+message Features {
+  optional HeaderBuildId build_id = 2;
+  optional HeaderEventDescriptor event_descriptor = 12;
+  optional SimpleperfMetaInfo simpleperf_meta_info = 129;
+}
+
+message PerfFile {
+  optional FileHeader file_header = 1;
+  repeated PerfEventAttrWithIds attr = 2;
+  repeated DataRecord data_record = 3;
+  optional Features features = 4;
+}

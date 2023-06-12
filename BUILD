@@ -2249,6 +2249,7 @@ perfetto_filegroup(
     name = "src_trace_processor_stdlib_experimental_experimental",
     srcs = [
         "src/trace_processor/stdlib/experimental/android_broadcast.sql",
+        "src/trace_processor/stdlib/experimental/perf.sql",
         "src/trace_processor/stdlib/experimental/proto_path.sql",
     ],
 )
