@@ -22,6 +22,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/status_or.h"
+#include "src/trace_processor/db/overlays/arrangement_overlay.h"
 #include "src/trace_processor/db/overlays/null_overlay.h"
 #include "src/trace_processor/db/overlays/selector_overlay.h"
 #include "src/trace_processor/db/overlays/storage_overlay.h"
@@ -253,35 +254,49 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     use_legacy = use_legacy || (overlays::FilterOpToOverlayOp(c.op) ==
                                     overlays::OverlayOp::kOther &&
                                 col.type() != c.value.type);
-    use_legacy = use_legacy || col.IsSorted() || col.IsDense() || col.IsSetId();
+    use_legacy = use_legacy || col.IsDense() || col.IsSetId();
+    use_legacy = use_legacy ||
+                 (col.IsSorted() && !col.overlay().row_map().IsIndexVector());
     use_legacy =
         use_legacy || (col.overlay().size() != col.storage_base().size() &&
-                       !col.overlay().row_map().IsBitVector());
+                       col.overlay().row_map().IsRange());
     if (use_legacy) {
       col.FilterInto(c.op, c.value, &rm);
       continue;
     }
 
+    // Build storage
     const void* s_data = col.storage_base().data();
     uint32_t s_size = col.storage_base().non_null_size();
-
     storage::NumericStorage storage(s_data, s_size, col.col_type());
-    overlays::NullOverlay null_overlay(col.storage_base().bv());
 
-    SimpleColumn s_col{OverlaysVec(), &storage};
+    SimpleColumn simple_col{OverlaysVec(), &storage};
+
+    // Add NullOverlay if needed
+    overlays::NullOverlay null_overlay(col.storage_base().bv());
     if (col.IsNullable()) {
-      s_col.overlays.emplace_back(&null_overlay);
+      simple_col.overlays.emplace_back(&null_overlay);
     }
 
+    // Add SelectorOverlay if needed
     BitVector selector_bv;
     overlays::SelectorOverlay selector_overlay(&selector_bv);
-    if (col.overlay().size() != col.storage_base().size()) {
+    if (col.overlay().size() != col.storage_base().size() &&
+        col.overlay().row_map().IsBitVector()) {
       selector_bv = col.overlay().row_map().CopyAsBitVector();
-      s_col.overlays.emplace_back(&selector_overlay);
+      simple_col.overlays.emplace_back(&selector_overlay);
+    }
+
+    // Add ArrangementOverlay if needed
+    std::vector<uint32_t> arrangement;
+    overlays::ArrangementOverlay arrangement_overlay(&arrangement);
+    if (col.overlay().row_map().IsIndexVector()) {
+      arrangement = col.overlay().row_map().CopyAsIndexVector();
+      simple_col.overlays.emplace_back(&arrangement_overlay);
     }
 
     uint32_t pre_count = rm.size();
-    FilterColumn(c, s_col, &rm);
+    FilterColumn(c, simple_col, &rm);
     PERFETTO_DCHECK(rm.size() <= pre_count);
   }
   return rm;

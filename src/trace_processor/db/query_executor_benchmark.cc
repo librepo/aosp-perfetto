@@ -263,6 +263,26 @@ static void BM_QEFilterWithDenseSelector(benchmark::State& state) {
 
 BENCHMARK(BM_QEFilterWithDenseSelector)->ArgsProduct({{DB::V1, DB::V2}});
 
+static void BM_QEFilterWithArrangement(benchmark::State& state) {
+  Table::kUseFilterV2 = state.range(0) == 1;
+
+  SliceTableForBenchmark table(state);
+  Order order{table.table_.dur().index_in_table(), false};
+  Table sorted_slice = table.table_.Sort({order});
+  PERFETTO_ELOG("sorted %u", sorted_slice.GetColumn(order.col_idx).IsSorted());
+
+  Constraint c{order.col_idx, FilterOp::kGt, SqlValue::Long(10)};
+  for (auto _ : state) {
+    benchmark::DoNotOptimize(sorted_slice.FilterToRowMap({c}));
+  }
+  state.counters["s/row"] =
+      benchmark::Counter(static_cast<double>(sorted_slice.row_count()),
+                         benchmark::Counter::kIsIterationInvariantRate |
+                             benchmark::Counter::kInvert);
+}
+
+BENCHMARK(BM_QEFilterWithArrangement)->ArgsProduct({{DB::V1, DB::V2}});
+
 }  // namespace
 }  // namespace trace_processor
 }  // namespace perfetto

@@ -461,6 +461,16 @@ class RowMap {
     PERFETTO_FATAL("RowMap is not a BitVector.");
   }
 
+  // Returns the data in RowMap() as a BitVector. Only works if the RowMap mode
+  // is BitVector.
+  IndexVector CopyAsIndexVector() const {
+    auto* vec = std::get_if<IndexVector>(&data_);
+    if (vec) {
+      return IndexVector(vec->begin(), vec->end());
+    }
+    PERFETTO_FATAL("RowMap is not an IndexVector.");
+  }
+
   // Returns the iterator over the rows in this RowMap.
   Iterator IterateRows() const { return Iterator(this); }
 
