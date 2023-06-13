@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f664d25_d0bfb2d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-13T20:38:29Z",
+      "side": 1,
+      "message": "LGTM. Two questions:\n\na) Could we update the font to match TracksV1 as well?\n\nb) What\u0027s the plan for launching this (and tracks v2 in general) – are we planning to enable all tracks v2 together or should enable thread tracks v2 first?",
+      "revId": "ea56b5d8e8f9fc2264453d7bb8e3e63ad4358c3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ceabd47_4a1a3446",
+        "filename": "ui/src/tracks/thread_state_v2/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-13T20:38:29Z",
+      "side": 1,
+      "message": "Could we add a brief comment here?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "ea56b5d8e8f9fc2264453d7bb8e3e63ad4358c3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
