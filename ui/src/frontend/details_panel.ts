@@ -230,7 +230,7 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
         },
       });
       break;
-    case 'BASIC_SQL_OBJECT':
+    case 'GENERIC_SLICE':
       bottomTabList.addTab({
         kind: newSelection.detailsPanelConfig.kind,
         tag: currentSelectionTag,

@@ -60,7 +60,6 @@ export async function addLatencyTracks(engine: Engine):
 
   const subTableSql = generateSqlWithInternalLayout({
     columns: ['id', 'ts', 'dur', 'track_id', 'name'],
-    layoutParams: {ts: 'ts', dur: 'dur'},
     sourceTable: 'slice',
     whereClause: `
       EXTRACT_ARG(arg_set_id, 'event_latency.event_type') IN (
