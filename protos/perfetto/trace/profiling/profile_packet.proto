@@ -348,6 +348,12 @@ message PerfSample {
     }
   }
   optional ProducerEvent producer_event = 19;
+
+  message AdditionalCounter {
+    optional uint64 iid = 1;
+    optional uint64 value = 2;
+  }
+  repeated AdditionalCounter additional_counter = 20;
 }
 
 // Submessage for TracePacketDefaults.
