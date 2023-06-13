@@ -103,10 +103,10 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
       return m(
           'tr',
           {
-            onclick: () => this.highlightSlice(row, globals.state.currentTab),
+            onclick: () => this.highlightSlice(row, 'keep'),
             // TODO(altimin): Consider improving the logic here (e.g. delay?) to
             // account for cases when dblclick fires late.
-            ondblclick: () => this.highlightSlice(row),
+            ondblclick: () => this.highlightSlice(row, 'update'),
             clickable: true,
           },
           cells);
@@ -132,7 +132,7 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
         `Blob (${value.length} bytes)`);
   }
 
-  private highlightSlice(row: Row&Sliceish, nextTab?: string) {
+  private highlightSlice(row: Row&Sliceish, currentTab: 'update' | 'keep') {
     const trackId = Number(row.track_id);
     const sliceStart = BigInt(row.ts);
     // row.dur can be negative. Clamp to 1ns.
@@ -142,18 +142,18 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
       reveal(uiTrackId, sliceStart, sliceStart + sliceDur, true);
       const sliceId = getSliceId(row);
       if (sliceId !== undefined) {
-        this.selectSlice(sliceId, uiTrackId, nextTab);
+        this.selectSlice(sliceId, uiTrackId, currentTab);
       }
     }
   }
 
-  private selectSlice(sliceId: number, uiTrackId: string, nextTab?: string) {
+  private selectSlice(sliceId: number, uiTrackId: string, currentTab: 'update' | 'keep') {
     const action = Actions.selectChromeSlice({
       id: sliceId,
       trackId: uiTrackId,
       table: 'slice',
     });
-    globals.makeSelection(action, nextTab);
+    globals.makeSelection(action, currentTab);
   }
 }
 

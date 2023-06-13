@@ -22,7 +22,7 @@ import {Selection} from '../common/state';
 import {DebugSliceDetailsTab} from '../tracks/debug/details_tab';
 
 import {AggregationPanel} from './aggregation_panel';
-import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
+import {ChromeSliceDetailsTab} from './chrome_slice_details_tab';
 import {CounterDetailsPanel} from './counter_panel';
 import {CpuProfileDetailsPanel} from './cpu_profile_panel';
 import {DEFAULT_DETAILS_CONTENT_HEIGHT} from './css_constants';
@@ -33,6 +33,7 @@ import {
   FlowEventsPanel,
 } from './flow_events_panel';
 import {FtracePanel} from './ftrace_panel';
+import {GenericSliceDetailsTabConfig} from './generic_slice_details_tab';
 import {globals} from './globals';
 import {LogPanel} from './logs_panel';
 import {NotesEditorTab} from './notes_panel';
@@ -40,7 +41,6 @@ import {AnyAttrsVnode} from './panel_container';
 import {PivotTable} from './pivot_table';
 import {SliceDetailsPanel} from './slice_details_panel';
 import {ThreadStateTab} from './thread_state_tab';
-import {GenericSliceDetailsTabConfig} from './generic_slice_details_tab';
 
 const UP_ICON = 'keyboard_arrow_up';
 const DOWN_ICON = 'keyboard_arrow_down';
@@ -182,13 +182,13 @@ class DragHandle implements m.ClassComponent<DragHandleAttrs> {
   }
 }
 
-function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
+function handleSelectionChange(newSelection?: Selection, _?: Selection, updateCurrentTab?: boolean): boolean {
   const currentSelectionTag = CURRENT_SELECTION_TAG;
   const bottomTabList = globals.bottomTabList;
-  if (!bottomTabList) return;
+  if (!bottomTabList) return false;
   if (newSelection === undefined) {
     bottomTabList.closeTabByTag(currentSelectionTag);
-    return;
+    return true;
   }
   switch (newSelection.kind) {
     case 'NOTE':
@@ -198,8 +198,9 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
         config: {
           id: newSelection.id,
         },
+        select: updateCurrentTab,
       });
-      break;
+      return true;
     case 'AREA':
       if (newSelection.noteId !== undefined) {
         bottomTabList.addTab({
@@ -208,9 +209,10 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
           config: {
             id: newSelection.noteId,
           },
+          select: updateCurrentTab,
         });
       }
-      break;
+      return true;
     case 'THREAD_STATE':
       bottomTabList.addTab({
         kind: ThreadStateTab.kind,
@@ -218,8 +220,9 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
         config: {
           id: newSelection.id,
         },
+        select: updateCurrentTab,
       });
-      break;
+      return true;
     case 'DEBUG_SLICE':
       bottomTabList.addTab({
         kind: DebugSliceDetailsTab.kind,
@@ -228,18 +231,32 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
           sqlTableName: newSelection.sqlTableName,
           id: newSelection.id,
         },
+        select: updateCurrentTab,
       });
-      break;
+      return true;
     case 'BASIC_SQL_OBJECT':
       bottomTabList.addTab({
         kind: newSelection.detailsPanelConfig.kind,
         tag: currentSelectionTag,
         config: newSelection.detailsPanelConfig.config,
+        select: updateCurrentTab,
       });
-      break;
+      return true;
+    case 'CHROME_SLICE':
+      bottomTabList.addTab({
+        kind: ChromeSliceDetailsTab.kind,
+        tag: currentSelectionTag,
+        config: {
+          id: newSelection.id,
+          table: newSelection.table,
+        },
+        select: updateCurrentTab,
+      });
+      return true;
     default:
       bottomTabList.closeTabByTag(currentSelectionTag);
   }
+  return false;
 }
 addSelectionChangeObserver(handleSelectionChange);
 
@@ -313,13 +330,6 @@ export class DetailsPanel implements m.ClassComponent {
             vnode: m(CpuProfileDetailsPanel, {
               key: 'cpu_profile_sample',
             }),
-          });
-          break;
-        case 'CHROME_SLICE':
-          detailsPanels.push({
-            key: 'current_selection',
-            name: 'Current Selection',
-            vnode: m(ChromeSliceDetailsPanel, {key: 'chrome_slice'}),
           });
           break;
         default:

@@ -29,6 +29,7 @@ import {
 } from '../common/high_precision_time';
 import {MetricResult} from '../common/metric_data';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
+import { onSelectionChanged } from '../common/selection_observer';
 import {CallsiteInfo, EngineConfig, ProfileType, State} from '../common/state';
 import {Span, tpTimeFromSeconds} from '../common/time';
 import {
@@ -43,6 +44,8 @@ import {FrontendLocalState} from './frontend_local_state';
 import {RafScheduler} from './raf_scheduler';
 import {Router} from './router';
 import {ServiceWorkerController} from './service_worker_controller';
+import {SliceSqlId} from './sql_types';
+import {TPTimestamp} from './sql_types';
 import {PxSpan, TimeScale} from './time_scale';
 
 type Dispatch = (action: DeferredAction) => void;
@@ -84,9 +87,9 @@ export interface FlowPoint {
 
   sliceName: string;
   sliceCategory: string;
-  sliceId: number;
-  sliceStartTs: TPTime;
-  sliceEndTs: TPTime;
+  sliceId: SliceSqlId;
+  sliceStartTs: TPTimestamp;
+  sliceEndTs: TPTimestamp;
   // Thread and process info. Only set in sliceSelected not in areaSelected as
   // the latter doesn't display per-flow info and it'd be a waste to join
   // additional tables for undisplayed info in that case. Nothing precludes
@@ -575,12 +578,33 @@ class Globals {
     this._ftracePanelData = data;
   }
 
-  makeSelection(action: DeferredAction<{}>, tabToOpen = 'current_selection') {
+  makeSelection(action: DeferredAction<{}>, currentTab: 'update' | 'keep' = 'update') {
+    const oldSelection = globals.state.currentSelection;
     // A new selection should cancel the current search selection.
     globals.dispatch(Actions.setSearchIndex({index: -1}));
-    const tab = action.type === 'deselect' ? undefined : tabToOpen;
-    globals.dispatch(Actions.setCurrentTab({tab}));
     globals.dispatch(action);
+
+    const newSelection = globals.state.currentSelection;
+
+    if (action.type === 'deselect') {
+      globals.dispatch(Actions.setCurrentTab({tab: undefined}));
+    }
+
+    if (newSelection !== oldSelection) {
+      // TODO(altimin): Currently we are not triggering this when changing
+      // the set of selected tracks via toggling per-track checkboxes.
+      // Fix that.
+      const handled = onSelectionChanged(
+          newSelection ?? undefined,
+          oldSelection ?? undefined,
+          currentTab === 'update');
+
+      // Legacy path for switching to non-BottomTab details panel.
+      // Remove after all of the details panels are migrated to BottomTab.
+      if (!handled && currentTab === 'update') {
+        globals.dispatch(Actions.setCurrentTab({tab: 'current_selection'}));
+      }
+    }
   }
 
   resetForTesting() {

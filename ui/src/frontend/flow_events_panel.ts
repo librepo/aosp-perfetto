@@ -48,8 +48,7 @@ export class FlowEventsPanel extends Panel {
       if (uiTrackId) {
         globals.makeSelection(
             Actions.selectChromeSlice(
-                {id: sliceId, trackId: uiTrackId, table: 'slice'}),
-            'bound_flows');
+                {id: sliceId, trackId: uiTrackId, table: 'slice'}), 'keep');
       }
     };
 

@@ -15,15 +15,20 @@
 import {Selection} from './state';
 
 export type SelectionChangedObserver =
-    (newSelection?: Selection, oldSelection?: Selection) => void;
+    (newSelection?: Selection, oldSelection?: Selection, updateCurrentTab?: boolean) => boolean;
 
 const selectionObservers: SelectionChangedObserver[] = [];
 
+// Returns whether the selection was handled. This is needed only for compat between
+// BottomTabs-based bottom tabs and non-BottomTabs-based bottom tabs. Remove it when
+// BottomTabs is the only bottom tabs implementation.
 export function onSelectionChanged(
-    newSelection?: Selection, oldSelection?: Selection) {
+    newSelection?: Selection, oldSelection?: Selection, updateCurrentTab: boolean = true): boolean {
+  let result = false;
   for (const observer of selectionObservers) {
-    observer(newSelection, oldSelection);
+    result = result || observer(newSelection, oldSelection, updateCurrentTab);
   }
+  return result;
 }
 
 export function addSelectionChangeObserver(observer: SelectionChangedObserver):

@@ -267,6 +267,7 @@ export class BottomTabList {
   // which matters for cases like adding tabs with the same tag.
   private flushPendingTabs() {
     const currentTime = window.performance.now();
+    console.log('flush', currentTime);
     while (this.pendingTabs.length > 0) {
       const {tab, args, startTime} = this.pendingTabs[0];
 
@@ -297,6 +298,7 @@ export class BottomTabList {
         // The first tab is not ready yet, wait.
         return;
       }
+      console.log('adding pending tab', tab.isLoading(), elapsedTimeMs, dirtyHackForCurrentSelectionApplies);
       this.pendingTabs.shift();
 
       const index =
