@@ -138,3 +138,15 @@ class Slices(TestSuite):
         "end_ts"
         174797566610797
         """))
+
+  def test_slice_flattened(self):
+    return DiffTestBlueprint(
+        trace=DataPath('chrome_input_with_frame_view.pftrace'),
+        query="""
+        SELECT import('experimental.slices');
+
+        SELECT name, root_name, ts, dur, depth, thread_name, tid, process_name, pid
+        FROM experimental_slice_flattened WHERE tid = 30944;
+      """,
+        out=Csv("""
+      """))
