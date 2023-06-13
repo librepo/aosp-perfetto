@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46589d68_d4bc7f8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-06-13T15:16:31Z",
+      "side": 1,
+      "message": "You can use them for the track event extensions. Example: https://source.chromium.org/chromium/chromium/src/+/main:content/browser/service_worker/service_worker_version.cc;l\u003d991\n\nMost of the time, the extension fields are messages rather than basic types, so maybe it\u0027s not that big of a deal. @altimin@google.com WDYT?\n\n(If we do want to support small-int fields, maybe we need a test in perfetto 😊)",
+      "parentUuid": "d003d5bb_075a85d8",
+      "revId": "2ebec5c8218455707bb3e2304f025be1bd402e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc72847c_16931d03",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
         "patchSetId": 2
