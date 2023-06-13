@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28ee3852_1c5fea22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-13T14:00:23Z",
+      "side": 1,
+      "message": "Courtesy to altimin@ for the algorithm",
+      "revId": "efe325a7d12732326d2e3ea76b8c5ea3a40cec7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
