@@ -8942,6 +8942,13 @@ message Callstack {
   repeated uint64 frame_ids = 2;
 }
 
+message AdditionalPerfCounter {
+  optional uint64 iid = 1;
+  optional uint32 type = 2;
+  optional uint64 config = 3;
+  optional string name = 4;
+}
+
 // End of protos/perfetto/trace/profiling/profile_common.proto
 
 // Begin of protos/perfetto/trace/track_event/chrome_histogram_sample.proto
@@ -10215,7 +10222,7 @@ message EventName {
 // emitted proactively in advance of referring to them in later packets.
 //
 // Next reserved id: 8 (up to 15).
-// Next id: 31.
+// Next id: 32.
 message InternedData {
   // TODO(eseckler): Replace iid fields inside interned messages with
   // map<iid, message> type fields in InternedData.
@@ -10279,6 +10286,8 @@ message InternedData {
 
   // Interned packet context for android.network_packets.
   repeated NetworkPacketContext packet_context = 30;
+
+  repeated AdditionalPerfCounter additional_perf_counter = 31;
 }
 
 // End of protos/perfetto/trace/interned_data/interned_data.proto
@@ -11154,6 +11163,12 @@ message PerfSample {
     }
   }
   optional ProducerEvent producer_event = 19;
+
+  message AdditionalCounter {
+    optional uint64 iid = 1;
+    optional uint64 value = 2;
+  }
+  repeated AdditionalCounter additional_counter = 20;
 }
 
 // Submessage for TracePacketDefaults.

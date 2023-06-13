@@ -20,11 +20,13 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "src/trace_processor/importers/common/args_translation_table.h"
 #include "src/trace_processor/importers/common/clock_tracker.h"
 #include "src/trace_processor/importers/common/deobfuscation_mapping_table.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
+#include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/proto/heap_profile_tracker.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/importers/proto/perf_sample_tracker.h"
@@ -246,6 +248,29 @@ void ProfileModule::ParsePerfSample(
   context_->event_tracker->PushCounter(
       ts, static_cast<double>(sample.timebase_count()),
       sampling_stream.timebase_track_id);
+
+  for (auto it = sample.additional_counter(); it; ++it) {
+    PerfSample::AdditionalCounter::Decoder counter(*it);
+
+    auto& iid_map = additional_counter_tracks_[sampling_stream.perf_session_id]
+                                              [sample.cpu()];
+    auto track_it = iid_map.find(counter.iid());
+    if (track_it == iid_map.end()) {
+      auto* counter_def = sequence_state->LookupInternedMessage<
+          protos::pbzero::InternedData::kAdditionalPerfCounterFieldNumber,
+          protos::pbzero::AdditionalPerfCounter>(counter.iid());
+      // TODO: Remove and issue an error instead.
+      PERFETTO_CHECK(counter_def);
+
+      TrackId track_id = context_->track_tracker->CreatePerfCounterTrack(
+          context_->storage->InternString(counter_def->name()),
+          sampling_stream.perf_session_id, sample.cpu(), /*is_timebase=*/false);
+      track_it = iid_map.emplace(counter.iid(), track_id).first;
+    }
+
+    context_->event_tracker->PushCounter(
+        ts, static_cast<double>(counter.value()), track_it->second);
+  }
 
   SequenceStackProfileTracker& stack_tracker =
       sequence_state->state()->sequence_stack_profile_tracker();
