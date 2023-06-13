@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b74ee5d8_52f1327b",
+        "filename": "ui/src/controller/aggregation/thread_aggregation_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-13T12:44:33Z",
+      "side": 1,
+      "message": "Do missing processes will show up as pid\u003d0? I assume so because of https://source.corp.google.com/h/googleplex-android/platform/superproject/+/master:external/perfetto/ui/src/controller/aggregation/aggregation_controller.ts;l\u003d146?\n\nIf so that\u0027s fine by me - and probably better than just hiding them entirely.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 35
+      },
+      "revId": "9059ddcd9ba6b425ba943c2a121ddc0024bd9810",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
