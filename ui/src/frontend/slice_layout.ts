@@ -66,7 +66,8 @@ export const SLICE_LAYOUT_FLAT_DEFAULTS: SliceLayoutFlat = Object.freeze({
   minDepth: 0,
   maxDepth: 1,
   heightMode: 'FIXED',
-  fixedHeight: 30,
+  fixedHeight: 18,
+  padding: 3,
 });
 
 export type SliceLayout =
