@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75510ad8_3ece240b",
+        "filename": "ui/src/common/internal_layout_utils.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-13T14:55:13Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "63f19a9b_18aa0e7a",
+      "range": {
+        "startLine": 32,
+        "startChar": 34,
+        "endLine": 33,
+        "endChar": 75
+      },
+      "revId": "7cb332e9f829bde1f6dc9112cddd5d142c42a600",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da3bfd41_493c911d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-13T13:32:39Z",
       "side": 1,
       "message": "Do we need \"orderByClause\" here?",
+      "range": {
+        "startLine": 35,
+        "startChar": 27,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "7cb332e9f829bde1f6dc9112cddd5d142c42a600",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f516e6_c37418eb",
+        "filename": "ui/src/tracks/custom_sql/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-13T14:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da3bfd41_493c911d",
       "range": {
         "startLine": 35,
         "startChar": 27,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ab5a8d_dd1dffbe",
+        "filename": "ui/src/tracks/custom_sql/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-13T14:55:13Z",
+      "side": 1,
+      "message": "So this can\u0027t be an abstract class if it has to go in the tracks/ directory because of the ui build - every track in the tracks directory has to register as a plugin, meaning it has to have the static create method.\n\nHowever, I\u0027ve added the methods in get the config.",
+      "parentUuid": "6eed26d6_d5c8c9a4",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "7cb332e9f829bde1f6dc9112cddd5d142c42a600",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bfe5dc3_1f058277",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57787b94_18416dd5",
+        "filename": "ui/src/tracks/custom_sql/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-13T14:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bfe5dc3_1f058277",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "7cb332e9f829bde1f6dc9112cddd5d142c42a600",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56a80ce7_c8572ca5",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-06-13T13:32:39Z",
       "side": 1,
       "message": "Remove?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 0
+      },
+      "revId": "7cb332e9f829bde1f6dc9112cddd5d142c42a600",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f65205_c3403757",
+        "filename": "ui/src/tracks/custom_sql/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-13T14:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56a80ce7_c8572ca5",
       "range": {
         "startLine": 71,
         "startChar": 0,
