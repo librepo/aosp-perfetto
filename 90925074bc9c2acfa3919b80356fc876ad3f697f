@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5f9286_670f3b45",
+        "filename": "protos/perfetto/metrics/android/codec_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-06-13T08:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10c1d661_9d69e439",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 4
+      },
+      "revId": "90925074bc9c2acfa3919b80356fc876ad3f697f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aab00cf4_98e467ca",
@@ -60,6 +84,30 @@
       "writtenOn": "2023-06-12T08:28:17Z",
       "side": 1,
       "message": "trace_string?",
+      "range": {
+        "startLine": 34,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "90925074bc9c2acfa3919b80356fc876ad3f697f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c444dd86_48f6e211",
+        "filename": "protos/perfetto/metrics/android/codec_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-06-13T08:10:17Z",
+      "side": 1,
+      "message": "after talking to syshealth, it may be better to represent this with avg, variance.",
+      "parentUuid": "aab00cf4_98e467ca",
       "range": {
         "startLine": 34,
         "startChar": 20,
@@ -93,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08eee240_b729a5c9",
+        "filename": "protos/perfetto/metrics/android/codec_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-06-13T08:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78751e8d_6b7631c0",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "90925074bc9c2acfa3919b80356fc876ad3f697f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85386e64_7efc2993",
@@ -106,6 +178,30 @@
       "writtenOn": "2023-06-12T08:28:17Z",
       "side": 1,
       "message": "So why not `delay`?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "90925074bc9c2acfa3919b80356fc876ad3f697f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ae26f74_28c2cddd",
+        "filename": "protos/perfetto/metrics/android/codec_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-06-13T08:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85386e64_7efc2993",
       "range": {
         "startLine": 41,
         "startChar": 0,
@@ -162,6 +258,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe68f95_bd3fbf7f",
+        "filename": "protos/perfetto/metrics/android/codec_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-06-13T08:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5ae9ea4_8dcb4f84",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 41
+      },
+      "revId": "90925074bc9c2acfa3919b80356fc876ad3f697f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b914a650_30b9cac5",
@@ -175,6 +295,30 @@
       "writtenOn": "2023-06-12T08:28:17Z",
       "side": 1,
       "message": "This doesn\u0027t add readability and should be inlined, at list as long as there is not a very big list of those.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 48
+      },
+      "revId": "90925074bc9c2acfa3919b80356fc876ad3f697f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09701eda_25438155",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metric.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-06-13T08:10:17Z",
+      "side": 1,
+      "message": "The list can get bigger by a bit, may be 4 threads etc.",
+      "parentUuid": "b914a650_30b9cac5",
       "range": {
         "startLine": 18,
         "startChar": 0,
