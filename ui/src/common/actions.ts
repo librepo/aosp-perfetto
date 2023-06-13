@@ -815,19 +815,16 @@ export const StateActions = {
     };
   },
 
-  selectBasicSqlSlice(state: StateDraft, args: {
+  selectGenericSlice(state: StateDraft, args: {
     id: number,
     sqlTableName: string,
     start: TPTime,
     duration: TPDuration,
     trackId: string,
-    detailsPanelConfig: {
-      kind: string,
-      config: SqlObjectDetailsTabConfig
-    },
+    detailsPanelConfig: {kind: string, config: SqlObjectDetailsTabConfig},
   }): void {
     state.currentSelection = {
-      kind: 'BASIC_SQL_OBJECT',
+      kind: 'GENERIC_SLICE',
       id: args.id,
       sqlTableName: args.sqlTableName,
       start: args.start,

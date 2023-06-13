@@ -14,7 +14,6 @@
 
 import {v4 as uuidv4} from 'uuid';
 
-import {Actions} from '../../common/actions';
 import {Engine} from '../../common/engine';
 import {
   generateSqlWithInternalLayout,
@@ -22,21 +21,18 @@ import {
 import {
   PrimaryTrackSortKey,
   SCROLLING_TRACK_GROUP,
-  Selection,
 } from '../../common/state';
-import {OnSliceClickArgs} from '../../frontend/base_slice_track';
-import {globals} from '../../frontend/globals';
 import {
-  NamedSliceTrack,
-  NamedSliceTrackTypes,
-} from '../../frontend/named_slice_track';
+  Columns,
+  GenericSliceDetailsTab,
+} from '../../frontend/generic_slice_details_tab';
 import {NewTrackArgs, Track} from '../../frontend/track';
 import {DecideTracksResult} from '../chrome_scroll_jank';
-import {GenericSliceDetailsTab, Columns} from '../../frontend/generic_slice_details_tab';
+import {CustomSqlTrack} from '../custom_sql';
 
 export {Data} from '../chrome_slices';
 
-export class TopLevelScrollTrack extends NamedSliceTrack {
+export class TopLevelScrollTrack extends CustomSqlTrack {
   static readonly kind = 'org.chromium.TopLevelScrolls.scrolls';
 
   static create(args: NewTrackArgs): Track {
@@ -48,47 +44,7 @@ export class TopLevelScrollTrack extends NamedSliceTrack {
   }
 
   async initSqlTable(tableName: string) {
-    const sql =
-        `CREATE VIEW ${tableName} AS ` + generateSqlWithInternalLayout({
-          columns: [`printf("Scroll %s", CAST(id AS STRING)) AS name`, '*'],
-          layoutParams: {ts: 'ts', dur: 'dur'},
-          sourceTable: 'chrome_scrolls',
-          orderByClause: 'ts',
-        });
-    await this.engine.query(sql);
-  }
-
-  isSelectionHandled(selection: Selection) {
-    if (selection.kind !== 'BASIC_SQL_OBJECT') {
-      return false;
-    }
-    return selection.trackId === this.trackId;
-  }
-
-  onSliceClick(args: OnSliceClickArgs<NamedSliceTrackTypes['slice']>) {
-    const columns : Columns = {};
-    columns['id'] = {displayName: 'Scroll Id (gesture_scroll_id)'};
-    columns['ts'] = {displayName: 'Start Time'};
-    columns['dur'] = {displayName: 'Duration'};
-
-    const title = 'Current Chrome Scroll';
-
-    globals.dispatch(Actions.selectBasicSqlSlice({
-      id: args.slice.id,
-      sqlTableName: this.tableName,
-      start: args.slice.start,
-      duration: args.slice.duration,
-      trackId: this.trackId,
-      detailsPanelConfig: {
-        kind: GenericSliceDetailsTab.kind,
-        config: {
-          id: args.slice.id,
-          sqlTableName: this.tableName,
-          title: title,
-          columns: columns,
-        },
-      },
-    }));
+    await super.initSqlTable(tableName);
   }
 }
 
@@ -98,7 +54,24 @@ export async function addTopLevelScrollTrack(engine: Engine):
     tracksToAdd: [],
   };
 
-  await engine.query(`SELECT IMPORT('chrome.chrome_scrolls');`);
+  const viewName = `view_${uuidv4().split('-').join('_')}_top_level_scrolls`;
+  const viewDefSql =
+      `CREATE VIEW ${viewName} AS ` + generateSqlWithInternalLayout({
+        columns: [`printf("Scroll %s", CAST(id AS STRING)) AS name`, '*'],
+        sourceTable: 'chrome_scrolls',
+        orderByClause: 'ts',
+      }) +
+      `;`;
+
+  await engine.query(`SELECT IMPORT('chrome.chrome_scrolls')`);
+  await engine.query(viewDefSql);
+
+  const columns: Columns = {};
+  columns['id'] = {displayName: 'Scroll Id (gesture_scroll_id)'};
+  columns['ts'] = {displayName: 'Start time'};
+  columns['dur'] = {displayName: 'Duration'};
+
+  const title = 'Current Chrome Scroll';
 
   result.tracksToAdd.push({
     id: uuidv4(),
@@ -106,7 +79,20 @@ export async function addTopLevelScrollTrack(engine: Engine):
     kind: TopLevelScrollTrack.kind,
     trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
     name: 'Top Level Scrolls',
-    config: {},
+    config: {
+      tableDefConfig: {
+        sqlTableName: viewName,
+      },
+      detailsPanelConfig: {
+        kind: GenericSliceDetailsTab.kind,
+        config: {
+          id: -1,  // arbitrary ID, as we don't know the slice just yet.
+          sqlTableName: '',
+          title: title,
+          columns: columns,
+        },
+      },
+    },
     trackGroup: SCROLLING_TRACK_GROUP,
   });
 

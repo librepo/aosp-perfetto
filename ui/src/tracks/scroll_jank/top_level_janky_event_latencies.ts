@@ -14,7 +14,6 @@
 
 import {v4 as uuidv4} from 'uuid';
 
-import {Actions} from '../../common/actions';
 import {Engine} from '../../common/engine';
 import {
   generateSqlWithInternalLayout,
@@ -22,22 +21,16 @@ import {
 import {
   PrimaryTrackSortKey,
   SCROLLING_TRACK_GROUP,
-  Selection,
 } from '../../common/state';
-import {OnSliceClickArgs} from '../../frontend/base_slice_track';
 import {
   Columns,
   GenericSliceDetailsTab,
 } from '../../frontend/generic_slice_details_tab';
-import {globals} from '../../frontend/globals';
-import {
-  NamedSliceTrack,
-  NamedSliceTrackTypes,
-} from '../../frontend/named_slice_track';
 import {NewTrackArgs, Track} from '../../frontend/track';
 import {DecideTracksResult} from '../chrome_scroll_jank';
+import {CustomSqlTrack} from '../custom_sql';
 
-export class TopLevelEventLatencyTrack extends NamedSliceTrack {
+export class TopLevelEventLatencyTrack extends CustomSqlTrack {
   static readonly kind = 'org.chromium.ScrollJank.top_level_event_latencies';
 
   static create(args: NewTrackArgs): Track {
@@ -49,60 +42,7 @@ export class TopLevelEventLatencyTrack extends NamedSliceTrack {
   }
 
   async initSqlTable(tableName: string) {
-    const sql =
-        `CREATE VIEW ${tableName} AS ` + generateSqlWithInternalLayout({
-          columns: [
-            'id',
-            'ts',
-            'dur',
-            'track_id',
-            'cause_of_jank || IIF(sub_cause_of_jank IS NOT NULL, "::" || sub_cause_of_jank, "") AS name',
-            'name AS type',
-            'sub_cause_of_jank',
-          ],
-          layoutParams: {ts: 'ts', dur: 'dur'},
-          sourceTable: 'chrome_janky_event_latencies_v2',
-        }) +
-        `;`;
-
-    await this.engine.query(sql);
-  }
-
-  isSelectionHandled(selection: Selection) {
-    if (selection.kind !== 'BASIC_SQL_OBJECT') {
-      return false;
-    }
-    return selection.trackId === this.trackId;
-  }
-
-  onSliceClick(args: OnSliceClickArgs<NamedSliceTrackTypes['slice']>) {
-    const columns: Columns = {};
-    columns['name'] = {displayName: 'Cause of Jank'};
-    columns['sub_cause_of_jank'] = {displayName: 'Sub-cause of Jank'};
-    columns['id'] = {displayName: 'Slice ID'};
-    columns['ts'] = {displayName: 'Start time'};
-    columns['dur'] = {displayName: 'Duration'};
-    columns['type'] = {displayName: 'Slice Type'};
-
-
-    const title = 'Scroll Jank Summary';
-
-    globals.dispatch(Actions.selectBasicSqlSlice({
-      id: args.slice.id,
-      sqlTableName: this.tableName,
-      start: args.slice.start,
-      duration: args.slice.duration,
-      trackId: this.trackId,
-      detailsPanelConfig: {
-        kind: GenericSliceDetailsTab.kind,
-        config: {
-          id: args.slice.id,
-          sqlTableName: this.tableName,
-          title: title,
-          columns: columns,
-        },
-      },
-    }));
+    super.initSqlTable(tableName);
   }
 }
 
@@ -112,7 +52,37 @@ export async function addJankyLatenciesTrack(engine: Engine):
     tracksToAdd: [],
   };
 
+  const viewName =
+      `view_${uuidv4().split('-').join('_')}_top_level_janky_event_latency`;
+  const sql =
+      `CREATE VIEW ${viewName} AS ` + generateSqlWithInternalLayout({
+        columns: [
+          'id',
+          'ts',
+          'dur',
+          'track_id',
+          'cause_of_jank || IIF(sub_cause_of_jank IS NOT NULL, "::" || sub_cause_of_jank, "") AS name',
+          'cause_of_jank',
+          'name AS type',
+          'sub_cause_of_jank',
+        ],
+        sourceTable: 'chrome_janky_event_latencies_v2',
+      }) +
+      `;`;
+
   await engine.query(`SELECT IMPORT('chrome.chrome_scroll_janks');`);
+  await engine.query(sql);
+
+  const columns: Columns = {};
+  columns['cause_of_jank'] = {displayName: 'Cause of Jank'};
+  columns['sub_cause_of_jank'] = {displayName: 'Sub-cause of Jank'};
+  columns['id'] = {displayName: 'Slice ID'};
+  columns['ts'] = {displayName: 'Start time'};
+  columns['dur'] = {displayName: 'Duration'};
+  columns['type'] = {displayName: 'Slice Type'};
+
+
+  const title = 'Scroll Jank Summary';
 
   result.tracksToAdd.push({
     id: uuidv4(),
@@ -120,7 +90,20 @@ export async function addJankyLatenciesTrack(engine: Engine):
     kind: TopLevelEventLatencyTrack.kind,
     trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
     name: 'Scroll Janks',
-    config: {},
+    config: {
+      tableDefConfig: {
+        sqlTableName: viewName,
+      },
+      detailsPanelConfig: {
+        kind: GenericSliceDetailsTab.kind,
+        config: {
+          id: -1,
+          sqlTableName: viewName,
+          title: title,
+          columns: columns,
+        },
+      },
+    },
     trackGroup: SCROLLING_TRACK_GROUP,
   });
 

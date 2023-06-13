@@ -20,17 +20,14 @@ import {
 } from '../../common/internal_layout_utils';
 import {PrimaryTrackSortKey, SCROLLING_TRACK_GROUP} from '../../common/state';
 import {
-  NamedSliceTrack,
-  NamedSliceTrackTypes,
+  NamedSliceTrackTypes, onNamedSliceClick,
 } from '../../frontend/named_slice_track';
 import {NewTrackArgs, Track} from '../../frontend/track';
 import {DecideTracksResult} from '../chrome_scroll_jank';
+import {CustomSqlTrack} from '../custom_sql';
+import {OnSliceClickArgs} from '../../frontend/base_slice_track';
 
-export interface EventLatencyTrackTypes extends NamedSliceTrackTypes {
-  config: {baseTable: string;}
-}
-
-export class EventLatencyTrack extends NamedSliceTrack<EventLatencyTrackTypes> {
+export class EventLatencyTrack extends CustomSqlTrack {
   static readonly kind = 'org.chromium.ScrollJank.event_latencies';
 
   static create(args: NewTrackArgs): Track {
@@ -42,14 +39,12 @@ export class EventLatencyTrack extends NamedSliceTrack<EventLatencyTrackTypes> {
   }
 
   async initSqlTable(tableName: string) {
-    const sql =
-        `CREATE VIEW ${tableName} AS SELECT * FROM ${this.config.baseTable}`;
-
-    await this.engine.query(sql);
+    await super.initSqlTable(tableName);
   }
 
-  // At the moment we will just display the slice details. However, on select,
-  // this behavior should be customized to show jank-related data.
+  onSliceClick(args: OnSliceClickArgs<NamedSliceTrackTypes['slice']>) {
+    onNamedSliceClick(args, this.trackId);
+  }
 }
 
 export async function addLatencyTracks(engine: Engine):
@@ -60,7 +55,6 @@ export async function addLatencyTracks(engine: Engine):
 
   const subTableSql = generateSqlWithInternalLayout({
     columns: ['id', 'ts', 'dur', 'track_id', 'name'],
-    layoutParams: {ts: 'ts', dur: 'dur'},
     sourceTable: 'slice',
     whereClause: `
       EXTRACT_ARG(arg_set_id, 'event_latency.event_type') IN (
@@ -126,7 +120,11 @@ export async function addLatencyTracks(engine: Engine):
     kind: EventLatencyTrack.kind,
     trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
     name: 'Input Event Latencies',
-    config: {baseTable: baseTable},
+    config: {
+      tableDefConfig: {
+        sqlTableName: baseTable,
+      },
+    },
     trackGroup: SCROLLING_TRACK_GROUP,
   });
 
