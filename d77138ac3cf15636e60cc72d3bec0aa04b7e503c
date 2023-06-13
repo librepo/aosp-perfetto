@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "819f7cac_12ced896",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-13T09:00:51Z",
+      "side": 1,
+      "message": "I reckon I\u0027ve fixed the issue now, but there could be some edge cases I\u0027ve missed.",
+      "parentUuid": "b9c3ec2b_470f618d",
+      "revId": "d77138ac3cf15636e60cc72d3bec0aa04b7e503c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bffad642_f49d0786",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-09T09:56:29Z",
       "side": 1,
       "message": "Are we actually using this function anywhere nowadays? Seems that the answer is no, so let\u0027s remove it to ensure that all future callers will go through SliceRef?",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 0
+      },
+      "revId": "d77138ac3cf15636e60cc72d3bec0aa04b7e503c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7e53ddc_a1bf552d",
+        "filename": "ui/src/frontend/chrome_slice_details_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-13T09:00:51Z",
+      "side": 1,
+      "message": "It was being used in the flow details, but I changed it to use `SliceRef`",
+      "parentUuid": "bffad642_f49d0786",
       "range": {
         "startLine": 218,
         "startChar": 0,
