@@ -31,6 +31,22 @@ StorageRange NullOverlay::MapToStorageRange(TableRange t_range) const {
   return StorageRange({Range(start, end)});
 }
 
+TableRange NullOverlay::MapToTableRangeSorted(StorageRange s_range,
+                                              OverlayOp op) const {
+  // Null values are at the front, so the final range is a sum of
+  // |non_nulls|.Not() and |s_range|.
+  if (op == OverlayOp::kIsNull)
+    return TableRange{
+        Range(0, std::max(non_null_->size() - non_null_->CountSetBits(),
+                          s_range.range.end))};
+
+  if (s_range.range.size() == 0)
+    return TableRange{Range()};
+
+  return TableRange{Range(non_null_->IndexOfNthSet(s_range.range.start),
+                          non_null_->IndexOfNthSet(s_range.range.end - 1) + 1)};
+}
+
 TableBitVector NullOverlay::MapToTableBitVector(StorageBitVector s_bv,
                                                 OverlayOp op) const {
   BitVector res = non_null_->Copy();
