@@ -22,6 +22,30 @@
       },
       "revId": "9059ddcd9ba6b425ba943c2a121ddc0024bd9810",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce711cc_3ff2ed99",
+        "filename": "ui/src/controller/aggregation/thread_aggregation_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-06-13T12:52:24Z",
+      "side": 1,
+      "message": "process name renders as NULL, pid as 0",
+      "parentUuid": "b74ee5d8_52f1327b",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 35
+      },
+      "revId": "9059ddcd9ba6b425ba943c2a121ddc0024bd9810",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
