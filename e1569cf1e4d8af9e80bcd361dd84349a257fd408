@@ -70,6 +70,30 @@
       },
       "revId": "e1569cf1e4d8af9e80bcd361dd84349a257fd408",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "030af064_7806c725",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-13T08:13:28Z",
+      "side": 1,
+      "message": "I would not do it in this CL, its going to be a bunch of churn (it\u0027s not just Perfetto itself which is easier but it ends up g3 etc and that has a bunch of additional complications when renaming fields).",
+      "parentUuid": "dae93bbb_971eb8fe",
+      "range": {
+        "startLine": 1033,
+        "startChar": 24,
+        "endLine": 1033,
+        "endChar": 52
+      },
+      "revId": "e1569cf1e4d8af9e80bcd361dd84349a257fd408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
