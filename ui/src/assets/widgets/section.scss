@@ -17,6 +17,7 @@
 .pf-section {
   border-radius: $pf-border-radius;
   border: 1px solid rgba(0, 0, 0, 0.2);
+  opacity: 0;
   header {
     padding: 6px;
     border-bottom: 1px solid rgba(0, 0, 0, 0.1);
@@ -27,5 +28,9 @@
   }
   article {
     padding: 6px;
+  }
+  &.pf-visible {
+    opacity: 1;
+    transition: opacity 0.1s ease-in;
   }
 }

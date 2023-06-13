@@ -38,7 +38,6 @@ import {
   STR,
   STR_NULL,
 } from '../common/query_result';
-import {onSelectionChanged} from '../common/selection_observer';
 import {
   defaultTraceTime,
   EngineMode,
@@ -52,6 +51,7 @@ import {
 } from '../common/time';
 import {resetEngineWorker, WasmEngineProxy} from '../common/wasm_engine_proxy';
 import {BottomTabList} from '../frontend/bottom_tab';
+import {handleSelectionChange} from '../frontend/details_panel';
 import {
   FtraceStat,
   globals,
@@ -538,7 +538,7 @@ export class TraceController extends Controller<States> {
     // selection. Emit onSelectionChanged to ensure that the components (like
     // current selection details) react to it.
     if (globals.state.currentSelection !== null) {
-      onSelectionChanged(globals.state.currentSelection, undefined);
+      handleSelectionChange(globals.state.currentSelection, true);
     }
 
     globals.dispatch(Actions.maybeExpandOnlyTrackGroup({}));

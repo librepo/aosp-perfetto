@@ -33,4 +33,7 @@ export class Section implements m.ClassComponent<SectionAttrs> {
         m('article', children),
     );
   }
+  oncreate(vnode: m.VnodeDOM<SectionAttrs, this>) {
+    vnode.dom.classList.add('pf-visible');
+  }
 }
