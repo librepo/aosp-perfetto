@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed58e715_08d8a937",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-13T16:58:03Z",
+      "side": 1,
+      "message": "Let\u0027s discuss naming separately, there is already enough to discuss here ;)",
+      "parentUuid": "6828649b_cccf8d59",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 17
+      },
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27aab767_8cf1ae51",
@@ -285,6 +309,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f8391df_237e9b64",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-13T16:58:03Z",
+      "side": 1,
+      "message": "\u003e I cannot use enums directly in ABI because they don\u0027t have a size. \n\nUh aren\u0027t they ints under the hoods? In that case return a uint32_t :D\n\n\u003e Also, returning a new enum field is very likely an ABI breakage.\n\nreturn a uint and point people to the possible values. It should be clear they have to handle the else{} case 😊",
+      "parentUuid": "97680a22_f9505967",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 16
+      },
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7251f80a_1f4f722c",
         "filename": "include/perfetto/public/abi/track_event_abi.h",
         "patchSetId": 27
@@ -320,6 +368,30 @@
       "side": 1,
       "message": "Since C doesn\u0027t have classes with methods, when I\u0027m using the first param as \"this\" object, I want to prefix the function with the type of object that it\u0027s accepting.",
       "parentUuid": "7251f80a_1f4f722c",
+      "range": {
+        "startLine": 102,
+        "startChar": 35,
+        "endLine": 102,
+        "endChar": 67
+      },
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd51497_077a76d5",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-13T16:58:03Z",
+      "side": 1,
+      "message": "\u003e Since C doesn\u0027t have classes with methods, when I\u0027m using the first param as \"this\" object, I want to prefix the function with the type of object that it\u0027s accepting.\n\nBut that\u0027s obvious from the method signature no? IMHO this is just making the apis clunkier to look at. \"RegisteredCategoryImplRegisterCb\" doesn\u0027t roll off the tongue and would make me go \"whaaaat? is this a riddle\"\n\nPerfettoTeObserveCategory or ...OnCategoryChange is imho way clearer when you read the client code and see these calls",
+      "parentUuid": "9a5afed8_dfdd88c6",
       "range": {
         "startLine": 102,
         "startChar": 35,

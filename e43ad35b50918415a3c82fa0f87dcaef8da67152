@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "895cb395_025ccef6",
+        "filename": "examples/shared_lib/example_shlib_track_event.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-13T16:58:03Z",
+      "side": 1,
+      "message": "yeah but isn\u0027t a \"registered\" track the most common type of track? why that is not just PERFETTO_TE_TRACK?",
+      "parentUuid": "8ad2be8e_61472166",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 53
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4919731_8c8881e7",
         "filename": "examples/shared_lib/example_shlib_track_event.c",
         "patchSetId": 29
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "\u003e can we split the dynamic categories in a dedicated function to explain that these are generally not needed, but are supporetd in case the event comes from a non-const string.\n\nHaving a separate macro for dynamic categories would require duplicating a lot of code.\n\n\u003e Also in that case rather than passing \"physics\" invoke a function that returns a const char * from somewhere, so it\u0027s more evident in which case they are needed.\n\nI think it was necessary to highlight that difference in the C++ APIs, where even registered categories are strings, but in these APIs, registered categories are a typed struct and dynamic categories are just strings, so I think the difference is clear enough.",
       "parentUuid": "e4919731_8c8881e7",
+      "range": {
+        "startLine": 98,
+        "startChar": 16,
+        "endLine": 98,
+        "endChar": 44
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a38237_58d524ce",
+        "filename": "examples/shared_lib/example_shlib_track_event.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-13T16:58:03Z",
+      "side": 1,
+      "message": "\u003e \u003e can we split the dynamic categories in a dedicated function to explain that these are generally not needed, but are supporetd in case the event comes from a non-const string.\n\u003e \n\u003e Having a separate macro for dynamic categories would require duplicating a lot of code.\n\u003e \n\u003e \u003e Also in that case rather than passing \"physics\" invoke a function that returns a const char * from somewhere, so it\u0027s more evident in which case they are needed.\n\u003e \n\u003e I think it was necessary to highlight that difference in the C++ APIs,\n\nIn general, assume most people have not seen/used the c++ sdk :)\n\n\u003e where even registered categories are strings, but in these APIs, registered categories are a typed struct and dynamic categories are just strings, so I think the difference is clear enough.\n\nAck. i see what you meean, you don\u0027t use the the category as a literal. fair point.",
+      "parentUuid": "95b6efc6_da57e132",
       "range": {
         "startLine": 98,
         "startChar": 16,
@@ -453,6 +501,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "061cd75f_1122d855",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-13T16:58:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3aeb9c28_e2af3d20",
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22b1c2dd_ad291683",
@@ -490,6 +556,30 @@
       "side": 1,
       "message": "It\u0027s not a macro that can be used directly, it\u0027s an internal implementation detail (the _I_ prefix is a hint).\n\nIt will always expand inside a block provided by another macro. Also it uses the perfetto_ prefix, which is reserved by the library.",
       "parentUuid": "22b1c2dd_ad291683",
+      "range": {
+        "startLine": 79,
+        "startChar": 34,
+        "endLine": 79,
+        "endChar": 52
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c859e74_100c459a",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-13T16:58:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa32b076_c16b2c1c",
       "range": {
         "startLine": 79,
         "startChar": 34,
@@ -760,6 +850,30 @@
       "side": 1,
       "message": "Since C doesn\u0027t have classes with methods, when I\u0027m using the first param as \"this\" object, I want to prefix the function with the type of object that it\u0027s accepting.",
       "parentUuid": "6c98bee7_96ea2444",
+      "range": {
+        "startLine": 48,
+        "startChar": 29,
+        "endLine": 48,
+        "endChar": 55
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597dd775_4c80eb17",
+        "filename": "include/perfetto/public/track_event.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-13T16:58:03Z",
+      "side": 1,
+      "message": "let\u0027s chat offline about naming. IMHO these rules make the names not nice to look at when they are used in the client code.",
+      "parentUuid": "81ba96ad_a60f80e2",
       "range": {
         "startLine": 48,
         "startChar": 29,
