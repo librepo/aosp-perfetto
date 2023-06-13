@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b873452e_490a3910",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3586,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-13T12:17:08Z",
+      "side": 1,
+      "message": "This is a corner case, but to avoid surprises I think we should reuse the same condition used by FinaTracingSessionWithMaxBugreportScore (except the STARTED):\n\n```\n    const int32_t score \u003d session.config.bugreport_score();\n    // Exclude sessions with 0 (or below) score. By default tracing sessions\n    // should NOT be eligible to be attached to bugreports.\n    if (score \u003c\u003d 0 || session.state !\u003d TracingSession::STARTED)\n      continue;\n```\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/tracing/core/tracing_service_impl.cc;l\u003d2990-2992;drc\u003d8755774a3fbe4e8c664a6436eb4fd9ea5e34a297",
+      "range": {
+        "startLine": 3586,
+        "startChar": 7,
+        "endLine": 3586,
+        "endChar": 40
+      },
+      "revId": "0327e6fba2891163fd587448bd7638679f6c8a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
