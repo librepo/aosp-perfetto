@@ -193,6 +193,11 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
   // there are at most |depth| slices.
   private incomplete = new Array<CastInternal<T['slice']>>();
 
+  // The currently selected slice.
+  // TODO(hjd): We should fetch this from the underlying data rather
+  // than just remembering it when we see it.
+  private selectedSlice?: CastInternal<T['slice']>;
+
   protected readonly tableName: string;
   private maxDurNs: TPDuration = 0n;
 
@@ -271,6 +276,9 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
     // Give a chance to the embedder to change colors and other stuff.
     this.onUpdatedSlices(this.slices);
     this.onUpdatedSlices(this.incomplete);
+    if (this.selectedSlice !== undefined) {
+      this.onUpdatedSlices([this.selectedSlice]);
+    }
   }
 
   protected isSelectionHandled(selection: Selection): boolean {
@@ -318,10 +326,11 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
         vizTime.start.toTPTime('floor'), vizTime.end.toTPTime('ceil'));
 
     let selection = globals.state.currentSelection;
-
     if (!selection || !this.isSelectionHandled(selection)) {
       selection = null;
     }
+    const selectedId = selection ? (selection as {id: number}).id : undefined;
+    let discoveredSelection: CastInternal<T['slice']>|undefined;
 
     // Believe it or not, doing 4xO(N) passes is ~2x faster than trying to draw
     // everything in one go. The key is that state changes operations on the
@@ -333,7 +342,6 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
     const rowSpacing = this.computedRowSpacing;
 
     // First pass: compute geometry of slices.
-    let selSlice: CastInternal<T['slice']>|undefined;
 
     // pxEnd is the last visible pixel in the visible viewport. Drawing
     // anything < 0 or > pxEnd doesn't produce any visible effect as it goes
@@ -370,8 +378,8 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
         slice.w = sliceVizLimit - slice.x;
       }
 
-      if (selection && (selection as {id: number}).id === slice.id) {
-        selSlice = slice;
+      if (selectedId === slice.id) {
+        discoveredSelection = slice;
       }
     }
 
@@ -430,16 +438,24 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
       ctx.fillText(subTitle, rectXCenter, yMidPoint);
     }
 
+    // Update the selectedSlice if required.
+    if (discoveredSelection !== undefined) {
+      this.selectedSlice = discoveredSelection;
+    } else if (selectedId === undefined) {
+      this.selectedSlice = undefined;
+    }
+
     // Draw a thicker border around the selected slice (or chevron).
-    if (selSlice !== undefined) {
-      const color = selSlice.color;
-      const y = padding + selSlice.depth * (sliceHeight + rowSpacing);
+    if (this.selectedSlice !== undefined) {
+      const slice = this.selectedSlice;
+      const color = slice.color;
+      const y = padding + slice.depth * (sliceHeight + rowSpacing);
       ctx.strokeStyle = `hsl(${color.h}, ${color.s}%, 30%)`;
       ctx.beginPath();
       const THICKNESS = 3;
       ctx.lineWidth = THICKNESS;
       ctx.strokeRect(
-          selSlice.x, y - THICKNESS / 2, selSlice.w, sliceHeight + THICKNESS);
+          slice.x, y - THICKNESS / 2, slice.w, sliceHeight + THICKNESS);
       ctx.closePath();
     }
 
@@ -457,7 +473,7 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
     // The only thing this does is drawing the sched latency arrow. We should
     // have some abstraction for that arrow (ideally the same we'd use for
     // flows).
-    this.drawSchedLatencyArrow(ctx, selSlice);
+    this.drawSchedLatencyArrow(ctx, this.selectedSlice);
 
     // If a slice is hovered, draw the tooltip.
     const tooltip = this.hoverTooltip;
@@ -762,9 +778,14 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
 
   private getVisibleSlicesInternal(start: TPTime, end: TPTime):
       Array<CastInternal<T['slice']>> {
-    const slices =
+    let slices =
         filterVisibleSlices<CastInternal<T['slice']>>(this.slices, start, end);
-    return slices.concat(this.incomplete);
+    slices = slices.concat(this.incomplete);
+    // The selected slice is always visible:
+    if (this.selectedSlice && !this.slices.includes(this.selectedSlice)) {
+      slices.push(this.selectedSlice);
+    }
+    return slices;
   }
 
   private updateSliceAndTrackHeight() {
