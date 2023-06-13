@@ -42,6 +42,7 @@ class QueryExecutor {
     base::SmallVector<const overlays::StorageOverlay*, kMaxOverlayCount>
         overlays;
     const storage::Storage* storage;
+    bool sorted_intrinsically = false;
   };
 
   // |row_count| is the size of the last overlay.
@@ -85,6 +86,12 @@ class QueryExecutor {
     return IndexSearch(c, col, rm);
   }
 
+  static RowMap::Range BinarySearchForTesting(const Constraint& c,
+                                              const SimpleColumn& col,
+                                              RowMap* rm) {
+    return BinarySearch(c, col, rm);
+  }
+
  private:
   // Updates RowMap with result of filtering single column using the Constraint.
   static void FilterColumn(const Constraint&, const SimpleColumn&, RowMap*);
@@ -94,6 +101,10 @@ class QueryExecutor {
   static BitVector LinearSearch(const Constraint&,
                                 const SimpleColumn&,
                                 RowMap*);
+
+  static RowMap::Range BinarySearch(const Constraint&,
+                                    const SimpleColumn&,
+                                    RowMap*);
 
   // Filters the column using Index algorithm - finds the indices to filter the
   // storage with.
