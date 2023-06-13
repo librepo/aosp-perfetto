@@ -94,6 +94,30 @@
       },
       "revId": "e1569cf1e4d8af9e80bcd361dd84349a257fd408",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "417dcac8_4c4f62e2",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-13T10:37:15Z",
+      "side": 1,
+      "message": "Ah I see thanks all for the explanation.\nIn this case, this is fine as is.\nIt\u0027s all unfortunate, but nothing that is really this CL\u0027s fault.\n\nCan we maybe just add a comment in the tests.py to clarify that\u0027s really about mdss_write?",
+      "parentUuid": "030af064_7806c725",
+      "range": {
+        "startLine": 1033,
+        "startChar": 24,
+        "endLine": 1033,
+        "endChar": 52
+      },
+      "revId": "e1569cf1e4d8af9e80bcd361dd84349a257fd408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
