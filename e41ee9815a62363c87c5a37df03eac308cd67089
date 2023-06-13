@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36dcde24_55740982",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-13T16:25:51Z",
+      "side": 1,
+      "message": "How often would we need to use the ancestor here?\n\nI\u0027m worried that the Trace Processor / SQLite won\u0027t be able to optimise `LEFT JOIN ANCESTOR_SLICE(events.id) anc` bit away even if we are not querying the relevant rows.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 0
+      },
+      "revId": "e41ee9815a62363c87c5a37df03eac308cd67089",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c65b432_791fafd4",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-13T16:25:51Z",
+      "side": 1,
+      "message": "Let\u0027s briefly describe the idea here?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 13
+      },
+      "revId": "e41ee9815a62363c87c5a37df03eac308cd67089",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f11887_b92f7bda",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-13T16:25:51Z",
+      "side": 1,
+      "message": "You probably want to exclude instant events as well.",
+      "range": {
+        "startLine": 93,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 4
+      },
+      "revId": "e41ee9815a62363c87c5a37df03eac308cd67089",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0045527b_c5085fd9",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-13T16:25:51Z",
+      "side": 1,
+      "message": "LEFT JOIN (some threads might not have processes)",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 8
+      },
+      "revId": "e41ee9815a62363c87c5a37df03eac308cd67089",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "982c8bf3_25c9a1b8",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-13T16:25:51Z",
+      "side": 1,
+      "message": "Could we just query `thread_slice` here?",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 18
+      },
+      "revId": "e41ee9815a62363c87c5a37df03eac308cd67089",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

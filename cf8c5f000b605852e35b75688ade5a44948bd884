@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33fcccc5_8356e206",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-13T16:25:51Z",
+      "side": 1,
+      "message": "Could we be more explicit here and talk about \"intervals which do not have any child slices\" and give a specific example here?",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "cf8c5f000b605852e35b75688ade5a44948bd884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f61b49c_acf69f0c",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-13T16:25:51Z",
+      "side": 1,
+      "message": "nit: slice_id?\n\n(as we can have multiple intervals for the same \u0027id\u0027 now, which is very confusing for an id column)",
+      "range": {
+        "startLine": 73,
+        "startChar": 11,
+        "endLine": 73,
+        "endChar": 13
+      },
+      "revId": "cf8c5f000b605852e35b75688ade5a44948bd884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8b52f66_c0bdb5ed",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-13T16:25:51Z",
+      "side": 1,
+      "message": "This is not quite correct, right? We are talking about the final intervals here, not the original slices.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "cf8c5f000b605852e35b75688ade5a44948bd884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74fa57e3_709e701d",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-13T16:25:51Z",
+      "side": 1,
+      "message": "nit: COALESCE would be a bit more readable (it has the same meaning as IFNULL for two arguments, but its meaning for this case is a more more clearer, I would expect to see more of `IFNULL(x, 0)` statements for `ifnull`.",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 12
+      },
+      "revId": "cf8c5f000b605852e35b75688ade5a44948bd884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
