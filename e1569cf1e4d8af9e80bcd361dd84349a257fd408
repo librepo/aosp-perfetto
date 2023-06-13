@@ -118,6 +118,30 @@
       },
       "revId": "e1569cf1e4d8af9e80bcd361dd84349a257fd408",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3821617_5f9a2d5f",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 2005646
+      },
+      "writtenOn": "2023-06-13T17:11:48Z",
+      "side": 1,
+      "message": "Updated the CL with a brief comment in `parsing/tests.py`. (Lost the +2 with the update so you may need to re-stamp, thanks!)",
+      "parentUuid": "417dcac8_4c4f62e2",
+      "range": {
+        "startLine": 1033,
+        "startChar": 24,
+        "endLine": 1033,
+        "endChar": 52
+      },
+      "revId": "e1569cf1e4d8af9e80bcd361dd84349a257fd408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
