@@ -65,3 +65,75 @@ LEFT JOIN thread USING (utid)
 LEFT JOIN process process1 ON thread.upid = process1.upid
 LEFT JOIN process_track ON slice.track_id = process_track.id
 LEFT JOIN process process2 ON process_track.upid = process2.upid;
+
+-- All slices flattened, i.e. projected to their ancestor slice such that the deepest slices
+-- are preferred. This provides the capability to span join all slices with their 'self'
+-- thread_states.
+--
+-- @column id                 Alias for `slice.id`.
+-- @column ts                 Alias for `slice.ts`.
+-- @column dur                Alias for `slice.dur`.
+-- @column depth              Alias for `slice.depth`.
+-- @column name               Alias for `slice.name`.
+-- @column root_name          Alias for `ancestor.name` where ancestor.depth == 0.
+-- @column root_id            Alias for `ancestor.id` where ancestor.depth == 0.
+-- @column track_id           Alias for `slice.track_id`.
+-- @column utid               Alias for `thread.utid`.
+-- @column tid                Alias for `thread.tid`
+-- @column thread_name        Alias for `thread.name`.
+-- @column upid               Alias for `process.upid`.
+-- @column pid                Alias for `process.pid`.
+-- @column process_name       Alias for `process.name`.
+CREATE TABLE experimental_slice_flattened
+AS
+WITH
+  begins AS (
+    SELECT id, ts, name, track_id, depth
+    FROM slice
+    WHERE dur != -1
+  ),
+  ends AS (
+    SELECT
+      IFNULL(parent.id, current.id) AS id,
+      current.ts + current.dur AS ts,
+      IFNULL(parent.name, current.name) AS name,
+      current.track_id,
+      IFNULL(parent.depth, 0) AS depth
+    FROM slice current
+    LEFT JOIN slice parent
+      ON current.parent_id = parent.id
+    WHERE current.dur != -1
+  ),
+  events AS (
+    SELECT * FROM begins
+    UNION ALL
+    SELECT * FROM ends
+  ),
+  data AS (
+    SELECT
+      events.id,
+      events.ts,
+      LEAD(events.ts)
+        OVER (PARTITION BY IFNULL(anc.id, events.id) ORDER BY events.ts) - events.ts AS dur,
+      events.depth,
+      events.name,
+      IFNULL(anc.name, events.name) AS root_name,
+      IFNULL(anc.id, events.id) AS root_id,
+      events.track_id,
+      thread.utid,
+      thread.tid,
+      thread.name AS thread_name,
+      process.upid,
+      process.pid,
+      process.name AS process_name
+    FROM events
+    LEFT JOIN ANCESTOR_SLICE(events.id) anc
+      ON anc.depth = 0
+    JOIN thread_track
+      ON events.track_id = thread_track.id
+    JOIN thread
+      USING (utid)
+    JOIN process
+      USING (upid)
+  )
+SELECT * FROM data WHERE ts IS NOT NULL AND dur IS NOT NULL AND name IS NOT NULL;
