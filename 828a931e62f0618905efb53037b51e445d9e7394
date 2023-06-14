@@ -223,6 +223,30 @@
       },
       "revId": "828a931e62f0618905efb53037b51e445d9e7394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dfd8485_8bd5e8b0",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-14T16:30:42Z",
+      "side": 1,
+      "message": "Yes makes sense, thanks for flagging!",
+      "parentUuid": "aed49f87_3c435736",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 86
+      },
+      "revId": "828a931e62f0618905efb53037b51e445d9e7394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
