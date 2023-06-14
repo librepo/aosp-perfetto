@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fafa600_e4e7c0a0",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-06-14T16:23:47Z",
+      "side": 1,
+      "message": "Previous dcheck ended up firing for me locally on a machine with 22bit pid width! My current explanation is a pid reuse scenario, hence this if-condition now to be more robust against those unlikely cases.\n\nExtra string parsing is probably noise compared to actual procfs syscalls.",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 0
+      },
+      "revId": "f3a955c3ac5e6b1b69ea6a73a86b33dc00bd5415",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
