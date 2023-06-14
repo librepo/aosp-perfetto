@@ -199,6 +199,30 @@
       },
       "revId": "828a931e62f0618905efb53037b51e445d9e7394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aed49f87_3c435736",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-14T16:26:55Z",
+      "side": 1,
+      "message": "The way I think of Janky time is \"when did the user experience bad behaviour\" and that is after the missed vsyncs. \n\nEven if we had the green frames I would think you would want it to display the time it was visible on the screen right? so in https://screenshot.googleplex.com/BfCE2BwCdDCeZvy the first half of the janky interval would be the green frame that was presented right before, and the red frame would be the blue highlighted area.\n\nI\u0027m leaning towards this \"what did the user see\" for the top level Scroll Jank Summary as a pretty intuitive meaning that is easy to explain.\n\nI.E. this is the period of time the user had the \"wrong\" information on the screen. (either for a single frame or more).",
+      "parentUuid": "0f1f2ac8_c16ea812",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 86
+      },
+      "revId": "828a931e62f0618905efb53037b51e445d9e7394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
