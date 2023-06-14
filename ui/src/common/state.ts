@@ -239,6 +239,7 @@ export interface TrackState {
   labels?: string[];
   trackSortKey: TrackSortKey;
   trackGroup?: string;
+  hidden?: boolean;
   config: {
     trackId?: number;
     trackIds?: number[];

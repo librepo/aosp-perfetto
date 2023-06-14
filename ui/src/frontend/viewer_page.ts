@@ -244,20 +244,20 @@ class TraceViewer implements m.ClassComponent {
       const childTracks: AnyAttrsVnode[] = [];
       // The first track is the summary track, and is displayed as part of the
       // group panel, we don't want to display it twice so we start from 1.
-      if (!group.collapsed) {
-        for (let i = 1; i < group.tracks.length; ++i) {
-          const id = group.tracks[i];
-          childTracks.push(m(TrackPanel, {
-            key: `track-${group.id}-${id}`,
-            id,
-            selectable: true,
-          }));
-        }
+      for (let i = 1; i < group.tracks.length; ++i) {
+        const id = group.tracks[i];
+        if (globals.state.tracks[id].hidden) continue;
+        childTracks.push(m(TrackPanel, {
+          key: `track-${group.id}-${id}`,
+          id,
+          selectable: true,
+        }));
       }
+      if (childTracks.length === 0) continue;
       scrollingPanels.push(m(TrackGroup, {
         header: headerPanel,
         collapsed: group.collapsed,
-        childTracks,
+        childTracks: group.collapsed ? [] : childTracks,
       } as TrackGroupAttrs));
     }
 

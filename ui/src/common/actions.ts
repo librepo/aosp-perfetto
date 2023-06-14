@@ -457,6 +457,17 @@ export const StateActions = {
     }
   },
 
+  setTrackHidden(state: StateDraft, args: {trackId: string, hidden: boolean}):
+      void {
+        const track = assertExists(state.tracks[args.trackId]);
+        track.hidden = args.hidden;
+      },
+
+  toggleTrackHidden(state: StateDraft, args: {trackId: string}): void {
+    const track = assertExists(state.tracks[args.trackId]);
+    track.hidden = !(track.hidden || false);
+  },
+
   toggleTrackGroupCollapsed(state: StateDraft, args: {trackGroupId: string}):
       void {
         const id = args.trackGroupId;

@@ -37,7 +37,10 @@ import {Icons} from './semantic_icons';
 import {isTraceLoaded} from './sidebar';
 import {asTPTimestamp} from './sql_types';
 import {Button} from './widgets/button';
+import {Popup, PopupPosition} from './widgets/popup';
+import {TextInput} from './widgets/text_input';
 import {Timestamp} from './widgets/timestamp';
+import {Tree, TreeNode} from './widgets/tree';
 
 const FLAG_WIDTH = 16;
 const AREA_TRIANGLE_WIDTH = 10;
@@ -53,6 +56,105 @@ function getStartTimestamp(note: Note|AreaNote) {
     return globals.state.areas[note.areaId].start;
   } else {
     return note.timestamp;
+  }
+}
+
+class TrackFilter implements m.ClassComponent {
+  filter = '';
+
+  view() {
+    const trackGroups: Map<string, m.Child[]> = new Map;
+
+    for (const trackGroup of Object.values(globals.state.trackGroups)) {
+      trackGroups.set(trackGroup.id, []);
+    }
+
+    const tracks: string[] = [];
+
+    for (const track of Object.values(globals.state.tracks)) {
+      if (!track.name.match(this.filter)) continue;
+      if (track.kind === 'PROCESS_SCHEDULING_TRACK' ||
+          track.kind === 'PROCESS_SUMMARY_TRACK')
+        continue;
+      tracks.push(track.id);
+
+      const trackHidden = track.hidden || false;
+      if (track.trackGroup === undefined || !trackGroups.has(track.trackGroup))
+        continue;
+      trackGroups?.get(track.trackGroup)?.push(m(TreeNode, {
+        left: track.name,
+        right: m(Button, {
+          label: trackHidden ? 'Show' : 'Hide',
+          onclick: () => {
+            globals.dispatch(Actions.toggleTrackHidden({trackId: track.id}));
+            globals.rafScheduler.scheduleFullRedraw();
+          },
+        }),
+      }));
+    }
+
+    return [
+      m('.pf-search-bar', m(TextInput, {
+          oninput: (event: Event) => {
+            const eventTarget = event.target as HTMLTextAreaElement;
+            this.filter = eventTarget.value;
+            globals.rafScheduler.scheduleFullRedraw();
+          },
+          value: this.filter,
+          placeholder: 'Track regex',
+        })),
+      m(Button, {
+        label: this.filter === '' ? 'Show all' : 'Show matching',
+        onclick: () => {
+          for (const track of tracks) {
+            globals.dispatch(
+                Actions.setTrackHidden({trackId: track, hidden: false}));
+            globals.rafScheduler.scheduleFullRedraw();
+          }
+        },
+      }),
+      m(Button, {
+        label: this.filter === '' ? 'Hide all' : 'Hide matching',
+        onclick: () => {
+          for (const track of tracks) {
+            globals.dispatch(
+                Actions.setTrackHidden({trackId: track, hidden: true}));
+            globals.rafScheduler.scheduleFullRedraw();
+          }
+        },
+      }),
+      this.filter !== '',
+      m(Button, {
+        label: 'Save preset',
+        onclick: () => {
+          alert('Saved! (I promise)');
+        },
+      }),
+      m(Tree, Array.from(trackGroups.entries()).map(([key, value]) => {
+        if (value.length === 0) return null;
+        return m(
+            TreeNode,
+            {
+              left: globals.state.trackGroups[key].name,
+              /* right: m('div', {
+                style: {
+                  display: 'flex',
+                  'flex-direction': 'row',
+                  'justify-content': 'flex-start',
+                },
+              }, [
+                m(Button, {
+                  label: 'Show all',
+                }),
+                m(Button, {
+                  label: 'Hide all',
+                }),
+              ]), */
+              collapsed: true,
+            },
+            ...value);
+      })),
+    ];
   }
 }
 
@@ -78,6 +180,10 @@ export class NotesPanel extends Panel {
     const allCollapsed = Object.values(globals.state.trackGroups)
                              .every((group) => group.collapsed);
 
+    let tracksHidden = 0;
+    for (const track of Object.values(globals.state.tracks)) {
+      if (track.hidden) tracksHidden++;
+    }
     return m(
         '.notes-panel',
         {
@@ -109,6 +215,15 @@ export class NotesPanel extends Panel {
                 m('i.material-icons',
                   {title: 'Clear all pinned tracks'},
                   'clear_all')),
+              m(
+                  Popup,
+                  {
+                    trigger:
+                        m(Button, {label: `${tracksHidden} tracks hidden`}),
+                    position: PopupPosition.Right,
+                  },
+                  m(TrackFilter),
+                  ),
             ] :
             '');
   }

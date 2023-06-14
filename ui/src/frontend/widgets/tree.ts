@@ -56,6 +56,10 @@ interface TreeNodeAttrs {
 
 export class TreeNode implements m.ClassComponent<TreeNodeAttrs> {
   private collapsed = false;
+  constructor({attrs}: m.CVnode<TreeNodeAttrs>) {
+    this.collapsed = attrs.collapsed || false;
+  }
+
   view(vnode: m.CVnode<TreeNodeAttrs>): m.Children {
     const {children, attrs, attrs: {left, onCollapseChanged = () => {}}} =
         vnode;
@@ -66,7 +70,7 @@ export class TreeNode implements m.ClassComponent<TreeNodeAttrs> {
         },
         m('span.pf-tree-gutter', {
           onclick: () => {
-            this.collapsed = !this.isCollapsed(vnode);
+            this.collapsed = !this.collapsed;
             onCollapseChanged(this.collapsed, attrs);
             globals.rafScheduler.scheduleFullRedraw();
           },
@@ -92,7 +96,7 @@ export class TreeNode implements m.ClassComponent<TreeNodeAttrs> {
     if (loading) {
       return 'pf-loading';
     } else if (hasChildren(vnode) || showCaret) {
-      if (this.isCollapsed(vnode)) {
+      if (this.collapsed) {
         return 'pf-collapsed';
       } else {
         return 'pf-expanded';
@@ -104,20 +108,11 @@ export class TreeNode implements m.ClassComponent<TreeNodeAttrs> {
 
   private renderRight(vnode: m.CVnode<TreeNodeAttrs>) {
     const {attrs: {right, summary}} = vnode;
-    if (hasChildren(vnode) && this.isCollapsed(vnode)) {
+    if (hasChildren(vnode) && this.collapsed) {
       return m('.pf-tree-right', summary ?? right);
     } else {
       return m('.pf-tree-right', right);
     }
-  }
-
-  private isCollapsed({attrs}: m.Vnode<TreeNodeAttrs>): boolean {
-    // If collapsed is omitted, use our local collapsed state instead.
-    const {
-      collapsed = this.collapsed,
-    } = attrs;
-
-    return collapsed;
   }
 }
 
