@@ -247,6 +247,54 @@
       },
       "revId": "828a931e62f0618905efb53037b51e445d9e7394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcaf004c_c626ca2c",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-14T17:22:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff3cc8a0_d4a7d935",
+      "range": {
+        "startLine": 44,
+        "startChar": 52,
+        "endLine": 44,
+        "endChar": 59
+      },
+      "revId": "828a931e62f0618905efb53037b51e445d9e7394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d039748b_4554bdda",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-14T17:22:35Z",
+      "side": 1,
+      "message": "Updated to calculations to account for the vsync_interval.",
+      "parentUuid": "1dfd8485_8bd5e8b0",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 86
+      },
+      "revId": "828a931e62f0618905efb53037b51e445d9e7394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
