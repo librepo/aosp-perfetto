@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c294bc48_6cf61e9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T17:05:08Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "f3a955c3ac5e6b1b69ea6a73a86b33dc00bd5415",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fafa600_e4e7c0a0",
@@ -19,6 +36,76 @@
         "startChar": 0,
         "endLine": 322,
         "endChar": 0
+      },
+      "revId": "f3a955c3ac5e6b1b69ea6a73a86b33dc00bd5415",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acc9bf1a_f78700ad",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T17:05:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4fafa600_e4e7c0a0",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 0
+      },
+      "revId": "f3a955c3ac5e6b1b69ea6a73a86b33dc00bd5415",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41b0040d_37b35ea0",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T17:05:08Z",
+      "side": 1,
+      "message": "Nit: I\u0027d document the returned value also here, but maybe having it in the .cc is enough",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 6
+      },
+      "revId": "f3a955c3ac5e6b1b69ea6a73a86b33dc00bd5415",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31bb3ff5_78753be6",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T17:05:08Z",
+      "side": 1,
+      "message": "Optional: maybe we want to use a lambda to allow for better inlining?",
+      "range": {
+        "startLine": 119,
+        "startChar": 26,
+        "endLine": 119,
+        "endChar": 63
       },
       "revId": "f3a955c3ac5e6b1b69ea6a73a86b33dc00bd5415",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a759e4a4_ff102b00",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T17:05:08Z",
+      "side": 0,
+      "message": "Fantastic, thanks!",
+      "range": {
+        "startLine": 204,
+        "startChar": 2,
+        "endLine": 204,
+        "endChar": 46
+      },
+      "revId": "179b5cecd2c8b6a1a331eceb3b626169ed3f47a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
