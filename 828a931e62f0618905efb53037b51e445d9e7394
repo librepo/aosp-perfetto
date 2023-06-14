@@ -89,6 +89,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c33281_cbe6fc05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-14T15:02:15Z",
+      "side": 1,
+      "message": "I fixed this bug today in the morning 😊 https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2624432",
+      "parentUuid": "2a2960a7_393164ce",
+      "revId": "828a931e62f0618905efb53037b51e445d9e7394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff3cc8a0_d4a7d935",
@@ -149,6 +167,30 @@
       "side": 1,
       "message": "Actually I have strong opinions looking a bit deeper:\n\nhttps://screenshot.googleplex.com/5KntufsnVX5LLvT\n\nThis looks like one large janky period but was two individual janks of one frame in quick sucession.\n\nnot one jank of 4 frames. Adding the vsync_interval would have made them separate and this immediately apparent.",
       "parentUuid": "687adece_81961284",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 86
+      },
+      "revId": "828a931e62f0618905efb53037b51e445d9e7394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1f2ac8_c16ea812",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-14T15:02:15Z",
+      "side": 1,
+      "message": "Yeah I thought about this, was thinking about the prototype where we represent each frame as a slice of 16ms, and longer boxes should be red, shorter boxes should be green.\n\nif we are not representing green, frames, what you\u0027re saying makes perfect sense, so it really depends on what we\u0027re going with here!",
+      "parentUuid": "566a6480_b79b77f8",
       "range": {
         "startLine": 44,
         "startChar": 4,
