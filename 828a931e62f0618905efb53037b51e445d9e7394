@@ -16,6 +16,52 @@
       "message": "Thanks for the update!",
       "revId": "828a931e62f0618905efb53037b51e445d9e7394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff3cc8a0_d4a7d935",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-14T14:18:49Z",
+      "side": 1,
+      "message": "1e6?",
+      "range": {
+        "startLine": 44,
+        "startChar": 52,
+        "endLine": 44,
+        "endChar": 59
+      },
+      "revId": "828a931e62f0618905efb53037b51e445d9e7394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "687adece_81961284",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-14T14:18:49Z",
+      "side": 1,
+      "message": "frame_jank_ts is from the previous frame\u0027s presentation should it be from the missed vsync? I.E. things hadn\u0027t gone wrong at the time of the previous presentation it went wrong when we missed the presentation?\n\nI.E.\n\n```\ns.ts + s.dur - (e.delay_since_last_frame * 1000000) + vsync_interval\n```\n\n?\n\nOmar thoughts? I could be convinced either way: https://screenshot.googleplex.com/BfCE2BwCdDCeZvy",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 86
+      },
+      "revId": "828a931e62f0618905efb53037b51e445d9e7394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
