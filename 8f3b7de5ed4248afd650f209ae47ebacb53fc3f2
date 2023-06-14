@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "279ea229_d8fdb1dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-14T14:10:36Z",
+      "side": 1,
+      "message": "Thanks, look really nice! Finishing touches here.",
+      "revId": "8f3b7de5ed4248afd650f209ae47ebacb53fc3f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0aeb9c0_696a661f",
+        "filename": "ui/src/common/internal_layout_utils.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-14T14:10:36Z",
+      "side": 1,
+      "message": "ultra-nit: space after comma",
+      "range": {
+        "startLine": 38,
+        "startChar": 38,
+        "endLine": 38,
+        "endChar": 40
+      },
+      "revId": "8f3b7de5ed4248afd650f209ae47ebacb53fc3f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a15a12_66c3c7fd",
+        "filename": "ui/src/frontend/named_slice_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-14T14:10:36Z",
+      "side": 1,
+      "message": "Do we need to export this function?",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 6
+      },
+      "revId": "8f3b7de5ed4248afd650f209ae47ebacb53fc3f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd5a5f3b_e5758c42",
+        "filename": "ui/src/tracks/custom_sql_table_slices/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-14T14:10:36Z",
+      "side": 1,
+      "message": "Could we import GenericSliceDetailsTabConfig directly and get rid of the SqlObjectDetailsTabConfig alias?",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "8f3b7de5ed4248afd650f209ae47ebacb53fc3f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2982590_b41043eb",
+        "filename": "ui/src/tracks/custom_sql_table_slices/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-14T14:10:36Z",
+      "side": 1,
+      "message": "Hm, do we actually need columns here? I think that we need them only for the slice details, and with the current separation of getSqlDataSource and getDetailsPanel?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "8f3b7de5ed4248afd650f209ae47ebacb53fc3f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb1ae78c_be3dd995",
+        "filename": "ui/src/tracks/custom_sql_table_slices/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-14T14:10:36Z",
+      "side": 1,
+      "message": "I would split GenericSliceDetailsTabConfig into two parts:\n\n```\n\ninterface GenericSliceDetailsTabConfigBase {\n  sqlTableName: string,\n  title: string\n  columns: string[],\n}\n\ntype GenericSliceDetailsTabConfig \u003d GenericSliceDetailsTabConfigBase \u0026 {\n  id: number;\n  ts: TPTime;\n  dur: TPDuration;\n}\n\n```\n\nThen we can avoid passing the awkward `id: -1` in the config below, require GenericSliceDetailsTabConfigBase here and having details_panel merge the data from the Selection and GenericSliceDetailsTabConfigBase into GenericSliceDetailsTabConfig.",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 35
+      },
+      "revId": "8f3b7de5ed4248afd650f209ae47ebacb53fc3f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a65a4f7_7219512d",
+        "filename": "ui/src/tracks/custom_sql_table_slices/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-14T14:10:36Z",
+      "side": 1,
+      "message": "If we make it abstract, we won\u0027t need to declare the kind / create method / register in the registry.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "8f3b7de5ed4248afd650f209ae47ebacb53fc3f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "866a26bf_53cd4924",
+        "filename": "ui/src/tracks/custom_sql_table_slices/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-14T14:10:36Z",
+      "side": 1,
+      "message": "Could we mark it as abstract (getDetailsPanel as well)?",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "8f3b7de5ed4248afd650f209ae47ebacb53fc3f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f86075_c2549f88",
+        "filename": "ui/src/tracks/custom_sql_table_slices/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-14T14:10:36Z",
+      "side": 1,
+      "message": "nit: getDetailsPanel as well?",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 17
+      },
+      "revId": "8f3b7de5ed4248afd650f209ae47ebacb53fc3f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4755df8a_06719b84",
+        "filename": "ui/src/tracks/custom_sql_table_slices/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-14T14:10:36Z",
+      "side": 1,
+      "message": "nit: formatting?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "8f3b7de5ed4248afd650f209ae47ebacb53fc3f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ea0700_ff2d26bd",
+        "filename": "ui/src/tracks/scroll_jank/scroll_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-14T14:10:36Z",
+      "side": 1,
+      "message": "Do we need to pass it here?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 70
+      },
+      "revId": "8f3b7de5ed4248afd650f209ae47ebacb53fc3f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
