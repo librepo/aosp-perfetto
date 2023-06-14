@@ -49,7 +49,7 @@ export class TopLevelJankTrack extends NamedSliceTrack {
         ts,
         dur,
         1 AS depth
-      FROM chrome_scroll_jank_intervals_v2
+      FROM chrome_scroll_jank_intervals_v3
      )
      SELECT
        ROW_NUMBER() OVER(ORDER BY ts) AS id,

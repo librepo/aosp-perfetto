@@ -61,7 +61,7 @@ export class TopLevelEventLatencyTrack extends NamedSliceTrack {
             'sub_cause_of_jank',
           ],
           layoutParams: {ts: 'ts', dur: 'dur'},
-          sourceTable: 'chrome_janky_event_latencies_v2',
+          sourceTable: 'chrome_janky_event_latencies_v3',
         }) +
         `;`;
 
