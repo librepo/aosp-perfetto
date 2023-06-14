@@ -16,6 +16,74 @@
       "message": "Thanks Andrew! 😊\n\nSteve, would you mind being the main reviewer for this? I think you have a better idea than me about how the CSS ought to work. Cheers!",
       "revId": "ce2e7305bbbc4b4363fc3f72c823ec858110dd4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58997eab_aaa2843e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-14T08:12:23Z",
+      "side": 1,
+      "message": "Hey, thanks for the CL!\n\nDark mode is something we\u0027ve considered but ultimately decided wasn\u0027t worth the maintenance. It\u0027s quite easy to break when adding new features and we don\u0027t want to add it to the overhead of testing.\n\nThat being said, we\u0027re happy to accept this CL as long as it\u0027s hidden behind a feature flag, and with the understanding we won\u0027t put any effort into maintaining dark mode going forward so it may be subject to sporadic breakages.\n\nCould you please update the following:\na) Make light mode look exactly how it did before. I.e. the integration/screenshot tests should pass.\nb) Put everything behind a flag. When the flag is disabled, the toggle button should not be present and the UI should be in light mode regardless of the browser\u0027s `prefers-color-scheme` or setting in local storage.",
+      "revId": "ce2e7305bbbc4b4363fc3f72c823ec858110dd4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a68f4499_e50dd591",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-14T08:12:23Z",
+      "side": 1,
+      "message": "Can you add `color-scheme: dark;` when in dark mode to change the scrollbars and other browser elements.",
+      "revId": "ce2e7305bbbc4b4363fc3f72c823ec858110dd4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0363b4ee_5d2b414f",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-14T08:12:23Z",
+      "side": 1,
+      "message": "Could you use the material icons for dark and light mode here?\nI.e. https://fonts.google.com/icons?selected\u003dMaterial+Symbols+Outlined:dark_mode and https://fonts.google.com/icons?selected\u003dMaterial+Symbols+Outlined:light_mode.",
+      "revId": "ce2e7305bbbc4b4363fc3f72c823ec858110dd4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c9a7be2_55818fcf",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-14T08:12:23Z",
+      "side": 1,
+      "message": "Can we have some way to toggle back to \"auto\" i.e. to respect the `prefers-color-scheme` media query.",
+      "revId": "ce2e7305bbbc4b4363fc3f72c823ec858110dd4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
