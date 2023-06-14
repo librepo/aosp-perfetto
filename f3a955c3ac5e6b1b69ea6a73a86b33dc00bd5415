@@ -88,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9eeeb8c_3aededf0",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-06-14T17:22:26Z",
+      "side": 1,
+      "message": "I think it\u0027s quite specific to what\u0027s needed by the callsites, so I don\u0027t see a need to document it at the header level.",
+      "parentUuid": "41b0040d_37b35ea0",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 6
+      },
+      "revId": "f3a955c3ac5e6b1b69ea6a73a86b33dc00bd5415",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31bb3ff5_78753be6",
@@ -101,6 +125,30 @@
       "writtenOn": "2023-06-14T17:05:08Z",
       "side": 1,
       "message": "Optional: maybe we want to use a lambda to allow for better inlining?",
+      "range": {
+        "startLine": 119,
+        "startChar": 26,
+        "endLine": 119,
+        "endChar": 63
+      },
+      "revId": "f3a955c3ac5e6b1b69ea6a73a86b33dc00bd5415",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30451346_cda7c32d",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-06-14T17:22:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31bb3ff5_78753be6",
       "range": {
         "startLine": 119,
         "startChar": 26,
