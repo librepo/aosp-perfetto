@@ -22,6 +22,30 @@
       },
       "revId": "57d840202e50f3374e6eb3c57cd1d2c834dcd3b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "268611e2_dab27441",
+        "filename": "include/perfetto/public/pb_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T17:11:56Z",
+      "side": 1,
+      "message": "I think in C++ I don\u0027t need anything, it\u0027s a keyword (`\u003ctype_traits\u003e` is just in the cppreference.com example). In C11 I need `\u003cassert.h\u003e`",
+      "parentUuid": "41b899b6_7ac2a868",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "57d840202e50f3374e6eb3c57cd1d2c834dcd3b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
