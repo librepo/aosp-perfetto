@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef813865_0d29c8c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-14T10:53:21Z",
+      "side": 1,
+      "message": "Did you do a pass through the rest of the script and checked any other GROUP BY for their default picks?",
+      "revId": "4d4eb66c6a95b418054e146db60ee4fa3afa18dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
