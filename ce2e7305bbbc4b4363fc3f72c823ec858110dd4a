@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a03176df_de7d5ed8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2012010
+      },
+      "writtenOn": "2023-06-14T15:10:53Z",
+      "side": 1,
+      "message": "While superficially I am offering a dark mode and light mode implementation, I am also trying to offer to unify a lot of the color definitions that can be found in many diverse places such as typescript and scss code into a more maintainable 3 variables. \nFor this reason, I believe that making the new screenshot look exactly as it did before may be impossible since a number of colors were only slightly different from one another.\nFrom another standpoint, this would not only offer dark mode, but also pave the way for more theming options such as different varieties of visual impairments.",
+      "parentUuid": "58997eab_aaa2843e",
+      "revId": "ce2e7305bbbc4b4363fc3f72c823ec858110dd4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a68f4499_e50dd591",
         "filename": "ui/src/assets/common.scss",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2023-06-14T08:12:23Z",
       "side": 1,
       "message": "Can you add `color-scheme: dark;` when in dark mode to change the scrollbars and other browser elements.",
+      "revId": "ce2e7305bbbc4b4363fc3f72c823ec858110dd4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a327dbea_58cde3b2",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 2012010
+      },
+      "writtenOn": "2023-06-14T15:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a68f4499_e50dd591",
       "revId": "ce2e7305bbbc4b4363fc3f72c823ec858110dd4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2023-06-14T08:12:23Z",
       "side": 1,
       "message": "Could you use the material icons for dark and light mode here?\nI.e. https://fonts.google.com/icons?selected\u003dMaterial+Symbols+Outlined:dark_mode and https://fonts.google.com/icons?selected\u003dMaterial+Symbols+Outlined:light_mode.",
+      "revId": "ce2e7305bbbc4b4363fc3f72c823ec858110dd4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e0cee03_b633ba12",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 2012010
+      },
+      "writtenOn": "2023-06-14T15:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0363b4ee_5d2b414f",
       "revId": "ce2e7305bbbc4b4363fc3f72c823ec858110dd4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
