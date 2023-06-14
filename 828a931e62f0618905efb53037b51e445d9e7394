@@ -62,6 +62,30 @@
       },
       "revId": "828a931e62f0618905efb53037b51e445d9e7394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "566a6480_b79b77f8",
+        "filename": "src/trace_processor/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-14T14:22:01Z",
+      "side": 1,
+      "message": "Actually I have strong opinions looking a bit deeper:\n\nhttps://screenshot.googleplex.com/5KntufsnVX5LLvT\n\nThis looks like one large janky period but was two individual janks of one frame in quick sucession.\n\nnot one jank of 4 frames. Adding the vsync_interval would have made them separate and this immediately apparent.",
+      "parentUuid": "687adece_81961284",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 86
+      },
+      "revId": "828a931e62f0618905efb53037b51e445d9e7394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
