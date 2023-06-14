@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a2960a7_393164ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-14T14:53:03Z",
+      "side": 1,
+      "message": "Interestingly the PipelineReporter seems to be submitting frames and they don\u0027t seem to be the main/impl split: https://screenshot.googleplex.com/3eAsaDefnn4etAM\n\nBut EventLatency is not",
+      "parentUuid": "8e823702_9fd78feb",
+      "revId": "828a931e62f0618905efb53037b51e445d9e7394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff3cc8a0_d4a7d935",
