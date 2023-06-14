@@ -213,6 +213,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a4e6453_47a50b83",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "We removed groups",
+      "parentUuid": "7f77afca_0768d7a9",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "004c56e2_4963b016",
@@ -402,6 +426,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e8533eb_1b4c2ad0",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "Again, the name has been simplified a little bit due to the category renaming to `PerfettoTeCategoryImplRegisterCb`, which I think makes it more readable.\n\nHopefully this is ok now?",
+      "parentUuid": "bbd51497_077a76d5",
+      "range": {
+        "startLine": 102,
+        "startChar": 35,
+        "endLine": 102,
+        "endChar": 67
+      },
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a85c367_961e10c7",
@@ -439,6 +487,30 @@
       "side": 1,
       "message": "Since C doesn\u0027t have classes with methods, when I\u0027m using the first param as \"this\" object, I want to prefix the function with the type of object that it\u0027s accepting.",
       "parentUuid": "8a85c367_961e10c7",
+      "range": {
+        "startLine": 112,
+        "startChar": 35,
+        "endLine": 112,
+        "endChar": 69
+      },
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf67b18_0e77f98f",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "The names have been simplified a bit due to the Category rename. Hopefully it should be simple enough now.",
+      "parentUuid": "bc1bf1fb_49ac7797",
       "range": {
         "startLine": 112,
         "startChar": 35,
@@ -533,6 +605,30 @@
       "side": 1,
       "message": "Since C doesn\u0027t have classes with methods, when I\u0027m using the first param as \"this\" object, I want to prefix the function with the type of object that it\u0027s accepting.",
       "parentUuid": "69cef798_b33745ac",
+      "range": {
+        "startLine": 123,
+        "startChar": 35,
+        "endLine": 123,
+        "endChar": 64
+      },
+      "revId": "b96d110dce00ffe30c7a29a9362938e081508583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12936780_27602796",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "The name has been simplified due to the category rename. I think it\u0027s ok now, but please let me know.",
+      "parentUuid": "483070e9_6b136a88",
       "range": {
         "startLine": 123,
         "startChar": 35,

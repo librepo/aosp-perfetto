@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ae3cdd_a835ac59",
+        "filename": "examples/shared_lib/example_shlib_track_event.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "We removed groups",
+      "parentUuid": "1e08949a_7cb33815",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2cee00c_f6a5e5f7",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-06-13T16:58:03Z",
       "side": 1,
       "message": "okay this name needs to be shorter. Can this be just PerfettoTeObserveCategory or PerfettoTeOnCategoryChange ?",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f15cdc22_989e8e44",
+        "filename": "examples/shared_lib/example_shlib_track_event.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "The name has been simplified a bit due to the Category renaming. It\u0027s `PerfettoTeCategoryRegisterCb` now",
+      "parentUuid": "c2cee00c_f6a5e5f7",
       "range": {
         "startLine": 82,
         "startChar": 2,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0737a90b_e22eb1c7",
+        "filename": "examples/shared_lib/example_shlib_track_event.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "I\u0027m not sure how I would make it the default behavior without introducing another macro",
+      "parentUuid": "723e7c50_7802a8f8",
+      "range": {
+        "startLine": 93,
+        "startChar": 33,
+        "endLine": 93,
+        "endChar": 60
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50440554_4b8c738e",
         "filename": "examples/shared_lib/example_shlib_track_event.c",
         "patchSetId": 33
@@ -117,6 +189,30 @@
       "writtenOn": "2023-06-13T16:58:03Z",
       "side": 1,
       "message": "what does FORCE_LL do? :)",
+      "range": {
+        "startLine": 112,
+        "startChar": 68,
+        "endLine": 112,
+        "endChar": 76
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7521e46_d2b21dc1",
+        "filename": "examples/shared_lib/example_shlib_track_event.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "This forces the use of the low-level ABI. I\u0027m using it for testing my implementation.",
+      "parentUuid": "50440554_4b8c738e",
       "range": {
         "startLine": 112,
         "startChar": 68,
@@ -152,6 +248,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f723ab2_d84bc1fc",
+        "filename": "include/perfetto/public/abi/thread_utils_abi.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "The reason I want this is that in general this might not be a simple system (or library) call. In fuchsia this uses TLS and needs a call into the perfetto ABI. If I need to have an ABI call I\u0027d rather do it on all platforms, for consistency.",
+      "parentUuid": "c1e17a25_1e768769",
+      "range": {
+        "startLine": 48,
+        "startChar": 37,
+        "endLine": 48,
+        "endChar": 56
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f0f2adc_93997fbf",
         "filename": "include/perfetto/public/abi/track_event_abi.h",
         "patchSetId": 33
@@ -163,6 +283,30 @@
       "writtenOn": "2023-06-13T16:58:03Z",
       "side": 1,
       "message": "micro-nit: just for consistency, you called it num_ above (num_tags) and n_ here. Pick one (num_ is a bit nicer if you ask me)",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 15
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d90b20a0_bf5f0041",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "We removed groups",
+      "parentUuid": "9f0f2adc_93997fbf",
       "range": {
         "startLine": 54,
         "startChar": 9,
@@ -198,6 +342,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a823f5f_208f0ff7",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "Good point, I\u0027ve changed the name to \"any\", hopefully that makes it clearer.",
+      "parentUuid": "a5a03d43_2a5a4649",
+      "range": {
+        "startLine": 67,
+        "startChar": 16,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d463be6e_ba736583",
         "filename": "include/perfetto/public/abi/track_event_abi.h",
         "patchSetId": 33
@@ -209,6 +377,30 @@
       "writtenOn": "2023-06-13T16:58:03Z",
       "side": 1,
       "message": "Uh this is a bit confusing. This seems to imply that every time you want to register a category, a group must be created ???",
+      "range": {
+        "startLine": 69,
+        "startChar": 31,
+        "endLine": 70,
+        "endChar": 44
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe538ef9_82e0d563",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "Fair. I removed groups now, so this problem doesn\u0027t exist anymore.",
+      "parentUuid": "d463be6e_ba736583",
       "range": {
         "startLine": 69,
         "startChar": 31,
@@ -242,6 +434,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30364539_b7c743bc",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a15b96c2_23dce40f",
+      "range": {
+        "startLine": 79,
+        "startChar": 35,
+        "endLine": 79,
+        "endChar": 51
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfc46277_98e5a143",
@@ -255,6 +471,30 @@
       "writtenOn": "2023-06-13T16:58:03Z",
       "side": 1,
       "message": "a small comment that says:\n\n\"This tries to cover the most common cases of track event. When hitting these we minimize binary size at the trace-event call site but we trade-off the ability to use edge features (e.g. X,Y,Z) that instead require the more verbose low-level API\"\n\nmakes it easier to understand what \"High level\" is about 😊",
+      "range": {
+        "startLine": 25,
+        "startChar": 38,
+        "endLine": 25,
+        "endChar": 39
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76465f90_feb5028a",
+        "filename": "include/perfetto/public/abi/track_event_hl_abi.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "cfc46277_98e5a143",
       "range": {
         "startLine": 25,
         "startChar": 38,
@@ -288,6 +528,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69bf79ab_a37bbd0a",
+        "filename": "include/perfetto/public/abi/track_event_hl_abi.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "015f44e3_5618cc62",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 8
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "547a853c_9c268bd5",
@@ -301,6 +565,30 @@
       "writtenOn": "2023-06-13T16:58:03Z",
       "side": 1,
       "message": "Don\u0027t you need a tag to tell which one has been used? otherwise how do you know which one to read back?",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 7
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bb008ac_3cf7391c",
+        "filename": "include/perfetto/public/abi/track_event_hl_abi.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "The tag is part of header. If `header.type` is `PERFETTO_TE_HL_EXTRA_TYPE_INT64_COUNTER`, int64_value is used. If `header.type` is `PERFETTO_TE_HL_EXTRA_TYPE_DOUBLE_COUNTER`, double_counter is used.",
+      "parentUuid": "547a853c_9c268bd5",
       "range": {
         "startLine": 99,
         "startChar": 2,
@@ -334,6 +622,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b56965e_de1b83d4",
+        "filename": "include/perfetto/public/abi/track_event_hl_abi.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "Makes sense, thanks!",
+      "parentUuid": "8098d063_7ba2f3f4",
+      "range": {
+        "startLine": 135,
+        "startChar": 18,
+        "endLine": 135,
+        "endChar": 25
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c43202f8_6f968f61",
@@ -357,6 +669,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdbe41b8_5af9d7ca",
+        "filename": "include/perfetto/public/abi/track_event_ll_abi.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c43202f8_6f968f61",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 2
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e07d01f4_9a9c674d",
@@ -370,6 +706,30 @@
       "writtenOn": "2023-06-13T16:58:03Z",
       "side": 1,
       "message": "given this is only 2 elements might be more effective to pass it by value than adding an indirection layer (same rule of why std::string_view should be passed by value.\nSee also https://source.chromium.org/chromium/chromium/src/+/refs/heads/main:base/strings/string_piece.h;l\u003d13;drc\u003d1486850541d21b2aab1739e5a1958aa95c67e15f",
+      "range": {
+        "startLine": 57,
+        "startChar": 17,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a55d8c28_f876c973",
+        "filename": "include/perfetto/public/abi/track_event_ll_abi.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e07d01f4_9a9c674d",
       "range": {
         "startLine": 57,
         "startChar": 17,
@@ -405,6 +765,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "029132f1_4abff5a3",
+        "filename": "include/perfetto/public/abi/track_event_ll_abi.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "Yes we could use it for anything. I\u0027m using it for category iids for example (64-bit integers).",
+      "parentUuid": "3a9ae1c3_b3d98ec9",
+      "range": {
+        "startLine": 101,
+        "startChar": 23,
+        "endLine": 101,
+        "endChar": 34
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f91a01c_ed7ee8d3",
         "filename": "include/perfetto/public/protos/trace/interned_data/interned_data.pzc.h",
         "patchSetId": 33
@@ -416,6 +800,24 @@
       "writtenOn": "2023-06-13T16:58:03Z",
       "side": 1,
       "message": "add a comment expaining how these have been generated and how to keep up to date?",
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c2df550_68263c67",
+        "filename": "include/perfetto/public/protos/trace/interned_data/interned_data.pzc.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "I moved this to a separate CL.",
+      "parentUuid": "8f91a01c_ed7ee8d3",
       "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -443,6 +845,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ebb49d_b5db6943",
+        "filename": "include/perfetto/public/te_category_macros.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "We removed the groups",
+      "parentUuid": "5c8976a7_d254b9ac",
+      "range": {
+        "startLine": 160,
+        "startChar": 20,
+        "endLine": 160,
+        "endChar": 54
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0763ca14_fd0fdb0d",
@@ -456,6 +882,30 @@
       "writtenOn": "2023-06-13T16:58:03Z",
       "side": 1,
       "message": "From commentary offline, let\u0027s get rid of groups and make all this just\n\n```\n// ABI, Both for sta + dyn\nstruct PerfettoTeCategoryDescriptor {\n  // The category name. Null terminated string.\n  const char* name;\n  // A human readable string shown by the tracing service when listing the data\n  // sources. Null terminated string.\n  const char* desc;\n  // List of tags, can be null if num_tags is 0. Array of pointers to null\n  // terminated strings.\n  const char** tags;\n  // Number of elements in the `tags` array.\n  size_t num_tags;\n};\n\nstruct PerfettoTeCategory {\n  PERFETTO_ATOMIC(bool) * enabled;\n  struct PerfettoTeCategoryImpl* impl;\n  struct PerfettoTeCategoryDescriptor descriptor;\n  uint64_t cat_iid;\n};\n\n// Opaque on the other side\nstruct PerfettoTeCategoryImpl {\n  struct Callback {\n    PerfettoTeRegisteredCategoryImplCb cb;\n    void* user_arg;\n  };\n  std::atomic\u003cbool\u003e flag{false};\n  std::atomic\u003cuint8_t\u003e instances{0};\n  uint64_t iid;\n  bool is_group;\n  std::vector\u003cCallback\u003e callbacks;\n};\n\n\n```",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f30760_30a7c3a8",
+        "filename": "include/perfetto/public/track_event.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0763ca14_fd0fdb0d",
       "range": {
         "startLine": 39,
         "startChar": 7,

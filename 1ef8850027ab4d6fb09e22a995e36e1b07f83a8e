@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4fffb0_08623e99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "Thanks a lot for your review! I think removing category groups made the naming a lot simpler. PTAL, thanks!",
+      "revId": "1ef8850027ab4d6fb09e22a995e36e1b07f83a8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

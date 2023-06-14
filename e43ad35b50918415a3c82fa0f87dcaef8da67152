@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "483d0ba1_5012c53e",
+        "filename": "examples/shared_lib/example_shlib_track_event.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "I think the most common track is going to be the NAMED_TRACK",
+      "parentUuid": "895cb395_025ccef6",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 53
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4919731_8c8881e7",
         "filename": "examples/shared_lib/example_shlib_track_event.c",
         "patchSetId": 29
@@ -874,6 +898,30 @@
       "side": 1,
       "message": "let\u0027s chat offline about naming. IMHO these rules make the names not nice to look at when they are used in the client code.",
       "parentUuid": "81ba96ad_a60f80e2",
+      "range": {
+        "startLine": 48,
+        "startChar": 29,
+        "endLine": 48,
+        "endChar": 55
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4506a8_75537e44",
+        "filename": "include/perfetto/public/track_event.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-14T10:56:06Z",
+      "side": 1,
+      "message": "The names have been simplified a bit due to the Category rename. Hopefully it should be simple enough now.",
+      "parentUuid": "597dd775_4c80eb17",
       "range": {
         "startLine": 48,
         "startChar": 29,
