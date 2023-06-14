@@ -125,7 +125,7 @@ DROP VIEW IF EXISTS chrome_merged_frame_view_with_jank;
 CREATE VIEW chrome_merged_frame_view_with_jank AS
 SELECT
   id,
-  start_ts,
+  MAX(start_ts) AS start_ts,
   scroll_id,
   scroll_update_id,
   GROUP_CONCAT(scroll_update_id,',') AS encapsulated_scroll_ids,
