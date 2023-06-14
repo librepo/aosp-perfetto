@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "444547d7_e67c02cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-14T14:56:04Z",
+      "side": 1,
+      "message": "Although the pipeline report says scroll_state: SCROLL_NONE for the frames presented where EventLatency says none were presented.",
+      "parentUuid": "2a2960a7_393164ce",
+      "revId": "828a931e62f0618905efb53037b51e445d9e7394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff3cc8a0_d4a7d935",
