@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e823702_9fd78feb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-14T14:50:28Z",
+      "side": 1,
+      "message": "@mekk can you take a look at this: https://screenshot.googleplex.com/9soymv7Wf3D4wq8\n\nThis looks like it should be a jank but the sql in the CL isn\u0027t highlighting it. Is that correct?\n\n(Harkiran no reason to block on this) I can file a bug for Omar.",
+      "revId": "828a931e62f0618905efb53037b51e445d9e7394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff3cc8a0_d4a7d935",
