@@ -50,6 +50,8 @@ class StorageOverlay {
   // indices in the storage space.
   virtual StorageRange MapToStorageRange(TableRange) const = 0;
 
+  virtual TableRange MapToTableRangeSorted(StorageRange, OverlayOp) const = 0;
+
   // Maps a BitVector of indices in storage space to an equivalent range of
   // indices in the table space.
   virtual TableBitVector MapToTableBitVector(StorageBitVector,

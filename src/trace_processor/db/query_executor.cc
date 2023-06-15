@@ -129,6 +129,12 @@ void QueryExecutor::FilterColumn(const Constraint& c,
   uint32_t rm_first = rm->Get(0);
   uint32_t rm_last = rm->Get(rm_size - 1);
   uint32_t range_size = rm_last - rm_first;
+
+  if (col.sorted_intrinsically) {
+    Range ret = BinarySearch(c, col, rm);
+    rm->Intersect(RowMap(ret.start, ret.end));
+    return;
+  }
   // If the number of elements in the rowmap is small or the number of elements
   // is less than 1/10th of the range, use indexed filtering.
   // TODO(b/283763282): use Overlay estimations.
@@ -178,6 +184,32 @@ BitVector QueryExecutor::LinearSearch(const Constraint& c,
     filtered_storage = StorageBitVector({std::move(mapped_to_table.bv)});
   }
   return std::move(filtered_storage.bv);
+}
+
+Range QueryExecutor::BinarySearch(const Constraint& c,
+                                  const SimpleColumn& col,
+                                  RowMap* rm) {
+  // TODO(b/283763282): We should align these to word boundaries.
+  TableRange table_range{Range(rm->Get(0), rm->Get(rm->size() - 1) + 1)};
+  base::SmallVector<Range, kMaxOverlayCount> overlay_bounds;
+
+  for (const auto& overlay : col.overlays) {
+    StorageRange storage_range = overlay->MapToStorageRange(table_range);
+    overlay_bounds.emplace_back(storage_range.range);
+    table_range = TableRange({storage_range.range});
+  }
+
+  // Use linear search algorithm on storage.
+  StorageRange filtered_storage{
+      col.storage->BinarySearchIntrinsic(c.op, c.value, table_range.range)};
+
+  for (uint32_t i = 0; i < col.overlays.size(); ++i) {
+    uint32_t rev_i = static_cast<uint32_t>(col.overlays.size()) - 1 - i;
+    TableRange mapped_to_table = col.overlays[rev_i]->MapToTableRangeSorted(
+        std::move(filtered_storage), overlays::FilterOpToOverlayOp(c.op));
+    filtered_storage = StorageRange({std::move(mapped_to_table.range)});
+  }
+  return filtered_storage.range;
 }
 
 RowMap QueryExecutor::IndexSearch(const Constraint& c,
@@ -253,10 +285,12 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     use_legacy = use_legacy || (overlays::FilterOpToOverlayOp(c.op) ==
                                     overlays::OverlayOp::kOther &&
                                 col.type() != c.value.type);
-    use_legacy = use_legacy || col.IsSorted() || col.IsDense() || col.IsSetId();
+    use_legacy = use_legacy || col.IsDense() || col.IsSetId();
     use_legacy =
         use_legacy || (col.overlay().size() != col.storage_base().size() &&
                        !col.overlay().row_map().IsBitVector());
+    use_legacy = use_legacy ||
+                 (col.IsSorted() && col.overlay().row_map().IsIndexVector());
     if (use_legacy) {
       col.FilterInto(c.op, c.value, &rm);
       continue;
@@ -268,7 +302,7 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     storage::NumericStorage storage(s_data, s_size, col.col_type());
     overlays::NullOverlay null_overlay(col.storage_base().bv());
 
-    SimpleColumn s_col{OverlaysVec(), &storage};
+    SimpleColumn s_col{OverlaysVec(), &storage, col.IsSorted()};
     if (col.IsNullable()) {
       s_col.overlays.emplace_back(&null_overlay);
     }
