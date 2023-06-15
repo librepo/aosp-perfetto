@@ -19,6 +19,7 @@
 
 #include <stdint.h>
 
+#include <algorithm>
 #include <memory>
 #include <numeric>
 #include <optional>
@@ -82,7 +83,10 @@ class RowMap {
 
   struct Range {
     Range(OutputIndex start_index, OutputIndex end_index)
-        : start(start_index), end(end_index) {}
+        : start(start_index), end(end_index) {
+      if (start > end)
+        start = end;
+    }
     Range() : start(0), end(0) {}
 
     OutputIndex start = 0;  // This is an inclusive index.
@@ -243,6 +247,8 @@ class RowMap {
     }
     NoVariantMatched();
   }
+
+  OutputIndex output_size() const;
 
   // Returns whether the RowMap contains the given index.
   bool Contains(OutputIndex index) const {

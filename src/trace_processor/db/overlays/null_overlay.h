@@ -17,6 +17,7 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_OVERLAYS_NULL_OVERLAY_H_
 #define SRC_TRACE_PROCESSOR_DB_OVERLAYS_NULL_OVERLAY_H_
 
+#include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/db/overlays/storage_overlay.h"
 
 namespace perfetto {
@@ -44,6 +45,8 @@ class NullOverlay : public StorageOverlay {
   BitVector IndexSearch(OverlayOp, const TableIndexVector&) const override;
 
   CostEstimatePerRow EstimateCostPerRow(OverlayOp) const override;
+
+  void SetNonNullBv(const BitVector* new_non_null) { non_null_ = new_non_null; }
 
  private:
   // Non null data in the overlay.

@@ -28,17 +28,6 @@ namespace {
 // All viable numeric values for ColumnTypes.
 using NumericValue = std::variant<uint32_t, int32_t, int64_t, double_t>;
 
-// Using the fact that binary operators in std are operators() of classes, we
-// can wrap those classes in variants and use them for std::visit in
-// SerialComparators. This helps prevent excess templating and switches.
-template <typename T>
-using FilterOpVariant = std::variant<std::greater<T>,
-                                     std::greater_equal<T>,
-                                     std::less<T>,
-                                     std::less_equal<T>,
-                                     std::equal_to<T>,
-                                     std::not_equal_to<T>>;
-
 // Based on SqlValue and ColumnType, casts SqlValue to proper type, returns
 // std::nullopt if SqlValue can't be cast and should be considered invalid for
 // comparison.
@@ -66,31 +55,6 @@ inline std::optional<NumericValue> GetNumericTypeVariant(ColumnType type,
     case ColumnType::kDummy:
     case ColumnType::kId:
       return std::nullopt;
-  }
-  PERFETTO_FATAL("For GCC");
-}
-
-// Fetch std binary comparator class based on FilterOp. Can be used in
-// std::visit for comparison.
-template <typename T>
-inline FilterOpVariant<T> GetFilterOpVariant(FilterOp op) {
-  switch (op) {
-    case FilterOp::kEq:
-      return FilterOpVariant<T>(std::equal_to<T>());
-    case FilterOp::kNe:
-      return FilterOpVariant<T>(std::not_equal_to<T>());
-    case FilterOp::kGe:
-      return FilterOpVariant<T>(std::greater_equal<T>());
-    case FilterOp::kGt:
-      return FilterOpVariant<T>(std::greater<T>());
-    case FilterOp::kLe:
-      return FilterOpVariant<T>(std::less_equal<T>());
-    case FilterOp::kLt:
-      return FilterOpVariant<T>(std::less<T>());
-    case FilterOp::kGlob:
-    case FilterOp::kIsNotNull:
-    case FilterOp::kIsNull:
-      PERFETTO_FATAL("Not a valid operation on numeric type.");
   }
   PERFETTO_FATAL("For GCC");
 }

@@ -19,6 +19,7 @@
 #include <memory>
 
 #include "src/base/test/gtest_test_suite.h"
+#include "src/trace_processor/containers/bit_vector.h"
 #include "test/gtest_and_gmock.h"
 
 namespace perfetto {
@@ -336,6 +337,21 @@ TEST(RowMapUnittest, ContainsIndexVector) {
   ASSERT_FALSE(rm.Contains(1));
   ASSERT_FALSE(rm.Contains(4));
   ASSERT_FALSE(rm.Contains(6));
+}
+
+TEST(RowMapUnittest, OutputSizeIV) {
+  RowMap rm(std::vector<uint32_t>{0u, 2u, 3u, 5u});
+  ASSERT_EQ(rm.output_size(), 6u);
+}
+
+TEST(RowMapUnittest, OutputSizeRange) {
+  RowMap rm(0, 10);
+  ASSERT_EQ(rm.output_size(), 10u);
+}
+
+TEST(RowMapUnittest, OutputSizeBV) {
+  RowMap rm(BitVector{0, 1, 0, 1, 0, 1, 0});
+  ASSERT_EQ(rm.output_size(), 7u);
 }
 
 TEST(RowMapUnittest, SelectRangeWithRange) {
