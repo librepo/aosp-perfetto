@@ -16,6 +16,144 @@
       "message": "Anna: I\u0027d like you take a first pass at this code and I can take a look once you\u0027re happy.",
       "revId": "f7123e03b1b1ebe26a9396167c733937dad2a597",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ceb9b8_bafc9d93",
+        "filename": "src/trace_processor/importers/proto/winscope/winscope_args_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-15T12:09:10Z",
+      "side": 1,
+      "message": "Is it needed?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 52
+      },
+      "revId": "f7123e03b1b1ebe26a9396167c733937dad2a597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5972d8df_37972817",
+        "filename": "src/trace_processor/importers/proto/winscope/winscope_args_parser.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-15T12:09:10Z",
+      "side": 1,
+      "message": "Is it needed?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "f7123e03b1b1ebe26a9396167c733937dad2a597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "825594f3_6b29047e",
+        "filename": "src/trace_processor/importers/proto/winscope/winscope_args_parser.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-15T12:09:10Z",
+      "side": 1,
+      "message": "just small suggestion - you can do `(const Key\u0026, int64_t)`",
+      "range": {
+        "startLine": 31,
+        "startChar": 17,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "f7123e03b1b1ebe26a9396167c733937dad2a597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b51d4c_38f85513",
+        "filename": "src/trace_processor/importers/proto/winscope/winscope_args_parser.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-15T12:09:10Z",
+      "side": 1,
+      "message": "Using size_t is discouraged in TP. Use uint32_t if possible.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 8
+      },
+      "revId": "f7123e03b1b1ebe26a9396167c733937dad2a597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95b98b21_b3a32238",
+        "filename": "src/trace_processor/importers/proto/winscope/winscope_module.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-15T12:09:10Z",
+      "side": 1,
+      "message": "@Lalit, should winscope have their own folder here?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "f7123e03b1b1ebe26a9396167c733937dad2a597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b828f22_dd5d3e40",
+        "filename": "src/trace_processor/importers/proto/winscope/winscope_module.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-15T12:09:10Z",
+      "side": 1,
+      "message": "Is it needed?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "f7123e03b1b1ebe26a9396167c733937dad2a597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
