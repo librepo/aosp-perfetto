@@ -800,23 +800,6 @@ export const StateActions = {
         state.pendingScrollId = args.scroll ? args.id : undefined;
       },
 
-  selectDebugSlice(state: StateDraft, args: {
-    id: number,
-    sqlTableName: string,
-    start: TPTime,
-    duration: TPDuration,
-    trackId: string,
-  }): void {
-    state.currentSelection = {
-      kind: 'DEBUG_SLICE',
-      id: args.id,
-      sqlTableName: args.sqlTableName,
-      start: args.start,
-      duration: args.duration,
-      trackId: args.trackId,
-    };
-  },
-
   selectGenericSlice(state: StateDraft, args: {
     id: number,
     sqlTableName: string,
