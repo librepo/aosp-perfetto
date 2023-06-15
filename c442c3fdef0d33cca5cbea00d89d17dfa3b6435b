@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44fbd149_40799b4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-15T18:04:20Z",
+      "side": 1,
+      "message": "Got about half way through, but here are the comments I had so far.\n\nIn general I keep coming back to the concept that the Anchors are too busy visually. Not a blocker, but a comment that doesn\u0027t have anywhere specific to live.",
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fce51360_2ea0eadd",
@@ -54,6 +71,63 @@
         "endLine": 310,
         "endChar": 0
       },
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c65159e2_982e2857",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-15T18:04:20Z",
+      "side": 1,
+      "message": "Duplicate pf-error class definition (error.ts).",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 0
+      },
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b07c0e_3080cdd2",
+        "filename": "ui/src/assets/widgets/error.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-15T18:04:20Z",
+      "side": 1,
+      "message": "That\u0027s a lot of padding! Would this widget really work anywhere else? Also, would be great to see an entry on the widgets page for it.",
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea480bd_d7d616aa",
+        "filename": "ui/src/assets/widgets/error.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-15T18:04:20Z",
+      "side": 1,
+      "message": "Would prefer either using `$pf-font`, or `inherit` might be more appropriate here?",
       "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -106,6 +180,86 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d84445f_d5d7f9fb",
+        "filename": "ui/src/frontend/sql_table/tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-15T18:04:20Z",
+      "side": 1,
+      "message": "`disabled` but be better than `active` here? WDYT?\n```suggestion\n        m(Button, {\n          icon: Icons.GoBack,\n          disabled: !this.state.canGoBack(),\n          onclick: () \u003d\u003e this.state.goBack(),\n        }),\n```",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 11
+      },
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a9593ef_de26ba67",
+        "filename": "ui/src/frontend/sql_table/tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-15T18:04:20Z",
+      "side": 1,
+      "message": "`minimal: true` might work well for these buttons? WDYT?\n\nI\u0027m considering making minimal the default for `Button`s, and non-minimal buttons should be `primary: true`",
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea34b34_29feeedb",
+        "filename": "ui/src/frontend/sql_table/tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-15T18:04:20Z",
+      "side": 1,
+      "message": "Suggestion: Perhaps the buttons could live in the button container so could inherit the same spacing as the other buttons.\n\n```suggestion\n            ...navigation,\n```",
+      "range": {
+        "startLine": 75,
+        "startChar": 12,
+        "endLine": 75,
+        "endChar": 22
+      },
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d238a961_ad352d5a",
+        "filename": "ui/src/frontend/sql_table/table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-15T18:04:20Z",
+      "side": 1,
+      "message": "Not for now, but I definitely feel like we need a different UX for \"bits of text you can click on but aren\u0027t padded like buttons, or take you places like links\". \n\nThe anchors (even with no icons) everywhere looks very busy.",
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27a694ad_ee059a3b",
         "filename": "ui/src/frontend/widgets/basic_table.ts",
         "patchSetId": 1
@@ -123,6 +277,23 @@
         "endLine": 44,
         "endChar": 26
       },
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55cb1f60_73f54704",
+        "filename": "ui/src/frontend/widgets/select.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-15T18:04:20Z",
+      "side": 1,
+      "message": "```suggestion\n        Math.max(0, filteredValues.length - attrs.maxDisplayedItems);\n```",
       "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
