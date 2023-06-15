@@ -98,6 +98,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0557fe10_2083a752",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-15T19:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c65159e2_982e2857",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 0
+      },
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b8b330_1e054f4e",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-15T19:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fce51360_2ea0eadd",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 0
+      },
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6b07c0e_3080cdd2",
@@ -132,6 +180,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e033279e_86e9de15",
+        "filename": "ui/src/assets/widgets/error.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-15T19:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cea480bd_d7d616aa",
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f570390e_efbaf6e3",
@@ -145,6 +211,30 @@
       "writtenOn": "2023-06-15T15:12:32Z",
       "side": 1,
       "message": "nit: !\u003d\u003d",
+      "range": {
+        "startLine": 37,
+        "startChar": 15,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b7e8b09_679403c3",
+        "filename": "ui/src/base/array_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-15T19:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f570390e_efbaf6e3",
       "range": {
         "startLine": 37,
         "startChar": 15,
@@ -178,6 +268,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f725799e_fb8d956b",
+        "filename": "ui/src/frontend/sql_table/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-15T19:39:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d3be4fc5_33a32cd7",
+      "range": {
+        "startLine": 284,
+        "startChar": 7,
+        "endLine": 284,
+        "endChar": 11
+      },
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d84445f_d5d7f9fb",
@@ -191,6 +305,30 @@
       "writtenOn": "2023-06-15T18:04:20Z",
       "side": 1,
       "message": "`disabled` but be better than `active` here? WDYT?\n```suggestion\n        m(Button, {\n          icon: Icons.GoBack,\n          disabled: !this.state.canGoBack(),\n          onclick: () \u003d\u003e this.state.goBack(),\n        }),\n```",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 11
+      },
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29fa1a77_29aa59c6",
+        "filename": "ui/src/frontend/sql_table/tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-15T19:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d84445f_d5d7f9fb",
       "range": {
         "startLine": 57,
         "startChar": 0,
@@ -218,6 +356,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5332538_bb0fbb8a",
+        "filename": "ui/src/frontend/sql_table/tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-15T19:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a9593ef_de26ba67",
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ea34b34_29feeedb",
@@ -231,6 +387,30 @@
       "writtenOn": "2023-06-15T18:04:20Z",
       "side": 1,
       "message": "Suggestion: Perhaps the buttons could live in the button container so could inherit the same spacing as the other buttons.\n\n```suggestion\n            ...navigation,\n```",
+      "range": {
+        "startLine": 75,
+        "startChar": 12,
+        "endLine": 75,
+        "endChar": 22
+      },
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18fbf7fb_d1e9b3c0",
+        "filename": "ui/src/frontend/sql_table/tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-15T19:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ea34b34_29feeedb",
       "range": {
         "startLine": 75,
         "startChar": 12,
@@ -281,6 +461,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4240561_0c437b95",
+        "filename": "ui/src/frontend/widgets/basic_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-15T19:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27a694ad_ee059a3b",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 26
+      },
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55cb1f60_73f54704",
@@ -294,6 +498,24 @@
       "writtenOn": "2023-06-15T18:04:20Z",
       "side": 1,
       "message": "```suggestion\n        Math.max(0, filteredValues.length - attrs.maxDisplayedItems);\n```",
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfac4a99_eb201001",
+        "filename": "ui/src/frontend/widgets/select.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-15T19:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55cb1f60_73f54704",
       "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
