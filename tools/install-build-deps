@@ -358,16 +358,23 @@ UI_DEPS = [
         'https://storage.googleapis.com/chromium-nodejs/16.13.0/ab9544e24e752d3d17f335fb7b2055062e582d11',
         '3b5ca150a55f3aadfa18f3a10a4495aaf9653614ba3e460647170fef5287ec4f',
         'linux', 'x64'),
+
     Dependency(
         'buildtools/mac/emsdk.tgz',
-        'https://storage.googleapis.com/perfetto/emscripten-2.0.12-mac.tgz',
-        'aa125f8c8ff8a386d43e18c8ea0c98c875cc19160a899403e8967a5478f96f31',
-        'darwin', 'all'),
+        'https://storage.googleapis.com/perfetto/emscripten-3.1.41-mac-arm64.tbz2',
+        'aaba2de03a6dcc0db90e61e5e405a52aa47124e5ef21953d052ca015ce5ee773',
+        'darwin', 'arm64'),
+    Dependency(
+        'buildtools/mac/emsdk.tgz',
+        'https://storage.googleapis.com/perfetto/emscripten-3.1.41-mac-x64.tbz2',
+        'bb088e7b8f83b6bae02a0992eae61351e4e97bd033f8c8937cdaea0cb961ac9e',
+        'darwin', 'x64'),
     Dependency(
         'buildtools/linux64/emsdk.tgz',
-        'https://storage.googleapis.com/perfetto/emscripten-2.0.12-linux.tgz',
-        'bfff9fb0326363c12e19b542f27a5f12cedbfc310f30621dc497c9af51d2d2e3',
+        'https://storage.googleapis.com/perfetto/emscripten-3.1.41-linux-x64.tgz',
+        '493ec8bd3f3ea3d6d616de01d6dac9c2af696978c6c44d453757ab2f8a666656',
         'linux', 'x64'),
+
     Dependency(
         'buildtools/catapult_trace_viewer.tgz',
         'https://storage.googleapis.com/perfetto/catapult_trace_viewer-%s.tar.gz'
