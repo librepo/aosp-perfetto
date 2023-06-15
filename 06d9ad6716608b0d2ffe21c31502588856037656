@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e5015c5_33d56f0c",
+        "filename": "ui/src/tracks/debug/slice_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-15T12:57:20Z",
+      "side": 1,
+      "message": "We can specify the type explicitly here (and in general we should avoid explicit type casting and just figure out what the right types in each place are):\n\n```\nconst detailsPanelConfig: DebugSliceDetailsTabConfig \u003d {\n  id: args.slice.id,\n  sqlTableName: this.config.sqlTableName,\n}\n```",
+      "range": {
+        "startLine": 83,
+        "startChar": 10,
+        "endLine": 86,
+        "endChar": 35
+      },
+      "revId": "06d9ad6716608b0d2ffe21c31502588856037656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
