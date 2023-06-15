@@ -16,6 +16,115 @@
       "message": "PTAL? 😊\n\nIt does what it says on the tin, I promise!",
       "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f3946f9_fcbc34be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-15T15:12:32Z",
+      "side": 1,
+      "message": "Really cool! I think Steve was taking a look also.",
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fce51360_2ea0eadd",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-15T15:12:32Z",
+      "side": 1,
+      "message": "could this go in the widgets directory? (external/perfetto/ui/src/assets/widgets/)",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 0
+      },
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f570390e_efbaf6e3",
+        "filename": "ui/src/base/array_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-15T15:12:32Z",
+      "side": 1,
+      "message": "nit: !\u003d\u003d",
+      "range": {
+        "startLine": 37,
+        "startChar": 15,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3be4fc5_33a32cd7",
+        "filename": "ui/src/frontend/sql_table/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-15T15:12:32Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 284,
+        "startChar": 7,
+        "endLine": 284,
+        "endChar": 11
+      },
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a694ad_ee059a3b",
+        "filename": "ui/src/frontend/widgets/basic_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-15T15:12:32Z",
+      "side": 1,
+      "message": "nit: ws and TODO(...): so the g3 linter does not complain",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 26
+      },
+      "revId": "c442c3fdef0d33cca5cbea00d89d17dfa3b6435b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
