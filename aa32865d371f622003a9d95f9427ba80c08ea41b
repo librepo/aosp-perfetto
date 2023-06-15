@@ -66,6 +66,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71063bc8_63572ffc",
+        "filename": "src/trace_processor/stdlib/android/winscope.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-15T12:54:55Z",
+      "side": 1,
+      "message": "Feels a bit weird to me that you EXTRACT_ARG these on every row. Should we promote arg/name to be columns in `surfaceflinger_layer` given their importance?",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 54
+      },
+      "revId": "aa32865d371f622003a9d95f9427ba80c08ea41b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69a1ff4c_77ee3343",
         "filename": "src/trace_processor/stdlib/android/winscope.sql",
         "patchSetId": 2
