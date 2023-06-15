@@ -18,6 +18,9 @@ import {Actions, DEBUG_SLICE_TRACK_KIND} from '../../common/actions';
 import {EngineProxy} from '../../common/engine';
 import {Selection} from '../../common/state';
 import {OnSliceClickArgs} from '../../frontend/base_slice_track';
+import {
+  GenericSliceDetailsTabConfigBase,
+} from '../../frontend/generic_slice_details_tab';
 import {globals} from '../../frontend/globals';
 import {
   NamedSliceTrack,
@@ -25,7 +28,9 @@ import {
 } from '../../frontend/named_slice_track';
 import {NewTrackArgs} from '../../frontend/track';
 import {TrackButton, TrackButtonAttrs} from '../../frontend/track_panel';
+
 import {ARG_PREFIX} from './add_debug_track_menu';
+import {DebugSliceDetailsTab, DebugSliceDetailsTabConfig} from './details_tab';
 
 // Names of the columns of the underlying view to be used as ts / dur / name.
 export interface SliceColumns {
@@ -68,19 +73,28 @@ export class DebugTrackV2 extends NamedSliceTrack<DebugTrackV2Types> {
   }
 
   isSelectionHandled(selection: Selection) {
-    if (selection.kind !== 'DEBUG_SLICE') {
+    if (selection.kind !== 'GENERIC_SLICE') {
       return false;
     }
     return selection.sqlTableName === this.config.sqlTableName;
   }
 
   onSliceClick(args: OnSliceClickArgs<DebugTrackV2Types['slice']>) {
-    globals.dispatch(Actions.selectDebugSlice({
+    const detailsPanelConfig = {
+      id: args.slice.id,
+      sqlTableName: this.config.sqlTableName,
+    } as DebugSliceDetailsTabConfig;
+
+    globals.dispatch(Actions.selectGenericSlice({
       id: args.slice.id,
       sqlTableName: this.config.sqlTableName,
       start: args.slice.start,
       duration: args.slice.duration,
       trackId: this.trackId,
+      detailsPanelConfig: {
+        kind: DebugSliceDetailsTab.kind,
+        config: (detailsPanelConfig as GenericSliceDetailsTabConfigBase),
+      },
     }));
   }
 
