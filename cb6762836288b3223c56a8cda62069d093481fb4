@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4781e25a_80908019",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-15T10:07:57Z",
+      "side": 1,
+      "message": "Awesome thanks! Let me double check the CI and then I will lgtm and submit.",
+      "revId": "cb6762836288b3223c56a8cda62069d093481fb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
