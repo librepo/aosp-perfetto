@@ -22,6 +22,30 @@
       },
       "revId": "833bafb9a7f7d5dfa396f15cfa32ec59ec57aa52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4555bf1d_e02230fe",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-06-15T12:58:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "932569b1_20f90d72",
+      "range": {
+        "startLine": 31,
+        "startChar": 22,
+        "endLine": 32,
+        "endChar": 26
+      },
+      "revId": "833bafb9a7f7d5dfa396f15cfa32ec59ec57aa52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
