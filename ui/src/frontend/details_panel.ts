@@ -19,7 +19,6 @@ import {isEmptyData} from '../common/aggregation_data';
 import {LogExists, LogExistsKey} from '../common/logs';
 import {addSelectionChangeObserver} from '../common/selection_observer';
 import {Selection} from '../common/state';
-import {DebugSliceDetailsTab} from '../tracks/debug/details_tab';
 
 import {AggregationPanel} from './aggregation_panel';
 import {ChromeSliceDetailsTab} from './chrome_slice_details_tab';
@@ -33,7 +32,6 @@ import {
   FlowEventsPanel,
 } from './flow_events_panel';
 import {FtracePanel} from './ftrace_panel';
-import {GenericSliceDetailsTabConfig} from './generic_slice_details_tab';
 import {globals} from './globals';
 import {LogPanel} from './logs_panel';
 import {NotesEditorTab} from './notes_panel';
@@ -217,17 +215,6 @@ function handleSelectionChange(
         kind: ThreadStateTab.kind,
         tag: currentSelectionTag,
         config: {
-          id: newSelection.id,
-        },
-        select: openCurrentSelectionTab,
-      });
-      break;
-    case 'DEBUG_SLICE':
-      bottomTabList.addTab({
-        kind: DebugSliceDetailsTab.kind,
-        tag: currentSelectionTag,
-        config: {
-          sqlTableName: newSelection.sqlTableName,
           id: newSelection.id,
         },
         select: openCurrentSelectionTab,

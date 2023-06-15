@@ -23,6 +23,9 @@ import {
   bottomTabRegistry,
   NewBottomTabArgs,
 } from '../../frontend/bottom_tab';
+import {
+  GenericSliceDetailsTabConfigBase,
+} from '../../frontend/generic_slice_details_tab';
 import {globals} from '../../frontend/globals';
 import {
   getSlice,
@@ -35,6 +38,7 @@ import {
   TPTimestamp,
   Utid,
 } from '../../frontend/sql_types';
+import {sqlValueToString} from '../../frontend/sql_utils';
 import {
   getProcessName,
   getThreadName,
@@ -53,11 +57,10 @@ import {
   Tree,
   TreeNode,
 } from '../../frontend/widgets/tree';
-import {ARG_PREFIX} from './add_debug_track_menu';
-import {sqlValueToString} from '../../frontend/sql_utils';
 
-interface DebugSliceDetailsTabConfig {
-  sqlTableName: string;
+import {ARG_PREFIX} from './add_debug_track_menu';
+
+export type DebugSliceDetailsTabConfig = GenericSliceDetailsTabConfigBase&{
   id: number;
 }
 
