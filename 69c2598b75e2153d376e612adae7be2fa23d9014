@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ca9d42_ddab9531",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-15T12:49:21Z",
+      "side": 1,
+      "message": "bove",
+      "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13b2eb64_3822f8a4",
@@ -83,6 +100,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26a0d009_4561d583",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_common.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-15T12:49:21Z",
+      "side": 1,
+      "message": "I\u0027m assuming these are all copied from somewhere? If so, can we have a not here which indicates where the SOT is?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6b6c671_430c5eea",
         "filename": "protos/perfetto/trace/android/surfaceflinger_common.proto",
         "patchSetId": 1
@@ -106,6 +146,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27627bff_39073784",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_layers.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-15T12:49:21Z",
+      "side": 1,
+      "message": "As above, please indicate where these protos came from",
+      "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "feca6c38_d828fb68",
         "filename": "protos/perfetto/trace/android/surfaceflinger_layers.proto",
         "patchSetId": 1
@@ -122,6 +179,29 @@
         "startChar": 70,
         "endLine": 30,
         "endChar": 73
+      },
+      "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f1e315_bc14c120",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_layers.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-15T12:49:21Z",
+      "side": 1,
+      "message": "Can you move this above the field to make the formatting a bit nicer?",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 65
       },
       "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -191,6 +271,46 @@
         "startChar": 2,
         "endLine": 89,
         "endChar": 9
+      },
+      "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8958df_04a92923",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_transactions.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-15T12:49:21Z",
+      "side": 1,
+      "message": "as above",
+      "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e20cad86_ca5fee76",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_transactions.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-15T12:49:21Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 65
       },
       "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
