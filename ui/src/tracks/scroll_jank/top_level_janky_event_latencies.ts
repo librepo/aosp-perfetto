@@ -21,7 +21,7 @@ import {
 } from '../../common/state';
 import {
   Columns,
-  GenericSliceDetailsTab,
+  GenericSliceDetailsTabConfigBase,
 } from '../../frontend/generic_slice_details_tab';
 import {NamedSliceTrackTypes} from '../../frontend/named_slice_track';
 import {NewTrackArgs, Track} from '../../frontend/track';
@@ -31,9 +31,17 @@ import {
   CustomSqlTableDefConfig,
   CustomSqlTableSliceTrack,
 } from '../custom_sql_table_slices';
+import {
+  JankyEventLatenciesDetailsPanel,
+} from './janky_event_latencies_details_panel';
+import {TopLevelJankTrack} from './top_level_jank_track';
+
+interface TopLevelEventLatencyTrackTypes extends NamedSliceTrackTypes {
+  config: {eventLatencyTrackId: string|number; eventLatencyTrackKind: string;}
+}
 
 export class TopLevelEventLatencyTrack extends
-    CustomSqlTableSliceTrack<NamedSliceTrackTypes> {
+    CustomSqlTableSliceTrack<TopLevelEventLatencyTrackTypes> {
   static readonly kind = 'org.chromium.ScrollJank.top_level_event_latencies';
   displayColumns: Columns = {};
 
@@ -71,12 +79,14 @@ export class TopLevelEventLatencyTrack extends
 
   getDetailsPanel(): CustomSqlDetailsPanelConfig {
     return {
-      kind: GenericSliceDetailsTab.kind,
+      kind: JankyEventLatenciesDetailsPanel.kind,
       config: {
         sqlTableName: this.tableName,
         title: 'Chrome Scroll Jank Event Latency: Cause',
         columns: this.displayColumns,
-      },
+        eventLatencyTrackId: this.config.eventLatencyTrackId,
+        eventLatencyTrackKind: this.config.eventLatencyTrackKind,
+      } as GenericSliceDetailsTabConfigBase,
     };
   }
 
@@ -91,8 +101,8 @@ export async function addJankyLatenciesTrack(engine: Engine):
     tracksToAdd: [],
   };
 
+  // TODO - pass in the correct track id for the event latencies track.
   await engine.query(`SELECT IMPORT('chrome.chrome_scroll_janks');`);
-
 
   result.tracksToAdd.push({
     id: uuidv4(),
@@ -100,7 +110,10 @@ export async function addJankyLatenciesTrack(engine: Engine):
     kind: TopLevelEventLatencyTrack.kind,
     trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
     name: 'Chrome Scroll Jank Event Latencies',
-    config: {},
+    config: {
+      eventLatencyTrackId: 0,
+      eventLatencyTrackKind: TopLevelJankTrack.kind,
+    },
     trackGroup: SCROLLING_TRACK_GROUP,
   });
 

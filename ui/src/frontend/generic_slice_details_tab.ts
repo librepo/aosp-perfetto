@@ -12,16 +12,22 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {BottomTab, bottomTabRegistry, NewBottomTabArgs} from './bottom_tab';
-import {ColumnType} from '../common/query_result';
-import {globals} from './globals';
 import m from 'mithril';
-import {dictToTree, Tree, TreeNode} from './widgets/tree';
+
+import {ColumnType} from '../common/query_result';
+import {tpDurationFromSql, tpTimeFromSql} from '../common/time';
+
+import {BottomTab, bottomTabRegistry, NewBottomTabArgs} from './bottom_tab';
+import {globals} from './globals';
+import {asTPTimestamp} from './sql_types';
 import {sqlValueToString} from './sql_utils';
 import {DetailsShell} from './widgets/details_shell';
+import {Duration} from './widgets/duration';
 import {GridLayout} from './widgets/grid_layout';
 import {Section} from './widgets/section';
 import {SqlRef} from './widgets/sql_ref';
+import {Timestamp} from './widgets/timestamp';
+import {dictToTree, Tree, TreeNode} from './widgets/tree';
 
 export interface ColumnConfig {
   displayName?: string;
@@ -66,6 +72,19 @@ export class GenericSliceDetailsTab extends
         });
   }
 
+  getTreeChild(key: string): m.Child {
+    if (this.data === undefined) {
+      return m('h2', 'Loading');
+    }
+    if (key === 'ts') {
+      return m(Timestamp, {ts: asTPTimestamp(tpTimeFromSql(this.data['ts']))});
+    } else if (key === 'dur') {
+      return m(Duration, {dur: tpDurationFromSql(this.data['dur'])});
+    } else {
+      return sqlValueToString(this.data[key]);
+    }
+  }
+
   viewTab() {
     if (this.data === undefined) {
       return m('h2', 'Loading');
@@ -78,11 +97,11 @@ export class GenericSliceDetailsTab extends
         if (this.config.columns[key].displayName !== undefined) {
           argKey = this.config.columns[key].displayName!;
         }
-        args[argKey] = sqlValueToString(this.data[key]);
+        args[argKey] = this.getTreeChild(key);
       }
     } else {
       for (const key of Object.keys(this.data)) {
-        args[key] = sqlValueToString(this.data[key]);
+        args[key] = this.getTreeChild(key);
       }
     }
 
