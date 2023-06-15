@@ -89,6 +89,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "546ec70c_74b7e250",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-15T16:50:58Z",
+      "side": 1,
+      "message": "I sent a cl to keep the correct size: https://r.android.com/2626410",
+      "parentUuid": "46589d68_d4bc7f8e",
+      "revId": "2ebec5c8218455707bb3e2304f025be1bd402e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc72847c_16931d03",
