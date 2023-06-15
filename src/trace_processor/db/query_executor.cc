@@ -26,6 +26,7 @@
 #include "src/trace_processor/db/overlays/selector_overlay.h"
 #include "src/trace_processor/db/overlays/storage_overlay.h"
 #include "src/trace_processor/db/query_executor.h"
+#include "src/trace_processor/db/storage/id_storage.h"
 #include "src/trace_processor/db/storage/numeric_storage.h"
 #include "src/trace_processor/db/table.h"
 
@@ -125,16 +126,17 @@ void QueryExecutor::FilterColumn(const Constraint& c,
   if (rm->empty())
     return;
 
+  if (col.sorted_intrinsically && c.op != FilterOp::kNe) {
+    Range ret = BinarySearch(c, col, rm);
+    rm->Intersect(RowMap(ret.start, ret.end));
+    return;
+  }
+
   uint32_t rm_size = rm->size();
   uint32_t rm_first = rm->Get(0);
   uint32_t rm_last = rm->Get(rm_size - 1);
   uint32_t range_size = rm_last - rm_first;
 
-  if (col.sorted_intrinsically) {
-    Range ret = BinarySearch(c, col, rm);
-    rm->Intersect(RowMap(ret.start, ret.end));
-    return;
-  }
   // If the number of elements in the rowmap is small or the number of elements
   // is less than 1/10th of the range, use indexed filtering.
   // TODO(b/283763282): use Overlay estimations.
@@ -278,38 +280,58 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
   RowMap rm(0, table->row_count());
   for (const auto& c : c_vec) {
     const Column& col = table->columns()[c.col_idx];
+    uint32_t column_size = col.IsId() ? col.overlay().row_map().output_size()
+                                      : col.storage_base().size();
+
+    // RowMap size
     bool use_legacy = rm.size() == 1;
+
+    // Column types
     use_legacy = use_legacy || col.col_type() == ColumnType::kString ||
-                 col.col_type() == ColumnType::kDummy ||
-                 col.col_type() == ColumnType::kId;
+                 col.col_type() == ColumnType::kDummy;
+
+    // Mismatched types
     use_legacy = use_legacy || (overlays::FilterOpToOverlayOp(c.op) ==
                                     overlays::OverlayOp::kOther &&
                                 col.type() != c.value.type);
+
+    // Specific column flags.
     use_legacy = use_legacy || col.IsDense() || col.IsSetId();
-    use_legacy =
-        use_legacy || (col.overlay().size() != col.storage_base().size() &&
-                       !col.overlay().row_map().IsBitVector());
+
+    // Non bit vector based selector
+    use_legacy = use_legacy || (col.overlay().size() != column_size &&
+                                !col.overlay().row_map().IsBitVector());
+
+    // Extrinsically sorted columns
     use_legacy = use_legacy ||
                  (col.IsSorted() && col.overlay().row_map().IsIndexVector());
+
     if (use_legacy) {
       col.FilterInto(c.op, c.value, &rm);
       continue;
     }
 
-    const void* s_data = col.storage_base().data();
-    uint32_t s_size = col.storage_base().non_null_size();
+    std::unique_ptr<Storage> storage;
+    SimpleColumn s_col{OverlaysVec(), nullptr, col.IsSorted()};
+    if (col.IsId()) {
+      storage.reset(new storage::IdStorage(column_size));
+    } else {
+      storage.reset(new storage::NumericStorage(
+          col.storage_base().data(), col.storage_base().non_null_size(),
+          col.col_type()));
+    }
+    s_col.storage = storage.get();
 
-    storage::NumericStorage storage(s_data, s_size, col.col_type());
-    overlays::NullOverlay null_overlay(col.storage_base().bv());
-
-    SimpleColumn s_col{OverlaysVec(), &storage, col.IsSorted()};
+    BitVector null_bv;
+    overlays::NullOverlay null_overlay(&null_bv);
     if (col.IsNullable()) {
+      null_overlay.SetNonNullBv(col.storage_base().bv());
       s_col.overlays.emplace_back(&null_overlay);
     }
 
     overlays::SelectorOverlay selector_overlay(
         col.overlay().row_map().TakeBitVector());
-    if (col.overlay().size() != col.storage_base().size())
+    if (col.overlay().size() != column_size)
       s_col.overlays.emplace_back(&selector_overlay);
 
     uint32_t pre_count = rm.size();
