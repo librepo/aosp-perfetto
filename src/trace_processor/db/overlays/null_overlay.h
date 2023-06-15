@@ -45,6 +45,9 @@ class NullOverlay : public StorageOverlay {
 
   CostEstimatePerRow EstimateCostPerRow(OverlayOp) const override;
 
+  // Replace current |non_null_| BitVector with the provided one.
+  void SetNonNullBv(const BitVector* new_non_null) { non_null_ = new_non_null; }
+
  private:
   // Non null data in the overlay.
   const BitVector* non_null_;
