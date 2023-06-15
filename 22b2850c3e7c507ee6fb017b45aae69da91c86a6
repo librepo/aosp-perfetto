@@ -1,5 +1,92 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfa72800_7d9a065a",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-15T20:06:35Z",
+      "side": 1,
+      "message": "Currently on my trace this takes ~8s, which is a lot for importing a fairly common module like experimental.slice. Could we turn this into view to reduce the cost?",
+      "range": {
+        "startLine": 104,
+        "startChar": 7,
+        "endLine": 104,
+        "endChar": 12
+      },
+      "revId": "22b2850c3e7c507ee6fb017b45aae69da91c86a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edd59286_799e3459",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-15T20:06:35Z",
+      "side": 1,
+      "message": "PARTITION BY track_id?",
+      "range": {
+        "startLine": 140,
+        "startChar": 27,
+        "endLine": 140,
+        "endChar": 60
+      },
+      "revId": "22b2850c3e7c507ee6fb017b45aae69da91c86a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c95f31_9e8a315a",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-15T20:06:35Z",
+      "side": 1,
+      "message": "Let\u0027s drop the join with ancestor_slice (as it\u0027s really expensive) and just leave the user to calculate the ancestor if needed?",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 0
+      },
+      "revId": "22b2850c3e7c507ee6fb017b45aae69da91c86a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c23b31a_6faf3c2a",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-15T20:06:35Z",
+      "side": 1,
+      "message": "Do we really need all of these filters?",
+      "revId": "22b2850c3e7c507ee6fb017b45aae69da91c86a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {

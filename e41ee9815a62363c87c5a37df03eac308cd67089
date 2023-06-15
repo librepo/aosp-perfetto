@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "535404ef_f280cd4d",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-15T20:06:35Z",
+      "side": 1,
+      "message": "https://screenshot.googleplex.com/RKswoXTxic7Lcra\n\nIn the case where we have a lot of instant events (typical in Chrome traces, where we capture all PostTasks and RunTasks), it feels like it just adds visual noise and can rob us from an opportunity to actually display some names.",
+      "parentUuid": "1a70a59c_eb46a83e",
+      "range": {
+        "startLine": 93,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 4
+      },
+      "revId": "e41ee9815a62363c87c5a37df03eac308cd67089",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0045527b_c5085fd9",
         "filename": "src/trace_processor/stdlib/experimental/slices.sql",
         "patchSetId": 4
