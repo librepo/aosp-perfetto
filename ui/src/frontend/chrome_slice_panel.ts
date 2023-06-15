@@ -20,7 +20,6 @@ import {ArgValue} from '../common/arg_types';
 import {EngineProxy} from '../common/engine';
 import {runQuery} from '../common/queries';
 import {
-  formatDuration,
   TPDuration,
   tpDurationToSeconds,
   TPTime,
@@ -320,7 +319,7 @@ function getDisplayName(name: string|undefined, id: number|undefined): string|
 function computeDuration(ts: TPTime, dur: TPDuration): m.Children {
   if (dur === -1n) {
     const minDuration = globals.state.traceTime.end - ts;
-    return `${formatDuration(minDuration)} (Did not end)`;
+    return [m(Duration, {dur: minDuration}), ' (Did not end)'];
   } else {
     return m(Duration, {dur});
   }
