@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4054f19_630f874f",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-15T12:35:36Z",
+      "side": 1,
+      "message": "This is not \"Take\": Take implies making a copy and the destruction of the RowMap. That\u0027s not what you are doing here at all. This is GetIfBitVector.",
+      "range": {
+        "startLine": 456,
+        "startChar": 19,
+        "endLine": 456,
+        "endChar": 32
+      },
+      "revId": "01343fc48e3d986289d018a4d022da86c6063fe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4cc9a67_2088d7cf",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-15T12:35:36Z",
+      "side": 1,
+      "message": "Don\u0027t selector overlays have to come *before* null overlays in the ordering? Since today we select rows before we select nulls and the operations are not commutative AFAIK.",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 0
+      },
+      "revId": "01343fc48e3d986289d018a4d022da86c6063fe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
