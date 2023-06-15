@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d938e94_89344ad0",
+        "filename": "src/trace_processor/db/overlays/null_overlay.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-15T12:56:38Z",
+      "side": 1,
+      "message": "nit: multi-line ifs should *always* have braces even if it\u0027s a single statement.",
+      "range": {
+        "startLine": 37,
+        "startChar": 37,
+        "endLine": 41,
+        "endChar": 47
+      },
+      "revId": "6dff6bbad264cc6d9bea32c98fb6856ec2b52374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f715fd58_c02707dc",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-15T12:56:38Z",
+      "side": 1,
+      "message": "How can this possibly work for NullOverlay given the result would not be a range?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "6dff6bbad264cc6d9bea32c98fb6856ec2b52374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
