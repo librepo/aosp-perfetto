@@ -16,6 +16,75 @@
       "message": "Anna: I\u0027d like you take a first pass at this code and I can take a look once you\u0027re happy.",
       "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feca6c38_d828fb68",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_layers.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-15T11:47:25Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 30,
+        "startChar": 70,
+        "endLine": 30,
+        "endChar": 73
+      },
+      "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d6ce5e2_6a442461",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_layers.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-15T11:47:25Z",
+      "side": 1,
+      "message": "`source`?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 28
+      },
+      "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f27789_7a0bea39",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_layers.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-15T11:47:25Z",
+      "side": 1,
+      "message": "Excludes or includes?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 47
+      },
+      "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
