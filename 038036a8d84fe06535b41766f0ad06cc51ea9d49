@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46f7d80b_433fbdb0",
+        "filename": "src/trace_processor/importers/proto/statsd_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-15T13:43:22Z",
+      "side": 1,
+      "message": "yeah, is there a better way? this seemed to be what ODMP did.\n\nI have an example long trace which has 45192 atoms, 0.5 atoms/s, (it\u0027s 5mb \u0026 24hrs total). If it\u0027s just that I think this is fine? Obviously people can push it a lot more with more aggressive configs, but there is a hard limit on how bad it can get because statsd will just drop things in the socket at some point",
+      "parentUuid": "528d20ec_a2e6843e",
+      "range": {
+        "startLine": 188,
+        "startChar": 5,
+        "endLine": 202,
+        "endChar": 70
+      },
+      "revId": "038036a8d84fe06535b41766f0ad06cc51ea9d49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0769e622_103ee4de",
         "filename": "src/trace_processor/importers/proto/statsd_module.cc",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-15T12:48:30Z",
       "side": 1,
       "message": "Can we add some checks here to see that we only have one atom/packet?",
+      "range": {
+        "startLine": 214,
+        "startChar": 3,
+        "endLine": 218,
+        "endChar": 3
+      },
+      "revId": "038036a8d84fe06535b41766f0ad06cc51ea9d49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de00af72_5130b670",
+        "filename": "src/trace_processor/importers/proto/statsd_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-15T13:43:22Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "0769e622_103ee4de",
       "range": {
         "startLine": 214,
         "startChar": 3,
