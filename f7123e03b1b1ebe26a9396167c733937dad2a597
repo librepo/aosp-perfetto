@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56f9b6c7_528a16e0",
+        "filename": "src/trace_processor/importers/proto/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-15T12:52:39Z",
+      "side": 1,
+      "message": "Instead of doing this, please create a new BUILD.gn file in the winscope folder.",
+      "range": {
+        "startLine": 143,
+        "startChar": 30,
+        "endLine": 149,
+        "endChar": 33
+      },
+      "revId": "f7123e03b1b1ebe26a9396167c733937dad2a597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60ceb9b8_bafc9d93",
         "filename": "src/trace_processor/importers/proto/winscope/winscope_args_parser.cc",
         "patchSetId": 11
@@ -123,6 +146,30 @@
       "writtenOn": "2023-06-15T12:09:10Z",
       "side": 1,
       "message": "@Lalit, should winscope have their own folder here?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "f7123e03b1b1ebe26a9396167c733937dad2a597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7618fc86_69ec83ce",
+        "filename": "src/trace_processor/importers/proto/winscope/winscope_module.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-15T12:52:39Z",
+      "side": 1,
+      "message": "Yes I suggested it.",
+      "parentUuid": "95b98b21_b3a32238",
       "range": {
         "startLine": 1,
         "startChar": 0,
