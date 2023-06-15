@@ -16,6 +16,24 @@
       "message": "can you add a comment saying how these headers have been generated / which tool to run to keep them up to date?",
       "revId": "17cc75010b950d8dd479d64c6c9853eda323c77c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17666749_7833bced",
+        "filename": "include/perfetto/public/protos/trace/interned_data/interned_data.pzc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-15T16:09:26Z",
+      "side": 1,
+      "message": "I\u0027m checking in a tool that will generate the headers and add a comment here: https://r.android.com/2628098",
+      "parentUuid": "6259dc6e_1e51c3a1",
+      "revId": "17cc75010b950d8dd479d64c6c9853eda323c77c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
