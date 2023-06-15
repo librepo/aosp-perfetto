@@ -18,6 +18,92 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "428be01b_c15427d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-15T12:04:48Z",
+      "side": 1,
+      "message": "Exciting work :D\nsome drive-by comments. \n\n1) look at the google3 rules/presubmits for \u003d0 cases for ENUMs. google3 is very picky and allows only some suffixes like _UNSPECIFIED _UNKNOWN and the like\n\n2) namespacing: Remember that enum values pollute the encapsulating namespace (so watch out with prefixes when they are NOT nested in a message)",
+      "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b2eb64_3822f8a4",
+        "filename": "protos/perfetto/config/android/surfaceflinger_layers_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-15T12:04:48Z",
+      "side": 1,
+      "message": "note: some google3 checkers  require that the \u003d 0 value is\nUNSPECIFIED and that the actual options start from 1\n\nSee also https://protobuf.dev/programming-guides/style/#enums\n\n```\nThe zero value enum should have the suffix UNSPECIFIED, because a server or application that gets an unexpected enum value will mark the field as unset in the proto instance. The field accessor will then return the default value, which for enum fields is the first enum value.\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9337291_ffcf1aae",
+        "filename": "protos/perfetto/config/android/surfaceflinger_layers_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-15T12:04:48Z",
+      "side": 1,
+      "message": "ditto on \u003d0 TRACE_UNSPECIFIED",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 15
+      },
+      "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b6c671_430c5eea",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_common.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-15T12:04:48Z",
+      "side": 1,
+      "message": "mostly a curiosity, why all thes emessages are all suffixed with Proto? THey are all proto indeed :D but then BlurRegion is not 😊\nANyhow, if these reflect the already existing internal names, there\u0027s little to do.",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "feca6c38_d828fb68",
@@ -82,6 +168,29 @@
         "startChar": 0,
         "endLine": 61,
         "endChar": 47
+      },
+      "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dddb5b0_5332928a",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_layers.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-15T12:04:48Z",
+      "side": 1,
+      "message": "these enums need to be prefixed with something.\nTHe enum is not nested in a message, so in many codegen (e.g. in C++) they will get promoted and global names in the generic perfetto.protos namespace.\n\nperfetto::protos::CLIENT is too generic and will have collisions.\n\ncan these be\nHWC_INVALID\nHWC_CLIENT\nand so on?",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 9
       },
       "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
