@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a25cf81_2740eb2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-06-15T17:35:24Z",
+      "side": 1,
+      "message": "Hm, looking for any tests we could add for this, I found this:\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/tracing/test/api_integrationtest.cc;drc\u003d5f966ae073e920be72154997404ed7f4c3662ee8;l\u003d3095\n\nWhich seems like a test that already exercises a repeated int32 field, but not a non-repeated int32 field. Maybe we can add such a field and set it from the test too?",
+      "revId": "ba04ba5e5bfb11e098072b9e2114f2018e8dfb53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
