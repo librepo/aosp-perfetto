@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a435e522_e0996003",
+        "filename": "src/trace_processor/importers/proto/statsd_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-15T13:46:37Z",
+      "side": 1,
+      "message": "I think I left a comment in ODPM that it was non ideal but fine given the low throughput. Seems the same applies here so let\u0027s leave it.\n\nThere are more performant ways but they also require modifying the sorter so probably not worth doing.",
+      "parentUuid": "46f7d80b_433fbdb0",
+      "range": {
+        "startLine": 188,
+        "startChar": 5,
+        "endLine": 202,
+        "endChar": 70
+      },
+      "revId": "038036a8d84fe06535b41766f0ad06cc51ea9d49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0769e622_103ee4de",
