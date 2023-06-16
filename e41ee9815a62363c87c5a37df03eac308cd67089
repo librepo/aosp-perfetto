@@ -166,6 +166,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab1af8d_27622cad",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-16T12:30:12Z",
+      "side": 1,
+      "message": "Fair, I\u0027ll fix in a follow up",
+      "parentUuid": "535404ef_f280cd4d",
+      "range": {
+        "startLine": 93,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 4
+      },
+      "revId": "e41ee9815a62363c87c5a37df03eac308cd67089",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0045527b_c5085fd9",

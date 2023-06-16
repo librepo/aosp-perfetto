@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5203fa07_9288a0ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-16T12:30:12Z",
+      "side": 1,
+      "message": "Will check in and address",
+      "revId": "22b2850c3e7c507ee6fb017b45aae69da91c86a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfa72800_7d9a065a",
@@ -14,6 +31,30 @@
       "writtenOn": "2023-06-15T20:06:35Z",
       "side": 1,
       "message": "Currently on my trace this takes ~8s, which is a lot for importing a fairly common module like experimental.slice. Could we turn this into view to reduce the cost?",
+      "range": {
+        "startLine": 104,
+        "startChar": 7,
+        "endLine": 104,
+        "endChar": 12
+      },
+      "revId": "22b2850c3e7c507ee6fb017b45aae69da91c86a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "740665b8_8f04be4e",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-16T12:30:12Z",
+      "side": 1,
+      "message": "Having as a table saves on repeated queries. Also, the query time is a bit slow with a view. On an 8s load time table, querying is ~100ms. Whereas as a view, querying is ~3s. Happy to move this to a separate module if the slice module load time is concerning, but it seems wasteful to use a view here if we are going to make multiple queries.",
+      "parentUuid": "bfa72800_7d9a065a",
       "range": {
         "startLine": 104,
         "startChar": 7,
@@ -49,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21e83f34_d31db853",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-16T12:30:12Z",
+      "side": 1,
+      "message": "PARTITIONING BY track_id causes the last active slice in a stack to join with the start of the first active slice in another stack. This is the primary reason I introduced ancestor_slice to fix this problem. Any ideas?",
+      "parentUuid": "edd59286_799e3459",
+      "range": {
+        "startLine": 140,
+        "startChar": 27,
+        "endLine": 140,
+        "endChar": 60
+      },
+      "revId": "22b2850c3e7c507ee6fb017b45aae69da91c86a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40c95f31_9e8a315a",
         "filename": "src/trace_processor/stdlib/experimental/slices.sql",
         "patchSetId": 5
@@ -72,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26cfc714_21573ea7",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-16T12:30:12Z",
+      "side": 1,
+      "message": "As mentioned above, the primary reason for the ancestor_join is to fix the \u0027overrun\u0027 slice problem. Lastly, it seems convenient when bulk trace analysing to be able to do a join by the root slice?\n\nAlso, removing the ancestor slice, shaved 2s from an 8s load time. It\u0027s expensive but doesn\u0027t seem prohibitive?",
+      "parentUuid": "40c95f31_9e8a315a",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 0
+      },
+      "revId": "22b2850c3e7c507ee6fb017b45aae69da91c86a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c23b31a_6faf3c2a",
         "filename": "src/trace_processor/stdlib/experimental/slices.sql",
         "patchSetId": 5
@@ -83,6 +172,24 @@
       "writtenOn": "2023-06-15T20:06:35Z",
       "side": 1,
       "message": "Do we really need all of these filters?",
+      "revId": "22b2850c3e7c507ee6fb017b45aae69da91c86a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae19062_2bd1cf78",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-16T12:30:12Z",
+      "side": 1,
+      "message": "We need just dur. Will address in follow up",
+      "parentUuid": "2c23b31a_6faf3c2a",
       "revId": "22b2850c3e7c507ee6fb017b45aae69da91c86a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
