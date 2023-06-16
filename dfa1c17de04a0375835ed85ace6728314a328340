@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c73862d_839d001f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-16T14:47:23Z",
+      "side": 1,
+      "message": "`",
+      "revId": "dfa1c17de04a0375835ed85ace6728314a328340",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c619ba7_24251e2e",
+        "filename": "src/trace_processor/db/overlays/null_overlay.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-16T14:47:23Z",
+      "side": 1,
+      "message": "Call MapToTableBitVector with s_range converted to BitVector:\n```\nBitVector bv(range.start, false);\nbv.Resize(range.end, true);\nreturn MapToTableBitVector(StorageBitVecto);\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 72
+      },
+      "revId": "dfa1c17de04a0375835ed85ace6728314a328340",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd841519_b6db8a91",
+        "filename": "src/trace_processor/db/overlays/types.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-16T14:47:23Z",
+      "side": 1,
+      "message": "This is a very generic name.",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 22
+      },
+      "revId": "dfa1c17de04a0375835ed85ace6728314a328340",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7573fbbf_de650aa9",
+        "filename": "src/trace_processor/db/overlays/types.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-16T14:47:23Z",
+      "side": 1,
+      "message": "I\u0027d remove this constructor.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 36
+      },
+      "revId": "dfa1c17de04a0375835ed85ace6728314a328340",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "488ee498_ac10a5c6",
+        "filename": "src/trace_processor/db/query_executor.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-16T14:47:23Z",
+      "side": 1,
+      "message": "Can you leave a TODO here saying we need to move this to Storage.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 38
+      },
+      "revId": "dfa1c17de04a0375835ed85ace6728314a328340",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
