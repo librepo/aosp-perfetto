@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d929f5a7_368b158b",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-16T23:35:20Z",
+      "side": 1,
+      "message": "Yep, we should at least move it into a separate module — querying  `experimental_slice_with_thread_and_process_info` is going to be a replacement for querying `slice` in parts of the UI now, so I really want `select import(\u0027experimental.slices\u0027) to be fast (and it just took 25 seconds on my query).\n\nAnother thing to consider is that for views that you can propagate the constraints, so if someone does `select * from experimental_slice_flattened where track_id \u003d NNN` is likely to be substantially faster (if experimental_slice_flattened is a view).\n\n(the real answer, however, is probably going to be `create perfetto lazy table`, whenever it arrives).\n\n\nAlso, if we do want to have  table, I would recommend having a small set of core columns unique to this table (e.g. slice_id, ts, dur for this case) in an internal table and just create a view on top of it joining it with the larger table (e.g. thread_slice).",
+      "parentUuid": "740665b8_8f04be4e",
+      "range": {
+        "startLine": 104,
+        "startChar": 7,
+        "endLine": 104,
+        "endChar": 12
+      },
+      "revId": "22b2850c3e7c507ee6fb017b45aae69da91c86a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "edd59286_799e3459",
         "filename": "src/trace_processor/stdlib/experimental/slices.sql",
         "patchSetId": 5
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "PARTITIONING BY track_id causes the last active slice in a stack to join with the start of the first active slice in another stack. This is the primary reason I introduced ancestor_slice to fix this problem. Any ideas?",
       "parentUuid": "edd59286_799e3459",
+      "range": {
+        "startLine": 140,
+        "startChar": 27,
+        "endLine": 140,
+        "endChar": 60
+      },
+      "revId": "22b2850c3e7c507ee6fb017b45aae69da91c86a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "143e319d_ea500da1",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-16T23:35:20Z",
+      "side": 1,
+      "message": "The simplest (and probably fastest) solutions would be to explicitly track depth and after the PARTITION BY pass filter out all slices with -1 duration:\n\n```\nWITH\n  begins AS (\n    SELECT id AS slice_id, ts, name, track_id, depth\n    FROM slice\n    WHERE dur \u003e 0\n  ),\n  ends AS (\n    SELECT\n      parent.id AS slice_id,\n      current.ts + current.dur AS ts,\n      parent.name as name,\n      current.track_id,\n      current.depth - 1 AS depth\n    FROM slice current\n    LEFT JOIN slice parent\n      ON current.parent_id \u003d parent.id\n    WHERE current.dur \u003e 0\n  ),\n  events AS (\n    SELECT * FROM begins\n    UNION ALL\n    SELECT * FROM ends\n  ),\n  data AS (\n    SELECT\n      events.slice_id,\n      events.ts,\n      LEAD(events.ts) OVER (\n         PARTITION BY events.track_id \n         ORDER BY events.ts) - events.ts AS dur,\n      events.depth,\n      events.name,\n      events.track_id\n    FROM events\n  )\nSELECT * FROM data WHERE depth !\u003d -1;\n```",
+      "parentUuid": "21e83f34_d31db853",
       "range": {
         "startLine": 140,
         "startChar": 27,
@@ -161,6 +209,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b5e2965_22c1d492",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-16T23:35:20Z",
+      "side": 1,
+      "message": "Posted the query upthread: doing that brought the runtime of the total thing on my trace from 5.5s to 1.5s, which is non-trivial :) \n\n\u003e\u003e Lastly, it seems convenient when bulk trace analysing to be able to do a join by the root slice\n\nMy thinking here is that we should not force folks to pay for expensive things that they likely won\u0027t need and which are easy to replicate, which seems to be the case here.\n\nThe right solution seems to have ROOT_SLICE_NAME(slice_id) function, which the folks can just add into their select statement when they need it.\n(E.g. for Chrome traces, we would never want to use the root slice name and instead use ENCLOSING_CHROME_TASK_NAME(slice_id)).",
+      "parentUuid": "26cfc714_21573ea7",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 0
+      },
+      "revId": "22b2850c3e7c507ee6fb017b45aae69da91c86a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c23b31a_6faf3c2a",
         "filename": "src/trace_processor/stdlib/experimental/slices.sql",
         "patchSetId": 5
@@ -190,6 +262,23 @@
       "side": 1,
       "message": "We need just dur. Will address in follow up",
       "parentUuid": "2c23b31a_6faf3c2a",
+      "revId": "22b2850c3e7c507ee6fb017b45aae69da91c86a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cf84874_ba440f5e",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-16T23:35:20Z",
+      "side": 1,
+      "message": "Also, let\u0027s create an index?",
       "revId": "22b2850c3e7c507ee6fb017b45aae69da91c86a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
