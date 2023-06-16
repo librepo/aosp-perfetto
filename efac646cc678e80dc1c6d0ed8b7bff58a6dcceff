@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0e833a_8051004a",
+        "filename": "ui/src/tracks/scroll_jank/top_level_janky_event_latencies.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-16T14:36:51Z",
+      "side": 1,
+      "message": "No longer needed.",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 37
+      },
+      "revId": "efac646cc678e80dc1c6d0ed8b7bff58a6dcceff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
