@@ -39,6 +39,30 @@
       },
       "revId": "5206ea6011481486e3ae8579a384aa5734c80b77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be79896b_d5346b86",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-16T09:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66b26348_7d97b3d2",
+      "range": {
+        "startLine": 654,
+        "startChar": 4,
+        "endLine": 654,
+        "endChar": 10
+      },
+      "revId": "5206ea6011481486e3ae8579a384aa5734c80b77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
