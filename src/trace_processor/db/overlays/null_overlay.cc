@@ -31,6 +31,39 @@ StorageRange NullOverlay::MapToStorageRange(TableRange t_range) const {
   return StorageRange(start, end);
 }
 
+TableRangeOrBitVector NullOverlay::MapToTableRangeOrBitVector(
+    StorageRange s_range,
+    OverlayOp op) const {
+  PERFETTO_DCHECK(s_range.range.end <= non_null_->CountSetBits());
+
+  if (s_range.range.size() == 0) {
+    if (op != OverlayOp::kIsNull)
+      return TableRangeOrBitVector();
+
+    BitVector not_non_null = non_null_->Copy();
+    not_non_null.Not();
+    return TableRangeOrBitVector({std::move(not_non_null)});
+  }
+
+  uint32_t start_idx_in_ret = non_null_->IndexOfNthSet(s_range.range.start);
+  uint32_t end_idx_in_ret = non_null_->IndexOfNthSet(s_range.range.end - 1) + 1;
+
+  BitVector range_to_bv = BitVector::Range(
+      start_idx_in_ret, non_null_->size(),
+      [end_idx_in_ret](uint32_t i) { return i < end_idx_in_ret; });
+
+  if (op == OverlayOp::kOther) {
+    range_to_bv.And(*non_null_);
+    return TableRangeOrBitVector({std::move(range_to_bv)});
+  }
+
+  BitVector not_non_null = non_null_->Copy();
+  not_non_null.Not();
+  not_non_null.And(range_to_bv);
+
+  return TableRangeOrBitVector({std::move(not_non_null)});
+}
+
 TableBitVector NullOverlay::MapToTableBitVector(StorageBitVector s_bv,
                                                 OverlayOp op) const {
   BitVector res = non_null_->Copy();
