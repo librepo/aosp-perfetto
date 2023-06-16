@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "001cfa94_1a38fd54",
+        "filename": "src/trace_processor/db/overlays/null_overlay.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-16T15:46:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c619ba7_24251e2e",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 72
+      },
+      "revId": "dfa1c17de04a0375835ed85ace6728314a328340",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd841519_b6db8a91",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-16T14:47:23Z",
       "side": 1,
       "message": "This is a very generic name.",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 22
+      },
+      "revId": "dfa1c17de04a0375835ed85ace6728314a328340",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ccd1947_4f16bc4b",
+        "filename": "src/trace_processor/db/overlays/types.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-16T15:46:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd841519_b6db8a91",
       "range": {
         "startLine": 54,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75deb7f1_26401ba2",
+        "filename": "src/trace_processor/db/overlays/types.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-16T15:46:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7573fbbf_de650aa9",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 36
+      },
+      "revId": "dfa1c17de04a0375835ed85ace6728314a328340",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "488ee498_ac10a5c6",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-06-16T14:47:23Z",
       "side": 1,
       "message": "Can you leave a TODO here saying we need to move this to Storage.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 38
+      },
+      "revId": "dfa1c17de04a0375835ed85ace6728314a328340",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c3e618_5288f37c",
+        "filename": "src/trace_processor/db/query_executor.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-16T15:46:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "488ee498_ac10a5c6",
       "range": {
         "startLine": 45,
         "startChar": 0,
