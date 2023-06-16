@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00cbde17_127bbc02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-16T17:38:08Z",
+      "side": 1,
+      "message": "Can you add some benchmark numbers as well to the commit description? Apart from that LGTM.",
+      "revId": "e5735dc191264f73986dce4e48b5d2c60e0ea2e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdcd7833_a9e25c11",
+        "filename": "src/trace_processor/db/overlays/storage_overlay.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-16T17:38:08Z",
+      "side": 1,
+      "message": "Range or BitVector",
+      "range": {
+        "startLine": 53,
+        "startChar": 26,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "e5735dc191264f73986dce4e48b5d2c60e0ea2e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6768035_a4119e63",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-16T17:38:08Z",
+      "side": 1,
+      "message": "This is so much cleaner than before! Nice!",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 72
+      },
+      "revId": "e5735dc191264f73986dce4e48b5d2c60e0ea2e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
