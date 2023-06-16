@@ -16,6 +16,24 @@
       "message": "nit: was this supposed to separate current directory imports vs other directories above?\n\nSeems like we can probably leave the line in (I don\u0027t have to strong an opinion just seems unrelated to the CL)",
       "revId": "4dc53aa670594f0d24571d531043138ebb408a58",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de44394f_b18637cf",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-16T11:33:00Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "dd5cb6d8_55a3da31",
+      "revId": "4dc53aa670594f0d24571d531043138ebb408a58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

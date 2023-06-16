@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1f085b5_96284fd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-16T11:33:00Z",
+      "side": 1,
+      "message": "Re adding a link to \"Jank Scrolling Time\" \n* Yes, I agree with adding this. I\u0027d like to do this in a follow up patch after the API is iterated upon/approved. Linking from the Jank Scrolling Time down will involve adding a new details panel + implementing a better relationship between some of the underlying views for the plugin; plus it might be good to link back from this track back up to the summary track. Nothing too crazy, but I think it\u0027s better suited to a separate patch.\n\nRe \"Janky Frame Visible: done\n\nI think these updates have undone the +1, do you mind adding again if it looks okay? Thanks!",
+      "parentUuid": "a4c84a18_f117e7b6",
+      "revId": "c56a5cbd534590adb9fa21488917863b74d8f41d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a553470_9447cb81",
         "filename": "ui/src/frontend/sql/custom_sql_slice.ts",
         "patchSetId": 5
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-16T11:03:13Z",
       "side": 1,
       "message": "This function seems to just get the ID from any table given constraints. Should it be more generically named?\n\nGetSqlSliceFromConstraints?",
+      "range": {
+        "startLine": 39,
+        "startChar": 22,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "revId": "c56a5cbd534590adb9fa21488917863b74d8f41d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e634191f_9590eb4c",
+        "filename": "ui/src/frontend/sql/custom_sql_slice.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-16T11:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a553470_9447cb81",
       "range": {
         "startLine": 39,
         "startChar": 22,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d066656_ad47be8b",
+        "filename": "ui/src/frontend/sql/custom_sql_slice.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-16T11:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d571dbc_ce9be2fb",
+      "range": {
+        "startLine": 67,
+        "startChar": 22,
+        "endLine": 67,
+        "endChar": 39
+      },
+      "revId": "c56a5cbd534590adb9fa21488917863b74d8f41d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "813a4770_42eae4a2",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-06-16T11:03:13Z",
       "side": 1,
       "message": "This track is really scrolling EventLatencies.\n\nPerhaps \"Chrome Scroll Input Latencies\".\n\nThen bonus it also matches the other plugin tracks.\n\nEventLatency is generically named because many different types of inputs on it, but we only have scrolling.",
+      "range": {
+        "startLine": 147,
+        "startChar": 11,
+        "endLine": 147,
+        "endChar": 39
+      },
+      "revId": "c56a5cbd534590adb9fa21488917863b74d8f41d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8a58a9d_80d5b25f",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-16T11:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "813a4770_42eae4a2",
       "range": {
         "startLine": 147,
         "startChar": 11,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4df8de_cf2d4032",
+        "filename": "ui/src/tracks/scroll_jank/janky_event_latencies_details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-16T11:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe1cb706_4efcab06",
+      "range": {
+        "startLine": 59,
+        "startChar": 18,
+        "endLine": 59,
+        "endChar": 50
+      },
+      "revId": "c56a5cbd534590adb9fa21488917863b74d8f41d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "133794cf_dac2bba5",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-06-16T11:03:13Z",
       "side": 1,
       "message": "This takes me to the \"Chrome Input Event Latencies\" track, while \"Source Slice\" takes me to the EventLatency track.\n\nI think that this is a bit confusing, should this instead be something like\n\n\"Source slice\" -\u003e \"Original EventLatency\"\n\"Input Event Latency slice\" -\u003e \"Chrome Input Event Latencies\"\n\nto match the track names?",
+      "range": {
+        "startLine": 118,
+        "startChar": 15,
+        "endLine": 118,
+        "endChar": 40
+      },
+      "revId": "c56a5cbd534590adb9fa21488917863b74d8f41d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6f58e79_39a9f2cc",
+        "filename": "ui/src/tracks/scroll_jank/janky_event_latencies_details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-16T11:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "133794cf_dac2bba5",
       "range": {
         "startLine": 118,
         "startChar": 15,
