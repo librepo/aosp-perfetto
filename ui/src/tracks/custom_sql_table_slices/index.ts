@@ -45,6 +45,12 @@ export interface CustomSqlDetailsPanelConfig {
   config: GenericSliceDetailsTabConfigBase;
 }
 
+export interface CustomSqlTableSpec {
+  id: string;
+  sqlTableName: string;
+  detailsPanelConfig: CustomSqlDetailsPanelConfig;
+}
+
 export abstract class CustomSqlTableSliceTrack<
     T extends NamedSliceTrackTypes> extends NamedSliceTrack<T> {
   constructor(args: NewTrackArgs) {
@@ -72,6 +78,16 @@ export abstract class CustomSqlTableSliceTrack<
                 });
 
     await this.engine.query(sql);
+    globals.state.customSqlTableTracks[this.trackId] = {
+      id: this.trackId,
+      sqlTableName: tableName,
+      detailsPanelConfig: this.getDetailsPanel(),
+    };
+  }
+
+  onDestroy() {
+    super.onDestroy();
+    delete globals.state.customSqlTableTracks[this.trackId];
   }
 
   isSelectionHandled(selection: Selection) {

@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {v4 as uuidv4} from 'uuid';
+
 import {AddTrackArgs} from '../../common/actions';
 import {Engine} from '../../common/engine';
 import {featureFlags} from '../../common/feature_flags';
@@ -61,8 +63,10 @@ export async function getScrollJankTracks(
   // TODO(b/278844325): Top Level event latency summary is already rendered in
   // the TopLevelJankTrack; this track should be rendered at a more
   // intuitive location when the descendant slices are rendered.
+  const eventLatencyTrackId = uuidv4();
   originalLength = result.tracksToAdd.length;
-  const jankyEventLatencies = addJankyLatenciesTrack(engine);
+  const jankyEventLatencies =
+      addJankyLatenciesTrack(engine, eventLatencyTrackId);
   const jankyEventLatencyResult = await jankyEventLatencies;
   result.tracksToAdd.length += jankyEventLatencyResult.tracksToAdd.length;
   for (let i = 0; i < jankyEventLatencyResult.tracksToAdd.length; ++i) {
@@ -71,7 +75,7 @@ export async function getScrollJankTracks(
   }
 
   originalLength = result.tracksToAdd.length;
-  const eventLatencies = addLatencyTracks(engine);
+  const eventLatencies = addLatencyTracks(engine, eventLatencyTrackId);
   const eventLatencyResult = await eventLatencies;
   result.tracksToAdd.length += eventLatencyResult.tracksToAdd.length;
   for (let i = 0; i < eventLatencyResult.tracksToAdd.length; ++i) {
