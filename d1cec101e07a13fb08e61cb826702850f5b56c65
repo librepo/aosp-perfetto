@@ -22,6 +22,29 @@
       },
       "revId": "d1cec101e07a13fb08e61cb826702850f5b56c65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b15430_e08384d3",
+        "filename": "ui/src/tracks/scroll_jank/top_level_janky_event_latencies.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-16T16:19:54Z",
+      "side": 1,
+      "message": "Performance",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 15
+      },
+      "revId": "d1cec101e07a13fb08e61cb826702850f5b56c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
