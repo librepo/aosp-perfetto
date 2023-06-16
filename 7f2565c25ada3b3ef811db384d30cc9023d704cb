@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e708482_8f60f18c",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-16T14:59:51Z",
+      "side": 1,
+      "message": "Move the kNe condition to previous CL.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 0
+      },
+      "revId": "7f2565c25ada3b3ef811db384d30cc9023d704cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df23b0c6_190a7ab4",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-16T14:59:51Z",
+      "side": 1,
+      "message": "`overlays::NullOverlay null_overlay(col.IsNullable() ? col.storage_base().bv() : \u0026null_bv);`",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 57
+      },
+      "revId": "7f2565c25ada3b3ef811db384d30cc9023d704cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81be4866_4589504f",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-16T14:59:51Z",
+      "side": 1,
+      "message": "2 Resizes trick.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "7f2565c25ada3b3ef811db384d30cc9023d704cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "588de9f4_411cb0eb",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-16T14:59:51Z",
+      "side": 1,
+      "message": "Please switch this away from std::visit",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 36
+      },
+      "revId": "7f2565c25ada3b3ef811db384d30cc9023d704cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee0566d4_b4f91d3c",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-16T14:59:51Z",
+      "side": 1,
+      "message": "Please add tests for this.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 25
+      },
+      "revId": "7f2565c25ada3b3ef811db384d30cc9023d704cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "241a786a_9c78e67d",
+        "filename": "src/trace_processor/db/storage/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-16T14:59:51Z",
+      "side": 1,
+      "message": "Please remove this",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 1
+      },
+      "revId": "7f2565c25ada3b3ef811db384d30cc9023d704cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
