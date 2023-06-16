@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd5cb6d8_55a3da31",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-16T11:03:13Z",
+      "side": 0,
+      "message": "nit: was this supposed to separate current directory imports vs other directories above?\n\nSeems like we can probably leave the line in (I don\u0027t have to strong an opinion just seems unrelated to the CL)",
+      "revId": "4dc53aa670594f0d24571d531043138ebb408a58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

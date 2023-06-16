@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c84a18_f117e7b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-16T11:03:13Z",
+      "side": 1,
+      "message": "Is it possible to add a link in the \"Jank Scrolling Time\" details panel to link to the causes?: https://screenshot.googleplex.com/Sq5JaVka2wCNNJk\n\nAlso should this now be \"Janky Frame Visible\" since its based on when the frame was visible to the user.\n\n(also just +1 because I think this is adding a significant new API to the UI and probably someone more familiar like Alex, Hector, or Steve should have a look to final approve).",
+      "revId": "c56a5cbd534590adb9fa21488917863b74d8f41d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a553470_9447cb81",
+        "filename": "ui/src/frontend/sql/custom_sql_slice.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-16T11:03:13Z",
+      "side": 1,
+      "message": "This function seems to just get the ID from any table given constraints. Should it be more generically named?\n\nGetSqlSliceFromConstraints?",
+      "range": {
+        "startLine": 39,
+        "startChar": 22,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "revId": "c56a5cbd534590adb9fa21488917863b74d8f41d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d571dbc_ce9be2fb",
+        "filename": "ui/src/frontend/sql/custom_sql_slice.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-16T11:03:13Z",
+      "side": 1,
+      "message": "Even this one isn\u0027t actually doesn\u0027t anything about custom slices besides returning the type it really is just getSqlSlice no?",
+      "range": {
+        "startLine": 67,
+        "startChar": 22,
+        "endLine": 67,
+        "endChar": 39
+      },
+      "revId": "c56a5cbd534590adb9fa21488917863b74d8f41d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "813a4770_42eae4a2",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-16T11:03:13Z",
+      "side": 1,
+      "message": "This track is really scrolling EventLatencies.\n\nPerhaps \"Chrome Scroll Input Latencies\".\n\nThen bonus it also matches the other plugin tracks.\n\nEventLatency is generically named because many different types of inputs on it, but we only have scrolling.",
+      "range": {
+        "startLine": 147,
+        "startChar": 11,
+        "endLine": 147,
+        "endChar": 39
+      },
+      "revId": "c56a5cbd534590adb9fa21488917863b74d8f41d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe1cb706_4efcab06",
+        "filename": "ui/src/tracks/scroll_jank/janky_event_latencies_details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-16T11:03:13Z",
+      "side": 1,
+      "message": "Maybe \"Chrome Scroll Jank Causes\", also probably make that the track name as well.\n\nV3 is more about the frame then latency though of course this is an event latency, but the user is slowly delving deeper.",
+      "range": {
+        "startLine": 59,
+        "startChar": 18,
+        "endLine": 59,
+        "endChar": 50
+      },
+      "revId": "c56a5cbd534590adb9fa21488917863b74d8f41d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133794cf_dac2bba5",
+        "filename": "ui/src/tracks/scroll_jank/janky_event_latencies_details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-16T11:03:13Z",
+      "side": 1,
+      "message": "This takes me to the \"Chrome Input Event Latencies\" track, while \"Source Slice\" takes me to the EventLatency track.\n\nI think that this is a bit confusing, should this instead be something like\n\n\"Source slice\" -\u003e \"Original EventLatency\"\n\"Input Event Latency slice\" -\u003e \"Chrome Input Event Latencies\"\n\nto match the track names?",
+      "range": {
+        "startLine": 118,
+        "startChar": 15,
+        "endLine": 118,
+        "endChar": 40
+      },
+      "revId": "c56a5cbd534590adb9fa21488917863b74d8f41d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
