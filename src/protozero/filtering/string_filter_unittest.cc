@@ -1,0 +1,183 @@
+/*
+ * Copyright (C) 2021 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "src/protozero/filtering/string_filter.h"
+
+#include "test/gtest_and_gmock.h"
+
+namespace protozero {
+namespace {
+
+TEST(StringFilterTest, RegexRedaction) {
+  StringFilter filter;
+  filter.AddRule(StringFilter::Policy::kMatchRedactGroups,
+                 R"(B\|\d+\|foo (.*))", "");
+
+  std::string res = "B|1234|foo 1234 bar baz";
+  ASSERT_TRUE(filter.MaybeFilter(res.data(), res.size()));
+  ASSERT_EQ(res, "B|1234|foo REDACTED----");
+}
+
+TEST(StringFilterTest, RegexRedactionShort) {
+  StringFilter filter;
+  filter.AddRule(StringFilter::Policy::kMatchRedactGroups,
+                 R"(B\|\d+\|foo (.*))", "");
+
+  std::string res = "B|1234|foo 1234";
+  ASSERT_TRUE(filter.MaybeFilter(res.data(), res.size()));
+  ASSERT_EQ(res, "B|1234|foo REDA");
+}
+
+TEST(StringFilterTest, RegexRedactionMismatch) {
+  StringFilter filter;
+  filter.AddRule(StringFilter::Policy::kMatchRedactGroups,
+                 R"(B\|\d+\|foo (.*))", "");
+
+  std::string res = "B|1234|fooo";
+  ASSERT_FALSE(filter.MaybeFilter(res.data(), res.size()));
+  ASSERT_EQ(res, "B|1234|fooo");
+}
+
+TEST(StringFilterTest, AtraceRegexRedaction) {
+  StringFilter filter;
+  filter.AddRule(StringFilter::Policy::kAtraceMatchRedactGroups,
+                 R"(B\|\d+\|foo (.*))", "foo");
+
+  std::string res = "B|1234|foo 1234 bar baz";
+  ASSERT_TRUE(filter.MaybeFilter(res.data(), res.size()));
+  ASSERT_EQ(res, "B|1234|foo REDACTED----");
+}
+
+TEST(StringFilterTest, AtraceRegexRedactionZero) {
+  StringFilter filter;
+  filter.AddRule(StringFilter::Policy::kAtraceMatchRedactGroups,
+                 R"(B\|\d+\|(.*))", "");
+
+  std::string res = "B|1234|";
+  ASSERT_TRUE(filter.MaybeFilter(res.data(), res.size()));
+  ASSERT_EQ(res, "B|1234|");
+}
+
+TEST(StringFilterTest, AtraceRegexRedactionExact) {
+  StringFilter filter;
+  filter.AddRule(StringFilter::Policy::kAtraceMatchRedactGroups,
+                 R"(B\|\d+\|foo (.*))", "foo 1234 bar baz");
+
+  std::string res = "B|1234|foo 1234 bar baz";
+  ASSERT_TRUE(filter.MaybeFilter(res.data(), res.size()));
+  ASSERT_EQ(res, "B|1234|foo REDACTED----");
+}
+
+TEST(StringFilterTest, AtraceRegexRedactionEmpty) {
+  StringFilter filter;
+  filter.AddRule(StringFilter::Policy::kAtraceMatchRedactGroups,
+                 R"(B\|\d+\|foo (.*))", "");
+
+  std::string res = "B|1234|foo 1234";
+  ASSERT_TRUE(filter.MaybeFilter(res.data(), res.size()));
+  ASSERT_EQ(res, "B|1234|foo REDA");
+}
+
+TEST(StringFilterTest, AtraceRegexRedactionTooLong) {
+  StringFilter filter;
+  filter.AddRule(StringFilter::Policy::kAtraceMatchRedactGroups,
+                 R"(B\|\d+\|foo (.*))", "foo 1234 bar baz ");
+
+  std::string res = "B|1234|foo 1234 bar baz";
+  ASSERT_FALSE(filter.MaybeFilter(res.data(), res.size()));
+  ASSERT_EQ(res, "B|1234|foo 1234 bar baz");
+}
+
+TEST(StringFilterTest, AtraceRegexRedactionMismatch) {
+  StringFilter filter;
+  filter.AddRule(StringFilter::Policy::kAtraceMatchRedactGroups,
+                 R"(B\|\d+\|foo (.*))", "foo 2");
+
+  std::string res = "B|1234|foo 1234 bar baz";
+  ASSERT_FALSE(filter.MaybeFilter(res.data(), res.size()));
+  ASSERT_EQ(res, "B|1234|foo 1234 bar baz");
+}
+
+TEST(StringFilterTest, AtraceRegexRedactionEnd) {
+  StringFilter filter;
+  filter.AddRule(StringFilter::Policy::kAtraceMatchRedactGroups, R"(E\|\d+)",
+                 "");
+
+  std::string res = "E|1234";
+  ASSERT_FALSE(filter.MaybeFilter(res.data(), res.size()));
+  ASSERT_EQ(res, "E|1234");
+}
+
+TEST(StringFilterTest, AtraceRegexRedactionNotAtrace) {
+  StringFilter filter;
+  filter.AddRule(StringFilter::Policy::kAtraceMatchRedactGroups, R"(B\|\d+)",
+                 "");
+
+  std::string res = "B|1";
+  ASSERT_FALSE(filter.MaybeFilter(res.data(), res.size()));
+  ASSERT_EQ(res, "B|1");
+}
+
+TEST(StringFilterTest, AtraceRegexRedactionMultiple) {
+  StringFilter filter;
+  filter.AddRule(StringFilter::Policy::kAtraceMatchRedactGroups,
+                 R"(B\|\d+\|foo (.*))", "foo");
+  filter.AddRule(StringFilter::Policy::kAtraceMatchRedactGroups,
+                 R"(B\|\d+\|(.*))", "bar");
+  filter.AddRule(StringFilter::Policy::kAtraceMatchRedactGroups,
+                 R"(B\|\d+\|R(.*))", "R");
+
+  std::string res = "B|1|bar 1234";
+  ASSERT_TRUE(filter.MaybeFilter(res.data(), res.size()));
+  ASSERT_EQ(res, "B|1|REDACTED");
+}
+
+TEST(StringFilterTest, Mixed) {
+  StringFilter filter;
+  filter.AddRule(StringFilter::Policy::kAtraceMatchRedactGroups,
+                 R"(B\|\d+\|foo (.*))", "foo");
+  filter.AddRule(StringFilter::Policy::kMatchRedactGroups, R"(B\|\d+\|(.*))",
+                 "");
+
+  std::string res = "B|1234|foo";
+  ASSERT_TRUE(filter.MaybeFilter(res.data(), res.size()));
+  ASSERT_EQ(res, "B|1234|RED");
+}
+
+TEST(StringFilterTest, Break) {
+  StringFilter filter;
+  filter.AddRule(StringFilter::Policy::kMatchBreak, R"(B\|\d+)", "");
+  filter.AddRule(StringFilter::Policy::kMatchRedactGroups, R"(B\|(\d+))", "");
+
+  std::string res = "B|1234";
+  ASSERT_FALSE(filter.MaybeFilter(res.data(), res.size()));
+  ASSERT_EQ(res, "B|1234");
+}
+
+TEST(StringFilterTest, AtraceBreak) {
+  StringFilter filter;
+  filter.AddRule(StringFilter::Policy::kAtraceMatchBreak, R"(B\|\d+|foo .*)",
+                 "foo");
+  filter.AddRule(StringFilter::Policy::kAtraceMatchRedactGroups,
+                 R"(B\|(\d+)|foo (.*))", "foo");
+
+  std::string res = "B|1234|foo 1234";
+  ASSERT_FALSE(filter.MaybeFilter(res.data(), res.size()));
+  ASSERT_EQ(res, "B|1234|foo 1234");
+}
+
+}  // namespace
+}  // namespace protozero
