@@ -3,6 +3,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1a0a4ab_0ee19c4a",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-16T16:10:30Z",
+      "side": 1,
+      "message": "Let\u0027s avoid adding this information (which is ultimately per-plugin) to the global state.\n\n(more thoughts below)",
+      "range": {
+        "startLine": 637,
+        "startChar": 0,
+        "endLine": 639,
+        "endChar": 0
+      },
+      "revId": "efac646cc678e80dc1c6d0ed8b7bff58a6dcceff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f963b372_f035751b",
+        "filename": "ui/src/frontend/generic_slice_details_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-16T16:10:30Z",
+      "side": 1,
+      "message": "Instead of hardcoding this for \u0027ts\u0027 and \u0027dur\u0027 tabs, could we instead pass a display type as a part of ColumnConfig?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 0
+      },
+      "revId": "efac646cc678e80dc1c6d0ed8b7bff58a6dcceff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81112ac_0c6aceb1",
+        "filename": "ui/src/frontend/generic_slice_details_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-16T16:10:30Z",
+      "side": 1,
+      "message": "Instead of adding a separate method, we should add a method which takes a SqlValue and \"display type\" and renders it, rather connecting them all into a single function.",
+      "range": {
+        "startLine": 101,
+        "startChar": 23,
+        "endLine": 101,
+        "endChar": 46
+      },
+      "revId": "efac646cc678e80dc1c6d0ed8b7bff58a6dcceff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855e1113_36d9f2fb",
+        "filename": "ui/src/frontend/sql/custom_sql_slice.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-16T16:10:30Z",
+      "side": 1,
+      "message": "Instead of baking all of it in a single component, we should know which table the current object is from and act accordingly (i.e. use the standard `SliceRef` instead of this one).",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 0
+      },
+      "revId": "efac646cc678e80dc1c6d0ed8b7bff58a6dcceff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eec16f3d_051e13f4",
         "filename": "ui/src/frontend/sql/custom_sql_slice.ts",
         "patchSetId": 6
@@ -19,6 +111,52 @@
         "startChar": 18,
         "endLine": 125,
         "endChar": 36
+      },
+      "revId": "efac646cc678e80dc1c6d0ed8b7bff58a6dcceff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f99d5081_1b8e3613",
+        "filename": "ui/src/frontend/sql/custom_sql_slice.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-16T16:10:30Z",
+      "side": 1,
+      "message": "What we really need here is the uiTrackId – we should think about how to get it from a given plugin and pass it to a `GenericSliceRef` component, rather than trying to figure out it inside the component.",
+      "range": {
+        "startLine": 133,
+        "startChar": 33,
+        "endLine": 133,
+        "endChar": 49
+      },
+      "revId": "efac646cc678e80dc1c6d0ed8b7bff58a6dcceff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bffa48aa_69edc24f",
+        "filename": "ui/src/frontend/sql_types.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-16T16:10:30Z",
+      "side": 1,
+      "message": "There isn\u0027t really such a thing as \"CustomTableSliceSqlId\" — the custom table logic deals with a lot of different tables and all of them have different incompatible ids, so we shouldn\u0027t have a single type for all of them.\n\nInstead, we should have a type of e.g. \"scroll id\" or \"scroll update id\".",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 50
       },
       "revId": "efac646cc678e80dc1c6d0ed8b7bff58a6dcceff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
