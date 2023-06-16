@@ -25,6 +25,7 @@
 
 #include "src/protozero/filtering/filter_bytecode_parser.h"
 #include "src/protozero/filtering/message_tokenizer.h"
+#include "src/protozero/filtering/string_filter.h"
 
 namespace protozero {
 
@@ -88,6 +89,9 @@ class MessageFilter {
   // In order for this to succeed all the fields in the path must be allowed
   // in the filter and must be a nested message type.
   bool SetFilterRoot(const uint32_t* field_ids, size_t num_fields);
+
+  // Sets the helper class used for filtering strings.
+  void SetStringFilter(StringFilter);
 
   // Takes an input message, fragmented in arbitrary slices, and returns a
   // filtered message in output.
@@ -206,6 +210,7 @@ class MessageFilter {
 
   FilterBytecodeParser filter_;
   MessageTokenizer tokenizer_;
+  StringFilter string_filter_;
   std::vector<StackState> stack_;
 
   bool error_ = false;
