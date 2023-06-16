@@ -57,6 +57,7 @@ CREATE TABLE chrome_scroll_jank_intervals_v3 AS
 -- based on timestamps rather than durations.
 WITH janky_latencies AS (
   SELECT
+    s.id AS chrome_slice_id,
     s.frame_jank_ts AS start_ts,
     s.frame_jank_ts + s.frame_jank_dur AS end_ts
   FROM chrome_janky_event_latencies_v3 s),
@@ -91,6 +92,7 @@ range_groups AS (
 -- Coalesce all slices within an interval.
 SELECT
   range_group AS id,
+  GROUP_CONCAT(chrome_slice_id) AS chrome_slice_ids,
   MIN(start_ts) AS ts,
   MAX(end_ts) - MIN(start_ts) AS dur
 FROM range_groups

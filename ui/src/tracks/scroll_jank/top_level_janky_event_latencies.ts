@@ -12,8 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {v4 as uuidv4} from 'uuid';
-
 import {Engine} from '../../common/engine';
 import {
   PrimaryTrackSortKey,
@@ -38,7 +36,10 @@ import {
 } from './janky_event_latencies_details_panel';
 
 interface TopLevelEventLatencyTrackTypes extends NamedSliceTrackTypes {
-  config: {eventLatencyTrackId: string|number; eventLatencyTrackKind: string;}
+  config: {
+    eventLatencyTrackId: string|number; eventLatencyTrackKind: string;
+    topLevelTrackId: string | number;
+  }
 }
 
 export class TopLevelEventLatencyTrack extends
@@ -65,16 +66,24 @@ export class TopLevelEventLatencyTrack extends
   getSqlDataSource(): CustomSqlTableDefConfig {
     return {
       columns: [
-        'id',
-        'ts',
-        'dur',
-        'track_id',
-        'cause_of_jank || IIF(sub_cause_of_jank IS NOT NULL, "::" || sub_cause_of_jank, "") AS name',
-        'cause_of_jank',
-        'name AS type',
-        'sub_cause_of_jank',
+        'c.id',
+        'c.ts',
+        'c.dur',
+        'c.track_id',
+        'c.cause_of_jank || IIF(c.sub_cause_of_jank IS NOT NULL, "::" || c.sub_cause_of_jank, "") AS name',
+        'c.cause_of_jank',
+        'c.name AS type',
+        'c.sub_cause_of_jank',
+        'd.id AS janky_interval_id',
       ],
-      sqlTableName: 'chrome_janky_event_latencies_v3',
+      sqlTableName: `chrome_janky_event_latencies_v3 c
+            LEFT JOIN (SELECT id, chrome_slice_ids FROM chrome_scroll_jank_intervals_v3) d
+            ON (
+              d.chrome_slice_ids GLOB (CAST(c.id AS STRING)||',*')
+              OR d.chrome_slice_ids GLOB ('*,'||CAST(c.id AS STRING)||',*')
+              OR d.chrome_slice_ids GLOB ('*,'||CAST(c.id AS STRING))
+              OR d.chrome_slice_ids = CAST(c.id AS STRING)
+            )`,
     };
   }
 
@@ -87,6 +96,7 @@ export class TopLevelEventLatencyTrack extends
         columns: this.displayColumns,
         eventLatencyTrackId: this.config.eventLatencyTrackId,
         eventLatencyTrackKind: this.config.eventLatencyTrackKind,
+        topLevelTrackId: this.config.topLevelTrackId,
       } as GenericSliceDetailsTabConfigBase,
     };
   }
@@ -97,7 +107,10 @@ export class TopLevelEventLatencyTrack extends
 }
 
 export async function addJankyLatenciesTrack(
-    engine: Engine, eventLatencyTrackId: string): Promise<DecideTracksResult> {
+    engine: Engine,
+    id: string,
+    eventLatencyTrackId: string,
+    topLevelTrackId: string): Promise<DecideTracksResult> {
   const result: DecideTracksResult = {
     tracksToAdd: [],
   };
@@ -105,7 +118,7 @@ export async function addJankyLatenciesTrack(
   await engine.query(`SELECT IMPORT('chrome.chrome_scroll_janks');`);
 
   result.tracksToAdd.push({
-    id: uuidv4(),
+    id: id,
     engineId: engine.id,
     kind: TopLevelEventLatencyTrack.kind,
     trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
@@ -113,6 +126,7 @@ export async function addJankyLatenciesTrack(
     config: {
       eventLatencyTrackId: eventLatencyTrackId,
       eventLatencyTrackKind: EventLatencyTrack.kind,
+      topLevelTrackId: topLevelTrackId,
     },
     trackGroup: SCROLLING_TRACK_GROUP,
   });

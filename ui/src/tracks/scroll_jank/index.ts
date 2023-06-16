@@ -51,7 +51,12 @@ export async function getScrollJankTracks(
     tracksToAdd: [],
   };
 
-  const topLevelJanks = addTopLevelJankTrack(engine);
+  const topLevelTrackId = uuidv4();
+  const topLevelJankyLatenciesTrackId = uuidv4();
+  const eventLatencyTrackId = uuidv4();
+
+  const topLevelJanks = addTopLevelJankTrack(
+      engine, topLevelTrackId, topLevelJankyLatenciesTrackId);
   const topLevelJanksResult = await topLevelJanks;
   let originalLength = result.tracksToAdd.length;
   result.tracksToAdd.length += topLevelJanksResult.tracksToAdd.length;
@@ -63,10 +68,12 @@ export async function getScrollJankTracks(
   // TODO(b/278844325): Top Level event latency summary is already rendered in
   // the TopLevelJankTrack; this track should be rendered at a more
   // intuitive location when the descendant slices are rendered.
-  const eventLatencyTrackId = uuidv4();
   originalLength = result.tracksToAdd.length;
-  const jankyEventLatencies =
-      addJankyLatenciesTrack(engine, eventLatencyTrackId);
+  const jankyEventLatencies = addJankyLatenciesTrack(
+      engine,
+      topLevelJankyLatenciesTrackId,
+      eventLatencyTrackId,
+      topLevelTrackId);
   const jankyEventLatencyResult = await jankyEventLatencies;
   result.tracksToAdd.length += jankyEventLatencyResult.tracksToAdd.length;
   for (let i = 0; i < jankyEventLatencyResult.tracksToAdd.length; ++i) {

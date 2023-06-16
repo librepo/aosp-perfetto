@@ -41,11 +41,13 @@ import {SqlRef} from '../../frontend/widgets/sql_ref';
 import {Timestamp} from '../../frontend/widgets/timestamp';
 import {dictToTreeNodes, Tree, TreeNode} from '../../frontend/widgets/tree';
 import {exists} from '../../frontend/widgets/utils';
+import {TopLevelJankTrack} from './top_level_jank_track';
 
 export type JankyEventLatenciesDetailsPanelConfig =
     GenericSliceDetailsTabConfig&{
   eventLatencyTrackId: string|number;
   eventLatencyTrackKind: string;
+  topLevelTrackId: string|number;
 }
 
 async function getSliceDetails(
@@ -59,6 +61,7 @@ export class JankyEventLatenciesDetailsPanel extends
   static title = 'Chrome Scroll Jank Causes';
   private sliceDetails?: SliceDetails;
   private eventLatencySliceDetails?: CustomTableSlice;
+  private topLevelSliceDetails?: CustomTableSlice;
 
   data: {[key: string]: ColumnType}|undefined;
 
@@ -74,6 +77,17 @@ export class JankyEventLatenciesDetailsPanel extends
             this.config.id}`)
         .then((queryResult) => {
           this.data = queryResult.firstRow({});
+
+          const topLevelTrackConfig =
+              globals.state.customSqlTableTracks[this.config.topLevelTrackId];
+          getSqlSlice(
+              this.engine,
+              Number.parseInt(this.data['janky_interval_id'] as string),
+              topLevelTrackConfig.sqlTableName)
+              .then(
+                  (sliceDetails: CustomTableSlice|undefined) =>
+                      this.topLevelSliceDetails = sliceDetails);
+
           globals.rafScheduler.scheduleFullRedraw();
         });
 
@@ -122,6 +136,17 @@ export class JankyEventLatenciesDetailsPanel extends
           right: '',
         }));
       }
+    }
+
+    if (exists(this.topLevelSliceDetails)) {
+      details.push(m(TreeNode, {
+        left: customTableSliceRef(
+            this.topLevelSliceDetails,
+            'Chrome Input Event Latencies',
+            this.config.topLevelTrackId,
+            TopLevelJankTrack.kind),
+        right: '',
+      }));
     }
 
     // TODO(b/278844325): add links to the correct process/track for cause.

@@ -17,8 +17,7 @@ import {v4 as uuidv4} from 'uuid';
 import {Engine} from '../../common/engine';
 import {PrimaryTrackSortKey, SCROLLING_TRACK_GROUP} from '../../common/state';
 import {
-  Columns,
-  GenericSliceDetailsTab,
+  GenericSliceDetailsTabConfigBase,
 } from '../../frontend/generic_slice_details_tab';
 import {NamedSliceTrackTypes} from '../../frontend/named_slice_track';
 import {NewTrackArgs, Track} from '../../frontend/track';
@@ -28,15 +27,18 @@ import {
   CustomSqlTableDefConfig,
   CustomSqlTableSliceTrack,
 } from '../custom_sql_table_slices';
+import {
+  TopLevelJankDetailsPanel,
+} from './top_level_jank_details_panel';
 
 interface TopLevelJankTrackTypes extends NamedSliceTrackTypes {
-  config: {sqlTableName: string;}
+  config:
+      {sqlTableName: string; topLevelJankyLatenciesTrackId: string | number;}
 }
 
 export class TopLevelJankTrack extends
     CustomSqlTableSliceTrack<TopLevelJankTrackTypes> {
   static readonly kind = 'org.chromium.ScrollJank.top_level_jank';
-  displayColumns: Columns = {};
 
   static create(args: NewTrackArgs): Track {
     return new TopLevelJankTrack(args);
@@ -44,11 +46,6 @@ export class TopLevelJankTrack extends
 
   constructor(args: NewTrackArgs) {
     super(args);
-
-    this.displayColumns['name'] = {};
-    this.displayColumns['id'] = {displayName: 'Interval ID'};
-    this.displayColumns['ts'] = {displayName: 'Start time'};
-    this.displayColumns['dur'] = {displayName: 'Duration'};
   }
 
   getSqlDataSource(): CustomSqlTableDefConfig {
@@ -59,12 +56,13 @@ export class TopLevelJankTrack extends
 
   getDetailsPanel(): CustomSqlDetailsPanelConfig {
     return {
-      kind: GenericSliceDetailsTab.kind,
+      kind: TopLevelJankDetailsPanel.kind,
       config: {
         sqlTableName: this.tableName,
         title: 'Chrome Scroll Jank Summary',
-        columns: this.displayColumns,
-      },
+        topLevelJankyLatenciesTrackId:
+            this.config.topLevelJankyLatenciesTrackId,
+      } as GenericSliceDetailsTabConfigBase,
     };
   }
 
@@ -73,7 +71,8 @@ export class TopLevelJankTrack extends
   }
 }
 
-export async function addTopLevelJankTrack(engine: Engine):
+export async function addTopLevelJankTrack(
+    engine: Engine, id: string, jankyLatenciesTrackId: string):
     Promise<DecideTracksResult> {
   const result: DecideTracksResult = {
     tracksToAdd: [],
@@ -86,13 +85,15 @@ export async function addTopLevelJankTrack(engine: Engine):
       SELECT
         "Scrolling: " || scroll_ids AS name,
         ts,
-        dur
+        dur,
+        "" AS chrome_slice_ids
       FROM chrome_scrolling_intervals
       UNION ALL
       SELECT
         "Janky Frame Visible" AS name,
         ts,
-        dur
+        dur,
+        chrome_slice_ids
       FROM chrome_scroll_jank_intervals_v3
      )
      SELECT
@@ -105,13 +106,14 @@ export async function addTopLevelJankTrack(engine: Engine):
   await engine.query(viewDefSql);
 
   result.tracksToAdd.push({
-    id: uuidv4(),
+    id: id,
     engineId: engine.id,
     kind: TopLevelJankTrack.kind,
     trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
     name: 'Chrome Scroll Jank Summary',
     config: {
       sqlTableName: viewName,
+      topLevelJankyLatenciesTrackId: jankyLatenciesTrackId,
     },
     trackGroup: SCROLLING_TRACK_GROUP,
   });

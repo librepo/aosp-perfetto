@@ -21,6 +21,7 @@ import {TrackState} from '../../common/state';
 import {TPDuration, TPTime} from '../../common/time';
 import {Anchor} from '../anchor';
 import {ChromeSliceDetailsTab} from '../chrome_slice_details_tab';
+import {GenericSliceDetailsTabConfig} from '../generic_slice_details_tab';
 import {globals} from '../globals';
 import {scrollToTrackAndTs} from '../scroll_helper';
 import {Icons} from '../semantic_icons';
@@ -121,13 +122,17 @@ export class CustomTableSliceRef implements
                 globals.makeSelection(Actions.selectChromeSlice(
                     {id: vnode.attrs.id, trackId: uiTrackId, table: 'slice'}));
               } else {
+                const detailsPanelConfig =
+                    structuredClone(trackSpec.detailsPanelConfig);
+                (detailsPanelConfig.config as GenericSliceDetailsTabConfig).id =
+                    vnode.attrs.id;
                 globals.makeSelection(Actions.selectGenericSlice({
                   id: vnode.attrs.id,
                   sqlTableName: trackSpec.sqlTableName,
                   start: vnode.attrs.ts,
                   duration: vnode.attrs.dur,
                   trackId: vnode.attrs.trackId as string,
-                  detailsPanelConfig: trackSpec.detailsPanelConfig,
+                  detailsPanelConfig: detailsPanelConfig,
                 }));
               }
               scrollToTrackAndTs(trackToScroll.id, vnode.attrs.ts, true);
