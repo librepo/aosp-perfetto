@@ -460,6 +460,10 @@ class RowMap {
     return std::get_if<BitVector>(&data_);
   }
 
+  const std::vector<uint32_t>* TakeIndexVector() const {
+    return std::get_if<IndexVector>(&data_);
+  }
+
   // Returns the iterator over the rows in this RowMap.
   Iterator IterateRows() const { return Iterator(this); }
 

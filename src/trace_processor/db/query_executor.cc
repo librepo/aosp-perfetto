@@ -22,8 +22,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/status_or.h"
-#include "src/trace_processor/containers/bit_vector.h"
-#include "src/trace_processor/containers/row_map.h"
+#include "src/trace_processor/db/overlays/arrangement_overlay.h"
 #include "src/trace_processor/db/overlays/null_overlay.h"
 #include "src/trace_processor/db/overlays/selector_overlay.h"
 #include "src/trace_processor/db/overlays/storage_overlay.h"
@@ -314,9 +313,9 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     // Specific column flags.
     use_legacy = use_legacy || col.IsDense() || col.IsSetId();
 
-    // Non bit vector based selector
+    // Range based selector
     use_legacy = use_legacy || (col.overlay().size() != column_size &&
-                                !col.overlay().row_map().IsBitVector());
+                                col.overlay().row_map().IsRange());
 
     // Extrinsically sorted columns
     use_legacy = use_legacy ||
@@ -343,18 +342,16 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     if (col.overlay().size() != column_size)
       s_col.overlays.emplace_back(&selector_overlay);
 
-    BitVector null_bv;
-    overlays::NullOverlay null_overlay(
-        col.IsNullable() ? col.storage_base().bv() : &null_bv);
-    if (col.IsNullable())
+    overlays::NullOverlay null_overlay(col.storage_base().bv());
+    if (col.IsNullable()) {
       s_col.overlays.emplace_back(&null_overlay);
 
-    uint32_t pre_count = rm.size();
-    FilterColumn(c, s_col, &rm);
-    PERFETTO_DCHECK(rm.size() <= pre_count);
+      uint32_t pre_count = rm.size();
+      FilterColumn(c, s_col, &rm);
+      PERFETTO_DCHECK(rm.size() <= pre_count);
+    }
+    return rm;
   }
-  return rm;
-}
 
 }  // namespace trace_processor
 }  // namespace perfetto
