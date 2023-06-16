@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eec16f3d_051e13f4",
+        "filename": "ui/src/frontend/sql/custom_sql_slice.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-16T15:41:10Z",
+      "side": 1,
+      "message": "Revise how slice id is set in the details panel config.",
+      "range": {
+        "startLine": 125,
+        "startChar": 18,
+        "endLine": 125,
+        "endChar": 36
+      },
+      "revId": "efac646cc678e80dc1c6d0ed8b7bff58a6dcceff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea0e833a_8051004a",
         "filename": "ui/src/tracks/scroll_jank/top_level_janky_event_latencies.ts",
         "patchSetId": 6
