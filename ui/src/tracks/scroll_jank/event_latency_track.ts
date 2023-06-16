@@ -19,6 +19,8 @@ import {
   generateSqlWithInternalLayout,
 } from '../../common/internal_layout_utils';
 import {PrimaryTrackSortKey, SCROLLING_TRACK_GROUP} from '../../common/state';
+import {ChromeSliceDetailsTab} from '../../frontend/chrome_slice_details_tab';
+import {globals} from '../../frontend/globals';
 import {
   NamedSliceTrack,
   NamedSliceTrackTypes,
@@ -46,14 +48,25 @@ export class EventLatencyTrack extends NamedSliceTrack<EventLatencyTrackTypes> {
         `CREATE VIEW ${tableName} AS SELECT * FROM ${this.config.baseTable}`;
 
     await this.engine.query(sql);
+    globals.state.customSqlTableTracks[this.trackId] = {
+      id: this.trackId,
+      sqlTableName: tableName,
+      detailsPanelConfig: {
+        kind: ChromeSliceDetailsTab.kind,
+        config: {
+          title: 'Input Event Latency Slice',
+          sqlTableName: tableName,
+        },
+      },
+    };
   }
 
   // At the moment we will just display the slice details. However, on select,
   // this behavior should be customized to show jank-related data.
 }
 
-export async function addLatencyTracks(engine: Engine):
-    Promise<DecideTracksResult> {
+export async function addLatencyTracks(
+    engine: Engine, id: string): Promise<DecideTracksResult> {
   const result: DecideTracksResult = {
     tracksToAdd: [],
   };
@@ -122,7 +135,7 @@ export async function addLatencyTracks(engine: Engine):
   await engine.query(tableDefSql);
 
   result.tracksToAdd.push({
-    id: uuidv4(),
+    id: id,
     engineId: engine.id,
     kind: EventLatencyTrack.kind,
     trackSortKey: PrimaryTrackSortKey.NULL_TRACK,

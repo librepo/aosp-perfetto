@@ -113,3 +113,16 @@ export function asArgId(v?: number): ArgsId|undefined;
 export function asArgId(v?: number): ArgsId|undefined {
   return v as (ArgsId | undefined);
 }
+
+// ID into a custom SQL table.
+export type CustomTableSliceSqlId = number&{
+  __type: 'CustomTableSliceSqlId'
+}
+
+export function asCustomTableSliceSqlId(v: number): CustomTableSliceSqlId;
+export function asCustomTableSliceSqlId(v?: number): CustomTableSliceSqlId|
+    undefined;
+export function asCustomTableSliceSqlId(v?: number): CustomTableSliceSqlId|
+    undefined {
+  return v as (CustomTableSliceSqlId | undefined);
+}
