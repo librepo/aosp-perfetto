@@ -21,7 +21,7 @@ import {
 } from '../../common/state';
 import {
   Columns,
-  GenericSliceDetailsTab,
+  GenericSliceDetailsTabConfigBase,
 } from '../../frontend/generic_slice_details_tab';
 import {NamedSliceTrackTypes} from '../../frontend/named_slice_track';
 import {NewTrackArgs, Track} from '../../frontend/track';
@@ -32,8 +32,17 @@ import {
   CustomSqlTableSliceTrack,
 } from '../custom_sql_table_slices';
 
+import {EventLatencyTrack} from './event_latency_track';
+import {
+  JankyEventLatenciesDetailsPanel,
+} from './janky_event_latencies_details_panel';
+
+interface TopLevelEventLatencyTrackTypes extends NamedSliceTrackTypes {
+  config: {eventLatencyTrackId: string|number; eventLatencyTrackKind: string;}
+}
+
 export class TopLevelEventLatencyTrack extends
-    CustomSqlTableSliceTrack<NamedSliceTrackTypes> {
+    CustomSqlTableSliceTrack<TopLevelEventLatencyTrackTypes> {
   static readonly kind = 'org.chromium.ScrollJank.top_level_event_latencies';
   displayColumns: Columns = {};
 
@@ -71,12 +80,14 @@ export class TopLevelEventLatencyTrack extends
 
   getDetailsPanel(): CustomSqlDetailsPanelConfig {
     return {
-      kind: GenericSliceDetailsTab.kind,
+      kind: JankyEventLatenciesDetailsPanel.kind,
       config: {
         sqlTableName: this.tableName,
         title: 'Chrome Scroll Jank Event Latency: Cause',
         columns: this.displayColumns,
-      },
+        eventLatencyTrackId: this.config.eventLatencyTrackId,
+        eventLatencyTrackKind: this.config.eventLatencyTrackKind,
+      } as GenericSliceDetailsTabConfigBase,
     };
   }
 
@@ -85,14 +96,13 @@ export class TopLevelEventLatencyTrack extends
   }
 }
 
-export async function addJankyLatenciesTrack(engine: Engine):
-    Promise<DecideTracksResult> {
+export async function addJankyLatenciesTrack(
+    engine: Engine, eventLatencyTrackId: string): Promise<DecideTracksResult> {
   const result: DecideTracksResult = {
     tracksToAdd: [],
   };
 
   await engine.query(`SELECT IMPORT('chrome.chrome_scroll_janks');`);
-
 
   result.tracksToAdd.push({
     id: uuidv4(),
@@ -100,7 +110,10 @@ export async function addJankyLatenciesTrack(engine: Engine):
     kind: TopLevelEventLatencyTrack.kind,
     trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
     name: 'Chrome Scroll Jank Event Latencies',
-    config: {},
+    config: {
+      eventLatencyTrackId: eventLatencyTrackId,
+      eventLatencyTrackKind: EventLatencyTrack.kind,
+    },
     trackGroup: SCROLLING_TRACK_GROUP,
   });
 
