@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c53d46e_6bbe7525",
+        "filename": "src/trace_processor/db/overlays/null_overlay.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-16T17:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11b810e4_769ddb91",
+      "range": {
+        "startLine": 37,
+        "startChar": 25,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "b14ab7865f90b59e29a2d49cc3acd74fa17be316",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f78dd38_34970ed2",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-16T15:50:26Z",
       "side": 1,
       "message": "I wouldn\u0027t bother with this. UpdateSetBits will do the right thing.",
+      "range": {
+        "startLine": 50,
+        "startChar": 46,
+        "endLine": 52,
+        "endChar": 0
+      },
+      "revId": "b14ab7865f90b59e29a2d49cc3acd74fa17be316",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d82fd9_ce439c5a",
+        "filename": "src/trace_processor/db/overlays/null_overlay.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-16T17:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f78dd38_34970ed2",
       "range": {
         "startLine": 50,
         "startChar": 46,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef8854d8_c4598688",
+        "filename": "src/trace_processor/db/overlays/types.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-16T17:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da829be6_51cd912b",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "b14ab7865f90b59e29a2d49cc3acd74fa17be316",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee090ff2_08cceb16",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-06-16T15:50:26Z",
       "side": 1,
       "message": "TakeIfRange",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 18
+      },
+      "revId": "b14ab7865f90b59e29a2d49cc3acd74fa17be316",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ebcf78a_5470c687",
+        "filename": "src/trace_processor/db/overlays/types.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-16T17:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee090ff2_08cceb16",
       "range": {
         "startLine": 68,
         "startChar": 8,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "594c3c89_7eba57b1",
+        "filename": "src/trace_processor/db/overlays/types.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-16T17:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85f2233c_fc2bfd86",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "b14ab7865f90b59e29a2d49cc3acd74fa17be316",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0618542_16fc7fa6",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b035a60_8ce8e30a",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-16T17:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0618542_16fc7fa6",
+      "range": {
+        "startLine": 213,
+        "startChar": 15,
+        "endLine": 216,
+        "endChar": 72
+      },
+      "revId": "b14ab7865f90b59e29a2d49cc3acd74fa17be316",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cd7f7c1_a5694994",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-06-16T15:50:26Z",
       "side": 1,
       "message": "I\u0027d just do if else here for slightly more clarity.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 76
+      },
+      "revId": "b14ab7865f90b59e29a2d49cc3acd74fa17be316",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b40b6f_6a01831e",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-16T17:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cd7f7c1_a5694994",
       "range": {
         "startLine": 211,
         "startChar": 0,
