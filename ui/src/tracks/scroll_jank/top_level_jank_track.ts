@@ -90,7 +90,7 @@ export async function addTopLevelJankTrack(engine: Engine):
       FROM chrome_scrolling_intervals
       UNION ALL
       SELECT
-        "Janky Scrolling Time" AS name,
+        "Janky Frame Visible" AS name,
         ts,
         dur
       FROM chrome_scroll_jank_intervals_v3
