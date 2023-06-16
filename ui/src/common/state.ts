@@ -21,6 +21,7 @@ import {
   PivotTree,
   TableColumn,
 } from '../frontend/pivot_table_types';
+import {CustomSqlTableSpec} from '../tracks/custom_sql_table_slices';
 
 import {Direction} from './event_set';
 import {TPDuration, TPTime} from './time';
@@ -632,6 +633,9 @@ export interface State {
   // Pending deeplink which will happen when we first finish opening a
   // trace.
   pendingDeeplink?: PendingDeeplinkState;
+
+  // Custom Sql tables/tracks
+  customSqlTableTracks: ObjectById<CustomSqlTableSpec>;
 }
 
 export const defaultTraceTime = {
