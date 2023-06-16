@@ -113,19 +113,19 @@ WITH
   begins AS (
     SELECT id AS slice_id, ts, name, track_id, depth
     FROM slice
-    WHERE dur != -1
+    WHERE dur > 0
   ),
   ends AS (
     SELECT
-      COALESCE(parent.id, current.id) AS slice_id,
+      parent.id AS slice_id,
       current.ts + current.dur AS ts,
-      COALESCE(parent.name, current.name) AS name,
+      parent.name as name,
       current.track_id,
-      COALESCE(parent.depth, 0) AS depth
+      current.depth - 1 AS depth
     FROM slice current
     LEFT JOIN slice parent
       ON current.parent_id = parent.id
-    WHERE current.dur != -1
+    WHERE current.dur > 0
   ),
   events AS (
     SELECT * FROM begins
@@ -136,22 +136,20 @@ WITH
     SELECT
       events.slice_id,
       events.ts,
-      LEAD(events.ts)
-        OVER (PARTITION BY COALESCE(anc.id, events.slice_id) ORDER BY events.ts) - events.ts AS dur,
+      LEAD(events.ts) OVER (
+         PARTITION BY events.track_id
+         ORDER BY events.ts) - events.ts AS dur,
       events.depth,
       events.name,
-      COALESCE(anc.name, events.name) AS root_name,
-      COALESCE(anc.id, events.slice_id) AS root_id,
-      events.track_id,
-      thread_slice.utid,
-      thread_slice.tid,
-      thread_slice.thread_name,
-      thread_slice.upid,
-      thread_slice.pid,
-      thread_slice.process_name
+      events.track_id
     FROM events
-    LEFT JOIN ANCESTOR_SLICE(events.slice_id) anc
-      ON anc.depth = 0
-    JOIN thread_slice ON thread_slice.id = events.slice_id
   )
-SELECT * FROM data WHERE ts IS NOT NULL AND dur IS NOT NULL AND name IS NOT NULL;
+SELECT * FROM data WHERE depth != -1;
+
+CREATE
+  INDEX experimental_slice_with_thread_and_process_info_id_idx
+ON experimental_slice_with_thread_and_process_info(id);
+
+CREATE
+  INDEX experimental_slice_with_thread_and_process_info_ts_idx
+ON experimental_slice_with_thread_and_process_info(ts);
