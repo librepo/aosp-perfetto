@@ -113,7 +113,7 @@ WITH
   begins AS (
     SELECT id AS slice_id, ts, name, track_id, depth
     FROM slice
-    WHERE dur != -1
+    WHERE dur > 0
   ),
   ends AS (
     SELECT
@@ -125,7 +125,7 @@ WITH
     FROM slice current
     LEFT JOIN slice parent
       ON current.parent_id = parent.id
-    WHERE current.dur != -1
+    WHERE current.dur > 0
   ),
   events AS (
     SELECT * FROM begins
@@ -154,4 +154,4 @@ WITH
       ON anc.depth = 0
     JOIN thread_slice ON thread_slice.id = events.slice_id
   )
-SELECT * FROM data WHERE ts IS NOT NULL AND dur IS NOT NULL AND name IS NOT NULL;
+SELECT * FROM data WHERE dur IS NOT NULL;
