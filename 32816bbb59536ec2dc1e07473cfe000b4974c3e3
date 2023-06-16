@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e600c93f_f007cc1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-06-16T08:41:20Z",
+      "side": 1,
+      "message": "Cool, thanks!",
+      "revId": "32816bbb59536ec2dc1e07473cfe000b4974c3e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa903922_b59184a2",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-06-16T08:41:20Z",
+      "side": 1,
+      "message": "Did you try outlining this one too?",
+      "range": {
+        "startLine": 681,
+        "startChar": 23,
+        "endLine": 681,
+        "endChar": 45
+      },
+      "revId": "32816bbb59536ec2dc1e07473cfe000b4974c3e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
