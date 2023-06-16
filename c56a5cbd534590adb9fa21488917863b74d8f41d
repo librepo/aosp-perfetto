@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c776ec5_40711ab2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-16T16:20:50Z",
+      "side": 1,
+      "message": "Mostly implemented in the patch below; I just need to revise some slice id definitions.\n\nhttps://android-review.git.corp.google.com/c/platform/external/perfetto/+/2629190",
+      "parentUuid": "1cf7723c_364d6012",
+      "revId": "c56a5cbd534590adb9fa21488917863b74d8f41d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a553470_9447cb81",
