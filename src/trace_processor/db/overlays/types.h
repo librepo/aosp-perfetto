@@ -16,6 +16,7 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_OVERLAYS_TYPES_H_
 #define SRC_TRACE_PROCESSOR_DB_OVERLAYS_TYPES_H_
 
+#include <variant>
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/storage/types.h"
@@ -48,6 +49,26 @@ struct TableBitVector {
 // A BitVector with set bits corresponding to indices in the table space.
 struct StorageBitVector {
   BitVector bv;
+};
+
+using TableDataVariant = std::variant<TableRange, TableBitVector>;
+
+struct TableRangeOrBitVector {
+  explicit TableRangeOrBitVector(TableRange range) : val(range) {}
+  explicit TableRangeOrBitVector(TableBitVector bv) : val(std::move(bv)) {}
+  TableRangeOrBitVector() = default;
+
+  bool IsRange() const { return std::holds_alternative<TableRange>(val); }
+  bool IsBitVector() const {
+    return std::holds_alternative<TableBitVector>(val);
+  }
+
+  TableBitVector GetIfBitVector() {
+    return std::move(*std::get_if<TableBitVector>(&val));
+  }
+  TableRange GetIfRange() { return std::move(*std::get_if<TableRange>(&val)); }
+
+  TableDataVariant val = TableRange(RowMap::Range());
 };
 
 // Represents a vector of indices in the table space.
