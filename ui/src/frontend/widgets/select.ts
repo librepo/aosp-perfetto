@@ -54,6 +54,10 @@ export class FilterableSelect implements
       return name.toLowerCase().includes(this.searchText.toLowerCase());
     });
 
+    const displayedValues = attrs.maxDisplayedItems === undefined ?
+        filteredValues :
+        filteredValues.slice(0, attrs.maxDisplayedItems);
+
     const extraItems = exists(attrs.maxDisplayedItems) &&
         Math.max(0, filteredValues.length - attrs.maxDisplayedItems);
 
@@ -65,22 +69,25 @@ export class FilterableSelect implements
         'div',
         m('.pf-search-bar',
           m(TextInput, {
-            autofocus: attrs.autofocusInput,
             oninput: (event: Event) => {
               const eventTarget = event.target as HTMLTextAreaElement;
               this.searchText = eventTarget.value;
               globals.rafScheduler.scheduleFullRedraw();
+            },
+            onload: (event: Event) => {
+              if (!attrs.autofocusInput) return;
+              const eventTarget = event.target as HTMLTextAreaElement;
+              eventTarget.focus();
             },
             value: this.searchText,
             placeholder: 'Filter options...',
             extraClasses: 'pf-search-box',
           }),
           m(Menu,
-            ...filteredValues.map(
-                (value) => m(MenuItem, {
-                  label: value,
-                  onclick: () => attrs.onSelected(value),
-                }),
-                extraItems && m('i', `+${extraItems} more`)))));
+            ...displayedValues.map((value) => m(MenuItem, {
+                                     label: value,
+                                     onclick: () => attrs.onSelected(value),
+                                   })),
+            extraItems ? m('i', `+${extraItems} more`) : null)));
   }
 }

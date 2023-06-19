@@ -22,8 +22,8 @@ import {
   TPDuration,
   TPTime,
 } from '../common/time';
-import {Anchor} from './anchor';
 
+import {Anchor} from './anchor';
 import {globals} from './globals';
 import {scrollToTrackAndTs} from './scroll_helper';
 import {
@@ -33,7 +33,7 @@ import {
   Utid,
 } from './sql_types';
 import {
-  constraintsToQueryFragment,
+  constraintsToQuerySuffix,
   fromNumNull,
   SQLConstraints,
 } from './sql_utils';
@@ -84,7 +84,7 @@ export async function getThreadStateFromConstraints(
       thread_state.utid as utid,
       waker_utid as wakerUtid
     FROM thread_state
-    ${constraintsToQueryFragment(constraints)}`);
+    ${constraintsToQuerySuffix(constraints)}`);
   const it = query.iter({
     threadStateSqlId: NUM,
     schedSqlId: NUM_NULL,
