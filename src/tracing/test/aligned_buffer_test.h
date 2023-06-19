@@ -37,6 +37,7 @@ class AlignedBufferTest : public ::testing::TestWithParam<size_t> {
   uint8_t* buf() const { return reinterpret_cast<uint8_t*>(buf_->start()); }
   size_t buf_size() const { return buf_->size(); }
   size_t page_size() const { return page_size_; }
+  bool buf_is_fallback() { return buf_->is_fallback(); }
 
  private:
   size_t page_size_ = 0;

@@ -221,7 +221,8 @@ uint32_t SharedMemoryABI::GetFreeChunks(size_t page_idx) {
 }
 
 size_t SharedMemoryABI::ReleaseChunk(Chunk chunk,
-                                     ChunkState desired_chunk_state) {
+                                     ChunkState desired_chunk_state,
+                                     bool skip_reading) {
   PERFETTO_DCHECK(desired_chunk_state == kChunkComplete ||
                   desired_chunk_state == kChunkFree);
 
@@ -243,8 +244,7 @@ size_t SharedMemoryABI::ReleaseChunk(Chunk chunk,
     // could crash us by putting the chunk in an invalid state. This should
     // gracefully fail. Keep a CHECK until then.
     PERFETTO_CHECK(chunk.size() == page_chunk_size);
-    const uint32_t chunk_state =
-        ((layout >> (chunk_idx * kChunkShift)) & kChunkMask);
+    const uint32_t chunk_state = GetChunkStateFromLayout(layout, chunk_idx);
 
     // Verify that the chunk is still in a state that allows the transition to
     // |desired_chunk_state|. The only allowed transitions are:
@@ -258,7 +258,7 @@ size_t SharedMemoryABI::ReleaseChunk(Chunk chunk,
     }
 
     // TODO(primiano): should not be a CHECK (same rationale of comment above).
-    PERFETTO_CHECK(chunk_state == expected_chunk_state);
+    PERFETTO_CHECK(chunk_state == expected_chunk_state || skip_reading);
     uint32_t next_layout = layout;
     next_layout &= ~(kChunkMask << (chunk_idx * kChunkShift));
     next_layout |= (desired_chunk_state << (chunk_idx * kChunkShift));
