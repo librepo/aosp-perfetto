@@ -33,6 +33,23 @@
       "message": "Thanks, great catch!",
       "revId": "9696eab80d051458326fda12336b9de1f7ae8c08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a449dde_f10ccc5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-19T14:39:32Z",
+      "side": 1,
+      "message": "Amazing! thanks for finding this!",
+      "revId": "9696eab80d051458326fda12336b9de1f7ae8c08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
