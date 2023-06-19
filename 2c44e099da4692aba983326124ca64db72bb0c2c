@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9989f461_d0ec1806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-06-19T13:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17141338_83700aaa",
+      "revId": "2c44e099da4692aba983326124ca64db72bb0c2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd73a722_d3e476dc",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-19T12:49:57Z",
       "side": 1,
       "message": "Nit: I\u0027d avoid friend here and make the accessors public. I think it\u0027s a more common design.",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 26
+      },
+      "revId": "2c44e099da4692aba983326124ca64db72bb0c2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84b37e90_f7da483f",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-06-19T13:54:52Z",
+      "side": 1,
+      "message": "The intention here is to separate the CpuReader apis from the allocation/deallocation api that is needed by the FtraceController. I don\u0027t want random places outside of CpuReader to attempt to obtain any pointer into the buffers.\n\nWe do something similar with shmem abi and chunks: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/include/perfetto/ext/tracing/core/shared_memory_abi.h;l\u003d439;drc\u003d4314042952dcb5af4476628f33aa29a885b3207b",
+      "parentUuid": "cd73a722_d3e476dc",
       "range": {
         "startLine": 84,
         "startChar": 4,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "470013e4_37635a35",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-06-19T13:54:52Z",
+      "side": 1,
+      "message": "Done, though I don\u0027t think it\u0027s particularly useful here as we shouldn\u0027t have uses for pointers to const buffer objects anyway.",
+      "parentUuid": "25df39b7_515c09cf",
+      "range": {
+        "startLine": 94,
+        "startChar": 30,
+        "endLine": 94,
+        "endChar": 31
+      },
+      "revId": "2c44e099da4692aba983326124ca64db72bb0c2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92390f64_42f5a2ff",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-06-19T12:49:57Z",
       "side": 1,
       "message": "Nit: either `CompactSchedBuffer* const compact_sched_buf_;` or `CompactSchedBuffer\u0026 compact_sched_buf_;`",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 43
+      },
+      "revId": "2c44e099da4692aba983326124ca64db72bb0c2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f32af9ed_0f9721ab",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-06-19T13:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92390f64_42f5a2ff",
       "range": {
         "startLine": 164,
         "startChar": 4,
