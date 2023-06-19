@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48facf5_8828fe36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-19T16:11:59Z",
+      "side": 1,
+      "message": "A few nits but LGTM overall",
+      "revId": "5068d7642e247edbc5fafe8a8515f316ff946f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ecfe823_f3f3960e",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-19T16:11:59Z",
+      "side": 1,
+      "message": "Nit:\n```suggestion\n          icon: Icons.UpdateSelection,\n```",
+      "revId": "5068d7642e247edbc5fafe8a8515f316ff946f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ede9f23c_5bf8ea29",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-19T16:11:59Z",
+      "side": 1,
+      "message": "Nit: I don\u0027t think you even need to use the spread operator here - mithril should do it for you",
+      "revId": "5068d7642e247edbc5fafe8a8515f316ff946f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e77a17c_0f912013",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-19T16:11:59Z",
+      "side": 1,
+      "message": "Nit: This should be a `TPTimestamp` in `ThreadState` so we don\u0027t have to convert here.",
+      "range": {
+        "startLine": 261,
+        "startChar": 46,
+        "endLine": 261,
+        "endChar": 51
+      },
+      "revId": "5068d7642e247edbc5fafe8a8515f316ff946f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
