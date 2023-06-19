@@ -17,6 +17,7 @@ import {Draft} from 'immer';
 import {assertExists, assertTrue, assertUnreachable} from '../base/logging';
 import {RecordConfig} from '../controller/record_config_types';
 import {
+  GenericSliceDetailsTabConfig,
   GenericSliceDetailsTabConfigBase,
 } from '../frontend/generic_slice_details_tab';
 import {globals} from '../frontend/globals';
@@ -826,6 +827,8 @@ export const StateActions = {
     detailsPanelConfig:
         {kind: string, config: GenericSliceDetailsTabConfigBase},
   }): void {
+    (args.detailsPanelConfig.config as GenericSliceDetailsTabConfig).id =
+        args.id;
     state.currentSelection = {
       kind: 'GENERIC_SLICE',
       id: args.id,

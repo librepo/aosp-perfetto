@@ -31,6 +31,7 @@ import {
   CustomSqlTableDefConfig,
   CustomSqlTableSliceTrack,
 } from '../custom_sql_table_slices';
+import {ScrollJankPluginState} from './index';
 
 export {Data} from '../chrome_slices';
 
@@ -59,6 +60,20 @@ export class TopLevelScrollTrack extends
         columns: this.displayColumns,
       },
     };
+  }
+
+  registerPlugins(tableName: string) {
+    ScrollJankPluginState.getInstance().registerTrack({
+      kind: TopLevelScrollTrack.kind,
+      trackId: this.trackId,
+      tableName: tableName,
+      detailsPanelConfig: this.getDetailsPanel(),
+    });
+  }
+
+  unregisterPlugins() {
+    ScrollJankPluginState.getInstance().unRegisterTrack(
+        TopLevelScrollTrack.kind);
   }
 
   constructor(args: NewTrackArgs) {

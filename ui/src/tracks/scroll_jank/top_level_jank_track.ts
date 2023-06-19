@@ -28,6 +28,7 @@ import {
   CustomSqlTableDefConfig,
   CustomSqlTableSliceTrack,
 } from '../custom_sql_table_slices';
+import {ScrollJankPluginState} from './index';
 
 interface TopLevelJankTrackTypes extends NamedSliceTrackTypes {
   config: {sqlTableName: string;}
@@ -68,6 +69,19 @@ export class TopLevelJankTrack extends
     };
   }
 
+  registerPlugins(tableName: string) {
+    ScrollJankPluginState.getInstance().registerTrack({
+      kind: TopLevelJankTrack.kind,
+      trackId: this.trackId,
+      tableName: tableName,
+      detailsPanelConfig: this.getDetailsPanel(),
+    });
+  }
+
+  unregisterPlugins() {
+    ScrollJankPluginState.getInstance().unRegisterTrack(TopLevelJankTrack.kind);
+  }
+
   async initSqlTable(tableName: string) {
     await super.initSqlTable(tableName);
   }
@@ -90,7 +104,7 @@ export async function addTopLevelJankTrack(engine: Engine):
       FROM chrome_scrolling_intervals
       UNION ALL
       SELECT
-        "Janky Scrolling Time" AS name,
+        "Janky Frame Visible" AS name,
         ts,
         dur
       FROM chrome_scroll_jank_intervals_v3

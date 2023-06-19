@@ -19,12 +19,14 @@ import {
   generateSqlWithInternalLayout,
 } from '../../common/internal_layout_utils';
 import {PrimaryTrackSortKey, SCROLLING_TRACK_GROUP} from '../../common/state';
+import {ChromeSliceDetailsTab} from '../../frontend/chrome_slice_details_tab';
 import {
   NamedSliceTrack,
   NamedSliceTrackTypes,
 } from '../../frontend/named_slice_track';
 import {NewTrackArgs, Track} from '../../frontend/track';
 import {DecideTracksResult} from '../chrome_scroll_jank';
+import {ScrollJankPluginState} from './index';
 
 export interface EventLatencyTrackTypes extends NamedSliceTrackTypes {
   config: {baseTable: string;}
@@ -41,11 +43,28 @@ export class EventLatencyTrack extends NamedSliceTrack<EventLatencyTrackTypes> {
     super(args);
   }
 
+  onDestroy() {
+    super.onDestroy();
+    ScrollJankPluginState.getInstance().unRegisterTrack(EventLatencyTrack.kind);
+  }
+
   async initSqlTable(tableName: string) {
     const sql =
         `CREATE VIEW ${tableName} AS SELECT * FROM ${this.config.baseTable}`;
 
     await this.engine.query(sql);
+    ScrollJankPluginState.getInstance().registerTrack({
+      kind: EventLatencyTrack.kind,
+      trackId: this.trackId,
+      tableName: tableName,
+      detailsPanelConfig: {
+        kind: ChromeSliceDetailsTab.kind,
+        config: {
+          title: 'Input Event Latency Slice',
+          sqlTableName: tableName,
+        },
+      },
+    });
   }
 
   // At the moment we will just display the slice details. However, on select,
@@ -126,7 +145,7 @@ export async function addLatencyTracks(engine: Engine):
     engineId: engine.id,
     kind: EventLatencyTrack.kind,
     trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
-    name: 'Chrome Input Event Latencies',
+    name: 'Chrome Scroll Input Latencies',
     config: {baseTable: baseTable},
     trackGroup: SCROLLING_TRACK_GROUP,
   });
