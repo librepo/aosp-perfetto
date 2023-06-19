@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56bb769a_96730922",
+        "filename": "ui/src/frontend/thread_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-19T17:27:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ecfe823_f3f3960e",
+      "revId": "5068d7642e247edbc5fafe8a8515f316ff946f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ede9f23c_5bf8ea29",
@@ -52,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29699814_a36a7b50",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-19T17:27:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ede9f23c_5bf8ea29",
+      "revId": "5068d7642e247edbc5fafe8a8515f316ff946f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e77a17c_0f912013",
@@ -65,6 +101,30 @@
       "writtenOn": "2023-06-19T16:11:59Z",
       "side": 1,
       "message": "Nit: This should be a `TPTimestamp` in `ThreadState` so we don\u0027t have to convert here.",
+      "range": {
+        "startLine": 261,
+        "startChar": 46,
+        "endLine": 261,
+        "endChar": 51
+      },
+      "revId": "5068d7642e247edbc5fafe8a8515f316ff946f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0630936_a09f8d59",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-19T17:27:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e77a17c_0f912013",
       "range": {
         "startLine": 261,
         "startChar": 46,
