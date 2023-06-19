@@ -10447,6 +10447,7 @@ genrule {
         "src/trace_processor/stdlib/chrome/histograms.sql",
         "src/trace_processor/stdlib/chrome/metadata.sql",
         "src/trace_processor/stdlib/chrome/speedometer.sql",
+        "src/trace_processor/stdlib/common/args.sql",
         "src/trace_processor/stdlib/common/counters.sql",
         "src/trace_processor/stdlib/common/cpus.sql",
         "src/trace_processor/stdlib/common/metadata.sql",
