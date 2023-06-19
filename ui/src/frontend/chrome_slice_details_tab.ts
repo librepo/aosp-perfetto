@@ -40,6 +40,11 @@ import {runQueryInNewTab} from './query_result_tab';
 import {Icons} from './semantic_icons';
 import {Arg} from './sql/args';
 import {getSlice, SliceDetails, SliceRef} from './sql/slice';
+import {
+  getThreadStateSummary,
+  ThreadStateBreakdown,
+  ThreadStateBreakdownTreeNode,
+} from './sql/thread_state';
 import {SqlTableTab} from './sql_table/tab';
 import {SqlTables} from './sql_table/well_known_tables';
 import {asSliceSqlId, asTPTimestamp} from './sql_types';
@@ -340,6 +345,7 @@ export class ChromeSliceDetailsTab extends
   static readonly kind = 'org.perfetto.ChromeSliceDetailsTab';
 
   private sliceDetails?: SliceDetails;
+  private threadStateBreakdown?: ThreadStateBreakdown;
 
   static create(args: NewBottomTabArgs): ChromeSliceDetailsTab {
     return new ChromeSliceDetailsTab(args);
@@ -347,11 +353,20 @@ export class ChromeSliceDetailsTab extends
 
   constructor(args: NewBottomTabArgs) {
     super(args);
+    this.load();
+  }
 
-    // Start loading the slice details
+  async load() {
     const {id, table} = this.config;
-    getSliceDetails(this.engine, id, table)
-        .then((sliceDetails) => this.sliceDetails = sliceDetails);
+    const details = await getSliceDetails(this.engine, id, table);
+
+    if (details !== undefined && details.thread !== undefined) {
+      this.threadStateBreakdown = await getThreadStateSummary(
+          this.engine, details.ts, details.dur, details.thread.utid);
+    }
+
+    this.sliceDetails = details;
+    globals.rafScheduler.scheduleFullRedraw();
   }
 
   renderTabCanvas(_ctx: CanvasRenderingContext2D, _size: PanelSize): void {
@@ -363,24 +378,24 @@ export class ChromeSliceDetailsTab extends
   }
 
   viewTab() {
-    if (exists(this.sliceDetails)) {
-      const slice = this.sliceDetails;
-      return m(
-          DetailsShell,
-          {
-            title: 'Slice',
-            description: slice.name,
-            buttons: this.renderContextButton(slice),
-          },
-          m(
-              GridLayout,
-              this.renderDetails(slice),
-              this.renderRhs(this.engine, slice),
-              ),
-      );
-    } else {
+    if (!exists(this.sliceDetails)) {
       return m(DetailsShell, {title: 'Slice', description: 'Loading...'});
     }
+
+    const slice = this.sliceDetails;
+    return m(
+        DetailsShell,
+        {
+          title: 'Slice',
+          description: slice.name,
+          buttons: this.renderContextButton(slice),
+        },
+        m(
+            GridLayout,
+            this.renderDetails(slice),
+            this.renderRhs(this.engine, slice),
+            ),
+    );
   }
 
   isLoading() {
@@ -443,10 +458,16 @@ export class ChromeSliceDetailsTab extends
             }),
             exists(slice.absTime) &&
                 m(TreeNode, {left: 'Absolute Time', right: slice.absTime}),
-            m(TreeNode, {
-              left: 'Duration',
-              right: computeDuration(slice.ts, slice.dur),
-            }),
+            m(TreeNode,
+              {
+                left: 'Duration',
+                right: computeDuration(slice.ts, slice.dur),
+              },
+              exists(this.threadStateBreakdown) && slice.dur > 0 &&
+                  m(ThreadStateBreakdownTreeNode, {
+                    data: this.threadStateBreakdown,
+                    dur: slice.dur,
+                  })),
             this.renderThreadDuration(slice),
             slice.thread && m(TreeNode, {
               left: 'Thread',
