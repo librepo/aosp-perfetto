@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6265fe3a_78a5546a",
+        "filename": "ui/src/frontend/widgets/timestamp.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-19T16:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec863c9f_22955e2c",
+      "revId": "ea815c79bfd8b75e82da54f84b64a48d3f4ed82e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90d981bb_c1f5f1b6",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-19T13:31:35Z",
       "side": 1,
       "message": "```suggestion\n  return m(\u0027span.pf-timecode\u0027,\n    m(\u0027span.pf-timecode-hms\u0027, dhhmmss),\n    \u0027.\u0027,\n    m(\u0027span.pf-timecode-millis\u0027, millis),\n    m(\u0027span.pf-timecode-micros\u0027, micros),\n    m(\u0027span.pf-timecode-nanos\u0027, nanos),\n  );\n```",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 4
+      },
+      "revId": "ea815c79bfd8b75e82da54f84b64a48d3f4ed82e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "378e549f_c5f7e270",
+        "filename": "ui/src/frontend/widgets/timestamp.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-19T16:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90d981bb_c1f5f1b6",
       "range": {
         "startLine": 69,
         "startChar": 0,
