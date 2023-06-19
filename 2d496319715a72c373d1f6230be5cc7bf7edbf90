@@ -51,6 +51,24 @@
       "parentUuid": "a34a06da_3ff41661",
       "revId": "2d496319715a72c373d1f6230be5cc7bf7edbf90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b60a9e91_2d3817d3",
+        "filename": "ui/src/frontend/widgets/timestamp.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-19T16:12:48Z",
+      "side": 1,
+      "message": "As discussed - context menu triggers don\u0027t have icons... for now!",
+      "parentUuid": "a34a06da_3ff41661",
+      "revId": "2d496319715a72c373d1f6230be5cc7bf7edbf90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
