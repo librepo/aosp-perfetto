@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7571fd48_2cc285cd",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-19T12:09:12Z",
+      "side": 1,
+      "message": "Done. I think the simplest implementation here is to add a singleton for the state for the plugin itself.",
+      "parentUuid": "a1a0a4ab_0ee19c4a",
+      "range": {
+        "startLine": 637,
+        "startChar": 0,
+        "endLine": 639,
+        "endChar": 0
+      },
+      "revId": "efac646cc678e80dc1c6d0ed8b7bff58a6dcceff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f963b372_f035751b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-16T16:10:30Z",
       "side": 1,
       "message": "Instead of hardcoding this for \u0027ts\u0027 and \u0027dur\u0027 tabs, could we instead pass a display type as a part of ColumnConfig?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 0
+      },
+      "revId": "efac646cc678e80dc1c6d0ed8b7bff58a6dcceff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f28f7f_cf2441cd",
+        "filename": "ui/src/frontend/generic_slice_details_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-19T12:09:12Z",
+      "side": 1,
+      "message": "This was a concern last week in discussions with @stevegolton - that specifying column types may put too much onus on the track to know the details of the details panel. I\u0027m generally not opposed to adding types, but I\u0027ll remove for now and we can re-introduce formatting in a separate patch since the work here is related to linking.",
+      "parentUuid": "f963b372_f035751b",
       "range": {
         "startLine": 80,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e352b98_c40f7635",
+        "filename": "ui/src/frontend/generic_slice_details_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-19T12:09:12Z",
+      "side": 1,
+      "message": "See above comment; overall makes sense, probably for a separate patch to flesh out this generic panel rather than in one linking tracks together.",
+      "parentUuid": "f81112ac_0c6aceb1",
+      "range": {
+        "startLine": 101,
+        "startChar": 23,
+        "endLine": 101,
+        "endChar": 46
+      },
+      "revId": "efac646cc678e80dc1c6d0ed8b7bff58a6dcceff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "855e1113_36d9f2fb",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-06-16T16:10:30Z",
       "side": 1,
       "message": "Instead of baking all of it in a single component, we should know which table the current object is from and act accordingly (i.e. use the standard `SliceRef` instead of this one).",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 0
+      },
+      "revId": "efac646cc678e80dc1c6d0ed8b7bff58a6dcceff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e41ccc3a_e16222ba",
+        "filename": "ui/src/frontend/sql/custom_sql_slice.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-19T12:09:12Z",
+      "side": 1,
+      "message": "Done. I\u0027ve replaced this code with more specific per-plugin functionality. In this patch we\u0027re only adding links from the scroll jank cause track to the slice (reusing the existing functionality) and the input event latencies track (which defaults to the chrome slice selection but scrolls to the plugin track instead of the renderer process track) - so I only added the functionality for event latencies only.\n\nIn subsequent patches, I\u0027ll continue to follow this model (i.e. jumping to/from the top-level track and the scroll jank cause track). This file has been removed accordingly.",
+      "parentUuid": "855e1113_36d9f2fb",
       "range": {
         "startLine": 114,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "212b9e99_034cb5d7",
+        "filename": "ui/src/frontend/sql/custom_sql_slice.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-19T12:09:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eec16f3d_051e13f4",
+      "range": {
+        "startLine": 125,
+        "startChar": 18,
+        "endLine": 125,
+        "endChar": 36
+      },
+      "revId": "efac646cc678e80dc1c6d0ed8b7bff58a6dcceff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f99d5081_1b8e3613",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-06-16T16:10:30Z",
       "side": 1,
       "message": "What we really need here is the uiTrackId – we should think about how to get it from a given plugin and pass it to a `GenericSliceRef` component, rather than trying to figure out it inside the component.",
+      "range": {
+        "startLine": 133,
+        "startChar": 33,
+        "endLine": 133,
+        "endChar": 49
+      },
+      "revId": "efac646cc678e80dc1c6d0ed8b7bff58a6dcceff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be4ef5e7_ba3c15cd",
+        "filename": "ui/src/frontend/sql/custom_sql_slice.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-19T12:09:12Z",
+      "side": 1,
+      "message": "Added a singleton class to track the scroll jank plugin, which we is now used to figure out the uiTrackId for tracks in the plugin.",
+      "parentUuid": "f99d5081_1b8e3613",
       "range": {
         "startLine": 133,
         "startChar": 33,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8722519e_004dc069",
+        "filename": "ui/src/frontend/sql_types.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-19T12:09:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bffa48aa_69edc24f",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 50
+      },
+      "revId": "efac646cc678e80dc1c6d0ed8b7bff58a6dcceff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea0e833a_8051004a",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-06-16T14:36:51Z",
       "side": 1,
       "message": "No longer needed.",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 37
+      },
+      "revId": "efac646cc678e80dc1c6d0ed8b7bff58a6dcceff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95634ecf_68e559bf",
+        "filename": "ui/src/tracks/scroll_jank/top_level_janky_event_latencies.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-19T12:09:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea0e833a_8051004a",
       "range": {
         "startLine": 87,
         "startChar": 8,
