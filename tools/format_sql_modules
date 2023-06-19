@@ -1,0 +1,25 @@
+#!/bin/bash
+
+# This script generates .proto files for ftrace events from the /format files
+# in src/traced/probes/ftrace/test/data/*/events/.
+# Only the events in the event_list are translated.
+
+DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+if [ "$BUILDDIR" == "" ]; then
+  BUILDDIR="$DIR/../out/sqlite_formatter_build"
+  "$DIR/gn" gen "$BUILDDIR" --args="is_debug=false"
+else
+  BUILDDIR="$(realpath $BUILDDIR)"
+  if [ ! -d "$BUILDDIR" ]; then
+    echo "Directory does not exist: $BUILDDIR"
+    exit 1
+  fi
+fi
+
+echo "$BUILDDIR"
+"$DIR/ninja" -C "$BUILDDIR" sqlite_formatter
+
+
+"$BUILDDIR/sqlite_formatter" \
+  --input_dir "$DIR/../src/trace_processor/stdlib/" \
+  --check_only

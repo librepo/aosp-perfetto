@@ -23,6 +23,7 @@ group("tools") {
   deps = [
     ":copy_protoc",
     "ftrace_proto_gen",
+    "sqlite_formatter",
     "proto_filter",
     "proto_merger",
     "protoprofile",
