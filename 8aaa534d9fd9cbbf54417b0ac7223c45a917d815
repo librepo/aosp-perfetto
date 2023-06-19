@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86902cec_1c590c41",
+        "filename": "protos/perfetto/common/android_blocking_calls.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 2004929
+      },
+      "writtenOn": "2023-06-19T16:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d090bc23_cc0ad082",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 53
+      },
+      "revId": "8aaa534d9fd9cbbf54417b0ac7223c45a917d815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "995606c0_20ec7729",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-19T15:39:26Z",
       "side": 1,
       "message": "This is far too generic a name to put at the top level. Please prefix this with something appropriate",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "8aaa534d9fd9cbbf54417b0ac7223c45a917d815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3a63f4_1afcdec9",
+        "filename": "protos/perfetto/common/android_blocking_calls.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 2004929
+      },
+      "writtenOn": "2023-06-19T16:53:52Z",
+      "side": 1,
+      "message": "As it is used in AndroidBlockingCallsCujMetrics, I have renamed it to AndroidBlockingCall. LMK, if it doesnt make sense.",
+      "parentUuid": "995606c0_20ec7729",
       "range": {
         "startLine": 24,
         "startChar": 8,
