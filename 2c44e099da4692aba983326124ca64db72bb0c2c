@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17141338_83700aaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-19T12:49:57Z",
+      "side": 1,
+      "message": "There\u0027s still a small failure in perfetto CI fuzz build, other than that LGTM, thanks!",
+      "revId": "2c44e099da4692aba983326124ca64db72bb0c2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd73a722_d3e476dc",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-19T12:49:57Z",
+      "side": 1,
+      "message": "Nit: I\u0027d avoid friend here and make the accessors public. I think it\u0027s a more common design.",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 26
+      },
+      "revId": "2c44e099da4692aba983326124ca64db72bb0c2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25df39b7_515c09cf",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-19T12:49:57Z",
+      "side": 1,
+      "message": "Nit: all these accessors could be `const`",
+      "range": {
+        "startLine": 94,
+        "startChar": 30,
+        "endLine": 94,
+        "endChar": 31
+      },
+      "revId": "2c44e099da4692aba983326124ca64db72bb0c2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92390f64_42f5a2ff",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-19T12:49:57Z",
+      "side": 1,
+      "message": "Nit: either `CompactSchedBuffer* const compact_sched_buf_;` or `CompactSchedBuffer\u0026 compact_sched_buf_;`",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 43
+      },
+      "revId": "2c44e099da4692aba983326124ca64db72bb0c2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
