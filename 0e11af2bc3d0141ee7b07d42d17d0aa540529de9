@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e386f5be_ee138618",
+        "filename": "src/trace_processor/db/overlays/arrangement_overlay.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-19T13:09:53Z",
+      "side": 1,
+      "message": "`arrangement_[i]`",
+      "range": {
+        "startLine": 45,
+        "startChar": 31,
+        "endLine": 45,
+        "endChar": 50
+      },
+      "revId": "0e11af2bc3d0141ee7b07d42d17d0aa540529de9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e811d907_ccf9afcf",
+        "filename": "src/trace_processor/db/overlays/arrangement_overlay.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-19T13:09:53Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 54,
+        "startChar": 55,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "0e11af2bc3d0141ee7b07d42d17d0aa540529de9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd36474_e0a21ab8",
+        "filename": "src/trace_processor/db/overlays/arrangement_overlay.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-19T13:09:53Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 70,
+        "startChar": 38,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "0e11af2bc3d0141ee7b07d42d17d0aa540529de9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e00c49b9_0477fbe4",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-19T13:09:53Z",
+      "side": 1,
+      "message": "I don\u0027t think this condition should ever be met anymore. Can we just CHECK this?",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 0
+      },
+      "revId": "0e11af2bc3d0141ee7b07d42d17d0aa540529de9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
