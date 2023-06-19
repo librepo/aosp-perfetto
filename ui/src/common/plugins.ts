@@ -21,12 +21,15 @@ import {TrackCreator} from '../frontend/track';
 import {trackRegistry} from '../frontend/track_registry';
 
 import {
+  PerfettoPlugin,
   PluginContext,
   PluginInfo,
   TrackInfo,
   TrackProvider,
 } from './plugin_api';
 import {Registry} from './registry';
+
+export const plugins = new Map<string, PerfettoPlugin>();
 
 // Every plugin gets its own PluginContext. This is how we keep track
 // what each plugin is doing and how we can blame issues on particular
@@ -52,6 +55,10 @@ export class PluginContextImpl implements PluginContext {
 
   registerTrackProvider(provider: TrackProvider) {
     this.trackProviders.push(provider);
+  }
+
+  registerPlugin(id: string, plugin: PerfettoPlugin): void {
+    plugins.set(id, plugin);
   }
   // ==================================================================
 

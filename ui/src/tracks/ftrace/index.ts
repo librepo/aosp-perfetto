@@ -15,12 +15,10 @@
 import {Vnode} from 'mithril';
 
 import {colorForString} from '../../common/colorizer';
-import {PluginContext} from '../../common/plugin_api';
+import {PerfettoPlugin, PluginContext} from '../../common/plugin_api';
 import {LONG, STR} from '../../common/query_result';
-import {TPDuration} from '../../common/time';
-import {TPTime} from '../../common/time';
-import {TrackData} from '../../common/track_data';
-import {LIMIT} from '../../common/track_data';
+import {TPDuration, TPTime} from '../../common/time';
+import {LIMIT, TrackData} from '../../common/track_data';
 import {
   TrackController,
 } from '../../controller/track_controller';
@@ -151,9 +149,50 @@ export class FtraceRawTrack extends Track<Config, Data> {
   }
 }
 
+class FtracePlugin implements PerfettoPlugin {
+  commands() {
+    return [
+      {
+        id: 'perfetto.ftrace.SayHi',
+        name: 'Say Hi!',
+        callback: () => window.alert('hi'),
+      },
+      {
+        id: 'perfetto.ftrace.FilterTracks',
+        name: 'Filter Tracks',
+        callback: () => {
+          const regex = window.prompt('Enter a search regex');
+          window.alert(`You entered ${regex}`);
+        },
+      },
+      {
+        id: 'perfetto.ftrace.SortTracks',
+        name: 'Sort Tracks',
+        callback: () => window.alert('sorting tracks...'),
+      },
+      {
+        id: 'perfetto.ftrace.FilterFtraceEvents',
+        name: 'Filter Ftrace Events',
+        callback: () => window.alert('hiding ftrace event type...'),
+      },
+      {
+        id: 'perfetto.ftrace.OpenFtraceTrackGroup',
+        name: 'Open Ftrace Track Group',
+        callback: () => window.alert('opening...'),
+      },
+      {
+        id: 'perfetto.ftrace.CloseFtraceTrackGroup',
+        name: 'Close Ftrace Track Group',
+        callback: () => window.alert('closing...'),
+      },
+    ];
+  }
+}
+
 function activate(ctx: PluginContext) {
   ctx.registerTrack(FtraceRawTrack);
   ctx.registerTrackController(FtraceRawTrackController);
+  ctx.registerPlugin('perfetto.FtraceRaw', new FtracePlugin());
 }
 
 export const plugin = {

@@ -28,13 +28,16 @@ import {
   HighPrecisionTimeSpan,
 } from '../common/high_precision_time';
 import {MetricResult} from '../common/metric_data';
+import {Command} from '../common/plugin_api';
+import {plugins} from '../common/plugins';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {onSelectionChanged} from '../common/selection_observer';
 import {CallsiteInfo, EngineConfig, ProfileType, State} from '../common/state';
-import {Span, tpTimeFromSeconds} from '../common/time';
 import {
+  Span,
   TPDuration,
   TPTime,
+  tpTimeFromSeconds,
   TPTimeSpan,
 } from '../common/time';
 
@@ -44,8 +47,7 @@ import {FrontendLocalState} from './frontend_local_state';
 import {RafScheduler} from './raf_scheduler';
 import {Router} from './router';
 import {ServiceWorkerController} from './service_worker_controller';
-import {SliceSqlId} from './sql_types';
-import {TPTimestamp} from './sql_types';
+import {SliceSqlId, TPTimestamp} from './sql_types';
 import {PxSpan, TimeScale} from './time_scale';
 
 type Dispatch = (action: DeferredAction) => void;
@@ -691,6 +693,18 @@ class Globals {
     } else {
       // Default to 1px per quanta if not defined
       return 1;
+    }
+  }
+
+  commands(): Command[] {
+    return Array.from(plugins.values()).flatMap((p) => p.commands());
+  }
+
+  runCommand(id: string): void {
+    const cmds = this.commands();
+    const cmd = cmds.find((cmd) => cmd.id === id);
+    if (cmd) {
+      cmd.callback();
     }
   }
 }

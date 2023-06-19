@@ -39,6 +39,20 @@ export interface TrackInfo {
   config: {};
 }
 
+export interface Command {
+  id: string;
+  name: string;
+  callback: () => void;
+}
+
+export interface PerfettoPlugin {
+  commands(): Command[];
+}
+
+export interface PerfettoPluginCls {
+  new(): PerfettoPlugin;
+}
+
 // Called any time a trace is loaded. Plugins should return all
 // potential tracks. Zero or more of the provided tracks may be
 // instantiated depending on the users choices.
@@ -68,6 +82,8 @@ export interface PluginContext {
   // could be registered in dev.perfetto.CounterTrack - a whole
   // different plugin.
   registerTrack(track: TrackCreator): void;
+
+  registerPlugin(id: string, plugin: PerfettoPlugin): void;
 }
 
 export interface PluginInfo {
