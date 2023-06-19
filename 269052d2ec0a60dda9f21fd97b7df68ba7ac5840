@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "249b4416_6d58de32",
+        "filename": "protos/perfetto/metrics/android/android_frame_timeline_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-19T14:36:47Z",
+      "side": 1,
+      "message": "I have troubles parsing this sentence. Can you rephrase it? The `count with` part. Same below",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 36
+      },
+      "revId": "269052d2ec0a60dda9f21fd97b7df68ba7ac5840",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
