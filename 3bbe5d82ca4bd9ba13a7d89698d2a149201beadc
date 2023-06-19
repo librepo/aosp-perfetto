@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09d7e2b_5b866014",
+        "filename": "src/trace_processor/stdlib/experimental/slices.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-19T12:23:29Z",
+      "side": 1,
+      "message": "This is intentionally a VIEW on top of `slice` — let\u0027s avoid turning this into a table.",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 12
+      },
+      "revId": "3bbe5d82ca4bd9ba13a7d89698d2a149201beadc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffa6bc7a_5565da86",
+        "filename": "test/trace_processor/diff_tests/slices/tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-19T12:23:29Z",
+      "side": 1,
+      "message": "We could keep the interface the same for convenience by:\na) renaming the existing table to internal_slice_flattened.\nb) Make `experimental_slice_flattened` a view on top of it.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 0
+      },
+      "revId": "3bbe5d82ca4bd9ba13a7d89698d2a149201beadc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
