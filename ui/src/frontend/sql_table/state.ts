@@ -343,8 +343,9 @@ export class SqlTableState {
     return this.orderBy[0].direction;
   }
 
-  addColumn(column: Column, index: number) {
-    this.columns.splice(index + 1, 0, column);
+  addColumn(column: Column, index?: number) {
+    this.columns.splice(
+        index !== undefined ? index + 1 : this.columns.length, 0, column);
     this.reload({offset: 'keep'});
   }
 
