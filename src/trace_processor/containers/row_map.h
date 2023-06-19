@@ -92,6 +92,9 @@ class RowMap {
       PERFETTO_DCHECK(end >= start);
       return end - start;
     }
+    inline bool contains(uint32_t val) const {
+      return val >= start && val < end;
+    }
   };
 
   // Allows efficient iteration over the rows of a RowMap.
@@ -458,6 +461,10 @@ class RowMap {
   // mode.
   const BitVector* GetIfBitVector() const {
     return std::get_if<BitVector>(&data_);
+  }
+
+  const std::vector<uint32_t>* TakeIndexVector() const {
+    return std::get_if<IndexVector>(&data_);
   }
 
   // Returns the iterator over the rows in this RowMap.
