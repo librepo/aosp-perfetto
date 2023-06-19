@@ -22,8 +22,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/status_or.h"
-#include "src/trace_processor/containers/bit_vector.h"
-#include "src/trace_processor/containers/row_map.h"
+#include "src/trace_processor/db/overlays/arrangement_overlay.h"
 #include "src/trace_processor/db/overlays/null_overlay.h"
 #include "src/trace_processor/db/overlays/selector_overlay.h"
 #include "src/trace_processor/db/overlays/storage_overlay.h"
@@ -314,9 +313,9 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     // Specific column flags.
     use_legacy = use_legacy || col.IsDense() || col.IsSetId();
 
-    // Non bit vector based selector
+    // Range based selector
     use_legacy = use_legacy || (col.overlay().size() != column_size &&
-                                !col.overlay().row_map().IsBitVector());
+                                col.overlay().row_map().IsRange());
 
     // Extrinsically sorted columns
     use_legacy = use_legacy ||
@@ -327,8 +326,10 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
       continue;
     }
 
-    std::unique_ptr<Storage> storage;
     SimpleColumn s_col{OverlaysVec(), nullptr, col.IsSorted()};
+
+    // Create storage
+    std::unique_ptr<Storage> storage;
     if (col.IsId()) {
       storage.reset(new storage::IdStorage(column_size));
     } else {
@@ -338,11 +339,19 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     }
     s_col.storage = storage.get();
 
+    // Create cDBv2 overlays based on col.overlay()
     overlays::SelectorOverlay selector_overlay(
         col.overlay().row_map().GetIfBitVector());
-    if (col.overlay().size() != column_size)
+    if (col.overlay().size() != column_size &&
+        col.overlay().row_map().IsBitVector())
       s_col.overlays.emplace_back(&selector_overlay);
 
+    overlays::ArrangementOverlay arrangement_overlay(
+        col.overlay().row_map().GetIfIndexVector());
+    if (col.overlay().row_map().IsIndexVector())
+      s_col.overlays.emplace_back(&arrangement_overlay);
+
+    // Add nullability
     BitVector null_bv;
     overlays::NullOverlay null_overlay(
         col.IsNullable() ? col.storage_base().bv() : &null_bv);
