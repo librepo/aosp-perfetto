@@ -165,7 +165,7 @@ export class ThreadStateRef implements m.ClassComponent<ThreadStateRefAttrs> {
     return m(
         Anchor,
         {
-          icon: 'open_in_new',
+          icon: 'call_made',
           onclick: () => {
             let trackId: string|number|undefined;
             for (const track of Object.values(globals.state.tracks)) {
