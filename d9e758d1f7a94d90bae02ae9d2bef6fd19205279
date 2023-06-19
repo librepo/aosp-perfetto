@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd8dca25_188d403d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-06-19T10:03:02Z",
+      "side": 1,
+      "message": "Hi Primiano, can I have your feedback with the proposed changes to shmem-less producer endpoints? Thanks.",
+      "revId": "d9e758d1f7a94d90bae02ae9d2bef6fd19205279",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
