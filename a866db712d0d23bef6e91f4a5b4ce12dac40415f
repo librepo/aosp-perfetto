@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a10c56a_7bdb07a2",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 3203,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T15:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df89f5c3_12207d4b",
+      "range": {
+        "startLine": 3203,
+        "startChar": 6,
+        "endLine": 3203,
+        "endChar": 7
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3cacccf_b8a02d5d",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-06-20T12:11:30Z",
       "side": 1,
       "message": "match",
+      "range": {
+        "startLine": 3205,
+        "startChar": 18,
+        "endLine": 3205,
+        "endChar": 25
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d717c64a_5b19d0a4",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 3205,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T15:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3cacccf_b8a02d5d",
       "range": {
         "startLine": 3205,
         "startChar": 18,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3b148f2_76046b53",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 3207,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T15:06:55Z",
+      "side": 1,
+      "message": "\u003e does this mean that we keep looking at the next rule, right? maybe say that\n\nYes and done (I also say it above under the string filtering header).\n\n\u003e Also if it matches, does the chain stop processing or we look at the next rule?\n\nWe stop processing and done (I also say it above under the string filtering header).",
+      "parentUuid": "dc4a8f99_8441a13b",
+      "range": {
+        "startLine": 3207,
+        "startChar": 67,
+        "endLine": 3207,
+        "endChar": 76
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59070c72_e2033750",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-06-20T12:11:30Z",
       "side": 1,
       "message": "does it mean that the chain will stop and the string will passthrough as-is?",
+      "range": {
+        "startLine": 3218,
+        "startChar": 58,
+        "endLine": 3218,
+        "endChar": 64
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e754baae_6a18edcc",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 3218,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T15:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59070c72_e2033750",
       "range": {
         "startLine": 3218,
         "startChar": 58,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "993aa0fd_c347412e",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 3227,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T15:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27278309_b77fc994",
+      "range": {
+        "startLine": 3227,
+        "startChar": 4,
+        "endLine": 3227,
+        "endChar": 5
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbf65a15_584691b3",
@@ -163,6 +283,30 @@
       "writtenOn": "2023-06-20T12:11:30Z",
       "side": 1,
       "message": "Just atrace_payload_starts_with?",
+      "range": {
+        "startLine": 3240,
+        "startChar": 22,
+        "endLine": 3240,
+        "endChar": 50
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c242d832_c28bb446",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 3240,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T15:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbf65a15_584691b3",
       "range": {
         "startLine": 3240,
         "startChar": 22,
@@ -196,6 +340,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f85a1433_1403cea8",
+        "filename": "src/protozero/filtering/message_filter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T15:06:55Z",
+      "side": 1,
+      "message": "Added tests with invalid encoding. The things we have seen in the past are cases where people dump protos inside of systrace so I\u0027ve added a test with that too.",
+      "parentUuid": "5073b218_9a6ad3bd",
+      "range": {
+        "startLine": 171,
+        "startChar": 12,
+        "endLine": 171,
+        "endChar": 28
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ca271ec_408e5bf5",
@@ -209,6 +377,30 @@
       "writtenOn": "2023-06-20T12:11:30Z",
       "side": 1,
       "message": "rather than moving in the filter, can we expose the owned `StringFilter\u0026 string_filter()` ?\nIt avoids having to maintain move operators for StringFilter, which can be a source of bugs.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 37
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf026e3_2e6259cd",
+        "filename": "src/protozero/filtering/message_filter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T15:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ca271ec_408e5bf5",
       "range": {
         "startLine": 94,
         "startChar": 0,
@@ -236,6 +428,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cffe3ac_b3384d8a",
+        "filename": "src/protozero/filtering/string_filter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T15:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76beeacd_f7593554",
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b382f44_5d8fd1be",
@@ -249,6 +459,30 @@
       "writtenOn": "2023-06-20T12:11:30Z",
       "side": 1,
       "message": "swap the order. If you pass an empty string (i.e. ptr\u003d\u003dend) you end up potentially dereferencing invalid memory",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 41
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed6046c_1dcc6329",
+        "filename": "src/protozero/filtering/string_filter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T15:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b382f44_5d8fd1be",
       "range": {
         "startLine": 53,
         "startChar": 6,
@@ -282,6 +516,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c40da57d_75b03c06",
+        "filename": "src/protozero/filtering/string_filter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T15:06:55Z",
+      "side": 1,
+      "message": "The real goal was to change this to memcpy + memset which I\u0027ve now done (forgot to include here). Allows for faster code to be emitted.",
+      "parentUuid": "45bbcce3_2344a459",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 5
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a50cc080_6da52b8c",
@@ -295,6 +553,30 @@
       "writtenOn": "2023-06-20T12:11:30Z",
       "side": 1,
       "message": "```\nrules_.emplace_back(\n  { \n    policy, std::regex(pattern_str.begin(), pattern_str.end(),\n      std::regex::ECMAScript | std::regex_constants::optimize), std::move(atrace_post_tgid_starts_with))\n);\n```\n?",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 24
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "840c594f_2b71fb3b",
+        "filename": "src/protozero/filtering/string_filter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T15:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a50cc080_6da52b8c",
       "range": {
         "startLine": 106,
         "startChar": 2,
@@ -328,6 +610,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c0403b3_caba167f",
+        "filename": "src/protozero/filtering/string_filter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T15:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "101019d1_ebcadbda",
+      "range": {
+        "startLine": 120,
+        "startChar": 45,
+        "endLine": 120,
+        "endChar": 53
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fda07471_a4ca46bd",
@@ -341,6 +647,30 @@
       "writtenOn": "2023-06-20T12:11:30Z",
       "side": 1,
       "message": "see other comment. I\u0027d \u003ddelete these and never try to std::move this class. It\u0027s an  unnecessary risk for future refactorings",
+      "range": {
+        "startLine": 37,
+        "startChar": 42,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac4fe8a0_937f894d",
+        "filename": "src/protozero/filtering/string_filter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T15:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fda07471_a4ca46bd",
       "range": {
         "startLine": 37,
         "startChar": 42,
@@ -374,6 +704,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a33beb48_af72ef1b",
+        "filename": "src/protozero/filtering/string_filter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T15:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "266a98d0_d5b61ca9",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca4e7bc6_946445a0",
@@ -387,6 +741,30 @@
       "writtenOn": "2023-06-20T12:11:30Z",
       "side": 1,
       "message": "why this is  a member field? Seems to be used only in MaybeFilterInternal, feels like could be a local variable in MaybeFilterInternal() ?",
+      "range": {
+        "startLine": 66,
+        "startChar": 28,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d30fed6f_40d1ee6c",
+        "filename": "src/protozero/filtering/string_filter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T15:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca4e7bc6_946445a0",
       "range": {
         "startLine": 66,
         "startChar": 28,
@@ -420,6 +798,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c21013_8cbd4935",
+        "filename": "src/protozero/filtering/string_filter_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T15:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da7a8ab1_6a13a4f9",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 1
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a707a7d4_1d007dc7",
@@ -433,6 +835,30 @@
       "writtenOn": "2023-06-20T12:11:30Z",
       "side": 1,
       "message": "hold on, I thought in this case we want to use v2. not error out.\nWhat if we roll out configs  for multiple devices with both v2 and v1?\n\nIMHO the rigth sematic is: if v2 is supported, it takes the precedence over v1.\nOtherwise v1 is used.",
+      "range": {
+        "startLine": 815,
+        "startChar": 1,
+        "endLine": 820,
+        "endChar": 5
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d75711c8_7adf477a",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T15:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a707a7d4_1d007dc7",
       "range": {
         "startLine": 815,
         "startChar": 1,
