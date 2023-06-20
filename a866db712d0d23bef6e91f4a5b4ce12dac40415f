@@ -16,6 +16,431 @@
       "message": "PTAL thanks!",
       "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cfaf036_8ae09141",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T12:11:30Z",
+      "side": 1,
+      "message": "Thanks. Overall the logic seems okay, but have some small comments here and there",
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df89f5c3_12207d4b",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 3203,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T12:11:30Z",
+      "side": 1,
+      "message": "prefix with SFP_ (SFP_UNSPECIFIED, SFP_MATCH...), otherwise if you want another enum one day these names will collide",
+      "range": {
+        "startLine": 3203,
+        "startChar": 6,
+        "endLine": 3203,
+        "endChar": 7
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3cacccf_b8a02d5d",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 3205,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T12:11:30Z",
+      "side": 1,
+      "message": "match",
+      "range": {
+        "startLine": 3205,
+        "startChar": 18,
+        "endLine": 3205,
+        "endChar": 25
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc4a8f99_8441a13b",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 3207,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T12:11:30Z",
+      "side": 1,
+      "message": "does this mean that we keep looking at the next rule, right? maybe say that\n\nAlso if it matches, does the chain stop processing or we look at the next rule?",
+      "range": {
+        "startLine": 3207,
+        "startChar": 67,
+        "endLine": 3207,
+        "endChar": 76
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59070c72_e2033750",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 3218,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T12:11:30Z",
+      "side": 1,
+      "message": "does it mean that the chain will stop and the string will passthrough as-is?",
+      "range": {
+        "startLine": 3218,
+        "startChar": 58,
+        "endLine": 3218,
+        "endChar": 64
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27278309_b77fc994",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 3227,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T12:11:30Z",
+      "side": 1,
+      "message": "ok general comment: please make it clear what causes stopping of the chain, or in which case we keep looking at the next rules.\nIt\u0027s not obvious to me from the comment shere.",
+      "range": {
+        "startLine": 3227,
+        "startChar": 4,
+        "endLine": 3227,
+        "endChar": 5
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf65a15_584691b3",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 3240,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T12:11:30Z",
+      "side": 1,
+      "message": "Just atrace_payload_starts_with?",
+      "range": {
+        "startLine": 3240,
+        "startChar": 22,
+        "endLine": 3240,
+        "endChar": 50
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5073b218_9a6ad3bd",
+        "filename": "src/protozero/filtering/message_filter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T12:11:30Z",
+      "side": 1,
+      "message": "question: what happens if the payload happens to contain invalid UTF-8 codepoints? Does std::regex horribly break? Maybe we should have a test for that case.\nWe definitely have seen before strings that are malformed UTF-8 in traces",
+      "range": {
+        "startLine": 171,
+        "startChar": 12,
+        "endLine": 171,
+        "endChar": 28
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ca271ec_408e5bf5",
+        "filename": "src/protozero/filtering/message_filter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T12:11:30Z",
+      "side": 1,
+      "message": "rather than moving in the filter, can we expose the owned `StringFilter\u0026 string_filter()` ?\nIt avoids having to maintain move operators for StringFilter, which can be a source of bugs.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 37
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76beeacd_f7593554",
+        "filename": "src/protozero/filtering/string_filter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T12:11:30Z",
+      "side": 1,
+      "message": "nit: stray \\n here?",
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b382f44_5d8fd1be",
+        "filename": "src/protozero/filtering/string_filter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T12:11:30Z",
+      "side": 1,
+      "message": "swap the order. If you pass an empty string (i.e. ptr\u003d\u003dend) you end up potentially dereferencing invalid memory",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 41
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45bbcce3_2344a459",
+        "filename": "src/protozero/filtering/string_filter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T12:11:30Z",
+      "side": 1,
+      "message": "imho a bit easier to follow if you do\n\n```\nfor (size_t c \u003d 0; c \u003c match_len; c++) {\n  if (c \u003c kRedacted.size()) {\n     match.first[c] \u003d kRedacted[c]\n  } else {\n    match.first[c] \u003d kRedactedDash;\n  }\n}\n\n```",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 5
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a50cc080_6da52b8c",
+        "filename": "src/protozero/filtering/string_filter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T12:11:30Z",
+      "side": 1,
+      "message": "```\nrules_.emplace_back(\n  { \n    policy, std::regex(pattern_str.begin(), pattern_str.end(),\n      std::regex::ECMAScript | std::regex_constants::optimize), std::move(atrace_post_tgid_starts_with))\n);\n```\n?",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 24
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "101019d1_ebcadbda",
+        "filename": "src/protozero/filtering/string_filter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T12:11:30Z",
+      "side": 1,
+      "message": "feel like this could be a local variable?",
+      "range": {
+        "startLine": 120,
+        "startChar": 45,
+        "endLine": 120,
+        "endChar": 53
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fda07471_a4ca46bd",
+        "filename": "src/protozero/filtering/string_filter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T12:11:30Z",
+      "side": 1,
+      "message": "see other comment. I\u0027d \u003ddelete these and never try to std::move this class. It\u0027s an  unnecessary risk for future refactorings",
+      "range": {
+        "startLine": 37,
+        "startChar": 42,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "266a98d0_d5b61ca9",
+        "filename": "src/protozero/filtering/string_filter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T12:11:30Z",
+      "side": 1,
+      "message": "why this level of indirection?\nYou can emplace_back and initialize the regex in place, I think.",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca4e7bc6_946445a0",
+        "filename": "src/protozero/filtering/string_filter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T12:11:30Z",
+      "side": 1,
+      "message": "why this is  a member field? Seems to be used only in MaybeFilterInternal, feels like could be a local variable in MaybeFilterInternal() ?",
+      "range": {
+        "startLine": 66,
+        "startChar": 28,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da7a8ab1_6a13a4f9",
+        "filename": "src/protozero/filtering/string_filter_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T12:11:30Z",
+      "side": 1,
+      "message": "can you add a case with invalid UTF8 sequences?",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 1
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a707a7d4_1d007dc7",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T12:11:30Z",
+      "side": 1,
+      "message": "hold on, I thought in this case we want to use v2. not error out.\nWhat if we roll out configs  for multiple devices with both v2 and v1?\n\nIMHO the rigth sematic is: if v2 is supported, it takes the precedence over v1.\nOtherwise v1 is used.",
+      "range": {
+        "startLine": 815,
+        "startChar": 1,
+        "endLine": 820,
+        "endChar": 5
+      },
+      "revId": "a866db712d0d23bef6e91f4a5b4ce12dac40415f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
