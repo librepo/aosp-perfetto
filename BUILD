@@ -2259,6 +2259,7 @@ perfetto_filegroup(
         "src/trace_processor/stdlib/common/metadata.sql",
         "src/trace_processor/stdlib/common/percentiles.sql",
         "src/trace_processor/stdlib/common/slices.sql",
+        "src/trace_processor/stdlib/common/thread_states.sql",
         "src/trace_processor/stdlib/common/timestamps.sql",
     ],
 )
