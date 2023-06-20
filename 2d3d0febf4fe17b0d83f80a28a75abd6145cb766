@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dada1b7_51c49add",
+        "filename": "src/protozero/filtering/filter_bytecode_parser.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T10:45:48Z",
+      "side": 1,
+      "message": "static_assert(kFilterStringField \u003c kSimpleField)",
+      "revId": "2d3d0febf4fe17b0d83f80a28a75abd6145cb766",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f21cfff2_641daf15",
+        "filename": "src/protozero/filtering/message_filter.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T10:45:48Z",
+      "side": 1,
+      "message": "move this to the top so it\u0027s the \u003d 0 choice (I feel a bit safer, so zero memory means drop, not passthrough)",
+      "range": {
+        "startLine": 195,
+        "startChar": 6,
+        "endLine": 195,
+        "endChar": 11
+      },
+      "revId": "2d3d0febf4fe17b0d83f80a28a75abd6145cb766",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
