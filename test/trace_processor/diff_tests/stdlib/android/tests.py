@@ -1056,3 +1056,30 @@ class AndroidStdlib(TestSuite):
         "com.android.providers.media.module",3487,"com.android.providers.media.fuse.ExternalStorageServiceImpl","service",1737343157905,6527831,1737386174098,156129409,1737542356088,2114114,201312297
         "com.android.externalstorage",3549," android.os.storage.action.VOLUME_STATE_CHANGED","broadcast",1739987238947,9277039,1740045665263,20602351,1740066288912,1480586,80530551
       """))
+
+  def test_input_latency(self):
+    return DiffTestBlueprint(
+        trace=DataPath('input_latency.atr'),
+        query="""
+        INCLUDE PERFETTO MODULE android.input_latency;
+        SELECT
+        round_trip_dur,
+        finish_dur,
+        receive_dur,
+        handle_dur,
+        ack_dur,
+        tid,
+        thread_name,
+        pid,
+        process_name,
+        event_type,
+        event_seq,
+        event_channel,
+        ts,
+        dur
+        FROM android_input_latency
+        ORDER BY tid, ts
+      """,
+        out=Csv("""
+
+      """))
