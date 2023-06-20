@@ -115,16 +115,16 @@ export async function addDebugTrack(
         select
           row_number() over () as id,
           ${sliceColumns.ts} as ts,
-          cast(${sliceColumns.dur} as int) as dur,
+          ifnull(cast(${sliceColumns.dur} as int), -1) as dur,
           printf('%s', ${sliceColumns.name}) as name
           ${argColumns.length > 0 ? ',' : ''}
-          ${argColumns.map((c) => `${c} as ${ARG_PREFIX}${c}`).join(',')}
+          ${argColumns.map((c) => `${c} as ${ARG_PREFIX}${c}`).join(',\n')}
         from ${sqlViewName}
       )
       select
         *,
         internal_layout(ts, dur) over (
-          order by ${sliceColumns.ts}
+          order by ts
           rows between unbounded preceding and current row
         ) as depth
       from prepared_data
