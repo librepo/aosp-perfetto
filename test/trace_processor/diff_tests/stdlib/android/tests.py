@@ -1057,6 +1057,7 @@ class AndroidStdlib(TestSuite):
         "com.android.externalstorage",3549," android.os.storage.action.VOLUME_STATE_CHANGED","broadcast",1739987238947,9277039,1740045665263,20602351,1740066288912,1480586,80530551
       """))
 
+<<<<<<< HEAD
   def test_garbage_collection(self):
     return DiffTestBlueprint(
         trace=DataPath('sched_wakeup_trace.atr'),
@@ -1088,4 +1089,31 @@ class AndroidStdlib(TestSuite):
         3494,3487,"HeapTaskDaemon","com.android.providers.media.module","young",0,"[NULL]","[NULL]","[NULL]",213263593,55205035,10429437,0,0,1208604
         3494,3487,"HeapTaskDaemon","com.android.providers.media.module","collector_transition",0,1.248000,2.201000,3.449000,169735717,65828710,20965673,0,0,0
         3556,3549,"HeapTaskDaemon","com.android.externalstorage","collector_transition",0,0.450000,2.038000,2.488000,166379142,52906367,7881722,0,0,0
+=======
+  def test_input_latency(self):
+    return DiffTestBlueprint(
+        trace=DataPath('input_latency.atr'),
+        query="""
+        INCLUDE PERFETTO MODULE android.input_latency;
+        SELECT
+        round_trip_dur,
+        finish_dur,
+        receive_dur,
+        handle_dur,
+        ack_dur,
+        tid,
+        thread_name,
+        pid,
+        process_name,
+        event_type,
+        event_seq,
+        event_channel,
+        ts,
+        dur
+        FROM android_input_latency
+        ORDER BY tid, ts
+      """,
+        out=Csv("""
+
+>>>>>>> c16427cdd ([stdlib] Add an input latency table)
       """))
