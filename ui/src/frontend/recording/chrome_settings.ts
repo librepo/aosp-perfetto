@@ -12,17 +12,27 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {produce} from 'immer';
 import m from 'mithril';
 
+import {Actions} from '../../common/actions';
 import {DataSource} from '../../common/recordingV2/recording_interfaces_v2';
 import {getBuiltinChromeCategoryList, isChromeTarget} from '../../common/state';
 import {globals} from '../globals';
 import {
-  CategoriesCheckboxList,
+  CategoryGetter,
   CompactProbe,
   Toggle,
   ToggleAttrs,
 } from '../record_widgets';
+import {GridLayout} from '../widgets/grid_layout';
+import {
+  MultiSelect,
+  MultiSelectDiff,
+  Option as MultiSelectOption,
+} from '../widgets/multiselect';
+import {PopupPosition} from '../widgets/popup';
+import {Section} from '../widgets/section';
 
 import {RecordingSectionAttrs} from './recording_sections';
 
@@ -38,6 +48,23 @@ function extractChromeCategories(dataSources: DataSource[]): string[]|
 
 class ChromeCategoriesSelection implements
     m.ClassComponent<RecordingSectionAttrs> {
+  updateValue(attrs: CategoryGetter, diffs: MultiSelectDiff[]) {
+    const traceCfg = produce(globals.state.recordConfig, (draft) => {
+      const values = attrs.get(draft);
+      for (const diff of diffs) {
+        const value = diff.id;
+        const index = values.indexOf(value);
+        const enabled = diff.checked;
+        if (enabled && index === -1) {
+          values.push(value);
+        }
+        if (!enabled && index !== -1) {
+          values.splice(index, 1);
+        }
+      }
+    });
+    globals.dispatch(Actions.setRecordConfig({config: traceCfg}));
+  }
   view({attrs}: m.CVnode<RecordingSectionAttrs>) {
     // If we are attempting to record via the Chrome extension, we receive the
     // list of actually supported categories via DevTools. Otherwise, we fall
@@ -48,31 +75,74 @@ class ChromeCategoriesSelection implements
       categories = getBuiltinChromeCategoryList();
     }
 
-    const defaultCategories = new Map<string, string>();
-    const disabledByDefaultCategories = new Map<string, string>();
+    const defaultCategoryOptions: MultiSelectOption[] = [];
+    const disabledByDefaultCategoryOptions: MultiSelectOption[] = [];
     const disabledPrefix = 'disabled-by-default-';
     categories.forEach((cat) => {
       if (cat.startsWith(disabledPrefix)) {
-        disabledByDefaultCategories.set(cat, cat.replace(disabledPrefix, ''));
+        disabledByDefaultCategoryOptions.push({
+          id: cat,
+          name: cat.replace(disabledPrefix, ''),
+          checked: false,
+        });
       } else {
-        defaultCategories.set(cat, cat);
+        defaultCategoryOptions.push({
+          id: cat,
+          name: cat,
+          checked: false,
+        });
       }
     });
 
+    const defaultConfigGetter: CategoryGetter = {
+      get: (cfg) => cfg.chromeCategoriesSelected,
+      set: (cfg, val) => cfg.chromeCategoriesSelected = val,
+    };
+
+    const disabledByDefaultConfigGetter: CategoryGetter = {
+      get: (cfg) => cfg.chromeCategoriesSelected,
+      set: (cfg, val) => cfg.chromeCategoriesSelected = val,
+    };
+
     return m(
-        '.chrome-categories',
-        m(CategoriesCheckboxList, {
-          categories: defaultCategories,
-          title: 'Additional categories',
-          get: (cfg) => cfg.chromeCategoriesSelected,
-          set: (cfg, val) => cfg.chromeCategoriesSelected = val,
-        }),
-        m(CategoriesCheckboxList, {
-          categories: disabledByDefaultCategories,
-          title: 'High overhead categories',
-          get: (cfg) => cfg.chromeHighOverheadCategoriesSelected,
-          set: (cfg, val) => cfg.chromeHighOverheadCategoriesSelected = val,
-        }));
+        GridLayout,
+        m('h2', 'Chrome Tracing Categories'),
+        m(Section,
+          {title: ''},
+          m(
+              MultiSelect,
+              {
+                label: 'Additional Categories',
+                minimal: true,
+                compact: true,
+                icon: 'filter_list_alt',
+                popupPosition: PopupPosition.Top,
+                options: defaultCategoryOptions,
+                repeatCheckedItemsAtTop: true,
+                onChange: (diffs: MultiSelectDiff[]) => {
+                  this.updateValue(defaultConfigGetter, diffs);
+                  globals.rafScheduler.scheduleFullRedraw();
+                },
+              },
+              )),
+        m(Section,
+          {title: ''},
+          m(
+              MultiSelect,
+              {
+                label: 'High Overhead Categories',
+                minimal: true,
+                compact: true,
+                icon: 'filter_list_alt',
+                popupPosition: PopupPosition.Top,
+                options: disabledByDefaultCategoryOptions,
+                repeatCheckedItemsAtTop: true,
+                onChange: (diffs: MultiSelectDiff[]) => {
+                  this.updateValue(disabledByDefaultConfigGetter, diffs);
+                  globals.rafScheduler.scheduleFullRedraw();
+                },
+              },
+              )));
   }
 }
 
