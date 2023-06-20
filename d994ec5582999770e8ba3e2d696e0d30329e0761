@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "808c0fa9_e06b7b47",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-20T12:06:23Z",
+      "side": 1,
+      "message": "yep sounds good, I will leave for now for the sake of my rebases and split once I they land.",
+      "parentUuid": "99afd3e4_7845d444",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1110e05a_b149384c",
         "filename": "ui/src/common/event_set.ts",
         "patchSetId": 7
@@ -71,6 +95,24 @@
       "writtenOn": "2023-05-05T17:32:46Z",
       "side": 1,
       "message": "I guess bigint will need to live in here soon too",
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27592214_967c6b79",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-20T12:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1110e05a_b149384c",
       "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -88,6 +130,30 @@
       "writtenOn": "2023-04-19T21:46:24Z",
       "side": 1,
       "message": "I would (still) recommend splitting this into \"scope: string\" and \"id: int\", so that we can have explicit (\"slice\", 42) and (\"chrome_navigation\", 1) ids.\n\nThe main reason is that we would probably need to go from a some sort of scope to a plugin / delegate responsible for rendering the details panel / extra selection / etc and then having a separate field for that would be avoid the need to parse strings and would make things much cleaner overall.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ede2a040_ebf097b0",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-20T12:06:23Z",
+      "side": 1,
+      "message": "Let me leave this for now and we can discuss it further, my issue is it makes it very hard to key things in javascript using the id (like in Python or C++ you can do `my_dict[(foo, 42)] \u003d bar` in javascript that is either:\n\n```\nconst my_obj \u003d {};\nmy_obj[[foo, 42]] \u003d bar;\n```\n\nIn which case you are getting the implicit string conversion - or you do: \n\n```\nconst my_obj \u003d new Map();\nmy_obj.set([foo, 42], bar);\n```\n\n...but then you are using pointer equality (`\u003d\u003d\u003d`) so it is very hard to retrieve the object. Try this in devtools for example:\n\n```\n$ m \u003d new Map();\nMap(0) {size: 0}\n$ m.set([\u0027foo\u0027, 42], \u0027bar\u0027);\nMap(1) {Array(2) \u003d\u003e \u0027bar\u0027}\n$ m.get([\u0027foo\u0027, 42])\nundefined\n```",
+      "parentUuid": "2ab1e221_d9b0f320",
       "range": {
         "startLine": 41,
         "startChar": 0,
@@ -123,6 +189,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0382bfd0_73ffa113",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-20T12:06:23Z",
+      "side": 1,
+      "message": "`EventSpec` might be good, `KeySetSpec` I not sure about since there is no `KeySet` type for it to be a spec of. I will leave it for now but happy to change it",
+      "parentUuid": "57966c8c_4df6d410",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 18
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e36ad787_ad4e7c2d",
         "filename": "ui/src/common/event_set.ts",
         "patchSetId": 7
@@ -134,6 +224,30 @@
       "writtenOn": "2023-04-19T21:46:24Z",
       "side": 1,
       "message": "Remove?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 0
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d840066_c6602741",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-20T12:06:23Z",
+      "side": 1,
+      "message": "thanks done",
+      "parentUuid": "e36ad787_ad4e7c2d",
       "range": {
         "startLine": 75,
         "startChar": 0,
@@ -167,6 +281,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "240e1d61_4e5e4cd6",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-20T12:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "962e05fa_f7c0be84",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 41
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18f3b40e_ed6f5169",
@@ -184,6 +322,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d041ea31_96952088",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-20T12:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18f3b40e_ed6f5169",
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "940a9862_39b975d3",
@@ -197,6 +353,30 @@
       "writtenOn": "2023-04-19T21:46:24Z",
       "side": 1,
       "message": "Is it a part of the interfaces or the impl? Would we expect any user to actually use these (it\u0027s not obvious to me that we would)?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 44
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c49f0bea_6d852da8",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-20T12:06:23Z",
+      "side": 1,
+      "message": "Removed export.",
+      "parentUuid": "940a9862_39b975d3",
       "range": {
         "startLine": 114,
         "startChar": 0,
@@ -230,6 +410,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf11b2e_f616b6b7",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-20T12:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc963186_6170b876",
+      "range": {
+        "startLine": 147,
+        "startChar": 17,
+        "endLine": 147,
+        "endChar": 21
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56460012_eca53697",
@@ -243,6 +447,30 @@
       "writtenOn": "2023-04-19T21:46:24Z",
       "side": 1,
       "message": "Might be a good idea to briefly mention what kind of optimisations this class does.",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 2
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b34bfda8_80b267db",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-20T12:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56460012_eca53697",
       "range": {
         "startLine": 183,
         "startChar": 0,
@@ -278,6 +506,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1a6f8b5_cd65bf40",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-20T12:06:23Z",
+      "side": 1,
+      "message": "Not sure I fully follow this one",
+      "parentUuid": "0378925f_99865720",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 0
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "393b2f4b_05674efe",
         "filename": "ui/src/common/event_set.ts",
         "patchSetId": 7
@@ -289,6 +541,30 @@
       "writtenOn": "2023-04-19T21:46:24Z",
       "side": 1,
       "message": "Same as below: could it be this.materialise({}).size()?",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 0
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82332104_925015ae",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-20T12:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "393b2f4b_05674efe",
       "range": {
         "startLine": 242,
         "startChar": 0,
@@ -322,6 +598,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a7c2c1_eae61333",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-20T12:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d3603f2_baf05eaa",
+      "range": {
+        "startLine": 255,
+        "startChar": 3,
+        "endLine": 263,
+        "endChar": 16
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "020d7035_e976268c",
@@ -335,6 +635,30 @@
       "writtenOn": "2023-04-19T21:46:24Z",
       "side": 1,
       "message": "Could this be this.materialise with limit\u003d1?",
+      "range": {
+        "startLine": 302,
+        "startChar": 4,
+        "endLine": 310,
+        "endChar": 3
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd249ac1_252b1bbd",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-20T12:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "020d7035_e976268c",
       "range": {
         "startLine": 302,
         "startChar": 4,
@@ -368,6 +692,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b1d608_5c13b298",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-20T12:06:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fc4a7124_90b71bee",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 0
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ebd2a6d_2492dbe9",
@@ -381,6 +729,24 @@
       "writtenOn": "2023-05-05T17:32:46Z",
       "side": 1,
       "message": "I guess bigint will need to be added here soon",
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "110eb533_87b56368",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-20T12:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ebd2a6d_2492dbe9",
       "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -477,6 +843,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81b3cf7e_b09b7b3e",
+        "filename": "ui/src/common/event_set_nocompile_test.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-20T12:06:23Z",
+      "side": 1,
+      "message": "Thanks not sure what I intended there but I\u0027ve made it actually test something now.",
+      "parentUuid": "7c3e3252_ad9a166b",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 4
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94066f0e_82afd18c",
@@ -494,6 +884,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "003f2f07_ba8379f2",
+        "filename": "ui/src/common/event_set_unittest.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-20T12:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94066f0e_82afd18c",
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b7e9633_695be6d7",
@@ -507,6 +915,30 @@
       "writtenOn": "2023-05-05T17:32:46Z",
       "side": 1,
       "message": "I\u0027m slightly confused about this test - how does it differ from the one two tests above?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "d994ec5582999770e8ba3e2d696e0d30329e0761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4daa4c1b_b8a07e78",
+        "filename": "ui/src/common/event_set_unittest.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-20T12:06:23Z",
+      "side": 1,
+      "message": "Removed, thanks!",
+      "parentUuid": "8b7e9633_695be6d7",
       "range": {
         "startLine": 62,
         "startChar": 0,
