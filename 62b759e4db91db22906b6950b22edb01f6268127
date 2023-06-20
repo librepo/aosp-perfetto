@@ -1,0 +1,337 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a77fbef_1908917e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T16:13:01Z",
+      "side": 1,
+      "message": "THanks a lot for splitting! looks in good shape, some small comments here and there",
+      "revId": "62b759e4db91db22906b6950b22edb01f6268127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f016175_dd643fc5",
+        "filename": "examples/shared_lib/example_shlib_track_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T16:13:01Z",
+      "side": 1,
+      "message": "just pause() or sleep(1) and remove the threads.h header which is overkill here.\n\nI think this won\u0027t work on MSVC anyways because of https://stackoverflow.com/a/54791888",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 54
+      },
+      "revId": "62b759e4db91db22906b6950b22edb01f6268127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8839a08e_8e146996",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T16:13:01Z",
+      "side": 1,
+      "message": "micro-not: imho the `*` is redundant here and just adds some visual clutter. Of course we are talking about the pointed data structure, not the pointer, c\u0027mon :)",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 5
+      },
+      "revId": "62b759e4db91db22906b6950b22edb01f6268127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab926750_af5f3210",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T16:13:01Z",
+      "side": 1,
+      "message": "IMO the \"Impl\" in all these function names creates 0 value for the user and just makes the code harder to read in client code.\nIt\u0027s totally fine if you do XxxCreate() and that returns an XxxImpl (it\u0027s a quite common pattern actually)",
+      "range": {
+        "startLine": 64,
+        "startChar": 69,
+        "endLine": 64,
+        "endChar": 73
+      },
+      "revId": "62b759e4db91db22906b6950b22edb01f6268127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30e70fb8_7e0b7a34",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T16:13:01Z",
+      "side": 1,
+      "message": "micro-nit: +(), i.e. PerfettoTeCategoryImplCreate(), just for consistency with other places where you say `PerfettoTeCategoryImplDestroy() is called`.",
+      "range": {
+        "startLine": 68,
+        "startChar": 57,
+        "endLine": 68,
+        "endChar": 58
+      },
+      "revId": "62b759e4db91db22906b6950b22edb01f6268127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dafc563_374a774d",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T16:13:01Z",
+      "side": 1,
+      "message": "Do you want to support more than 1 cb per category? That seems overkill, I would not go there.\n\nI know you are trying to help the user, but I honestly think forcing them to remember the user_arg and cb might be more harm than good.\nImagine if they pass some argv or some heap pointer as user_arg, now they have to keep around just for unregistering.\n\nIMO one callback per category should be more than sufficient and easier to use. Users can easily multiplex internally if they want.\n\nI\u0027d even argue that, for the sake of user API argonomics, the callback might better be global (i.e. you get passed the `cat` as argument) and then it\u0027s your problem to `switch()` on it (although might have perf implications you don\u0027t like/want). imagine if, in a large project using perfetto, nobody knows all the categories upfront, but you want to do something every time a new category is enabled/disabled.\n\nAnyhow, for the sake of pragmatism, maybe let\u0027s start with this, unless you feel a global callback is just easier to implement for you (in which case I\u0027d just do that, as it seems more flexible to me)\n\nI\u0027d just keep only one cb though",
+      "range": {
+        "startLine": 105,
+        "startChar": 10,
+        "endLine": 105,
+        "endChar": 18
+      },
+      "revId": "62b759e4db91db22906b6950b22edb01f6268127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41c74c96_1f6795ef",
+        "filename": "include/perfetto/public/track_event.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T16:13:01Z",
+      "side": 1,
+      "message": "do we really want to support this? If this is just for tests, call it \"ForTesting\".\n\nSupporting this in a threaded environment is an utter pain.\nIf people try to use this they will hit random races, which is unexpected.\nIf you offer me the ability to unregister categories, then I expect it to work properly.\n\nThe only way to safely use it is to somehow guarantee tracing is not enabled by the time of the call, but that\u0027s impossible for a user to know.\n\nThe only way of properly supporting this is, without introducing locks, is to do RCU-style cleanups. But then I wouldn\u0027t go there right now.",
+      "range": {
+        "startLine": 79,
+        "startChar": 19,
+        "endLine": 79,
+        "endChar": 47
+      },
+      "revId": "62b759e4db91db22906b6950b22edb01f6268127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e93ffc_459fe77b",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T16:13:01Z",
+      "side": 1,
+      "message": "for consistency can we use fully qualified namespaces, i.e.: ::perfetto::shlib::TrackEvent ? I think we did the same elsewhere?",
+      "range": {
+        "startLine": 469,
+        "startChar": 9,
+        "endLine": 469,
+        "endChar": 11
+      },
+      "revId": "62b759e4db91db22906b6950b22edb01f6268127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f7f4e47_5883a984",
+        "filename": "src/shared_lib/track_event.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T16:13:01Z",
+      "side": 1,
+      "message": "should all this stuff live in the anonymous namespace ?\nThis is a .cc file, \"static\" here is a bit démodé and also can\u0027t \"static\" struct and enums.\nIMHO anon namespace makes it a bit clear that these structs and unions are not used outside of this translation unit.\nAlso if you make it an anonymous namespace within `perfetto {` you can avoid the perfetto:: prefixed below",
+      "revId": "62b759e4db91db22906b6950b22edb01f6268127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b95df433_772fa13c",
+        "filename": "src/shared_lib/track_event.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T16:13:01Z",
+      "side": 1,
+      "message": "see the other comment, I\u0027d just keep at most one callback here or unregistration becomes a pain for the user.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 34
+      },
+      "revId": "62b759e4db91db22906b6950b22edb01f6268127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb392c6_e0e2ed34",
+        "filename": "src/shared_lib/track_event.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T16:13:01Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be:\n\n```\nif (type \u003d\u003d kPattern) {\n  if (pattern.find(\u0027*\u0027) !\u003d pattern.size() - 1)\n    ELOG(\"Not supported, only trailing* are supported for now\")  // or return false\n}\n```\n\nI mean what if I want to match kExact a name that has a star ?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 19
+      },
+      "revId": "62b759e4db91db22906b6950b22edb01f6268127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1451312_8da0a2ed",
+        "filename": "src/shared_lib/track_event.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T16:13:01Z",
+      "side": 1,
+      "message": "shouldn\u0027t we do this only if the user says \"categories: *\" ?\nHow does the current C++ SDK behave? the \"default enabledment\" has a troubled history due to chrome tracing going back and forth in ridiculous ways through the years.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 56
+      },
+      "revId": "62b759e4db91db22906b6950b22edb01f6268127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c295873e_4047cc40",
+        "filename": "src/shared_lib/track_event.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T16:13:01Z",
+      "side": 1,
+      "message": "imho a bit more readable if you say:\n\n```\nbool global_state_changed \u003d old \u003d\u003d 0;\nif (global_state_changed)\n  ... store(true)\n  \n...\ncallbac.cb(..., global_state_changed, ...)\n```\n\nbecause it becomes more obvious you are doing category state change detection.",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 4
+      },
+      "revId": "62b759e4db91db22906b6950b22edb01f6268127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19edd005_bc57834c",
+        "filename": "src/shared_lib/track_event.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T16:13:01Z",
+      "side": 1,
+      "message": "see, you did it very nicely here 😊",
+      "range": {
+        "startLine": 171,
+        "startChar": 7,
+        "endLine": 171,
+        "endChar": 27
+      },
+      "revId": "62b759e4db91db22906b6950b22edb01f6268127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae51cc2_6e23da0d",
+        "filename": "src/shared_lib/track_event.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T16:13:01Z",
+      "side": 1,
+      "message": "\"C-SDK TrackEvent config\"",
+      "range": {
+        "startLine": 205,
+        "startChar": 36,
+        "endLine": 205,
+        "endChar": 42
+      },
+      "revId": "62b759e4db91db22906b6950b22edb01f6268127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
