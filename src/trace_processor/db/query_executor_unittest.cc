@@ -91,7 +91,7 @@ TEST(QueryExecutor, OnlyStorageIndexIsNull) {
 TEST(QueryExecutor, NullOverlayBounds) {
   std::vector<int64_t> storage_data(5);
   std::iota(storage_data.begin(), storage_data.end(), 0);
-  NumericStorage storage(storage_data.data(), 10, ColumnType::kInt64);
+  NumericStorage storage(storage_data.data(), 5, ColumnType::kInt64);
   BitVector bv{1, 1, 0, 1, 1, 0, 0, 0, 1, 0};
   overlays::NullOverlay overlay(&bv);
   OverlaysVec overlays_vec;
@@ -111,7 +111,7 @@ TEST(QueryExecutor, NullOverlayBounds) {
 TEST(QueryExecutor, NullOverlayRangeIsNull) {
   std::vector<int64_t> storage_data(5);
   std::iota(storage_data.begin(), storage_data.end(), 0);
-  NumericStorage storage(storage_data.data(), 10, ColumnType::kInt64);
+  NumericStorage storage(storage_data.data(), 5, ColumnType::kInt64);
   BitVector bv{1, 1, 0, 1, 1, 0, 0, 0, 1, 0};
   overlays::NullOverlay overlay(&bv);
   OverlaysVec overlays_vec;
@@ -129,6 +129,24 @@ TEST(QueryExecutor, NullOverlayRangeIsNull) {
   ASSERT_EQ(res.Get(2), 6u);
   ASSERT_EQ(res.Get(3), 7u);
   ASSERT_EQ(res.Get(4), 9u);
+}
+
+TEST(QueryExecutor, NullOverlayRangeNe3) {
+  std::vector<int64_t> storage_data(5);
+  std::iota(storage_data.begin(), storage_data.end(), 0);
+  NumericStorage storage(storage_data.data(), 5, ColumnType::kInt64);
+  BitVector bv{1, 1, 0, 1, 1, 0, 0, 0, 1, 0};
+  overlays::NullOverlay overlay(&bv);
+  OverlaysVec overlays_vec;
+  overlays_vec.emplace_back(&overlay);
+
+  SimpleColumn col{overlays_vec, &storage};
+
+  Constraint c{0, FilterOp::kNe, SqlValue::Long(3)};
+  RowMap rm(0, 10);
+  RowMap res = QueryExecutor::BoundedColumnFilterForTesting(c, col, &rm);
+
+  ASSERT_EQ(res.size(), 9u);
 }
 
 TEST(QueryExecutor, NullOverlayIndex) {
@@ -159,7 +177,7 @@ TEST(QueryExecutor, NullOverlayIndex) {
 TEST(QueryExecutor, NullOverlayIndexIsNull) {
   std::vector<int64_t> storage_data(5);
   std::iota(storage_data.begin(), storage_data.end(), 0);
-  NumericStorage storage(storage_data.data(), 10, ColumnType::kInt64);
+  NumericStorage storage(storage_data.data(), 5, ColumnType::kInt64);
   BitVector bv{1, 1, 0, 1, 1, 0, 0, 0, 1, 0};
   overlays::NullOverlay overlay(&bv);
   OverlaysVec overlays_vec;
@@ -177,6 +195,24 @@ TEST(QueryExecutor, NullOverlayIndexIsNull) {
   ASSERT_EQ(res.Get(2), 6u);
   ASSERT_EQ(res.Get(3), 7u);
   ASSERT_EQ(res.Get(4), 9u);
+}
+
+TEST(QueryExecutor, NullOverlayIndexedNe3) {
+  std::vector<int64_t> storage_data(5);
+  std::iota(storage_data.begin(), storage_data.end(), 0);
+  NumericStorage storage(storage_data.data(), 5, ColumnType::kInt64);
+  BitVector bv{1, 1, 0, 1, 1, 0, 0, 0, 1, 0};
+  overlays::NullOverlay overlay(&bv);
+  OverlaysVec overlays_vec;
+  overlays_vec.emplace_back(&overlay);
+
+  SimpleColumn col{overlays_vec, &storage};
+
+  Constraint c{0, FilterOp::kNe, SqlValue::Long(3)};
+  RowMap rm(0, 10);
+  RowMap res = QueryExecutor::IndexedColumnFilterForTesting(c, col, &rm);
+
+  ASSERT_EQ(res.size(), 9u);
 }
 
 TEST(QueryExecutor, SelectorOverlayBounds) {
@@ -281,6 +317,38 @@ TEST(QueryExecutor, IsNull) {
   ASSERT_EQ(res.size(), 2u);
   ASSERT_EQ(res.Get(0), 1u);
   ASSERT_EQ(res.Get(1), 3u);
+}
+
+TEST(QueryExecutor, NotEqual3) {
+  std::vector<int64_t> storage_data{0, 1, 2, 3, 0, 1, 2, 3};
+  NumericStorage storage(storage_data.data(), 10, ColumnType::kInt64);
+
+  // Current vector
+  // 0, 1, NULL, 2, 3, 0, NULL, NULL, 1, 2, 3, NULL
+  BitVector null_bv{1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0};
+  NullOverlay null_overlay(&null_bv);
+
+  // Final vector
+  // 0, NULL, 3, NULL, 1, 3
+  BitVector selector_bv{1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0};
+  SelectorOverlay selector_overlay(&selector_bv);
+
+  // Create the column.
+  OverlaysVec overlays_vec;
+  overlays_vec.emplace_back(&selector_overlay);
+  overlays_vec.emplace_back(&null_overlay);
+  SimpleColumn col{overlays_vec, &storage};
+
+  // Filter.
+  Constraint c{0, FilterOp::kNe, SqlValue::Long(3)};
+  QueryExecutor exec({col}, 6);
+  RowMap res = exec.Filter({c});
+
+  ASSERT_EQ(res.size(), 4u);
+  ASSERT_EQ(res.Get(0), 0u);
+  ASSERT_EQ(res.Get(1), 1u);
+  ASSERT_EQ(res.Get(2), 3u);
+  ASSERT_EQ(res.Get(3), 4u);
 }
 
 TEST(QueryExecutor, BinarySearch) {
