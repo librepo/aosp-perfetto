@@ -69,6 +69,7 @@ struct StorageIndexVector {
 enum class OverlayOp {
   kIsNull,
   kIsNotNull,
+  kNe,
   kOther,
 };
 
@@ -78,6 +79,9 @@ inline OverlayOp FilterOpToOverlayOp(FilterOp op) {
   }
   if (op == FilterOp::kIsNotNull) {
     return OverlayOp::kIsNotNull;
+  }
+  if (op == FilterOp::kNe) {
+    return OverlayOp::kNe;
   }
   return OverlayOp::kOther;
 }
