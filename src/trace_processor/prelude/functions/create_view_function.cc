@@ -464,14 +464,14 @@ base::Status CreateViewFunction::Run(CreateViewFunction::Context* ctx,
     base::StackString<1024> sql(kSqlTemplate, function_name_str.c_str(),
                                 function_name_str.c_str(), prototype_str,
                                 return_prototype_str, sql_defn_str);
-    ret = sqlite3_exec(ctx->db, sql.c_str(), nullptr, nullptr, &errmsg_raw);
+    ret = sqlite3_exec(ctx, sql.c_str(), nullptr, nullptr, &errmsg_raw);
   } else {
     std::vector<char> formatted_sql(sql_defn.size() + 1024);
     base::SprintfTrunc(formatted_sql.data(), formatted_sql.size(), kSqlTemplate,
                        function_name_str.c_str(), function_name_str.c_str(),
                        prototype_str, return_prototype_str, sql_defn_str);
-    ret = sqlite3_exec(ctx->db, formatted_sql.data(), nullptr, nullptr,
-                       &errmsg_raw);
+    ret =
+        sqlite3_exec(ctx, formatted_sql.data(), nullptr, nullptr, &errmsg_raw);
   }
 
   errmsg.reset(errmsg_raw);

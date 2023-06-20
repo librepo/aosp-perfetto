@@ -94,9 +94,6 @@ class SqliteTokenizer {
   // Returns the next SQL token which is not of type TK_SPACE.
   Token NextNonWhitespace();
 
-  // Returns the pointer to the start of the next token which will be returned.
-  const char* ptr() const { return ptr_; }
-
  private:
   const unsigned char* unsigned_ptr() const {
     return reinterpret_cast<const unsigned char*>(ptr_);
