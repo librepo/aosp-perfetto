@@ -88,6 +88,21 @@ TEST(NullOverlay, MapToTableBitVectorIsNull) {
   ASSERT_FALSE(table_bv.bv.IsSet(5));
 }
 
+TEST(NullOverlay, MapToTableBitVectorNe) {
+  BitVector bv{0, 1, 1, 0, 0, 1, 1, 0};
+  NullOverlay overlay(&bv);
+
+  BitVector storage_bv{0, 1, 0, 1};
+  TableBitVector table_bv =
+      overlay.MapToTableBitVector({std::move(storage_bv)}, OverlayOp::kNe);
+
+  // Result is all of the zeroes from |bv| and set bits from |storage_bv|
+  // 1, 0, 1, 1, 1, 0, 1, 1
+  ASSERT_EQ(table_bv.bv.CountSetBits(), 6u);
+  ASSERT_FALSE(table_bv.bv.IsSet(1));
+  ASSERT_FALSE(table_bv.bv.IsSet(5));
+}
+
 TEST(NullOverlay, IsStorageLookupRequiredNullOp) {
   BitVector bv{0, 1, 1, 0, 0, 1, 1, 0};
   NullOverlay overlay(&bv);
@@ -156,6 +171,17 @@ TEST(NullOverlay, IndexSearchIsNotNullOp) {
 
   ASSERT_EQ(idx_search_bv.size(), 3u);
   ASSERT_EQ(idx_search_bv.CountSetBits(), 0u);
+}
+
+TEST(NullOverlay, IndexSearchNe) {
+  BitVector bv{0, 1, 1, 0, 0, 1, 1, 0};
+  NullOverlay overlay(&bv);
+
+  std::vector<uint32_t> table_idx{0, 3, 4};
+  BitVector idx_search_bv = overlay.IndexSearch(OverlayOp::kNe, {table_idx});
+
+  ASSERT_EQ(idx_search_bv.size(), 3u);
+  ASSERT_EQ(idx_search_bv.CountSetBits(), 3u);
 }
 
 }  // namespace

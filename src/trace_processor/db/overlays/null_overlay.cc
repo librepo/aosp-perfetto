@@ -49,7 +49,7 @@ TableBitVector NullOverlay::MapToTableBitVector(StorageBitVector s_bv,
   BitVector res = non_null_->Copy();
   res.UpdateSetBits(s_bv.bv);
 
-  if (op != OverlayOp::kIsNull)
+  if (op == OverlayOp::kIsNotNull || op == OverlayOp::kOther)
     return {std::move(res)};
 
   BitVector not_non_null = non_null_->Copy();
@@ -67,12 +67,13 @@ BitVector NullOverlay::IsStorageLookupRequired(
     const TableIndexVector& t_iv) const {
   PERFETTO_DCHECK(t_iv.indices.size() <= non_null_->size());
 
-  if (op != OverlayOp::kOther)
+  if (op == OverlayOp::kIsNull || op == OverlayOp::kIsNotNull)
     return BitVector(t_iv.size(), false);
 
   BitVector in_storage(static_cast<uint32_t>(t_iv.indices.size()), false);
 
   // For each index in TableIndexVector check whether this index is in storage.
+  // TODO(b/283763282): Optimise.
   for (uint32_t i = 0; i < t_iv.indices.size(); ++i) {
     if (non_null_->IsSet(t_iv.indices[i]))
       in_storage.Set(i);
@@ -102,7 +103,7 @@ BitVector NullOverlay::IndexSearch(
     return BitVector(t_iv_overlay_idx.size(), false);
 
   BitVector res(static_cast<uint32_t>(t_iv_overlay_idx.indices.size()), false);
-  if (op == OverlayOp::kIsNull) {
+  if (op == OverlayOp::kIsNull || op == OverlayOp::kNe) {
     for (uint32_t i = 0; i < res.size(); ++i) {
       if (!non_null_->IsSet(t_iv_overlay_idx.indices[i]))
         res.Set(i);
