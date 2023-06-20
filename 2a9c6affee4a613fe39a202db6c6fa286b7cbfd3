@@ -22,6 +22,30 @@
       },
       "revId": "2a9c6affee4a613fe39a202db6c6fa286b7cbfd3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "591517db_c26aec27",
+        "filename": "src/protozero/filtering/filter_bytecode_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T13:30:14Z",
+      "side": 1,
+      "message": "I removed the swap in the latest CL.",
+      "parentUuid": "7c2d4884_d77864ed",
+      "range": {
+        "startLine": 50,
+        "startChar": 9,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "2a9c6affee4a613fe39a202db6c6fa286b7cbfd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
