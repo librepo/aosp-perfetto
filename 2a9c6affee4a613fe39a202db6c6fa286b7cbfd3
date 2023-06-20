@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c2d4884_d77864ed",
+        "filename": "src/protozero/filtering/filter_bytecode_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-20T10:08:45Z",
+      "side": 1,
+      "message": "out of curiosity why the swap of order? is that deliberate?\nseems asking for troubles  (in terms of risk of a last minute cl) :D",
+      "range": {
+        "startLine": 50,
+        "startChar": 9,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "2a9c6affee4a613fe39a202db6c6fa286b7cbfd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
