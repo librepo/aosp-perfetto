@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42497e3f_dffecd24",
+        "filename": "ui/src/assets/widgets/virtual_scroll_container.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-20T06:20:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9411388a_0840fa5d",
+      "revId": "e10b97a84818cf5c5d830f93d8aaf1a1c3500c17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "531371ed_63248390",
@@ -58,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ec1c2c_57ea01d6",
+        "filename": "ui/src/frontend/logs_filters.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-20T06:20:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "531371ed_63248390",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 23
+      },
+      "revId": "e10b97a84818cf5c5d830f93d8aaf1a1c3500c17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d678c7cf_0481cd42",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-06-19T15:58:20Z",
       "side": 1,
       "message": "Neat! Looks great: https://screenshot.googleplex.com/6SdGUUgTW8bajhg\n\nWould it be possible to have an example ion the widgets page?",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "e10b97a84818cf5c5d830f93d8aaf1a1c3500c17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d26c82_4aaa2fbc",
+        "filename": "ui/src/frontend/widgets/callout.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-20T06:20:19Z",
+      "side": 1,
+      "message": "Thanks! Added an entry in the widgets page.",
+      "parentUuid": "d678c7cf_0481cd42",
       "range": {
         "startLine": 25,
         "startChar": 13,
