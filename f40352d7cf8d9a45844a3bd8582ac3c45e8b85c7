@@ -22,6 +22,30 @@
       },
       "revId": "f40352d7cf8d9a45844a3bd8582ac3c45e8b85c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4de1bd0e_7177b89d",
+        "filename": "src/trace_processor/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-06-20T00:44:16Z",
+      "side": 1,
+      "message": "Discussed offline. Seems there\u0027s a TP bug, b/288007473. Leaving as is until that\u0027s fixed",
+      "parentUuid": "b93dd5e8_4150a0ca",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 74
+      },
+      "revId": "f40352d7cf8d9a45844a3bd8582ac3c45e8b85c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
