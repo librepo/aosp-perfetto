@@ -2253,6 +2253,7 @@ perfetto_filegroup(
 perfetto_filegroup(
     name = "src_trace_processor_stdlib_common_common",
     srcs = [
+        "src/trace_processor/stdlib/common/args.sql",
         "src/trace_processor/stdlib/common/counters.sql",
         "src/trace_processor/stdlib/common/cpus.sql",
         "src/trace_processor/stdlib/common/metadata.sql",
