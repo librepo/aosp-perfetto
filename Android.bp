@@ -10415,6 +10415,7 @@ filegroup {
         "src/trace_processor/sqlite/sqlite_tokenizer.cc",
         "src/trace_processor/sqlite/sqlite_utils.cc",
         "src/trace_processor/sqlite/stats_table.cc",
+        "src/trace_processor/sqlite/tagged_sql.cc",
     ],
 }
 

@@ -2207,6 +2207,8 @@ perfetto_filegroup(
         "src/trace_processor/sqlite/sqlite_utils.h",
         "src/trace_processor/sqlite/stats_table.cc",
         "src/trace_processor/sqlite/stats_table.h",
+        "src/trace_processor/sqlite/tagged_sql.cc",
+        "src/trace_processor/sqlite/tagged_sql.h",
     ],
 )
 
