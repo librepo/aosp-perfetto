@@ -50,7 +50,6 @@ def CheckChangeOnCommit(input_api, output_api):
 def CheckEslint(input_api, output_api):
   path = input_api.os_path
   ui_path = input_api.PresubmitLocalPath()
-  node = path.join(ui_path, 'node')
   lint_path = path.join(ui_path, 'node_modules', '.bin', 'eslint')
 
   if not path.exists(lint_path):
@@ -71,7 +70,7 @@ def CheckEslint(input_api, output_api):
     return []
   paths = [f.AbsoluteLocalPath() for f in files]
 
-  cmd = [node, lint_path] + paths
+  cmd = [lint_path] + paths
   if subprocess.call(cmd):
     s = ' '.join(cmd)
     return [output_api.PresubmitError(f"eslint errors. Run: $ {s}")]
