@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9b0da5c_c1a076ef",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-20T12:28:14Z",
+      "side": 1,
+      "message": "Max not max (functions should be captialized unless they are getters/setters or trying to emulate the C++ standard library).",
+      "range": {
+        "startLine": 247,
+        "startChar": 13,
+        "endLine": 247,
+        "endChar": 20
+      },
+      "revId": "19b686dfbd53c86f51077df25424d82c1fd294ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
