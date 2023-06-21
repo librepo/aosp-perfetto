@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a62d06_4dce394b",
+        "filename": "src/trace_processor/prelude/functions/sqlite3_reverse.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-21T09:13:10Z",
+      "side": 1,
+      "message": "Instead of implementing it like this, can we instead implement it like every other non-str-split function (i.e. aosp/2631113). Is a lot less code and easier to follow.",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "f11289ba721ded7e36c0ca732ee2818bf797e98b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af8af33a_fca66106",
+        "filename": "src/trace_processor/prelude/functions/sqlite3_reverse.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-21T09:13:10Z",
+      "side": 1,
+      "message": "This is leaking memory.",
+      "range": {
+        "startLine": 34,
+        "startChar": 78,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "f11289ba721ded7e36c0ca732ee2818bf797e98b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e716001f_1395fdaa",
+        "filename": "src/trace_processor/prelude/functions/sqlite3_reverse.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-21T09:13:10Z",
+      "side": 1,
+      "message": "All of this can be replaced with:\n```\nstd::string_view in_str \u003d in;\nstd::string reversed(in_str.rbegin(), in_str.rend());\nsqlite3_result_text(context, reversed.c_str(), -1, sqlite_utils::kSqliteTransient);\n```",
+      "range": {
+        "startLine": 34,
+        "startChar": 78,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "f11289ba721ded7e36c0ca732ee2818bf797e98b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
