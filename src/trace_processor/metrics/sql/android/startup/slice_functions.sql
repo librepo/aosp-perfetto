@@ -155,6 +155,26 @@ SELECT CREATE_FUNCTION(
   '
 );
 
+SELECT CREATE_FUNCTION(
+  'SUMMARY_FOR_OPTIMIZATION_STATUS(l STRING, status STRING, filter STRING, reason STRING)',
+  'STRING',
+  '
+    SELECT
+      CASE
+        WHEN
+          $l GLOB "*/base.odex" AND $l GLOB "*==/*-*"
+        THEN STR_SPLIT(STR_SPLIT($l, "==/", 1), "-", 0) || "/.../"
+        ELSE ""
+      END ||
+      CASE
+        WHEN $l GLOB "*/*"
+          THEN REVERSE(STR_SPLIT(REVERSE($l), "/", 0))
+        ELSE $l
+      END ||
+      ": " || $status || "/" || $filter || "/" || $reason
+  '
+);
+
 SELECT CREATE_VIEW_FUNCTION(
   'BINDER_TRANSACTION_REPLY_SLICES_FOR_LAUNCH(startup_id INT, threshold DOUBLE)',
   'name STRING',

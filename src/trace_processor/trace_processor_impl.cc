@@ -55,6 +55,7 @@
 #include "src/trace_processor/prelude/functions/math.h"
 #include "src/trace_processor/prelude/functions/pprof_functions.h"
 #include "src/trace_processor/prelude/functions/sql_function.h"
+#include "src/trace_processor/prelude/functions/sqlite3_reverse.h"
 #include "src/trace_processor/prelude/functions/sqlite3_str_split.h"
 #include "src/trace_processor/prelude/functions/stack_functions.h"
 #include "src/trace_processor/prelude/functions/to_ftrace.h"
@@ -396,6 +397,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
     }
   }
 
+  sqlite3_reverse_init(engine_.sqlite_engine()->db());
   sqlite3_str_split_init(engine_.sqlite_engine()->db());
   RegisterAdditionalModules(&context_);
 
