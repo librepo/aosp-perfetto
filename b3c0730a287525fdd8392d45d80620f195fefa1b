@@ -22,6 +22,30 @@
       },
       "revId": "b3c0730a287525fdd8392d45d80620f195fefa1b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf25f0f9_4334a7f5",
+        "filename": "src/protozero/filtering/string_filter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-21T10:53:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ca24fcf_0780048f",
+      "range": {
+        "startLine": 33,
+        "startChar": 47,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "b3c0730a287525fdd8392d45d80620f195fefa1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
