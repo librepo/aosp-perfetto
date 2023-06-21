@@ -115,7 +115,7 @@ export async function addDebugTrack(
         select
           row_number() over () as id,
           ${sliceColumns.ts} as ts,
-          cast(${sliceColumns.dur} as int) as dur,
+          cast(${sliceColumns.dur === '' ? 0 : sliceColumns.dur} as int) as dur,
           printf('%s', ${sliceColumns.name}) as name
           ${argColumns.length > 0 ? ',' : ''}
           ${argColumns.map((c) => `${c} as ${ARG_PREFIX}${c}`).join(',')}

@@ -55,6 +55,11 @@ export class AddDebugTrackMenu implements
       for (const column of vnode.attrs.columns) {
         if (column.endsWith(`_${name}`)) return column;
       }
+      // Debug tracks support data without dur, in which case it's treated as
+      // 0.
+      if (name === 'dur') {
+        return '';
+      }
       return vnode.attrs.columns[0];
     };
 
@@ -75,6 +80,9 @@ export class AddDebugTrackMenu implements
                 selected: this.sliceColumns[name] === column ? true : undefined,
               },
               column));
+      }
+      if (this.sliceColumns[name] === '') {
+        options.push(m('option', {selected: true}, ''));
       }
       return [
         m(FormLabel,
