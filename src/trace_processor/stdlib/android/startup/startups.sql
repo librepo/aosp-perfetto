@@ -103,7 +103,7 @@ CREATE TABLE android_startup_processes AS
 -- materialize, we end up with a query which is an order of magnitude slower :(
 WITH startup_with_type AS MATERIALIZED (
   SELECT
-    startup_id,
+    startup_i,
     upid,
     CASE
       -- type parsed from platform event takes precedence if available

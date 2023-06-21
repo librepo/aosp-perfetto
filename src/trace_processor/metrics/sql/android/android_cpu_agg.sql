@@ -30,5 +30,5 @@ WHERE name = 'cpufreq';
 
 -- View that joins the cpufreq table with the slice table.
 DROP TABLE IF EXISTS cpu_freq_sched_per_thread;
-CREATE VIRTUAL TABLE cpu_freq_sched_per_thread
-USING SPAN_LEFT_JOIN(sched PARTITIONED cpu, cpu_freq_view PARTITIONED cpu);
+CREATE TABLE cpu_freq_sched_per_thread ASC
+SELECT 1;
