@@ -14,7 +14,7 @@
 
 import {BigintMath} from '../base/bigint_math';
 import {assertTrue} from '../base/logging';
-import {asTPTimestamp, toTraceTime} from '../frontend/sql_types';
+import {globals} from '../frontend/globals';
 
 import {ColumnType} from './query_result';
 
@@ -113,11 +113,25 @@ export class Timecode {
   }
 }
 
-// Single entry point where timestamps can be converted to the globally
-// configured domain.
-// In the future this will be configurable.
-export function toDomainTime(time: TPTime): TPTime {
-  return toTraceTime(asTPTimestamp(time));
+// Offset between t=0 and the configured time domain.
+export function timestampOffset() {
+  const fmt = timestampFormat();
+  switch (fmt) {
+    case 'timecode':
+    case 'seconds':
+      return globals.state.traceTime.start;
+    case 'raw':
+    case 'rawLocale':
+      return 0n;
+    default:
+      const x: never = fmt;
+      throw new Error(`Unsupported format ${x}`);
+  }
+}
+
+// Convert absolute timestamp to domain time.
+export function toDomainTime(ts: TPTime) {
+  return ts - timestampOffset();
 }
 
 export function toNs(seconds: number) {
@@ -244,4 +258,19 @@ export class TPTimeSpan implements Span<TPTime, TPDuration> {
   pad(padding: TPDuration): Span<TPTime, TPDuration> {
     return new TPTimeSpan(this.start - padding, this.end + padding);
   }
+}
+
+export type TimestampFormat = 'timecode'|'raw'|'rawLocale'|'seconds';
+
+const TIMESTAMP_FORMAT_KEY = 'timestampFormat';
+const DEFAULT_TIMESTAMP_FORMAT_KEY = 'timecode';
+
+export function timestampFormat(): TimestampFormat {
+  const fmtUnsafe = localStorage.getItem(TIMESTAMP_FORMAT_KEY);
+  const fmt = fmtUnsafe ?? DEFAULT_TIMESTAMP_FORMAT_KEY;
+  return fmt as TimestampFormat;
+}
+
+export function setTimestampFormat(fmt: TimestampFormat) {
+  localStorage.setItem(TIMESTAMP_FORMAT_KEY, fmt);
 }

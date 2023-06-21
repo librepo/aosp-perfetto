@@ -15,7 +15,13 @@
 import m from 'mithril';
 
 import {Actions} from '../../common/actions';
-import {Timecode, toDomainTime} from '../../common/time';
+import {
+  Timecode,
+  timestampFormat,
+  toDomainTime,
+  TPTime,
+  tpTimeToSeconds,
+} from '../../common/time';
 import {Anchor} from '../anchor';
 import {copyToClipboard} from '../clipboard';
 import {globals} from '../globals';
@@ -52,7 +58,7 @@ export class Timestamp implements m.ClassComponent<TimestampAttrs> {
                   globals.dispatch(Actions.setHoverCursorTimestamp({ts: -1n}));
                 },
               },
-              attrs.display ?? renderTimecode(ts)),
+              attrs.display ?? renderTimestamp(ts)),
         },
         m(MenuItem, {
           icon: Icons.Copy,
@@ -66,9 +72,26 @@ export class Timestamp implements m.ClassComponent<TimestampAttrs> {
   }
 }
 
-export function renderTimecode(ts: TPTimestamp): m.Children {
-  const relTime = toDomainTime(ts);
-  const {dhhmmss, millis, micros, nanos} = new Timecode(relTime);
+function renderTimestamp(time: TPTime): m.Children {
+  const fmt = timestampFormat();
+  const domainTime = toDomainTime(time);
+  switch (fmt) {
+    case 'timecode':
+      return renderTimecode(domainTime);
+    case 'raw':
+      return domainTime.toString();
+    case 'rawLocale':
+      return domainTime.toLocaleString();
+    case 'seconds':
+      return tpTimeToSeconds(domainTime).toString() + ' s';
+    default:
+      const x: never = fmt;
+      throw new Error(`Invalid timestamp ${x}`);
+  }
+}
+
+export function renderTimecode(time: TPTime): m.Children {
+  const {dhhmmss, millis, micros, nanos} = new Timecode(time);
   return m(
       'span.pf-timecode',
       m('span.pf-timecode-hms', dhhmmss),
