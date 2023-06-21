@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0740fb39_8ce29647",
+        "filename": "include/perfetto/trace_processor/iterator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-21T14:29:04Z",
+      "side": 1,
+      "message": "Can we indicate that this is the SQL of the last statement? right now this is not very clear to the reader.",
+      "range": {
+        "startLine": 88,
+        "startChar": 14,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "dfe9943491cff80d41ef344f1e88b7e9d8e39ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "129d3af5_4d8fbd07",
+        "filename": "protos/perfetto/trace_processor/trace_processor.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-21T14:29:04Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 214,
+        "startChar": 18,
+        "endLine": 214,
+        "endChar": 32
+      },
+      "revId": "dfe9943491cff80d41ef344f1e88b7e9d8e39ca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
