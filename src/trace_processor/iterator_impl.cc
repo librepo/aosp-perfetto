@@ -85,5 +85,9 @@ uint32_t Iterator::StatementWithOutputCount() {
   return iterator_->StatementCountWithOutput();
 }
 
+std::string Iterator::LastStatement() {
+  return iterator_->LastStatement();
+}
+
 }  // namespace trace_processor
 }  // namespace perfetto

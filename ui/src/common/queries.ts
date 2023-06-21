@@ -26,6 +26,7 @@ export interface QueryResponse {
   rows: Row[];
   statementCount: number;
   statementWithOutputCount: number;
+  lastStatement: string;
 }
 
 export interface QueryRunParams {
@@ -78,6 +79,7 @@ export async function runQuery(
     rows,
     statementCount: queryRes.statementCount(),
     statementWithOutputCount: queryRes.statementWithOutputCount(),
+    lastStatement: queryRes.lastStatement(),
   };
   return result;
 }

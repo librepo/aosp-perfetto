@@ -269,6 +269,8 @@ export class QueryTable extends Panel<QueryTableAttrs> {
                       resp.statementCount} `,
                   'statements returned a result. ',
                   'Only the results for the last statement are displayed.',
+                  // TODO(kraskevich): Remove after testing.
+                  `DEBUG lastStatement=${resp.lastStatement}`,
                   )),
         m(QueryTableContent, {resp}),
     );
