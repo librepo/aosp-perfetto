@@ -18,8 +18,12 @@ import {hueForCpu} from '../common/colorizer';
 import {
   Span,
   Timecode,
+  TimestampFormat,
+  timestampFormat,
+  timestampOffset,
   toDomainTime,
   TPTime,
+  tpTimeToSeconds,
 } from '../common/time';
 
 import {
@@ -96,8 +100,8 @@ export class OverviewTimelinePanel extends Panel {
 
     if (size.width > TRACK_SHELL_WIDTH && this.traceTime.duration > 0n) {
       const maxMajorTicks = getMaxMajorTicks(this.width - TRACK_SHELL_WIDTH);
-      const tickGen = new TickGenerator(
-          this.traceTime, maxMajorTicks, globals.state.traceTime.start);
+      const offset = timestampOffset();
+      const tickGen = new TickGenerator(this.traceTime, maxMajorTicks, offset);
 
       // Draw time labels on the top header.
       ctx.font = '10px Roboto Condensed';
@@ -108,9 +112,8 @@ export class OverviewTimelinePanel extends Panel {
         if (xPos > this.width) break;
         if (type === TickType.MAJOR) {
           ctx.fillRect(xPos - 1, 0, 1, headerHeight - 5);
-          const relTime = toDomainTime(time);
-          const timecode = new Timecode(relTime);
-          ctx.fillText(timecode.dhhmmss, xPos + 5, 18, MIN_PX_PER_STEP);
+          const domainTime = toDomainTime(time);
+          renderTimestamp(ctx, domainTime, xPos + 5, 18, MIN_PX_PER_STEP);
         } else if (type == TickType.MEDIUM) {
           ctx.fillRect(xPos - 1, 0, 1, 8);
         } else if (type == TickType.MINOR) {
@@ -231,4 +234,52 @@ export class OverviewTimelinePanel extends Panel {
   private static inBorderRange(a: number, b: number): boolean {
     return Math.abs(a - b) < this.HANDLE_SIZE_PX / 2;
   }
+}
+
+function renderTimestamp(
+    ctx: CanvasRenderingContext2D,
+    time: TPTime,
+    x: number,
+    y: number,
+    minWidth: number,
+) {
+  const fmt = timestampFormat();
+  switch (fmt) {
+    case TimestampFormat.Timecode:
+      renderTimecode(ctx, time, x, y, minWidth);
+      break;
+    case TimestampFormat.Raw:
+      ctx.font = '10px Roboto Condensed';
+      ctx.fillText(time.toString(), x, y, minWidth);
+      break;
+    case TimestampFormat.RawLocale:
+      ctx.font = '10px Roboto Condensed';
+      ctx.fillText(time.toLocaleString(), x, y, minWidth);
+      break;
+    case TimestampFormat.Seconds:
+      ctx.font = '10px Roboto Condensed';
+      ctx.fillText(tpTimeToSeconds(time).toString() + ' s', x, y, minWidth);
+      break;
+    default:
+      const z: never = fmt;
+      throw new Error(`Invalid timestamp ${z}`);
+  }
+}
+
+// Print a timecode over 2 lines with this formatting:
+// DdHH:MM:SS
+// mmm uuu nnn
+// Returns the resultant width of the timecode.
+function renderTimecode(
+    ctx: CanvasRenderingContext2D,
+    time: TPTime,
+    x: number,
+    y: number,
+    minWidth: number,
+) {
+  const timecode = new Timecode(time);
+  ctx.font = '10px Roboto Condensed';
+
+  const {dhhmmss} = timecode;
+  ctx.fillText(dhhmmss, x, y, minWidth);
 }
