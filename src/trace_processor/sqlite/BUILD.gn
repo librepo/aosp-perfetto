@@ -39,6 +39,8 @@ source_set("sqlite") {
     "sqlite_utils.h",
     "stats_table.cc",
     "stats_table.h",
+    "tagged_sql.cc",
+    "tagged_sql.h",
   ]
   deps = [
     ":query_constraints",
