@@ -70,7 +70,6 @@ JOIN (
 -- canonical_name, that should contain a thread that's the same in both chrome
 -- and system traces.
 DROP VIEW IF EXISTS chrome_thread;
-
 CREATE VIEW chrome_thread AS
 SELECT thread.*,
   CASE
