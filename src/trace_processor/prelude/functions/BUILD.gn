@@ -33,6 +33,8 @@ source_set("functions") {
     "math.h",
     "pprof_functions.cc",
     "pprof_functions.h",
+    "sqlite3_reverse.cc",
+    "sqlite3_reverse.h",
     "sqlite3_str_split.cc",
     "sqlite3_str_split.h",
     "stack_functions.cc",
@@ -85,7 +87,10 @@ source_set("interface") {
 
 perfetto_unittest_source_set("unittests") {
   testonly = true
-  sources = [ "sqlite3_str_split_unittest.cc" ]
+  sources = [
+    "sqlite3_reverse_unittest.cc",
+    "sqlite3_str_split_unittest.cc"
+  ]
   deps = [
     ":functions",
     "../../../../gn:default_deps",

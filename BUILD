@@ -2039,6 +2039,8 @@ perfetto_filegroup(
         "src/trace_processor/prelude/functions/math.h",
         "src/trace_processor/prelude/functions/pprof_functions.cc",
         "src/trace_processor/prelude/functions/pprof_functions.h",
+        "src/trace_processor/prelude/functions/sqlite3_reverse.cc",
+        "src/trace_processor/prelude/functions/sqlite3_reverse.h",
         "src/trace_processor/prelude/functions/sqlite3_str_split.cc",
         "src/trace_processor/prelude/functions/sqlite3_str_split.h",
         "src/trace_processor/prelude/functions/stack_functions.cc",
