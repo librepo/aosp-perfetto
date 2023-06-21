@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c4f7ad7_d3bb2b1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-21T22:21:43Z",
+      "side": 1,
+      "message": "A couple of notes on the UX:\n\n[This part](https://screenshot.googleplex.com/6nTYxkw8L8QxHfm) looks cramped. I wonder if we can make it a bit larger (both horizontally and vertically)?\n\nI noticed the following bug using ui.perfetto.dev:\n- Select a bunch of Chrome categories, start recording, reload page.\n- The config from the previous record persists (you can see it if you go to the \"recording command section\").\n- The Chrome section UI won\u0027t select show the selected categories, which is probably a bug. We probably should set up the initial UI state based on the data we already have.",
+      "revId": "b0352cfc232565433d11fffa3e8c2bab8aa0cde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61858a37_7b1679cf",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-21T22:21:43Z",
+      "side": 1,
+      "message": "Let\u0027s drop this as we are already talking about \"Categories\" below (and this entire page is about Chrome categories)",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 45
+      },
+      "revId": "b0352cfc232565433d11fffa3e8c2bab8aa0cde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eca9bc2_cad82213",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-21T22:21:43Z",
+      "side": 1,
+      "message": "Oh, using Tree here is clever, but using GridLayout with Columns should work better here and be overall more straightforward:\n\n```\nm(GridLayout,\n m(Column, section1),\n m(Column, section2));\n```",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 29
+      },
+      "revId": "b0352cfc232565433d11fffa3e8c2bab8aa0cde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52100bef_5b785a9b",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-21T22:21:43Z",
+      "side": 1,
+      "message": "Icons.Filter?",
+      "range": {
+        "startLine": 132,
+        "startChar": 31,
+        "endLine": 132,
+        "endChar": 46
+      },
+      "revId": "b0352cfc232565433d11fffa3e8c2bab8aa0cde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c19e4eb_0e723c0d",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-21T22:21:43Z",
+      "side": 1,
+      "message": "It\u0027s not a popup anymore, so it wouldn\u0027t be really needed?",
+      "range": {
+        "startLine": 133,
+        "startChar": 24,
+        "endLine": 133,
+        "endChar": 56
+      },
+      "revId": "b0352cfc232565433d11fffa3e8c2bab8aa0cde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccbe4b0a_7bb5854d",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-21T22:21:43Z",
+      "side": 1,
+      "message": "false?",
+      "range": {
+        "startLine": 135,
+        "startChar": 49,
+        "endLine": 135,
+        "endChar": 53
+      },
+      "revId": "b0352cfc232565433d11fffa3e8c2bab8aa0cde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3228d05e_9115cc48",
+        "filename": "ui/src/frontend/widgets/multiselect.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-21T22:21:43Z",
+      "side": 1,
+      "message": "I would use composition rather than inheritance here. Overall, I think that we should have two widgets here: MultiSelect (new one, taking over the existing logic in renderPopup) and MultiSelectPopup (rename of existing MultiSelect).\n\n(so overall we should mirror the split between Menu and PopupMenu2) \n\n\nThe final code should probably look like this:\n\n```\nexport class MultiSelectPopup implements m.ClassComponent\u003c...\u003e {\n  private searchText: string \u003d \u0027\u0027;\n  view({attrs}: m.CVnode\u003cMultiSelectAttrs\u003e) {\n    ...\n    \n    return m(\n        Popup,\n        {\n          trigger:\n              m(Button, {label: this.labelText(attrs), icon, minimal, compact}),\n          position: popupPosition,\n        },\n        m(MuliSelect, ...),\n    );\n  }\n```",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 0
+      },
+      "revId": "b0352cfc232565433d11fffa3e8c2bab8aa0cde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
