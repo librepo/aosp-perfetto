@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b62be4d2_9b003e62",
+        "filename": "ui/src/frontend/sql_types.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-21T15:31:04Z",
+      "side": 1,
+      "message": "This should probably have Chrome in its name some where.\n\nChromeScroll....Id",
+      "range": {
+        "startLine": 122,
+        "startChar": 12,
+        "endLine": 122,
+        "endChar": 34
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
