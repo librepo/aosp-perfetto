@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fefe0453_8e6ee185",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-21T13:46:23Z",
+      "side": 1,
+      "message": "Thanks! A couple of comments around the UX:\n\na) could we keep showing two columns rather than hiding it into popups? I think it works better for the longer list, also we have the space for them in this page.\n\nb) For this one, could we avoid duplicating the selected rows both in \"Selected (Filtered)\" and in \"Options (Filtered)\": https://screenshot.googleplex.com/4LMH4wHEGDSG65R",
+      "revId": "156d5194f4954bc15933a05d85d4f2e9d88ec1d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
