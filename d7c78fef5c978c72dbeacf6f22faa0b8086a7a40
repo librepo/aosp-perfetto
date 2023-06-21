@@ -223,6 +223,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "060aa3b7_95323e05",
+        "filename": "examples/shared_lib/example_shlib_track_event.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T17:42:17Z",
+      "side": 1,
+      "message": "ah okay maybe jsut add a comment that says so",
+      "parentUuid": "c7521e46_d2b21dc1",
+      "range": {
+        "startLine": 112,
+        "startChar": 68,
+        "endLine": 112,
+        "endChar": 76
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1e17a25_1e768769",
@@ -260,6 +284,30 @@
       "side": 1,
       "message": "The reason I want this is that in general this might not be a simple system (or library) call. In fuchsia this uses TLS and needs a call into the perfetto ABI. If I need to have an ABI call I\u0027d rather do it on all platforms, for consistency.",
       "parentUuid": "c1e17a25_1e768769",
+      "range": {
+        "startLine": 48,
+        "startChar": 37,
+        "endLine": 48,
+        "endChar": 56
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b090c47a_268dd828",
+        "filename": "include/perfetto/public/abi/thread_utils_abi.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T17:42:17Z",
+      "side": 1,
+      "message": "Well but on most systems that we support now (and the biggest we care about) we knwo already it\u0027s just a syscall.\nIf one day we have to support fuchsia we can make it an ABI call (only for fuchsia, behind a ifdef) without breaking the ABI (because no fuchsia code could have possibly have used an older version of the SDK because it wasn\u0027t just working)",
+      "parentUuid": "1f723ab2_d84bc1fc",
       "range": {
         "startLine": 48,
         "startChar": 37,
@@ -777,6 +825,30 @@
       "side": 1,
       "message": "Yes we could use it for anything. I\u0027m using it for category iids for example (64-bit integers).",
       "parentUuid": "3a9ae1c3_b3d98ec9",
+      "range": {
+        "startLine": 101,
+        "startChar": 23,
+        "endLine": 101,
+        "endChar": 34
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8104101d_ece92db3",
+        "filename": "include/perfetto/public/abi/track_event_ll_abi.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T17:42:17Z",
+      "side": 1,
+      "message": "okay just mention if the payload (data + size) is expected to be a full proto submessage, or a field (maybe give one example)",
+      "parentUuid": "029132f1_4abff5a3",
       "range": {
         "startLine": 101,
         "startChar": 23,

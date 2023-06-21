@@ -1,0 +1,366 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a839451b_af433014",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T17:42:17Z",
+      "side": 1,
+      "message": "Thanks a lot managed to review this as well.\n\nSome high level comments here, but they should not block this CL. I just want to drop them and discus soffline (And iterate in following patcheS)\n\n1) do we need macros at all? Why they are not C functions?\n\nRemind me, given that we don\u0027t do any RAII-style scoping in C, why do have macros in the first place (I\u0027m pretty sure there\u0027s a reason but I can\u0027t recall right now)\n\n2) whether to do interning and incremental time by default or not vs surprise factors\n\n\n3) The more I look at all this, the more I think that, at a conceptual level, the Track system is a bit overcomplicatred (I keep getting lost). maybe we need to think of a simpler alternative, but this requires some brainstorming",
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b64cadb6_adce9269",
+        "filename": "examples/shared_lib/example_shlib_track_event.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T17:42:17Z",
+      "side": 1,
+      "message": "Why not just PerfettoTeTrack? Or is that name taken (For what?)",
+      "range": {
+        "startLine": 35,
+        "startChar": 14,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eb87076_a4dacbb1",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T17:42:17Z",
+      "side": 1,
+      "message": "should we ifdef this out on non Linux/Android?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 38
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee4ba11e_a6328838",
+        "filename": "include/perfetto/public/abi/track_event_hl_abi.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T17:42:17Z",
+      "side": 1,
+      "message": "nit: missing space",
+      "range": {
+        "startLine": 142,
+        "startChar": 21,
+        "endLine": 142,
+        "endChar": 22
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f1d4189_2dc416be",
+        "filename": "include/perfetto/public/abi/track_event_ll_abi.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T17:42:17Z",
+      "side": 1,
+      "message": "I\u0027d add here something like:\n\n```\nIn contrast to the high-level ABI (see xxx_hl_abi) this gives\nthe developer more flexibility and exposes more tracing features,\nat the cost of more machine-code per event.\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 67,
+        "endLine": 30,
+        "endChar": 68
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d13d3846_c05b263a",
+        "filename": "include/perfetto/public/abi/track_event_ll_abi.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T17:42:17Z",
+      "side": 1,
+      "message": "for \"the given track UUID\" (it sounds a bit repetitive imho)",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 36
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9d63f51_0d50f250",
+        "filename": "include/perfetto/public/track_event.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T17:42:17Z",
+      "side": 1,
+      "message": "isn\u0027t this generating just an empty submessage? If so is this intended? (just chcecking)",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 64
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3f98d6_c87acd3c",
+        "filename": "src/shared_lib/intern_map.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T17:42:17Z",
+      "side": 1,
+      "message": "why this is done here and not in the Key dtor? Looks like Key can leak if used by its own?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 3
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "494685b4_e6ff2c92",
+        "filename": "src/shared_lib/intern_map.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T17:42:17Z",
+      "side": 1,
+      "message": "map.emplace will return a pair that tells you if the insertion succeeded or not.\nCan you use that to avoid the double lookup?\nYou\u0027ll need to change the Owning logic, and allow to own things post-facto rather than at construction-time (otherwise the downside is that you\u0027ll have to allocate and then free immediately in the already-present case)",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 18
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09f44168_450c0579",
+        "filename": "src/shared_lib/intern_map.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T17:42:17Z",
+      "side": 1,
+      "message": "zero-initialize all these? If you use the default ctor above they will be left uninitialized",
+      "range": {
+        "startLine": 118,
+        "startChar": 11,
+        "endLine": 118,
+        "endChar": 12
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53476be7_2180a291",
+        "filename": "src/shared_lib/intern_map.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T17:42:17Z",
+      "side": 1,
+      "message": "(note for the future: either make this alignas(uint64_t) or just use a uint64_t and reintepret_cast above. It should make the memcpy a bit faster as it can degenerate in a mov.)\n\nIn this particular case I think it will happen anyways because the union with a pointer that has the same size. No change needed here",
+      "range": {
+        "startLine": 123,
+        "startChar": 6,
+        "endLine": 123,
+        "endChar": 40
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8d98707_389a88e6",
+        "filename": "src/shared_lib/intern_map.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T17:42:17Z",
+      "side": 1,
+      "message": "should we use FlatHashMap here as well which hit malloc way less (realistically only once)?",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 20
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad1a8bf9_e5ae9f01",
+        "filename": "src/shared_lib/track_event.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T17:42:17Z",
+      "side": 1,
+      "message": "should we have a TE_TYPE_MAX with a static_assert(MAX\u003d\u003dTYPE_MAX) here so we don\u0027t forget to update this later on?",
+      "range": {
+        "startLine": 458,
+        "startChar": 6,
+        "endLine": 458,
+        "endChar": 30
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b1cf3cb_8f08786f",
+        "filename": "src/shared_lib/track_event.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T17:42:17Z",
+      "side": 1,
+      "message": "can you add a comment here? Can\u0027t fully follow the rationale of the logic",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 3
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89029b73_562b97fb",
+        "filename": "src/shared_lib/track_event.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T17:42:17Z",
+      "side": 1,
+      "message": "open q: shuould we make timestamps incremental by default?\nIMHO it breaks more easily and creates more surprise factors",
+      "range": {
+        "startLine": 478,
+        "startChar": 22,
+        "endLine": 478,
+        "endChar": 60
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20be1a04_0e368576",
+        "filename": "src/shared_lib/track_event.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T17:42:17Z",
+      "side": 1,
+      "message": "can we read this only one-off in a static local variable, rather than on every reset?",
+      "range": {
+        "startLine": 603,
+        "startChar": 24,
+        "endLine": 603,
+        "endChar": 32
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
