@@ -50,7 +50,7 @@ export function runQueryInNewTab(query: string, title: string, tag?: string) {
 interface QueryResultTabConfig {
   readonly query: string;
   readonly title: string;
-  // Optional data to display in this tab instead of fetching it again
+  // Optional data to display in this tab finstead of fetching it again
   // (e.g. when duplicating an existing tab which already has the data).
   readonly prefetchedResponse?: QueryResponse;
 }
@@ -134,11 +134,12 @@ export class QueryResultTab extends BottomTab<QueryResultTabConfig> {
     const viewId = uuidToViewName(uuid);
     // Assuming that the query results come from a SELECT query, try creating a
     // view to allow us to reuse it for further queries.
-    // TODO(altimin): This should get the actual query that was used to
-    // generate the results from the SQL query iterator.
+    // TODO(kraskevich): Do we ever need the latter?
+    const sqlQuery = this.queryResponse ? this.queryResponse.lastStatement :
+                                          this.config.query;
     try {
-      const createViewResult = await this.engine.query(
-          `create view ${viewId} as ${this.config.query}`);
+      const createViewResult =
+          await this.engine.query(`create view ${viewId} as ${sqlQuery}`);
       if (createViewResult.error()) {
         // If it failed, do nothing.
         return '';
