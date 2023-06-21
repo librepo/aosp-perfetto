@@ -90,7 +90,7 @@ export class MultiSelect implements m.ClassComponent<MultiSelectAttrs> {
     }
   }
 
-  private renderPopup(attrs: MultiSelectAttrs) {
+  protected renderPopup(attrs: MultiSelectAttrs) {
     const {
       options,
     } = attrs;
@@ -239,5 +239,11 @@ export class MultiSelect implements m.ClassComponent<MultiSelectAttrs> {
         },
       });
     });
+  }
+}
+
+export class MultiSelectWithoutPopup extends MultiSelect {
+  view({attrs}: m.CVnode<MultiSelectAttrs>) {
+    return this.renderPopup(attrs);
   }
 }

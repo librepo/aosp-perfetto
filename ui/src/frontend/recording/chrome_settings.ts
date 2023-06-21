@@ -27,11 +27,13 @@ import {
 } from '../record_widgets';
 import {GridLayout} from '../widgets/grid_layout';
 import {
-  MultiSelect,
   MultiSelectDiff,
+  MultiSelectWithoutPopup,
   Option as MultiSelectOption,
 } from '../widgets/multiselect';
 import {PopupPosition} from '../widgets/popup';
+import {Section} from '../widgets/section';
+import {Tree, TreeNode} from '../widgets/tree';
 
 import {RecordingSectionAttrs} from './recording_sections';
 
@@ -117,63 +119,68 @@ class ChromeCategoriesSelection implements
     return m(
         GridLayout,
         m('h2', 'Chrome Tracing Categories'),
-        m('section.pf-section',
-          m('article',
-            m(
-                MultiSelect,
-                {
-                  label: 'Additional Categories',
-                  minimal: true,
-                  compact: true,
-                  icon: 'filter_list_alt',
-                  popupPosition: PopupPosition.Top,
-                  options: this.defaultCategoryOptions,
-                  repeatCheckedItemsAtTop: true,
-                  onChange: (diffs: MultiSelectDiff[]) => {
-                    diffs.forEach(({id, checked}) => {
-                      if (this.defaultCategoryOptions === undefined) {
-                        return;
-                      }
-                      for (const option of this.defaultCategoryOptions) {
-                        if (option.id == id) {
-                          option.checked = checked;
-                        }
-                      }
-                    });
-                    ChromeCategoriesSelection.updateValue(
-                        defaultConfigGetter, diffs);
-                  },
-                },
-                ))),
-        m('section.pf-section',
-          m('article',
-            m(
-                MultiSelect,
-                {
-                  label: 'High Overhead Categories',
-                  minimal: true,
-                  compact: true,
-                  icon: 'filter_list_alt',
-                  popupPosition: PopupPosition.Top,
-                  options: this.disabledByDefaultCategoryOptions,
-                  repeatCheckedItemsAtTop: true,
-                  onChange: (diffs: MultiSelectDiff[]) => {
-                    diffs.forEach(({id, checked}) => {
-                      if (this.disabledByDefaultCategoryOptions === undefined) {
-                        return;
-                      }
-                      for (const option of this
-                               .disabledByDefaultCategoryOptions) {
-                        if (option.id == id) {
-                          option.checked = checked;
-                        }
-                      }
-                    });
-                    ChromeCategoriesSelection.updateValue(
-                        disabledByDefaultConfigGetter, diffs);
-                  },
-                },
-                ))));
+        m(Tree, m(TreeNode, {
+            left:
+                m(Section,
+                  {title: 'Additional Categories'},
+                  m(
+                      MultiSelectWithoutPopup,
+                      {
+                        label: '',
+                        minimal: true,
+                        compact: true,
+                        icon: 'filter_list_alt',
+                        popupPosition: PopupPosition.Top,
+                        options: this.defaultCategoryOptions,
+                        repeatCheckedItemsAtTop: true,
+                        onChange: (diffs: MultiSelectDiff[]) => {
+                          diffs.forEach(({id, checked}) => {
+                            if (this.defaultCategoryOptions === undefined) {
+                              return;
+                            }
+                            for (const option of this.defaultCategoryOptions) {
+                              if (option.id == id) {
+                                option.checked = checked;
+                              }
+                            }
+                          });
+                          ChromeCategoriesSelection.updateValue(
+                              defaultConfigGetter, diffs);
+                        },
+                      },
+                      )),
+            right:
+                m(Section,
+                  {title: 'High Overhead Categories'},
+                  m(
+                      MultiSelectWithoutPopup,
+                      {
+                        label: '',
+                        minimal: true,
+                        compact: true,
+                        icon: 'filter_list_alt',
+                        popupPosition: PopupPosition.Top,
+                        options: this.disabledByDefaultCategoryOptions,
+                        repeatCheckedItemsAtTop: false,
+                        onChange: (diffs: MultiSelectDiff[]) => {
+                          diffs.forEach(({id, checked}) => {
+                            if (this.disabledByDefaultCategoryOptions ===
+                                undefined) {
+                              return;
+                            }
+                            for (const option of this
+                                     .disabledByDefaultCategoryOptions) {
+                              if (option.id == id) {
+                                option.checked = checked;
+                              }
+                            }
+                          });
+                          ChromeCategoriesSelection.updateValue(
+                              disabledByDefaultConfigGetter, diffs);
+                        },
+                      },
+                      )),
+          })));
   }
 }
 
