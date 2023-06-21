@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20a4e75_41ad572a",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-21T13:40:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be3719e9_c202d8bc",
+      "revId": "83eb0a582bbb40f3e24e92f5a3ae3ff39d8d03c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b37caef9_730de899",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8152291e_b589399b",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-21T13:40:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b37caef9_730de899",
+      "range": {
+        "startLine": 134,
+        "startChar": 33,
+        "endLine": 134,
+        "endChar": 69
+      },
+      "revId": "83eb0a582bbb40f3e24e92f5a3ae3ff39d8d03c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0452541a_290e5b34",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-06-21T12:33:14Z",
       "side": 1,
       "message": "Nit: Could this check go outside of the loop?",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 21
+      },
+      "revId": "83eb0a582bbb40f3e24e92f5a3ae3ff39d8d03c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f995d41_546a3412",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-21T13:40:37Z",
+      "side": 1,
+      "message": "Because of the scope, the build fails if it is outside of the forEach so I\u0027ve opted to keep it in place; technically it would never be null.",
+      "parentUuid": "0452541a_290e5b34",
       "range": {
         "startLine": 135,
         "startChar": 0,
