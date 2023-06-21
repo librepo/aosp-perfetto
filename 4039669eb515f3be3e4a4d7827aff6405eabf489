@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa64f15c_e1c279ab",
+        "filename": "ui/src/tracks/debug/add_debug_track_menu.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-21T22:06:09Z",
+      "side": 1,
+      "message": "We shouldn\u0027t be showing an empty string here as it\u0027s really confusing for the users.\n\n`m(\u0027i\u0027, \u00270\u0027)` or `m(\u0027i\u0027, \u0027instant\u0027)` would be a simpler options here.\n\nA slightly more involved option would be to have an additional select for the type here (e.g. \"slice\" or \"instant\") with different set of columns being available (e.g. if the user selects \"instant\") then they just won\u0027t be offered for selection.\n\n(Probably the best place for this would be between \"Track name\" and \"ts\", so we would have \"Track name\", \"Track type\", \"ts\", \"dur\" and \"name\" selects).  \n\nI like the latter as there might scale better for additional track types we would eventually want to support (\"counter\" or \"density\").\n\nWDYT?",
+      "range": {
+        "startLine": 85,
+        "startChar": 51,
+        "endLine": 85,
+        "endChar": 53
+      },
+      "revId": "4039669eb515f3be3e4a4d7827aff6405eabf489",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
