@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "365df26e_a6f89586",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-21T16:19:42Z",
+      "side": 1,
+      "message": "This is awesome! Works just fine for me on MacOS.",
+      "revId": "48d34080b27bd7b0c36f7dd6dd11be5d1792d5cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
