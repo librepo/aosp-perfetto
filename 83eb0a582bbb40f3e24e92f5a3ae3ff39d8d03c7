@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be3719e9_c202d8bc",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-21T12:33:14Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure `Section`s fit here, especially without a title.",
+      "revId": "83eb0a582bbb40f3e24e92f5a3ae3ff39d8d03c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b37caef9_730de899",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-21T12:33:14Z",
+      "side": 1,
+      "message": "Nit: Not sure you need to specify the type here - also it might make sense to unpack the diff in the lambda directly like this, but that\u0027s up to you\n\n```suggestion\n                  diffs.forEach(({id, checked}) \u003d\u003e {\n```",
+      "range": {
+        "startLine": 134,
+        "startChar": 33,
+        "endLine": 134,
+        "endChar": 69
+      },
+      "revId": "83eb0a582bbb40f3e24e92f5a3ae3ff39d8d03c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0452541a_290e5b34",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-21T12:33:14Z",
+      "side": 1,
+      "message": "Nit: Could this check go outside of the loop?",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 21
+      },
+      "revId": "83eb0a582bbb40f3e24e92f5a3ae3ff39d8d03c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
