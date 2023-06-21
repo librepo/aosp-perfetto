@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ca24fcf_0780048f",
+        "filename": "src/protozero/filtering/string_filter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-21T09:16:01Z",
+      "side": 1,
+      "message": "Can we make it something a bit more unique to grep for, like P6OREDACTED,\nso one day we can distinguish client-side redaction vs server-side if needed.\n (if you wonder how I came up with this, it\u0027s P60 as in Perfetto as in a11y)",
+      "range": {
+        "startLine": 33,
+        "startChar": 47,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "b3c0730a287525fdd8392d45d80620f195fefa1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
