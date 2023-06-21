@@ -40,6 +40,7 @@ def main():
   parser.add_argument('--trace-descriptor', type=str)
   parser.add_argument('--metrics-descriptor', type=str)
   parser.add_argument('--perf-file', type=str)
+  parser.add_argument('--override-sql-module', type=str)
   parser.add_argument(
       '--name-filter',
       default='.*',
@@ -60,7 +61,8 @@ def main():
   args = parser.parse_args()
 
   test_runner = DiffTestsRunner(args.name_filter, args.trace_processor,
-                                args.trace_descriptor, args.no_colors)
+                                args.trace_descriptor, args.no_colors,
+                                args.override_sql_module)
   sys.stderr.write(f"[==========] Running {len(test_runner.tests)} tests.\n")
 
   results = test_runner.run_all_tests(args.metrics_descriptor, args.keep_input,

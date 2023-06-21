@@ -149,6 +149,7 @@ class TestCaseRunner:
   trace_processor_path: str
   trace_descriptor_path: str
   colors: ColorFormatter
+  override_sql_module_path: str
 
   def __output_to_text_proto(self, actual: str, out: BinaryProto) -> str:
     """Deserializes a binary proto and returns its text representation.
@@ -207,6 +208,8 @@ class TestCaseRunner:
         tmp_perf_file.name,
         trace_path,
     ]
+    if self.override_sql_module_path:
+      cmd += ['--override-sql-module', self.override_sql_module_path]
     tp = subprocess.Popen(
         cmd,
         stdout=subprocess.PIPE,
@@ -267,6 +270,8 @@ class TestCaseRunner:
         tmp_perf_file.name,
         trace_path,
     ]
+    if self.override_sql_module_path:
+      cmd += ['--override-sql-module', self.override_sql_module_path]
     tp = subprocess.Popen(
         cmd,
         stdout=subprocess.PIPE,
@@ -416,7 +421,8 @@ class DiffTestsRunner:
   test_runners: List[TestCaseRunner]
 
   def __init__(self, name_filter: str, trace_processor_path: str,
-               trace_descriptor: str, no_colors: bool):
+               trace_descriptor: str, no_colors: bool,
+               override_sql_module_path: str):
     self.tests = read_all_tests(name_filter, ROOT_DIR)
     self.trace_processor_path = trace_processor_path
 
@@ -428,7 +434,8 @@ class DiffTestsRunner:
     for test in self.tests:
       self.test_runners.append(
           TestCaseRunner(test, self.trace_processor_path,
-                         self.trace_descriptor_path, color_formatter))
+                         self.trace_descriptor_path, color_formatter,
+                         override_sql_module_path))
 
   def run_all_tests(self, metrics_descriptor: str, keep_input: bool,
                     rebase: bool) -> TestResults:
