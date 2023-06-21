@@ -425,6 +425,21 @@ class Exec {
     return subprocess_.returncode();
   }
 
+  void RunBackground() {
+    // We can't be the child process.
+    PERFETTO_CHECK(getpid() != subprocess_.pid());
+    // Will cause the entrypoint to continue.
+    PERFETTO_CHECK(write(*sync_pipe_.wr, "1", 1) == 1);
+    sync_pipe_.wr.reset();
+  }
+
+  int Wait() {
+    subprocess_.Wait();
+    PERFETTO_LOG("Child proc %d exited with stderr: \"%s\"", subprocess_.pid(),
+                 subprocess_.output().c_str());
+    return subprocess_.returncode();
+  }
+
   Exec(const std::string& argv0,
        std::initializer_list<std::string> args,
        std::string input = "") {
