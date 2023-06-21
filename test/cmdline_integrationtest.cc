@@ -142,6 +142,25 @@ class PerfettoCmdlineTest : public ::testing::Test {
     return Exec("trigger_perfetto", std::move(args), std::move(std_in));
   }
 
+  // Creates a process that represents the traced_probes binary that will
+  // start when Run() is called. |args| will be passed as part of
+  // the command line and |std_in| will be piped into std::cin.
+  Exec ExecTracedProbes(std::initializer_list<std::string> args,
+                        std::string std_in = "") {
+    // You can not fork after you've started the service due to risk of
+    // deadlocks.
+    PERFETTO_CHECK(exec_allowed_);
+    return Exec("traced_probes", std::move(args), std::move(std_in));
+  }
+
+  Exec ExecTraced(std::initializer_list<std::string> args,
+                  std::string std_in = "") {
+    // You can not fork after you've started the service due to risk of
+    // deadlocks.
+    PERFETTO_CHECK(exec_allowed_);
+    return Exec("traced", std::move(args), std::move(std_in));
+  }
+
   // This is in common to the 3 TEST_F SaveForBugreport* fixtures, which differ
   // only in the config, passed here as input.
   void RunBugreportTest(protos::gen::TraceConfig trace_config,
@@ -988,6 +1007,67 @@ TEST_F(PerfettoCmdlineTest, MAYBE_SaveForBugreport_Triggers) {
   trigger->set_name("trigger_name");
   trigger->set_stop_delay_ms(1);
   RunBugreportTest(std::move(trace_config), /*check_original_trace=*/false);
+}
+
+TEST_F(PerfettoCmdlineTest, TcpProducerPort) {
+  std::string cfg(R"RAW(
+buffers {
+  size_kb: 1024
+  fill_policy: DISCARD
+}
+data_sources {
+  config {
+    name: "perfetto.metatrace"
+  }
+}
+data_sources {
+  config {
+    name: "linux.sys_stats"
+    sys_stats_config {
+      stat_period_ms: 100
+      stat_counters: STAT_CPU_TIMES
+      stat_counters: STAT_FORK_COUNT
+    }
+    target_buffer: 0
+  }
+}
+data_sources: {
+    config {
+        name: "linux.process_stats"
+        process_stats_config {
+          scan_all_processes_on_start: true
+          proc_stats_poll_ms: 100
+        }
+    target_buffer: 0
+    }
+}
+
+data_sources {
+  config {
+    name: "linux.system_info"
+    target_buffer: 0
+  }
+}
+duration_ms: 10000
+)RAW");
+
+  TestEnvCleaner env_cleaner{"PERFETTO_PRODUCER_SOCK_NAME"};
+  base::SetEnv("PERFETTO_PRODUCER_SOCK_NAME", "127.0.0.1:15615");
+  auto perfetto = ExecPerfetto({"-c", "-", "--txt", "-o", "/tmp/trace"}, cfg);
+
+  // auto traced = ExecTraced({});
+  // traced.RunBackground();
+  auto traced_probes = ExecTracedProbes({});
+  traced_probes.RunBackground();
+
+  StartServiceIfRequiredNoNewExecsAfterThis();
+  EXPECT_EQ(0, perfetto.Run(&stderr_)) << stderr_;
+  traced_probes.SendSigterm();
+  PERFETTO_LOG("Trace data size: %lu", stderr_.length());
+  // EXPECT_EQ(0, traced_probes.Wait());
+
+  // traced.SendSigterm();
+  // EXPECT_EQ(0, traced.Wait());
 }
 
 }  // namespace perfetto
