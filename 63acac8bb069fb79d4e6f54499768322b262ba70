@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "530aa870_e3a2cf9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-21T15:21:05Z",
+      "side": 1,
+      "message": "\\o/",
+      "revId": "63acac8bb069fb79d4e6f54499768322b262ba70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e17f1974_232fdc5b",
+        "filename": "ui/src/frontend/query_result_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-21T15:21:05Z",
+      "side": 1,
+      "message": "We would probably want to check that queryResponse.error() is undefined here as well.",
+      "range": {
+        "startLine": 138,
+        "startChar": 21,
+        "endLine": 138,
+        "endChar": 39
+      },
+      "revId": "63acac8bb069fb79d4e6f54499768322b262ba70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
