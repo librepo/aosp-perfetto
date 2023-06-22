@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ee5a93_7151fc06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T11:03:55Z",
+      "side": 1,
+      "message": "TBH I\u0027m not an expert on the pivot table so I can\u0027t comment too much on that.",
+      "revId": "b231dce51f0e903b5467745a8851f1ee6ff755ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d7f2ef6_1b0ffded",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T11:03:55Z",
+      "side": 1,
+      "message": "I\u0027m not too familiar with pivot tables. Would prefer someone else to take a look.",
+      "revId": "b231dce51f0e903b5467745a8851f1ee6ff755ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2d79627_230f39cc",
+        "filename": "ui/src/frontend/sql_table/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T11:03:55Z",
+      "side": 1,
+      "message": "Will the inequality always work? I.e. if filter is an object not a string?",
+      "revId": "b231dce51f0e903b5467745a8851f1ee6ff755ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047aa5ea_6da757ba",
+        "filename": "ui/src/frontend/sql_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T11:03:55Z",
+      "side": 1,
+      "message": "Nit: I think we should move this generic function into a central place along with `exists()` from `widgets/utils.ts`.",
+      "revId": "b231dce51f0e903b5467745a8851f1ee6ff755ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9dce3ce_1c2b0bf8",
+        "filename": "ui/src/frontend/widgets/select.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T11:03:55Z",
+      "side": 1,
+      "message": "Please can we have a widgets table entry for this",
+      "revId": "b231dce51f0e903b5467745a8851f1ee6ff755ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
