@@ -159,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e43895f2_27267ce1",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-22T08:30:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "91201594_dabb4e17",
+      "range": {
+        "startLine": 64,
+        "startChar": 69,
+        "endLine": 64,
+        "endChar": 73
+      },
+      "revId": "62b759e4db91db22906b6950b22edb01f6268127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30e70fb8_7e0b7a34",
@@ -253,6 +277,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95b9bc8a_8f17fb7a",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-22T08:30:10Z",
+      "side": 1,
+      "message": "Yeah I can see both cases independently. ANyhow for sake of pragmatism let\u0027s start with one callback and we can always add the global callback later if needed.",
+      "parentUuid": "717186c3_bed42ab6",
+      "range": {
+        "startLine": 105,
+        "startChar": 10,
+        "endLine": 105,
+        "endChar": 18
+      },
+      "revId": "62b759e4db91db22906b6950b22edb01f6268127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41c74c96_1f6795ef",
@@ -290,6 +338,30 @@
       "side": 1,
       "message": "\u003e do we really want to support this?\n\nI think so. It\u0027s not just for testing: we can imagine users loading and unloading .so (a use case we kind of support, for example, for mesa): in that case it makes sense to register/unregister categories.\n\n\u003e Supporting this in a threaded environment is an utter pain.\n\u003e If people try to use this they will hit random races, which is unexpected.\n\u003e If you offer me the ability to unregister categories, then I expect it to work properly.\n\u003e\n\u003e The only way to safely use it is to somehow guarantee tracing is not enabled by the time of the call, but that\u0027s impossible for a user to know.\n\u003e\n\u003e The only way of properly supporting this is, without introducing locks, is to do RCU-style cleanups. But then I wouldn\u0027t go there right now.\n\nI think this is different than the synchronization we have to do for tracing and that can work properly.\n\nThe problem with tracing is that from the library side, without strong synchronization, we can\u0027t know if a thread that uses tracing is executing or not.\n\nIn this case we\u0027re offering an API for the user to tell us exactly that: \"I\u0027m not going to use that category\".\n\nI don\u0027t think this is surprising at all: the API allows you to create, destroy and use objects (unlike the C++ API, categories are real objects here). It is the users\u0027 responsibility to make sure that creation and destruction doesn\u0027t happen concurrently with usage. This is not at all surprising and it is a common requirement of any object in a multi-threaded environment.",
       "parentUuid": "41c74c96_1f6795ef",
+      "range": {
+        "startLine": 79,
+        "startChar": 19,
+        "endLine": 79,
+        "endChar": 47
+      },
+      "revId": "62b759e4db91db22906b6950b22edb01f6268127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf7672f_5d4781e2",
+        "filename": "include/perfetto/public/track_event.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-22T08:30:10Z",
+      "side": 1,
+      "message": "\u003e it is the users\u0027 responsibility to make sure that creation and destruction doesn\u0027t happen concurrently with usage\n\nYeah but how do you expect them to do so?\n\nThe problem is this:\nonce you have some code that does\n\n`TRACE_EVENT(cat, ...)`\n\nyou cannot \"responsibly\" take it back, as its part of your instruction stream.\nWhat do you expect users to do, to wrap each trace event behind a `if (!i_unregistered_categories) { TRACE_EVENT...` ?\n\nThe issue I see is that if you unregister a category and hit a TRACE_EVENT on another thread, you might observe the impl \u003d\u003d null while enabled is still true. Or you can observe the impl being not null but half destroyed.\n\nI think this can only safely work if the user promises that all threads are gone by that point, but, at very least, there should be some big big warning about that",
+      "parentUuid": "3d546735_3801c6e5",
       "range": {
         "startLine": 79,
         "startChar": 19,
