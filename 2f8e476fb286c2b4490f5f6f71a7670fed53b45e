@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e4afc1_baa0a511",
+        "filename": "ui/src/base/object_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T19:50:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29d53d84_a24efd97",
+      "range": {
+        "startLine": 20,
+        "startChar": 36,
+        "endLine": 20,
+        "endChar": 42
+      },
+      "revId": "2f8e476fb286c2b4490f5f6f71a7670fed53b45e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b855c7b9_b0b91b8f",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-22T10:19:56Z",
       "side": 1,
       "message": "nit: not needed",
+      "range": {
+        "startLine": 26,
+        "startChar": 35,
+        "endLine": 26,
+        "endChar": 36
+      },
+      "revId": "2f8e476fb286c2b4490f5f6f71a7670fed53b45e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "221f881c_bc257d00",
+        "filename": "ui/src/base/object_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T19:50:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b855c7b9_b0b91b8f",
       "range": {
         "startLine": 26,
         "startChar": 35,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d146f3a_0ee6c51d",
+        "filename": "ui/src/base/object_utils_unittest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T19:50:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbfc54f6_0cfb8f22",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "2f8e476fb286c2b4490f5f6f71a7670fed53b45e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9b099f0_6167baa0",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-06-22T10:19:56Z",
       "side": 1,
       "message": "This I would like to avoid in situations like this where folks might call with an an unboundedly large array. A very similar thing with actions caused an issue in the past: see https://android-review.git.corp.google.com/c/platform/external/perfetto/+/1168705 and b/144595839\n\nThis is more egonomic but the code:\n```\n(function (args) {})(new Array(1000000));\n```\nruns fine, where as\n```\n(function (...args) {})(...(new Array(1000000)));\n```\nthrows:\n\n```\nVM459:1 Uncaught RangeError: Maximum call stack size exceeded\n    at \u003canonymous\u003e:1:24\n```\n\n...and we really do end up with that many tracks (and hence actions) in the trace sometimes.",
+      "range": {
+        "startLine": 97,
+        "startChar": 23,
+        "endLine": 97,
+        "endChar": 51
+      },
+      "revId": "2f8e476fb286c2b4490f5f6f71a7670fed53b45e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49826898_ff303485",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T19:50:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9b099f0_6167baa0",
       "range": {
         "startLine": 97,
         "startChar": 23,
@@ -127,6 +223,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ca0d5d_2cb5df48",
+        "filename": "ui/src/frontend/store.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T19:50:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9792ec0_e5ffa859",
+      "revId": "2f8e476fb286c2b4490f5f6f71a7670fed53b45e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9357732_55aacbb4",
@@ -150,6 +264,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83fabc54_0ae1cfd9",
+        "filename": "ui/src/frontend/store.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T19:50:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9357732_55aacbb4",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 10
+      },
+      "revId": "2f8e476fb286c2b4490f5f6f71a7670fed53b45e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ca64ccb_eee2f03f",
@@ -163,6 +301,30 @@
       "writtenOn": "2023-06-22T10:19:56Z",
       "side": 1,
       "message": "I saw `using` is coming soon https://www.totaltypescript.com/typescript-5-2-new-keyword-using and I keen to use that since I think it could be useful in a bunch of places.\n\nSo things you might do in a destructor if js had destructors you do in a method called `dispose()`. Vscode has done this manually for a while https://microsoft.github.io/monaco-editor/typedoc/interfaces/IDisposable.html\n\nIt might be useful here, we could start trying to standardise that everything is disposable.",
+      "range": {
+        "startLine": 41,
+        "startChar": 53,
+        "endLine": 41,
+        "endChar": 64
+      },
+      "revId": "2f8e476fb286c2b4490f5f6f71a7670fed53b45e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346182ba_5e8cb876",
+        "filename": "ui/src/frontend/store.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T19:50:43Z",
+      "side": 1,
+      "message": "Ah awesome!\n\nLMK what you thing about my approach - might be over the top using the Symbol for the function name.",
+      "parentUuid": "6ca64ccb_eee2f03f",
       "range": {
         "startLine": 41,
         "startChar": 53,
