@@ -333,6 +333,30 @@
       },
       "revId": "2f8e476fb286c2b4490f5f6f71a7670fed53b45e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36df28eb_33093ad4",
+        "filename": "ui/src/frontend/store.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-22T20:25:34Z",
+      "side": 1,
+      "message": "no this is great! Thanks 😊",
+      "parentUuid": "346182ba_5e8cb876",
+      "range": {
+        "startLine": 41,
+        "startChar": 53,
+        "endLine": 41,
+        "endChar": 64
+      },
+      "revId": "2f8e476fb286c2b4490f5f6f71a7670fed53b45e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

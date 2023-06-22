@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d5e9dcf_12504504",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-22T20:25:34Z",
+      "side": 1,
+      "message": "Awesome thanks! I\u0027m keen to use this so thinking about this maybe lets plan to land it with the types mostly as is then we can improve them if needed.",
+      "revId": "37140e00fa1856090ec28bfa2bd49b5d4b6243a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e2ba29_37e0a2aa",
+        "filename": "ui/src/frontend/store.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-22T20:25:34Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "revId": "37140e00fa1856090ec28bfa2bd49b5d4b6243a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f0db426_58e2671e",
+        "filename": "ui/src/frontend/store.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-22T20:25:34Z",
+      "side": 1,
+      "message": "We have some other similar cases to this. Maybe we should try to put them all into a `static_initialisers.ts` file somewhere which we ensure is imported first.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "37140e00fa1856090ec28bfa2bd49b5d4b6243a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6f9dff_872c3ddd",
+        "filename": "ui/src/frontend/store.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-22T20:25:34Z",
+      "side": 1,
+      "message": "I think the way this works this is always the root right? It might be good to call it `rootStore` or something, that way people won\u0027t assume that you end up with kind of a tree of proxies which is another way this could work.",
+      "range": {
+        "startLine": 130,
+        "startChar": 14,
+        "endLine": 130,
+        "endChar": 25
+      },
+      "revId": "37140e00fa1856090ec28bfa2bd49b5d4b6243a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "074c14a8_15f7bbda",
+        "filename": "ui/src/frontend/store.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-22T20:25:34Z",
+      "side": 1,
+      "message": "So one thing here is I think it is possible to subscribe to a subtree via a proxy then edit the state of that subtree from the root and not get a notification from the subscription which might be unexpected.\n\nA similar problem occurs if you have two proxies for the same subtree.\n\nThe test case would be something like:\n\n```\nconst store \u003d createStore(initialState);\nconst fooState \u003d store.createProxy\u003cFoo\u003e([\u0027foo\u0027]);\n\nfooState.subscribe(callback);\nstore.edit((draft) \u003d\u003e {\n  draft.foo.bar \u003d 42;\n});\n\nexpect(callback).toHaveBeenCalled();\n```\n\nI\u0027m wondering if it might be better to have all the actual editing and subscriptions live in the root impl then have the proxys just forward stuff e.g. something approximately like:\n\n```\napplyEdits(edits) {\n  this.root.edit((draft) \u003d\u003e {\n    const subDraft \u003d lookupPath(draft, this.rootPath);\n    for (edit of edits) {\n      edit(subDraft);\n    }\n  });\n}\n```\n\nas the impl of applyEdits in the proxy.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 7
+      },
+      "revId": "37140e00fa1856090ec28bfa2bd49b5d4b6243a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aa3c14f_3d024c88",
+        "filename": "ui/src/frontend/store_unittest.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-22T20:25:34Z",
+      "side": 1,
+      "message": "I don\u0027t think we need it here in the test but I think we need it somewhere",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "37140e00fa1856090ec28bfa2bd49b5d4b6243a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
