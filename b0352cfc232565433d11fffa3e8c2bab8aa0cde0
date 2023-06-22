@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f0d4c37_fe0d6b4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-22T13:13:06Z",
+      "side": 1,
+      "message": "Subsequent upload to address the bug in chrome category pre-selection.",
+      "parentUuid": "e74d5e44_632ceffd",
+      "revId": "b0352cfc232565433d11fffa3e8c2bab8aa0cde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61858a37_7b1679cf",
