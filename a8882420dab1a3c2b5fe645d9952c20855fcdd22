@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68306d3b_f7a04466",
+        "filename": "ui/src/tracks/debug/add_debug_track_menu.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-22T13:37:46Z",
+      "side": 1,
+      "message": "Could we always show this option for the dur? (there are cases when the \u0027dur\u0027 column exists, but the user wouldn\u0027t want to see it)",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 44
+      },
+      "revId": "a8882420dab1a3c2b5fe645d9952c20855fcdd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

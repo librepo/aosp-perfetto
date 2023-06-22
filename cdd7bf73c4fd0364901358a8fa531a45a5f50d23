@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c059add9_c95348b2",
+        "filename": "ui/src/tracks/debug/slice_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-22T13:37:46Z",
+      "side": 1,
+      "message": "Let\u0027s move this check out of the query for better readability?\n\n```\nconst dur \u003d sliceColumns.dur \u003d\u003d\u003d \u00270\u0027 ? 0 : sliceColumns.dur;\n\nquery(... ${dur}\n```",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 53
+      },
+      "revId": "cdd7bf73c4fd0364901358a8fa531a45a5f50d23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
