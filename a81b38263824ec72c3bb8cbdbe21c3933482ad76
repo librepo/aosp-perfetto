@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42122218_d5078306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T11:21:32Z",
+      "side": 1,
+      "message": "Just a couple comments for now, I think I\u0027ll have to",
+      "revId": "a81b38263824ec72c3bb8cbdbe21c3933482ad76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83038cb_4d981868",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T11:21:32Z",
+      "side": 1,
+      "message": "Just a few nits about unit tests.",
+      "revId": "a81b38263824ec72c3bb8cbdbe21c3933482ad76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d050e55b_c1beab53",
+        "filename": "ui/src/frontend/sql_table/column.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T11:21:32Z",
+      "side": 1,
+      "message": "Would love to see some unit tests for this file.",
+      "revId": "a81b38263824ec72c3bb8cbdbe21c3933482ad76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af0864b_8eeefe06",
+        "filename": "ui/src/frontend/sql_table/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T11:21:32Z",
+      "side": 1,
+      "message": "Would love to see some unit tests for this file.",
+      "revId": "a81b38263824ec72c3bb8cbdbe21c3933482ad76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
