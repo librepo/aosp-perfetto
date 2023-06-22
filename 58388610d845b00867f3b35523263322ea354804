@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "533cd405_7d708af3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T10:58:24Z",
+      "side": 1,
+      "message": "Looks reasonable to me but I would prefer someone else looks at the SQL bits.",
+      "revId": "58388610d845b00867f3b35523263322ea354804",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d1f4199_d45ee0c0",
+        "filename": "ui/src/frontend/chrome_slice_details_tab.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T10:58:24Z",
+      "side": 1,
+      "message": "Why did you change this?",
+      "range": {
+        "startLine": 381,
+        "startChar": 1,
+        "endLine": 398,
+        "endChar": 6
+      },
+      "revId": "58388610d845b00867f3b35523263322ea354804",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
