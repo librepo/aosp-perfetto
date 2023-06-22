@@ -16,16 +16,23 @@ import m from 'mithril';
 
 import {Actions, DEBUG_SLICE_TRACK_KIND} from '../../common/actions';
 import {EngineProxy} from '../../common/engine';
-import {Selection} from '../../common/state';
-import {OnSliceClickArgs} from '../../frontend/base_slice_track';
+import {
+  GenericSliceDetailsTabConfigBase,
+} from '../../frontend/generic_slice_details_tab';
 import {globals} from '../../frontend/globals';
 import {
-  NamedSliceTrack,
   NamedSliceTrackTypes,
 } from '../../frontend/named_slice_track';
 import {NewTrackArgs} from '../../frontend/track';
 import {TrackButton, TrackButtonAttrs} from '../../frontend/track_panel';
+import {
+  CustomSqlDetailsPanelConfig,
+  CustomSqlTableDefConfig,
+  CustomSqlTableSliceTrack,
+} from '../custom_sql_table_slices';
+
 import {ARG_PREFIX} from './add_debug_track_menu';
+import {DebugSliceDetailsTab} from './details_tab';
 
 // Names of the columns of the underlying view to be used as ts / dur / name.
 export interface SliceColumns {
@@ -43,7 +50,7 @@ interface DebugTrackV2Types extends NamedSliceTrackTypes {
   config: DebugTrackV2Config;
 }
 
-export class DebugTrackV2 extends NamedSliceTrack<DebugTrackV2Types> {
+export class DebugTrackV2 extends CustomSqlTableSliceTrack<DebugTrackV2Types> {
   static readonly kind = DEBUG_SLICE_TRACK_KIND;
 
   static create(args: NewTrackArgs) {
@@ -54,34 +61,23 @@ export class DebugTrackV2 extends NamedSliceTrack<DebugTrackV2Types> {
     super(args);
   }
 
-  async initSqlTable(tableName: string): Promise<void> {
-    await this.engine.query(`
-      create view ${tableName} as
-      select
-        id,
-        ts,
-        dur,
-        name,
-        depth
-      from ${this.config.sqlTableName}
-    `);
-  }
-
-  isSelectionHandled(selection: Selection) {
-    if (selection.kind !== 'DEBUG_SLICE') {
-      return false;
-    }
-    return selection.sqlTableName === this.config.sqlTableName;
-  }
-
-  onSliceClick(args: OnSliceClickArgs<DebugTrackV2Types['slice']>) {
-    globals.makeSelection(Actions.selectDebugSlice({
-      id: args.slice.id,
+  getSqlDataSource(): CustomSqlTableDefConfig {
+    return {
       sqlTableName: this.config.sqlTableName,
-      start: args.slice.start,
-      duration: args.slice.duration,
-      trackId: this.trackId,
-    }));
+    };
+  }
+
+  getDetailsPanel(): CustomSqlDetailsPanelConfig {
+    return {
+      kind: DebugSliceDetailsTab.kind,
+      config: {
+        sqlTableName: this.config.sqlTableName,
+      } as GenericSliceDetailsTabConfigBase,
+    };
+  }
+
+  async initSqlTable(tableName: string): Promise<void> {
+    super.initSqlTable(tableName);
   }
 
   getTrackShellButtons(): Array<m.Vnode<TrackButtonAttrs>> {
@@ -122,11 +118,7 @@ export async function addDebugTrack(
         from ${sqlViewName}
       )
       select
-        *,
-        internal_layout(ts, dur) over (
-          order by ${sliceColumns.ts}
-          rows between unbounded preceding and current row
-        ) as depth
+        *
       from prepared_data
       order by ts;`);
 
