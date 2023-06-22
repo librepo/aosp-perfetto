@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c4b0cf0_545b5cc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-22T20:39:05Z",
+      "side": 1,
+      "message": "Lalit, could you take a quick look at this one?",
+      "revId": "c86aa814995db91c1a1ea4c1a63fc00adf8cb5c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
