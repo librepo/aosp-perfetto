@@ -17,9 +17,10 @@
 // at import time) if this file starts importing anything we will quickly run
 // into issues with initialization order which will be a pain.
 
-interface FlagSettings {
+interface FlagSettings<T = boolean> {
   id: string;
-  defaultValue: boolean;
+  defaultValue: T;
+  values?: T[];
   description: string;
   name?: string;
   devOnly?: boolean;
@@ -117,7 +118,7 @@ class Flags {
   }
 }
 
-export interface Flag {
+export interface Flag<T = boolean> {
   // A unique identifier for this flag ("magicSorting")
   readonly id: string;
 
@@ -131,13 +132,13 @@ export interface Flag {
 
   // Whether the flag defaults to true or false.
   // If !flag.isOverridden() then flag.get() === flag.defaultValue
-  readonly defaultValue: boolean;
+  readonly defaultValue: T;
 
   // Get the current value of the flag.
-  get(): boolean;
+  get(): T;
 
   // Override the flag and persist the new value.
-  set(value: boolean): void;
+  set(value: T): void;
 
   // If the flag has been overridden.
   // Note: A flag can be overridden to its default value.
@@ -150,17 +151,18 @@ export interface Flag {
   overriddenState(): OverrideState;
 }
 
-class FlagImpl implements Flag {
+class FlagImpl<T> implements Flag<T> {
   registry: Flags;
   state: OverrideState;
 
   readonly id: string;
   readonly name: string;
   readonly description: string;
-  readonly defaultValue: boolean;
+  readonly defaultValue: T;
   readonly devOnly: boolean;
 
-  constructor(registry: Flags, state: OverrideState, settings: FlagSettings) {
+  constructor(
+      registry: Flags, state: OverrideState, settings: FlagSettings<T>) {
     this.registry = registry;
     this.id = settings.id;
     this.state = state;
@@ -170,7 +172,7 @@ class FlagImpl implements Flag {
     this.devOnly = settings.devOnly || false;
   }
 
-  get(): boolean {
+  get(): T {
     switch (this.state) {
       case OverrideState.TRUE:
         return true;
