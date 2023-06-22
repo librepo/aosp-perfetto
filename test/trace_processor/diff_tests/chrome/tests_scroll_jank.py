@@ -601,18 +601,22 @@ class ChromeScrollJank(TestSuite):
           num_scroll_janks: 4
           scroll_jank_causes_and_durations {
             cause: "SubmitCompositorFrameToPresentationCompositorFrame"
+            sub_cause: "BufferReadyToLatch"
             duration_ms: 39.44
           }
           scroll_jank_causes_and_durations {
             cause: "SubmitCompositorFrameToPresentationCompositorFrame"
+            sub_cause: "BufferReadyToLatch"
             duration_ms: 35.485
           }
           scroll_jank_causes_and_durations {
             cause: "SubmitCompositorFrameToPresentationCompositorFrame"
+            sub_cause: "BufferReadyToLatch"
             duration_ms: 43.838
           }
           scroll_jank_causes_and_durations {
             cause: "SubmitCompositorFrameToPresentationCompositorFrame"
+            sub_cause: "StartDrawToSwapStart"
             duration_ms: 35.454
           }
         }
