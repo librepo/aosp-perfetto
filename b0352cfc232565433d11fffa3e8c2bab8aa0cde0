@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e74d5e44_632ceffd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-22T13:07:23Z",
+      "side": 1,
+      "message": "Updated implementation per comments; a couple of differences/features:\n\n* Multi-select can be of fixed or variable size - on the recording page, we use the variable size as this approximates the original checkbox list better.\n* Added new multi-select panel to the widgets UI.\n\nThanks for the review!",
+      "revId": "b0352cfc232565433d11fffa3e8c2bab8aa0cde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61858a37_7b1679cf",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-06-21T22:21:43Z",
       "side": 1,
       "message": "Let\u0027s drop this as we are already talking about \"Categories\" below (and this entire page is about Chrome categories)",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 45
+      },
+      "revId": "b0352cfc232565433d11fffa3e8c2bab8aa0cde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c32f66a_7d393809",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-22T13:07:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61858a37_7b1679cf",
       "range": {
         "startLine": 121,
         "startChar": 0,
@@ -66,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "036a4f91_f0b8ca50",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-22T13:07:23Z",
+      "side": 1,
+      "message": "This didn\u0027t quite render, which was why I went for the tree implementation. For something that renders in the column format, I opted to use custom css for columns in a div to get the same result.",
+      "parentUuid": "0eca9bc2_cad82213",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 29
+      },
+      "revId": "b0352cfc232565433d11fffa3e8c2bab8aa0cde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52100bef_5b785a9b",
         "filename": "ui/src/frontend/recording/chrome_settings.ts",
         "patchSetId": 1
@@ -77,6 +142,30 @@
       "writtenOn": "2023-06-21T22:21:43Z",
       "side": 1,
       "message": "Icons.Filter?",
+      "range": {
+        "startLine": 132,
+        "startChar": 31,
+        "endLine": 132,
+        "endChar": 46
+      },
+      "revId": "b0352cfc232565433d11fffa3e8c2bab8aa0cde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ea1ffc_6c142bc3",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-22T13:07:23Z",
+      "side": 1,
+      "message": "Since this is no longer a dropdown, it\u0027s not needed.",
+      "parentUuid": "52100bef_5b785a9b",
       "range": {
         "startLine": 132,
         "startChar": 31,
@@ -110,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ee47eb_9b67b0bd",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-22T13:07:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c19e4eb_0e723c0d",
+      "range": {
+        "startLine": 133,
+        "startChar": 24,
+        "endLine": 133,
+        "endChar": 56
+      },
+      "revId": "b0352cfc232565433d11fffa3e8c2bab8aa0cde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccbe4b0a_7bb5854d",
@@ -133,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "537df254_8b695393",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-22T13:07:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccbe4b0a_7bb5854d",
+      "range": {
+        "startLine": 135,
+        "startChar": 49,
+        "endLine": 135,
+        "endChar": 53
+      },
+      "revId": "b0352cfc232565433d11fffa3e8c2bab8aa0cde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3228d05e_9115cc48",
@@ -146,6 +283,30 @@
       "writtenOn": "2023-06-21T22:21:43Z",
       "side": 1,
       "message": "I would use composition rather than inheritance here. Overall, I think that we should have two widgets here: MultiSelect (new one, taking over the existing logic in renderPopup) and MultiSelectPopup (rename of existing MultiSelect).\n\n(so overall we should mirror the split between Menu and PopupMenu2) \n\n\nThe final code should probably look like this:\n\n```\nexport class MultiSelectPopup implements m.ClassComponent\u003c...\u003e {\n  private searchText: string \u003d \u0027\u0027;\n  view({attrs}: m.CVnode\u003cMultiSelectAttrs\u003e) {\n    ...\n    \n    return m(\n        Popup,\n        {\n          trigger:\n              m(Button, {label: this.labelText(attrs), icon, minimal, compact}),\n          position: popupPosition,\n        },\n        m(MuliSelect, ...),\n    );\n  }\n```",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 0
+      },
+      "revId": "b0352cfc232565433d11fffa3e8c2bab8aa0cde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64430051_88bcd3c8",
+        "filename": "ui/src/frontend/widgets/multiselect.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-22T13:07:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3228d05e_9115cc48",
       "range": {
         "startLine": 245,
         "startChar": 0,
