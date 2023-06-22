@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b69b229_2b5c0a91",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-22T13:21:51Z",
+      "side": 1,
+      "message": "Would the following work:\n\n```\nconst detailsPanelConfig: GenericSliceDetailsTabConfig \u003d  {\n  kind: args.detailsPanelConfig.kind,\n  config: {\n    id: args.id,\n    ...args.detailsPanelConfig.config,\n  }\n};\n```",
+      "range": {
+        "startLine": 813,
+        "startChar": 0,
+        "endLine": 815,
+        "endChar": 0
+      },
+      "revId": "add58da56165644296e8e0c5784494e5cde75248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50d6c93_e9271a93",
+        "filename": "ui/src/tracks/debug/slice_track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-22T13:21:51Z",
+      "side": 1,
+      "message": "Do we need this typecast here?",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "revId": "add58da56165644296e8e0c5784494e5cde75248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
