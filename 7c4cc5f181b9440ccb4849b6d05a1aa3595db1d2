@@ -16,6 +16,138 @@
       "message": "PTAL, thanks!",
       "revId": "7c4cc5f181b9440ccb4849b6d05a1aa3595db1d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d05e502f_262d8ba6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-22T11:10:02Z",
+      "side": 1,
+      "message": "great thanks :)",
+      "revId": "7c4cc5f181b9440ccb4849b6d05a1aa3595db1d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc9c6eb6_93bc2858",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-22T11:10:02Z",
+      "side": 1,
+      "message": "Do we call this on every timestamp? If so maybe we should cache the value rather than reading from localstorage and doing the validation everytime.",
+      "range": {
+        "startLine": 273,
+        "startChar": 16,
+        "endLine": 273,
+        "endChar": 31
+      },
+      "revId": "7c4cc5f181b9440ccb4849b6d05a1aa3595db1d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8728df2_29fc1d32",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-22T11:10:02Z",
+      "side": 1,
+      "message": "rather than the type cast could we use a type predicate here https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 37
+      },
+      "revId": "7c4cc5f181b9440ccb4849b6d05a1aa3595db1d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60de5285_8b6862f5",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-22T11:10:02Z",
+      "side": 1,
+      "message": ": void",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 1
+      },
+      "revId": "7c4cc5f181b9440ccb4849b6d05a1aa3595db1d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71843802_0c44c121",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-22T11:10:02Z",
+      "side": 1,
+      "message": "I think that is missing?",
+      "range": {
+        "startLine": 272,
+        "startChar": 3,
+        "endLine": 272,
+        "endChar": 47
+      },
+      "revId": "7c4cc5f181b9440ccb4849b6d05a1aa3595db1d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e73df46_e29e19c4",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-22T11:10:02Z",
+      "side": 1,
+      "message": "number or void",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 1
+      },
+      "revId": "7c4cc5f181b9440ccb4849b6d05a1aa3595db1d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
