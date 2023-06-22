@@ -39,6 +39,30 @@
       },
       "revId": "63acac8bb069fb79d4e6f54499768322b262ba70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a20914_288e7ba5",
+        "filename": "ui/src/frontend/query_result_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-06-22T08:40:22Z",
+      "side": 1,
+      "message": "Done.\n\n(Although I\u0027m not sure if it makes a difference in any real world scenario - if the original query returned an error, I\u0027d expect the track creation to fail one way or another either way).",
+      "parentUuid": "e17f1974_232fdc5b",
+      "range": {
+        "startLine": 138,
+        "startChar": 21,
+        "endLine": 138,
+        "endChar": 39
+      },
+      "revId": "63acac8bb069fb79d4e6f54499768322b262ba70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
