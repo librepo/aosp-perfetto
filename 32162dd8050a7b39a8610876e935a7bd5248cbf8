@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "939eb86e_09fbfb82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-06-22T15:56:05Z",
+      "side": 1,
+      "message": "CI failure (`PerfettoFtraceIntegrationTest.ReportFtraceFailuresInStats`) appears to be unrelated to this CL.",
+      "revId": "32162dd8050a7b39a8610876e935a7bd5248cbf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
