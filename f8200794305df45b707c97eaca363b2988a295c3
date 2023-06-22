@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2eefa9f_f7f90eee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-22T11:06:53Z",
+      "side": 1,
+      "message": "Looks like there is a CI failure with GCC though: https://ci.perfetto.dev/#!/logs/20230622054735--cls-2631678-4--linux-gcc7-x86_64-release",
+      "revId": "f8200794305df45b707c97eaca363b2988a295c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
