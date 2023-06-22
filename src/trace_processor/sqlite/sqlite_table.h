@@ -303,6 +303,7 @@ class TypedSqliteTable : public TypedSqliteTableBase {
     arg->module = CreateModule(table_type, updatable);
     arg->engine = engine;
     arg->context = std::move(ctx);
+    arg->table_type = table_type;
     return arg;
   }
 
@@ -369,6 +370,8 @@ class TypedSqliteTable : public TypedSqliteTableBase {
       *pzErr = sqlite3_mprintf("%s", status.c_message());
       return SQLITE_ERROR;
     }
+    fprintf(stderr, "### Created table %s %d\n", table_ptr->name().c_str(),
+            xdesc->table_type);
     xdesc->engine->OnSqliteTableCreated(table_ptr->name(), xdesc->table_type);
     return SQLITE_OK;
   }
