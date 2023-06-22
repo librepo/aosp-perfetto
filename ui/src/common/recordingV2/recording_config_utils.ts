@@ -29,6 +29,7 @@ import {
   MeminfoCounters,
   NativeContinuousDumpConfig,
   NetworkPacketTraceConfig,
+  PerfEventConfig,
   ProcessStatsConfig,
   SysStatsConfig,
   TraceConfig,
@@ -449,6 +450,22 @@ export function genTraceConfig(
     chromeCategories.add('netlog');
     chromeCategories.add('navigation');
     chromeCategories.add('browser');
+  }
+
+  if (uiCfg.tracePerf) {
+    const ds = new TraceConfig.DataSource();
+    ds.config = new DataSourceConfig();
+    ds.config.name = 'linux.perf';
+    ds.config.perfEventConfig = new PerfEventConfig();
+    ds.config.perfEventConfig.samplingFrequency = uiCfg.samplingFrequency;
+    for (const cmdLine of uiCfg.targetCmdLine) {
+      if (cmdLine == '') {
+        continue;
+      }
+      ds.config.perfEventConfig.targetCmdline?.push(cmdLine.trim());
+    }
+
+    protoCfg.dataSources.push(ds);
   }
 
   if (chromeCategories.size !== 0) {
