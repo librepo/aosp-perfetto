@@ -2309,7 +2309,7 @@ genrule {
     tools: [
         "aprotoc",
     ],
-    cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
+    cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/statslog_perfetto.cpp",
     out: [
         "external/perfetto/protos/perfetto/cloud_trace_processor/common.pb.cc",
         "external/perfetto/protos/perfetto/cloud_trace_processor/orchestrator.pb.cc",
@@ -12244,6 +12244,7 @@ cc_test {
         "libgtest",
         "perfetto_src_trace_processor_demangle",
         "sqlite_ext_percentile",
+    	"libstatslog_perfetto",
     ],
     whole_static_libs: [
         "perfetto_gtest_logcat_printer",
