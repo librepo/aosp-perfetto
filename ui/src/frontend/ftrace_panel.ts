@@ -24,8 +24,8 @@ import {Panel} from './panel';
 import {asTPTimestamp} from './sql_types';
 import {DetailsShell} from './widgets/details_shell';
 import {
-  MultiSelect,
   MultiSelectDiff,
+  MultiSelectWithPopup,
   Option as MultiSelectOption,
 } from './widgets/multiselect';
 import {PopupPosition} from './widgets/popup';
@@ -136,7 +136,7 @@ export class FtracePanel extends Panel<{}> {
         });
 
     return m(
-        MultiSelect,
+        MultiSelectWithPopup,
         {
           label: 'Filter',
           minimal: true,
