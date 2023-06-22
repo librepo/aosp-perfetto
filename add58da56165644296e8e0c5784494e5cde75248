@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf833e9b_52e3c91b",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-22T15:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b69b229_2b5c0a91",
+      "range": {
+        "startLine": 813,
+        "startChar": 0,
+        "endLine": 815,
+        "endChar": 0
+      },
+      "revId": "add58da56165644296e8e0c5784494e5cde75248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b50d6c93_e9271a93",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-22T13:21:51Z",
       "side": 1,
       "message": "Do we need this typecast here?",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "revId": "add58da56165644296e8e0c5784494e5cde75248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c199438_73a5ae2e",
+        "filename": "ui/src/tracks/debug/slice_track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-22T15:03:00Z",
+      "side": 1,
+      "message": "No, this is removed now, thanks!",
+      "parentUuid": "b50d6c93_e9271a93",
       "range": {
         "startLine": 72,
         "startChar": 8,
