@@ -34,6 +34,115 @@
       "parentUuid": "b0d4b822_d88ff0cd",
       "revId": "2b368b86ed11fb71b3a73e9707db779a3acb71e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ad5bb6_5a33d5e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-22T21:04:36Z",
+      "side": 1,
+      "message": "Very nice. CC Steve for the widgets / CSS stuff.",
+      "revId": "2b368b86ed11fb71b3a73e9707db779a3acb71e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1acc43e6_49265676",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-22T21:04:36Z",
+      "side": 1,
+      "message": "(just in case Ryan or other folks have an opinion)\n\nAn alternative would be to put this under \"CPU\", as most of the time we would want to sample on CPU time. However, given that we would eventually want to profile on other events, a separate top-level probe makes sense, I think.",
+      "range": {
+        "startLine": 684,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 40
+      },
+      "revId": "2b368b86ed11fb71b3a73e9707db779a3acb71e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c9028ef_f1d276f5",
+        "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-22T21:04:36Z",
+      "side": 1,
+      "message": "Ryan, what\u0027s the max frequency we are happy with? 100Hz? \n\nMight be good to make it the default option and anchor on it.",
+      "range": {
+        "startLine": 59,
+        "startChar": 22,
+        "endLine": 59,
+        "endChar": 64
+      },
+      "revId": "2b368b86ed11fb71b3a73e9707db779a3acb71e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5175455b_7d944968",
+        "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-22T21:04:36Z",
+      "side": 1,
+      "message": "Hz?",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "revId": "2b368b86ed11fb71b3a73e9707db779a3acb71e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24df9e2_e42f60fb",
+        "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-22T21:04:36Z",
+      "side": 1,
+      "message": "Not sure if it would be worth exposing the full config here: the main thing I would want to expose here is the process filter (atrace already has something similar) and it would be enough to start.\n\nThe next step would be to be able supporting triggering stack samples on different events (e.g. l3 cache misses, sched events, etc).",
+      "range": {
+        "startLine": 77,
+        "startChar": 14,
+        "endLine": 78,
+        "endChar": 85
+      },
+      "revId": "2b368b86ed11fb71b3a73e9707db779a3acb71e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
