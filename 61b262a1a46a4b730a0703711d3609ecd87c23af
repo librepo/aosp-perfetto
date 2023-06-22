@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75075ca0_67c72c99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-22T18:21:25Z",
+      "side": 1,
+      "message": "Steve, could you take a look at the CSS / widgets bits here?",
+      "revId": "61b262a1a46a4b730a0703711d3609ecd87c23af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dfc1991_3cbcf0bb",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-22T18:21:25Z",
+      "side": 1,
+      "message": "Why isn\u0027t it 50%, out of curiosity?",
+      "range": {
+        "startLine": 996,
+        "startChar": 13,
+        "endLine": 996,
+        "endChar": 15
+      },
+      "revId": "61b262a1a46a4b730a0703711d3609ecd87c23af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f86ed0ed_0b2b26a5",
+        "filename": "ui/src/frontend/widgets/multiselect.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-22T18:21:25Z",
+      "side": 1,
+      "message": "nit: MultiSelectPopup or PopupMultiSelect?\n\n(technically, MultiSelect is _inside_ a popup)",
+      "range": {
+        "startLine": 220,
+        "startChar": 13,
+        "endLine": 220,
+        "endChar": 33
+      },
+      "revId": "61b262a1a46a4b730a0703711d3609ecd87c23af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
