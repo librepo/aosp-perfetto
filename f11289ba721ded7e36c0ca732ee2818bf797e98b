@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f27562_756b6e99",
+        "filename": "src/trace_processor/prelude/functions/sqlite3_reverse.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-06-22T05:48:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1a62d06_4dce394b",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "f11289ba721ded7e36c0ca732ee2818bf797e98b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af8af33a_fca66106",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdb298a2_c59961d7",
+        "filename": "src/trace_processor/prelude/functions/sqlite3_reverse.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-06-22T05:48:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af8af33a_fca66106",
+      "range": {
+        "startLine": 34,
+        "startChar": 78,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "f11289ba721ded7e36c0ca732ee2818bf797e98b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e716001f_1395fdaa",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-06-21T09:13:10Z",
       "side": 1,
       "message": "All of this can be replaced with:\n```\nstd::string_view in_str \u003d in;\nstd::string reversed(in_str.rbegin(), in_str.rend());\nsqlite3_result_text(context, reversed.c_str(), -1, sqlite_utils::kSqliteTransient);\n```",
+      "range": {
+        "startLine": 34,
+        "startChar": 78,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "f11289ba721ded7e36c0ca732ee2818bf797e98b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92234656_35ecbf02",
+        "filename": "src/trace_processor/prelude/functions/sqlite3_reverse.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-06-22T05:48:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e716001f_1395fdaa",
       "range": {
         "startLine": 34,
         "startChar": 78,
