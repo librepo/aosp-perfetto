@@ -25,13 +25,12 @@ import {
   Toggle,
   ToggleAttrs,
 } from '../record_widgets';
-import {GridLayout} from '../widgets/grid_layout';
 import {
   MultiSelect,
   MultiSelectDiff,
   Option as MultiSelectOption,
 } from '../widgets/multiselect';
-import {PopupPosition} from '../widgets/popup';
+import {Section} from '../widgets/section';
 
 import {RecordingSectionAttrs} from './recording_sections';
 
@@ -115,20 +114,18 @@ class ChromeCategoriesSelection implements
     };
 
     return m(
-        GridLayout,
-        m('h2', 'Chrome Tracing Categories'),
-        m('section.pf-section',
-          m('article',
+        'div.chrome-categories',
+        m('column.chrome-categories-column-left',
+          m(Section,
+            {title: 'Additional Categories'},
             m(
                 MultiSelect,
                 {
-                  label: 'Additional Categories',
                   minimal: true,
                   compact: true,
-                  icon: 'filter_list_alt',
-                  popupPosition: PopupPosition.Top,
                   options: this.defaultCategoryOptions,
-                  repeatCheckedItemsAtTop: true,
+                  repeatCheckedItemsAtTop: false,
+                  fixedSize: false,
                   onChange: (diffs: MultiSelectDiff[]) => {
                     diffs.forEach(({id, checked}) => {
                       if (this.defaultCategoryOptions === undefined) {
@@ -145,18 +142,17 @@ class ChromeCategoriesSelection implements
                   },
                 },
                 ))),
-        m('section.pf-section',
-          m('article',
+        m('column.chrome-categories-column-right',
+          m(Section,
+            {title: 'High Overhead Categories'},
             m(
                 MultiSelect,
                 {
-                  label: 'High Overhead Categories',
                   minimal: true,
                   compact: true,
-                  icon: 'filter_list_alt',
-                  popupPosition: PopupPosition.Top,
                   options: this.disabledByDefaultCategoryOptions,
-                  repeatCheckedItemsAtTop: true,
+                  repeatCheckedItemsAtTop: false,
+                  fixedSize: false,
                   onChange: (diffs: MultiSelectDiff[]) => {
                     diffs.forEach(({id, checked}) => {
                       if (this.disabledByDefaultCategoryOptions === undefined) {

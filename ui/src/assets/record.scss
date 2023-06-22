@@ -988,6 +988,23 @@
     }
   }
 
+  .chrome-categories {
+    padding-top: 8px;
+    padding-bottom: 8px;
+
+    .chrome-categories-column-left {
+      width: 49%;
+      float: left;
+      padding-bottom: 8px;
+    }
+
+    .chrome-categories-column-right {
+      width: 49%;
+      float: right;
+      padding-bottom: 8px;
+    }
+  }
+
   .dropdown {
     border: 1px solid #eee;
     outline: none;
