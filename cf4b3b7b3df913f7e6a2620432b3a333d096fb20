@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a516fe6_fb0d7e7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-22T08:59:14Z",
+      "side": 1,
+      "message": "\u003e Thanks a lot for the review!!\n\u003e \n\u003e \u003e 1) do we need macros at all? Why they are not C functions?\n\u003e \n\u003e \u003e Remind me, given that we don\u0027t do any RAII-style scoping in C, why do have macros in the first place (I\u0027m pretty sure there\u0027s a reason but I can\u0027t recall right now)\n\u003e \n\u003e In this implementation, the macros are needed to:\n\u003e \n\u003e * Encode the fastpath if check\n\nthat can be done in an inline no?\n\n```\ninline void TraceEvent(Category* c, ...) {\n  if (c-\u003eenabled) {\n    ...\n  }\n}\n\n```\n\n\u003e * Transform variadic arguments into a linked list (for HL ABI) or complicated proto serialization (for LL ABI), which we want to do only if the fastpath check passes (you can\u0027t do that with C functions).\n\nI think you can build the extra, I gave a try here:\n\nhttps://godbolt.org/z/7r8966ooK\n\nLet\u0027s talk more about this, I want to see the full details\n\n\u003e \n\u003e \u003e 2) whether to do interning and incremental time by default or not vs surprise factors\n\u003e \n\u003e We can remove interning and incremental time, but the output data still need incremental state for the default thread track. Without that, trace processor doesn\u0027t know how to place the events.\n\nOkay fair. let\u0027s keep for now and discuss as a future evolution of tracks and such\n\n\n\u003e \u003e 3) The more I look at all this, the more I think that, at a conceptual level, the Track system is a bit overcomplicatred (I keep getting lost). maybe we need to think of a simpler alternative, but this requires some brainstorming\n\u003e \n\u003e Agreed, but it has worked for chromium use cases so far. I think we can also provide an alternative later, but I\u0027d like to keep tracks for the cases where we want to migrate C++ users to this.\n\nAgreed, for sure we have to support tracks as-is otherwise we can\u0027t migrate.\nWe\u0027ll have the discussionon beyond tracks after SDK v0. (otherwise we pile up too many things and never get a v0 out)",
+      "parentUuid": "ae1376db_533b2720",
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b64cadb6_adce9269",
@@ -83,6 +101,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a435a315_3cfac533",
+        "filename": "examples/shared_lib/example_shlib_track_event.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-22T08:59:14Z",
+      "side": 1,
+      "message": "Aaah I see. Indeed. ack",
+      "parentUuid": "16d06e7e_8618d5d5",
+      "range": {
+        "startLine": 35,
+        "startChar": 14,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5eb87076_a4dacbb1",
@@ -120,6 +162,30 @@
       "side": 1,
       "message": "I\u0027m leaning towards keeping it. This is basically just a constant from protobuf. In C++ we fully expose GetBootTime() also on windows and resolve that with monotonic.",
       "parentUuid": "5eb87076_a4dacbb1",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 38
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6976c671_a4fe7443",
+        "filename": "include/perfetto/public/abi/track_event_abi.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-22T08:59:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cd476cad_4f2ca7b4",
       "range": {
         "startLine": 108,
         "startChar": 0,
@@ -367,6 +433,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e596aa6c_8b4f04a3",
+        "filename": "src/shared_lib/intern_map.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-22T08:59:14Z",
+      "side": 1,
+      "message": "I see. but isn\u0027t it cleaner to have a \"bool owning_value_;\" in Key, rather than trying to juggle the ownerthip this way?",
+      "parentUuid": "ed95b1cc_e81bd3f7",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 3
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "494685b4_e6ff2c92",
         "filename": "src/shared_lib/intern_map.cc",
         "patchSetId": 36
@@ -402,6 +492,30 @@
       "side": 1,
       "message": "\u003e You\u0027ll need to change the Owning logic, and allow to own things post-facto rather than at construction-time (otherwise the downside is that you\u0027ll have to allocate and then free immediately in the already-present case)\n\nExactly. Since this this is used for interning I expect most of the lookup to already find the value there. That\u0027s the most common case. I\u0027d like to avoid an allocation in the most common case.\n\nIn the other case (less common), I don\u0027t mind paying the cost of an extra lookup.",
       "parentUuid": "494685b4_e6ff2c92",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 18
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d41eacde_298e1a07",
+        "filename": "src/shared_lib/intern_map.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-22T08:59:14Z",
+      "side": 1,
+      "message": "I see. imho you can always have one lookup with a little cost/change (just add a .own() method) but don\u0027t feel too strongly about this. up to you",
+      "parentUuid": "afd6ce76_25401c47",
       "range": {
         "startLine": 41,
         "startChar": 2,
@@ -670,6 +784,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "776ddbf1_7e963fbc",
+        "filename": "src/shared_lib/track_event.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-22T08:59:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "56c19922_1ba36d59",
+      "range": {
+        "startLine": 478,
+        "startChar": 22,
+        "endLine": 478,
+        "endChar": 60
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20be1a04_0e368576",
@@ -707,6 +845,30 @@
       "side": 1,
       "message": "This is the same as the C++ SDK.\n\nResetting incremental state is already expensive, I\u0027m not sure caching it the value will have a huge impact.\n\nWDYT?",
       "parentUuid": "20be1a04_0e368576",
+      "range": {
+        "startLine": 603,
+        "startChar": 24,
+        "endLine": 603,
+        "endChar": 32
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c710ef_b3e882e7",
+        "filename": "src/shared_lib/track_event.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-06-22T08:59:14Z",
+      "side": 1,
+      "message": "Dunno my quesiton is always: why should we do things N times when there is no good reason? Every little thing adds up, and fixing it is just as easy as\n```\n// this will only be invoked once. \nstatic std::string cmdline \u003d [] {\n  perfetto::base::ReadFile(\"/proc/self/cmdline\", \u0026cmdline);\n  ... code you have already;\n  return cmdline\n}();\n```",
+      "parentUuid": "9566904d_766244a4",
       "range": {
         "startLine": 603,
         "startChar": 24,
