@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9e11283_2f2d5ab5",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T19:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc9c6eb6_93bc2858",
+      "range": {
+        "startLine": 273,
+        "startChar": 16,
+        "endLine": 273,
+        "endChar": 31
+      },
+      "revId": "7c4cc5f181b9440ccb4849b6d05a1aa3595db1d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8728df2_29fc1d32",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-06-22T11:10:02Z",
       "side": 1,
       "message": "rather than the type cast could we use a type predicate here https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 37
+      },
+      "revId": "7c4cc5f181b9440ccb4849b6d05a1aa3595db1d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b0f6be_9077d946",
+        "filename": "ui/src/common/time.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T19:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8728df2_29fc1d32",
       "range": {
         "startLine": 276,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a45921b_44570bf1",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T19:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60de5285_8b6862f5",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 1
+      },
+      "revId": "7c4cc5f181b9440ccb4849b6d05a1aa3595db1d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71843802_0c44c121",
@@ -127,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "550c9874_a102f6a9",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T19:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71843802_0c44c121",
+      "range": {
+        "startLine": 272,
+        "startChar": 3,
+        "endLine": 272,
+        "endChar": 47
+      },
+      "revId": "7c4cc5f181b9440ccb4849b6d05a1aa3595db1d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e73df46_e29e19c4",
@@ -140,6 +236,30 @@
       "writtenOn": "2023-06-22T11:10:02Z",
       "side": 1,
       "message": "number or void",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 1
+      },
+      "revId": "7c4cc5f181b9440ccb4849b6d05a1aa3595db1d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e66268f_a22587b1",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T19:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e73df46_e29e19c4",
       "range": {
         "startLine": 279,
         "startChar": 0,
