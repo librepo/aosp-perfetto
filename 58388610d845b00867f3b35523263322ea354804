@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "337b1023_7cd16127",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T20:31:42Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "58388610d845b00867f3b35523263322ea354804",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d1f4199_d45ee0c0",
@@ -36,6 +53,86 @@
         "startChar": 1,
         "endLine": 398,
         "endChar": 6
+      },
+      "revId": "58388610d845b00867f3b35523263322ea354804",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd1f2da9_ae9b5356",
+        "filename": "ui/src/frontend/chrome_slice_details_tab.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T20:31:42Z",
+      "side": 1,
+      "message": "Looks like the tree thinks it has children even when this is false.\n\nI think hasChildren widgets/utils.ts needs updating to ignore falsey values.\n\nSomething like this should work:\n\n```\n// Check if a mithril component vnode has children.\n// Ignores an empty array and any falsey elements.\nexport function hasChildren({children}: m.Vnode\u003cany\u003e): boolean {\n  return Array.isArray(children) \u0026\u0026 children.length \u003e 0 \u0026\u0026\n      children.some((value) \u003d\u003e value);\n}\n```",
+      "revId": "58388610d845b00867f3b35523263322ea354804",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82180a7b_da879e22",
+        "filename": "ui/src/frontend/sql/thread_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T20:31:42Z",
+      "side": 1,
+      "message": "Nit: Semicolon",
+      "revId": "58388610d845b00867f3b35523263322ea354804",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "120a79ca_f3d8814b",
+        "filename": "ui/src/frontend/sql/thread_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T20:31:42Z",
+      "side": 1,
+      "message": "Nit: Can these Attrs be near `ThreadStateBreakdownTreeNode`",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 1
+      },
+      "revId": "58388610d845b00867f3b35523263322ea354804",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea229aab_01cbb31b",
+        "filename": "ui/src/frontend/sql/thread_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T20:31:42Z",
+      "side": 1,
+      "message": "Nit: No need to use the spread operator - Mithril will flatten this for you",
+      "range": {
+        "startLine": 121,
+        "startChar": 9,
+        "endLine": 121,
+        "endChar": 23
       },
       "revId": "58388610d845b00867f3b35523263322ea354804",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
