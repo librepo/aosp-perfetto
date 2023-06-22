@@ -22,6 +22,30 @@
       },
       "revId": "4039669eb515f3be3e4a4d7827aff6405eabf489",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e0ff6f_e813bd8c",
+        "filename": "ui/src/tracks/debug/add_debug_track_menu.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2023-06-22T11:26:05Z",
+      "side": 1,
+      "message": "I\u0027ve changed it to m(\u0027i\u0027, \u00270\u0027).\n\nI tried to do the latter - seems quite involved, particularly making sure that the overall state and the UI view changes correctly (i.e. go from instant -\u003e slice - dur appears, go back - it disappears etc.). So I\u0027d rather postpone it until we actually have another type of debug track.",
+      "parentUuid": "aa64f15c_e1c279ab",
+      "range": {
+        "startLine": 85,
+        "startChar": 51,
+        "endLine": 85,
+        "endChar": 53
+      },
+      "revId": "4039669eb515f3be3e4a4d7827aff6405eabf489",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
