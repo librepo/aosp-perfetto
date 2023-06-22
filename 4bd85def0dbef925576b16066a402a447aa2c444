@@ -16,6 +16,24 @@
       "message": "I see our test trace has no events without a sub_cause is it worth testing it or you think its fine (especially since this is v2)",
       "revId": "4bd85def0dbef925576b16066a402a447aa2c444",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff9f524_e298ef4f",
+        "filename": "test/trace_processor/diff_tests/chrome/tests_scroll_jank.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-06-22T15:31:01Z",
+      "side": 1,
+      "message": "Excellent point -- I\u0027ve added another unit test where the trace does not have sub causes.",
+      "parentUuid": "39951c3e_bb74773d",
+      "revId": "4bd85def0dbef925576b16066a402a447aa2c444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
