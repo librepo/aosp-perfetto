@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a24d625b_c8a876d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-22T13:54:05Z",
+      "side": 1,
+      "message": "\\o/",
+      "revId": "0dede6a0f42901266389c9201a56b02247903d88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8522c31_40c1547a",
+        "filename": "src/trace_processor/sqlite/perfetto_sql_engine.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-22T13:54:05Z",
+      "side": 1,
+      "message": "nit: \"sql\" or \"source\" would represent the meaning slightly better here (the important bit is that we are running SQL, not that we have an attached tag).",
+      "range": {
+        "startLine": 123,
+        "startChar": 55,
+        "endLine": 123,
+        "endChar": 61
+      },
+      "revId": "0dede6a0f42901266389c9201a56b02247903d88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ca6bb24_7c663dc0",
+        "filename": "src/trace_processor/sqlite/perfetto_sql_engine.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-22T13:54:05Z",
+      "side": 1,
+      "message": "We haven\u0027t added this yet, right?",
+      "range": {
+        "startLine": 132,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 37
+      },
+      "revId": "0dede6a0f42901266389c9201a56b02247903d88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f388a308_6246095e",
+        "filename": "src/trace_processor/sqlite/perfetto_sql_engine.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-22T13:54:05Z",
+      "side": 1,
+      "message": "WDYM? Could you expand this a bit / give an example?",
+      "range": {
+        "startLine": 136,
+        "startChar": 24,
+        "endLine": 136,
+        "endChar": 58
+      },
+      "revId": "0dede6a0f42901266389c9201a56b02247903d88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9586db0_4ac02740",
+        "filename": "src/trace_processor/sqlite/perfetto_sql_engine.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-22T13:54:05Z",
+      "side": 1,
+      "message": "nit: statement",
+      "range": {
+        "startLine": 189,
+        "startChar": 23,
+        "endLine": 189,
+        "endChar": 31
+      },
+      "revId": "0dede6a0f42901266389c9201a56b02247903d88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc927ea_ae9103dc",
+        "filename": "src/trace_processor/sqlite/tagged_sql.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-22T13:54:05Z",
+      "side": 1,
+      "message": "WDYT about SqlSource?",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "0dede6a0f42901266389c9201a56b02247903d88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
