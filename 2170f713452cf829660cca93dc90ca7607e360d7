@@ -113,6 +113,23 @@
       "message": "I think this whole thing being the trigger leads to slightly surprising behaviour - the whole header is clickable, not just the anchor.\n\nCould try `inline-flex` above which would stop it from filling the available space, but the anchor alone really should be the trigger, but I appreciate this is what caused the buggy popup placement.\n\nI think the whole thing can be fixed by always putting the anchor inside the flex container, but only rendering `column.expression` when `showColumnExpressions` is set.\n\nE.g.\n```\nm(\u0027div\u0027, {style: \u0027display: flex; ...\u0027},\n  renderTitleWithPopup(title),\n  showColumnExpressions \u0026\u0026 column.expression,\n);\n```",
       "revId": "2170f713452cf829660cca93dc90ca7607e360d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2acab2bd_470cd641",
+        "filename": "ui/src/frontend/sql_table/table.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-22T10:35:32Z",
+      "side": 1,
+      "message": "This currently crashes the UI if the fields are blank.\n\nThis should be inside a form which would allow popup close on enter, and the button should have `dismissPopup: true` so it closes the popup when activated.\n\nWould be good to have some guidance on what type of SQL we can type in here. I was a little confused about how to use it. Would be real nice if we could edit the statements after creating them to allow tinkering.\n\nNit: The padding looks a bit off. Not sure on the best option to fix this (i.e. go widget based or custom css rule just for this panel). For now I think adding a new scss file for this panel, and adding a custom padding rule for this specific popup would make the most sense.",
+      "revId": "2170f713452cf829660cca93dc90ca7607e360d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
