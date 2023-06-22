@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a68209_722eb1d7",
+        "filename": "protos/perfetto/metrics/android/codec_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-06-22T18:14:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62c6432f_9c3ebb25",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "90925074bc9c2acfa3919b80356fc876ad3f697f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10c1d661_9d69e439",
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "after talking to syshealth, it may be better to represent this with avg, variance.",
       "parentUuid": "aab00cf4_98e467ca",
+      "range": {
+        "startLine": 34,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "90925074bc9c2acfa3919b80356fc876ad3f697f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e919ba_f25195a2",
+        "filename": "protos/perfetto/metrics/android/codec_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-06-22T18:14:25Z",
+      "side": 1,
+      "message": "We removed this this was hard to make sense.",
+      "parentUuid": "c444dd86_48f6e211",
       "range": {
         "startLine": 34,
         "startChar": 20,
@@ -225,6 +273,30 @@
       "writtenOn": "2023-06-12T08:28:17Z",
       "side": 1,
       "message": "\"where process use the codec framework\"?",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 48,
+        "endChar": 34
+      },
+      "revId": "90925074bc9c2acfa3919b80356fc876ad3f697f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde70fbc_dd7e872a",
+        "filename": "protos/perfetto/metrics/android/codec_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-06-22T18:14:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b3f8ef7_84421123",
       "range": {
         "startLine": 47,
         "startChar": 21,
