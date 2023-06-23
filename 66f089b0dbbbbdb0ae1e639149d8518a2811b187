@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce67297_0465514f",
+        "filename": "src/trace_processor/db/query_executor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-23T11:42:33Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 64,
+        "startChar": 52,
+        "endLine": 65,
+        "endChar": 34
+      },
+      "revId": "66f089b0dbbbbdb0ae1e639149d8518a2811b187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50c51681_f720d9af",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-23T11:42:33Z",
+      "side": 1,
+      "message": "nit: braces",
+      "range": {
+        "startLine": 274,
+        "startChar": 65,
+        "endLine": 277,
+        "endChar": 66
+      },
+      "revId": "66f089b0dbbbbdb0ae1e639149d8518a2811b187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95911b22_d43644ff",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-23T11:42:33Z",
+      "side": 1,
+      "message": "Don\u0027t need to talk about linear/binary. That is now an implementation detail",
+      "range": {
+        "startLine": 34,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 49
+      },
+      "revId": "66f089b0dbbbbdb0ae1e639149d8518a2811b187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa546cf1_c47d1acf",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-23T11:42:33Z",
+      "side": 1,
+      "message": "Why do we need |sorted|? This smells off to me.",
+      "range": {
+        "startLine": 49,
+        "startChar": 39,
+        "endLine": 49,
+        "endChar": 58
+      },
+      "revId": "66f089b0dbbbbdb0ae1e639149d8518a2811b187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "598ea62c_12d48a27",
+        "filename": "src/trace_processor/db/storage/types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-23T11:42:33Z",
+      "side": 1,
+      "message": "I\u0027d move this inside the RangeOrBitVector class",
+      "range": {
+        "startLine": 24,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "66f089b0dbbbbdb0ae1e639149d8518a2811b187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6bf0517_a1ca6e81",
+        "filename": "src/trace_processor/db/storage/types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-23T11:42:33Z",
+      "side": 1,
+      "message": "This can be inlined",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "66f089b0dbbbbdb0ae1e639149d8518a2811b187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fd255ee_c8e40778",
+        "filename": "src/trace_processor/db/storage/types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-23T11:42:33Z",
+      "side": 1,
+      "message": "Comment here explaining would be good.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "66f089b0dbbbbdb0ae1e639149d8518a2811b187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
