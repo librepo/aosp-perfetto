@@ -55,6 +55,9 @@ export abstract class CustomSqlTableSliceTrack<
   // Override by subclasses.
   abstract getDetailsPanel(): CustomSqlDetailsPanelConfig;
 
+  abstract registerPlugins(tableName: string): void;
+  abstract unregisterPlugins(): void;
+
   async initSqlTable(tableName: string) {
     const config = this.getSqlDataSource();
     let columns = ['*'];
@@ -71,6 +74,12 @@ export abstract class CustomSqlTableSliceTrack<
                 });
 
     await this.engine.query(sql);
+    this.registerPlugins(tableName);
+  }
+
+  onDestroy() {
+    super.onDestroy();
+    this.unregisterPlugins();
   }
 
   isSelectionHandled(selection: Selection) {

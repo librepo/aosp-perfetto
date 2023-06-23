@@ -113,3 +113,20 @@ export function asArgId(v?: number): ArgsId|undefined;
 export function asArgId(v?: number): ArgsId|undefined {
   return v as (ArgsId | undefined);
 }
+
+//
+// Types for the Scroll Jank Plugin
+//
+
+// ID into the Event Latencies Track.
+export type EventLatencySliceSqlId = number&{
+  __type: 'EventLatencySliceSqlId'
+}
+
+export function asEventLatencySliceSqlId(v: number): EventLatencySliceSqlId;
+export function asEventLatencySliceSqlId(v?: number): EventLatencySliceSqlId|
+    undefined;
+export function asEventLatencySliceSqlId(v?: number): EventLatencySliceSqlId|
+    undefined {
+  return v as (EventLatencySliceSqlId | undefined);
+}
