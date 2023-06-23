@@ -15,6 +15,7 @@
 
 import {base64Encode} from '../../base/string_utils';
 import {RecordConfig} from '../../controller/record_config_types';
+import {perfetto} from '../../gen/protos';
 import {
   AndroidLogConfig,
   AndroidLogId,
@@ -29,6 +30,7 @@ import {
   MeminfoCounters,
   NativeContinuousDumpConfig,
   NetworkPacketTraceConfig,
+  PerfEventConfig,
   ProcessStatsConfig,
   SysStatsConfig,
   TraceConfig,
@@ -37,6 +39,11 @@ import {
 } from '../protos';
 
 import {TargetInfo} from './recording_interfaces_v2';
+
+import Timebase = perfetto.protos.PerfEvents.Timebase;
+import CallstackSampling = perfetto.protos.PerfEventConfig.CallstackSampling;
+import Scope = perfetto.protos.PerfEventConfig.Scope;
+import Counter = perfetto.protos.PerfEvents.Counter;
 
 export interface ConfigProtoEncoded {
   configProtoText?: string;
@@ -451,6 +458,36 @@ export function genTraceConfig(
     chromeCategories.add('browser');
   }
 
+  // linux.perf stack sampling
+  if (uiCfg.tracePerf) {
+    const ds = new TraceConfig.DataSource();
+    ds.config = new DataSourceConfig();
+    ds.config.name = 'linux.perf';
+
+    const perfEventConfig = new PerfEventConfig();
+    perfEventConfig.timebase = new Timebase();
+    perfEventConfig.timebase.frequency = uiCfg.timebaseFrequency;
+    perfEventConfig.timebase.counter =
+        getCounterFromString(uiCfg.timebaseCounter);
+
+    const callstackSampling = new CallstackSampling();
+    if (uiCfg.targetCmdLine.length > 0) {
+      const scope = new Scope();
+      for (const cmdLine of uiCfg.targetCmdLine) {
+        if (cmdLine == '') {
+          continue;
+        }
+        scope.targetCmdline?.push(cmdLine.trim());
+      }
+      callstackSampling.scope = scope;
+    }
+
+    perfEventConfig.callstackSampling = callstackSampling;
+
+    ds.config.perfEventConfig = perfEventConfig;
+    protoCfg.dataSources.push(ds);
+  }
+
   if (chromeCategories.size !== 0) {
     let chromeRecordMode;
     if (uiCfg.mode === 'STOP_WHEN_FULL') {
@@ -696,4 +733,51 @@ function toPbtxt(configBuffer: Uint8Array): string {
     }
   }
   return [...message(json, 0)].join('');
+}
+
+function getCounterFromString(counterString: string): Counter {
+  switch (counterString) {
+    case 'SW_CPU_CLOCK':
+      return Counter.SW_CPU_CLOCK;
+    case 'SW_PAGE_FAULTS':
+      return Counter.SW_PAGE_FAULTS;
+    case 'SW_TASK_CLOCK':
+      return Counter.SW_TASK_CLOCK;
+    case 'SW_CONTEXT_SWITCHES':
+      return Counter.SW_CONTEXT_SWITCHES;
+    case 'SW_CPU_MIGRATIONS':
+      return Counter.SW_CPU_MIGRATIONS;
+    case 'SW_PAGE_FAULTS_MIN':
+      return Counter.SW_PAGE_FAULTS_MIN;
+    case 'SW_PAGE_FAULTS_MAJ':
+      return Counter.SW_PAGE_FAULTS_MAJ;
+    case 'SW_ALIGNMENT_FAULTS':
+      return Counter.SW_ALIGNMENT_FAULTS;
+    case 'SW_EMULATION_FAULTS':
+      return Counter.SW_EMULATION_FAULTS;
+    case 'SW_DUMMY':
+      return Counter.SW_DUMMY;
+    case 'HW_CPU_CYCLES':
+      return Counter.HW_CPU_CYCLES;
+    case 'HW_INSTRUCTIONS':
+      return Counter.HW_INSTRUCTIONS;
+    case 'HW_CACHE_REFERENCES':
+      return Counter.HW_CACHE_REFERENCES;
+    case 'HW_CACHE_MISSES':
+      return Counter.HW_CACHE_MISSES;
+    case 'HW_BRANCH_INSTRUCTIONS':
+      return Counter.HW_BRANCH_INSTRUCTIONS;
+    case 'HW_BRANCH_MISSES':
+      return Counter.HW_BRANCH_MISSES;
+    case 'HW_BUS_CYCLES':
+      return Counter.HW_BUS_CYCLES;
+    case 'HW_STALLED_CYCLES_FRONTEND':
+      return Counter.HW_STALLED_CYCLES_FRONTEND;
+    case 'HW_STALLED_CYCLES_BACKEND':
+      return Counter.HW_STALLED_CYCLES_BACKEND;
+    case 'HW_REF_CPU_CYCLES':
+      return Counter.HW_REF_CPU_CYCLES;
+    default:
+      return Counter.UNKNOWN_COUNTER;
+  }
 }
