@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbade8ca_a2d16232",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-23T14:08:45Z",
+      "side": 1,
+      "message": "I\u0027m going to leave as-is because this is a very temporary thing. In the future, we will not need this.",
+      "parentUuid": "c9b2001c_085132f9",
+      "range": {
+        "startLine": 159,
+        "startChar": 30,
+        "endLine": 159,
+        "endChar": 58
+      },
+      "revId": "c43e9a1e674fad673e1812d40caf3b7b77304086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "536d3e20_5d17b4bf",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-23T00:42:59Z",
       "side": 1,
       "message": "Could this be a helper function? This function has complex control flow and would be nice to move stuff like this out of it to make it more readable.\n\n(something like `RETURN_IF_ERROR(AddTracebackIfNeeded(status))`).",
+      "range": {
+        "startLine": 158,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 7
+      },
+      "revId": "c43e9a1e674fad673e1812d40caf3b7b77304086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5253cb4f_c03a61a2",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-23T14:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "536d3e20_5d17b4bf",
       "range": {
         "startLine": 158,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "713dbd62_038122a4",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-23T14:08:45Z",
+      "side": 1,
+      "message": "We absolutely need a valid statement. All the code following it depends on this (simple example being the check at the end of the loop that there was a valid statement).",
+      "parentUuid": "7bbb3b43_8d497236",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 63
+      },
+      "revId": "c43e9a1e674fad673e1812d40caf3b7b77304086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0deccce_dbe11f57",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-06-23T00:42:59Z",
       "side": 1,
       "message": "nit: just \"function\" for now?",
+      "range": {
+        "startLine": 128,
+        "startChar": 23,
+        "endLine": 128,
+        "endChar": 42
+      },
+      "revId": "c43e9a1e674fad673e1812d40caf3b7b77304086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42cdc02c_8f2f7225",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-23T14:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0deccce_dbe11f57",
       "range": {
         "startLine": 128,
         "startChar": 23,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f60e2ab_1cccbe5d",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-23T14:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dce13e4_78db39a7",
+      "range": {
+        "startLine": 141,
+        "startChar": 57,
+        "endLine": 141,
+        "endChar": 61
+      },
+      "revId": "c43e9a1e674fad673e1812d40caf3b7b77304086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba64878f_43e45aea",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-06-23T00:42:59Z",
       "side": 1,
       "message": "What\u0027s LP? It took me a bit to realise that it\u0027s LeftParenthesis. Would be great to update it to be more readable, despite this making diffs with SQLite a bit harder.",
+      "range": {
+        "startLine": 146,
+        "startChar": 40,
+        "endLine": 146,
+        "endChar": 45
+      },
+      "revId": "c43e9a1e674fad673e1812d40caf3b7b77304086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7904d7bf_4fe25d98",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-23T14:08:45Z",
+      "side": 1,
+      "message": "I disagree. We want to keep it as close to SQLite. I think this code being a bit harder to read is not the end of the world. Added a comment though.",
+      "parentUuid": "ba64878f_43e45aea",
       "range": {
         "startLine": 146,
         "startChar": 40,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fadb6ba9_a9610fac",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-23T14:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdc6329c_8b38222c",
+      "range": {
+        "startLine": 148,
+        "startChar": 29,
+        "endLine": 148,
+        "endChar": 57
+      },
+      "revId": "c43e9a1e674fad673e1812d40caf3b7b77304086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "730b41b0_52170234",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-06-23T00:42:59Z",
       "side": 1,
       "message": "```suggestion\n    return ErrorAtToken(lp, \"Malformed function prototype: \u0027)\u0027, \u0027,\u0027 or name expected\");\n```",
+      "range": {
+        "startLine": 166,
+        "startChar": 29,
+        "endLine": 166,
+        "endChar": 57
+      },
+      "revId": "c43e9a1e674fad673e1812d40caf3b7b77304086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a46be548_e9338c8a",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-23T14:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "730b41b0_52170234",
       "range": {
         "startLine": 166,
         "startChar": 29,
