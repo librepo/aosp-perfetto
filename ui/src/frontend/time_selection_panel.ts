@@ -20,15 +20,12 @@ import {
   Span,
   Timecode,
   toDomainTime,
-} from '../common/time';
-import {
   TPTime,
   TPTimeSpan,
 } from '../common/time';
 
 import {
-  BACKGROUND_COLOR,
-  FOREGROUND_COLOR,
+  getCssStr,
   TRACK_SHELL_WIDTH,
 } from './css_constants';
 import {globals} from './globals';
@@ -55,7 +52,7 @@ export interface BBox {
 // the positioning of the label to ensure it is on screen.
 function drawHBar(
     ctx: CanvasRenderingContext2D, target: BBox, bounds: BBox, label: string) {
-  ctx.fillStyle = FOREGROUND_COLOR;
+  ctx.fillStyle = getCssStr('--alt-foreground-color');
 
   const xLeft = Math.floor(target.x);
   const xRight = Math.floor(target.x + target.width);
@@ -94,11 +91,11 @@ function drawHBar(
     }
   }
 
-  ctx.fillStyle = BACKGROUND_COLOR;
+  ctx.fillStyle = getCssStr('--main-background-color');
   ctx.fillRect(labelXLeft - 1, 0, labelWidth + 1, target.height);
 
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = FOREGROUND_COLOR;
+  ctx.fillStyle = getCssStr('--alt-foreground-color');
   ctx.font = '10px Roboto Condensed';
   ctx.fillText(label, labelXLeft, yMid);
 }
@@ -107,7 +104,7 @@ function drawIBar(
     ctx: CanvasRenderingContext2D, xPos: number, bounds: BBox, label: string) {
   if (xPos < bounds.x) return;
 
-  ctx.fillStyle = FOREGROUND_COLOR;
+  ctx.fillStyle = getCssStr('--alt-border-color');
   ctx.fillRect(xPos, 0, 1, bounds.width);
 
   const yMid = Math.floor(bounds.height / 2 + bounds.y);
@@ -123,11 +120,11 @@ function drawIBar(
     ctx.textAlign = 'left';
   }
 
-  ctx.fillStyle = BACKGROUND_COLOR;
+  ctx.fillStyle = getCssStr('--main-background-color');
   ctx.fillRect(xPosLabel - 1, 0, labelWidth + 2, bounds.height);
 
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = FOREGROUND_COLOR;
+  ctx.fillStyle = getCssStr('--alt-border-color');
   ctx.font = '10px Roboto Condensed';
   ctx.fillText(label, xPosLabel, yMid);
 }
@@ -138,7 +135,7 @@ export class TimeSelectionPanel extends Panel {
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
-    ctx.fillStyle = '#999';
+    ctx.fillStyle = getCssStr('--alt-border-color');
     ctx.fillRect(TRACK_SHELL_WIDTH - 2, 0, 2, size.height);
 
     ctx.save();

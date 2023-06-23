@@ -16,7 +16,7 @@ import m from 'mithril';
 
 import {Timecode, toDomainTime, TPTime} from '../common/time';
 
-import {TRACK_SHELL_WIDTH} from './css_constants';
+import {getCssStr, TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
 import {
   getMaxMajorTicks,
@@ -33,7 +33,7 @@ export class TimeAxisPanel extends Panel {
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
-    ctx.fillStyle = '#999';
+    ctx.fillStyle = getCssStr('--alt-border-color');
     ctx.textAlign = 'left';
     ctx.font = '11px Roboto Condensed';
 
