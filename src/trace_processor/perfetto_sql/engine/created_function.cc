@@ -36,10 +36,8 @@ namespace {
 
 base::StatusOr<SqliteEngine::PreparedStatement> CreateStatement(
     PerfettoSqlEngine* engine,
-    const std::string& sql,
-    const std::string& prototype) {
-  auto res = engine->sqlite_engine()->PrepareStatement(
-      SqlSource::FromFunction(sql.c_str(), prototype));
+    const SqlSource& source) {
+  auto res = engine->sqlite_engine()->PrepareStatement(source);
   RETURN_IF_ERROR(res.status());
   return std::move(res.value());
 }
@@ -440,7 +438,7 @@ class State : public CreatedFunction::Context {
   // for this function.
   base::Status PrepareStatement() {
     base::StatusOr<SqliteEngine::PreparedStatement> stmt =
-        CreateStatement(engine_, sql_, prototype_str_);
+        CreateStatement(engine_, *sql_);
     RETURN_IF_ERROR(stmt.status());
     is_valid_ = true;
     stmts_.push_back(std::move(stmt.value()));
@@ -453,7 +451,7 @@ class State : public CreatedFunction::Context {
   void Reset(Prototype prototype,
              std::string prototype_str,
              sql_argument::Type return_type,
-             std::string sql) {
+             SqlSource sql) {
     // Re-registration of valid functions is not allowed.
     PERFETTO_DCHECK(!is_valid_);
     PERFETTO_DCHECK(stmts_.empty());
@@ -554,7 +552,7 @@ class State : public CreatedFunction::Context {
 
   sql_argument::Type return_type() const { return return_type_; }
 
-  const std::string& sql() const { return sql_; }
+  const std::string& sql() const { return sql_->sql(); }
 
   bool is_valid() const { return is_valid_; }
 
@@ -565,7 +563,7 @@ class State : public CreatedFunction::Context {
   Prototype prototype_;
   std::string prototype_str_;
   sql_argument::Type return_type_;
-  std::string sql_;
+  std::optional<SqlSource> sql_;
   // Perfetto SQL functions support recursion. Given that each function call in
   // the stack requires a dedicated statement, we maintain a stack of prepared
   // statements and use the top one for each new call (allocating a new one if
@@ -692,7 +690,7 @@ base::Status CreatedFunction::ValidateOrPrepare(CreatedFunction::Context* ctx,
                                                 std::string prototype_str,
                                                 sql_argument::Type return_type,
                                                 std::string return_type_str,
-                                                std::string sql_str) {
+                                                SqlSource source) {
   State* state = static_cast<State*>(ctx);
   if (state->is_valid()) {
     // If the function already exists, just verify that the prototype, return
@@ -711,17 +709,16 @@ base::Status CreatedFunction::ValidateOrPrepare(CreatedFunction::Context* ctx,
           sql_argument::TypeToHumanFriendlyString(state->return_type()),
           return_type_str.c_str());
     }
-
-    if (state->sql() != sql_str) {
+    if (state->sql() != source.sql()) {
       return base::ErrStatus(
           "CREATE_FUNCTION[prototype=%s]: function SQL changed from %s to %s",
-          prototype_str.c_str(), state->sql().c_str(), sql_str.c_str());
+          prototype_str.c_str(), state->sql().c_str(), source.sql().c_str());
     }
     return base::OkStatus();
   }
 
   state->Reset(std::move(prototype), std::move(prototype_str), return_type,
-               std::move(sql_str));
+               std::move(source));
 
   // Ideally, we would unregister the function here if the statement prep
   // failed, but SQLite doesn't allow unregistering functions inside active
