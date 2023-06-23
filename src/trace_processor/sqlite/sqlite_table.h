@@ -303,6 +303,7 @@ class TypedSqliteTable : public TypedSqliteTableBase {
     arg->module = CreateModule(table_type, updatable);
     arg->engine = engine;
     arg->context = std::move(ctx);
+    arg->table_type = table_type;
     return arg;
   }
 
