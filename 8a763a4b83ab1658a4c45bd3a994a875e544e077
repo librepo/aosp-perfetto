@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54eb5fd7_c8e06c70",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-23T16:05:31Z",
+      "side": 1,
+      "message": "I think a flex layout would be a better fit here. The `row` `flex` layout puts the elements next to each other horizontally. The `gap` parameter specifies the total gap between elements so you don\u0027t have to fiddle with margins and widths on the individual elements.\n\nLMK what you think - the layout should look the same as before.\n\n```suggestion\n  .chrome-categories {\n    padding-top: 8px;\n    padding-bottom: 8px;\n    display: flex;\n    flex-direction: row;\n    gap: 8px;\n  }\n```",
+      "range": {
+        "startLine": 991,
+        "startChar": 2,
+        "endLine": 1006,
+        "endChar": 3
+      },
+      "revId": "8a763a4b83ab1658a4c45bd3a994a875e544e077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16bce2dd_704ac49b",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-23T16:05:31Z",
+      "side": 1,
+      "message": "Could probably remove these - they apply to the button, but this widget has no button any more.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 32
+      },
+      "revId": "8a763a4b83ab1658a4c45bd3a994a875e544e077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "131d8af9_9d961230",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-23T16:05:31Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 32
+      },
+      "revId": "8a763a4b83ab1658a4c45bd3a994a875e544e077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc5df24_5e368e7f",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-23T16:05:31Z",
+      "side": 1,
+      "message": "I\u0027d love to be proved wrong, but I don\u0027t think `column` is a valid HTML tag.\n\nGiven the flex layout I suggested above, I think these can be removed. E.g.\n\n```suggestion\n    return m(\n        \u0027div.chrome-categories\u0027,\n        m(\n            Section, {title: \u0027Additional Categories\u0027},\n            m(\n                MultiSelect,\n                {\n                  minimal: true,\n                  compact: true,\n                  options: this.defaultCategoryOptions,\n                  repeatCheckedItemsAtTop: false,\n                  fixedSize: false,\n                  onChange: (diffs: MultiSelectDiff[]) \u003d\u003e {\n                    diffs.forEach(({id, checked}) \u003d\u003e {\n                      if (this.defaultCategoryOptions \u003d\u003d\u003d undefined) {\n                        return;\n                      }\n                      for (const option of this.defaultCategoryOptions) {\n                        if (option.id \u003d\u003d id) {\n                          option.checked \u003d checked;\n                        }\n                      }\n                    });\n                    ChromeCategoriesSelection.updateValue(\n                        categoryConfigGetter, diffs);\n                  },\n                },\n                )),\n        m(\n            Section,\n            {title: \u0027High Overhead Categories\u0027},\n            m(\n                MultiSelect,\n                {\n                  minimal: true,\n                  compact: true,\n                  options: this.disabledByDefaultCategoryOptions,\n                  repeatCheckedItemsAtTop: false,\n                  fixedSize: false,\n                  onChange: (diffs: MultiSelectDiff[]) \u003d\u003e {\n                    diffs.forEach(({id, checked}) \u003d\u003e {\n                      if (this.disabledByDefaultCategoryOptions \u003d\u003d\u003d undefined) {\n                        return;\n                      }\n                      for (const option of this\n                               .disabledByDefaultCategoryOptions) {\n                        if (option.id \u003d\u003d id) {\n                          option.checked \u003d checked;\n                        }\n                      }\n                    });\n                    ChromeCategoriesSelection.updateValue(\n                        categoryConfigGetter, diffs);\n                  },\n                },\n                )));\n```",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 21
+      },
+      "revId": "8a763a4b83ab1658a4c45bd3a994a875e544e077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2813e79_797991d2",
+        "filename": "ui/src/frontend/widgets/multiselect.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-23T16:05:31Z",
+      "side": 1,
+      "message": "Could probably move these to the `PopupMultiSelectAttrs` - they apply to the button, but this widget has no button any more.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "8a763a4b83ab1658a4c45bd3a994a875e544e077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2747f886_48d67af0",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-23T16:05:31Z",
+      "side": 1,
+      "message": "Nice! Thanks 😊",
+      "revId": "8a763a4b83ab1658a4c45bd3a994a875e544e077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
