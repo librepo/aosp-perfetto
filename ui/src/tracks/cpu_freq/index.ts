@@ -28,7 +28,7 @@ import {TrackData} from '../../common/track_data';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
 import {PanelSize} from '../../frontend/panel';
-import {NewTrackArgs} from '../../frontend/track';
+import {NewTrackArgs,Track} from '../../frontend/track';
 import {
   Plugin,
   PluginContext,
@@ -41,8 +41,8 @@ import {
   NUM,
   NUM_NULL,
   QueryResult,
-} from '../../trace_processor/query_result';
-
+}  from '../../trace_processor/query_result';
+import {CPU_IDLE_COLOR} from '../../frontend/css_constants';
 
 export const CPU_FREQ_TRACK_KIND = 'CpuFreqTrack';
 
@@ -381,7 +381,7 @@ class CpuFreqTrack extends TrackAdapter<Config, Data> {
     ctx.stroke();
 
     // Draw CPU idle rectangles that overlay the CPU freq graph.
-    ctx.fillStyle = `rgba(240, 240, 240, 1)`;
+    ctx.fillStyle = CPU_IDLE_COLOR;
 
     for (let i = startIdx; i < endIdx; i++) {
       if (data.lastIdleValues[i] < 0) {
