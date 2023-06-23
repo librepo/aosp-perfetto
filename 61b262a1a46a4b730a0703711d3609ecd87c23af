@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8a68bcf_31d0490a",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-23T06:29:45Z",
+      "side": 1,
+      "message": "This rendered the boxes immediately next to each other and just looked a bit cluttered to me - see screenshot: https://screenshot.googleplex.com/79eSkoBp5A9z8Zu.\n\nI didn\u0027t quite get the padding even unless I specified things as follows.\n\n.chrome-categories-column-left {\n   ...\n   padding-right \u003d 4px, \n}\n\n.chrome-categories-column-right {\n   ...\n   padding-left \u003d 4px, \n}",
+      "parentUuid": "0dfc1991_3cbcf0bb",
+      "range": {
+        "startLine": 996,
+        "startChar": 13,
+        "endLine": 996,
+        "endChar": 15
+      },
+      "revId": "61b262a1a46a4b730a0703711d3609ecd87c23af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f86ed0ed_0b2b26a5",
         "filename": "ui/src/frontend/widgets/multiselect.ts",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-22T18:21:25Z",
       "side": 1,
       "message": "nit: MultiSelectPopup or PopupMultiSelect?\n\n(technically, MultiSelect is _inside_ a popup)",
+      "range": {
+        "startLine": 220,
+        "startChar": 13,
+        "endLine": 220,
+        "endChar": 33
+      },
+      "revId": "61b262a1a46a4b730a0703711d3609ecd87c23af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b01929_de129183",
+        "filename": "ui/src/frontend/widgets/multiselect.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-23T06:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f86ed0ed_0b2b26a5",
       "range": {
         "startLine": 220,
         "startChar": 13,
