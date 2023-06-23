@@ -55,6 +55,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c960f46_136d9211",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-23T10:15:02Z",
+      "side": 1,
+      "message": "Hey Alexander, thanks for taking a look at this while it\u0027s WIP! I updated this to implement the non-legacy configuration, and added the capability to select the timebase counter (I believe this is needed).\n\nI think we\u0027ll need to update the select/filterable select widgets either so that:\n* Select includes onSelect behavior\n* or add a new popup including FilterableSelect",
+      "revId": "2b368b86ed11fb71b3a73e9707db779a3acb71e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1acc43e6_49265676",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 3
@@ -112,6 +129,30 @@
       "writtenOn": "2023-06-22T21:04:36Z",
       "side": 1,
       "message": "Hz?",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "revId": "2b368b86ed11fb71b3a73e9707db779a3acb71e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "278ade37_b4d28bf9",
+        "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-23T10:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5175455b_7d944968",
       "range": {
         "startLine": 60,
         "startChar": 21,
