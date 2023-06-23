@@ -20,8 +20,8 @@
   overflow-y: auto;
 
   .metric-run-button {
-    background-color: #262f3c;
-    color: #fff;
+    background-color: var(--main-foreground-color);
+    color: var(--main-background-color);
     border-radius: 4px;
     padding: 5px 10px;
     font-weight: bold;
@@ -32,12 +32,12 @@
     margin: 10px;
     font-family: "Roboto";
     font-size: 1em;
-    border: 1px solid black;
-    background-color: #eee;
+    border: 1px solid var(--alt-border-color);
+    background-color: var(--main-background-color);
   }
 
   pre {
-    background-color: #eee;
+    background-color: var(--alt-background-color);
     padding: 20px;
     font-family: "Roboto Mono";
     line-height: 1.5em;
