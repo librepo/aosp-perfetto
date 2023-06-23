@@ -124,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "189edfa2_3dcda832",
+        "filename": "ui/src/frontend/store.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-23T09:40:58Z",
+      "side": 1,
+      "message": "Ah cool that makes sense.\n\nI\u0027ve removed the dependence on immer\u0027s patches in the latest patch on this CL, which makes the problem go away for Store.",
+      "parentUuid": "ceb3c2e6_208c135b",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "37140e00fa1856090ec28bfa2bd49b5d4b6243a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e6f9dff_872c3ddd",
