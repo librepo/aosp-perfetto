@@ -24,6 +24,8 @@ import {colorForCpu} from '../common/colorizer';
 import {timestampFormat, TimestampFormat} from '../common/timestamp_format';
 
 import {
+  ALT_BORDER_COLOR,
+  OVERVIEW_BACKGROUND_COLOR,
   OVERVIEW_TIMELINE_NON_VISIBLE_COLOR,
   TRACK_SHELL_WIDTH,
 } from './css_constants';
@@ -70,7 +72,6 @@ export class OverviewTimelinePanel extends Panel {
       }
     } else {
       this.timeScale = undefined;
-    }
   }
 
   oncreate(vnode: m.CVnodeDOM) {
@@ -103,10 +104,17 @@ export class OverviewTimelinePanel extends Panel {
       const maxMajorTicks = getMaxMajorTicks(this.width - TRACK_SHELL_WIDTH);
       const offset = globals.timestampOffset();
       const tickGen = new TickGenerator(this.traceTime, maxMajorTicks, offset);
-
-      // Draw time labels
+      // Set a background of color --perfetto-overview-background
+      ctx.fillStyle = OVERVIEW_BACKGROUND_COLOR;
+      ctx.fillRect(
+          TRACK_SHELL_WIDTH,
+          headerHeight,
+          this.width,
+          size.height - headerHeight,
+      );
+      // Draw time labels on the top header.
       ctx.font = '10px Roboto Condensed';
-      ctx.fillStyle = '#999';
+      ctx.fillStyle = ALT_BORDER_COLOR;
       for (const {type, time} of tickGen) {
         const xPos = Math.floor(this.timeScale.timeToPx(time));
         if (xPos <= 0) continue;
@@ -144,7 +152,7 @@ export class OverviewTimelinePanel extends Panel {
     }
 
     // Draw bottom border.
-    ctx.fillStyle = '#dadada';
+    ctx.fillStyle = BORDER_COLOR;
     ctx.fillRect(0, size.height - 1, this.width, 1);
 
     // Draw semi-opaque rects that occlude the non-visible time range.
@@ -160,7 +168,7 @@ export class OverviewTimelinePanel extends Panel {
     ctx.fillRect(vizEndPx, headerHeight, this.width - vizEndPx, tracksHeight);
 
     // Draw brushes.
-    ctx.fillStyle = '#999';
+    ctx.fillStyle = ALT_BORDER_COLOR;
     ctx.fillRect(vizStartPx - 1, headerHeight, 1, tracksHeight);
     ctx.fillRect(vizEndPx, headerHeight, 1, tracksHeight);
 
