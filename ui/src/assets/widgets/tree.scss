@@ -16,7 +16,7 @@ $chevron-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
     .pf-tree-content {
       display: contents;
       &:hover {
-        background: $table-hover-color;
+        background: $pf-minimal-background-hover;
       }
       .pf-tree-left {
         background: inherit;

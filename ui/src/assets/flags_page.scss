@@ -32,7 +32,7 @@
 
   button {
     background: none;
-    border: 1px solid rgb(218, 220, 224);
+    border: 1px solid var(--border-color);
     border-radius: $pf-border-radius;
     color: rgb(25, 103, 210);
     font-size: 0.8125rem;
@@ -54,7 +54,7 @@
 
   select {
     grid-area: control;
-    background: white;
+    background: var(--main-background-color);
     border: 1px solid rgb(25, 103, 210);
     color: rgb(25, 103, 210);
     font-size: 0.8125rem;
@@ -75,5 +75,5 @@
 }
 
 .flag-widget:nth-child(2n + 1) {
-  background-color: #0000000a;
+  background-color: var(--alt-background-color);
 }

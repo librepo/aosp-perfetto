@@ -15,26 +15,26 @@
 @import "widgets/theme";
 
 :root {
-  --record-text-color: #333;
+  --record-text-color: var(--alt-foreground-color);
 }
 
 // The whole record page.
 .record-page {
   position: relative;
   overflow-y: scroll;
-  background-color: #fefefe;
   padding: 40px 20px;
+  background-color: inherit;
 }
 
 // The always-visible centered box that has menu and sections on the right.
 .record-container {
+  background-color: inherit;
   position: relative;
   max-width: 900px;
   min-height: 500px;
   margin: auto;
   border-radius: $pf-border-radius;
-  box-shadow: 0 1px 2px 0 #aaa, 0 1px 3px 1px #eee;
-  background-color: #fff;
+  box-shadow: 0 1px 2px 0 #aaa, 0 1px 3px 1px var(--alt-background-color);
   display: grid;
   grid-template-rows: auto 1fr;
   grid-template-areas:
@@ -212,7 +212,7 @@
   padding: 10px;
   display: flex;
   flex-direction: column;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border-color);
 
   .top-part {
     display: flex;
@@ -233,7 +233,7 @@
         border-radius: 10px;
         margin: 10px;
         text-align: center;
-        background-color: #eee;
+        background-color: var(--border-color);
         font-family: "Roboto", sans-serif;
         font-size: 17px;
         @media (max-width: 1280px) {
@@ -243,12 +243,12 @@
 
         &:hover {
           background-color: hsl(88, 50%, 84%);
-          box-shadow: 0 0 4px 0 #999;
+          box-shadow: 0 0 4px 0 var(--alt-border-color);
         }
 
         &.selected {
           background-color: hsl(88, 50%, 67%);
-          box-shadow: 0 0 4px 0 #999;
+          box-shadow: 0 0 4px 0 var(--alt-border-color);
         }
 
         &.disabled {
@@ -273,7 +273,7 @@
       button {
         font-weight: 300;
         margin: 3px;
-        color: #333;
+        color: var(--alt-foreground-color);
         font-size: 17px;
         font-family: "Roboto", sans-serif;
         align-items: center;
@@ -288,7 +288,7 @@
         @include transition();
         display: flex;
         align-items: center;
-        border: 1px solid #eee;
+        border: 1px solid var(--border-color);
         outline: none;
         margin: 4px;
         border-radius: 20px;
@@ -297,9 +297,10 @@
         &:hover,
         &:active {
           box-shadow: 0 0 4px 0 #ccc;
-          background-color: #fafafa;
+          background-color: var(--main-background-color);
         }
         i {
+          color: var(--alt-foreground-color);
           margin: 3px;
           align-items: center;
         }
@@ -321,11 +322,11 @@
     @include transition();
     margin-left: 10px;
     border-radius: 0;
-    border: 1px solid #eee;
+    border: 1px solid var(--border-color);
     outline: none;
     &:hover,
     &:active {
-      box-shadow: 0 0 6px #ccc;
+      box-shadow: 0 0 6px var(--alt-border-color);
     }
   }
 }
@@ -336,9 +337,8 @@
   .rec {
     color: #ee3326;
   }
-
-  background-color: #fcfcfc;
-  border-right: 1px solid #eee;
+  
+  border-right: 1px solid var(--alt-background-color);
   padding-bottom: 1em;
 
   header {
@@ -368,7 +368,7 @@
     letter-spacing: 0.5px;
     font-family: "Roboto", sans-serif;
     font-weight: 600;
-    color: #666;
+    color: var(--main-foreground-color);
     display: grid;
     grid-template-columns: 50px 1fr;
     grid-template-rows: 40px 1fr;
@@ -432,7 +432,6 @@
 
 .record-section {
   grid-area: section;
-  background: #fff;
   transition: opacity 0.25s ease;
   opacity: 0;
   display: none;
@@ -525,13 +524,13 @@
 
     input {
       border-radius: 20px;
-      border: 1px solid #eee;
+      border: 1px solid var(--alt-background-color);
       line-height: 36px;
       padding: 0 10px;
       font-size: 18px;
       font-family: "Roboto Condensed", sans-serif;
       font-weight: 300;
-      color: #666;
+      color: var(--main-foreground-color);
       flex-grow: 1;
       margin-right: 10px;
       margin-left: 10px;
@@ -567,7 +566,7 @@
     font-family: "Roboto", sans-serif;
     font-size: 20px;
     padding: 15px 10px;
-    color: #333;
+    color: var(--alt-foreground-color);
     letter-spacing: 0.5px;
   }
 
@@ -591,7 +590,7 @@
     }
 
     &:nth-of-type(2n) {
-      background-color: #f9f9f9;
+      background-color: var(--alt-background-color);
     }
 
     > img {
@@ -609,7 +608,7 @@
         opacity: 1;
       }
       > label {
-        color: #333;
+        color: var(--alt-foreground-color);
         input[type="checkbox"]::after {
           background: hsl(207, 60%, 60%);
         }
@@ -622,7 +621,7 @@
       font-family: "Roboto", sans-serif;
       font-size: 20px;
       font-weight: 400;
-      color: #999;
+      color: var(--alt-border-color);
 
       // The per-probe on-off switch.
       input[type="checkbox"] {
@@ -714,7 +713,7 @@
         opacity: 1;
       }
       > label {
-        color: #333;
+        color: var(--alt-foreground-color);
         input[type="checkbox"]::after {
           background: hsl(207, 60%, 60%);
         }
@@ -776,7 +775,7 @@
     > div.descr {
       padding-left: 36px;
       font-size: 12px;
-      color: #666;
+      color: var(--main-foreground-color);
     }
   } // toggle
 
@@ -800,7 +799,7 @@
       border-radius: 15px;
       margin: 5px;
       text-align: center;
-      background-color: #eee;
+      background-color: var(--alt-background-color);
       font-family: "Roboto", sans-serif;
       font-size: 20px;
       @media (max-width: 1280px) {
@@ -810,12 +809,12 @@
 
       &:hover {
         background-color: hsl(88, 50%, 84%);
-        box-shadow: 0 0 4px 0 #999;
+        box-shadow: 0 0 4px 0 var(--alt-border-color);
       }
 
       &.selected {
         background-color: hsl(88, 50%, 67%);
-        box-shadow: 0 0 4px 0 #999;
+        box-shadow: 0 0 4px 0 var(--alt-border-color);
       }
 
       img {
@@ -858,7 +857,7 @@
     > header {
       @include transition(0.3s);
       opacity: 0.6;
-      color: #333;
+      color: var(--alt-foreground-color);
       grid-area: hdr;
     }
 
@@ -871,7 +870,7 @@
     &.thin > header.descr {
       grid-area: descr;
       font-size: 12px;
-      color: #666;
+      color: var(--main-foreground-color);
       height: 20px;
       line-height: 20px;
     }
@@ -884,7 +883,7 @@
     > i {
       grid-area: icon;
       font-size: 32px;
-      color: #333;
+      color: var(--alt-foreground-color);
     }
 
     input[type="range"] {
@@ -939,16 +938,16 @@
     .spinner {
       @include transition();
       grid-area: label;
-      border: 1px solid #fafafa;
-      border-bottom: 2px solid #ddd;
+      border: 1px solid var(--border-color);
+      border-bottom: 2px solid var(--alt-border-color);
       padding: 0 5px;
       border-radius: 2px;
-      background-color: rgba(255, 255, 255, 60%);
       font-family: "Roboto", sans-serif;
       font-size: 16px;
       font-weight: 100;
       height: 35px;
       outline: none;
+      background-color: var(--main-background-color);
 
       &::-webkit-inner-spin-button,
       &::-webkit-outer-spin-button,
@@ -987,17 +986,16 @@
       margin-top: -5px;
     }
   }
-
   .chrome-categories {
+    margin: var(--record-section-padding) 0;
     padding-top: 8px;
     padding-bottom: 8px;
     display: flex;
     flex-direction: row;
     gap: 8px;
   }
-
   .dropdown {
-    border: 1px solid #eee;
+    border: 1px solid var(--alt-background-color);
     outline: none;
     -webkit-appearance: none;
 
@@ -1013,7 +1011,7 @@
 
     option {
       padding: 2.5px 5px;
-      border-bottom: 1px solid #eee;
+      border-bottom: 1px solid var(--alt-background-color);
       &:hover {
         background-color: hsl(214, 80%, 90%);
       }
@@ -1052,8 +1050,8 @@
       }
       option {
         &:nth-of-type(3n + 1) {
-          border-left: 1px solid #eee;
-          border-right: 1px solid #eee;
+          border-left: 1px solid var(--alt-background-color);
+          border-right: 1px solid var(--alt-background-color);
         }
         margin: 0;
       }
@@ -1068,8 +1066,8 @@
         }
         option {
           &:nth-of-type(2n + 1) {
-            border-left: 1px solid #eee;
-            border-right: 1px solid #eee;
+            border-left: 1px solid var(--alt-background-color);
+            border-right: 1px solid var(--alt-background-color);
           }
           margin: 0;
         }
@@ -1088,7 +1086,7 @@
   textarea.extra-input {
     width: 100%;
     height: 60px;
-    border: 1px solid #eee;
+    border: 1px solid var(--alt-background-color);
     resize: none;
     outline: none;
     font-family: var(--monospace-font);
@@ -1107,7 +1105,7 @@
     label,
     select {
       font-weight: 100;
-      color: #333;
+      color: var(--alt-foreground-color);
       font-size: 16px;
       font-family: "Roboto", sans-serif;
     }
@@ -1126,7 +1124,7 @@
       @include transition();
       margin-left: 10px;
       border-radius: 0;
-      border: 1px solid #eee;
+      border: 1px solid var(--alt-background-color);
       outline: none;
 
       &:hover,
@@ -1147,7 +1145,7 @@
         border-radius: 10px;
         text-align: center;
         margin: 3px;
-        background-color: #eee;
+        background-color: var(--alt-background-color);
         font-family: "Roboto", sans-serif;
         flex-grow: 1;
         font-size: 17px;
@@ -1158,12 +1156,12 @@
 
         &:hover {
           background-color: hsl(88, 50%, 84%);
-          box-shadow: 0 0 4px 0 #999;
+          box-shadow: 0 0 4px 0 var(--alt-border-color);
         }
 
         &.selected {
           background-color: hsl(88, 50%, 67%);
-          box-shadow: 0 0 4px 0 #999;
+          box-shadow: 0 0 4px 0 var(--alt-border-color);
         }
       }
     }
@@ -1180,7 +1178,7 @@
       background-color: hsl(88, 50%, 67%);
 
       &:hover {
-        box-shadow: 0 0 4px 0 #999;
+        box-shadow: 0 0 4px 0 var(--alt-border-color);
       }
     }
 
@@ -1196,7 +1194,7 @@
       background-color: hsl(88, 50%, 67%);
     }
     ::-webkit-progress-bar {
-      background-color: #eee;
+      background-color: var(--alt-background-color);
     }
   }
 } // record-section
@@ -1217,7 +1215,7 @@
   line-height: 25px;
   font-size: smaller;
   padding: 2px 4px;
-  border: 1px solid #eee;
+  border: 1px solid var(--alt-background-color);
   margin: 2px;
   border-radius: 9px;
 }
@@ -1236,7 +1234,7 @@ a.inline-chip:visited {
   margin: var(--record-section-padding);
   background-color: #111;
   border-radius: 4px;
-  box-shadow: 0 0 12px #999;
+  box-shadow: 0 0 12px var(--alt-border-color);
 
   @keyframes ripple {
     0% {
@@ -1294,7 +1292,7 @@ a.inline-chip:visited {
     right: 20px;
     color: white;
     border-radius: 100%;
-    background-color: #333;
+    background-color: var(--alt-foreground-color);
     box-shadow: 0 0 2px rgba(255, 255, 255, 200);
     padding: 5px;
     font-size: 16px;

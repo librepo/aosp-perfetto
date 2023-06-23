@@ -177,7 +177,7 @@
 .modal-logs,
 .modal-bash {
   white-space: pre-wrap;
-  border: 1px solid #999;
+  border: 1px solid var(--alt-border-color);
   background: #eee;
   font-size: 10px;
   font-family: var(--monospace-font);

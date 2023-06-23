@@ -14,6 +14,10 @@
 
 @import "widgets/theme";
 
+.home-page.page{
+  display: grid;
+}
+
 .home-page {
   text-align: center;
   align-items: center;
@@ -35,7 +39,6 @@
       text-align: center;
       font-family: "Roboto", sans-serif;
       font-weight: 400;
-      color: #333;
     }
 
     .channel-select {
@@ -129,7 +132,8 @@
     text-decoration: none;
     font-family: "Roboto", sans-serif;
     font-weight: 400;
-    color: #333;
+    color: var(--main-foreground-color);
+    background-color: var(--main-background-color);
     font-size: 15px;
   }
 } // .home-page
