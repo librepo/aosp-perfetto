@@ -13,10 +13,15 @@
 // limitations under the License.
 
 import {assertTrue} from '../base/logging';
-import {Span, tpDurationToSeconds} from '../common/time';
-import {TPDuration, TPTime, TPTimeSpan} from '../common/time';
+import {
+  Span,
+  TPDuration,
+  tpDurationToSeconds,
+  TPTime,
+  TPTimeSpan,
+} from '../common/time';
 
-import {TRACK_BORDER_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
+import {getCssStr, TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
 import {TimeScale} from './time_scale';
 
@@ -211,7 +216,7 @@ export function drawGridLines(
     ctx: CanvasRenderingContext2D,
     width: number,
     height: number): void {
-  ctx.strokeStyle = TRACK_BORDER_COLOR;
+  ctx.strokeStyle = getCssStr('--border-color');
   ctx.lineWidth = 1;
 
   const {earliest, latest} = globals.frontendLocalState.visibleWindow;
