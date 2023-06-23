@@ -14,6 +14,10 @@
 
 @import "widgets/theme";
 
+.home-page.page{
+  display: grid;
+}
+
 .home-page {
   display: grid;
   align-items: stretch;
@@ -45,7 +49,7 @@
       margin: 25px;
       text-align: center;
       font-family: $pf-font;
-      color: #333;
+      font-weight: 400;
     }
 
     .channel-select {
@@ -168,6 +172,9 @@
     align-self: center;
     text-decoration: none;
     font-family: $pf-font;
-    color: #333;
+    font-weight: 400;
+    color: var(--main-foreground-color);
+    background-color: var(--main-background-color);
+    font-size: 15px;
   }
 } // .home-page
