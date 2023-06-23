@@ -13,9 +13,20 @@
 // limitations under the License.
 
 import {assertTrue} from '../base/logging';
+<<<<<<< PATCH SET (d448b0 Color Literals into a Color Palette)
+import {
+  Span,
+  TPDuration,
+  tpDurationToSeconds,
+  TPTime,
+  TPTimeSpan,
+  timestampOffset,
+} from '../common/time';
+=======
 import {duration, Span, time, Time} from '../base/time';
+>>>>>>> BASE      (870ace Merge "tp: Use CEngine when comparing int against double col)
 
-import {TRACK_BORDER_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
+import {BORDER_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
 import {TimeScale} from './time_scale';
 
@@ -185,7 +196,7 @@ export function drawGridLines(
     ctx: CanvasRenderingContext2D,
     width: number,
     height: number): void {
-  ctx.strokeStyle = TRACK_BORDER_COLOR;
+  ctx.strokeStyle = BORDER_COLOR;
   ctx.lineWidth = 1;
 
   const span = globals.frontendLocalState.visibleTimeSpan;

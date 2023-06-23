@@ -14,6 +14,10 @@
 
 @import "widgets/theme";
 
+.home-page.page{
+  display: grid;
+}
+
 .home-page {
   display: grid;
   align-items: stretch;
@@ -44,8 +48,13 @@
       font-size: 60px;
       margin: 25px;
       text-align: center;
+<<<<<<< PATCH SET (d448b0 Color Literals into a Color Palette)
+      font-family: "Roboto", sans-serif;
+      font-weight: 400;
+=======
       font-family: $pf-font;
       color: #333;
+>>>>>>> BASE      (870ace Merge "tp: Use CEngine when comparing int against double col)
     }
 
     .channel-select {
@@ -167,7 +176,15 @@
     grid-area: footer;
     align-self: center;
     text-decoration: none;
+<<<<<<< PATCH SET (d448b0 Color Literals into a Color Palette)
+    font-family: "Roboto", sans-serif;
+    font-weight: 400;
+    color: var(--main-foreground-color);
+    background-color: var(--main-background-color);
+    font-size: 15px;
+=======
     font-family: $pf-font;
     color: #333;
+>>>>>>> BASE      (870ace Merge "tp: Use CEngine when comparing int against double col)
   }
 } // .home-page

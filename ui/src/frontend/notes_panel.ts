@@ -28,7 +28,12 @@ import {
   bottomTabRegistry,
   NewBottomTabArgs,
 } from './bottom_tab';
+<<<<<<< PATCH SET (d448b0 Color Literals into a Color Palette)
+import {ALT_BORDER_COLOR, MAIN_FOREGROUND_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
+import {PerfettoMouseEvent} from './events';
+=======
 import {TRACK_SHELL_WIDTH} from './css_constants';
+>>>>>>> BASE      (870ace Merge "tp: Use CEngine when comparing int against double col)
 import {globals} from './globals';
 import {
   getMaxMajorTicks,
@@ -116,7 +121,7 @@ export class NotesPanel extends Panel {
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
     let aNoteIsHovered = false;
 
-    ctx.fillStyle = '#999';
+    ctx.fillStyle = ALT_BORDER_COLOR;
     ctx.fillRect(TRACK_SHELL_WIDTH - 2, 0, 2, size.height);
 
     ctx.save();
@@ -183,7 +188,7 @@ export class NotesPanel extends Panel {
         ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
         ctx.fillRect(
             left + FLAG_WIDTH + 2, size.height + 2, measured.width + 2, -12);
-        ctx.fillStyle = '#3c4b5d';
+        ctx.fillStyle = MAIN_FOREGROUND_COLOR;
         ctx.fillText(summary, left + FLAG_WIDTH + 3, size.height + 1);
       }
     }

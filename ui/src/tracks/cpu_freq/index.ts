@@ -41,8 +41,18 @@ import {
   NUM,
   NUM_NULL,
   QueryResult,
+<<<<<<< PATCH SET (d448b0 Color Literals into a Color Palette)
+} from '../../common/query_result';
+import {TPDuration, TPTime} from '../../common/time';
+import {TrackData} from '../../common/track_data';
+import {TrackController} from '../../controller/track_controller';
+import {checkerboardExcept} from '../../frontend/checkerboard';
+import {CPU_IDLE_COLOR} from '../../frontend/css_constants';
+import {globals} from '../../frontend/globals';
+import {NewTrackArgs, Track} from '../../frontend/track';
+=======
 } from '../../trace_processor/query_result';
-
+>>>>>>> BASE      (870ace Merge "tp: Use CEngine when comparing int against double col)
 
 export const CPU_FREQ_TRACK_KIND = 'CpuFreqTrack';
 
@@ -381,7 +391,7 @@ class CpuFreqTrack extends TrackAdapter<Config, Data> {
     ctx.stroke();
 
     // Draw CPU idle rectangles that overlay the CPU freq graph.
-    ctx.fillStyle = `rgba(240, 240, 240, 1)`;
+    ctx.fillStyle = CPU_IDLE_COLOR;
 
     for (let i = startIdx; i < endIdx; i++) {
       if (data.lastIdleValues[i] < 0) {

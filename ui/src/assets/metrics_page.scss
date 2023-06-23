@@ -28,12 +28,30 @@
   overflow-y: scroll;
   overflow-x: hidden;
 
+<<<<<<< PATCH SET (d448b0 Color Literals into a Color Palette)
+  .metric-run-button {
+    background-color: var(--main-foreground-color);
+    color: var(--main-background-color);
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-weight: bold;
+    font-family: "Roboto";
+  }
+
+  select {
+    margin: 10px;
+    font-family: "Roboto";
+    font-size: 1em;
+    border: 1px solid var(--alt-border-color);
+    background-color: var(--main-background-color);
+=======
   & > * {
     margin-bottom: 1rem;
+>>>>>>> BASE      (870ace Merge "tp: Use CEngine when comparing int against double col)
   }
 
   pre {
-    background-color: #eee;
+    background-color: var(--alt-background-color);
     padding: 20px;
     font-family: "Roboto Mono";
     line-height: 1.5em;
