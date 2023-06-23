@@ -30,15 +30,14 @@ CREATE_TABLE_VIEW_PATTERN = (
     fr'({LOWER_NAME})\s*(?:AS|USING)?.*')
 
 CREATE_FUNCTION_PATTERN = (
-    r"SELECT\s*CREATE_FUNCTION\(\s*"
     # Function name: we are matching everything [A-Z]* between ' and ).
-    fr"'\s*({UPPER_NAME})\s*\("
-    # Args: anything before closing bracket with '.
-    fr"({ANY_WORDS})\)',\s*"
+    fr"CREATE\s*PERFETTO\s*FUNCTION\s*({UPPER_NAME})\s*"
+    # Args: anything before closing bracket.
+    fr"\s*\(\s*({ANY_WORDS})\s*\)\s*"
     # Type: [A-Z]* between two '.
-    fr"'({TYPE})',\s*"
+    fr"\s*RETURNS\s*({TYPE})\s*AS\s*"
     # Sql: Anything between ' and ');. We are catching \'.
-    fr"'({SQL})'\s*\);")
+    fr"\s*({SQL});"),
 
 CREATE_VIEW_FUNCTION_PATTERN = (
     r"SELECT\s*CREATE_VIEW_FUNCTION\(\s*"
