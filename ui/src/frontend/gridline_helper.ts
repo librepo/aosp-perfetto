@@ -15,13 +15,20 @@
 import {assertTrue} from '../base/logging';
 import {
   Span,
+<<<<<<< PATCH SET (02b2fa Color Literals into a Color Palette)
+  TPDuration,
+  tpDurationToSeconds,
+  TPTime,
+  TPTimeSpan,
+=======
   timestampOffset,
   TPDuration,
   tpDurationToSeconds,
   TPTime,
+>>>>>>> BASE      (e21796 Merge "docs: add note on JSON trace support")
 } from '../common/time';
 
-import {TRACK_BORDER_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
+import {BORDER_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
 import {TimeScale} from './time_scale';
 
@@ -216,7 +223,7 @@ export function drawGridLines(
     ctx: CanvasRenderingContext2D,
     width: number,
     height: number): void {
-  ctx.strokeStyle = TRACK_BORDER_COLOR;
+  ctx.strokeStyle = BORDER_COLOR;
   ctx.lineWidth = 1;
 
   const span = globals.frontendLocalState.visibleTimeSpan;

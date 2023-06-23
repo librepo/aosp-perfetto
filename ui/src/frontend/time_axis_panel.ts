@@ -24,7 +24,7 @@ import {
   tpTimeToSeconds,
 } from '../common/time';
 
-import {TRACK_SHELL_WIDTH} from './css_constants';
+import {ALT_BORDER_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
 import {
   getMaxMajorTicks,
@@ -41,7 +41,7 @@ export class TimeAxisPanel extends Panel {
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
-    ctx.fillStyle = '#999';
+    ctx.fillStyle = ALT_BORDER_COLOR;
     ctx.textAlign = 'left';
     ctx.font = '11px Roboto Condensed';
 
