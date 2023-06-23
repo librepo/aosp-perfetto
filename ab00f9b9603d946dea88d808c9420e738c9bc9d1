@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8bd23c4_b9299001",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-23T12:28:35Z",
+      "side": 1,
+      "message": "Rebased to head; subsequent uploads to address the main comments, thanks!",
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41c568af_e05a17ba",
@@ -41,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4913fdff_68723c9a",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-23T12:28:35Z",
+      "side": 1,
+      "message": "Also fixed in aosp/2620837, thanks!",
+      "parentUuid": "41c568af_e05a17ba",
+      "range": {
+        "startLine": 830,
+        "startChar": 0,
+        "endLine": 832,
+        "endChar": 0
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf39f567_33cf8647",
@@ -54,6 +95,30 @@
       "writtenOn": "2023-06-22T12:26:51Z",
       "side": 1,
       "message": "Would the following work?\n\n```\ndetailsPanelConfig: {\n  kind: args.detailsPanelConfig.kind,\n  config: {\n    id: args.id,\n    ...args.detailsPanelConfig.config,\n  },\n},\n```",
+      "range": {
+        "startLine": 839,
+        "startChar": 26,
+        "endLine": 839,
+        "endChar": 50
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3cf508c_6c9fe8aa",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-23T12:28:35Z",
+      "side": 1,
+      "message": "Hi! This was fixed based on your comments on aosp/2620837",
+      "parentUuid": "bf39f567_33cf8647",
       "range": {
         "startLine": 839,
         "startChar": 26,
@@ -117,6 +182,30 @@
       "writtenOn": "2023-06-22T12:26:51Z",
       "side": 1,
       "message": "I really don\u0027t understand what is going on here, tbh. In particular, I wonder why are we selecting the Chrome slice rather than the generic slice?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 48
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "949a330f_72fdb520",
+        "filename": "ui/src/frontend/sql/scroll_jank/event_latency_slice.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-23T12:28:35Z",
+      "side": 1,
+      "message": "So the Input event latency slices show the Chrome Slice panel, rather than a generic one.",
+      "parentUuid": "f40459c2_06a65e2f",
       "range": {
         "startLine": 104,
         "startChar": 0,
