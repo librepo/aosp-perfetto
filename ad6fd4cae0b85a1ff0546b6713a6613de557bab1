@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c260968a_34d48537",
+        "filename": "ui/src/frontend/query_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-23T12:26:57Z",
+      "side": 1,
+      "message": "I don\u0027t think that we would want this function, we just need to use our time types more consistently :).\n\nThis value ultimately comes from [this line](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/common/queries.ts;l\u003d59;drc\u003d5ef8e58a4a336e52c8c6c9ab1e6d00321b019fe8), so I think we should add our own `now` function (returning our `Timestamp` type) which will call `performance.now` inside, and then we will be able to use our types downstream.",
+      "parentUuid": "89a56d42_0ddd3c9a",
+      "revId": "ad6fd4cae0b85a1ff0546b6713a6613de557bab1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4182c8d1_7d8b08cb",
         "filename": "ui/src/frontend/raf_scheduler.ts",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-23T12:16:05Z",
       "side": 1,
       "message": "Suggestion: Maybe we should cancel the delayed redraw if this is called.",
+      "revId": "ad6fd4cae0b85a1ff0546b6713a6613de557bab1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "602e891a_c2b68617",
+        "filename": "ui/src/frontend/raf_scheduler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-23T12:26:57Z",
+      "side": 1,
+      "message": "There is an opportunity to make rafScheduler smarter and integrate these methods better, but it\u0027s going to be a non-trivial change with non-trivial implications, so I\u0027ll leave it for later.",
+      "parentUuid": "4182c8d1_7d8b08cb",
       "revId": "ad6fd4cae0b85a1ff0546b6713a6613de557bab1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
