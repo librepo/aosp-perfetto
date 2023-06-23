@@ -28,9 +28,9 @@ import {TPDuration, TPTime} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {TrackController} from '../../controller/track_controller';
 import {checkerboardExcept} from '../../frontend/checkerboard';
+import {CPU_IDLE_COLOR} from '../../frontend/css_constants';
 import {globals} from '../../frontend/globals';
 import {NewTrackArgs, Track} from '../../frontend/track';
-
 
 export const CPU_FREQ_TRACK_KIND = 'CpuFreqTrack';
 
@@ -374,7 +374,7 @@ class CpuFreqTrack extends Track<Config, Data> {
     ctx.stroke();
 
     // Draw CPU idle rectangles that overlay the CPU freq graph.
-    ctx.fillStyle = `rgba(240, 240, 240, 1)`;
+    ctx.fillStyle = CPU_IDLE_COLOR;
 
     for (let i = 0; i < data.lastIdleValues.length; i++) {
       if (data.lastIdleValues[i] < 0) {
