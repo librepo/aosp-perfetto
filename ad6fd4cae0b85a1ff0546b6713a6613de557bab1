@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89a56d42_0ddd3c9a",
+        "filename": "ui/src/frontend/query_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-23T12:16:05Z",
+      "side": 1,
+      "message": "Nit: We should add a new `tpTimeFromMillis()` in `time.ts` and use that.",
+      "revId": "ad6fd4cae0b85a1ff0546b6713a6613de557bab1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4182c8d1_7d8b08cb",
+        "filename": "ui/src/frontend/raf_scheduler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-23T12:16:05Z",
+      "side": 1,
+      "message": "Suggestion: Maybe we should cancel the delayed redraw if this is called.",
+      "revId": "ad6fd4cae0b85a1ff0546b6713a6613de557bab1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
