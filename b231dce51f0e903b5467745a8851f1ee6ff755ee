@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "678faf5b_34af7d09",
+        "filename": "ui/src/frontend/sql_table/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-23T00:22:44Z",
+      "side": 1,
+      "message": "Both Columns and Filters are objects — added an explicit disclaimer that the user should pass the object which was returned by getFilters here.",
+      "parentUuid": "f2d79627_230f39cc",
+      "revId": "b231dce51f0e903b5467745a8851f1ee6ff755ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "047aa5ea_6da757ba",
@@ -69,6 +87,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "decf4841_b927c8c2",
+        "filename": "ui/src/frontend/sql_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-23T00:22:44Z",
+      "side": 1,
+      "message": "Acknowledged.\n\nWill tackle in a separate patch, given this wasn\u0027t added by this patch.",
+      "parentUuid": "047aa5ea_6da757ba",
+      "revId": "b231dce51f0e903b5467745a8851f1ee6ff755ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9dce3ce_1c2b0bf8",
@@ -82,6 +118,24 @@
       "writtenOn": "2023-06-22T11:03:55Z",
       "side": 1,
       "message": "Please can we have a widgets table entry for this",
+      "revId": "b231dce51f0e903b5467745a8851f1ee6ff755ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e0bfa03_b4f3e0bb",
+        "filename": "ui/src/frontend/widgets/select.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-23T00:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9dce3ce_1c2b0bf8",
       "revId": "b231dce51f0e903b5467745a8851f1ee6ff755ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
