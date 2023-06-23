@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdadec02_aa5b318d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-23T06:31:56Z",
+      "side": 1,
+      "message": "Marking comment as resolved, as the bug should be fixed, and the display/css is being addressed in the other comments.",
+      "parentUuid": "a7201fab_efcc8fb7",
+      "revId": "b0352cfc232565433d11fffa3e8c2bab8aa0cde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61858a37_7b1679cf",
