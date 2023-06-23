@@ -17,20 +17,30 @@
 // loaded, the CSS might not be ready yet.
 export let TRACK_SHELL_WIDTH = 100;
 export let SIDEBAR_WIDTH = 100;
-export let TRACK_BORDER_COLOR = '#ffc0cb';
 export let TOPBAR_HEIGHT = 48;
 export let SELECTION_STROKE_COLOR = '#00344596';
 export let SELECTION_FILL_COLOR = '#8398e64d';
 export let OVERVIEW_TIMELINE_NON_VISIBLE_COLOR = '#c8c8c8cc';
 export let DEFAULT_DETAILS_CONTENT_HEIGHT = 280;
 export const SELECTED_LOG_ROWS_COLOR = '#D2EFE0';
-export let BACKGROUND_COLOR = '#ffffff';
-export let FOREGROUND_COLOR = '#222';
+
+export let MAIN_BACKGROUND_COLOR ='#ffffff'; // #ffffff
+export let ALT_BACKGROUND_COLOR ='#eff2f5';
+export let EXPANDED_BACKGROUND_COLOR ='#262f3b';
+export let HOVER_BACKGROUND_COLOR ='#4966a2';
+export let INPUT_BACKGROUND_COLOR ='#3d5688';
+export let OVERVIEW_BACKGROUND_COLOR = '#fffffff';
+export let MAIN_FOREGROUND_COLOR ='#3c4b5d';
+export let ALT_FOREGROUND_COLOR ='#121212';
+export let ACCENT_COLOR ='#c7d0db';
+export let ACTIVE_COLOR ='#243e71';
+export let BORDER_COLOR ='#dadada';
+export let ALT_BORDER_COLOR ='#999';
+export let CPU_IDLE_COLOR = '#f0f0f0';
 
 export function initCssConstants() {
   TRACK_SHELL_WIDTH = getCssNum('--track-shell-width') || TRACK_SHELL_WIDTH;
   SIDEBAR_WIDTH = getCssNum('--sidebar-width') || SIDEBAR_WIDTH;
-  TRACK_BORDER_COLOR = getCssStr('--track-border-color') || TRACK_BORDER_COLOR;
   TOPBAR_HEIGHT = getCssNum('--topbar-height') || TOPBAR_HEIGHT;
   SELECTION_STROKE_COLOR =
       getCssStr('--selection-stroke-color') || SELECTION_STROKE_COLOR;
@@ -41,14 +51,30 @@ export function initCssConstants() {
       OVERVIEW_TIMELINE_NON_VISIBLE_COLOR;
   DEFAULT_DETAILS_CONTENT_HEIGHT =
       getCssNum('--details-content-height') || DEFAULT_DETAILS_CONTENT_HEIGHT;
-  BACKGROUND_COLOR = getCssStr('--main-background-color') || BACKGROUND_COLOR;
-  FOREGROUND_COLOR = getCssStr('--main-foreground-color') || FOREGROUND_COLOR;
+
+  MAIN_BACKGROUND_COLOR = getCssStr('--main-background-color') || MAIN_BACKGROUND_COLOR;
+  ALT_BACKGROUND_COLOR = getCssStr('--alt-background-color') || ALT_BACKGROUND_COLOR;
+  EXPANDED_BACKGROUND_COLOR = getCssStr('--expanded-background-color') || EXPANDED_BACKGROUND_COLOR;
+  HOVER_BACKGROUND_COLOR = getCssStr('--hover-background-color') || HOVER_BACKGROUND_COLOR;
+  INPUT_BACKGROUND_COLOR = getCssStr('--input-background-color') || INPUT_BACKGROUND_COLOR;
+  OVERVIEW_BACKGROUND_COLOR = getCssStr('--overview-background-color') || OVERVIEW_BACKGROUND_COLOR;
+  MAIN_FOREGROUND_COLOR = getCssStr('--main-foreground-color') || MAIN_FOREGROUND_COLOR;
+  ALT_FOREGROUND_COLOR = getCssStr('--alt-foreground-color') || ALT_FOREGROUND_COLOR;
+  ACCENT_COLOR = getCssStr('--accent-color') || ACCENT_COLOR;
+  ACTIVE_COLOR = getCssStr('--active-color') || ACTIVE_COLOR;
+  BORDER_COLOR = getCssStr('--border-color') || BORDER_COLOR;
+  ALT_BORDER_COLOR = getCssStr('--alt-border-color') || ALT_BORDER_COLOR;
+  CPU_IDLE_COLOR = getCssStr('--cpu-idle-color') || CPU_IDLE_COLOR;
 }
 
-function getCssStr(prop: string): string|undefined {
-  if (typeof window === 'undefined') return undefined;
-  const body = window.document.body;
-  return window.getComputedStyle(body).getPropertyValue(prop);
+export function getCssStr(prop: string): string {
+  if (typeof window === 'undefined') return '';
+  const doc = window.document.documentElement;
+  return window.getComputedStyle(doc).getPropertyValue(prop).trim();
+}
+
+export function setCssStr(prop: string, value: string): void {
+  window.document.documentElement.style.setProperty(prop, value);
 }
 
 function getCssNum(prop: string): number|undefined {
