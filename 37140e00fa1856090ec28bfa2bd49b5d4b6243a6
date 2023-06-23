@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa4c3e3_4d37729a",
+        "filename": "ui/src/frontend/store.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-23T09:17:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56e2ba29_37e0a2aa",
+      "revId": "37140e00fa1856090ec28bfa2bd49b5d4b6243a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f0db426_58e2671e",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-06-22T20:25:34Z",
       "side": 1,
       "message": "We have some other similar cases to this. Maybe we should try to put them all into a `static_initialisers.ts` file somewhere which we ensure is imported first.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "37140e00fa1856090ec28bfa2bd49b5d4b6243a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a25834fe_720c93d9",
+        "filename": "ui/src/frontend/store.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-23T09:17:36Z",
+      "side": 1,
+      "message": "Just a note to say we also need to make sure it also works for unit tests. Having to call `enablePatches()` at the top of every test file might be a pain.\n\nOn that note, I\u0027m not entirely convinced we need patches at all. The only place I could see them actually being used was to work out whether or not to run the controllers in the frontend, which I think can be done by comparing the old and new states for equality.",
+      "parentUuid": "1f0db426_58e2671e",
       "range": {
         "startLine": 32,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94148823_0b500b90",
+        "filename": "ui/src/frontend/store.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-23T09:17:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e6f9dff_872c3ddd",
+      "range": {
+        "startLine": 130,
+        "startChar": 14,
+        "endLine": 130,
+        "endChar": 25
+      },
+      "revId": "37140e00fa1856090ec28bfa2bd49b5d4b6243a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "074c14a8_15f7bbda",
@@ -104,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c822ad_37d77bd3",
+        "filename": "ui/src/frontend/store.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-23T09:17:36Z",
+      "side": 1,
+      "message": "Good point. I originally wanted to avoid the issue of having to clear up subscriptions on the parent when the proxy goes out of scope. I suppose this can be managed with \"using\" when it lands but until that lands we\u0027ll have to remember to clean it up manually in the meantime.",
+      "parentUuid": "074c14a8_15f7bbda",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 7
+      },
+      "revId": "37140e00fa1856090ec28bfa2bd49b5d4b6243a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0aa3c14f_3d024c88",
@@ -117,6 +207,30 @@
       "writtenOn": "2023-06-22T20:25:34Z",
       "side": 1,
       "message": "I don\u0027t think we need it here in the test but I think we need it somewhere",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "37140e00fa1856090ec28bfa2bd49b5d4b6243a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70d0fb38_1946a4eb",
+        "filename": "ui/src/frontend/store_unittest.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-23T09:17:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0aa3c14f_3d024c88",
       "range": {
         "startLine": 18,
         "startChar": 0,
