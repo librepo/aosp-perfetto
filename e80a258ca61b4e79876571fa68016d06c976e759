@@ -46,6 +46,30 @@
       },
       "revId": "e80a258ca61b4e79876571fa68016d06c976e759",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1fd38f7_9dc8882b",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-24T16:28:36Z",
+      "side": 1,
+      "message": "Never mind on the first part too. LGTM.",
+      "parentUuid": "0b9d1325_f283ac5e",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 3
+      },
+      "revId": "e80a258ca61b4e79876571fa68016d06c976e759",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
