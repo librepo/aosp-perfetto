@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b5ff911_3e0193ee",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-24T15:00:11Z",
+      "side": 1,
+      "message": "```suggestion\n\n  // If |rm| is a range, we can simply \n  if (rm-\u003eIsRange()) {\n    if (res.IsBitVector()) {\n      *rm \u003d RowMap(std::move(res).TakeIfBitVector());\n      return;\n    }\n    Range range_res \u003d std::move(res).TakeIfRange();\n    *rm \u003d RowMap(range_res.start, range_res.end);\n    return;\n  }\n\n  if (res.IsBitVector()) {\n    rm-\u003eIntersect(RowMap(std::move(res).TakeIfBitVector()));\n    return;\n  }\n  Range range_res \u003d std::move(res).TakeIfRange();\n  rm-\u003eIntersect(RowMap(range_res.start, range_res.end));\n```\n\nCan we also make TakeIfBitVector/TakeIfRange `\u0026\u0026` in this CL to force std::move everywhere?",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 3
+      },
+      "revId": "e80a258ca61b4e79876571fa68016d06c976e759",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
