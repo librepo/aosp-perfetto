@@ -22,6 +22,30 @@
       },
       "revId": "e80a258ca61b4e79876571fa68016d06c976e759",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b9d1325_f283ac5e",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-24T15:54:30Z",
+      "side": 1,
+      "message": "Never mind on the last part: I tackled it in aosp/2637711",
+      "parentUuid": "8b5ff911_3e0193ee",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 3
+      },
+      "revId": "e80a258ca61b4e79876571fa68016d06c976e759",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
