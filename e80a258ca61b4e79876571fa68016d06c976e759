@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b5eb9f2_7c6d97e1",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-24T16:29:23Z",
+      "side": 1,
+      "message": "Can you leave a comment explaining why we\u0027re doing this though?",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 22
+      },
+      "revId": "e80a258ca61b4e79876571fa68016d06c976e759",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b5ff911_3e0193ee",
         "filename": "src/trace_processor/db/query_executor.cc",
         "patchSetId": 1
