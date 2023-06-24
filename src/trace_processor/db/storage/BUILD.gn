@@ -22,12 +22,15 @@ source_set("storage") {
     "numeric_storage.h",
     "storage.cc",
     "storage.h",
+    "string_storage.cc",
+    "string_storage.h",
     "types.h",
   ]
   deps = [
     "../../../../gn:default_deps",
     "../../../../include/perfetto/trace_processor:basic_types",
     "../../containers",
+    "../../util:glob",
   ]
 }
 
