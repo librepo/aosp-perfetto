@@ -178,17 +178,22 @@ void QueryExecutor::LinearSearch(const Constraint& c,
     }
   }
 
+  if (rm->IsRange()) {
+    if (res.IsRange()) {
+      Range range = std::move(res).TakeIfRange();
+      *rm = RowMap(range.start, range.end);
+    } else {
+      *rm = RowMap(std::move(res).TakeIfBitVector());
+    }
+    return;
+  }
+
   if (res.IsRange()) {
     Range range = std::move(res).TakeIfRange();
     rm->Intersect(RowMap(range.start, range.end));
     return;
   }
-
-  if (rm->IsRange()) {
-    *rm = RowMap(std::move(res).TakeIfBitVector());
-  } else {
-    rm->Intersect(RowMap(std::move(res).TakeIfBitVector()));
-  }
+  rm->Intersect(RowMap(std::move(res).TakeIfBitVector()));
 }
 
 RowMap QueryExecutor::IndexSearch(const Constraint& c,
