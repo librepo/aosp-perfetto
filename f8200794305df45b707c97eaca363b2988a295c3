@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5944603_39e76d04",
+        "filename": "src/trace_processor/prelude/functions/utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-06-25T22:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21333595_9677f60b",
+      "range": {
+        "startLine": 119,
+        "startChar": 27,
+        "endLine": 119,
+        "endChar": 53
+      },
+      "revId": "f8200794305df45b707c97eaca363b2988a295c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05b372c8_a6f0a274",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-22T11:25:09Z",
       "side": 1,
       "message": "It\u0027s confusing, as there should be only one argument",
+      "range": {
+        "startLine": 127,
+        "startChar": 37,
+        "endLine": 127,
+        "endChar": 42
+      },
+      "revId": "f8200794305df45b707c97eaca363b2988a295c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c766daf_9646869e",
+        "filename": "src/trace_processor/prelude/functions/utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-06-25T22:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05b372c8_a6f0a274",
       "range": {
         "startLine": 127,
         "startChar": 37,
