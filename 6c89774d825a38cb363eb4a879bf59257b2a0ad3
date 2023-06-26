@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde6c7a1_0353b1b7",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-26T10:39:02Z",
+      "side": 1,
+      "message": "Can you add a dcheck that `words.size() % 8 \u003d\u003d 0`?",
+      "range": {
+        "startLine": 85,
+        "startChar": 47,
+        "endLine": 85,
+        "endChar": 71
+      },
+      "revId": "6c89774d825a38cb363eb4a879bf59257b2a0ad3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
