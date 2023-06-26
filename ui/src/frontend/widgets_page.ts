@@ -37,6 +37,7 @@ import {Spinner} from './widgets/spinner';
 import {Switch} from './widgets/switch';
 import {TextInput} from './widgets/text_input';
 import {LazyTreeNode, Tree, TreeNode} from './widgets/tree';
+import {TreeTable, TreeTableAttrs} from './widgets/treetable';
 
 const options: {[key: string]: boolean} = {
   foobar: false,
@@ -244,6 +245,67 @@ class WidgetShowcase implements m.ClassComponent<WidgetShowcaseAttrs> {
         optionElements);
   }
 }
+
+interface File {
+  name: string;
+  size: string;
+  date: string;
+  children?: File[];
+}
+
+const files: File[] = [
+  {
+    name: 'foo',
+    size: '10MB',
+    date: '2023-04-02',
+  },
+  {
+    name: 'bar',
+    size: '123KB',
+    date: '2023-04-08',
+    children: [
+      {
+        name: 'fizz',
+        size: '4KB',
+        date: '2023-05-07',
+      },
+      {
+        name: 'buzz',
+        size: '18KB',
+        date: '2023-05-28',
+        children: [
+          {
+            name: 'fizz',
+            size: '4KB',
+            date: '2023-05-07',
+          },
+          {
+            name: 'buzz',
+            size: '18KB',
+            date: '2023-05-28',
+            children: [
+              {
+                name: 'fizz',
+                size: '4KB',
+                date: '2023-05-07',
+              },
+              {
+                name: 'buzz',
+                size: '18KB',
+                date: '2023-05-28',
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    name: 'baz',
+    size: '18KB',
+    date: '2022-12-22',
+  },
+];
 
 export const WidgetsPage = createPage({
   view() {
@@ -541,6 +603,7 @@ export const WidgetsPage = createPage({
           },
         }),
         m('h2', 'Tree'),
+        m('p', 'Heirachical tree of elements with left and right values aligned in a grid. When there are no nested elements at the root level, the whitespace where the chevrons would normally go is automatically collapsed away.'),
         m(WidgetShowcase, {
           renderWidget: (opts) => m(
             Tree,
@@ -614,9 +677,7 @@ export const WidgetsPage = createPage({
               },
             }),
             ),
-          initialOpts: {
-            hideControls: false,
-          },
+          initialOpts: {},
           wide: true,
         }),
         m('h2', 'Form'),
@@ -672,6 +733,21 @@ export const WidgetsPage = createPage({
                 'finibus est.',
               ),
             }),
+        m('h2', 'TreeTable'),
+        m(
+          WidgetShowcase, {
+            renderWidget: () => {
+              const attrs: TreeTableAttrs<File> = {
+                rows: files,
+                getChildren: (file) => file.children,
+                columns: [
+                  {name: 'Name', getData: (file) => file.name},
+                  {name: 'Size', getData: (file) => file.size},
+                  {name: 'Date', getData: (file) => file.date},
+                ]};
+              return m(TreeTable<File>, attrs);
+            },
+          }),
     );
   },
 });
