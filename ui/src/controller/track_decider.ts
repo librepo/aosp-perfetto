@@ -44,6 +44,9 @@ import {ASYNC_SLICE_TRACK_KIND} from '../tracks/async_slices';
 import {
   decideTracks as scrollJankDecideTracks,
 } from '../tracks/chrome_scroll_jank';
+import {
+  decideTracks as screenshotDecideTracks,
+} from '../tracks/screenshots';
 import {SLICE_TRACK_KIND} from '../tracks/chrome_slices';
 import {COUNTER_TRACK_KIND, CounterScaleOptions} from '../tracks/counter';
 import {CPU_FREQ_TRACK_KIND} from '../tracks/cpu_freq';
@@ -1878,6 +1881,13 @@ class TrackDecider {
       const result = scrollJankDecideTracks(this.engine, (utid, upid) => {
         return this.getUuid(utid, upid);
       });
+      if (result !== null) {
+        const {tracksToAdd} = await result;
+        this.tracksToAdd.push(...tracksToAdd);
+      }
+    }
+    {
+      const result = screenshotDecideTracks(this.engine);
       if (result !== null) {
         const {tracksToAdd} = await result;
         this.tracksToAdd.push(...tracksToAdd);
