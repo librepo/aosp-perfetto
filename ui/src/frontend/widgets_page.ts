@@ -37,6 +37,7 @@ import {Spinner} from './widgets/spinner';
 import {Switch} from './widgets/switch';
 import {TextInput} from './widgets/text_input';
 import {LazyTreeNode, Tree, TreeNode} from './widgets/tree';
+import {Editor} from './widgets/editor';
 
 const options: {[key: string]: boolean} = {
   foobar: false,
@@ -670,6 +671,15 @@ export const WidgetsPage = createPage({
                 'Nulla rhoncus tempor neque, sed malesuada eros dapibus vel. ' +
                 'Aliquam in ligula vitae tortor porttitor laoreet iaculis ' +
                 'finibus est.',
+              ),
+            }),
+          m('h2', 'Editor'),
+          m(
+            WidgetShowcase, {
+              renderWidget: () => m(
+                Editor,
+                {
+                },
               ),
             }),
     );
