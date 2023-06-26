@@ -22,6 +22,30 @@
       },
       "revId": "275ddd0a6a276649ce11eb8c9693fd2a4eb7dc1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b05347d6_efe9549b",
+        "filename": "src/trace_processor/kvm/kvm_guest_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-06-26T08:31:58Z",
+      "side": 1,
+      "message": "The offset is just for prototyping because CPU tracks are global and I didn\u0027t spend much time making it namespaced with machine IDs 😊. Eventually we will namespace all trace data using machine ID so we don\u0027t need this offsetting trick.",
+      "parentUuid": "81377da5_046b0298",
+      "range": {
+        "startLine": 69,
+        "startChar": 46,
+        "endLine": 69,
+        "endChar": 49
+      },
+      "revId": "275ddd0a6a276649ce11eb8c9693fd2a4eb7dc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
