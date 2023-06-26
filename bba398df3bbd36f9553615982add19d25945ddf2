@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de9e363a_503bcc9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-26T16:48:14Z",
+      "side": 1,
+      "message": "Two high-level questions:\n\na) Could we keep the dark theme? I\u0027ve grown used to it and it\u0027s easier on the eyes.\n\nb) The new editor starts smaller (as far as the vertical size) is concerned, which is annoying, as we don\u0027t remember the vertical size when switching between the timeline viewer and query editor. Could we at least make the default height larger and ideally persist the query editor height in the config?",
+      "revId": "bba398df3bbd36f9553615982add19d25945ddf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78ca1f66_e2776ed3",
         "filename": "ui/src/frontend/widgets_page.ts",
         "patchSetId": 1
