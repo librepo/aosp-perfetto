@@ -82,11 +82,7 @@ BitVector::BitVector(uint32_t count, bool value) {
 BitVector::BitVector(std::vector<uint64_t> words,
                      std::vector<uint32_t> counts,
                      uint32_t size)
-    : size_(size), counts_(std::move(counts)), words_(std::move(words)) {
-  uint32_t words_size = static_cast<uint32_t>(words_.size());
-  if (words_size % Block::kWords != 0)
-    words_.resize(words_.size() + 8 - (words_.size() % 8u));
-}
+    : size_(size), counts_(std::move(counts)), words_(std::move(words)) {}
 
 void BitVector::Resize(uint32_t new_size, bool filler) {
   uint32_t old_size = size_;
