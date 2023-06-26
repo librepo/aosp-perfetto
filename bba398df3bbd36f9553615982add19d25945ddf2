@@ -16,6 +16,46 @@
       "message": "ptal, thanks!",
       "revId": "bba398df3bbd36f9553615982add19d25945ddf2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c8c85cc_30b367ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-26T14:21:54Z",
+      "side": 1,
+      "message": "Nice! Looks great! I\u0027ll like to try it out before approving, but I\u0027ll need to find a more stable internet connection.",
+      "revId": "bba398df3bbd36f9553615982add19d25945ddf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78ca1f66_e2776ed3",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-26T14:21:54Z",
+      "side": 1,
+      "message": "```suggestion\n              renderWidget: () \u003d\u003e m(Editor),\n```",
+      "range": {
+        "startLine": 706,
+        "startChar": 14,
+        "endLine": 710,
+        "endChar": 16
+      },
+      "revId": "bba398df3bbd36f9553615982add19d25945ddf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
