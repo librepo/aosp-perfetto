@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f046ead5_d5279931",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-26T17:22:38Z",
+      "side": 1,
+      "message": "Do we need this nowadays? Probably not, so we can remove this code now.",
+      "parentUuid": "e1ff75d3_af55965d",
+      "range": {
+        "startLine": 11,
+        "startChar": 35,
+        "endLine": 11,
+        "endChar": 61
+      },
+      "revId": "b8c4625aca4c0c0b09562347775b5bda574f74a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "078d1fb2_328a6dde",
