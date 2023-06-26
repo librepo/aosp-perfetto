@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2e873d7c_8d858001",
+        "filename": "src/traced/service/builtin_producer.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2023-06-26T17:25:10Z",
+      "side": 1,
+      "message": "Good point, went with `increase_generation` for clarity.",
+      "parentUuid": "8810c856_7974cad0",
+      "range": {
+        "startLine": 170,
+        "startChar": 9,
+        "endLine": 170,
+        "endChar": 24
+      },
+      "revId": "f97e8a121dddb5a6cb149c32f68a1d5fe6050270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7433ce49_68e7c21f",
         "filename": "src/traced/service/builtin_producer.cc",
         "patchSetId": 20
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-25T17:51:22Z",
       "side": 1,
       "message": "No need to change in this cl, but in future  `.count(package) \u003d\u003d 0` does the same and is a bit more compact 😊",
+      "range": {
+        "startLine": 186,
+        "startChar": 73,
+        "endLine": 186,
+        "endChar": 77
+      },
+      "revId": "f97e8a121dddb5a6cb149c32f68a1d5fe6050270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0adbc5d0_74099798",
+        "filename": "src/traced/service/builtin_producer.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2023-06-26T17:25:10Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "7433ce49_68e7c21f",
       "range": {
         "startLine": 186,
         "startChar": 73,
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-25T17:51:22Z",
       "side": 1,
       "message": "nit the code doesn\u0027t seem clang-format-ed (either run clang-format manually or use `git cl format` see https://perfetto.dev/docs/contributing/getting-started#contributing)",
+      "range": {
+        "startLine": 198,
+        "startChar": 7,
+        "endLine": 199,
+        "endChar": 6
+      },
+      "revId": "f97e8a121dddb5a6cb149c32f68a1d5fe6050270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0faddcf_553cec1e",
+        "filename": "src/traced/service/builtin_producer.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2023-06-26T17:25:10Z",
+      "side": 1,
+      "message": "Oops! Done.",
+      "parentUuid": "abc47457_c16da96e",
       "range": {
         "startLine": 198,
         "startChar": 7,
