@@ -25,6 +25,7 @@ source_set("storage") {
     "types.h",
   ]
   deps = [
+    "../..:metatrace",
     "../../../../gn:default_deps",
     "../../../../include/perfetto/trace_processor:basic_types",
     "../../containers",

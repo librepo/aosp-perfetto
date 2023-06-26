@@ -214,7 +214,7 @@ PerfettoSqlEngine::ExecuteUntilLastStatement(SqlSource sql_source) {
     // Step the newly prepared statement once. This is considered to be
     // "executing" the statement.
     {
-      PERFETTO_TP_TRACE(metatrace::Category::TOPLEVEL, "STMT_FIRST_STEP",
+      PERFETTO_TP_TRACE(metatrace::Category::QUERY, "STMT_FIRST_STEP",
                         [&res](metatrace::Record* record) {
                           record->AddArg("SQL", res->expanded_sql());
                         });
