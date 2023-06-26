@@ -16,6 +16,24 @@
       "message": "What do you think of something like this?",
       "revId": "48aa50e27aa2181e690bbd3781d18d9c2a96086d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db646313_011081d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-26T21:36:20Z",
+      "side": 1,
+      "message": "Yeah this looks really good! Should we use symlinks though (so make check_imports an alias for shim)? Would make it easier to do a batch migration while keeping things in sync.",
+      "parentUuid": "4437776b_90bbaa5c",
+      "revId": "48aa50e27aa2181e690bbd3781d18d9c2a96086d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
