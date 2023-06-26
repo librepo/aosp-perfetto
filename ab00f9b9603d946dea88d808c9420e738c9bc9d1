@@ -152,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e48f1f_bf714643",
+        "filename": "ui/src/frontend/sql/scroll_jank/event_latency_slice.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T15:44:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43f5008f_32033227",
+      "range": {
+        "startLine": 87,
+        "startChar": 23,
+        "endLine": 87,
+        "endChar": 36
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "240fd26e_d063f0ac",
@@ -165,6 +189,24 @@
       "writtenOn": "2023-06-22T12:26:51Z",
       "side": 1,
       "message": "nit: newline",
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bab8017c_d8d4ce5f",
+        "filename": "ui/src/frontend/sql/scroll_jank/event_latency_slice.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T15:44:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "240fd26e_d063f0ac",
       "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -206,6 +248,30 @@
       "side": 1,
       "message": "So the Input event latency slices show the Chrome Slice panel, rather than a generic one.",
       "parentUuid": "f40459c2_06a65e2f",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 48
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2356a871_2ebfe775",
+        "filename": "ui/src/frontend/sql/scroll_jank/event_latency_slice.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T15:44:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "949a330f_72fdb520",
       "range": {
         "startLine": 104,
         "startChar": 0,
@@ -263,6 +329,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "421f07d0_507c975d",
+        "filename": "ui/src/frontend/sql_types.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T15:44:13Z",
+      "side": 1,
+      "message": "A custom type for id isn\u0027t really needed here since the tracks we are linking to are id-ed using the chrome slice id, and show the chrome details panel. Removed accordingly.\n\nHowever, for tracks with other ids (e.g. the scroll jank summary track), we will likely need specific ids.",
+      "parentUuid": "156a5697_e8abdafa",
+      "range": {
+        "startLine": 122,
+        "startChar": 12,
+        "endLine": 122,
+        "endChar": 34
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d383767e_a096529c",
@@ -276,6 +366,30 @@
       "writtenOn": "2023-06-22T12:26:51Z",
       "side": 1,
       "message": "Do we ever destroy tracks?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5135a1da_2a1bf036",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T15:44:13Z",
+      "side": 1,
+      "message": "Yes, when we navigate away from the page (e.g. switch to the query tab).",
+      "parentUuid": "d383767e_a096529c",
       "range": {
         "startLine": 46,
         "startChar": 0,
@@ -356,6 +470,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d066eab4_3b0d8b90",
+        "filename": "ui/src/tracks/scroll_jank/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T15:44:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ebe6fd4_e827693d",
+      "range": {
+        "startLine": 81,
+        "startChar": 9,
+        "endLine": 81,
+        "endChar": 24
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ef45665_d0550b37",
@@ -369,6 +507,30 @@
       "writtenOn": "2023-06-22T12:26:51Z",
       "side": 1,
       "message": "Btw, a dirty trick: if you are interested in just looking up a track by its kind, you can go to `globals.state.tracks` and iterate over it :).",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 21
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2978e2c_11982985",
+        "filename": "ui/src/tracks/scroll_jank/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T15:44:13Z",
+      "side": 1,
+      "message": "Thanks! Replaced the current functionality in favor of globals.state.tracks in event_latency_slice.ts.",
+      "parentUuid": "7ef45665_d0550b37",
       "range": {
         "startLine": 89,
         "startChar": 9,
@@ -402,6 +564,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0070062_0a2b6930",
+        "filename": "ui/src/tracks/scroll_jank/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T15:44:13Z",
+      "side": 1,
+      "message": "Removed this method entirely in favor of iterating over globals.state.tracks.",
+      "parentUuid": "d5735201_d55fbf44",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42fdd39d_9bc90397",
@@ -425,6 +611,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe19c02e_a7aa84d7",
+        "filename": "ui/src/tracks/scroll_jank/janky_event_latencies_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T15:44:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42fdd39d_9bc90397",
+      "range": {
+        "startLine": 70,
+        "startChar": 32,
+        "endLine": 70,
+        "endChar": 56
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc32c931_a8d1e522",
@@ -438,6 +648,30 @@
       "writtenOn": "2023-06-22T12:26:51Z",
       "side": 1,
       "message": "We need a bunch of concrete things from this table, right? (name / sub_cause_of_jank, id, ts, dur, type)\n\nLet\u0027s then write this down in the code explicitly:\n\n```\n\ninterface Data {\n  cause_of_jank: string;\n  subcause_of_jank: string;\n  ...\n}\n\nquery(`\nselect\n  cause_of_jank,\n  subcause_of_jank,\n  ts,\n  dur\nfrom\n  \n`)\n\nqueryResult.firstRow({\n  cause_of_jank: STR,\n  subcause_of_jank: STR,\n  ...\n})\n\n```\n\n(then we would be able to just write this.data.cause_of_jank / this.data.subcause_of_jank / etc)",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 47
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5ce29a_b8be1f6b",
+        "filename": "ui/src/tracks/scroll_jank/janky_event_latencies_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T15:44:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc32c931_a8d1e522",
       "range": {
         "startLine": 73,
         "startChar": 0,
@@ -496,6 +730,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1740682d_d6c209ea",
+        "filename": "ui/src/tracks/scroll_jank/janky_event_latencies_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T15:44:13Z",
+      "side": 1,
+      "message": "Sounds good to me - I\u0027d think it would be sufficient just to link to the Input event latencies track rather than all of the latencies - is this what you had in mind as well?",
+      "parentUuid": "82db6651_8cb21244",
+      "range": {
+        "startLine": 94,
+        "startChar": 23,
+        "endLine": 94,
+        "endChar": 40
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fddfc28c_7c30bd8b",
+        "filename": "ui/src/tracks/scroll_jank/janky_event_latencies_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T15:44:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19789f93_bc00ad76",
+      "range": {
+        "startLine": 94,
+        "startChar": 41,
+        "endLine": 94,
+        "endChar": 50
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62c62c99_72912e34",
         "filename": "ui/src/tracks/scroll_jank/janky_event_latencies_details_panel.ts",
         "patchSetId": 7
@@ -507,6 +789,30 @@
       "writtenOn": "2023-06-22T12:26:51Z",
       "side": 1,
       "message": "It seems quite confusing to have this these both links (and have users to understand what is the distinction between them).\n\nIt\u0027s not necessarily blocking now (as we are just looking at this ourselves), but would be good to think how we can make this less confusing.\n\nOne option would be to have add a single link here (to the \"Chrome Input Event Latencies\") and a second link to \"Chrome Input Event Latencies\"\u0027s details.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 0
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2553b31a_80cf6ca2",
+        "filename": "ui/src/tracks/scroll_jank/janky_event_latencies_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T15:44:13Z",
+      "side": 1,
+      "message": "As a possible alternate:\n\nIn the details panel we display info as follows:\n\nJanky Event Latency {links to Chrome Input Event Latencies}\nCause of Jank: ... {links to cause slice in Chrome Input Event Latencies}\nSubcause of Jank:... {links to subcause slice in Chrome Input Event Latencies}\n...\n\nOriginal EventLatency {links to Chrome\u0027s EventLatency slice track}.\n\nThis way we can keep the plugin-specific links grouped together, with some separation for the original slice.",
+      "parentUuid": "62c62c99_72912e34",
       "range": {
         "startLine": 103,
         "startChar": 0,
@@ -540,6 +846,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51760e15_c89b90a8",
+        "filename": "ui/src/tracks/scroll_jank/janky_event_latencies_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T15:44:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd63d4c6_8f1c1b83",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 0
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48089b13_851024fb",
@@ -563,6 +893,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3bd4db7_52ad961c",
+        "filename": "ui/src/tracks/scroll_jank/top_level_janky_event_latencies.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T15:44:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48089b13_851024fb",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 43
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85c8b6d9_0fe8e776",
@@ -576,6 +930,30 @@
       "writtenOn": "2023-06-22T12:26:51Z",
       "side": 1,
       "message": "Do we need an explicit override here or could we call this in the constructor?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8874c609_888bd286",
+        "filename": "ui/src/tracks/scroll_jank/top_level_janky_event_latencies.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T15:44:13Z",
+      "side": 1,
+      "message": "I think we won\u0027t know the tableName in the constructor so likely will need to keep this it the same location. However, since it\u0027s more plugin-specific rather than applying to all generic tracks, I\u0027ve opted to add this in the initSqlTable override instead.",
+      "parentUuid": "85c8b6d9_0fe8e776",
       "range": {
         "startLine": 76,
         "startChar": 0,
