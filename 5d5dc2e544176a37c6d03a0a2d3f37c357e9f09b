@@ -22,6 +22,30 @@
       },
       "revId": "5d5dc2e544176a37c6d03a0a2d3f37c357e9f09b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65f96c19_8797dc71",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-26T10:28:10Z",
+      "side": 1,
+      "message": "I don\u0027t really understand. You can group by multiple things and partition the table this way.",
+      "parentUuid": "fedad58d_e1223f23",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 19
+      },
+      "revId": "5d5dc2e544176a37c6d03a0a2d3f37c357e9f09b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
