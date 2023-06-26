@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "856e3eaf_f2d78a86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-26T19:36:58Z",
+      "side": 1,
+      "message": "Done\n\nBefore: https://screenshot.googleplex.com/5kTppukujMcGCmM\nAfter: https://screenshot.googleplex.com/5HBUFiboEdviamR\n\nand now it saves the height - but just locally for now is that what you meant?",
+      "parentUuid": "de9e363a_503bcc9a",
+      "revId": "bba398df3bbd36f9553615982add19d25945ddf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78ca1f66_e2776ed3",
         "filename": "ui/src/frontend/widgets_page.ts",
         "patchSetId": 1
@@ -65,6 +83,30 @@
       "writtenOn": "2023-06-26T14:21:54Z",
       "side": 1,
       "message": "```suggestion\n              renderWidget: () \u003d\u003e m(Editor),\n```",
+      "range": {
+        "startLine": 706,
+        "startChar": 14,
+        "endLine": 710,
+        "endChar": 16
+      },
+      "revId": "bba398df3bbd36f9553615982add19d25945ddf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd99ea81_6255caf5",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-26T19:36:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78ca1f66_e2776ed3",
       "range": {
         "startLine": 706,
         "startChar": 14,
