@@ -58,6 +58,11 @@ export class DebugTrackV2 extends CustomSqlTableSliceTrack<DebugTrackV2Types> {
     super(args);
   }
 
+  registerPlugins(tableName: string): void {
+    console.log(tableName);
+  }
+  unregisterPlugins(): void {}
+
   getSqlDataSource(): CustomSqlTableDefConfig {
     return {
       sqlTableName: this.config.sqlTableName,

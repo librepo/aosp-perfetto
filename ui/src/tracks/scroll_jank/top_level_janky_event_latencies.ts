@@ -19,10 +19,6 @@ import {
   PrimaryTrackSortKey,
   SCROLLING_TRACK_GROUP,
 } from '../../common/state';
-import {
-  Columns,
-  GenericSliceDetailsTab,
-} from '../../frontend/generic_slice_details_tab';
 import {NamedSliceTrackTypes} from '../../frontend/named_slice_track';
 import {NewTrackArgs, Track} from '../../frontend/track';
 import {DecideTracksResult} from '../chrome_scroll_jank';
@@ -31,11 +27,14 @@ import {
   CustomSqlTableDefConfig,
   CustomSqlTableSliceTrack,
 } from '../custom_sql_table_slices';
+import {ScrollJankPluginState} from './index';
+import {
+  JankyEventLatenciesDetailsPanel,
+} from './janky_event_latencies_details_panel';
 
 export class TopLevelEventLatencyTrack extends
     CustomSqlTableSliceTrack<NamedSliceTrackTypes> {
   static readonly kind = 'org.chromium.ScrollJank.top_level_event_latencies';
-  displayColumns: Columns = {};
 
   static create(args: NewTrackArgs): Track {
     return new TopLevelEventLatencyTrack(args);
@@ -43,14 +42,6 @@ export class TopLevelEventLatencyTrack extends
 
   constructor(args: NewTrackArgs) {
     super(args);
-    this.displayColumns['cause_of_jank'] = {displayName: 'Cause of Jank'};
-    this.displayColumns['sub_cause_of_jank'] = {
-      displayName: 'Sub-cause of Jank',
-    };
-    this.displayColumns['id'] = {displayName: 'Slice ID'};
-    this.displayColumns['ts'] = {displayName: 'Start time'};
-    this.displayColumns['dur'] = {displayName: 'Duration'};
-    this.displayColumns['type'] = {displayName: 'Slice Type'};
   }
 
   getSqlDataSource(): CustomSqlTableDefConfig {
@@ -71,17 +62,28 @@ export class TopLevelEventLatencyTrack extends
 
   getDetailsPanel(): CustomSqlDetailsPanelConfig {
     return {
-      kind: GenericSliceDetailsTab.kind,
+      kind: JankyEventLatenciesDetailsPanel.kind,
       config: {
         sqlTableName: this.tableName,
         title: 'Chrome Scroll Jank Event Latency: Cause',
-        columns: this.displayColumns,
       },
     };
   }
 
   async initSqlTable(tableName: string) {
-    super.initSqlTable(tableName);
+    await super.initSqlTable(tableName);
+    ScrollJankPluginState.getInstance().registerTrack({
+      kind: TopLevelEventLatencyTrack.kind,
+      trackId: this.trackId,
+      tableName: tableName,
+      detailsPanelConfig: this.getDetailsPanel(),
+    });
+  }
+
+  onDestroy() {
+    super.onDestroy();
+    ScrollJankPluginState.getInstance().unregisterTrack(
+        TopLevelEventLatencyTrack.kind);
   }
 }
 
@@ -92,7 +94,6 @@ export async function addJankyLatenciesTrack(engine: Engine):
   };
 
   await engine.query(`SELECT IMPORT('chrome.chrome_scroll_janks');`);
-
 
   result.tracksToAdd.push({
     id: uuidv4(),

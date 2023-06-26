@@ -12,16 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {BottomTab, bottomTabRegistry, NewBottomTabArgs} from './bottom_tab';
-import {ColumnType} from '../common/query_result';
-import {globals} from './globals';
 import m from 'mithril';
-import {dictToTree, Tree, TreeNode} from './widgets/tree';
+
+import {ColumnType} from '../common/query_result';
+
+import {BottomTab, bottomTabRegistry, NewBottomTabArgs} from './bottom_tab';
+import {globals} from './globals';
 import {sqlValueToString} from './sql_utils';
 import {DetailsShell} from './widgets/details_shell';
 import {GridLayout} from './widgets/grid_layout';
 import {Section} from './widgets/section';
 import {SqlRef} from './widgets/sql_ref';
+import {dictToTree, Tree, TreeNode} from './widgets/tree';
 
 export interface ColumnConfig {
   displayName?: string;

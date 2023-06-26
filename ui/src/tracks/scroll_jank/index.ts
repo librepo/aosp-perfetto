@@ -16,6 +16,8 @@ import {AddTrackArgs} from '../../common/actions';
 import {Engine} from '../../common/engine';
 import {featureFlags} from '../../common/feature_flags';
 import {PluginContext} from '../../common/plugin_api';
+import {ObjectById} from '../../common/state';
+import {CustomSqlDetailsPanelConfig} from '../custom_sql_table_slices';
 
 import {addLatencyTracks, EventLatencyTrack} from './event_latency_track';
 import {
@@ -38,6 +40,52 @@ export const ENABLE_SCROLL_JANK_PLUGIN_V2 = featureFlags.register({
   description: 'Adds new tracks and visualizations for scroll jank.',
   defaultValue: false,
 });
+
+export interface ScrollJankTrackSpec {
+  id: string;
+  sqlTableName: string;
+  detailsPanelConfig: CustomSqlDetailsPanelConfig;
+}
+
+// Global state for the scroll jank plugin.
+export class ScrollJankPluginState {
+  private static instance: ScrollJankPluginState;
+  private tracks: ObjectById<ScrollJankTrackSpec>;
+
+  private constructor() {
+    this.tracks = {};
+  }
+
+  public static getInstance(): ScrollJankPluginState {
+    if (!ScrollJankPluginState.instance) {
+      ScrollJankPluginState.instance = new ScrollJankPluginState();
+    }
+
+    return ScrollJankPluginState.instance;
+  }
+
+  public registerTrack(args: {
+    kind: string,
+    trackId: string,
+    tableName: string,
+    detailsPanelConfig: CustomSqlDetailsPanelConfig,
+  }): void {
+    this.tracks[args.kind] = {
+      id: args.trackId,
+      sqlTableName: args.tableName,
+      detailsPanelConfig: args.detailsPanelConfig,
+    };
+  }
+
+  public unregisterTrack(kind: string): void {
+    delete this.tracks[kind];
+  }
+
+  public getTrack(kind: string): ScrollJankTrackSpec|undefined {
+    return this.tracks[kind];
+  }
+}
+
 
 export type ScrollJankTracks = {
   tracksToAdd: AddTrackArgs[],
