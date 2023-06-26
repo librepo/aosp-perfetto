@@ -19,6 +19,7 @@
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/storage/types.h"
+#include "src/trace_processor/tp_metatrace.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -164,6 +165,9 @@ void TypedLinearSearch(T typed_val,
                        const T* start,
                        Comparator comparator,
                        BitVector::Builder& builder) {
+  PERFETTO_TP_TRACE(metatrace::Category::DB,
+                    "NumericStorage::TypedLinearSearch");
+
   // Slow path: we compare <64 elements and append to get us to a word
   // boundary.
   const T* ptr = start;
