@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670025e9_deb8269a",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-26T16:43:15Z",
+      "side": 1,
+      "message": "Please add a comment here.",
+      "range": {
+        "startLine": 290,
+        "startChar": 57,
+        "endLine": 292,
+        "endChar": 70
+      },
+      "revId": "3c23829ea647575281a59d24fc0a29f62c18427d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cf583df_6825795c",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-26T16:43:15Z",
+      "side": 1,
+      "message": "Please add comments explaining these structs.",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 43,
+        "endChar": 2
+      },
+      "revId": "3c23829ea647575281a59d24fc0a29f62c18427d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "456cf68a_8ca97ef1",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-26T16:43:15Z",
+      "side": 1,
+      "message": "Didn\u0027t we agree that we\u0027d move all instances of this out into a common file?",
+      "range": {
+        "startLine": 111,
+        "startChar": 67,
+        "endLine": 138,
+        "endChar": 36
+      },
+      "revId": "3c23829ea647575281a59d24fc0a29f62c18427d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "325418e4_ed95481f",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-26T16:43:15Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 145,
+        "startChar": 66,
+        "endLine": 165,
+        "endChar": 36
+      },
+      "revId": "3c23829ea647575281a59d24fc0a29f62c18427d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abaeaf7f_3704c54b",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-26T16:43:15Z",
+      "side": 1,
+      "message": "As below: string can never be sorted so I would restructure this code to just always call LinearSearch (maybe even inline IndexSearch tbh).",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 45
+      },
+      "revId": "3c23829ea647575281a59d24fc0a29f62c18427d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6225a50c_db34b46f",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-26T16:43:15Z",
+      "side": 1,
+      "message": "Why a separate method? I\u0027d just inline here.",
+      "range": {
+        "startLine": 192,
+        "startChar": 57,
+        "endLine": 194,
+        "endChar": 62
+      },
+      "revId": "3c23829ea647575281a59d24fc0a29f62c18427d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e7037a_0b89d98d",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-26T16:43:15Z",
+      "side": 1,
+      "message": "Strings can never be intrinsically sorted so I would not bother with any of this code.",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 0
+      },
+      "revId": "3c23829ea647575281a59d24fc0a29f62c18427d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
