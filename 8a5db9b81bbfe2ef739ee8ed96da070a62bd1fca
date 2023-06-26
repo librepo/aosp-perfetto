@@ -63,6 +63,30 @@
       },
       "revId": "8a5db9b81bbfe2ef739ee8ed96da070a62bd1fca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a026a5a_6e9332ab",
+        "filename": "ui/src/frontend/widgets/grid_layout.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-26T14:25:30Z",
+      "side": 1,
+      "message": "WDYT about GridColumnLayout or GridLayoutColumn, maybe? My understanding is that we shouldn\u0027t use this outside of GridLayout.",
+      "parentUuid": "1f240857_1715e5ff",
+      "range": {
+        "startLine": 97,
+        "startChar": 13,
+        "endLine": 97,
+        "endChar": 19
+      },
+      "revId": "8a5db9b81bbfe2ef739ee8ed96da070a62bd1fca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
