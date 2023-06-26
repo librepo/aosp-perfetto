@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db94f732_0a1871f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-26T19:51:53Z",
+      "side": 1,
+      "message": "Looks great!\n\nSmall nit: Looks like there are some z-height issues with the editor \u0026 the sticky header.\n\nhttps://screenshot.googleplex.com/Ane2ooxzoNf8wMF\n\nGranted this was in patchset 1 so apologies if you fixed it in patchset 2.",
+      "revId": "68294f4af87e9257948d35195c4911b80b32884b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
