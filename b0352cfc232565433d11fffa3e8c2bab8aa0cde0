@@ -183,6 +183,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe09b62c_6d4e9dce",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T08:03:16Z",
+      "side": 1,
+      "message": "Fixed per Steve\u0027s css comments.",
+      "parentUuid": "036a4f91_f0b8ca50",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 29
+      },
+      "revId": "b0352cfc232565433d11fffa3e8c2bab8aa0cde0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52100bef_5b785a9b",

@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05784b57_17f230ab",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T08:03:16Z",
+      "side": 1,
+      "message": "Fixed per Steve\u0027s comments below, thanks!",
+      "parentUuid": "c8a68bcf_31d0490a",
+      "range": {
+        "startLine": 996,
+        "startChar": 13,
+        "endLine": 996,
+        "endChar": 15
+      },
+      "revId": "61b262a1a46a4b730a0703711d3609ecd87c23af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f86ed0ed_0b2b26a5",

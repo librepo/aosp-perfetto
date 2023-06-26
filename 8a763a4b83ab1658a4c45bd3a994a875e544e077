@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7e56ef_1e1aa746",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T08:03:16Z",
+      "side": 1,
+      "message": "This works well, thanks for the recommendation!",
+      "parentUuid": "54eb5fd7_c8e06c70",
+      "range": {
+        "startLine": 991,
+        "startChar": 2,
+        "endLine": 1006,
+        "endChar": 3
+      },
+      "revId": "8a763a4b83ab1658a4c45bd3a994a875e544e077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16bce2dd_704ac49b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-23T16:05:31Z",
       "side": 1,
       "message": "Could probably remove these - they apply to the button, but this widget has no button any more.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 32
+      },
+      "revId": "8a763a4b83ab1658a4c45bd3a994a875e544e077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adb65e47_75bd9428",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T08:03:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16bce2dd_704ac49b",
       "range": {
         "startLine": 123,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b51b21_867ee1c5",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T08:03:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "131d8af9_9d961230",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 32
+      },
+      "revId": "8a763a4b83ab1658a4c45bd3a994a875e544e077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cc5df24_5e368e7f",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "436c60c6_3178e0a0",
+        "filename": "ui/src/frontend/recording/chrome_settings.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T08:03:16Z",
+      "side": 1,
+      "message": "Done. You\u0027re right, I had misnamed the class here.",
+      "parentUuid": "0cc5df24_5e368e7f",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 21
+      },
+      "revId": "8a763a4b83ab1658a4c45bd3a994a875e544e077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2813e79_797991d2",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-06-23T16:05:31Z",
       "side": 1,
       "message": "Could probably move these to the `PopupMultiSelectAttrs` - they apply to the button, but this widget has no button any more.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "8a763a4b83ab1658a4c45bd3a994a875e544e077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e218872_98caee5a",
+        "filename": "ui/src/frontend/widgets/multiselect.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T08:03:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2813e79_797991d2",
       "range": {
         "startLine": 39,
         "startChar": 0,
