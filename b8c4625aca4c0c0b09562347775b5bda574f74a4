@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "078d1fb2_328a6dde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-26T08:38:21Z",
+      "side": 1,
+      "message": "Implemented per review comments on aosp/2627790 [here](https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2627790/comment/751ba4f6_982a77bf/). Thanks!",
+      "revId": "b8c4625aca4c0c0b09562347775b5bda574f74a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
