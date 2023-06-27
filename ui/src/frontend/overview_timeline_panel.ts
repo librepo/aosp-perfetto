@@ -17,13 +17,13 @@ import m from 'mithril';
 import {hueForCpu} from '../common/colorizer';
 import {
   Span,
+  Timecode,
+  toDomainTime,
   TPTime,
-  tpTimeToSeconds,
 } from '../common/time';
 
 import {
   OVERVIEW_TIMELINE_NON_VISIBLE_COLOR,
-  SIDEBAR_WIDTH,
   TRACK_SHELL_WIDTH,
 } from './css_constants';
 import {BorderDragStrategy} from './drag/border_drag_strategy';
@@ -32,7 +32,12 @@ import {InnerDragStrategy} from './drag/inner_drag_strategy';
 import {OuterDragStrategy} from './drag/outer_drag_strategy';
 import {DragGestureHandler} from './drag_gesture_handler';
 import {globals} from './globals';
-import {getMaxMajorTicks, TickGenerator, TickType} from './gridline_helper';
+import {
+  getMaxMajorTicks,
+  MIN_PX_PER_STEP,
+  TickGenerator,
+  TickType,
+} from './gridline_helper';
 import {Panel, PanelSize} from './panel';
 import {PxSpan, TimeScale} from './time_scale';
 
@@ -103,8 +108,9 @@ export class OverviewTimelinePanel extends Panel {
         if (xPos > this.width) break;
         if (type === TickType.MAJOR) {
           ctx.fillRect(xPos - 1, 0, 1, headerHeight - 5);
-          const sec = tpTimeToSeconds(time - globals.state.traceTime.start);
-          ctx.fillText(sec.toFixed(tickGen.digits) + ' s', xPos + 5, 18);
+          const relTime = toDomainTime(time);
+          const timecode = new Timecode(relTime);
+          ctx.fillText(timecode.dhhmmss, xPos + 5, 18, MIN_PX_PER_STEP);
         } else if (type == TickType.MEDIUM) {
           ctx.fillRect(xPos - 1, 0, 1, 8);
         } else if (type == TickType.MINOR) {
@@ -172,19 +178,17 @@ export class OverviewTimelinePanel extends Panel {
     if (this.gesture === undefined || this.gesture.isDragging) {
       return;
     }
-    (e.target as HTMLElement).style.cursor = this.chooseCursor(e.x);
+    (e.target as HTMLElement).style.cursor = this.chooseCursor(e.offsetX);
   }
 
   private chooseCursor(x: number) {
     if (this.timeScale === undefined) return 'default';
-    const [vizStartPx, vizEndPx] =
+    const [startBound, endBound] =
         OverviewTimelinePanel.extractBounds(this.timeScale);
-    const startBound = vizStartPx - 1 + SIDEBAR_WIDTH;
-    const endBound = vizEndPx + SIDEBAR_WIDTH;
     if (OverviewTimelinePanel.inBorderRange(x, startBound) ||
         OverviewTimelinePanel.inBorderRange(x, endBound)) {
       return 'ew-resize';
-    } else if (x < SIDEBAR_WIDTH + TRACK_SHELL_WIDTH) {
+    } else if (x < TRACK_SHELL_WIDTH) {
       return 'default';
     } else if (x < startBound || endBound < x) {
       return 'crosshair';
