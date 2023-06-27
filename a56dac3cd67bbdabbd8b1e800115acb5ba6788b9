@@ -68,6 +68,41 @@
       "parentUuid": "6a6f4ebe_db770c56",
       "revId": "a56dac3cd67bbdabbd8b1e800115acb5ba6788b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d3e253_ae943ea2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-27T14:49:47Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "a56dac3cd67bbdabbd8b1e800115acb5ba6788b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36303e1d_fdddea29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-27T14:49:47Z",
+      "side": 1,
+      "message": "Makes sense, thanks!",
+      "parentUuid": "1be23ba6_13b74f75",
+      "revId": "a56dac3cd67bbdabbd8b1e800115acb5ba6788b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
