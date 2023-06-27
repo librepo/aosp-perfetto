@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3c48c36_5c60dd0a",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-27T12:38:52Z",
+      "side": 1,
+      "message": "Instead of doing this, just put this in the switch below and make it an if condition. Will be easier to follow. Right now you\u0027re creating the glob matcher twice unnecessarily which can be slow for complex patterns.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 0
+      },
+      "revId": "0dce417d37b893bb4b5e68ada3f37ccbab401259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc132e82_8ff79108",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-27T12:38:52Z",
+      "side": 1,
+      "message": "IsEquality. Also add a comment.",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 18
+      },
+      "revId": "0dce417d37b893bb4b5e68ada3f37ccbab401259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53394765_e4d69113",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-27T12:38:52Z",
+      "side": 1,
+      "message": "Not used?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "0dce417d37b893bb4b5e68ada3f37ccbab401259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
