@@ -17,6 +17,7 @@
 #include "src/trace_processor/db/storage/string_storage.h"
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/string_view.h"
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/containers/string_pool.h"
@@ -85,15 +86,14 @@ struct NotEqual final : CompareIds {
 };
 
 struct Glob {
-  Glob(const StringPool* pool, base::StringView pattern)
-      : pool_(pool),
-        matcher_(util::GlobMatcher::FromPattern(base::StringView(pattern))) {}
+  Glob(StringPool* pool, base::StringView pattern)
+      : pool_(pool), matcher_(util::GlobMatcher::FromPattern(pattern)) {}
   bool operator()(StringPool::Id rhs) {
     base::StringView v = pool_->Get(rhs);
     return v.data() != nullptr && matcher_.Matches(v);
   }
 
-  const StringPool* pool_;
+  StringPool* pool_;
   util::GlobMatcher matcher_;
 };
 
@@ -181,8 +181,12 @@ RangeOrBitVector StringStorage::Search(FilterOp op,
           : string_pool_->InternString(base::StringView(sql_val.AsString()));
   const StringPool::Id* start = data_ + range.start;
 
-  BitVector::Builder builder(range.end, range.start);
+  if (op == FilterOp::kGlob &&
+      util::GlobMatcher::FromPattern(sql_val.AsString()).is_equality()) {
+    op = FilterOp::kEq;
+  }
 
+  BitVector::Builder builder(range.end, range.start);
   CompareStrings comp_data{string_pool_, val};
   switch (op) {
     case FilterOp::kEq:
