@@ -50,6 +50,24 @@
       "message": "This has the downside that we call GetTraceTime for each active instance, instead of once per event. GetTraceTime is kind of expensive (~80ns IIRC), but maybe we don\u0027t need to optimize very aggressively the case where a lot of instances are active.",
       "revId": "a56dac3cd67bbdabbd8b1e800115acb5ba6788b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be23ba6_13b74f75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-06-27T14:48:38Z",
+      "side": 1,
+      "message": "Good point. Agree, that case is less likely to happen in practice, I think. But that could change.\n\nBut at that point (when we often have multiple sessions at the same time), I wonder if we should revisit how the trace point works in general. For example, maybe we should then consider writing into a heap memory buffer first and copying from there into the SMBs for the individual sessions -- which might allow us to move the loop out of the template, at the expense of additional runtime (e.g. memory copies).",
+      "parentUuid": "6a6f4ebe_db770c56",
+      "revId": "a56dac3cd67bbdabbd8b1e800115acb5ba6788b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
