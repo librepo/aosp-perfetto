@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "defb0a66_363b1744",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-27T15:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3c48c36_5c60dd0a",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 0
+      },
+      "revId": "0dce417d37b893bb4b5e68ada3f37ccbab401259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc132e82_8ff79108",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be54a56a_97e23ff8",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-27T15:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc132e82_8ff79108",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 18
+      },
+      "revId": "0dce417d37b893bb4b5e68ada3f37ccbab401259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53394765_e4d69113",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-06-27T12:38:52Z",
       "side": 1,
       "message": "Not used?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "0dce417d37b893bb4b5e68ada3f37ccbab401259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8c44e55_e0736dae",
+        "filename": "src/trace_processor/util/glob.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-27T15:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53394765_e4d69113",
       "range": {
         "startLine": 85,
         "startChar": 0,
