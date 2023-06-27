@@ -202,7 +202,7 @@ RowMap QueryExecutor::IndexSearch(const Constraint& c,
                                   const SimpleColumn& col,
                                   RowMap* rm) {
   // Create outmost TableIndexVector.
-  auto table_indices = rm->Copy().TakeAsIndexVector();
+  auto table_indices = std::move(*rm).TakeAsIndexVector();
 
   // Datastructures for storing data across overlays.
   IndexFilterHelper to_filter(std::move(table_indices));
