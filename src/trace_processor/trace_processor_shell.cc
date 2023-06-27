@@ -670,6 +670,8 @@ metatrace::MetatraceCategories ParseMetatraceCategories(std::string s) {
       result = static_cast<Cat>(result | Cat::FUNCTION);
     } else if (cur == "query") {
       result = static_cast<Cat>(result | Cat::QUERY);
+    } else if (cur == "db") {
+      result = static_cast<Cat>(result | Cat::DB);
     } else {
       PERFETTO_ELOG("Unknown metatrace category %s", cur.data());
       exit(1);
