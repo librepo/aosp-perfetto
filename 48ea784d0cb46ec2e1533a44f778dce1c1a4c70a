@@ -33,6 +33,24 @@
       "message": "Looks good on paper, but on the CI build I\u0027m getting an issue where the query page seems to constantly spam the query like this:\n\nhttps://screenshot.googleplex.com/6gjhTpQQRdNFyQd.png",
       "revId": "48ea784d0cb46ec2e1533a44f778dce1c1a4c70a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae266bf5_f72b2f4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-27T12:34:16Z",
+      "side": 1,
+      "message": "`vnode.attrs.runQuery(query)` vs. `() \u003d\u003e vnode.attrs.runQuery(query)` 🤦 thanks for spotting that!",
+      "parentUuid": "0d2d689a_a11f3a4e",
+      "revId": "48ea784d0cb46ec2e1533a44f778dce1c1a4c70a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
