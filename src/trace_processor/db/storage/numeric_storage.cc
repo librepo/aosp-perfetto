@@ -16,14 +16,66 @@
  */
 
 #include "src/trace_processor/db/storage/numeric_storage.h"
+
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/storage/types.h"
+
+#if PERFETTO_BUILDFLAG(PERFETTO_X64_CPU_OPT)
+#include <immintrin.h>
+#endif
 
 namespace perfetto {
 namespace trace_processor {
 namespace storage {
 namespace {
+
+template <typename T, typename SingleCompare>
+struct Comparator {
+ public:
+  Comparator(T) {}
+
+  uint64_t operator()(const T* ptr, T val) const {
+    // This part should be optimised by SIMD and is expected to be fast.
+    uint64_t word = 0;
+    for (uint32_t k = 0; k < BitVector::kBitsInWord; ++k) {
+      bool comp_result = SingleCompare()(ptr[k], val);
+      word |= static_cast<uint64_t>(comp_result) << k;
+    }
+    return word;
+  }
+  bool operator()(T res, T val) const { return SingleCompare()(res, val); }
+};
+
+#if PERFETTO_BUILDFLAG(PERFETTO_X64_CPU_OPT)
+template <>
+struct Comparator<uint32_t, std::equal_to<uint32_t>> {
+ public:
+  explicit Comparator(uint32_t val)
+      : cmp(_mm256_set1_epi32(static_cast<int32_t>(val))) {}
+
+  uint64_t operator()(const uint32_t* ptr, uint32_t) {
+    return static_cast<uint64_t>(Cmp32(ptr)) |
+           static_cast<uint64_t>(Cmp32(ptr + 32)) << 32;
+  }
+  uint32_t Cmp32(const uint32_t* ptr) {
+    __m256i packed = _mm256_packs_epi16(Cmp16(ptr), Cmp16(ptr + 16));
+    return static_cast<uint32_t>(
+        _mm256_movemask_epi8(_mm256_permutevar8x32_epi32(packed, shuffle)));
+  }
+  __m256i Cmp16(const uint32_t* ptr) {
+    return _mm256_packs_epi32(Cmp8(ptr), Cmp8(ptr + 8));
+  }
+  __m256i Cmp8(const uint32_t* ptr) {
+    return _mm256_cmpeq_epi32(
+        cmp, _mm256_loadu_si256(reinterpret_cast<const __m256i_u*>(ptr)));
+  }
+  bool operator()(uint32_t res, uint32_t val) const { return res == val; }
+
+  __m256i shuffle = _mm256_setr_epi32(0, 4, 1, 5, 2, 6, 3, 7);
+  __m256i cmp;
+};
+#endif
 
 // All viable numeric values for ColumnTypes.
 using NumericValue = std::variant<uint32_t, int32_t, int64_t, double_t>;
@@ -177,13 +229,7 @@ void TypedLinearSearch(T typed_val,
   // This should be very easy for the compiler to auto-vectorize.
   uint32_t fast_path_elements = builder.BitsInCompleteWordsUntilFull();
   for (uint32_t i = 0; i < fast_path_elements; i += BitVector::kBitsInWord) {
-    uint64_t word = 0;
-    // This part should be optimised by SIMD and is expected to be fast.
-    for (uint32_t k = 0; k < BitVector::kBitsInWord; ++k) {
-      bool comp_result = comparator(ptr[i + k], typed_val);
-      word |= static_cast<uint64_t>(comp_result) << k;
-    }
-    builder.AppendWord(word);
+    builder.AppendWord(comparator(&ptr[i], typed_val));
   }
   ptr += fast_path_elements;
 
@@ -201,18 +247,26 @@ void TypedLinearSearch(T typed_val,
                        BitVector::Builder& builder) {
   switch (op) {
     case FilterOp::kEq:
-      return TypedLinearSearch(typed_val, start, std::equal_to<T>(), builder);
+      return TypedLinearSearch(typed_val, start,
+                               Comparator<T, std::equal_to<T>>(typed_val),
+                               builder);
     case FilterOp::kNe:
-      return TypedLinearSearch(typed_val, start, std::not_equal_to<T>(),
+      return TypedLinearSearch(typed_val, start,
+                               Comparator<T, std::not_equal_to<T>>(typed_val),
                                builder);
     case FilterOp::kLe:
-      return TypedLinearSearch(typed_val, start, std::less_equal<T>(), builder);
+      return TypedLinearSearch(typed_val, start,
+                               Comparator<T, std::less_equal<T>>(typed_val),
+                               builder);
     case FilterOp::kLt:
-      return TypedLinearSearch(typed_val, start, std::less<T>(), builder);
+      return TypedLinearSearch(typed_val, start,
+                               Comparator<T, std::less<T>>(typed_val), builder);
     case FilterOp::kGt:
-      return TypedLinearSearch(typed_val, start, std::greater<T>(), builder);
+      return TypedLinearSearch(
+          typed_val, start, Comparator<T, std::greater<T>>(typed_val), builder);
     case FilterOp::kGe:
-      return TypedLinearSearch(typed_val, start, std::greater_equal<T>(),
+      return TypedLinearSearch(typed_val, start,
+                               Comparator<T, std::greater_equal<T>>(typed_val),
                                builder);
     case FilterOp::kGlob:
     case FilterOp::kIsNotNull:
