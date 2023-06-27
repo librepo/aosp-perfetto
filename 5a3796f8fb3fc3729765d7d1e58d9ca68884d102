@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4fe2408_afbcfdfd",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-27T12:35:33Z",
+      "side": 1,
+      "message": "This is just std::equal\u003cStringPool::Id\u003e now.",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 2
+      },
+      "revId": "5a3796f8fb3fc3729765d7d1e58d9ca68884d102",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2604802_4124ca7e",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-27T12:35:33Z",
+      "side": 1,
+      "message": "nit: you can inline these now.",
+      "range": {
+        "startLine": 216,
+        "startChar": 79,
+        "endLine": 218,
+        "endChar": 49
+      },
+      "revId": "5a3796f8fb3fc3729765d7d1e58d9ca68884d102",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b35caa01_02cb8cfb",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-27T12:35:33Z",
+      "side": 1,
+      "message": "as above.",
+      "range": {
+        "startLine": 225,
+        "startChar": 79,
+        "endLine": 227,
+        "endChar": 49
+      },
+      "revId": "5a3796f8fb3fc3729765d7d1e58d9ca68884d102",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
