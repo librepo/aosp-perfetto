@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f5d0dfa_5a242975",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-27T16:15:22Z",
+      "side": 1,
+      "message": "nit: MaxId. Also please add a comment about what this is doing",
+      "range": {
+        "startLine": 160,
+        "startChar": 11,
+        "endLine": 160,
+        "endChar": 17
+      },
+      "revId": "0c1756ec4d0e9c4157a01bd7a9bd6ab1e170cd34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa892eb_414d1943",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-27T16:15:22Z",
+      "side": 1,
+      "message": "If we ignore large strings, we need to check for them in `operator()` and use the GlobMatcher.",
+      "range": {
+        "startLine": 81,
+        "startChar": 30,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "0c1756ec4d0e9c4157a01bd7a9bd6ab1e170cd34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
