@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63fc1731_6fa5664a",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-27T16:43:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "640da0d0_4655b1b4",
+      "range": {
+        "startLine": 289,
+        "startChar": 41,
+        "endLine": 289,
+        "endChar": 55
+      },
+      "revId": "5739db4500f7d9ca8ff6613da2187c8a25164515",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6de79ba6_851eaee5",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-27T15:55:35Z",
       "side": 1,
       "message": "TBH, I would prefer either keeping this into TOPLEVEL category or add an explicit trace event for \"import\"? \n\nI have been using these events quite extensively to understand where metrics / imports run and how long they take and DB_TABLE_FILTER_AND_SORT in QUERY makes it impractical to enable QUERY category in the UI by default.",
+      "range": {
+        "startLine": 225,
+        "startChar": 20,
+        "endLine": 225,
+        "endChar": 46
+      },
+      "revId": "5739db4500f7d9ca8ff6613da2187c8a25164515",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccff032f_e51edebc",
+        "filename": "src/trace_processor/sqlite/sqlite_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-27T16:43:48Z",
+      "side": 1,
+      "message": "I\u0027m fine to add an explicit annotation for import. This is far too spammy to keep here though (since it runs once per row returned across the whole trace).",
+      "parentUuid": "6de79ba6_851eaee5",
       "range": {
         "startLine": 225,
         "startChar": 20,
