@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0325fa44_e78bae0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-27T12:36:55Z",
+      "side": 1,
+      "message": "Also please add before/after benchmarks in the commit message.",
+      "revId": "5a3796f8fb3fc3729765d7d1e58d9ca68884d102",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4fe2408_afbcfdfd",
         "filename": "src/trace_processor/db/storage/string_storage.cc",
         "patchSetId": 10
