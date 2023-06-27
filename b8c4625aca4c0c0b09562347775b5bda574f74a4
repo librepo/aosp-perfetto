@@ -111,6 +111,23 @@
       "message": "Implemented per review comments on aosp/2627790 [here](https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2627790/comment/751ba4f6_982a77bf/). Thanks!",
       "revId": "b8c4625aca4c0c0b09562347775b5bda574f74a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d882a25_d7f35091",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-27T09:34:01Z",
+      "side": 1,
+      "message": "I don\u0027t think we should remove it yet. It still does stuff for the browser main thread that scroll jank doesn\u0027t do. Perhaps we should wait until we have chrome tasks supported in the scroll jank plugin?\n\nAlso not sure if clank performance folks still use it (I do sometimes)",
+      "revId": "b8c4625aca4c0c0b09562347775b5bda574f74a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
