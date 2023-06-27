@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3b8ddf4_8008c002",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/create_view_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-27T22:25:02Z",
+      "side": 0,
+      "message": "We don\u0027t need this anymore because of the better error messages, right?",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 60
+      },
+      "revId": "4dca03488f0158bb68e270ed88547b919aff0412",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
