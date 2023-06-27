@@ -107,6 +107,11 @@ RangeOrBitVector StringStorage::Search(FilterOp op,
           : string_pool_->InternString(base::StringView(sql_val.AsString()));
   const StringPool::Id* start = data_ + range.start;
 
+  if (op == FilterOp::kGlob &&
+      util::GlobMatcher::FromPattern(sql_val.AsString()).is_equality()) {
+    op = FilterOp::kEq;
+  }
+
   BitVector::Builder builder(range.end, range.start);
 
   switch (op) {

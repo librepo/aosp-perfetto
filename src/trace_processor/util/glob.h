@@ -18,6 +18,7 @@
 #define SRC_TRACE_PROCESSOR_UTIL_GLOB_H_
 
 #include <optional>
+#include <string_view>
 #include <vector>
 
 #include "perfetto/ext/base/small_vector.h"
@@ -77,6 +78,14 @@ class GlobMatcher {
   // Checks the provided string against the pattern and returns whether it
   // matches.
   bool Matches(base::StringView input);
+
+  bool is_equality() {
+    return !leading_star_ && !trailing_star_ && segments_.size() <= 1;
+  }
+
+  base::StringView pattern() {
+    return base::StringView(std::string(pattern_.begin(), pattern_.end()));
+  }
 
  private:
   // Represents a portion of the pattern in between two * characters.
