@@ -73,6 +73,24 @@ struct Glob {
   const StringPool* pool_;
 };
 
+struct GlobFullStringPool {
+  GlobFullStringPool(StringPool* pool, base::StringView pattern)
+      : matches_(pool->max_id()) {
+    auto matcher = util::GlobMatcher::FromPattern(pattern);
+    for (auto it = pool->CreateIterator(); it; ++it) {
+      auto id = it.StringId();
+      if (id.is_large_string())
+        continue;
+      matches_[id.raw_id()] = matcher.Matches(pool->Get(id));
+    }
+  }
+  bool operator()(StringPool::Id rhs, StringPool::Id) {
+    return matches_[rhs.raw_id()];
+  }
+
+  std::vector<uint8_t> matches_;
+};
+
 struct IsNull {
   bool operator()(StringPool::Id rhs, StringPool::Id) const {
     return rhs == StringPool::Id::Null();
@@ -132,9 +150,15 @@ RangeOrBitVector StringStorage::Search(FilterOp op,
                                         GreaterEqual{string_pool_}, builder);
       break;
     case FilterOp::kGlob:
-      utils::LinearSearchWithComparator(
-          util::GlobMatcher::FromPattern(string_pool_->Get(val)), start,
-          Glob{string_pool_}, builder);
+      if (range.size() < string_pool_->size()) {
+        utils::LinearSearchWithComparator(
+            util::GlobMatcher::FromPattern(string_pool_->Get(val)), start,
+            Glob{string_pool_}, builder);
+      } else {
+        utils::LinearSearchWithComparator(
+            StringPool::Id::Null(), start,
+            GlobFullStringPool{string_pool_, string_pool_->Get(val)}, builder);
+      }
       break;
     case FilterOp::kIsNull:
       utils::LinearSearchWithComparator(val, start, IsNull(), builder);
