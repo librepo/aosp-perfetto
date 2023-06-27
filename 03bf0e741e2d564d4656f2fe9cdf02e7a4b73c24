@@ -16,6 +16,126 @@
       "message": "PTAL, thanks!",
       "revId": "03bf0e741e2d564d4656f2fe9cdf02e7a4b73c24",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e2a603_c0f47962",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-27T20:20:44Z",
+      "side": 1,
+      "message": "great thanks! lgtm % nits",
+      "revId": "03bf0e741e2d564d4656f2fe9cdf02e7a4b73c24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ad9a2da_35c6cf38",
+        "filename": "ui/src/common/plugin_api.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-27T20:20:44Z",
+      "side": 1,
+      "message": "nit: unknown",
+      "range": {
+        "startLine": 76,
+        "startChar": 56,
+        "endLine": 76,
+        "endChar": 59
+      },
+      "revId": "03bf0e741e2d564d4656f2fe9cdf02e7a4b73c24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd16f4ee_4c63d4bb",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-27T20:20:44Z",
+      "side": 1,
+      "message": "Should we make plugins disposable?",
+      "revId": "03bf0e741e2d564d4656f2fe9cdf02e7a4b73c24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "287f98ed_2d47d436",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-27T20:20:44Z",
+      "side": 1,
+      "message": "nit: unknown",
+      "range": {
+        "startLine": 87,
+        "startChar": 56,
+        "endLine": 87,
+        "endChar": 59
+      },
+      "revId": "03bf0e741e2d564d4656f2fe9cdf02e7a4b73c24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990419f6_04ac6248",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-27T20:20:44Z",
+      "side": 1,
+      "message": "nit: unknown",
+      "range": {
+        "startLine": 115,
+        "startChar": 43,
+        "endLine": 115,
+        "endChar": 46
+      },
+      "revId": "03bf0e741e2d564d4656f2fe9cdf02e7a4b73c24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "376d46c9_eadfa8eb",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-27T20:20:44Z",
+      "side": 1,
+      "message": "dispose plugins here maybe?",
+      "revId": "03bf0e741e2d564d4656f2fe9cdf02e7a4b73c24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
