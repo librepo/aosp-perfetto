@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8334e8dc_e8c8a35a",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-27T12:28:55Z",
+      "side": 1,
+      "message": "as above: this can be turned into `string_pool_-\u003eGet(first_val) \u003c string_pool_-\u003eGet(second_val)`",
+      "range": {
+        "startLine": 220,
+        "startChar": 49,
+        "endLine": 222,
+        "endChar": 78
+      },
+      "revId": "9a299a96c5254467f575a3d76adb106baff15e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99f23e34_d616942c",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-27T12:28:55Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 231,
+        "startChar": 53,
+        "endLine": 232,
+        "endChar": 79
+      },
+      "revId": "9a299a96c5254467f575a3d76adb106baff15e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
