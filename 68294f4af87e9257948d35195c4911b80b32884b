@@ -33,6 +33,24 @@
       "message": "I\u0027m getting z-index issues with this guy and various parts of the page. Thinking about it, I\u0027m not it needs to be sticky.\n\nhttps://screenshot.googleplex.com/6dDJECNLtzfS9xU.png",
       "revId": "68294f4af87e9257948d35195c4911b80b32884b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "435e2e2a_31d25ad3",
+        "filename": "ui/src/frontend/analyze_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-27T11:51:13Z",
+      "side": 1,
+      "message": "Done (switched for Callout)",
+      "parentUuid": "d2afbac2_efa9555e",
+      "revId": "68294f4af87e9257948d35195c4911b80b32884b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
