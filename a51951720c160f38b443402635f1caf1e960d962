@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b557fb6f_a235a5b9",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-27T11:54:03Z",
+      "side": 1,
+      "message": "Can you also add a check for string columns not being sorted.",
+      "range": {
+        "startLine": 297,
+        "startChar": 57,
+        "endLine": 303,
+        "endChar": 0
+      },
+      "revId": "a51951720c160f38b443402635f1caf1e960d962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
