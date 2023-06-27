@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "271dcb6f_d833dad8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-27T14:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0325fa44_e78bae0d",
+      "revId": "5a3796f8fb3fc3729765d7d1e58d9ca68884d102",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4fe2408_afbcfdfd",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-27T12:35:33Z",
       "side": 1,
       "message": "This is just std::equal\u003cStringPool::Id\u003e now.",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 2
+      },
+      "revId": "5a3796f8fb3fc3729765d7d1e58d9ca68884d102",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "650bed5e_74526796",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-27T14:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4fe2408_afbcfdfd",
       "range": {
         "startLine": 61,
         "startChar": 2,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2970becc_02429c64",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-27T14:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2604802_4124ca7e",
+      "range": {
+        "startLine": 216,
+        "startChar": 79,
+        "endLine": 218,
+        "endChar": 49
+      },
+      "revId": "5a3796f8fb3fc3729765d7d1e58d9ca68884d102",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b35caa01_02cb8cfb",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-06-27T12:35:33Z",
       "side": 1,
       "message": "as above.",
+      "range": {
+        "startLine": 225,
+        "startChar": 79,
+        "endLine": 227,
+        "endChar": 49
+      },
+      "revId": "5a3796f8fb3fc3729765d7d1e58d9ca68884d102",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d35aa776_a2bc6ecb",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-27T14:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b35caa01_02cb8cfb",
       "range": {
         "startLine": 225,
         "startChar": 79,
