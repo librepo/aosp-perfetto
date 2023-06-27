@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab0ddf0_1c930a69",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-27T12:08:45Z",
+      "side": 1,
+      "message": "Here and below: all of these can be simplified\n```\npool_-\u003eGet(lhs) \u003e\u003d rhs\n```\nand similar.",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 68
+      },
+      "revId": "3648bb22d300044b6f8d04c16f24f8e95337a46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a05a54_f7f19a7d",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-27T12:08:45Z",
+      "side": 1,
+      "message": "Please remove this.",
+      "range": {
+        "startLine": 67,
+        "startChar": 11,
+        "endLine": 67,
+        "endChar": 43
+      },
+      "revId": "3648bb22d300044b6f8d04c16f24f8e95337a46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ebbfcf_0a7968c4",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-27T12:08:45Z",
+      "side": 1,
+      "message": "Inline this and you\u0027ll get some extra performance.",
+      "range": {
+        "startLine": 81,
+        "startChar": 25,
+        "endLine": 81,
+        "endChar": 40
+      },
+      "revId": "3648bb22d300044b6f8d04c16f24f8e95337a46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc22d495_7ea90f60",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-27T12:08:45Z",
+      "side": 1,
+      "message": "`rhs !\u003d StringPool::Id::Null()`",
+      "range": {
+        "startLine": 82,
+        "startChar": 11,
+        "endLine": 82,
+        "endChar": 30
+      },
+      "revId": "3648bb22d300044b6f8d04c16f24f8e95337a46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
