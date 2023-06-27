@@ -110,6 +110,30 @@
       },
       "revId": "5739db4500f7d9ca8ff6613da2187c8a25164515",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b4f13e_17196f68",
+        "filename": "src/trace_processor/sqlite/sqlite_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-27T22:37:25Z",
+      "side": 1,
+      "message": "Ah, STMT_STEP is the new thing, right? I\u0027m fine with moving STMT_STEP to QUERY, but could we keep STMT_FIRST_STEP in TOPLEVEL for now?\n\n(Even with \"import\" it\u0027s nice to see the actual sources of the statements being executed, given that a single import can result in multiple statements).",
+      "parentUuid": "ccff032f_e51edebc",
+      "range": {
+        "startLine": 225,
+        "startChar": 20,
+        "endLine": 225,
+        "endChar": 46
+      },
+      "revId": "5739db4500f7d9ca8ff6613da2187c8a25164515",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
