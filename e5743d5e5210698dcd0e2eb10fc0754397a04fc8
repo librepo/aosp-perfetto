@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a695e827_a4b2be32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-27T07:35:12Z",
+      "side": 1,
+      "message": "Hello! As I\u0027ve removed the code for chrome long tasks (deleted file), this patch will need another code review, thanks.",
+      "revId": "e5743d5e5210698dcd0e2eb10fc0754397a04fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
