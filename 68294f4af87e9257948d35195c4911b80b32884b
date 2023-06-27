@@ -16,6 +16,23 @@
       "message": "Looks great!\n\nSmall nit: Looks like there are some z-height issues with the editor \u0026 the sticky header.\n\nhttps://screenshot.googleplex.com/Ane2ooxzoNf8wMF\n\nGranted this was in patchset 1 so apologies if you fixed it in patchset 2.",
       "revId": "68294f4af87e9257948d35195c4911b80b32884b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2afbac2_efa9555e",
+        "filename": "ui/src/frontend/analyze_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-27T05:42:25Z",
+      "side": 1,
+      "message": "I\u0027m getting z-index issues with this guy and various parts of the page. Thinking about it, I\u0027m not it needs to be sticky.\n\nhttps://screenshot.googleplex.com/6dDJECNLtzfS9xU.png",
+      "revId": "68294f4af87e9257948d35195c4911b80b32884b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
