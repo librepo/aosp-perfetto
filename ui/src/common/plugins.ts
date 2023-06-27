@@ -12,21 +12,50 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Engine} from '../common/engine';
 import {
   TrackControllerFactory,
   trackControllerRegistry,
 } from '../controller/track_controller';
+import {Store} from '../frontend/store';
 import {TrackCreator} from '../frontend/track';
 import {trackRegistry} from '../frontend/track_registry';
 
+import {Engine} from './engine';
 import {
+  EngineProxy,
   PluginContext,
   PluginInfo,
   TrackInfo,
   TrackProvider,
 } from './plugin_api';
 import {Registry} from './registry';
+import {State} from './state';
+
+// All trace plugins must implement this interface.
+export interface TracePlugin {
+  // This is where we would add potential extension points that plugins can
+  // override.
+  // E.g. commands(): Command[];
+  // For now, plugins don't do anything so this interface is empty.
+}
+
+// This interface defines what a plugin factory should look like.
+// This can be defined in the plugin class definition by defining a constructor
+// and the relevant static methods:
+// E.g.
+// class MyPlugin implements TracePlugin<MyState> {
+//   static migrate(initialState: unknown): MyState {...}
+//   constructor(store: Store<MyState>, engine: EngineProxy) {...}
+//   ... methods from the TracePlugin interface go here ...
+// }
+// ... which can then be passed around by class i.e. MyPlugin
+export interface TracePluginFactory<StateT> {
+  // Function to migrate the persistent state. Called before new().
+  migrate(initialState: unknown): StateT;
+
+  // Instantiate the plugin.
+  new(store: Store<StateT>, engine: EngineProxy): TracePlugin;
+}
 
 // Every plugin gets its own PluginContext. This is how we keep track
 // what each plugin is doing and how we can blame issues on particular
@@ -34,6 +63,7 @@ import {Registry} from './registry';
 export class PluginContextImpl implements PluginContext {
   readonly pluginId: string;
   private trackProviders: TrackProvider[];
+  private tracePluginFactory?: TracePluginFactory<any>;
 
   constructor(pluginId: string) {
     this.pluginId = pluginId;
@@ -53,6 +83,10 @@ export class PluginContextImpl implements PluginContext {
   registerTrackProvider(provider: TrackProvider) {
     this.trackProviders.push(provider);
   }
+
+  registerTracePlugin(pluginFactory: TracePluginFactory<any>): void {
+    this.tracePluginFactory = pluginFactory;
+  }
   // ==================================================================
 
   // ==================================================================
@@ -60,6 +94,31 @@ export class PluginContextImpl implements PluginContext {
   findPotentialTracks(engine: Engine): Promise<TrackInfo[]>[] {
     const proxy = engine.getProxy(this.pluginId);
     return this.trackProviders.map((f) => f(proxy));
+  }
+
+  initializeTracePlugin(store: Store<State>, engine: Engine): TracePlugin|null {
+    const Class = this.tracePluginFactory;
+    if (Class) {
+      // Make an engine proxy for this plugin.
+      const engineProxy = engine.getProxy(this.pluginId);
+
+      // Extract the initial state and pass to the plugin factory for migration.
+      const initialState = store.state.plugins[this.pluginId];
+      const migratedState = Class.migrate(initialState);
+
+      // Store the initial state in our root store.
+      store.edit((draft) => {
+        draft.plugins[this.pluginId] = migratedState;
+      });
+
+      // Create a proxy store for our plugin to use.
+      const storeProxy = store.createProxy<any>(['plugins', this.pluginId]);
+
+      // Instantiate the new plugin.
+      return new Class(storeProxy, engineProxy);
+    } else {
+      return null;
+    }
   }
 
   // Unload the plugin. Ideally no plugin code runs after this point.
@@ -81,6 +140,7 @@ export class PluginRegistry extends Registry<PluginInfo> {
 export class PluginManager {
   private registry: PluginRegistry;
   private contexts: Map<string, PluginContextImpl>;
+  private tracePlugins: TracePlugin[] = [];
 
   constructor(registry: PluginRegistry) {
     this.registry = registry;
@@ -122,6 +182,16 @@ export class PluginManager {
       }
     }
     return promises;
+  }
+
+  constructTracePlugins(store: Store<State>, engine: Engine) {
+    this.tracePlugins = [];
+    for (const context of this.contexts.values()) {
+      const plugin = context.initializeTracePlugin(store, engine);
+      if (plugin) {
+        this.tracePlugins.push(plugin);
+      }
+    }
   }
 }
 
