@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67de31dc_27507b17",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-27T08:07:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "670025e9_deb8269a",
+      "range": {
+        "startLine": 290,
+        "startChar": 57,
+        "endLine": 292,
+        "endChar": 70
+      },
+      "revId": "3c23829ea647575281a59d24fc0a29f62c18427d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cf583df_6825795c",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af6db4ea_2eb409be",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-27T08:07:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cf583df_6825795c",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 43,
+        "endChar": 2
+      },
+      "revId": "3c23829ea647575281a59d24fc0a29f62c18427d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "456cf68a_8ca97ef1",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-06-26T16:43:15Z",
       "side": 1,
       "message": "Didn\u0027t we agree that we\u0027d move all instances of this out into a common file?",
+      "range": {
+        "startLine": 111,
+        "startChar": 67,
+        "endLine": 138,
+        "endChar": 36
+      },
+      "revId": "3c23829ea647575281a59d24fc0a29f62c18427d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "448576d3_97214d7a",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-27T08:07:41Z",
+      "side": 1,
+      "message": "It can\u0027t be done as easily as we thought, as string comparators take only one value, and numeric comparators take two.",
+      "parentUuid": "456cf68a_8ca97ef1",
       "range": {
         "startLine": 111,
         "startChar": 67,
@@ -116,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "490e3ecc_34a443a0",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-27T08:07:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abaeaf7f_3704c54b",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 45
+      },
+      "revId": "3c23829ea647575281a59d24fc0a29f62c18427d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6225a50c_db34b46f",
@@ -139,6 +235,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ceee7d_11eee01b",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-27T08:07:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6225a50c_db34b46f",
+      "range": {
+        "startLine": 192,
+        "startChar": 57,
+        "endLine": 194,
+        "endChar": 62
+      },
+      "revId": "3c23829ea647575281a59d24fc0a29f62c18427d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76e7037a_0b89d98d",
@@ -152,6 +272,30 @@
       "writtenOn": "2023-06-26T16:43:15Z",
       "side": 1,
       "message": "Strings can never be intrinsically sorted so I would not bother with any of this code.",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 0
+      },
+      "revId": "3c23829ea647575281a59d24fc0a29f62c18427d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4418ff4c_6fffe1c4",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-27T08:07:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76e7037a_0b89d98d",
       "range": {
         "startLine": 285,
         "startChar": 0,
