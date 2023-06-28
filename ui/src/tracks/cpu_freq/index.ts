@@ -288,7 +288,7 @@ class CpuFreqTrack extends Track<Config, Data> {
     // TODO: fonts and colors should come from the CSS and not hardcoded here.
     const {
       visibleTimeScale,
-      visibleWindowTime,
+      visibleHPTimeSpan: visibleWindowTime,
       windowSpan,
     } = globals.frontendLocalState;
     const data = this.data();

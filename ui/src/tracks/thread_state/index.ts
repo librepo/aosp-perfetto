@@ -180,7 +180,7 @@ class ThreadStateTrack extends Track<Config, Data> {
   renderCanvas(ctx: CanvasRenderingContext2D): void {
     const {
       visibleTimeScale: timeScale,
-      visibleWindowTime,
+      visibleHPTimeSpan: visibleWindowTime,
       windowSpan,
     } = globals.frontendLocalState;
     const data = this.data();

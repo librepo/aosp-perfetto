@@ -216,6 +216,7 @@ export interface Span<Unit, Duration = Unit> {
 }
 
 export class TPTimeSpan implements Span<TPTime, TPDuration> {
+  static readonly ZERO = new TPTimeSpan(0n, 0n);
   readonly start: TPTime;
   readonly end: TPTime;
 

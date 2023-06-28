@@ -306,7 +306,7 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
     // here.
     const {
       visibleTimeScale: timeScale,
-      visibleWindowTime: vizTime,
+      visibleHPTimeSpan: vizTime,
     } = globals.frontendLocalState;
 
     {

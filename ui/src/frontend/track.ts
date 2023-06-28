@@ -131,7 +131,8 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
   render(ctx: CanvasRenderingContext2D) {
     globals.frontendLocalState.addVisibleTrack(this.trackState.id);
     if (this.data() === undefined && !this.frontendOnly) {
-      const {visibleWindowTime, visibleTimeScale} = globals.frontendLocalState;
+      const {visibleHPTimeSpan: visibleWindowTime, visibleTimeScale} =
+          globals.frontendLocalState;
       const startPx =
           Math.floor(visibleTimeScale.hpTimeToPx(visibleWindowTime.start));
       const endPx =
