@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1bb03a2_3c1e417e",
+        "filename": "src/trace_processor/metrics/sql/android/android_camera.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-28T21:12:39Z",
+      "side": 1,
+      "message": "doesn\u0027t this need to be GLOB? Also please add a test for this.",
+      "range": {
+        "startLine": 57,
+        "startChar": 13,
+        "endLine": 57,
+        "endChar": 14
+      },
+      "revId": "dd3171671795e5bb3c52bf5d1c345ee964df196f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
