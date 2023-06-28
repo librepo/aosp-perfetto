@@ -237,7 +237,7 @@ class CpuSliceTrack extends Track<Config, Data> {
     const {
       visibleTimeScale,
       visibleTimeSpan,
-      visibleWindowTime,
+      visibleWindowTime: visibleWindowTime,
     } = globals.frontendLocalState;
     assertTrue(data.starts.length === data.ends.length);
     assertTrue(data.starts.length === data.utids.length);
