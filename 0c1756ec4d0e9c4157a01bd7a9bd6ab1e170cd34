@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc7cedbe_451f532d",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-28T10:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f5d0dfa_5a242975",
+      "range": {
+        "startLine": 160,
+        "startChar": 11,
+        "endLine": 160,
+        "endChar": 17
+      },
+      "revId": "0c1756ec4d0e9c4157a01bd7a9bd6ab1e170cd34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fa892eb_414d1943",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-27T16:15:22Z",
       "side": 1,
       "message": "If we ignore large strings, we need to check for them in `operator()` and use the GlobMatcher.",
+      "range": {
+        "startLine": 81,
+        "startChar": 30,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "0c1756ec4d0e9c4157a01bd7a9bd6ab1e170cd34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a08cc8fb_d96a3fcc",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-28T10:34:25Z",
+      "side": 1,
+      "message": "So I\u0027ll remove this condition.",
+      "parentUuid": "8fa892eb_414d1943",
       "range": {
         "startLine": 81,
         "startChar": 30,
