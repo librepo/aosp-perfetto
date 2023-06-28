@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d371750_9a783ce1",
+        "filename": "ui/src/assets/widgets/theme.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-28T12:00:59Z",
+      "side": 0,
+      "message": "These differentiation between these in particular could we keep? The widgets are much better (and more consistently) styled than everything else and it would be nice to keep that.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "231790a945799524db3966b1af99cb281c0db618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

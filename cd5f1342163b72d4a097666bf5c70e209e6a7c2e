@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d66765_495cfd7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-28T12:00:59Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 7,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7880e293_63fe7ba0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-28T12:00:59Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 1
+      },
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93c7cd0c_c274f16b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-28T12:00:59Z",
+      "side": 1,
+      "message": "Hey 😊 few comments in passing",
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88a9f835_d1d3eea0",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-28T12:00:59Z",
+      "side": 1,
+      "message": "nit: extra ws",
+      "range": {
+        "startLine": 45,
+        "startChar": 26,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a916f2_02b9087a",
+        "filename": "ui/src/frontend/time_selection_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-28T12:00:59Z",
+      "side": 1,
+      "message": "Same comment as elsewhere:\n\nWould be good to avoid querying the style every frame (because this is the fast canvas rendering path and that is slow). Rather we could have a constant we cache as in https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/ui/src/frontend/css_constants.ts;l\u003d28?q\u003dexternal%2Fperfetto%2Fui%2Fsrc%2Ffrontend%2Fcss_constants.ts\n\nWe will also need to refetch those constants on theme change so maybe this is better left to the next PR with flag/toggle side.",
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adbaebdf_fdd9abb7",
+        "filename": "ui/src/frontend/time_selection_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-28T12:00:59Z",
+      "side": 1,
+      "message": "dito",
+      "range": {
+        "startLine": 98,
+        "startChar": 18,
+        "endLine": 98,
+        "endChar": 27
+      },
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d88a9163_43e0c34e",
+        "filename": "ui/src/frontend/time_selection_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-28T12:00:59Z",
+      "side": 1,
+      "message": "dito here and below",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ef5329_b43f779b",
+        "filename": "ui/src/tracks/cpu_freq/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-06-28T12:00:59Z",
+      "side": 1,
+      "message": "Would be good to avoid querying the style every frame (because this is the fast canvas rendering path and that is slow). Rather we could have a constant we cache as in https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/ui/src/frontend/css_constants.ts;l\u003d28?q\u003dexternal%2Fperfetto%2Fui%2Fsrc%2Ffrontend%2Fcss_constants.ts\n\nWe will also need to refetch those constants on theme change so maybe this is better left to the next PR with flag/toggle side.",
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
