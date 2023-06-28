@@ -126,6 +126,30 @@
       },
       "revId": "a18887715200146e7f69c2603858119fae9c8324",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c3aebf7_9d78191f",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-28T13:51:44Z",
+      "side": 1,
+      "message": "Sorry - meant to say, subsequent patches will add more metrics.",
+      "parentUuid": "69c5c92b_b26779d8",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 27
+      },
+      "revId": "a18887715200146e7f69c2603858119fae9c8324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
