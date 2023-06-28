@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0a697d6_90612f33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-28T13:39:01Z",
+      "side": 1,
+      "message": "didn\u0027t look at the UI arch questions just the content and minor nits.",
+      "revId": "a18887715200146e7f69c2603858119fae9c8324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bf2ee58_6871a1e8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-28T13:39:01Z",
+      "side": 1,
+      "message": "This is misleading, this isn\u0027t the amount of input its the amount of non-coalesced frames produced (but not necessarily presented) \n\nIf we want input count we should count InputLatency::TouchMoved or emit it inside chromium onto the event.\n\nOr present something else like number of frame updates (but we should also have number of frames presented, and number of frames during the scroll which could be \u003c number of frames presented).",
+      "revId": "a18887715200146e7f69c2603858119fae9c8324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "457ad9a5_afeadd1c",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-28T13:39:01Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 93,
+        "startChar": 13,
+        "endLine": 93,
+        "endChar": 15
+      },
+      "revId": "a18887715200146e7f69c2603858119fae9c8324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43958fa0_6d571e1e",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-28T13:39:01Z",
+      "side": 1,
+      "message": "nit: spaces here and below",
+      "range": {
+        "startLine": 142,
+        "startChar": 11,
+        "endLine": 142,
+        "endChar": 12
+      },
+      "revId": "a18887715200146e7f69c2603858119fae9c8324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "941f5746_21fefc16",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-28T13:39:01Z",
+      "side": 1,
+      "message": "Do you plan to add other metrics like in future Cls?\n\nNumber of frames\nNumber of vsyncs missed.\nPercentage of dropped frames (scroll jank v3 metric basically)",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 27
+      },
+      "revId": "a18887715200146e7f69c2603858119fae9c8324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
