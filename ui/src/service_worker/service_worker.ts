@@ -67,16 +67,26 @@ const INSTALL_TIMEOUT_MS = 30000;
 // The reinstallation will cache the new files from the v.1.2-sha/manifest.json.
 self.addEventListener('install', (event) => {
   const doInstall = async () => {
-    if (await caches.has('BYPASS_SERVICE_WORKER')) {
+    let bypass = true;
+    try {
+      bypass = await caches.has('BYPASS_SERVICE_WORKER');
+    } catch (_) {
+      // TODO(288483453)
+    }
+    if (bypass) {
       // Throw will prevent the installation.
       throw new Error(LOG_TAG + 'skipping installation, bypass enabled');
     }
 
     // Delete old cache entries from the pre-feb-2021 service worker.
-    for (const key of await caches.keys()) {
-      if (key.startsWith('dist-')) {
-        await caches.delete(key);
+    try {
+      for (const key of await caches.keys()) {
+        if (key.startsWith('dist-')) {
+          await caches.delete(key);
+        }
       }
+    } catch (_) {
+      // TODO(288483453)
     }
 
     // The UI should register this as service_worker.js?v=v1.2-sha. Extract the
