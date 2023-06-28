@@ -455,6 +455,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bcb3425_4679842e",
+        "filename": "src/shared_lib/intern_map.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-28T13:41:10Z",
+      "side": 1,
+      "message": "\u003e but isn\u0027t it cleaner to have a \"bool owning_value_;\" in Key, rather than trying to juggle the ownerthip this way?\n\nGood point. Done.",
+      "parentUuid": "e596aa6c_8b4f04a3",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 3
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "494685b4_e6ff2c92",
@@ -869,6 +893,30 @@
       "side": 1,
       "message": "Dunno my quesiton is always: why should we do things N times when there is no good reason? Every little thing adds up, and fixing it is just as easy as\n```\n// this will only be invoked once. \nstatic std::string cmdline \u003d [] {\n  perfetto::base::ReadFile(\"/proc/self/cmdline\", \u0026cmdline);\n  ... code you have already;\n  return cmdline\n}();\n```",
       "parentUuid": "9566904d_766244a4",
+      "range": {
+        "startLine": 603,
+        "startChar": 24,
+        "endLine": 603,
+        "endChar": 32
+      },
+      "revId": "cf4b3b7b3df913f7e6a2620432b3a333d096fb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7feef47_70529a65",
+        "filename": "src/shared_lib/track_event.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-28T13:41:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16c710ef_b3e882e7",
       "range": {
         "startLine": 603,
         "startChar": 24,
