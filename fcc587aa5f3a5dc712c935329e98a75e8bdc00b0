@@ -16,6 +16,24 @@
       "message": "Similarly to my note on https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2627476/comment/460d6f55_32d588a8/, this line is causing a build warning downstream in Chromium:\n```\nprotos/perfetto/metrics/android/android_sysui_notifications_blocking_calls_metric.proto:22:1: warning: Import protos/perfetto/metrics/android/process_metadata.proto is unused.\n```\n\nIf this is accurate, it would be good to remove this.",
       "revId": "fcc587aa5f3a5dc712c935329e98a75e8bdc00b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0f7e55_d80ef7a0",
+        "filename": "protos/perfetto/metrics/android/android_sysui_notifications_blocking_calls_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 2004929
+      },
+      "writtenOn": "2023-06-28T10:06:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1b703def_00a46dbf",
+      "revId": "fcc587aa5f3a5dc712c935329e98a75e8bdc00b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
