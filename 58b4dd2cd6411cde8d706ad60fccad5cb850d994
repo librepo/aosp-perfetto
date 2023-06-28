@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0203170_40a88d10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-28T13:29:06Z",
+      "side": 1,
+      "message": "nit: remove \"as jank is defined in multiple ways now\"\n\nJank isn\u0027t really defined in multiple ways, before we were just focusing on a single thing that might cause scroll jank not jank itself (long tasks on the browser thread)",
+      "range": {
+        "startLine": 12,
+        "startChar": 19,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "58b4dd2cd6411cde8d706ad60fccad5cb850d994",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
