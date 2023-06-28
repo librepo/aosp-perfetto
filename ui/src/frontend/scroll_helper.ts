@@ -27,7 +27,7 @@ import {globals} from './globals';
 // center |ts|, keeping the same zoom level.
 export function horizontalScrollToTs(ts: TPTime) {
   const time = HighPrecisionTime.fromTPTime(ts);
-  const visibleWindow = globals.frontendLocalState.visibleWindowTime;
+  const visibleWindow = globals.frontendLocalState.visibleHPTimeSpan;
   if (!visibleWindow.contains(time)) {
     // TODO(hjd): This is an ugly jump, we should do a smooth pan instead.
     const halfDuration = visibleWindow.duration.divide(2);
@@ -52,7 +52,7 @@ export function horizontalScrollToTs(ts: TPTime) {
 // - Otherwise, preserve the zoom range.
 export function focusHorizontalRange(
     start: TPTime, end: TPTime, viewPercentage?: number) {
-  const visible = globals.frontendLocalState.visibleWindowTime;
+  const visible = globals.frontendLocalState.visibleHPTimeSpan;
   const trace = globals.stateTraceTime();
   const select = HighPrecisionTimeSpan.fromTpTime(start, end);
 

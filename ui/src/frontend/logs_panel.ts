@@ -94,7 +94,7 @@ export class LogPanel extends Panel<{}> {
       firstVisibleLogTs,
       lastVisibleLogTs,
     } = this.bounds;
-    const vis = globals.frontendLocalState.visibleWindowTime;
+    const vis = globals.frontendLocalState.visibleHPTimeSpan;
 
     const visibleLogSpan =
         new HighPrecisionTimeSpan(firstVisibleLogTs, lastVisibleLogTs);
