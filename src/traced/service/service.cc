@@ -28,6 +28,7 @@
 #include "perfetto/ext/tracing/ipc/default_socket.h"
 #include "perfetto/ext/tracing/ipc/service_ipc_host.h"
 #include "src/traced/service/builtin_producer.h"
+#include "src/tracing/ipc/relay/relay_service_ipc_host.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
@@ -162,6 +163,7 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
 
   base::UnixTaskRunner task_runner;
   std::unique_ptr<ServiceIPCHost> svc;
+  std::unique_ptr<RelayServiceIPCHost> relay_svc;
   TracingService::InitOpts init_opts = {};
 #if PERFETTO_BUILDFLAG(PERFETTO_ZLIB)
   init_opts.compressor_fn = &ZlibCompressFn;
@@ -175,24 +177,17 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
   const char* env_cons = getenv("ANDROID_SOCKET_traced_consumer");
   PERFETTO_CHECK((!env_prod && !env_cons) || (env_prod && env_cons));
   bool started;
-  if (env_prod) {
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
-    PERFETTO_CHECK(false);
-#else
-    base::ScopedFile producer_fd(atoi(env_prod));
-    base::ScopedFile consumer_fd(atoi(env_cons));
-    started = svc->Start(std::move(producer_fd), std::move(consumer_fd));
-#endif
-  } else {
+  auto remove_sockets = []() {
     auto producer_sockets = TokenizeProducerSockets(GetProducerSocket());
     for (const auto& producer_socket : producer_sockets) {
       remove(producer_socket.c_str());
     }
     remove(GetConsumerSocket());
-    started = svc->Start(producer_sockets, GetConsumerSocket());
-
+  };
+  auto set_socket_permissions = [&]() {
     if (!producer_socket_group.empty()) {
 #if defined(PERFETTO_SET_SOCKET_PERMISSIONS)
+      auto producer_sockets = TokenizeProducerSockets(GetProducerSocket());
       for (const auto& producer_socket : producer_sockets) {
         SetSocketPermissions(producer_socket, producer_socket_group,
                              producer_socket_mode);
@@ -205,6 +200,26 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
       return 1;
 #endif
     }
+  };
+
+  if (env_prod) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+    PERFETTO_CHECK(false);
+#else
+    base::ScopedFile producer_fd(atoi(env_prod));
+    base::ScopedFile consumer_fd(atoi(env_cons));
+    started = svc->Start(std::move(producer_fd), std::move(consumer_fd));
+#endif
+  } else if (GetRelaySocket() != nullptr) {
+    remove_sockets();
+    relay_svc = RelayServiceIPCHost::CreateInstance(&task_runner);
+    started = relay_svc->Start(GetProducerSocket(), GetRelaySocket());
+    set_socket_permissions();
+  } else {
+    remove_sockets();
+    auto producer_sockets = TokenizeProducerSockets(GetProducerSocket());
+    started = svc->Start(producer_sockets, GetConsumerSocket());
+    set_socket_permissions();
   }
 
   if (!started) {
@@ -249,8 +264,15 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
   }
 #endif
 
-  PERFETTO_ILOG("Started traced, listening on %s %s", GetProducerSocket(),
-                GetConsumerSocket());
+  if (GetRelaySocket()) {
+    PERFETTO_ILOG(
+        "Started traced in relay mode, listening on %s, forwarding to %s",
+        GetProducerSocket(), GetRelaySocket());
+  } else {
+    PERFETTO_ILOG("Started traced, listening on %s %s", GetProducerSocket(),
+                  GetConsumerSocket());
+  }
+
   task_runner.Run();
   return 0;
 }
