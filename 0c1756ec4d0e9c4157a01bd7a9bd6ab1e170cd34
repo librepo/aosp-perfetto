@@ -93,6 +93,30 @@
       },
       "revId": "0c1756ec4d0e9c4157a01bd7a9bd6ab1e170cd34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484d5554_e01f6c2a",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-28T10:35:29Z",
+      "side": 1,
+      "message": "That\u0027s not going to work because MaxId does not take the large strings into account. Please add a test to verify the behaviour here.",
+      "parentUuid": "a08cc8fb_d96a3fcc",
+      "range": {
+        "startLine": 81,
+        "startChar": 30,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "0c1756ec4d0e9c4157a01bd7a9bd6ab1e170cd34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
