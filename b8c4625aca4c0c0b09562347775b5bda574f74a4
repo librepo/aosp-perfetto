@@ -206,6 +206,24 @@
       "parentUuid": "60c5719b_f6b2b80f",
       "revId": "b8c4625aca4c0c0b09562347775b5bda574f74a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d70e0f28_dcdb30fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-28T16:59:57Z",
+      "side": 1,
+      "message": "They are pretty orthogonal. I think once we have a chrome tasks plugin we can remove the long tasks blocking UI, but I still use the scroll jank long tasks plugin when I load a trace from the scroll jank dashboard and I\u0027m looking for the exact name of the reason its on the dashboard.\n\nThe new UI doesn\u0027t tell me that at all.",
+      "parentUuid": "623237e1_54aaa568",
+      "revId": "b8c4625aca4c0c0b09562347775b5bda574f74a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
