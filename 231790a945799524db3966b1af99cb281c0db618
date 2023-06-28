@@ -22,6 +22,30 @@
       },
       "revId": "231790a945799524db3966b1af99cb281c0db618",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0bbf0ba_82c2b088",
+        "filename": "ui/src/assets/widgets/theme.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 2012010
+      },
+      "writtenOn": "2023-06-28T15:22:12Z",
+      "side": 0,
+      "message": "I\u0027m not quite sure what you mean by this.  Are you suggesting that I not use my color palette for these variables, or that the colors I\u0027m setting them to could use some work, or need to be changed?  Obviously the drawback of not using the color palette variables would be issues relating to theming.",
+      "parentUuid": "8d371750_9a783ce1",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "231790a945799524db3966b1af99cb281c0db618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

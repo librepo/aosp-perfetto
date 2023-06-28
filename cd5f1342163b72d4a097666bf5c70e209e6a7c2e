@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d9c1251_49ab6c20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 2012010
+      },
+      "writtenOn": "2023-06-28T15:22:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92d66765_495cfd7e",
+      "range": {
+        "startLine": 7,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7880e293_63fe7ba0",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-28T12:00:59Z",
       "side": 1,
       "message": "nit: extra space",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 1
+      },
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d60bbe64_aa34e9a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 2012010
+      },
+      "writtenOn": "2023-06-28T15:22:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7880e293_63fe7ba0",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -77,6 +125,30 @@
       "writtenOn": "2023-06-28T12:00:59Z",
       "side": 1,
       "message": "nit: extra ws",
+      "range": {
+        "startLine": 45,
+        "startChar": 26,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2993f117_579bcb4d",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 2012010
+      },
+      "writtenOn": "2023-06-28T15:22:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88a9f835_d1d3eea0",
       "range": {
         "startLine": 45,
         "startChar": 26,
