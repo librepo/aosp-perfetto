@@ -102,6 +102,30 @@
       },
       "revId": "a18887715200146e7f69c2603858119fae9c8324",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c5c92b_b26779d8",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-28T13:50:36Z",
+      "side": 1,
+      "message": "Yes I definitely want to add different metrics at the top level here. This patch is just to introduce some basic metrics and review the design for rendering.\n\nI am looking at adding scrolling offset during a scrolling interval as well as fleshing out what metrics should render when we select the janky frame presentations slice.",
+      "parentUuid": "941f5746_21fefc16",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 27
+      },
+      "revId": "a18887715200146e7f69c2603858119fae9c8324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
