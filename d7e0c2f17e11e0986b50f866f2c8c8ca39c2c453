@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "460d6f55_32d588a8",
+        "filename": "protos/perfetto/metrics/android/android_blocking_call.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1884576
+      },
+      "writtenOn": "2023-06-28T02:07:54Z",
+      "side": 1,
+      "message": "FWIW, downstream in Chromium we\u0027re getting:\n```\nprotos/perfetto/metrics/android/android_blocking_call.proto:21:1: warning: Import protos/perfetto/metrics/android/process_metadata.proto is unused.\n```\n\nIs this accurate? Is it safe to just remove this import?",
+      "revId": "d7e0c2f17e11e0986b50f866f2c8c8ca39c2c453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
