@@ -178,18 +178,18 @@ export class ChromeSliceTrack extends Track<Config, Data> {
   renderCanvas(ctx: CanvasRenderingContext2D): void {
     // TODO: fonts and colors should come from the CSS and not hardcoded here.
 
-    const {visibleTimeScale, visibleWindowTime} = globals.frontendLocalState;
     const data = this.data();
-
     if (data === undefined) return;  // Can't possibly draw anything.
+
+    const {visibleTimeScale, visibleHPTimeSpan} = globals.frontendLocalState;
 
     // If the cached trace slices don't fully cover the visible time range,
     // show a gray rectangle with a "Loading..." label.
     checkerboardExcept(
         ctx,
         this.getHeight(),
-        visibleTimeScale.hpTimeToPx(visibleWindowTime.start),
-        visibleTimeScale.hpTimeToPx(visibleWindowTime.end),
+        visibleTimeScale.hpTimeToPx(visibleHPTimeSpan.start),
+        visibleTimeScale.hpTimeToPx(visibleHPTimeSpan.end),
         visibleTimeScale.tpTimeToPx(data.start),
         visibleTimeScale.tpTimeToPx(data.end),
     );
@@ -216,7 +216,7 @@ export class ChromeSliceTrack extends Track<Config, Data> {
       if (isIncomplete) {  // incomplete slice
         // TODO(stevegolton): This isn't exactly equivalent, ideally we should
         // choose tEnd once we've conerted to screen space coords.
-        tEnd = visibleWindowTime.end.toTPTime('ceil');
+        tEnd = visibleHPTimeSpan.end.toTPTime('ceil');
       }
 
       const rect = this.getSliceRect(tStart, tEnd, depth);
@@ -342,7 +342,7 @@ export class ChromeSliceTrack extends Track<Config, Data> {
     if (data === undefined) return;
     const {
       visibleTimeScale: timeScale,
-      visibleWindowTime,
+      visibleHPTimeSpan,
     } = globals.frontendLocalState;
     if (y < TRACK_PADDING) return;
     const instantWidthTime = timeScale.pxDeltaToDuration(HALF_CHEVRON_WIDTH_PX);
@@ -361,7 +361,7 @@ export class ChromeSliceTrack extends Track<Config, Data> {
       } else {
         let tEnd = HighPrecisionTime.fromTPTime(data.ends[i]);
         if (data.isIncomplete[i]) {
-          tEnd = visibleWindowTime.end;
+          tEnd = visibleHPTimeSpan.end;
         }
         if (tStart.lte(t) && t.lte(tEnd)) {
           return i;
@@ -412,7 +412,7 @@ export class ChromeSliceTrack extends Track<Config, Data> {
       |undefined {
     const {
       visibleTimeScale: timeScale,
-      visibleWindowTime,
+      visibleTimeSpan,
       windowSpan,
     } = globals.frontendLocalState;
 
@@ -420,8 +420,7 @@ export class ChromeSliceTrack extends Track<Config, Data> {
     const left = Math.max(timeScale.tpTimeToPx(tStart), 0);
     const right = Math.min(timeScale.tpTimeToPx(tEnd), pxEnd);
 
-    const visible =
-        !(visibleWindowTime.start.gt(tEnd) || visibleWindowTime.end.lt(tStart));
+    const visible = visibleTimeSpan.intersects(tStart, tEnd);
 
     return {
       left,
