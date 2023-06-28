@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "40485ffa8f4383c0170348c2758c14e118cbcca6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "270d6d82_ca3322ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-28T10:21:49Z",
+      "side": 1,
+      "message": "LGTM. Love the icon!",
+      "revId": "40485ffa8f4383c0170348c2758c14e118cbcca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
