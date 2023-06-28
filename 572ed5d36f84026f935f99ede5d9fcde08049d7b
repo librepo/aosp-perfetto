@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78bea652_1be74324",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-06-28T21:10:15Z",
+      "side": 1,
+      "message": "This is the overall metrics we want in the codec framework. But right now, it may take some time to compute the metrics as it goes over all the slices and filters out the relevant slices for codec framework.\n\nAny ideas to speed up the query will be nice.",
+      "revId": "572ed5d36f84026f935f99ede5d9fcde08049d7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1331de31_2f19d0ce",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-06-28T21:10:15Z",
+      "side": 1,
+      "message": "This query takes a long time as it is comparing all slices based on filtered slice ids in trace_slices. \n\nThe idea is to get all the slices of interest, group it and sum over each of them.",
+      "range": {
+        "startLine": 158,
+        "startChar": 18,
+        "endLine": 158,
+        "endChar": 53
+      },
+      "revId": "572ed5d36f84026f935f99ede5d9fcde08049d7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
