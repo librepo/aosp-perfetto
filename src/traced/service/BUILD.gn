@@ -41,6 +41,7 @@ source_set("service") {
     "../../base:version",
     "../../tracing/core",
     "../../tracing/core:service",
+    "../../tracing/ipc/relay",
     "../../tracing/ipc/service",
   ]
   if (enable_perfetto_zlib) {
