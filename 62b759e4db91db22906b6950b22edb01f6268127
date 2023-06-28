@@ -374,6 +374,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e829c78_30f94e8a",
+        "filename": "include/perfetto/public/track_event.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-28T13:40:54Z",
+      "side": 1,
+      "message": "\u003e What do you expect users to do, to wrap each trace event behind a `if (!i_unregistered_categories) { TRACE_EVENT... ?`\n\nI agree, I don\u0027t think that\u0027s a good pattern.\n\n\u003e I think this can only safely work if the user promises that all threads are gone by that point\n\nOr, if you\u0027re about to dlclose(mesa needs dlclose) the code that traces, or for other languages wrappers (e.g. Java).\n\n\u003e at very least, there should be some big big warning about that\n\nGood idea, done, thanks!",
+      "parentUuid": "3cf7672f_5d4781e2",
+      "range": {
+        "startLine": 79,
+        "startChar": 19,
+        "endLine": 79,
+        "endChar": 47
+      },
+      "revId": "62b759e4db91db22906b6950b22edb01f6268127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1e93ffc_459fe77b",
         "filename": "include/perfetto/tracing/data_source.h",
         "patchSetId": 1
