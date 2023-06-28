@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59769d29_ca2c3f6c",
+        "filename": "src/trace_processor/metrics/sql/android/startup/slice_functions.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-06-28T21:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "936f6770_782721a3",
+      "range": {
+        "startLine": 159,
+        "startChar": 35,
+        "endLine": 159,
+        "endChar": 36
+      },
+      "revId": "e2ff8edf9d63edb15ebbae299bfa2f5ec0bbc6e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f339cb4d_4690b985",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-28T10:20:09Z",
       "side": 1,
       "message": "expected one arg but got %zu",
+      "range": {
+        "startLine": 118,
+        "startChar": 37,
+        "endLine": 118,
+        "endChar": 65
+      },
+      "revId": "e2ff8edf9d63edb15ebbae299bfa2f5ec0bbc6e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5813d0a5_807e94f7",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-06-28T21:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f339cb4d_4690b985",
       "range": {
         "startLine": 118,
         "startChar": 37,
