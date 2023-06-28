@@ -448,6 +448,7 @@ perfetto_cc_library(
         ":src_tracing_ipc_common",
         ":src_tracing_ipc_default_socket",
         ":src_tracing_ipc_producer_producer",
+        ":src_tracing_ipc_relay_relay",
         ":src_tracing_ipc_service_service",
     ],
     hdrs = [
@@ -2983,6 +2984,15 @@ perfetto_filegroup(
     srcs = [
         "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
         "src/tracing/ipc/producer/producer_ipc_client_impl.h",
+    ],
+)
+
+# GN target: //src/tracing/ipc/relay:relay
+perfetto_filegroup(
+    name = "src_tracing_ipc_relay_relay",
+    srcs = [
+        "src/tracing/ipc/relay/relay_service_ipc_host.cc",
+        "src/tracing/ipc/relay/relay_service_ipc_host.h",
     ],
 )
 
