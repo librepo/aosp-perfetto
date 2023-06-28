@@ -176,6 +176,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "130c9e00_ea464961",
+        "filename": "ui/src/frontend/time_selection_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 2012010
+      },
+      "writtenOn": "2023-06-28T16:24:44Z",
+      "side": 1,
+      "message": "Should be fixed by Patchset 10",
+      "parentUuid": "21a916f2_02b9087a",
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adbaebdf_fdd9abb7",
@@ -189,6 +207,30 @@
       "writtenOn": "2023-06-28T12:00:59Z",
       "side": 1,
       "message": "dito",
+      "range": {
+        "startLine": 98,
+        "startChar": 18,
+        "endLine": 98,
+        "endChar": 27
+      },
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2178b228_6013265d",
+        "filename": "ui/src/frontend/time_selection_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 2012010
+      },
+      "writtenOn": "2023-06-28T16:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adbaebdf_fdd9abb7",
       "range": {
         "startLine": 98,
         "startChar": 18,
@@ -222,6 +264,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b9dd65_e18403e6",
+        "filename": "ui/src/frontend/time_selection_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 2012010
+      },
+      "writtenOn": "2023-06-28T16:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d88a9163_43e0c34e",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61ef5329_b43f779b",
@@ -235,6 +301,24 @@
       "writtenOn": "2023-06-28T12:00:59Z",
       "side": 1,
       "message": "Would be good to avoid querying the style every frame (because this is the fast canvas rendering path and that is slow). Rather we could have a constant we cache as in https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/ui/src/frontend/css_constants.ts;l\u003d28?q\u003dexternal%2Fperfetto%2Fui%2Fsrc%2Ffrontend%2Fcss_constants.ts\n\nWe will also need to refetch those constants on theme change so maybe this is better left to the next PR with flag/toggle side.",
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb3192bc_ad1f9749",
+        "filename": "ui/src/tracks/cpu_freq/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 2012010
+      },
+      "writtenOn": "2023-06-28T16:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61ef5329_b43f779b",
       "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
