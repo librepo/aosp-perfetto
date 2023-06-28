@@ -73,6 +73,27 @@ struct Glob {
   const StringPool* pool_;
 };
 
+struct GlobFullStringPool {
+  GlobFullStringPool(StringPool* pool, util::GlobMatcher& matcher)
+      : pool_(pool), matcher_(matcher), matches_(pool->MaxId().raw_id()) {
+    for (auto it = pool->CreateIterator(); it; ++it) {
+      auto id = it.StringId();
+      if (id.is_large_string())
+        continue;
+      matches_[id.raw_id()] = matcher.Matches(pool->Get(id));
+    }
+  }
+  bool operator()(StringPool::Id rhs, StringPool::Id) {
+    if (rhs.is_large_string())
+      return rhs != StringPool::Id::Null() && matcher_.Matches(pool_->Get(rhs));
+    return matches_[rhs.raw_id()];
+  }
+
+  StringPool* pool_;
+  util::GlobMatcher& matcher_;
+  std::vector<uint8_t> matches_;
+};
+
 struct IsNull {
   bool operator()(StringPool::Id rhs, StringPool::Id) const {
     return rhs == StringPool::Id::Null();
@@ -133,8 +154,14 @@ RangeOrBitVector StringStorage::Search(FilterOp op,
             val, start, std::equal_to<StringPool::Id>(), builder);
         break;
       }
-      utils::LinearSearchWithComparator(std::move(matcher), start,
-                                        Glob{string_pool_}, builder);
+      if (range.size() < string_pool_->size()) {
+        utils::LinearSearchWithComparator(std::move(matcher), start,
+                                          Glob{string_pool_}, builder);
+      } else {
+        utils::LinearSearchWithComparator(
+            StringPool::Id::Null(), start,
+            GlobFullStringPool{string_pool_, matcher}, builder);
+      }
       break;
     }
     case FilterOp::kIsNull:
@@ -197,9 +224,8 @@ RangeOrBitVector StringStorage::IndexSearch(FilterOp op,
             val, start, indices, std::equal_to<StringPool::Id>(), builder);
         break;
       }
-      utils::IndexSearchWithComparator(
-          util::GlobMatcher::FromPattern(string_pool_->Get(val)), start,
-          indices, Glob{string_pool_}, builder);
+      utils::IndexSearchWithComparator(std::move(matcher), start, indices,
+                                       Glob{string_pool_}, builder);
       break;
     }
 

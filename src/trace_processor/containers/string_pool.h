@@ -157,6 +157,11 @@ class StringPool {
 
   size_t size() const { return string_index_.size(); }
 
+  // Maximum Id in the string pool.
+  StringPool::Id MaxId() const {
+    return Id::BlockString(blocks_.size() - 1, blocks_.back().pos());
+  }
+
  private:
   using StringHash = uint64_t;
 
