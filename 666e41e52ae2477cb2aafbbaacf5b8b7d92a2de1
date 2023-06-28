@@ -16,6 +16,23 @@
       "message": "Overall seems reasonable to me, but I\u0027ll rely on Hector to make a call on how we want to think about this in light of tracks v2.",
       "revId": "666e41e52ae2477cb2aafbbaacf5b8b7d92a2de1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa23481_6b7d768d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-28T07:33:29Z",
+      "side": 1,
+      "message": "See bug b/289087271 for more details.\n\nIt seems we have two issues here:\n1) the query in the `chrome_slices` track pulls out way more slices than we actually need to render (lots of off-screen slices).\n2) we are doing a lot of unnecessary work per slice in the fast path in `chrome_slices` tracks and `flow_events_renderer`.\n\nWe should fix 1), as it makes both `onBoundsUpdate()` and `renderCanvas()` slow.\n\nI\u0027d wager that 2) will become insignificant when 1) is fixed for the vast majority of traces, but there\u0027s no reason why we shouldn\u0027t fix it as well. However, rather than avoid using `frontendLocalState.[visibleTimeScale|visibleWindowTime|windowSpan]` in the fast path, I\u0027d rather just make them fast because this takes the onus off plugin and track writers to know that these are slow.\n\nI\u0027m not against landing this CL, but I think we can fix both these problems in a slightly cleaner way. I\u0027ll aim to get some CLs out today.",
+      "revId": "666e41e52ae2477cb2aafbbaacf5b8b7d92a2de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
