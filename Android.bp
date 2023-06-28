@@ -598,6 +598,7 @@ cc_library_shared {
         ":perfetto_src_tracing_ipc_common",
         ":perfetto_src_tracing_ipc_default_socket",
         ":perfetto_src_tracing_ipc_producer_producer",
+        ":perfetto_src_tracing_ipc_relay_relay",
         ":perfetto_src_tracing_ipc_service_service",
     ],
     host_supported: true,
@@ -11649,6 +11650,14 @@ filegroup {
     ],
 }
 
+// GN: //src/tracing/ipc/relay:relay
+filegroup {
+    name: "perfetto_src_tracing_ipc_relay_relay",
+    srcs: [
+        "src/tracing/ipc/relay/relay_service_ipc_host.cc",
+    ],
+}
+
 // GN: //src/tracing/ipc/service:service
 filegroup {
     name: "perfetto_src_tracing_ipc_service_service",
@@ -12422,6 +12431,7 @@ cc_test {
         ":perfetto_src_tracing_ipc_consumer_consumer",
         ":perfetto_src_tracing_ipc_default_socket",
         ":perfetto_src_tracing_ipc_producer_producer",
+        ":perfetto_src_tracing_ipc_relay_relay",
         ":perfetto_src_tracing_ipc_service_service",
         ":perfetto_src_tracing_ipc_unittests",
         ":perfetto_src_tracing_platform_impl",

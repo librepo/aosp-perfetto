@@ -28,6 +28,7 @@
 #include "perfetto/ext/tracing/ipc/default_socket.h"
 #include "perfetto/ext/tracing/ipc/service_ipc_host.h"
 #include "src/traced/service/builtin_producer.h"
+#include "src/tracing/ipc/relay/relay_service_ipc_host.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
@@ -162,6 +163,7 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
 
   base::UnixTaskRunner task_runner;
   std::unique_ptr<ServiceIPCHost> svc;
+  std::unique_ptr<RelayServiceIPCHost> relay_svc;
   TracingService::InitOpts init_opts = {};
 #if PERFETTO_BUILDFLAG(PERFETTO_ZLIB)
   init_opts.compressor_fn = &ZlibCompressFn;
@@ -175,6 +177,33 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
   const char* env_cons = getenv("ANDROID_SOCKET_traced_consumer");
   PERFETTO_CHECK((!env_prod && !env_cons) || (env_prod && env_cons));
   bool started;
+  auto remove_sockets = [](bool for_consumer_socket) {
+    auto producer_sockets = TokenizeProducerSockets(GetProducerSocket());
+    for (const auto& producer_socket : producer_sockets) {
+      remove(producer_socket.c_str());
+    }
+    if (for_consumer_socket)
+      remove(GetConsumerSocket());
+  };
+  auto set_socket_permissions = [&](bool for_consumer_socket) {
+    if (!producer_socket_group.empty()) {
+#if defined(PERFETTO_SET_SOCKET_PERMISSIONS)
+      auto producer_sockets = TokenizeProducerSockets(GetProducerSocket());
+      for (const auto& producer_socket : producer_sockets) {
+        SetSocketPermissions(producer_socket, producer_socket_group,
+                             producer_socket_mode);
+      }
+      if (for_consumer_socket)
+        SetSocketPermissions(GetConsumerSocket(), consumer_socket_group,
+                             consumer_socket_mode);
+#else
+      PERFETTO_ELOG(
+          "Setting socket permissions is not supported on this platform");
+      return 1;
+#endif
+    }
+  };
+
   if (env_prod) {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
     PERFETTO_CHECK(false);
@@ -183,28 +212,16 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
     base::ScopedFile consumer_fd(atoi(env_cons));
     started = svc->Start(std::move(producer_fd), std::move(consumer_fd));
 #endif
+  } else if (GetRelaySocket() != nullptr) {
+    remove_sockets(false);
+    relay_svc = RelayServiceIPCHost::CreateInstance(&task_runner);
+    started = relay_svc->Start(GetProducerSocket(), GetRelaySocket());
+    set_socket_permissions(false);
   } else {
+    remove_sockets(true);
     auto producer_sockets = TokenizeProducerSockets(GetProducerSocket());
-    for (const auto& producer_socket : producer_sockets) {
-      remove(producer_socket.c_str());
-    }
-    remove(GetConsumerSocket());
     started = svc->Start(producer_sockets, GetConsumerSocket());
-
-    if (!producer_socket_group.empty()) {
-#if defined(PERFETTO_SET_SOCKET_PERMISSIONS)
-      for (const auto& producer_socket : producer_sockets) {
-        SetSocketPermissions(producer_socket, producer_socket_group,
-                             producer_socket_mode);
-      }
-      SetSocketPermissions(GetConsumerSocket(), consumer_socket_group,
-                           consumer_socket_mode);
-#else
-      PERFETTO_ELOG(
-          "Setting socket permissions is not supported on this platform");
-      return 1;
-#endif
-    }
+    set_socket_permissions(true);
   }
 
   if (!started) {
@@ -249,8 +266,15 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
   }
 #endif
 
-  PERFETTO_ILOG("Started traced, listening on %s %s", GetProducerSocket(),
-                GetConsumerSocket());
+  if (GetRelaySocket()) {
+    PERFETTO_ILOG(
+        "Started traced in relay mode, listening on %s, forwarding to %s",
+        GetProducerSocket(), GetRelaySocket());
+  } else {
+    PERFETTO_ILOG("Started traced, listening on %s %s", GetProducerSocket(),
+                  GetConsumerSocket());
+  }
+
   task_runner.Run();
   return 0;
 }

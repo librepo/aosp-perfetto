@@ -470,6 +470,7 @@ perfetto_cc_library(
         ":src_tracing_ipc_common",
         ":src_tracing_ipc_default_socket",
         ":src_tracing_ipc_producer_producer",
+        ":src_tracing_ipc_relay_relay",
         ":src_tracing_ipc_service_service",
     ],
     hdrs = [
@@ -520,6 +521,7 @@ perfetto_cc_library(
         ":protos_perfetto_config_zero",
         ":protos_perfetto_ipc_cpp",
         ":protos_perfetto_ipc_ipc",
+        ":protos_perfetto_ipc_wire_protocol_cpp",
         ":protos_perfetto_trace_android_zero",
         ":protos_perfetto_trace_chrome_zero",
         ":protos_perfetto_trace_filesystem_zero",
@@ -3040,6 +3042,15 @@ perfetto_filegroup(
     srcs = [
         "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
         "src/tracing/ipc/producer/producer_ipc_client_impl.h",
+    ],
+)
+
+# GN target: //src/tracing/ipc/relay:relay
+perfetto_filegroup(
+    name = "src_tracing_ipc_relay_relay",
+    srcs = [
+        "src/tracing/ipc/relay/relay_service_ipc_host.cc",
+        "src/tracing/ipc/relay/relay_service_ipc_host.h",
     ],
 )
 
