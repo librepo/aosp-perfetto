@@ -116,6 +116,11 @@ std::unique_ptr<StartupTracingSession> Tracing::SetupStartupTracingBlocking(
       ->CreateStartupTracingSessionBlocking(config, std::move(opts));
 }
 
+std::vector<ActiveDataSource> Tracing::GetActiveDataSources() {
+  return static_cast<internal::TracingMuxerImpl*>(internal::TracingMuxer::Get())
+      ->GetActiveDataSources();
+}
+
 //  static
 void Tracing::ActivateTriggers(const std::vector<std::string>& triggers,
                                uint32_t ttl_ms) {
