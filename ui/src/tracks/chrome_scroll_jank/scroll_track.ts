@@ -30,6 +30,7 @@ import {
   CustomSqlTableDefConfig,
   CustomSqlTableSliceTrack,
 } from '../custom_sql_table_slices';
+import {ScrollJankPluginState} from './index';
 
 import {ScrollJankTracks as DecideTracksResult} from './index';
 
@@ -72,6 +73,18 @@ export class TopLevelScrollTrack extends
 
   async initSqlTable(tableName: string) {
     await super.initSqlTable(tableName);
+    ScrollJankPluginState.getInstance().registerTrack({
+      kind: TopLevelScrollTrack.kind,
+      trackId: this.trackId,
+      tableName: tableName,
+      detailsPanelConfig: this.getDetailsPanel(),
+    });
+  }
+
+  onDestroy() {
+    super.onDestroy();
+    ScrollJankPluginState.getInstance().unregisterTrack(
+        TopLevelScrollTrack.kind);
   }
 }
 

@@ -57,7 +57,6 @@ export class DebugTrackV2 extends CustomSqlTableSliceTrack<DebugTrackV2Types> {
   constructor(args: NewTrackArgs) {
     super(args);
   }
-
   getSqlDataSource(): CustomSqlTableDefConfig {
     return {
       sqlTableName: this.config.sqlTableName,
