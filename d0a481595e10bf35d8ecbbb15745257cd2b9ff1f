@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0373a8bd_164fba1b",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-29T11:29:44Z",
+      "side": 1,
+      "message": "I took a look at the bug, and I think this should actually be called \"time_to_first_slice\" or similar. That also backs up what the implementation is doing.",
+      "range": {
+        "startLine": 87,
+        "startChar": 50,
+        "endLine": 91,
+        "endChar": 0
+      },
+      "revId": "d0a481595e10bf35d8ecbbb15745257cd2b9ff1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbbc7009_dc78bfd0",
+        "filename": "src/trace_processor/metrics/sql/android/startup/slice_functions.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-29T11:29:44Z",
+      "side": 1,
+      "message": "Why not query android_thread_slices_for_all_startups instead?",
+      "range": {
+        "startLine": 215,
+        "startChar": 3,
+        "endLine": 221,
+        "endChar": 66
+      },
+      "revId": "d0a481595e10bf35d8ecbbb15745257cd2b9ff1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17b47b9_f46c5525",
+        "filename": "test/trace_processor/diff_tests/startup/android_startup_attribution_slow.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-29T11:29:44Z",
+      "side": 1,
+      "message": "There seems to be something wrong here, this should never be a negative number.",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "d0a481595e10bf35d8ecbbb15745257cd2b9ff1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
