@@ -49,6 +49,10 @@ android_startup {
         dur_ns: 20000000000
         dur_ms: 20000.0
       }
+      time_to_startup_process {
+        dur_ns: -99990000000
+        dur_ms: -99990.0
+      }
     }
     activity_hosting_process_count: 1
     process {
