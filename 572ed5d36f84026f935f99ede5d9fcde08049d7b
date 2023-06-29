@@ -39,6 +39,30 @@
       },
       "revId": "572ed5d36f84026f935f99ede5d9fcde08049d7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1aa9564_82b17f4e",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-06-29T08:12:16Z",
+      "side": 1,
+      "message": "If I changed this to JOIN trace_slices ON slice_id \u003d codec_slice_id (to be remaed) then the query is fast, but for some reason, it will miss some slices.\nNot sure why?",
+      "parentUuid": "1331de31_2f19d0ce",
+      "range": {
+        "startLine": 158,
+        "startChar": 18,
+        "endLine": 158,
+        "endChar": 53
+      },
+      "revId": "572ed5d36f84026f935f99ede5d9fcde08049d7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
