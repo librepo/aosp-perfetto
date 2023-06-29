@@ -165,3 +165,18 @@ SELECT EXISTS(
   AND slice.ts >= launches.ts
   AND (slice.ts + slice.dur) <= launches.ts_end
 );
+
+-- Given a launch id, returns the duration between the launch and startup process
+-- start time..
+SELECT CREATE_FUNCTION(
+  'TIME_TO_STARTUP_PROCESS_FOR_LAUNCH(startup_id LONG, launch_ts INT)',
+  'PROTO',
+  '
+      SELECT NULL_IF_EMPTY(STARTUP_SLICE_PROTO(MIN(slice.ts - $launch_ts)))
+      FROM slice
+      JOIN thread_track ON slice.track_id = thread_track.id
+      JOIN thread USING(utid)
+      JOIN android_startup_processes p USING(upid)
+      WHERE p.startup_id = $startup_id AND p.startup_type NOT NULL
+  '
+);
