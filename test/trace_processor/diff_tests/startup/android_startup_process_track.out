@@ -31,6 +31,10 @@ android_startup {
         dur_ns: 1
         dur_ms: 1e-06
       }
+      time_to_startup_process {
+        dur_ns: 3
+        dur_ms: 3e-06
+      }
       dur_ms: 7e-06
       to_bind_application {
         dur_ns: 3
@@ -98,6 +102,10 @@ android_startup {
       time_activity_resume {
         dur_ns: 1
         dur_ms: 1e-06
+      }
+      time_to_startup_process {
+        dur_ns: 3
+        dur_ms: 3e-06
       }
       dur_ms: 7e-06
       to_bind_application {
