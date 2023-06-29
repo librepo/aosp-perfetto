@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9755a8c2_5f030e68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-29T11:20:56Z",
+      "side": 1,
+      "message": "LG % nits",
+      "revId": "0824f15faa865451df9bfd20cd01be8353566b0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17183d44_52d70aa0",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-29T11:20:56Z",
+      "side": 1,
+      "message": "Please add a comment here",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 65
+      },
+      "revId": "0824f15faa865451df9bfd20cd01be8353566b0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5253d9f7_a7515f5c",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-29T11:20:56Z",
+      "side": 1,
+      "message": "nit: braces",
+      "range": {
+        "startLine": 175,
+        "startChar": 21,
+        "endLine": 179,
+        "endChar": 0
+      },
+      "revId": "0824f15faa865451df9bfd20cd01be8353566b0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
