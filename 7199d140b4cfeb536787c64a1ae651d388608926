@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed3ad4d_442c76c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-29T08:16:33Z",
+      "side": 1,
+      "message": "Current patch has been rebased per aosp/2636120 based on [this comment](https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2627790/7..10/ui/src/tracks/scroll_jank/index.ts#b1).\n\nThis has undone the previous code reviews, would you be able to take a look again? Thank you!",
+      "revId": "7199d140b4cfeb536787c64a1ae651d388608926",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
