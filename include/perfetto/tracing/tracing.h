@@ -31,12 +31,19 @@
 #include "perfetto/base/export.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/tracing/backend_type.h"
+#include "perfetto/tracing/core/data_source_config.h"
 #include "perfetto/tracing/core/forward_decls.h"
 #include "perfetto/tracing/internal/in_process_tracing_backend.h"
 #include "perfetto/tracing/internal/system_tracing_backend.h"
 #include "perfetto/tracing/tracing_policy.h"
 
 namespace perfetto {
+
+struct ActiveDataSource {
+  BackendType backend_type;
+  std::string name;
+  DataSourceConfig config;
+};
 
 namespace internal {
 class TracingMuxerImpl;
@@ -308,6 +315,9 @@ class PERFETTO_EXPORT_COMPONENT Tracing {
   static std::unique_ptr<StartupTracingSession> SetupStartupTracingBlocking(
       const TraceConfig& config,
       SetupStartupTracingOpts);
+
+  // Return a list of active data source instances from all tracing sessions.
+  static std::vector<ActiveDataSource> GetActiveDataSources();
 
   // Informs the tracing services to activate any of these triggers if any
   // tracing session was waiting for them.

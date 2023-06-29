@@ -5936,6 +5936,62 @@ TEST_P(PerfettoApiTest, SystemDisconnect) {
   EXPECT_THAT(test_strings, AllOf(Not(IsEmpty()), Each("New session")));
 }
 
+TEST_P(PerfettoApiTest, GetActiveDataSources) {
+  // Configure and start the first session.
+  perfetto::TraceConfig cfg1;
+  cfg1.set_duration_ms(500);
+  cfg1.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg1 = cfg1.add_data_sources()->mutable_config();
+  ds_cfg1->set_name("track_event");
+
+  perfetto::protos::gen::TrackEventConfig te_cfg1;
+  te_cfg1.add_disabled_categories("*");
+  te_cfg1.add_enabled_categories("test");
+  ds_cfg1->set_track_event_config_raw(te_cfg1.SerializeAsString());
+
+  auto* tracing_session1 = NewTrace(cfg1);
+  tracing_session1->get()->StartBlocking();
+
+  auto data_sources = perfetto::Tracing::GetActiveDataSources();
+  EXPECT_EQ(1u, data_sources.size());
+  EXPECT_EQ(GetParam(), data_sources[0].backend_type);
+  EXPECT_EQ("track_event", data_sources[0].name);
+  EXPECT_EQ(te_cfg1.SerializeAsString(),
+            data_sources[0].config.track_event_config_raw());
+
+  // Configure and start the second session.
+  perfetto::TraceConfig cfg2 = cfg1;
+
+  perfetto::protos::gen::TrackEventConfig te_cfg2;
+  te_cfg2.add_disabled_categories("*");
+  te_cfg2.add_enabled_categories("test");
+  cfg2.mutable_data_sources()
+      ->at(0)
+      .mutable_config()
+      ->set_track_event_config_raw(te_cfg2.SerializeAsString());
+
+  auto* tracing_session2 = NewTrace(cfg2);
+  tracing_session2->get()->StartBlocking();
+
+  data_sources = perfetto::Tracing::GetActiveDataSources();
+  EXPECT_EQ(2u, data_sources.size());
+  EXPECT_EQ(GetParam(), data_sources[0].backend_type);
+  EXPECT_EQ("track_event", data_sources[0].name);
+  EXPECT_EQ(te_cfg1.SerializeAsString(),
+            data_sources[0].config.track_event_config_raw());
+  EXPECT_EQ(GetParam(), data_sources[1].backend_type);
+  EXPECT_EQ("track_event", data_sources[1].name);
+  EXPECT_EQ(te_cfg2.SerializeAsString(),
+            data_sources[1].config.track_event_config_raw());
+
+  // Stop both sessions.
+  tracing_session1->get()->StopBlocking();
+  tracing_session2->get()->StopBlocking();
+
+  data_sources = perfetto::Tracing::GetActiveDataSources();
+  EXPECT_EQ(0u, data_sources.size());
+}
+
 class PerfettoStartupTracingApiTest : public PerfettoApiTest {
  public:
   using SetupStartupTracingOpts = perfetto::Tracing::SetupStartupTracingOpts;
