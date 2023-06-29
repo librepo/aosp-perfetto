@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7562fb81_dd86814f",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2560,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-06-29T14:30:53Z",
+      "side": 1,
+      "message": "Good point! I think it may be called from any thread, like perfetto::NewTrace() and other public methods.\n\nI see two options how this API might look like.\n1) We can just make it synchronous and wait on the calling thread while it executes on the perfetto thread (implemented in the last patchset).\n2) Or we can rely on callbacks, in that case I don\u0027t see a point in a separate method. We can add backend_type to DataSource::SetupArgs and pass it in OnSetup(). The DataSource implementation will then be responsible for keeping track of what configs are active on which backends.\n\nWDYT?",
+      "parentUuid": "edf176ef_23b190fe",
+      "range": {
+        "startLine": 2560,
+        "startChar": 42,
+        "endLine": 2560,
+        "endChar": 60
+      },
+      "revId": "ef0f96c3542246d7ec1763293d9bc11eb4239307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3870c14_30f7b4f6",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-06-29T11:41:41Z",
       "side": 1,
       "message": "nit: consider checking that the backend was found in some way (DCHECK?)",
+      "revId": "ef0f96c3542246d7ec1763293d9bc11eb4239307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f28f1796_c19efb65",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2565,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-06-29T14:30:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3870c14_30f7b4f6",
       "revId": "ef0f96c3542246d7ec1763293d9bc11eb4239307",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
