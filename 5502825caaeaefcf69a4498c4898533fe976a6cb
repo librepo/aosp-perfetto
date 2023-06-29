@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86fd8fbc_fb14d1c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2023-06-29T20:39:36Z",
+      "side": 1,
+      "message": "This is simply removing support for mips that hasn\u0027t been supported for years now.",
+      "revId": "5502825caaeaefcf69a4498c4898533fe976a6cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
