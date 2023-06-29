@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "620ade5d_2aaf8eae",
+        "filename": "src/trace_processor/importers/proto/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-29T18:12:29Z",
+      "side": 1,
+      "message": "Done. Let me know if that\u0027s fine",
+      "parentUuid": "56f9b6c7_528a16e0",
+      "range": {
+        "startLine": 143,
+        "startChar": 30,
+        "endLine": 149,
+        "endChar": 33
+      },
+      "revId": "f7123e03b1b1ebe26a9396167c733937dad2a597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60ceb9b8_bafc9d93",
         "filename": "src/trace_processor/importers/proto/winscope/winscope_args_parser.cc",
         "patchSetId": 11
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-15T12:09:10Z",
       "side": 1,
       "message": "Is it needed?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 52
+      },
+      "revId": "f7123e03b1b1ebe26a9396167c733937dad2a597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8560ff55_759a2376",
+        "filename": "src/trace_processor/importers/proto/winscope/winscope_args_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-29T18:12:29Z",
+      "side": 1,
+      "message": "Got rid of it",
+      "parentUuid": "60ceb9b8_bafc9d93",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -77,6 +125,30 @@
       "writtenOn": "2023-06-15T12:09:10Z",
       "side": 1,
       "message": "Is it needed?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "f7123e03b1b1ebe26a9396167c733937dad2a597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2580ba1_8413db85",
+        "filename": "src/trace_processor/importers/proto/winscope/winscope_args_parser.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-29T18:12:29Z",
+      "side": 1,
+      "message": "Got rid of it. Probably copy-pasted from another parser.",
+      "parentUuid": "5972d8df_37972817",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ed109b0_b9c14d9a",
+        "filename": "src/trace_processor/importers/proto/winscope/winscope_args_parser.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-29T18:12:29Z",
+      "side": 1,
+      "message": "Done. Just left some parameters name where the type and/or function name doesn\u0027t provide much context",
+      "parentUuid": "825594f3_6b29047e",
+      "range": {
+        "startLine": 31,
+        "startChar": 17,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "f7123e03b1b1ebe26a9396167c733937dad2a597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6b51d4c_38f85513",
         "filename": "src/trace_processor/importers/proto/winscope/winscope_args_parser.h",
         "patchSetId": 11
@@ -123,6 +219,30 @@
       "writtenOn": "2023-06-15T12:09:10Z",
       "side": 1,
       "message": "Using size_t is discouraged in TP. Use uint32_t if possible.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 8
+      },
+      "revId": "f7123e03b1b1ebe26a9396167c733937dad2a597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06bb52f0_5733b86b",
+        "filename": "src/trace_processor/importers/proto/winscope/winscope_args_parser.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-29T18:12:29Z",
+      "side": 1,
+      "message": "`site_t` is defined in ProtoToArgsParser::Delegate::GetArrayEntryIndex()",
+      "parentUuid": "b6b51d4c_38f85513",
       "range": {
         "startLine": 40,
         "startChar": 2,
@@ -193,6 +313,30 @@
       "writtenOn": "2023-06-15T12:09:10Z",
       "side": 1,
       "message": "Is it needed?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "f7123e03b1b1ebe26a9396167c733937dad2a597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee7950a_8a0ac6d6",
+        "filename": "src/trace_processor/importers/proto/winscope/winscope_module.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-29T18:12:29Z",
+      "side": 1,
+      "message": "Nope. Got rid of it. Again, taken from some already existing module.",
+      "parentUuid": "1b828f22_dd5d3e40",
       "range": {
         "startLine": 35,
         "startChar": 0,
