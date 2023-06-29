@@ -52,6 +52,10 @@ android_startup {
         dur_ns: 1000000000
         dur_ms: 1000.0
       }
+      time_to_startup_process {
+        dur_ns: 83000000000
+        dur_ms: 83000.0
+      }
       mcycles_by_core_type {
         unknown: 103
       }
@@ -76,6 +80,11 @@ android_startup {
       name: "com.google.android.calendar.MainActivity"
       method: "performCreate"
       ts_method_start: 188000000000
+    }
+    activities {
+      name: "com.google.android.calendar.MainActivity"
+      method: "performResume"
+      ts_method_start: 193000000000
     }
     optimization_status {
       odex_status: "up-to-date"

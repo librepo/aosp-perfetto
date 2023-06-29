@@ -240,6 +240,8 @@ SELECT
         SELECT STARTUP_SLICE_PROTO(ts - launches.ts)
         FROM ZYGOTE_FORK_FOR_LAUNCH(launches.startup_id)
       ),
+      'time_to_startup_process',
+      TIME_TO_STARTUP_PROCESS_FOR_LAUNCH(launches.startup_id, launches.ts),
       'time_jit_thread_pool_on_cpu', NULL_IF_EMPTY(STARTUP_SLICE_PROTO(
         THREAD_TIME_FOR_LAUNCH_STATE_AND_THREAD(
          launches.startup_id,
