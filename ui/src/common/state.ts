@@ -107,7 +107,8 @@ export const MAX_TIME = 180;
 // 30. Convert ftraceFilter.excludedNames from Set<string> to string[].
 // 31. Convert all timestamps to bigints.
 // 32. Add pendingDeeplink.
-export const STATE_VERSION = 31;
+// 33. Add additional pendingDeeplink fields (query, pid).
+export const STATE_VERSION = 33;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -524,6 +525,8 @@ export interface PendingDeeplinkState {
   ts?: string;
   dur?: string;
   tid?: string;
+  pid?: string;
+  query?: string;
 }
 
 export interface State {
