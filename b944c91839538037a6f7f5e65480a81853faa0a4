@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d5d0e34_bf8d92c6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-29T16:14:56Z",
+      "side": 1,
+      "message": "My suspicion is that this is due to aosp/2597467 which changed column parsing in stdlib_docs/parse.py, but I haven\u0027t looked too much in depth into this.\n\nRegarding comments: done.",
+      "parentUuid": "900a75d6_dc7c37f4",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 52
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "414eb1c3_06dd98ae",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-29T10:49:48Z",
       "side": 1,
       "message": "Let\u0027s add comments here, explaining what this is used for.",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e668e83_a68ec3a5",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_types.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-29T16:14:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "414eb1c3_06dd98ae",
       "range": {
         "startLine": 18,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2934f32_5051f05a",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-29T16:14:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b457b774_b2db73b1",
+      "range": {
+        "startLine": 114,
+        "startChar": 6,
+        "endLine": 114,
+        "endChar": 13
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "204808cf_4747dd22",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-06-29T10:49:48Z",
       "side": 1,
       "message": "Are we handling nulls here? If so, then it should be `IFNULL(scroll_start_ts, ts) as ts`.",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 138,
+        "endChar": 11
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2eb1283_c4508c61",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-29T16:14:56Z",
+      "side": 1,
+      "message": "We\u0027re marking these nulls as -1 in chrome_scrolls.sql.",
+      "parentUuid": "204808cf_4747dd22",
       "range": {
         "startLine": 135,
         "startChar": 8,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e0e9cfd_253330fb",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-29T16:14:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f35c4e66_f64e4156",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 0
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e666a4c_807e134c",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-06-29T10:49:48Z",
       "side": 1,
       "message": "Remove?",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 35
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1013b80_96bf4333",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-29T16:14:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e666a4c_807e134c",
       "range": {
         "startLine": 163,
         "startChar": 0,
@@ -164,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b684cdfd_770c72c2",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-29T16:14:56Z",
+      "side": 1,
+      "message": "**re Metadata section**: agreed, and done.\n\n**re 1 slice per scroll**: @nuskos and I discussed this for a while and we determined that one slice per scroll was too cluttered when there was overlap, and most scrolling intervals span one slice anyways.",
+      "parentUuid": "0f86d338_2054e853",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 0
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e6f3705_c537585a",
         "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
         "patchSetId": 2
@@ -187,6 +355,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b9773c9_8e221bc4",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-29T16:14:56Z",
+      "side": 1,
+      "message": "I mainly used type based on the feedback in your [comment](https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2627790/comment/bd63d4c6_8f1c1b83/) on aosp/2627790.\n\nGiven that the table producing this data is the track table, should we:\n* show that table?\n* store all of this data in a separate table in stdlib and show that?",
+      "parentUuid": "9e6f3705_c537585a",
+      "range": {
+        "startLine": 240,
+        "startChar": 42,
+        "endLine": 240,
+        "endChar": 56
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d83f179_c302f417",
         "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_track.ts",
         "patchSetId": 2
@@ -198,6 +390,30 @@
       "writtenOn": "2023-06-29T10:49:48Z",
       "side": 1,
       "message": "Not necessarily for this patch, but this feels something that we should solve in a more generic way, allowing the user just to specify original data sources in a track config and having all the stacking handled for them.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e4a8b3_173ea453",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-29T16:14:56Z",
+      "side": 1,
+      "message": "See response to comments above regarding metadata - in this patch, it probably makes sense to define this as a new view in stdlib - WDYT?",
+      "parentUuid": "6d83f179_c302f417",
       "range": {
         "startLine": 80,
         "startChar": 0,

@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47de6fa3_fd85addb",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-29T16:14:56Z",
+      "side": 1,
+      "message": "To start with, I only wanted to track the input events and updated accordingly - added this to the query in the details panel instead.\n\nHowever on b/279581102 I have made a note to showcase # of frame updates, # of frames presented, and # of frames during the scroll.",
+      "parentUuid": "8bf2ee58_6871a1e8",
+      "revId": "a18887715200146e7f69c2603858119fae9c8324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "457ad9a5_afeadd1c",
@@ -207,6 +225,30 @@
       "side": 1,
       "message": "Sorry - meant to say, subsequent patches will add more metrics.",
       "parentUuid": "69c5c92b_b26779d8",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 27
+      },
+      "revId": "a18887715200146e7f69c2603858119fae9c8324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3773b7bc_368696a8",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-29T16:14:56Z",
+      "side": 1,
+      "message": "Following up here - yes the plan is to show all of these metrics. \n\nWe also want to show number of frames delayed - see b/279581102 for all of the metrics we want to include.",
+      "parentUuid": "2c3aebf7_9d78191f",
       "range": {
         "startLine": 155,
         "startChar": 0,
