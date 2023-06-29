@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#include <regex>
+
 #include "src/trace_processor/db/storage/string_storage.h"
 
 #include "perfetto/base/logging.h"
@@ -88,6 +90,14 @@ struct GlobFullStringPool {
   }
   StringPool* pool_;
   std::vector<uint8_t> matches_;
+};
+
+struct Regex {
+  bool operator()(StringPool::Id rhs, std::regex& pattern) const {
+    return rhs != StringPool::Id::Null() &&
+           std::regex_search(pool_->Get(rhs).ToStdString(), pattern);
+  }
+  const StringPool* pool_;
 };
 
 struct IsNull {
@@ -183,6 +193,11 @@ RangeOrBitVector StringStorage::Search(FilterOp op,
 
       break;
     }
+    case FilterOp::kRegex: {
+      utils::LinearSearchWithComparator(std::regex(sql_val.AsString()), start,
+                                        Regex{string_pool_}, builder);
+      break;
+    }
     case FilterOp::kIsNull:
       utils::LinearSearchWithComparator(val, start, IsNull(), builder);
       break;
@@ -254,7 +269,10 @@ RangeOrBitVector StringStorage::IndexSearch(FilterOp op,
                                        Glob{string_pool_}, builder);
       break;
     }
-
+    case FilterOp::kRegex:
+      utils::IndexSearchWithComparator(std::regex(sql_val.AsString()), start,
+                                       indices, Regex{string_pool_}, builder);
+      break;
     case FilterOp::kIsNull:
       utils::IndexSearchWithComparator(val, start, indices, IsNull(), builder);
       break;
