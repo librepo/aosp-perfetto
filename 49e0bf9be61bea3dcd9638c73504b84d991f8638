@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f39c0a_31fc53de",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-29T12:26:53Z",
+      "side": 1,
+      "message": "Ryan, which Android version did we add stack sampling support in? Do we need an explicit filter for this here?",
+      "range": {
+        "startLine": 683,
+        "startChar": 8,
+        "endLine": 683,
+        "endChar": 22
+      },
+      "revId": "49e0bf9be61bea3dcd9638c73504b84d991f8638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d4b6ac_1a68f295",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-29T12:26:53Z",
+      "side": 1,
+      "message": "I\u0027m not entirely sure whether we should mention \"linux.perf\" or \"traced_perf\" here, but most likely not both.\n\n\"System stack sampler\" might be a good neutral option here.",
+      "range": {
+        "startLine": 688,
+        "startChar": 21,
+        "endLine": 688,
+        "endChar": 51
+      },
+      "revId": "49e0bf9be61bea3dcd9638c73504b84d991f8638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e731bb_901a2d50",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-29T12:26:53Z",
+      "side": 1,
+      "message": "@R",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 24
+      },
+      "revId": "49e0bf9be61bea3dcd9638c73504b84d991f8638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3605d99_bc30323e",
+        "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-29T12:26:53Z",
+      "side": 1,
+      "message": "I think it\u0027s technically traced_perf, but let\u0027s skip the \"linux.perf\" / \"traced_perf\" details and just say \"Stack sampling\" here for now.",
+      "range": {
+        "startLine": 41,
+        "startChar": 22,
+        "endLine": 41,
+        "endChar": 32
+      },
+      "revId": "49e0bf9be61bea3dcd9638c73504b84d991f8638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "638063b9_fefe2aa2",
+        "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-29T12:26:53Z",
+      "side": 1,
+      "message": "Could we use multi-line string here (defined as a constant, if needed), instead of manually joining strings here?",
+      "range": {
+        "startLine": 57,
+        "startChar": 27,
+        "endLine": 60,
+        "endChar": 34
+      },
+      "revId": "49e0bf9be61bea3dcd9638c73504b84d991f8638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b10141_f965e28c",
+        "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-29T12:26:53Z",
+      "side": 1,
+      "message": "```\nFilters for processes to profile, one per line e.g.:\ncom.android.phone\nlmkd\ncom.android.nfc\ncom.android.webview:sandboxed_process*\n```\n\n(let\u0027s make it clear from the example that we support wildcards)",
+      "range": {
+        "startLine": 57,
+        "startChar": 28,
+        "endLine": 60,
+        "endChar": 34
+      },
+      "revId": "49e0bf9be61bea3dcd9638c73504b84d991f8638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f345e4_a3ae7da9",
+        "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-06-29T12:26:53Z",
+      "side": 1,
+      "message": "We might want a separate class here.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 44
+      },
+      "revId": "49e0bf9be61bea3dcd9638c73504b84d991f8638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
