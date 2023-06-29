@@ -90,3 +90,15 @@ RETURNS INT AS
 SELECT SUM(dur)
 FROM launch_thread_state_dur_sum l
 WHERE l.startup_id = $startup_id AND state GLOB $state AND thread_name = $thread_name;
+
+
+-- Given a launch id, returns the duration between the launch and a running state thread of
+-- startup process.
+CREATE PERFETTO FUNCTION time_to_running_state_for_launch(startup_id LONG, startup_ts INT)
+RETURNS PROTO AS
+  SELECT NULL_IF_EMPTY(
+    STARTUP_SLICE_PROTO(
+      IIF(MIN(t.start_ts) > $startup_ts, MIN(t.start_ts) - $startup_ts, NULL)))
+  FROM thread t
+  JOIN android_startup_processes p USING(upid)
+  WHERE p.startup_id = $startup_id;

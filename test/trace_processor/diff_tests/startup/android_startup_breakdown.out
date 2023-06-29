@@ -77,6 +77,11 @@ android_startup {
       method: "performCreate"
       ts_method_start: 188000000000
     }
+    activities {
+      name: "com.google.android.calendar.MainActivity"
+      method: "performResume"
+      ts_method_start: 193000000000
+    }
     optimization_status {
       odex_status: "up-to-date"
       compilation_filter: "speed"
