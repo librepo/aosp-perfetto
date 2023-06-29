@@ -165,3 +165,14 @@ SELECT EXISTS(
   AND slice.ts >= launches.ts
   AND (slice.ts + slice.dur) <= launches.ts_end
 );
+
+-- Given a launch id, returns the duration between the launch and startup process
+-- start time..
+CREATE PERFETTO FUNCTION time_to_first_slice_for_launch(startup_id LONG, startup_ts INT)
+RETURNS PROTO AS
+  SELECT NULL_IF_EMPTY(STARTUP_SLICE_PROTO(MIN(slice.ts) - $startup_ts))
+  FROM slice
+  JOIN thread_track ON slice.track_id = thread_track.id
+  JOIN thread USING(utid)
+  JOIN android_startup_processes p USING(upid)
+  WHERE p.startup_id = $startup_id;
