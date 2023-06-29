@@ -2548,6 +2548,36 @@ void TracingMuxerImpl::AbortStartupTracingSession(
   PERFETTO_DLOG("Invalid startup tracing session backend");
 }
 
+std::vector<ActiveDataSource> TracingMuxerImpl::GetActiveDataSources() const {
+  std::vector<ActiveDataSource> active_data_sources;
+
+  base::WaitableEvent result_ready;
+  task_runner_->PostTask([&] {
+    for (const auto& rds : data_sources_) {
+      for (uint32_t i = 0; i < kMaxDataSourceInstances; i++) {
+        const auto* internal_state = rds.static_state->TryGet(i);
+        if (!internal_state)
+          continue;
+        ActiveDataSource active_data_source;
+        for (const auto& producer_backend : producer_backends_) {
+          if (producer_backend.id == internal_state->backend_id) {
+            active_data_source.backend_type = producer_backend.type;
+            break;
+          }
+        }
+        PERFETTO_DCHECK(active_data_source.backend_type != kUnspecifiedBackend);
+        active_data_source.config = *internal_state->config;
+        active_data_source.name = rds.descriptor.name();
+        active_data_sources.push_back(active_data_source);
+      }
+    }
+    result_ready.Notify();
+  });
+  result_ready.Wait();
+
+  return active_data_sources;
+}
+
 void TracingMuxerImpl::InitializeInstance(const TracingInitArgs& args) {
   if (instance_ != TracingMuxerFake::Get()) {
     // The tracing muxer was already initialized. We might need to initialize
