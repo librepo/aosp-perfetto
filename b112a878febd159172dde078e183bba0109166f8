@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d769ac3b_2ddf7e24",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_transactions.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-29T18:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13b42ce1_9ee5cfac",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 59
+      },
+      "revId": "b112a878febd159172dde078e183bba0109166f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc3112e2_9fd06615",
@@ -166,6 +190,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "835cac8c_0d706ec5",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_transactions_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-29T18:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8158d2a9_dab32eb1",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 2
+      },
+      "revId": "b112a878febd159172dde078e183bba0109166f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d95b6f5d_e503bdec",
@@ -179,6 +227,30 @@
       "writtenOn": "2023-04-27T13:58:05Z",
       "side": 1,
       "message": "Much of comments from previous CL also apply here.",
+      "range": {
+        "startLine": 142,
+        "startChar": 74,
+        "endLine": 163,
+        "endChar": 34
+      },
+      "revId": "b112a878febd159172dde078e183bba0109166f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a6555a_8612ba89",
+        "filename": "src/trace_processor/importers/proto/surfaceflinger_transactions_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-29T18:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d95b6f5d_e503bdec",
       "range": {
         "startLine": 142,
         "startChar": 74,
@@ -274,6 +346,30 @@
       "side": 1,
       "message": "Yes we are going to see ~10 classes in the future, so I added a `winscope` subdir",
       "parentUuid": "f98dbf1f_e14dba03",
+      "range": {
+        "startLine": 37,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "b112a878febd159172dde078e183bba0109166f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5535dfed_ac36411d",
+        "filename": "src/trace_processor/importers/proto/winscope_module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-06-29T18:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b03b1af0_0e7e2356",
       "range": {
         "startLine": 37,
         "startChar": 21,
