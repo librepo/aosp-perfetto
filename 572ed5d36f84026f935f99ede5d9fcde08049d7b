@@ -63,6 +63,30 @@
       },
       "revId": "572ed5d36f84026f935f99ede5d9fcde08049d7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71877d9d_2b2b400a",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-29T08:48:37Z",
+      "side": 1,
+      "message": "Can you tell me what is the query now?\n```\nJOIN process USING (upid)\nJOIN strace_slices ON slice_id \u003d codec_slice_id\n```?",
+      "parentUuid": "a1aa9564_82b17f4e",
+      "range": {
+        "startLine": 158,
+        "startChar": 18,
+        "endLine": 158,
+        "endChar": 53
+      },
+      "revId": "572ed5d36f84026f935f99ede5d9fcde08049d7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
