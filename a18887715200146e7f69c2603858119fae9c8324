@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee3b0e2_e32d866f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-29T08:21:09Z",
+      "side": 1,
+      "message": "Current upload is a rebase, subsequent to address the correct metrics for input counts.",
+      "revId": "a18887715200146e7f69c2603858119fae9c8324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bf2ee58_6871a1e8",
@@ -58,6 +75,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca24e838_b0589acf",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-29T08:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "457ad9a5_afeadd1c",
+      "range": {
+        "startLine": 93,
+        "startChar": 13,
+        "endLine": 93,
+        "endChar": 15
+      },
+      "revId": "a18887715200146e7f69c2603858119fae9c8324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43958fa0_6d571e1e",
@@ -71,6 +112,30 @@
       "writtenOn": "2023-06-28T13:39:01Z",
       "side": 1,
       "message": "nit: spaces here and below",
+      "range": {
+        "startLine": 142,
+        "startChar": 11,
+        "endLine": 142,
+        "endChar": 12
+      },
+      "revId": "a18887715200146e7f69c2603858119fae9c8324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bbf8918_e4282317",
+        "filename": "ui/src/tracks/scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-06-29T08:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43958fa0_6d571e1e",
       "range": {
         "startLine": 142,
         "startChar": 11,
