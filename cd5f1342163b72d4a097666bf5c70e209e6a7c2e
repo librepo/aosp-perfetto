@@ -161,6 +161,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8f3aaf8_9e08282a",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-30T21:18:48Z",
+      "side": 1,
+      "message": "This color shift on hover is pretty jarring. Can you try to make these colours closer to what they were before? I think tabs deserve their own entries in the colour palette.\n\nI.e.\n\n```\n  --tab-background-color: #0000000f;\n  --tab-background-color-hover: hsla(0, 0%, 85%, 1);\n  --active-tab-background-color: white;\n```",
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0212dd49_8fe707fd",
+        "filename": "ui/src/assets/widgets/details_shell.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-30T21:18:48Z",
+      "side": 1,
+      "message": "This should be closer to how it looked before.\n```suggestion\n    background-color: var(--main-background-color);\n```",
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e9df56_6edbd02a",
+        "filename": "ui/src/assets/widgets/details_shell.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-30T21:18:48Z",
+      "side": 1,
+      "message": "This should be closer to how it looked before.\n\n```suggestion\n    border-bottom: 1px solid var(--border-color);\n```",
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d53890_2bd8f8fc",
+        "filename": "ui/src/assets/widgets/theme.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-30T21:18:48Z",
+      "side": 1,
+      "message": "I don\u0027t think `--border-color` is semantically the right colour for this. I\u0027d rather have this as a separate color like `--minimal-hover-colour` or similar.",
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21a916f2_02b9087a",
         "filename": "ui/src/frontend/time_selection_panel.ts",
         "patchSetId": 6

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c8727d_a39c50a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-30T21:18:48Z",
+      "side": 1,
+      "message": "Look good in general, a few comments. Thanks!",
+      "revId": "af184216a688c1720d04bd31b5cfe6970582d253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "735e10de_38b4034d",
+        "filename": "ui/src/assets/widgets/tree.scss",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-30T21:18:48Z",
+      "side": 1,
+      "message": "I\u0027d probably go with `$pf-minimal-background-hover;` here",
+      "revId": "af184216a688c1720d04bd31b5cfe6970582d253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "324cb375_c5394c0c",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-30T21:18:48Z",
+      "side": 1,
+      "message": "Nit: Remove this import. Probably a merge conflict issue but it was causing a build error for me.",
+      "revId": "af184216a688c1720d04bd31b5cfe6970582d253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
