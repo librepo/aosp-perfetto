@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92e14e64_f5deed91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-06-30T11:22:46Z",
+      "side": 1,
+      "message": "FYI, I noticed fewer janks detected by the v3 metric (compared to v2). This could indicate a problem with the SQL metric or perhaps Chrome not capturing all the right things?\n\nRegardless, I think this CL is a bit orthogonal to the correctness of the metric itself. :)",
+      "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
