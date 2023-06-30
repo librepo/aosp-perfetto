@@ -69,7 +69,7 @@ class ChromeScrollJank(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('chrome_input_with_frame_view.pftrace'),
         query="""
-        SELECT RUN_METRIC('chrome/scroll_jank_v3.sql');
+        SELECT RUN_METRIC('chrome/chrome_scroll_jank_v3.sql');
 
         SELECT
           cause_of_jank,
@@ -84,7 +84,7 @@ class ChromeScrollJank(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('chrome_input_with_frame_view.pftrace'),
         query="""
-        SELECT RUN_METRIC('chrome/scroll_jank_v3.sql');
+        SELECT RUN_METRIC('chrome/chrome_scroll_jank_v3.sql');
 
         SELECT
           delayed_frame_percentage
@@ -655,6 +655,42 @@ class ChromeScrollJank(TestSuite):
           scroll_jank_causes_and_durations {
             cause: "RendererCompositorFinishedToBeginImplFrame"
             duration_ms: 61.628
+          }
+        }
+        """))
+
+  def test_chrome_scroll_jank_v3(self):
+    return DiffTestBlueprint(
+        trace=DataPath('chrome_input_with_frame_view.pftrace'),
+        query=Metric('chrome_scroll_jank_v3'),
+        out=TextProto(r"""
+        [perfetto.protos.chrome_scroll_jank_v3] {
+          trace_num_frames: 291
+          trace_num_janky_frames: 3
+          trace_scroll_jank_percentage: 1.0309278350515463
+          vsync_interval_ms: 16.368
+          scrolls {
+            num_frames: 105
+            num_janky_frames: 2
+            scroll_jank_percentage: 1.9047619047619047
+            max_delay_since_last_frame_ms: 100.274
+            scroll_jank_causes {
+              delay_since_last_frame_ms: 33.462
+            }
+            scroll_jank_causes {
+              cause: "RendererCompositorFinishedToBeginImplFrame"
+              delay_since_last_frame_ms: 100.274
+            }
+          }
+          scrolls {
+            num_frames: 84
+            num_janky_frames: 1
+            scroll_jank_percentage: 1.1904761904761905
+            max_delay_since_last_frame_ms: 33.404
+            scroll_jank_causes {
+              cause: "RendererCompositorQueueingDelay"
+              delay_since_last_frame_ms: 33.404
+            }
           }
         }
         """))
