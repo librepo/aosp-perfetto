@@ -46,6 +46,30 @@
       },
       "revId": "18091bf0ea51ec7594a61ec4177eb1e49cdad5db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18204477_ad218d9d",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-30T16:27:52Z",
+      "side": 0,
+      "message": "It looks like updating our standalone build to use newer libunwindstack causes some problems. New libunwindstack requires rustc_demangle from rustc_demangle.h. We need to provide that in our standalone build. \n\nI\u0027ve opened an internal issue here: https://b.corp.google.com/issues/289525748, would you mind holding this patch while we figure it out, please?\n\nThanks!",
+      "parentUuid": "c0378991_4484bb6a",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 0
+      },
+      "revId": "18091bf0ea51ec7594a61ec4177eb1e49cdad5db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
