@@ -193,6 +193,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f52d18f9_a7c4ffe4",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_common.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-30T15:11:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a13acb15_6224dcfc",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6b6c671_430c5eea",
@@ -253,6 +277,24 @@
       "writtenOn": "2023-06-15T12:49:21Z",
       "side": 1,
       "message": "As above, please indicate where these protos came from",
+      "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65b33e50_87f9b462",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_layers.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-30T15:11:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "27627bff_39073784",
       "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -398,6 +440,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e883e1c_6eef2305",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_layers.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-30T15:11:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "28605e02_c695d1bf",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 28
+      },
+      "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20f27789_7a0bea39",
@@ -505,6 +571,24 @@
       "writtenOn": "2023-06-15T12:49:21Z",
       "side": 1,
       "message": "as above",
+      "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2ee99ec_b8acb8d5",
+        "filename": "protos/perfetto/trace/android/surfaceflinger_transactions.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-30T15:11:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5f8958df_04a92923",
       "revId": "69c2598b75e2153d376e612adae7be2fa23d9014",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
