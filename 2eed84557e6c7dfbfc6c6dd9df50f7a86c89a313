@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a78f5a81_ae6d1478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "PTAL thanks!",
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65d65968_227415f7",
@@ -14,6 +31,30 @@
       "writtenOn": "2023-06-30T17:54:09Z",
       "side": 1,
       "message": "nit: format?",
+      "range": {
+        "startLine": 39,
+        "startChar": 25,
+        "endLine": 39,
+        "endChar": 55
+      },
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9025a1c3_14bd0050",
+        "filename": "src/trace_processor/metrics/sql/android/jank/internal/counters.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65d65968_227415f7",
       "range": {
         "startLine": 39,
         "startChar": 25,
@@ -47,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc46acc_3a8416f5",
+        "filename": "src/trace_processor/metrics/sql/android/jank/internal/counters.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08300fcb_bb8daaba",
+      "range": {
+        "startLine": 60,
+        "startChar": 25,
+        "endLine": 60,
+        "endChar": 59
+      },
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdab45fa_6cc34681",
@@ -60,6 +125,30 @@
       "writtenOn": "2023-06-30T17:54:09Z",
       "side": 1,
       "message": "nit: format?",
+      "range": {
+        "startLine": 85,
+        "startChar": 25,
+        "endLine": 85,
+        "endChar": 56
+      },
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "258b2347_f537a164",
+        "filename": "src/trace_processor/metrics/sql/android/jank/internal/query_base.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdab45fa_6cc34681",
       "range": {
         "startLine": 85,
         "startChar": 25,
@@ -93,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74a7c68b_e8543113",
+        "filename": "src/trace_processor/metrics/sql/android/jank/query_functions.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bbe9fcd_a4254c34",
+      "range": {
+        "startLine": 43,
+        "startChar": 25,
+        "endLine": 43,
+        "endChar": 64
+      },
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "344432e3_8785e039",
@@ -106,6 +219,30 @@
       "writtenOn": "2023-06-30T17:54:09Z",
       "side": 1,
       "message": "nit: format?",
+      "range": {
+        "startLine": 24,
+        "startChar": 25,
+        "endLine": 24,
+        "endChar": 68
+      },
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f30b8c39_77511c47",
+        "filename": "src/trace_processor/metrics/sql/android/startup/system_state.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "344432e3_8785e039",
       "range": {
         "startLine": 24,
         "startChar": 25,
@@ -139,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d1b68ad_88bb38c1",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_stack_samples_for_task.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "Yeah I mean this sort of predated most things in trace processor so not surprising we have some weird styling.",
+      "parentUuid": "b8f0662b_8aae36e6",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3c3f1b8_2a004ed4",
@@ -152,6 +313,30 @@
       "writtenOn": "2023-06-30T17:54:09Z",
       "side": 1,
       "message": "This should either become a function-level comment or go just before `select` and after `returns float as`.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc25a398_e2a31daa",
+        "filename": "src/trace_processor/metrics/sql/chrome/jank_utilities.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3c3f1b8_2a004ed4",
       "range": {
         "startLine": 62,
         "startChar": 0,
@@ -185,6 +370,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17f044b7_a04f4e0a",
+        "filename": "src/trace_processor/metrics/sql/chrome/scroll_jank_cause_queuing_delay.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8997164_556fc8f8",
+      "range": {
+        "startLine": 392,
+        "startChar": 24,
+        "endLine": 392,
+        "endChar": 25
+      },
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb71fee7_5ee9853c",
@@ -198,6 +407,30 @@
       "writtenOn": "2023-06-30T17:54:09Z",
       "side": 1,
       "message": "nit: extra space",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cf7b4b4_3e289ec2",
+        "filename": "src/trace_processor/metrics/sql/chrome/vsync_intervals.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb71fee7_5ee9853c",
       "range": {
         "startLine": 33,
         "startChar": 16,
@@ -231,6 +464,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9ae0392_49cef26c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/monitor_contention.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cc850b5_f18291c6",
+      "range": {
+        "startLine": 21,
+        "startChar": 25,
+        "endLine": 21,
+        "endChar": 83
+      },
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1ea7ec7_1412fb58",
@@ -244,6 +501,30 @@
       "writtenOn": "2023-06-30T17:54:09Z",
       "side": 1,
       "message": "nit: format?",
+      "range": {
+        "startLine": 37,
+        "startChar": 25,
+        "endLine": 37,
+        "endChar": 83
+      },
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d9ef86_69d4a2a3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/monitor_contention.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1ea7ec7_1412fb58",
       "range": {
         "startLine": 37,
         "startChar": 25,
@@ -277,6 +558,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25f2080f_c9102188",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/monitor_contention.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05eb659f_33d94f2a",
+      "range": {
+        "startLine": 49,
+        "startChar": 25,
+        "endLine": 49,
+        "endChar": 89
+      },
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d5527a3_0b6df009",
@@ -290,6 +595,30 @@
       "writtenOn": "2023-06-30T17:54:09Z",
       "side": 1,
       "message": "nit: format?",
+      "range": {
+        "startLine": 58,
+        "startChar": 25,
+        "endLine": 58,
+        "endChar": 82
+      },
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1b83361_b390c7d4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/monitor_contention.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d5527a3_0b6df009",
       "range": {
         "startLine": 58,
         "startChar": 25,
@@ -323,6 +652,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dedfe3a9_a88f4af4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/monitor_contention.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06951b00_bc96102c",
+      "range": {
+        "startLine": 70,
+        "startChar": 25,
+        "endLine": 70,
+        "endChar": 88
+      },
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0337464d_8815ac88",
@@ -336,6 +689,30 @@
       "writtenOn": "2023-06-30T17:54:09Z",
       "side": 1,
       "message": "nit: format?",
+      "range": {
+        "startLine": 78,
+        "startChar": 25,
+        "endLine": 78,
+        "endChar": 63
+      },
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f711ede9_dec149d4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0337464d_8815ac88",
       "range": {
         "startLine": 78,
         "startChar": 25,
@@ -369,6 +746,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1489ba96_ebe13f58",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/metadata.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b272d9de_1ed3549c",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cf1c307_30655246",
@@ -382,6 +783,30 @@
       "writtenOn": "2023-06-30T17:54:09Z",
       "side": 1,
       "message": "Format: we put `returns int as` onto a single line above. Should we do it here for consistency?\n\n(here and below)",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47fe2d4b_0643dc1b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/tasks.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cf1c307_30655246",
       "range": {
         "startLine": 24,
         "startChar": 0,
@@ -415,6 +840,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b61aa419_09469eea",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/percentiles.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d68735d_33388b07",
+      "range": {
+        "startLine": 95,
+        "startChar": 25,
+        "endLine": 95,
+        "endChar": 58
+      },
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0efd5306_f3e7af3c",
@@ -428,6 +877,24 @@
       "writtenOn": "2023-06-30T17:54:09Z",
       "side": 1,
       "message": "nit: format?",
+      "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "425271bb_86bd0b20",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/percentiles.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0efd5306_f3e7af3c",
       "revId": "2eed84557e6c7dfbfc6c6dd9df50f7a86c89a313",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
