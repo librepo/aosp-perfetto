@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f3f716_a516118b",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2560,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-06-30T10:39:57Z",
+      "side": 1,
+      "message": "Discussed an alternative approach using the TrackEvent session observers instead.",
+      "parentUuid": "7562fb81_dd86814f",
+      "range": {
+        "startLine": 2560,
+        "startChar": 42,
+        "endLine": 2560,
+        "endChar": 60
+      },
+      "revId": "ef0f96c3542246d7ec1763293d9bc11eb4239307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3870c14_30f7b4f6",
