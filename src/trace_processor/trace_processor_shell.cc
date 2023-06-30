@@ -1547,9 +1547,6 @@ base::Status MaybeUpdateSqlModules(const CommandLineOptions& options) {
   }
 
   if (!options.override_sql_module_path.empty()) {
-    if (!options.dev)
-      return base::ErrStatus("Overriding stdlib modules requires --dev flag");
-
     auto status = IncludeSqlModule(options.override_sql_module_path, true);
     if (!status.ok())
       return base::ErrStatus("Couldn't override stdlib module: %s",
