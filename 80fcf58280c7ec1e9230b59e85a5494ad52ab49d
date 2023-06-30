@@ -46,6 +46,30 @@
       },
       "revId": "80fcf58280c7ec1e9230b59e85a5494ad52ab49d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4301dd8_8e29788c",
+        "filename": "test/trace_processor/diff_tests/chrome/scroll_jank_v3.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-30T17:00:25Z",
+      "side": 1,
+      "message": "I see so to make sure I follow we have\n\n```\n                  |-------| -\u003e 1.5 vsyncs\ne1: |---- e1 -----|\ne2:     |------------------ e2 \u003d -1 dur --------\ne3:        |---- e3 -----|\n```\n\nDoes it make sense to even try to predict e3 if we no longer trust the trace?\n\nI.E. should we stop trying to find jank after we hit a -1 EventLatency?\n\nIt seems to mark e3 as janky when it almost certainly wasn\u0027t and is misleading. Even if we include NULL as the cause? Wouldn\u0027t it be better to say the trace has been come untrustworthy so we skip computing it (like reliable rage)",
+      "parentUuid": "637d4d7e_ed188ca5",
+      "range": {
+        "startLine": 2,
+        "startChar": 1,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "80fcf58280c7ec1e9230b59e85a5494ad52ab49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
