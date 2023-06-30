@@ -94,6 +94,30 @@
       },
       "revId": "80fcf58280c7ec1e9230b59e85a5494ad52ab49d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e3e735d_1c236784",
+        "filename": "test/trace_processor/diff_tests/chrome/scroll_jank_v3.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-30T17:11:09Z",
+      "side": 1,
+      "message": "Is this because e2 was not actually presented or because EventLatency is missing the presented slice? \n\nif its the former the jank is correct if its the later it isn\u0027t.\n\nBut also more reason to get cause to be based on janky v3 EventLatency not v2 EventLatency scroll jank which doesn\u0027t catch this.\n\nWe have a bug for this?",
+      "parentUuid": "1a35f64f_459b0f9d",
+      "range": {
+        "startLine": 2,
+        "startChar": 1,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "80fcf58280c7ec1e9230b59e85a5494ad52ab49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
