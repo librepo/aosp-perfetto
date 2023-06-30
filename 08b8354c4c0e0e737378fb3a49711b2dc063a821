@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2ef3c80_fd2664ad",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-30T20:31:25Z",
+      "side": 1,
+      "message": "They are too short - they should be formatted to 80 chars, the same way as any other file or the header of this file.",
+      "parentUuid": "4cfdd206_2fe71e69",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 24
+      },
+      "revId": "08b8354c4c0e0e737378fb3a49711b2dc063a821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5db0b41f_f6c6d7f8",
         "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
         "patchSetId": 10
