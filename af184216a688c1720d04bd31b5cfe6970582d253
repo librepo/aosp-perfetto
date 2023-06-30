@@ -18,6 +18,80 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baef8caf_0b3532fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-30T21:28:04Z",
+      "side": 1,
+      "message": "A few more comments.",
+      "revId": "af184216a688c1720d04bd31b5cfe6970582d253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d31c2b_dd88d2ff",
+        "filename": "ui/src/assets/home_page.scss",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-30T21:28:04Z",
+      "side": 1,
+      "message": "For some reason the logo seems to now be vertically aligned to the top of the screen whereas it should be aligned to the middle.",
+      "revId": "af184216a688c1720d04bd31b5cfe6970582d253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb7cb63_9913ee3a",
+        "filename": "ui/src/assets/sidebar.scss",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-30T21:28:04Z",
+      "side": 1,
+      "message": "Find/replace typo here",
+      "revId": "af184216a688c1720d04bd31b5cfe6970582d253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b1f0383_43f20024",
+        "filename": "ui/src/assets/sidebar.scss",
+        "patchSetId": 12
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-30T21:28:04Z",
+      "side": 1,
+      "message": "Same here - these elements have nothing to do with borders, so they should be called something more semantically relevant like `--sidebar-link-foreground` or similar.",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 41
+      },
+      "revId": "af184216a688c1720d04bd31b5cfe6970582d253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "735e10de_38b4034d",

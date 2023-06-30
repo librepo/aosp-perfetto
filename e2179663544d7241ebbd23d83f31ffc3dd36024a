@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13379792_796fddb5",
+        "filename": "ui/src/assets/sidebar.scss",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-06-30T21:28:04Z",
+      "side": 0,
+      "message": "I think this is too dark - I\u0027d make a new colour for this like `--sidebar-foreground-alt` or similar.\n\nIn fact I\u0027d like to see dedicated colours for all elements in the sidebar, or just leave the sidebar as-is for this CL (as it\u0027ll remain the same in dark \u0026 light mode right?) and tackle it in a new CL when more complex themes are to be supported.",
+      "revId": "e2179663544d7241ebbd23d83f31ffc3dd36024a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
