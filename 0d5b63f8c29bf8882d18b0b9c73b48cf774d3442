@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b3a141_190f552a",
+        "filename": "docs/faq.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T11:30:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30c2a9bb_3abf10e9",
+      "range": {
+        "startLine": 28,
+        "startChar": 29,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "0d5b63f8c29bf8882d18b0b9c73b48cf774d3442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf9013e8_393ccf1a",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-30T11:26:07Z",
       "side": 1,
       "message": "not needed + used in the sentence before",
+      "range": {
+        "startLine": 33,
+        "startChar": 70,
+        "endLine": 33,
+        "endChar": 79
+      },
+      "revId": "0d5b63f8c29bf8882d18b0b9c73b48cf774d3442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98cec810_a798e43f",
+        "filename": "docs/faq.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-06-30T11:30:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf9013e8_393ccf1a",
       "range": {
         "startLine": 33,
         "startChar": 70,
