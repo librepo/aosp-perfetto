@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d44b725f_bc7a87b1",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-06-30T19:32:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5db0b41f_f6c6d7f8",
+      "range": {
+        "startLine": 114,
+        "startChar": 3,
+        "endLine": 114,
+        "endChar": 7
+      },
+      "revId": "08b8354c4c0e0e737378fb3a49711b2dc063a821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7643b56d_4f589d24",
@@ -60,6 +84,30 @@
       "writtenOn": "2023-06-30T17:57:42Z",
       "side": 1,
       "message": "Maybe you wan\u0027t distinct? strings?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 62
+      },
+      "revId": "08b8354c4c0e0e737378fb3a49711b2dc063a821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b87a4700_4816435c",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-06-30T19:32:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7643b56d_4f589d24",
       "range": {
         "startLine": 119,
         "startChar": 0,
@@ -93,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d45237d_e07db17e",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-06-30T19:32:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d02f4701_7eaf226b",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 28
+      },
+      "revId": "08b8354c4c0e0e737378fb3a49711b2dc063a821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6167e318_9d68ad7e",
@@ -106,6 +178,30 @@
       "writtenOn": "2023-06-30T17:57:42Z",
       "side": 1,
       "message": "It will run for all of the results, so if you have duplicates you will waste time",
+      "range": {
+        "startLine": 161,
+        "startChar": 30,
+        "endLine": 161,
+        "endChar": 48
+      },
+      "revId": "08b8354c4c0e0e737378fb3a49711b2dc063a821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88494622_839fda2f",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-06-30T19:32:48Z",
+      "side": 1,
+      "message": "Acknowledged! Added distinct in codec_slices",
+      "parentUuid": "6167e318_9d68ad7e",
       "range": {
         "startLine": 161,
         "startChar": 30,
