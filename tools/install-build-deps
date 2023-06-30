@@ -260,7 +260,7 @@ BUILD_DEPS_HOST = [
     Dependency(
         'buildtools/android-unwinding',
         'https://android.googlesource.com/platform/system/unwinding.git',
-        '11cf5564fbff659b5cdba9c3e977d4fc51bab4b3', 'all', 'all'),
+        '6a4c29f2301025441803b865b9ea5e2ec8c2c66e', 'all', 'all'),
     Dependency('buildtools/android-logging',
                'https://android.googlesource.com/platform/system/logging.git',
                '7b36b566c9113fc703d68f76e8f40c0c2432481c', 'all', 'all'),
