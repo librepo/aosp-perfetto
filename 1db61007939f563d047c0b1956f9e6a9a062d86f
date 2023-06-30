@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f53a49_4e4176f6",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-06-30T20:32:35Z",
+      "side": 1,
+      "message": "Can you start the sentences with the uppercase? The quality of the codebase is quite important for us so we might be a little bit too picky.",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "1db61007939f563d047c0b1956f9e6a9a062d86f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
