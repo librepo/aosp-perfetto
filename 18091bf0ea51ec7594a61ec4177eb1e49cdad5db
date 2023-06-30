@@ -22,6 +22,30 @@
       },
       "revId": "18091bf0ea51ec7594a61ec4177eb1e49cdad5db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0378991_4484bb6a",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-30T16:04:07Z",
+      "side": 0,
+      "message": "Ah, wait, you\u0027re removing the enum from libunwindstack in the related CL and we need to update it in our standalone dependencies. Let me see if that can be done easily...",
+      "parentUuid": "d0f6939a_5b296825",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 0
+      },
+      "revId": "18091bf0ea51ec7594a61ec4177eb1e49cdad5db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
