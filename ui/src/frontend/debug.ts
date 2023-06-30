@@ -17,6 +17,7 @@ import m from 'mithril';
 
 import {Actions} from '../common/actions';
 import {getSchema} from '../common/schema';
+import {getRaf} from '../core/raf_scheduler';
 
 import {globals} from './globals';
 
@@ -28,6 +29,7 @@ declare global {
     globals: typeof globals;
     Actions: typeof Actions;
     produce: typeof produce;
+    getRaf: typeof getRaf;
   }
 }
 
@@ -37,4 +39,5 @@ export function registerDebugGlobals() {
   window.globals = globals;
   window.Actions = Actions;
   window.produce = produce;
+  window.getRaf = getRaf;
 }

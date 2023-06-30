@@ -224,3 +224,9 @@ export class RafScheduler implements PerfStatsSource {
               runningStatStr(this.perfStats.domRedraw)));
   }
 }
+
+const raf = new RafScheduler();
+
+export function getRaf(): RafScheduler {
+  return raf;
+}
