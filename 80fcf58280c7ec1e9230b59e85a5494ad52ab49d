@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7af8036_8cda9e5b",
+        "filename": "test/trace_processor/diff_tests/chrome/scroll_jank_v3.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-30T16:42:30Z",
+      "side": 1,
+      "message": "Do we expect our script to return a NULL for cause?",
+      "range": {
+        "startLine": 2,
+        "startChar": 1,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "80fcf58280c7ec1e9230b59e85a5494ad52ab49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
