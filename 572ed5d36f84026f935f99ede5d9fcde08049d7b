@@ -87,6 +87,30 @@
       },
       "revId": "572ed5d36f84026f935f99ede5d9fcde08049d7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd25e70e_d0106a9c",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-06-30T17:28:47Z",
+      "side": 1,
+      "message": "As suggested offlie, i did trim the filtering process using slice.name, which will be filtered to a handful in the IN clause and now the query is faster.",
+      "parentUuid": "71877d9d_2b2b400a",
+      "range": {
+        "startLine": 158,
+        "startChar": 18,
+        "endLine": 158,
+        "endChar": 53
+      },
+      "revId": "572ed5d36f84026f935f99ede5d9fcde08049d7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
