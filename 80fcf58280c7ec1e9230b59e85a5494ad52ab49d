@@ -22,6 +22,30 @@
       },
       "revId": "80fcf58280c7ec1e9230b59e85a5494ad52ab49d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "637d4d7e_ed188ca5",
+        "filename": "test/trace_processor/diff_tests/chrome/scroll_jank_v3.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-30T16:45:28Z",
+      "side": 1,
+      "message": "Yes, because there is no jank here actually, the EventLatency-1 was missing the presentation slice, so the current script considered it dropped, while v2 did not consider it janky because EventLatency didn\u0027t have variable length here, it\u0027s a bug because of faulty trace, not faulty script, but it adds a nice guard against the case you reported, because EventLatency-2 had it\u0027s last input less than 1.5 vsyncs before the latest one, so we considered EventLatency-2 the last presented frame.",
+      "parentUuid": "d7af8036_8cda9e5b",
+      "range": {
+        "startLine": 2,
+        "startChar": 1,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "80fcf58280c7ec1e9230b59e85a5494ad52ab49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
