@@ -770,8 +770,7 @@ Standard library:
                                       module name.
  --override-sql-module MODULE_PATH    Will override trace processor module with
                                       passed contents. The outer directory will
-                                      specify the module name. Only allowed when
-                                      --dev is specified.
+                                      specify the module name.
  --override-stdlib=[path_to_stdlib]   Will override trace_processor/stdlib with
                                       passed contents. The outer directory will
                                       be ignored. Only allowed when --dev is
@@ -1547,9 +1546,6 @@ base::Status MaybeUpdateSqlModules(const CommandLineOptions& options) {
   }
 
   if (!options.override_sql_module_path.empty()) {
-    if (!options.dev)
-      return base::ErrStatus("Overriding stdlib modules requires --dev flag");
-
     auto status = IncludeSqlModule(options.override_sql_module_path, true);
     if (!status.ok())
       return base::ErrStatus("Couldn't override stdlib module: %s",
