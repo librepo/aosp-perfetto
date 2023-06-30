@@ -94,6 +94,30 @@
       },
       "revId": "18091bf0ea51ec7594a61ec4177eb1e49cdad5db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97d43b0_3755a923",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-30T16:40:18Z",
+      "side": 0,
+      "message": "Building without the rust demangler would be great.\n\nOtherwise, I was thinking about reimplementing rust_demangle on top of llvm_demangle (which is there in the perfetto standalone build, and has rust support).",
+      "parentUuid": "c2b99529_4c388bd4",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 0
+      },
+      "revId": "18091bf0ea51ec7594a61ec4177eb1e49cdad5db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
