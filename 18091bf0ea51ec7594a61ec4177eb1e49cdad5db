@@ -70,6 +70,30 @@
       },
       "revId": "18091bf0ea51ec7594a61ec4177eb1e49cdad5db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2b99529_4c388bd4",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2023-06-30T16:36:05Z",
+      "side": 0,
+      "message": "No problem, I\u0027ll hold until you are ready. Let me know if I can help with the rust demangle part because it might be a bit more difficult. I was working on a way to not build with the rust demangler, so maybe you would need that to make progress. Otherwise, you are going to need to pull in rust code into the standalone build.",
+      "parentUuid": "18204477_ad218d9d",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 0
+      },
+      "revId": "18091bf0ea51ec7594a61ec4177eb1e49cdad5db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
