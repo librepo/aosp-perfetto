@@ -38,8 +38,12 @@ def main():
   parser = argparse.ArgumentParser()
   parser.add_argument('--test-type', type=str, default='all')
   parser.add_argument('--trace-descriptor', type=str)
-  parser.add_argument('--metrics-descriptor', type=str)
+  parser.add_argument('--metrics-descriptor', nargs='+', type=str)
+  parser.add_argument('--chrome-track-event-descriptor', type=str)
+  parser.add_argument('--test-extensions', type=str)
   parser.add_argument('--perf-file', type=str)
+  parser.add_argument('--override-sql-module', type=str)
+  parser.add_argument('--test-dir', type=str)
   parser.add_argument(
       '--name-filter',
       default='.*',
@@ -60,10 +64,13 @@ def main():
   args = parser.parse_args()
 
   test_runner = DiffTestsRunner(args.name_filter, args.trace_processor,
-                                args.trace_descriptor, args.no_colors)
+                                args.trace_descriptor, args.no_colors,
+                                args.override_sql_module, args.test_dir)
   sys.stderr.write(f"[==========] Running {len(test_runner.tests)} tests.\n")
 
-  results = test_runner.run_all_tests(args.metrics_descriptor, args.keep_input,
+  results = test_runner.run_all_tests(args.metrics_descriptor,
+                                      args.chrome_track_event_descriptor,
+                                      args.test_extensions, args.keep_input,
                                       args.rebase)
   sys.stderr.write(results.str(args.no_colors, len(test_runner.tests)))
 
