@@ -118,6 +118,30 @@
       },
       "revId": "80fcf58280c7ec1e9230b59e85a5494ad52ab49d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0678599a_1ddd3354",
+        "filename": "test/trace_processor/diff_tests/chrome/scroll_jank_v3.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-06-30T18:52:43Z",
+      "side": 1,
+      "message": "It\u0027s the latter, I filed a bug here to fix it from EventLatency side b/289544382,\n\nbut for now, this bug serves as a test for the fix I\u0027m merging now 😋",
+      "parentUuid": "1e3e735d_1c236784",
+      "range": {
+        "startLine": 2,
+        "startChar": 1,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "80fcf58280c7ec1e9230b59e85a5494ad52ab49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
