@@ -69,7 +69,7 @@ class ChromeScrollJank(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('chrome_input_with_frame_view.pftrace'),
         query="""
-        SELECT RUN_METRIC('chrome/scroll_jank_v3.sql');
+        SELECT RUN_METRIC('chrome/chrome_scroll_jank_v3.sql');
 
         SELECT
           cause_of_jank,
@@ -84,7 +84,7 @@ class ChromeScrollJank(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('chrome_input_with_frame_view.pftrace'),
         query="""
-        SELECT RUN_METRIC('chrome/scroll_jank_v3.sql');
+        SELECT RUN_METRIC('chrome/chrome_scroll_jank_v3.sql');
 
         SELECT
           delayed_frame_percentage
@@ -655,6 +655,42 @@ class ChromeScrollJank(TestSuite):
           scroll_jank_causes_and_durations {
             cause: "RendererCompositorFinishedToBeginImplFrame"
             duration_ms: 61.628
+          }
+        }
+        """))
+
+  def test_chrome_scroll_jank_v3_with_sub_cause(self):
+    return DiffTestBlueprint(
+        trace=DataPath('event_latency_with_args.perfetto-trace'),
+        query=Metric('chrome_scroll_jank_v3'),
+        out=TextProto(r"""
+        [perfetto.protos.chrome_scroll_jank_v3] {
+          num_presentation_timestamps: 365
+          num_janky_frames: 0
+          scroll_jank_percentage: 0.0
+        }
+        """))
+
+  def test_chrome_scroll_jank_v3_without_sub_cause(self):
+    return DiffTestBlueprint(
+        trace=DataPath('chrome_input_with_frame_view.pftrace'),
+        query=Metric('chrome_scroll_jank_v3'),
+        out=TextProto(r"""
+        [perfetto.protos.chrome_scroll_jank_v3] {
+          num_presentation_timestamps: 291
+          num_janky_frames: 2
+          scroll_jank_percentage: 0.6872852233676976
+          scroll_jank_causes {
+            cause: "RendererCompositorFinishedToBeginImplFrame"
+            delay_since_last_frame_ms: 100.274
+            vsync_interval_ms: 16.368
+            event_latency_id: 38463
+          }
+          scroll_jank_causes {
+            cause: "RendererCompositorQueueingDelay"
+            delay_since_last_frame_ms: 33.404
+            vsync_interval_ms: 16.368
+            event_latency_id: 88876
           }
         }
         """))

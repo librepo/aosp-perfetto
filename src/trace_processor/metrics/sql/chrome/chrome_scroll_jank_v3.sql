@@ -219,3 +219,44 @@ SELECT
 / (SELECT
     COUNT()
   FROM chrome_unique_frame_presentation_ts) * 100 AS delayed_frame_percentage;
+
+-- A "temporary" view for computing the proto output below.
+DROP VIEW IF EXISTS __chrome_scroll_jank_v3;
+CREATE VIEW __chrome_scroll_jank_v3
+AS
+SELECT
+  (SELECT COUNT(*) FROM chrome_unique_frame_presentation_ts)
+    AS num_presentation_timestamps,
+  COUNT(*) AS num_janky_frames,
+  RepeatedField(
+    ChromeScrollJankV3_ScrollJankCause(
+      'cause',
+      cause_of_jank,
+      'sub_cause',
+      sub_cause_of_jank,
+      'delay_since_last_frame_ms',
+      delay_since_last_frame,
+      'vsync_interval_ms',
+      vsync_interval,
+      'event_latency_id',
+      event_latency_id))
+    AS scroll_jank_causes
+FROM
+  chrome_janky_frames;
+
+-- For producing a "native" Perfetto UI metric.
+DROP VIEW IF EXISTS chrome_scroll_jank_v3_output;
+CREATE VIEW chrome_scroll_jank_v3_output
+AS
+SELECT
+  ChromeScrollJankV3(
+    'num_presentation_timestamps',
+    num_presentation_timestamps,
+    'num_janky_frames',
+    num_janky_frames,
+    'scroll_jank_percentage',
+    100.0 * num_janky_frames / num_presentation_timestamps,
+    'scroll_jank_causes',
+    scroll_jank_causes)
+FROM
+  __chrome_scroll_jank_v3;
