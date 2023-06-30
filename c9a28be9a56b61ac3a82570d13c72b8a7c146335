@@ -16,6 +16,103 @@
       "message": "FYI, I noticed fewer janks detected by the v3 metric (compared to v2). This could indicate a problem with the SQL metric or perhaps Chrome not capturing all the right things?\n\nRegardless, I think this CL is a bit orthogonal to the correctness of the metric itself. :)",
       "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e6c9153_84788853",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v3.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-30T16:39:34Z",
+      "side": 1,
+      "message": "Can we consider emitting this on a per scroll basis as well?\n\nAlso can we emit the max delay_since_last_frame_ms inside a scroll?\n\nI.E. b/286360387 \u0026 b/286360543\n\nmessage ChromeScrollJankV3\n  trace_scroll_jank_percentage \u003d 3;\n  message Scroll {\n    jank_percentage\n    repeated ScrollJankCause \u003d 1\n  }\n  repeated Scroll \u003d 6;\n}",
+      "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0c12901_4f5ecfcd",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v3.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-30T16:39:34Z",
+      "side": 1,
+      "message": "Could be NULL",
+      "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c629d47_5fdff869",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v3.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-30T16:39:34Z",
+      "side": 1,
+      "message": "Is this ever actually different between events? I think the metric only computes it once for the whole trace. Though I suppose in theory that could change so could be reasonable to do that.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 71
+      },
+      "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c28d88_86b929c7",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v3.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-30T16:39:34Z",
+      "side": 1,
+      "message": "This is a slice_id, it should be noted that this is not stable it is only valid within a single trace processor instance. and could change when you rerun with a different trace_processor\n\nFine to keep it but should have a big comment about that I think.",
+      "range": {
+        "startLine": 41,
+        "startChar": 19,
+        "endLine": 41,
+        "endChar": 35
+      },
+      "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7e981ad_b2efb65e",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-06-30T16:39:34Z",
+      "side": 1,
+      "message": "why the additional \u0027chrome\u0027 here in the name? It already is in the chrome directory?",
+      "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
