@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f6939a_5b296825",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-30T15:58:56Z",
+      "side": 0,
+      "message": "We have some non android builds (https://ci.perfetto.dev/) with `-Wswitch` that complain that these enum values are not handled. Can we put them with the `case unwindstack::ARCH_UNKNOWN` case?",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 0
+      },
+      "revId": "18091bf0ea51ec7594a61ec4177eb1e49cdad5db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

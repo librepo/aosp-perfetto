@@ -16,6 +16,23 @@
       "message": "This is simply removing support for mips that hasn\u0027t been supported for years now.",
       "revId": "5502825caaeaefcf69a4498c4898533fe976a6cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9312ff26_f4013648",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-06-30T15:58:56Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "5502825caaeaefcf69a4498c4898533fe976a6cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
