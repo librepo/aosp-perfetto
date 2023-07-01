@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8800117c_15e61467",
+        "filename": "ui/src/common/plugin_api.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-01T18:34:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ad9a2da_35c6cf38",
+      "range": {
+        "startLine": 76,
+        "startChar": 56,
+        "endLine": 76,
+        "endChar": 59
+      },
+      "revId": "03bf0e741e2d564d4656f2fe9cdf02e7a4b73c24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd16f4ee_4c63d4bb",
@@ -75,6 +99,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e4f2a8_2fd3b834",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-01T18:34:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd16f4ee_4c63d4bb",
+      "revId": "03bf0e741e2d564d4656f2fe9cdf02e7a4b73c24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "287f98ed_2d47d436",
@@ -88,6 +130,30 @@
       "writtenOn": "2023-06-27T20:20:44Z",
       "side": 1,
       "message": "nit: unknown",
+      "range": {
+        "startLine": 87,
+        "startChar": 56,
+        "endLine": 87,
+        "endChar": 59
+      },
+      "revId": "03bf0e741e2d564d4656f2fe9cdf02e7a4b73c24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c9200c_be2bdf1c",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-01T18:34:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "287f98ed_2d47d436",
       "range": {
         "startLine": 87,
         "startChar": 56,
@@ -121,6 +187,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd3615e8_0b28b155",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-01T18:34:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "990419f6_04ac6248",
+      "range": {
+        "startLine": 115,
+        "startChar": 43,
+        "endLine": 115,
+        "endChar": 46
+      },
+      "revId": "03bf0e741e2d564d4656f2fe9cdf02e7a4b73c24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "376d46c9_eadfa8eb",
@@ -134,6 +224,24 @@
       "writtenOn": "2023-06-27T20:20:44Z",
       "side": 1,
       "message": "dispose plugins here maybe?",
+      "revId": "03bf0e741e2d564d4656f2fe9cdf02e7a4b73c24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb6afdbb_eec747b3",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-01T18:34:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "376d46c9_eadfa8eb",
       "revId": "03bf0e741e2d564d4656f2fe9cdf02e7a4b73c24",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
