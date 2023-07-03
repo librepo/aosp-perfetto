@@ -776,6 +776,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "334addee_de83ad7e",
+        "filename": "ui/src/tracks/scroll_jank/janky_event_latencies_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T15:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1740682d_d6c209ea",
+      "range": {
+        "startLine": 94,
+        "startChar": 23,
+        "endLine": 94,
+        "endChar": 40
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62c62c99_72912e34",
@@ -978,6 +1002,30 @@
       "side": 1,
       "message": "We already store tableName on the track: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/frontend/base_slice_track.ts;l\u003d257;drc\u003d9d6df6382e280d510d5d11b30da6c95a0db59cd2\n\nIt\u0027s marked protected, so we should be able to query it from the constructor already?",
       "parentUuid": "8874c609_888bd286",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "ab00f9b9603d946dea88d808c9420e738c9bc9d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3892c4_18c1e079",
+        "filename": "ui/src/tracks/scroll_jank/top_level_janky_event_latencies.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T15:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88c048e2_26942890",
       "range": {
         "startLine": 76,
         "startChar": 0,
