@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5228c716_c517b612",
+        "filename": "src/trace_processor/db/column.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T14:02:57Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "e43931da3ef329c44db45b714ee4995dd6516f22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c18c1ef_96f356a3",
+        "filename": "src/trace_processor/db/column.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T14:02:57Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "e43931da3ef329c44db45b714ee4995dd6516f22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bca6f3a_2f7b855a",
+        "filename": "src/trace_processor/db/column.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T14:02:57Z",
+      "side": 1,
+      "message": "This is not sufficient. This will return zero rows which is not what we want.",
+      "range": {
+        "startLine": 368,
+        "startChar": 63,
+        "endLine": 371,
+        "endChar": 7
+      },
+      "revId": "e43931da3ef329c44db45b714ee4995dd6516f22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa4fbba6_720af0e7",
+        "filename": "src/trace_processor/db/storage/utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T14:02:57Z",
+      "side": 1,
+      "message": "We should probably put this in top level trace processor utils given this is being referenced in perfetto_sql (I didn\u0027t realise that). Also we should have a boolean function which returns if regex is supported which returns false on windows and true otherwise.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 6
+      },
+      "revId": "e43931da3ef329c44db45b714ee4995dd6516f22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7196a6ec_1e151dc4",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T14:02:57Z",
+      "side": 1,
+      "message": "We need to return an error not do nothing. This will not compile as is.",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 35
+      },
+      "revId": "e43931da3ef329c44db45b714ee4995dd6516f22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e6b53c_06df4e8a",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T14:02:57Z",
+      "side": 1,
+      "message": "We should return nullopt on windows.",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 53,
+        "endChar": 30
+      },
+      "revId": "e43931da3ef329c44db45b714ee4995dd6516f22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
