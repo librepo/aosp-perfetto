@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46c2f257_846432be",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-07-03T09:33:00Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "38dfae8f_bdf2979a",
+      "range": {
+        "startLine": 773,
+        "startChar": 63,
+        "endLine": 774,
+        "endChar": 57
+      },
+      "revId": "4effabe2f67983051858f8587809853243c142ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efcaaff6_a0b5a082",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-27T12:20:19Z",
       "side": 1,
       "message": "Instead of --override-test-dir can we just make this option --test-dir and make the default what it is now?",
+      "range": {
+        "startLine": 43,
+        "startChar": 56,
+        "endLine": 44,
+        "endChar": 54
+      },
+      "revId": "4effabe2f67983051858f8587809853243c142ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "397a53aa_5b354622",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-07-03T09:33:00Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "efcaaff6_a0b5a082",
       "range": {
         "startLine": 43,
         "startChar": 56,
