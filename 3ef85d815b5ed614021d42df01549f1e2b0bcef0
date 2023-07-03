@@ -16,6 +16,46 @@
       "message": "ptal, thanks!",
       "revId": "3ef85d815b5ed614021d42df01549f1e2b0bcef0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0faf1e8c_5b7e31ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-03T15:55:17Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "3ef85d815b5ed614021d42df01549f1e2b0bcef0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c85f313_1bf29630",
+        "filename": "ui/src/core/raf_scheduler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-03T15:55:17Z",
+      "side": 1,
+      "message": "Nitty question: Do we have to `getRaf()` when we could just `raf`? i.e.\n\n```suggestion\nexport const raf \u003d new RafScheduler();\n```",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 0
+      },
+      "revId": "3ef85d815b5ed614021d42df01549f1e2b0bcef0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
