@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "329700aa_1a331115",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v3.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T09:11:25Z",
+      "side": 1,
+      "message": "For the UI, ideally one of the two following options works:\n* Option 1: this is emitted in trace events on a per scroll basis\n* Option 2: this can be calculated in SQL on a per scroll basis\n\nUnless the performance for Option 2 is significantly slower, it shouldn\u0027t make too much of a difference on the UI side.",
+      "parentUuid": "f398d10e_ded5e161",
+      "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0c12901_4f5ecfcd",
         "filename": "protos/perfetto/metrics/chrome/scroll_jank_v3.proto",
         "patchSetId": 1
