@@ -237,6 +237,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79332d5f_8b439aba",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T10:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5782a35a_bc8c125f",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 138,
+        "endChar": 11
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f35c4e66_f64e4156",
@@ -475,6 +499,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9987091_b6b10e1d",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T10:46:12Z",
+      "side": 1,
+      "message": "So the ids here are artificial and specific to the view created for the track, but come from chrome_scrolling_intervals (scroll slices) and chrome_scroll_jank_intervals_v3 (jank slices); each of these tables does include an id as well.\n\nMaybe the best approach here is to show the original table and original id, since this is queryable.",
+      "parentUuid": "503ac2fd_cffbc83f",
+      "range": {
+        "startLine": 240,
+        "startChar": 42,
+        "endLine": 240,
+        "endChar": 56
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d83f179_c302f417",
         "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_track.ts",
         "patchSetId": 2
@@ -534,6 +582,30 @@
       "side": 1,
       "message": "I\u0027m not sure that it makes that much sense in stdlib (or in the data layer in general): these are two pretty different things as far as the data is concerned that we are mashing together for the UI.\n\nActually, thinking more about this: would having two separate tracks (\"scrolls\" and \"scroll jank\") make things simpler here?\n\nUPD after looking more at the details panel: I think that having two separate details panels would greatly simplify our lives here.",
       "parentUuid": "71e4a8b3_173ea453",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "654f670a_6c8420d0",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T10:46:12Z",
+      "side": 1,
+      "message": "Regarding two separate tracks: I think this would be a bit more clutter/wasted visual space, and also interfere with the purpose of the top level summary track and would prefer to keep it to one track.\n\nWith multiple details panels - this seems reasonable as we\u0027re looking to expand the slice-specific functionality with tables/graphs/etc. However, if we keep the single track and won\u0027t know the exact details panel configuration until slice selection, perhaps I can refactor the slice-type-specific functionality to helper classes, and call it from TopLevelJankDetailsPanel.",
+      "parentUuid": "eaf3be45_d876855f",
       "range": {
         "startLine": 80,
         "startChar": 0,

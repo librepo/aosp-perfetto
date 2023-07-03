@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22823cea_7d0f7a7e",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T10:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e7516d7_f7a0c492",
+      "revId": "38f0bacbd4199bfe1ddd4f8bf6cba2a48bc3665e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cb6fb7a_ce2e084d",
@@ -71,6 +89,54 @@
       "writtenOn": "2023-07-03T09:19:52Z",
       "side": 1,
       "message": "nit: newline",
+      "range": {
+        "startLine": 149,
+        "startChar": 8,
+        "endLine": 149,
+        "endChar": 9
+      },
+      "revId": "38f0bacbd4199bfe1ddd4f8bf6cba2a48bc3665e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89e0990a_efcb438d",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T10:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cb6fb7a_ce2e084d",
+      "range": {
+        "startLine": 149,
+        "startChar": 8,
+        "endLine": 149,
+        "endChar": 9
+      },
+      "revId": "38f0bacbd4199bfe1ddd4f8bf6cba2a48bc3665e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2468562a_bea09a87",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T10:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b40fdcf7_eb2270b6",
       "range": {
         "startLine": 149,
         "startChar": 8,
@@ -127,6 +193,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "396de87c_b90e0bc2",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T10:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "351290fb_c7a14628",
+      "range": {
+        "startLine": 220,
+        "startChar": 51,
+        "endLine": 220,
+        "endChar": 63
+      },
+      "revId": "38f0bacbd4199bfe1ddd4f8bf6cba2a48bc3665e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba9c7f5_c7596a09",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T10:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d98299c9_c80e4f5a",
+      "range": {
+        "startLine": 220,
+        "startChar": 73,
+        "endLine": 220,
+        "endChar": 76
+      },
+      "revId": "38f0bacbd4199bfe1ddd4f8bf6cba2a48bc3665e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac5f01a1_595f0fc9",
@@ -173,6 +287,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42876138_3bcb2ead",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T10:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3ab574d_125b085d",
+      "range": {
+        "startLine": 225,
+        "startChar": 24,
+        "endLine": 227,
+        "endChar": 22
+      },
+      "revId": "38f0bacbd4199bfe1ddd4f8bf6cba2a48bc3665e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f480206a_12d93183",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T10:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac5f01a1_595f0fc9",
+      "range": {
+        "startLine": 224,
+        "startChar": 16,
+        "endLine": 227,
+        "endChar": 22
+      },
+      "revId": "38f0bacbd4199bfe1ddd4f8bf6cba2a48bc3665e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9688603_a79d19ed",
@@ -186,6 +348,30 @@
       "writtenOn": "2023-07-03T09:19:52Z",
       "side": 1,
       "message": "Slice Metrics are empty for the scroll jank, let\u0027s skip it.",
+      "range": {
+        "startLine": 261,
+        "startChar": 23,
+        "endLine": 261,
+        "endChar": 36
+      },
+      "revId": "38f0bacbd4199bfe1ddd4f8bf6cba2a48bc3665e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97534c38_d710360f",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T10:46:12Z",
+      "side": 1,
+      "message": "Added the \"Expected frame presentation time\", \"Actual frame presentation time\" and \"Delay\" fields here instead.",
+      "parentUuid": "b9688603_a79d19ed",
       "range": {
         "startLine": 261,
         "startChar": 23,
