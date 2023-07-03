@@ -14,6 +14,11 @@
  * limitations under the License.
  */
 
+#include <regex.h>
+#include <regex>
+
+#include "perfetto/ext/base/status_or.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "src/trace_processor/db/storage/string_storage.h"
 
 #include "perfetto/base/logging.h"
@@ -88,6 +93,14 @@ struct GlobFullStringPool {
   }
   StringPool* pool_;
   std::vector<uint8_t> matches_;
+};
+
+struct Regex {
+  bool operator()(StringPool::Id rhs, const regex_t& pattern) const {
+    return rhs != StringPool::Id::Null() &&
+           base::RegexSearch(pattern, pool_->Get(rhs).c_str());
+  }
+  const StringPool* pool_;
 };
 
 struct IsNull {
@@ -184,6 +197,16 @@ RangeOrBitVector StringStorage::Search(FilterOp op,
           GlobFullStringPool{string_pool_, matcher}, builder);
       break;
     }
+    case FilterOp::kRegex: {
+      base::StatusOr<regex_t> regex = base::GetRegex(sql_val.AsString());
+      if (!regex.status().ok()) {
+        break;
+      }
+      utils::LinearSearchWithComparator(
+          base::GetRegex(sql_val.AsString()).value(), start,
+          Regex{string_pool_}, builder);
+      break;
+    }
     case FilterOp::kIsNull:
       utils::LinearSearchWithComparator(val, start, IsNull(), builder);
       break;
@@ -255,7 +278,16 @@ RangeOrBitVector StringStorage::IndexSearch(FilterOp op,
                                        Glob{string_pool_}, builder);
       break;
     }
-
+    case FilterOp::kRegex: {
+      base::StatusOr<regex_t> regex = base::GetRegex(sql_val.AsString());
+      if (!regex.status().ok()) {
+        break;
+      }
+      utils::IndexSearchWithComparator(
+          base::GetRegex(sql_val.AsString()).value(), start, indices,
+          Regex{string_pool_}, builder);
+      break;
+    }
     case FilterOp::kIsNull:
       utils::IndexSearchWithComparator(val, start, indices, IsNull(), builder);
       break;
