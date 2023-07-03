@@ -16,10 +16,6 @@ import {v4 as uuidv4} from 'uuid';
 
 import {Engine} from '../../common/engine';
 import {PrimaryTrackSortKey, SCROLLING_TRACK_GROUP} from '../../common/state';
-import {
-  Columns,
-  GenericSliceDetailsTab,
-} from '../../frontend/generic_slice_details_tab';
 import {NamedSliceTrackTypes} from '../../frontend/named_slice_track';
 import {NewTrackArgs, Track} from '../../frontend/track';
 import {
@@ -30,6 +26,12 @@ import {
 
 import {ScrollJankTracks as DecideTracksResult} from './index';
 
+import {
+  TOP_LEVEL_JANK_TYPE,
+  TOP_LEVEL_SCROLLING_TYPE,
+} from './scroll_jank_types';
+import {TopLevelJankDetailsPanel} from './top_level_jank_details_panel';
+
 interface TopLevelJankTrackTypes extends NamedSliceTrackTypes {
   config: {sqlTableName: string;}
 }
@@ -37,7 +39,6 @@ interface TopLevelJankTrackTypes extends NamedSliceTrackTypes {
 export class TopLevelJankTrack extends
     CustomSqlTableSliceTrack<TopLevelJankTrackTypes> {
   static readonly kind = 'org.chromium.ScrollJank.top_level_jank';
-  displayColumns: Columns = {};
 
   static create(args: NewTrackArgs): Track {
     return new TopLevelJankTrack(args);
@@ -45,11 +46,6 @@ export class TopLevelJankTrack extends
 
   constructor(args: NewTrackArgs) {
     super(args);
-
-    this.displayColumns['name'] = {};
-    this.displayColumns['id'] = {displayName: 'Interval ID'};
-    this.displayColumns['ts'] = {displayName: 'Start time'};
-    this.displayColumns['dur'] = {displayName: 'Duration'};
   }
 
   getSqlDataSource(): CustomSqlTableDefConfig {
@@ -60,11 +56,10 @@ export class TopLevelJankTrack extends
 
   getDetailsPanel(): CustomSqlDetailsPanelConfig {
     return {
-      kind: GenericSliceDetailsTab.kind,
+      kind: TopLevelJankDetailsPanel.kind,
       config: {
         sqlTableName: this.tableName,
         title: 'Chrome Scroll Jank Summary',
-        columns: this.displayColumns,
       },
     };
   }
@@ -87,13 +82,15 @@ export async function addTopLevelJankTrack(engine: Engine):
       SELECT
         "Scrolling: " || scroll_ids AS name,
         ts,
-        dur
+        dur,
+        "${TOP_LEVEL_SCROLLING_TYPE}" AS type
       FROM chrome_scrolling_intervals
       UNION ALL
       SELECT
-        "Janky Scrolling Time" AS name,
+        "Jank" AS name,
         ts,
-        dur
+        dur,
+        "${TOP_LEVEL_JANK_TYPE}" AS type
       FROM chrome_scroll_jank_intervals_v3
      )
      SELECT
