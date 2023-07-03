@@ -405,6 +405,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
     RegisterDevFunctions(&engine_);
   }
   RegisterFunction<Glob>(&engine_, "glob", 2);
+  RegisterFunction<Regex>(&engine_, "regexp", 2);
   RegisterFunction<Hash>(&engine_, "HASH", -1);
   RegisterFunction<Base64Encode>(&engine_, "BASE64_ENCODE", 1);
   RegisterFunction<Demangle>(&engine_, "DEMANGLE", 1);
