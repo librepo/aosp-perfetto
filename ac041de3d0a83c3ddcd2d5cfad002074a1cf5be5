@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c651e63_78912a80",
+        "filename": "ui/src/common/recordingV2/recording_config_utils.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-07-03T18:08:43Z",
+      "side": 1,
+      "message": "Can we set `timestamp_clock: PERF_CLOCK_BOOTTIME` by default (to use the same timestamp clock as the kernel ftrace events). Probably with a comment that the clock needs to be changed to MONOTONIC once we start offering a choice of counter to record on through the recording UI (not all clocks are compatible with hardware counters).",
+      "range": {
+        "startLine": 467,
+        "startChar": 4,
+        "endLine": 467,
+        "endChar": 46
+      },
+      "revId": "ac041de3d0a83c3ddcd2d5cfad002074a1cf5be5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d516783c_a81dce57",
+        "filename": "ui/src/common/recordingV2/recording_config_utils.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-07-03T18:08:43Z",
+      "side": 1,
+      "message": "Can\u0027t tell why, but I\u0027m seeing the value quoted as a string in the recording command produced by the UI, e.g. `frequency: \"20\"`. Which in turn gets rejected by the proto conversion.",
+      "range": {
+        "startLine": 468,
+        "startChar": 41,
+        "endLine": 468,
+        "endChar": 64
+      },
+      "revId": "ac041de3d0a83c3ddcd2d5cfad002074a1cf5be5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b522a7a4_9b12890c",
+        "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-07-03T18:08:43Z",
+      "side": 1,
+      "message": "Optional suggestion on naming and description:\nTitle: Callstack sampling\nDescription: Periodically records the current callstack (chain of function calls) of processes.",
+      "range": {
+        "startLine": 41,
+        "startChar": 14,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "ac041de3d0a83c3ddcd2d5cfad002074a1cf5be5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

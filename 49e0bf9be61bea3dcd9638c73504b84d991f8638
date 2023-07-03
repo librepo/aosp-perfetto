@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e43e5ce4_7ec1694e",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-07-03T18:08:43Z",
+      "side": 1,
+      "message": "Around android S iirc, but I think it\u0027s fine to keep this unguarded. Older builds will either not emit anything or reject the config syntax.",
+      "parentUuid": "28f39c0a_31fc53de",
+      "range": {
+        "startLine": 683,
+        "startChar": 8,
+        "endLine": 683,
+        "endChar": 22
+      },
+      "revId": "49e0bf9be61bea3dcd9638c73504b84d991f8638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5d4b6ac_1a68f295",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "511aa05a_7a55b78c",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-07-03T18:08:43Z",
+      "side": 1,
+      "message": "Let me chip in on titles \u0026 descriptions in a comment below.",
+      "parentUuid": "f5d4b6ac_1a68f295",
+      "range": {
+        "startLine": 688,
+        "startChar": 21,
+        "endLine": 688,
+        "endChar": 51
+      },
+      "revId": "49e0bf9be61bea3dcd9638c73504b84d991f8638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5e731bb_901a2d50",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-06-29T12:26:53Z",
       "side": 1,
       "message": "@R",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 24
+      },
+      "revId": "49e0bf9be61bea3dcd9638c73504b84d991f8638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "508fd4e9_6da05b28",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-07-03T18:08:43Z",
+      "side": 1,
+      "message": "Guessing the question: afaik recording v2 is paused indefinitely, so we can probably omit the changes here. Hector might be a more authoritative source though.",
+      "parentUuid": "d5e731bb_901a2d50",
       "range": {
         "startLine": 433,
         "startChar": 0,

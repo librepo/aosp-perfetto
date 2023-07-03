@@ -113,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2635b1fa_06526651",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-07-03T18:08:43Z",
+      "side": 1,
+      "message": "I would prefer to avoid adding a new top-level section for now. I\u0027d even argue for putting this under \"android\" since that\u0027s the primary platform for the profiler. The standalone linux build is best-effort and likely requires manual extra setup steps (e.g. changing perf paranoid sysctl) anyway.",
+      "parentUuid": "1acc43e6_49265676",
+      "range": {
+        "startLine": 684,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 40
+      },
+      "revId": "2b368b86ed11fb71b3a73e9707db779a3acb71e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c9028ef_f1d276f5",
         "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
         "patchSetId": 3
@@ -124,6 +148,30 @@
       "writtenOn": "2023-06-22T21:04:36Z",
       "side": 1,
       "message": "Ryan, what\u0027s the max frequency we are happy with? 100Hz? \n\nMight be good to make it the default option and anchor on it.",
+      "range": {
+        "startLine": 59,
+        "startChar": 22,
+        "endLine": 59,
+        "endChar": 64
+      },
+      "revId": "2b368b86ed11fb71b3a73e9707db779a3acb71e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f286253b_fff793ed",
+        "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-07-03T18:08:43Z",
+      "side": 1,
+      "message": "Really depends on how many things are specified and whether they\u0027re native or a full java app.\n\nI\u0027d say 1-200Hz is fine if we just want a single slider, and default it to 100 Hz. (This is an upper bound on the actual sampling rate (times number of cores) since we do per-cpu sampling and the process likely won\u0027t be on for 100% of the time).",
+      "parentUuid": "3c9028ef_f1d276f5",
       "range": {
         "startLine": 59,
         "startChar": 22,
