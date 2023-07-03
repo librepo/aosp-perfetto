@@ -93,6 +93,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "375c4614_2a007c0f",
+        "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T11:03:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3605d99_bc30323e",
+      "range": {
+        "startLine": 41,
+        "startChar": 22,
+        "endLine": 41,
+        "endChar": 32
+      },
+      "revId": "49e0bf9be61bea3dcd9638c73504b84d991f8638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "638063b9_fefe2aa2",
@@ -139,6 +163,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f90223fd_eaa8c39d",
+        "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T11:03:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "638063b9_fefe2aa2",
+      "range": {
+        "startLine": 57,
+        "startChar": 27,
+        "endLine": 60,
+        "endChar": 34
+      },
+      "revId": "49e0bf9be61bea3dcd9638c73504b84d991f8638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7286837d_9c1167f3",
+        "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T11:03:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7b10141_f965e28c",
+      "range": {
+        "startLine": 57,
+        "startChar": 28,
+        "endLine": 60,
+        "endChar": 34
+      },
+      "revId": "49e0bf9be61bea3dcd9638c73504b84d991f8638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78f345e4_a3ae7da9",
@@ -152,6 +224,30 @@
       "writtenOn": "2023-06-29T12:26:53Z",
       "side": 1,
       "message": "We might want a separate class here.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 44
+      },
+      "revId": "49e0bf9be61bea3dcd9638c73504b84d991f8638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5263a126_ad093110",
+        "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T11:03:43Z",
+      "side": 1,
+      "message": "I don\u0027t think we need anything different here so I\u0027ll just rename this to recording-apps-list.",
+      "parentUuid": "78f345e4_a3ae7da9",
       "range": {
         "startLine": 61,
         "startChar": 0,
