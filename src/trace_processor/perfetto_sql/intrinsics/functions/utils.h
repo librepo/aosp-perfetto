@@ -18,10 +18,12 @@
 #define SRC_TRACE_PROCESSOR_PERFETTO_SQL_INTRINSICS_FUNCTIONS_UTILS_H_
 
 #include <sqlite3.h>
+#include <regex>
 #include <unordered_map>
 
 #include "perfetto/ext/base/base64.h"
 #include "perfetto/ext/base/file_utils.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/trace_processor/demangle.h"
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
 #include "src/trace_processor/export_json.h"
@@ -110,10 +112,10 @@ struct Reverse : public SqlFunction {
 };
 
 base::Status Reverse::Run(void*,
-                       size_t argc,
-                       sqlite3_value** argv,
-                       SqlValue& out,
-                       Destructors& destructors) {
+                          size_t argc,
+                          sqlite3_value** argv,
+                          SqlValue& out,
+                          Destructors& destructors) {
   if (argc != 1) {
     return base::ErrStatus("REVERSE: expected one arg but got %zu", argc);
   }
@@ -355,6 +357,27 @@ struct Glob : public SqlFunction {
         reinterpret_cast<const char*>(sqlite3_value_text(argv[1]));
     if (pattern && text) {
       out = SqlValue::Long(sqlite3_strglob(pattern, text) == 0);
+    }
+    return base::OkStatus();
+  }
+};
+
+struct Regex : public SqlFunction {
+  static base::Status Run(void*,
+                          size_t,
+                          sqlite3_value** argv,
+                          SqlValue& out,
+                          Destructors&) {
+    const char* pattern_str =
+        reinterpret_cast<const char*>(sqlite3_value_text(argv[0]));
+    const char* text =
+        reinterpret_cast<const char*>(sqlite3_value_text(argv[1]));
+    if (pattern_str && text) {
+      base::StatusOr<regex_t> x = base::GetRegex(pattern_str);
+      if (!x.status().ok()) {
+        return x.status();
+      }
+      out = SqlValue::Long(base::RegexSearch(x.value(), text));
     }
     return base::OkStatus();
   }

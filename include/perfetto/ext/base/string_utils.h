@@ -17,6 +17,7 @@
 #ifndef INCLUDE_PERFETTO_EXT_BASE_STRING_UTILS_H_
 #define INCLUDE_PERFETTO_EXT_BASE_STRING_UTILS_H_
 
+#include <regex.h>
 #include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
@@ -26,6 +27,7 @@
 #include <string>
 #include <vector>
 
+#include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_view.h"
 
 namespace perfetto {
@@ -129,17 +131,17 @@ std::string Uint64ToHexStringNoPrefix(uint64_t number);
 std::string ReplaceAll(std::string str,
                        const std::string& to_replace,
                        const std::string& replacement);
+base::StatusOr<regex_t> GetRegex(const char* pattern);
 
 // A BSD-style strlcpy without the return value.
 // Copies at most |dst_size|-1 characters. Unlike strncpy, it always \0
 // terminates |dst|, as long as |dst_size| is not 0.
 // Unlike strncpy and like strlcpy it does not zero-pad the rest of |dst|.
 // Returns nothing. The BSD strlcpy returns the size of |src|, which might
-// be > |dst_size|. Anecdotal experience suggests people assume the return value
-// is the number of bytes written in |dst|. That assumption can lead to
-// dangerous bugs.
-// In order to avoid being subtly uncompliant with strlcpy AND avoid misuse,
-// the choice here is to return nothing.
+// be > |dst_size|. Anecdotal experience suggests people assume the return
+// value is the number of bytes written in |dst|. That assumption can lead
+// to dangerous bugs. In order to avoid being subtly uncompliant with
+// strlcpy AND avoid misuse, the choice here is to return nothing.
 inline void StringCopy(char* dst, const char* src, size_t dst_size) {
   for (size_t i = 0; i < dst_size; ++i) {
     if ((dst[i] = src[i]) == '\0') {
@@ -171,6 +173,10 @@ inline void StringCopy(char* dst, const char* src, size_t dst_size) {
 //   vs the edge case of *just* fitting in the buffer.
 size_t SprintfTrunc(char* dst, size_t dst_size, const char* fmt, ...)
     PERFETTO_PRINTF_FORMAT(3, 4);
+
+inline bool RegexSearch(const regex_t& regex, const char* s) {
+  return regexec(&regex, s, 0, nullptr, 0) == 0;
+}
 
 // Line number starts from 1
 struct LineWithOffset {
