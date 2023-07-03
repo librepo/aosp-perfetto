@@ -1,4 +1,4 @@
-// Copyright (C) 2022 The Android Open Source Project
+// Copyright (C) 2023 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -13,10 +13,9 @@
 // limitations under the License.
 
 import {EngineProxy} from '../common/engine';
+import {TracePluginFactory} from '../common/plugins';
 import {TrackControllerFactory} from '../controller/track_controller';
 import {TrackCreator} from '../frontend/track';
-
-import {TracePluginFactory} from './plugins';
 
 export {EngineProxy} from '../common/engine';
 export {
