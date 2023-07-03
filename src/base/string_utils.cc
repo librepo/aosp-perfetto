@@ -268,5 +268,13 @@ std::optional<LineWithOffset> FindLineWithOffset(base::StringView str,
   return std::nullopt;
 }
 
+base::StatusOr<regex_t> GetRegex(const char* pattern) {
+  regex_t regex;
+  if (regcomp(&regex, pattern, 0)) {
+    return ErrStatus("Regex pattern '%s' malformed.", pattern);
+  }
+  return regex;
+}
+
 }  // namespace base
 }  // namespace perfetto

@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#include <regex>
+
 #include "src/trace_processor/db/column.h"
 
 #include "src/trace_processor/db/compare.h"
@@ -281,6 +283,7 @@ void Column::FilterIntoNumericWithComparatorSlow(FilterOp op,
     case FilterOp::kGlob:
       rm->Clear();
       break;
+    case FilterOp::kRegex:
     case FilterOp::kIsNull:
     case FilterOp::kIsNotNull:
       PERFETTO_FATAL("Should be handled above");
@@ -359,6 +362,15 @@ void Column::FilterIntoStringSlow(FilterOp op,
       });
       break;
     }
+    case FilterOp::kRegex: {
+      std::regex pattern(str_value.c_str());
+      overlay().FilterInto(rm, [this, &pattern](uint32_t idx) {
+        auto v = GetStringPoolStringAtIdx(idx);
+        return v.data() != nullptr &&
+               std::regex_search(v.ToStdString(), pattern);
+      });
+      break;
+    }
     case FilterOp::kIsNull:
     case FilterOp::kIsNotNull:
       PERFETTO_FATAL("Should be handled above");
@@ -415,6 +427,7 @@ void Column::FilterIntoIdSlow(FilterOp op, SqlValue value, RowMap* rm) const {
       });
       break;
     case FilterOp::kGlob:
+    case FilterOp::kRegex:
       rm->Clear();
       break;
     case FilterOp::kIsNull:
