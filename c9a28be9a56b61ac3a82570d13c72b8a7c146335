@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d82389c_afda68b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-07-03T10:06:03Z",
+      "side": 1,
+      "message": "(marking resolved)",
+      "parentUuid": "92e14e64_f5deed91",
+      "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e6c9153_84788853",
@@ -106,6 +124,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d3cbfbd_f9f3e232",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v3.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-07-03T10:06:03Z",
+      "side": 1,
+      "message": "That should be fine -- these fields just won\u0027t be populated in that case. I\u0027ve added a comment to make this clear, too :).",
+      "parentUuid": "b9b166e2_035152f1",
+      "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c629d47_5fdff869",
@@ -129,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac3ea0e8_cb41a292",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v3.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-07-03T10:06:03Z",
+      "side": 1,
+      "message": "Good point -- this does not need to be a separate value per jank. I\u0027ve now modified it.",
+      "parentUuid": "8c629d47_5fdff869",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 71
+      },
+      "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66c28d88_86b929c7",
@@ -142,6 +202,30 @@
       "writtenOn": "2023-06-30T16:39:34Z",
       "side": 1,
       "message": "This is a slice_id, it should be noted that this is not stable it is only valid within a single trace processor instance. and could change when you rerun with a different trace_processor\n\nFine to keep it but should have a big comment about that I think.",
+      "range": {
+        "startLine": 41,
+        "startChar": 19,
+        "endLine": 41,
+        "endChar": 35
+      },
+      "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b84c310_eb391857",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v3.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-07-03T10:06:03Z",
+      "side": 1,
+      "message": "Excellent point -- given the intricacy here, I think it can be misinterpreted and misused, so I will just remove it from the metric.",
+      "parentUuid": "66c28d88_86b929c7",
       "range": {
         "startLine": 41,
         "startChar": 19,
@@ -183,6 +267,24 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "d7e981ad_b2efb65e",
+      "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56c72a6f_73a16c16",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-07-03T10:06:03Z",
+      "side": 1,
+      "message": "I was following the naming convention for other similar files in this directory: e.g. chrome_scroll_jank_v2.sql, etc.\n\nHappy to change the name, though :).",
+      "parentUuid": "15beaaea_42cd59b8",
       "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
