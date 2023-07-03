@@ -16,6 +16,167 @@
       "message": "Added further optional arguments for chrome track event descriptor and test extensions descriptor.",
       "revId": "70767318c0fdc3c3a6b316f4bdb6c8b959590a5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f843590_7e61a6bc",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T12:41:08Z",
+      "side": 1,
+      "message": "Once you change below, this should be `override_sql_module_paths: list[str]`",
+      "range": {
+        "startLine": 152,
+        "startChar": 28,
+        "endLine": 152,
+        "endChar": 31
+      },
+      "revId": "70767318c0fdc3c3a6b316f4bdb6c8b959590a5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b45a7c0a_0e84da3f",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T12:41:08Z",
+      "side": 1,
+      "message": "metric_descriptor_paths to reflect the type change?",
+      "range": {
+        "startLine": 389,
+        "startChar": 14,
+        "endLine": 389,
+        "endChar": 32
+      },
+      "revId": "70767318c0fdc3c3a6b316f4bdb6c8b959590a5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f25fa25a_d94e8421",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T12:41:08Z",
+      "side": 1,
+      "message": "I\u0027d move this up to the argsparse level instead of here.",
+      "range": {
+        "startLine": 425,
+        "startChar": 61,
+        "endLine": 426,
+        "endChar": 35
+      },
+      "revId": "70767318c0fdc3c3a6b316f4bdb6c8b959590a5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4ed34b2_205e7664",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T12:41:08Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 441,
+        "startChar": 26,
+        "endLine": 441,
+        "endChar": 44
+      },
+      "revId": "70767318c0fdc3c3a6b316f4bdb6c8b959590a5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78e1bd0c_722aa06a",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T12:41:08Z",
+      "side": 1,
+      "message": "I\u0027d move this up to the argsparse level instead of here.",
+      "range": {
+        "startLine": 450,
+        "startChar": 57,
+        "endLine": 457,
+        "endChar": 0
+      },
+      "revId": "70767318c0fdc3c3a6b316f4bdb6c8b959590a5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc0bc013_0a54ae5b",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T12:41:08Z",
+      "side": 1,
+      "message": "This should probably generate a list by being specified multiple times so you can override more than one module.",
+      "range": {
+        "startLine": 44,
+        "startChar": 46,
+        "endLine": 45,
+        "endChar": 56
+      },
+      "revId": "70767318c0fdc3c3a6b316f4bdb6c8b959590a5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ceb0719_2bc0a027",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T12:41:08Z",
+      "side": 1,
+      "message": "We\u0027re missing the default specifier here.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 45
+      },
+      "revId": "70767318c0fdc3c3a6b316f4bdb6c8b959590a5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
