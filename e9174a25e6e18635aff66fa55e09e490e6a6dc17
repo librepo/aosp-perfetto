@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b1736d_62994796",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_slice.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-03T10:59:21Z",
+      "side": 1,
+      "message": "nit: could we make it into TPTimestamp?",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 13
+      },
+      "revId": "e9174a25e6e18635aff66fa55e09e490e6a6dc17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "447a628b_5e82d5e1",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_slice.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-03T10:59:21Z",
+      "side": 1,
+      "message": "We should either use assertExists here or have an null check.",
+      "range": {
+        "startLine": 107,
+        "startChar": 59,
+        "endLine": 107,
+        "endChar": 69
+      },
+      "revId": "e9174a25e6e18635aff66fa55e09e490e6a6dc17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db222196_b8bf3055",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_janky_event_latencies_details_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-03T10:59:21Z",
+      "side": 1,
+      "message": "nit: extra whitespace.",
+      "revId": "e9174a25e6e18635aff66fa55e09e490e6a6dc17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6516c518_30dd1cea",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_janky_event_latencies_details_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-03T10:59:21Z",
+      "side": 1,
+      "message": "nit: jank_cause and jank_subcause?",
+      "range": {
+        "startLine": 101,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 23
+      },
+      "revId": "e9174a25e6e18635aff66fa55e09e490e6a6dc17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28939c39_85c648ae",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_janky_event_latencies_details_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-03T10:59:21Z",
+      "side": 1,
+      "message": "Could we turn this into an async function and write this using `await`s rather than .then? It should make it more readable.\n\nAlso, we should call scheduleFullRedraw when we are done loading all of the data here and ensure that isLoading starts returning true after all of the loading is done to avoid flickering.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 0
+      },
+      "revId": "e9174a25e6e18635aff66fa55e09e490e6a6dc17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bd7573a_af00d97c",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_janky_event_latencies_details_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-03T10:59:21Z",
+      "side": 1,
+      "message": "Should this be causeOfJank?\n\nOtherwise we currently are duplicating the same information in two rows.",
+      "range": {
+        "startLine": 146,
+        "startChar": 50,
+        "endLine": 146,
+        "endChar": 54
+      },
+      "revId": "e9174a25e6e18635aff66fa55e09e490e6a6dc17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7583f1_629ad001",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_janky_event_latencies_details_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-03T10:59:21Z",
+      "side": 1,
+      "message": "Could we turn this into a link into a given EventLatency subslice?",
+      "range": {
+        "startLine": 146,
+        "startChar": 23,
+        "endLine": 146,
+        "endChar": 55
+      },
+      "revId": "e9174a25e6e18635aff66fa55e09e490e6a6dc17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "546f5329_9a5e41db",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_janky_event_latencies_details_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-03T10:59:21Z",
+      "side": 1,
+      "message": "Cause of Jank is not a particularly intuitive term.\n\nShould we find a more explicit name for this, e.g. \"Janked EventLatency stage\"?",
+      "range": {
+        "startLine": 146,
+        "startChar": 7,
+        "endLine": 146,
+        "endChar": 20
+      },
+      "revId": "e9174a25e6e18635aff66fa55e09e490e6a6dc17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "913c47a4_5599e2a1",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_janky_event_latencies_details_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-03T10:59:21Z",
+      "side": 1,
+      "message": "We probably shouldn\u0027t show this when it\u0027s null.",
+      "range": {
+        "startLine": 147,
+        "startChar": 3,
+        "endLine": 147,
+        "endChar": 70
+      },
+      "revId": "e9174a25e6e18635aff66fa55e09e490e6a6dc17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e18ce5_fd949ddf",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_janky_event_latencies_details_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-03T10:59:21Z",
+      "side": 1,
+      "message": "This should be `Current Selection` for things which correspond to current selection.",
+      "range": {
+        "startLine": 199,
+        "startChar": 11,
+        "endLine": 199,
+        "endChar": 48
+      },
+      "revId": "e9174a25e6e18635aff66fa55e09e490e6a6dc17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

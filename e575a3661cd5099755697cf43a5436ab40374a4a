@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff6e54d_f2f87de9",
+        "filename": "ui/src/tracks/scroll_jank/event_latency_slice.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-03T10:59:21Z",
+      "side": 1,
+      "message": "Does this table name ever change? If the answer is no, it would be simpler to just have a constant somewhere and just query it here rather than going through the registry.",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 41
+      },
+      "revId": "e575a3661cd5099755697cf43a5436ab40374a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

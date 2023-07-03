@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "752d0d0d_222fba7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-03T10:59:21Z",
+      "side": 1,
+      "message": "I\u0027m not quite 100% happy with the UX of the details panel on two counts:\n1) we should figure out better phrasing for the names of the links — I feel that the current ones are not quite intuitive.\n2) we should think about opportunities to better integrate the links into the flow of the data in the panel instead of adding them on the bottom.\n\nHowever, the linking itself lgtm and we can iterate on the design later.",
+      "revId": "48e2a55d4edeebf3662f40be88ccb4a009f10a38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

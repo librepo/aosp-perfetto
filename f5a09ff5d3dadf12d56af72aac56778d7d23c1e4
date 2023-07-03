@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa13988_c792abb9",
+        "filename": "ui/src/tracks/debug/slice_track.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-03T10:59:21Z",
+      "side": 0,
+      "message": "Let\u0027s keep this empty line?",
+      "revId": "f5a09ff5d3dadf12d56af72aac56778d7d23c1e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
