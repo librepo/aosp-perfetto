@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d7ac49b_6838b3b9",
+        "filename": "ui/src/frontend/widgets/vega_view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-03T15:46:03Z",
+      "side": 1,
+      "message": "thanks!",
+      "parentUuid": "a90bf2aa_d43b92b4",
+      "revId": "56172e2d2647140b8fea54148685685ee904431e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d47f5ecd_ee2c22d9",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-07-03T14:54:52Z",
       "side": 1,
       "message": "`extends Disposable` 😋",
+      "revId": "56172e2d2647140b8fea54148685685ee904431e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "313a0a24_9d975232",
+        "filename": "ui/src/frontend/widgets/vega_view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-03T15:46:03Z",
+      "side": 1,
+      "message": "ah thanks!",
+      "parentUuid": "d47f5ecd_ee2c22d9",
       "revId": "56172e2d2647140b8fea54148685685ee904431e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
