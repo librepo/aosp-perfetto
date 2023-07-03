@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42758427_c313914a",
+        "filename": "src/trace_processor/db/column.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-03T14:46:39Z",
+      "side": 1,
+      "message": "Why should we? It\u0027s normal that people would pass malformed regexes",
+      "parentUuid": "981d7d61_fc800e2b",
+      "range": {
+        "startLine": 368,
+        "startChar": 63,
+        "endLine": 371,
+        "endChar": 7
+      },
+      "revId": "e43931da3ef329c44db45b714ee4995dd6516f22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa4fbba6_720af0e7",
         "filename": "src/trace_processor/db/storage/utils.h",
         "patchSetId": 8
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "db_sqlite_table should not have the ifdef there. We should isolate all ifdefs to just one location",
       "parentUuid": "a644ace4_dbc3e08d",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 6
+      },
+      "revId": "e43931da3ef329c44db45b714ee4995dd6516f22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef92cc0d_cce5f977",
+        "filename": "src/trace_processor/db/storage/utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-03T14:46:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a3c9269_61d1735c",
       "range": {
         "startLine": 88,
         "startChar": 0,
