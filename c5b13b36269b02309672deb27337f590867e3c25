@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d29cba64_5f9d1c33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T13:28:12Z",
+      "side": 1,
+      "message": "aosp/2647864 should fix this, thanks for raising!",
+      "revId": "c5b13b36269b02309672deb27337f590867e3c25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65a90505_4facc4fb",
@@ -35,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e25cffd_328535ed",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T13:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65a90505_4facc4fb",
+      "revId": "c5b13b36269b02309672deb27337f590867e3c25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8e4aa38_8ea3eac6",
@@ -48,6 +83,24 @@
       "writtenOn": "2023-07-03T00:17:57Z",
       "side": 1,
       "message": "```\n  with open(path, \u0027r\u0027) as f:\n     sql \u003d f.read()\n```\nI think f (I/O?) has been already closed. It is available only inside \"with open...\".\nThis causes presubmit failure on linux_presubmit bot:\n```\nRunning /b/s/w/ir/cache/builder/linux_presubmit/src/base/tracing/PRESUBMIT.py\nTraceback (most recent call last):\n  File \"/b/s/w/ir/cache/builder/linux_presubmit/src/base/tracing/../../third_party/perfetto/tools/check_sql_modules.py\", line 74, in \u003cmodule\u003e\n    sys.exit(main())\n  File \"/b/s/w/ir/cache/builder/linux_presubmit/src/base/tracing/../../third_party/perfetto/tools/check_sql_modules.py\", line 48, in main\n    lines \u003d [l.strip() for l in f.readlines()]\nValueError: I/O operation on closed file.\n```",
+      "revId": "c5b13b36269b02309672deb27337f590867e3c25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd0db3f5_ff7059c1",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T13:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8e4aa38_8ea3eac6",
       "revId": "c5b13b36269b02309672deb27337f590867e3c25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
