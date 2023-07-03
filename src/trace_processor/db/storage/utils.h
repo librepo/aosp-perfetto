@@ -16,6 +16,9 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_STORAGE_UTILS_H_
 #define SRC_TRACE_PROCESSOR_DB_STORAGE_UTILS_H_
 
+#include <regex.h>
+#include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/ext/base/status_or.h"
 #include "src/trace_processor/containers/bit_vector.h"
 
 namespace perfetto {
@@ -82,6 +85,29 @@ void IndexSearchWithComparator(ValType val,
     builder.Append(comparator(*(data_ptr + *cur_idx), val));
   }
 }
+
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+
+inline int regfreewrap(regex_t* ptr) {
+  regfree(ptr);
+  delete ptr;
+  return 0;
+}
+using ScopedRegex = base::ScopedResource<regex_t*, regfreewrap, nullptr>;
+
+inline base::StatusOr<ScopedRegex> GetRegex(const char* pattern) {
+  ScopedRegex regex(new regex_t());
+  if (regcomp(regex.get(), pattern, 0)) {
+    return base::ErrStatus("Regex pattern '%s' is malformed.", pattern);
+  }
+  return regex;
+}
+
+inline bool RegexSearch(const ScopedRegex& regex, const char* s) {
+  return regexec(regex.get(), s, 0, nullptr, 0) == 0;
+}
+
+#endif
 }  // namespace utils
 
 }  // namespace storage
