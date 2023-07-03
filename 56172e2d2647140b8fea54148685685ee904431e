@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6259b18d_192411b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-03T14:54:52Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "56172e2d2647140b8fea54148685685ee904431e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a90bf2aa_d43b92b4",
+        "filename": "ui/src/frontend/widgets/vega_view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-03T14:54:52Z",
+      "side": 1,
+      "message": "UltraNit: Typo?\n\n```suggestion\n  // Has no visualisation to render.\n```",
+      "revId": "56172e2d2647140b8fea54148685685ee904431e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d47f5ecd_ee2c22d9",
+        "filename": "ui/src/frontend/widgets/vega_view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-03T14:54:52Z",
+      "side": 1,
+      "message": "`extends Disposable` 😋",
+      "revId": "56172e2d2647140b8fea54148685685ee904431e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
