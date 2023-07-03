@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a03d2d3_2a6152a6",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T14:49:36Z",
+      "side": 1,
+      "message": "We should CHECK that IsRegexSupported is true",
+      "range": {
+        "startLine": 222,
+        "startChar": 26,
+        "endLine": 241,
+        "endChar": 7
+      },
+      "revId": "a88bf035ac5ffcc32af552ef4741bea77e92e582",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "714a6ba0_7ab9a15e",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T14:49:36Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 314,
+        "startChar": 26,
+        "endLine": 322,
+        "endChar": 7
+      },
+      "revId": "a88bf035ac5ffcc32af552ef4741bea77e92e582",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -192,6 +192,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e485bad_4661a140",
+        "filename": "src/trace_processor/db/column.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T14:49:36Z",
+      "side": 1,
+      "message": "I guess clear in that case. We should fatal though on windows by calling the function I asked for.",
+      "parentUuid": "42758427_c313914a",
+      "range": {
+        "startLine": 368,
+        "startChar": 63,
+        "endLine": 371,
+        "endChar": 7
+      },
+      "revId": "e43931da3ef329c44db45b714ee4995dd6516f22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa4fbba6_720af0e7",
         "filename": "src/trace_processor/db/storage/utils.h",
         "patchSetId": 8
@@ -275,6 +299,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "1a3c9269_61d1735c",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 6
+      },
+      "revId": "e43931da3ef329c44db45b714ee4995dd6516f22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd87bf9_ea17ab0d",
+        "filename": "src/trace_processor/db/storage/utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T14:49:36Z",
+      "side": 1,
+      "message": "This is still not moved to a top level file in utils",
+      "parentUuid": "ef92cc0d_cce5f977",
       "range": {
         "startLine": 88,
         "startChar": 0,
