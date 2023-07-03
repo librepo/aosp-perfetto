@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "835856a9_becbee65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T15:35:37Z",
+      "side": 1,
+      "message": "This patch will have some significant revisions per offline discussion today (separating out scrolls and janks to two tracks, specific details panel per track). \n\nRemoving reviewers from attention set until I upload a version more in line with today\u0027s discussion.",
+      "revId": "eff01b4f5d5b41e45e0b138bf8317580f5dc2311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
