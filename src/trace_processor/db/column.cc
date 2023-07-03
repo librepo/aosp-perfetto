@@ -14,9 +14,13 @@
  * limitations under the License.
  */
 
+#include <regex>
+
+#include "perfetto/ext/base/string_utils.h"
 #include "src/trace_processor/db/column.h"
 
 #include "src/trace_processor/db/compare.h"
+#include "src/trace_processor/db/storage/utils.h"
 #include "src/trace_processor/db/table.h"
 #include "src/trace_processor/util/glob.h"
 
@@ -281,6 +285,7 @@ void Column::FilterIntoNumericWithComparatorSlow(FilterOp op,
     case FilterOp::kGlob:
       rm->Clear();
       break;
+    case FilterOp::kRegex:
     case FilterOp::kIsNull:
     case FilterOp::kIsNotNull:
       PERFETTO_FATAL("Should be handled above");
@@ -359,6 +364,18 @@ void Column::FilterIntoStringSlow(FilterOp op,
       });
       break;
     }
+    case FilterOp::kRegex: {
+      auto regex = storage::utils::GetRegex(str_value.c_str());
+      if (!regex.status().ok()) {
+        break;
+      }
+      overlay().FilterInto(rm, [this, &regex](uint32_t idx) {
+        auto v = GetStringPoolStringAtIdx(idx);
+        return v.data() != nullptr &&
+               storage::utils::RegexSearch(regex.value(), v.c_str());
+      });
+      break;
+    }
     case FilterOp::kIsNull:
     case FilterOp::kIsNotNull:
       PERFETTO_FATAL("Should be handled above");
@@ -415,6 +432,7 @@ void Column::FilterIntoIdSlow(FilterOp op, SqlValue value, RowMap* rm) const {
       });
       break;
     case FilterOp::kGlob:
+    case FilterOp::kRegex:
       rm->Clear();
       break;
     case FilterOp::kIsNull:
