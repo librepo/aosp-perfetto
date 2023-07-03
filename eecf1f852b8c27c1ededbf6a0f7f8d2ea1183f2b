@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa34196c_faee428d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-03T08:53:30Z",
+      "side": 1,
+      "message": "Friendly ping - would you be able to take a look, thanks!\n\nAlso updated for some minor formatting (extra spaces/etc.).",
+      "revId": "eecf1f852b8c27c1ededbf6a0f7f8d2ea1183f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
