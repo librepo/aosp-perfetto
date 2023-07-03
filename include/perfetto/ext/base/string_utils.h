@@ -17,15 +17,18 @@
 #ifndef INCLUDE_PERFETTO_EXT_BASE_STRING_UTILS_H_
 #define INCLUDE_PERFETTO_EXT_BASE_STRING_UTILS_H_
 
+#include <regex.h>
 #include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include <cinttypes>
+#include <memory>
 #include <optional>
 #include <string>
 #include <vector>
 
+#include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_view.h"
 
 namespace perfetto {
@@ -135,11 +138,10 @@ std::string ReplaceAll(std::string str,
 // terminates |dst|, as long as |dst_size| is not 0.
 // Unlike strncpy and like strlcpy it does not zero-pad the rest of |dst|.
 // Returns nothing. The BSD strlcpy returns the size of |src|, which might
-// be > |dst_size|. Anecdotal experience suggests people assume the return value
-// is the number of bytes written in |dst|. That assumption can lead to
-// dangerous bugs.
-// In order to avoid being subtly uncompliant with strlcpy AND avoid misuse,
-// the choice here is to return nothing.
+// be > |dst_size|. Anecdotal experience suggests people assume the return
+// value is the number of bytes written in |dst|. That assumption can lead
+// to dangerous bugs. In order to avoid being subtly uncompliant with
+// strlcpy AND avoid misuse, the choice here is to return nothing.
 inline void StringCopy(char* dst, const char* src, size_t dst_size) {
   for (size_t i = 0; i < dst_size; ++i) {
     if ((dst[i] = src[i]) == '\0') {

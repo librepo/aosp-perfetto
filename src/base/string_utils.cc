@@ -17,10 +17,12 @@
 #include "perfetto/ext/base/string_utils.h"
 
 #include <locale.h>
+#include <regex.h>
 #include <stdarg.h>
 #include <string.h>
 
 #include <algorithm>
+#include "perfetto/ext/base/scoped_file.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
 #include <xlocale.h>

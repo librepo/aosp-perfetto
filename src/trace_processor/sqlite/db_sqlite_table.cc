@@ -49,6 +49,8 @@ std::optional<FilterOp> SqliteOpToFilterOp(int sqlite_op) {
       return FilterOp::kIsNotNull;
     case SQLITE_INDEX_CONSTRAINT_GLOB:
       return FilterOp::kGlob;
+    case SQLITE_INDEX_CONSTRAINT_REGEXP:
+      return FilterOp::kRegex;
     case SQLITE_INDEX_CONSTRAINT_LIKE:
     // TODO(lalitm): start supporting these constraints.
     case SQLITE_INDEX_CONSTRAINT_LIMIT:
@@ -536,6 +538,9 @@ base::Status DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
               break;
             case FilterOp::kGlob:
               writer.AppendString("GLOB");
+              break;
+            case FilterOp::kRegex:
+              writer.AppendString("REGEXP");
               break;
           }
           writer.AppendString(" ");
