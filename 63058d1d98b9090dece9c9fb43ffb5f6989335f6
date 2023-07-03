@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba68237_f064f2d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T13:32:36Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "63058d1d98b9090dece9c9fb43ffb5f6989335f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36ee9d78_497f1c55",
+        "filename": "src/trace_processor/importers/proto/winscope/surfaceflinger_transactions_parser.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T13:32:36Z",
+      "side": 1,
+      "message": "nit: as before re constants.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 47
+      },
+      "revId": "63058d1d98b9090dece9c9fb43ffb5f6989335f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a51346_3fe7bf71",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-03T13:32:36Z",
+      "side": 1,
+      "message": "nit: as before",
+      "range": {
+        "startLine": 257,
+        "startChar": 80,
+        "endLine": 260,
+        "endChar": 0
+      },
+      "revId": "63058d1d98b9090dece9c9fb43ffb5f6989335f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
