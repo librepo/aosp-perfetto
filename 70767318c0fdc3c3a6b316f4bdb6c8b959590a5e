@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c963eddf_e5edf584",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-07-03T16:32:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f843590_7e61a6bc",
+      "range": {
+        "startLine": 152,
+        "startChar": 28,
+        "endLine": 152,
+        "endChar": 31
+      },
+      "revId": "70767318c0fdc3c3a6b316f4bdb6c8b959590a5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b45a7c0a_0e84da3f",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-03T12:41:08Z",
       "side": 1,
       "message": "metric_descriptor_paths to reflect the type change?",
+      "range": {
+        "startLine": 389,
+        "startChar": 14,
+        "endLine": 389,
+        "endChar": 32
+      },
+      "revId": "70767318c0fdc3c3a6b316f4bdb6c8b959590a5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea6fa7d_686fbaaa",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-07-03T16:32:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b45a7c0a_0e84da3f",
       "range": {
         "startLine": 389,
         "startChar": 14,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b1a9be0_8e04ca21",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-07-03T16:32:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f25fa25a_d94e8421",
+      "range": {
+        "startLine": 425,
+        "startChar": 61,
+        "endLine": 426,
+        "endChar": 35
+      },
+      "revId": "70767318c0fdc3c3a6b316f4bdb6c8b959590a5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4ed34b2_205e7664",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-07-03T12:41:08Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 441,
+        "startChar": 26,
+        "endLine": 441,
+        "endChar": 44
+      },
+      "revId": "70767318c0fdc3c3a6b316f4bdb6c8b959590a5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c6422e_d82dc471",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-07-03T16:32:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4ed34b2_205e7664",
       "range": {
         "startLine": 441,
         "startChar": 26,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c4ec7fc_cd5269d8",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-07-03T16:32:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78e1bd0c_722aa06a",
+      "range": {
+        "startLine": 450,
+        "startChar": 57,
+        "endLine": 457,
+        "endChar": 0
+      },
+      "revId": "70767318c0fdc3c3a6b316f4bdb6c8b959590a5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc0bc013_0a54ae5b",
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f6fe4c8_6a80074c",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-07-03T16:32:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc0bc013_0a54ae5b",
+      "range": {
+        "startLine": 44,
+        "startChar": 46,
+        "endLine": 45,
+        "endChar": 56
+      },
+      "revId": "70767318c0fdc3c3a6b316f4bdb6c8b959590a5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ceb0719_2bc0a027",
@@ -169,6 +313,30 @@
       "writtenOn": "2023-07-03T12:41:08Z",
       "side": 1,
       "message": "We\u0027re missing the default specifier here.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 45
+      },
+      "revId": "70767318c0fdc3c3a6b316f4bdb6c8b959590a5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b6b60c3_ce123079",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-07-03T16:32:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ceb0719_2bc0a027",
       "range": {
         "startLine": 46,
         "startChar": 0,
