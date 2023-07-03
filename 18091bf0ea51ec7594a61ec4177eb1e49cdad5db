@@ -118,6 +118,30 @@
       },
       "revId": "18091bf0ea51ec7594a61ec4177eb1e49cdad5db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bec2154_8d845dab",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-03T17:24:11Z",
+      "side": 0,
+      "message": "It turns out that we can very easily provide a stub for `rustc_demangle()` (https://r.android.com/2647045), feel free to merge this.",
+      "parentUuid": "d97d43b0_3755a923",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 0
+      },
+      "revId": "18091bf0ea51ec7594a61ec4177eb1e49cdad5db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
