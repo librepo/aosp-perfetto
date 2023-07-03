@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7462ff69_815c5063",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-03T09:19:52Z",
+      "side": 1,
+      "message": "Could you file a bug against Perfetto for this?",
+      "parentUuid": "1d5d0e34_bf8d92c6",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 52
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "414eb1c3_06dd98ae",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "We\u0027re marking these nulls as -1 in chrome_scrolls.sql.",
       "parentUuid": "204808cf_4747dd22",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 138,
+        "endChar": 11
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5782a35a_bc8c125f",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-03T09:19:52Z",
+      "side": 1,
+      "message": "Let\u0027s update chrome_scrolls to use NULLs (-1 is too easy to confuse — we would eventually update slice\u0027s dur to use NULLs instead of -1 as well).",
+      "parentUuid": "f2eb1283_c4508c61",
       "range": {
         "startLine": 135,
         "startChar": 8,
@@ -332,6 +380,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f839a805_cbe6f5e6",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-03T09:19:52Z",
+      "side": 1,
+      "message": "\u003e we determined that one slice per scroll was too cluttered\n\nHm, do you have an example? I would imagine that we would have max depth of 2 here, given that it\u0027s just scroll ends that overlap? If yes, it\u0027s probably not too bad.\n\nOverall, I think it makes things too confusing (both in the when we display the slices themselves and especially when we get to more complex information in the details panel).\n\nIf we don\u0027t like the depth, then let\u0027s consider just cropping the previous scroll when the next one starts — this should be substantially better than mashing two scrolls together.",
+      "parentUuid": "b684cdfd_770c72c2",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 0
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e6f3705_c537585a",
         "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
         "patchSetId": 2
@@ -379,6 +451,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "503ac2fd_cffbc83f",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-03T09:19:52Z",
+      "side": 1,
+      "message": "\u003e the table producing this data is the track table\n\nWhat do you mean precisely by that? I don\u0027t want to be too prescriptive with requiring us to have a table with the precise columns that we are displaying here, just keep overall confusion low and ensure that the user can make a reasonable guess how to get the data that they see from a SQL table.",
+      "parentUuid": "4b9773c9_8e221bc4",
+      "range": {
+        "startLine": 240,
+        "startChar": 42,
+        "endLine": 240,
+        "endChar": 56
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d83f179_c302f417",
         "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_track.ts",
         "patchSetId": 2
@@ -414,6 +510,30 @@
       "side": 1,
       "message": "See response to comments above regarding metadata - in this patch, it probably makes sense to define this as a new view in stdlib - WDYT?",
       "parentUuid": "6d83f179_c302f417",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf3be45_d876855f",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-03T09:19:52Z",
+      "side": 1,
+      "message": "I\u0027m not sure that it makes that much sense in stdlib (or in the data layer in general): these are two pretty different things as far as the data is concerned that we are mashing together for the UI.\n\nActually, thinking more about this: would having two separate tracks (\"scrolls\" and \"scroll jank\") make things simpler here?\n\nUPD after looking more at the details panel: I think that having two separate details panels would greatly simplify our lives here.",
+      "parentUuid": "71e4a8b3_173ea453",
       "range": {
         "startLine": 80,
         "startChar": 0,
