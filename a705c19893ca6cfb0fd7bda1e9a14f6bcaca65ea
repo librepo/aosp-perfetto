@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e5430d_62916bd5",
+        "filename": "src/trace_processor/importers/proto/winscope/surfaceflinger_layers_parser.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-07-03T14:26:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19290122_4b5fc3cd",
+      "range": {
+        "startLine": 44,
+        "startChar": 77,
+        "endLine": 47,
+        "endChar": 73
+      },
+      "revId": "a705c19893ca6cfb0fd7bda1e9a14f6bcaca65ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea48f9ea_d1bab1e2",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-03T13:31:29Z",
       "side": 1,
       "message": "nit: please add a description here about this stat.",
+      "range": {
+        "startLine": 257,
+        "startChar": 75,
+        "endLine": 257,
+        "endChar": 76
+      },
+      "revId": "a705c19893ca6cfb0fd7bda1e9a14f6bcaca65ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a940bf84_d14290e6",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-07-03T14:26:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea48f9ea_d1bab1e2",
       "range": {
         "startLine": 257,
         "startChar": 75,
