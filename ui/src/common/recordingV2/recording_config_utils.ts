@@ -15,6 +15,7 @@
 
 import {base64Encode} from '../../base/string_utils';
 import {RecordConfig} from '../../controller/record_config_types';
+import {perfetto} from '../../gen/protos';
 import {
   AndroidLogConfig,
   AndroidLogId,
@@ -29,6 +30,7 @@ import {
   MeminfoCounters,
   NativeContinuousDumpConfig,
   NetworkPacketTraceConfig,
+  PerfEventConfig,
   ProcessStatsConfig,
   SysStatsConfig,
   TraceConfig,
@@ -37,6 +39,10 @@ import {
 } from '../protos';
 
 import {TargetInfo} from './recording_interfaces_v2';
+
+import Timebase = perfetto.protos.PerfEvents.Timebase;
+import CallstackSampling = perfetto.protos.PerfEventConfig.CallstackSampling;
+import Scope = perfetto.protos.PerfEventConfig.Scope;
 
 export interface ConfigProtoEncoded {
   configProtoText?: string;
@@ -449,6 +455,34 @@ export function genTraceConfig(
     chromeCategories.add('netlog');
     chromeCategories.add('navigation');
     chromeCategories.add('browser');
+  }
+
+  // linux.perf stack sampling
+  if (uiCfg.tracePerf) {
+    const ds = new TraceConfig.DataSource();
+    ds.config = new DataSourceConfig();
+    ds.config.name = 'linux.perf';
+
+    const perfEventConfig = new PerfEventConfig();
+    perfEventConfig.timebase = new Timebase();
+    perfEventConfig.timebase.frequency = uiCfg.timebaseFrequency;
+
+    const callstackSampling = new CallstackSampling();
+    if (uiCfg.targetCmdLine.length > 0) {
+      const scope = new Scope();
+      for (const cmdLine of uiCfg.targetCmdLine) {
+        if (cmdLine == '') {
+          continue;
+        }
+        scope.targetCmdline?.push(cmdLine.trim());
+      }
+      callstackSampling.scope = scope;
+    }
+
+    perfEventConfig.callstackSampling = callstackSampling;
+
+    ds.config.perfEventConfig = perfEventConfig;
+    protoCfg.dataSources.push(ds);
   }
 
   if (chromeCategories.size !== 0) {
