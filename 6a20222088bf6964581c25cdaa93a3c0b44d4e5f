@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b85528e_23f0fe6c",
+        "filename": "src/trace_processor/db/column.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-03T11:45:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a57ec1f4_2bde59cf",
+      "range": {
+        "startLine": 368,
+        "startChar": 47,
+        "endLine": 370,
+        "endChar": 59
+      },
+      "revId": "6a20222088bf6964581c25cdaa93a3c0b44d4e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc28610c_301ee338",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "139c63d0_fa37cd7d",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-03T11:45:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc28610c_301ee338",
+      "range": {
+        "startLine": 97,
+        "startChar": 43,
+        "endLine": 98,
+        "endChar": 69
+      },
+      "revId": "6a20222088bf6964581c25cdaa93a3c0b44d4e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3e03ff2_dbd6e2d5",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-06-29T11:34:13Z",
       "side": 1,
       "message": "Can we have a special cases like with Globs?",
+      "range": {
+        "startLine": 196,
+        "startChar": 28,
+        "endLine": 198,
+        "endChar": 70
+      },
+      "revId": "6a20222088bf6964581c25cdaa93a3c0b44d4e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbe63357_009af94b",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-03T11:45:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3e03ff2_dbd6e2d5",
       "range": {
         "startLine": 196,
         "startChar": 28,
