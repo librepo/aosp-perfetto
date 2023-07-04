@@ -16,6 +16,24 @@
       "message": "Thanks! It makes things simpler IMO.",
       "revId": "d6b164faa05909a309c045289f9ff80232ca7507",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "374f36c8_4d120011",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-07-04T12:39:57Z",
+      "side": 1,
+      "message": "+1 😊",
+      "parentUuid": "3fe67170_dde93e03",
+      "revId": "d6b164faa05909a309c045289f9ff80232ca7507",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
