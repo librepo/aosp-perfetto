@@ -113,6 +113,10 @@ on perfetto_maybe_trace_on_boot && property:persist.debug.perfetto.boottrace=1 &
     wait_for_prop sys.trace.traced_started 1
     start perfetto_trace_on_boot
 
+on property:sys.boot_completed=1 && property:init.svc.perfetto_trace_on_boot=stopped
+    # disable atrace flags after tracing stops
+    setprop debug.atrace.tags.enableflags 0
+
 on property:ro.persistent_properties.ready=true
     trigger perfetto_maybe_trace_on_boot
 
@@ -129,3 +133,8 @@ service perfetto_trace_on_boot /system/bin/perfetto -c /data/misc/perfetto-confi
 # the name specified in configuration used in perfetto_trace_on_boot.
 on property:sys.boot_completed=1
     exec -- /system/bin/perfetto -c /data/misc/perfetto-configs/stopboottracetrigger.pbtxt --txt
+
+# Enable atrace tags in late-init as perfetto takes time to start
+# TODO: Check if this can be done sooner in the boot process
+on property:persist.debug.perfetto.boottrace=1 && late-init && property:ro.boot.fastboot.boottrace=enabled
+    setprop debug.atrace.tags.enableflags 802922
