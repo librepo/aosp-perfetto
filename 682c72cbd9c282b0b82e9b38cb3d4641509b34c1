@@ -66,6 +66,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de0a649f_cb244993",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-07-04T17:01:21Z",
+      "side": 1,
+      "message": "No need to prefix views with chrome_, this will be moved to stdlib in the chrome/ directory, here and below.",
+      "range": {
+        "startLine": 252,
+        "startChar": 12,
+        "endLine": 252,
+        "endChar": 20
+      },
+      "revId": "682c72cbd9c282b0b82e9b38cb3d4641509b34c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ed26ce1_731c6c5c",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
         "patchSetId": 3
