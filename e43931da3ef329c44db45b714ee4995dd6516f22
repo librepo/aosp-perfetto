@@ -214,6 +214,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b71e1e0_503d4f58",
+        "filename": "src/trace_processor/db/column.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-04T13:05:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e485bad_4661a140",
+      "range": {
+        "startLine": 368,
+        "startChar": 63,
+        "endLine": 371,
+        "endChar": 7
+      },
+      "revId": "e43931da3ef329c44db45b714ee4995dd6516f22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa4fbba6_720af0e7",
@@ -323,6 +347,30 @@
       "side": 1,
       "message": "This is still not moved to a top level file in utils",
       "parentUuid": "ef92cc0d_cce5f977",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 6
+      },
+      "revId": "e43931da3ef329c44db45b714ee4995dd6516f22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26b92c3d_8afc86bd",
+        "filename": "src/trace_processor/db/storage/utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-04T13:05:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acd87bf9_ea17ab0d",
       "range": {
         "startLine": 88,
         "startChar": 0,
