@@ -167,6 +167,11 @@ source_set("glob") {
   ]
 }
 
+source_set("regex") {
+  sources = [ "regex.h" ]
+  deps = [ "../../base" ]
+}
+
 source_set("sql_argument") {
   sources = [
     "sql_argument.cc",

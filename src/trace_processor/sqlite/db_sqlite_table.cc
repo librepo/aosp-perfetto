@@ -15,14 +15,17 @@
  */
 
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
+#include <optional>
 
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/small_vector.h"
 #include "perfetto/ext/base/string_writer.h"
 #include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/db/storage/types.h"
 #include "src/trace_processor/sqlite/query_cache.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
 #include "src/trace_processor/tp_metatrace.h"
+#include "src/trace_processor/util/regex.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -49,6 +52,11 @@ std::optional<FilterOp> SqliteOpToFilterOp(int sqlite_op) {
       return FilterOp::kIsNotNull;
     case SQLITE_INDEX_CONSTRAINT_GLOB:
       return FilterOp::kGlob;
+    case SQLITE_INDEX_CONSTRAINT_REGEXP:
+      if (regex::IsRegexSupported()) {
+        return FilterOp::kRegex;
+      }
+      return std::nullopt;
     case SQLITE_INDEX_CONSTRAINT_LIKE:
     // TODO(lalitm): start supporting these constraints.
     case SQLITE_INDEX_CONSTRAINT_LIMIT:
@@ -452,6 +460,13 @@ base::Status DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
       continue;
 
     SqlValue value = SqliteValueToSqlValue(argv[i]);
+    PERFETTO_CHECK(
+        !(!regex::IsRegexSupported() && *opt_op == FilterOp::kRegex));
+    if constexpr (regex::IsRegexSupported()) {
+      if (*opt_op == FilterOp::kRegex &&
+          !regex::GetRegex(value.AsString()).ok())
+        return base::ErrStatus("Regex '%s' is malformed", value.AsString());
+    }
     constraints_[constraints_pos++] = Constraint{col, *opt_op, value};
   }
   constraints_.resize(constraints_pos);
@@ -536,6 +551,9 @@ base::Status DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
               break;
             case FilterOp::kGlob:
               writer.AppendString("GLOB");
+              break;
+            case FilterOp::kRegex:
+              writer.AppendString("REGEXP");
               break;
           }
           writer.AppendString(" ");

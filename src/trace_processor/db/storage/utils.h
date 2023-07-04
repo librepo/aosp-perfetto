@@ -16,6 +16,9 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_STORAGE_UTILS_H_
 #define SRC_TRACE_PROCESSOR_DB_STORAGE_UTILS_H_
 
+#include <regex.h>
+#include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/ext/base/status_or.h"
 #include "src/trace_processor/containers/bit_vector.h"
 
 namespace perfetto {
@@ -82,6 +85,7 @@ void IndexSearchWithComparator(ValType val,
     builder.Append(comparator(*(data_ptr + *cur_idx), val));
   }
 }
+
 }  // namespace utils
 
 }  // namespace storage
