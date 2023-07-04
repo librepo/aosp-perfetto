@@ -26,6 +26,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09b9c4e6_ce132a0b",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-07-04T16:00:06Z",
+      "side": 1,
+      "message": "Should the perfetto metric stuff be kept in a separate file? \n@nuskos @tusharagarwal",
+      "revId": "682c72cbd9c282b0b82e9b38cb3d4641509b34c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e00116c_3d3df74f",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-07-04T16:00:06Z",
+      "side": 1,
+      "message": "Here and below, why prefixing view names with \u0027__\u0027? this seems inconsistent with the rest of the file and the convention we\u0027re used to.",
+      "range": {
+        "startLine": 252,
+        "startChar": 12,
+        "endLine": 252,
+        "endChar": 53
+      },
+      "revId": "682c72cbd9c282b0b82e9b38cb3d4641509b34c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed26ce1_731c6c5c",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-07-04T16:00:06Z",
+      "side": 1,
+      "message": "If the line isn\u0027t exceeding 100 characters, let\u0027s keep AS inline?",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 2
+      },
+      "revId": "682c72cbd9c282b0b82e9b38cb3d4641509b34c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7f6aa50_f6c4da81",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
         "patchSetId": 3
@@ -49,6 +112,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fc6d7ee_eb06abe4",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-07-04T16:00:06Z",
+      "side": 1,
+      "message": "In ```chrome_merged_frame_view_with_jank``` we are grouping by presentation_timestamp anyway so both should have the same output, I separated the distinct timestamp calculation for readbility.",
+      "parentUuid": "d7f6aa50_f6c4da81",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 29
+      },
+      "revId": "682c72cbd9c282b0b82e9b38cb3d4641509b34c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e459e135_c28287eb",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-07-04T16:00:06Z",
+      "side": 1,
+      "message": "Can we move this inside WITH clause for readability? Like this example\nhttps://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/metrics/sql/chrome/scroll_jank_v3.sql;l\u003d32?q\u003dscroll_jank_v3\n\n```\n WITH ((\n      SELECT scroll_id, COUNT(*) AS num_frames\n      FROM\n        chrome_janky_frame_info_with_delay\n      GROUP BY scroll_id\n    ) AS frames\n  INNER JOIN\n  (\n    SELECT scroll_id, COUNT(*) AS num_janky_frames\n    FROM\n    chrome_janky_frames\n    GROUP BY scroll_id\n  ) AS janky_frames\n  ON frames.scroll_id \u003d janky_frames.scroll_id) AS frame_count\n  SELECT\n    frames.scroll_id AS scroll_id,\n    frames.num_frames AS num_frames,\n    janky_frames.num_janky_frames AS num_janky_frames,\n    100.0 * janky_frames.num_janky_frames / frames.num_frames\n      AS scroll_jank_percentage;\n  ```",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 47
+      },
+      "revId": "682c72cbd9c282b0b82e9b38cb3d4641509b34c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a975805f_aa07fa6e",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
         "patchSetId": 3
@@ -60,6 +170,30 @@
       "writtenOn": "2023-07-04T14:43:43Z",
       "side": 1,
       "message": "Same with this percentage +omar",
+      "range": {
+        "startLine": 340,
+        "startChar": 2,
+        "endLine": 340,
+        "endChar": 54
+      },
+      "revId": "682c72cbd9c282b0b82e9b38cb3d4641509b34c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d7be62b_0ed8be69",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-07-04T16:00:06Z",
+      "side": 1,
+      "message": "same as above, should be fine to use the view, I\u0027m more in favour of using ```chrome_unique_frame_presentation_ts``` as it\u0027s more readable and can sometimes result in optimisations.",
+      "parentUuid": "a975805f_aa07fa6e",
       "range": {
         "startLine": 340,
         "startChar": 2,
