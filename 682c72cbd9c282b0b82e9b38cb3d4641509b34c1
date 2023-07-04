@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab0091de_85399916",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v3.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-04T14:43:43Z",
+      "side": 1,
+      "message": "Should this be in terms of vsync_interval?\n\nI.E. should this be max_delayed_frames \u003d max_delay_since_last_frame_ms/vsync_intervals?\n\nOr perhaps as an additional field? I find the number of frames delayed a more intuitive way to understand how bad something is.\n\n16ms delayed is only 1 frame on 60FPS devices but is 2 on a 120FPS device so I\u0027d need to look up at vsync_interval_ms to tell how bad the delay was.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "682c72cbd9c282b0b82e9b38cb3d4641509b34c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7f6aa50_f6c4da81",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-04T14:43:43Z",
+      "side": 1,
+      "message": "+Omar\n\nIs this the correct percentage that we want?\n\nAbove in chrome_janky_frames_percentage we compute num_janky_frames / unique_presentation_frames\n\nbut here we\u0027re computing\n\nnum_janky_frames / num_frames_presented\n\nwhich at first look appears subtly different.",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 29
+      },
+      "revId": "682c72cbd9c282b0b82e9b38cb3d4641509b34c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a975805f_aa07fa6e",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-04T14:43:43Z",
+      "side": 1,
+      "message": "Same with this percentage +omar",
+      "range": {
+        "startLine": 340,
+        "startChar": 2,
+        "endLine": 340,
+        "endChar": 54
+      },
+      "revId": "682c72cbd9c282b0b82e9b38cb3d4641509b34c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
