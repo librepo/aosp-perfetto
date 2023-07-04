@@ -95,6 +95,14 @@ typedef void (*PerfettoDsOnStopCb)(struct PerfettoDsImpl*,
                                    void* inst_ctx,
                                    struct PerfettoDsOnStopArgs* args);
 
+// Called after tracing has been stopped for a data source instance, to signal
+// that `inst_ctx` (which is the return value of PerfettoDsOnSetupCb) can
+// potentially be destroyed. `user_arg` is the value passed to
+// PerfettoDsSetCbUserArg().
+typedef void (*PerfettoDsOnDestroyCb)(struct PerfettoDsImpl*,
+                                      void* user_arg,
+                                      void* inst_ctx);
+
 // Internal handle used to perform operations from the OnFlush callback.
 struct PerfettoDsOnFlushArgs;
 
@@ -145,6 +153,9 @@ PERFETTO_SDK_EXPORT void PerfettoDsSetOnStartCallback(struct PerfettoDsImpl*,
 
 PERFETTO_SDK_EXPORT void PerfettoDsSetOnStopCallback(struct PerfettoDsImpl*,
                                                      PerfettoDsOnStopCb);
+
+PERFETTO_SDK_EXPORT void PerfettoDsSetOnDestroyCallback(struct PerfettoDsImpl*,
+                                                        PerfettoDsOnDestroyCb);
 
 PERFETTO_SDK_EXPORT void PerfettoDsSetOnFlushCallback(struct PerfettoDsImpl*,
                                                       PerfettoDsOnFlushCb);
