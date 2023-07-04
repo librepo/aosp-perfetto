@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "07074e683daa25d5ea8d579c5ebe30ccf8ef1762",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d527b07_bee460e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-04T12:56:39Z",
+      "side": 1,
+      "message": "+Stephen, Harkiran — btw, should we get rid of this completely now?",
+      "revId": "07074e683daa25d5ea8d579c5ebe30ccf8ef1762",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
