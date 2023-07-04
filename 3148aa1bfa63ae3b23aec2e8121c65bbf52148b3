@@ -16,6 +16,231 @@
       "message": "Updated this patch for two separate tracks and two separate details panels. In subsequent patches I\u0027ll be adding more metrics, an event latency table in the scrolling slice details panel, description of jank cause/subcause + links to the details panel for the jank track.\n\nNew display: https://screenshot.googleplex.com/8io45nLzX7seTQB\nScroll details panel: https://screenshot.googleplex.com/79yXoWChaqe7yVx\nJank details panel: https://screenshot.googleplex.com/QcAthsY2M3yWqZe\n\nPTAL thanks!",
       "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "688c890f_cea05b61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-04T17:42:31Z",
+      "side": 1,
+      "message": "What\u0027s happening in the first screenshot (https://screenshot.googleplex.com/8io45nLzX7seTQB) where the Frame Presentation janks are on two depths? I assume this is due to coming from different event latency, but Frame Presentation janks should never overlap right? and should always be depth 0?",
+      "parentUuid": "74c80ce8_6a38e890",
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7955ff25_80f1828d",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-04T17:42:31Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 117,
+        "startChar": 37,
+        "endLine": 117,
+        "endChar": 38
+      },
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e904d70_47b33da2",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-04T17:42:31Z",
+      "side": 1,
+      "message": "Nit: this isn\u0027t quite correct. Given that we have three/four states.\n\nTouch Down -\u003e touch \u0026 scroll updates -\u003e scroll updates \u0026 finger down -\u003e Finger down and no scroll updates -\u003e touch \u0026 scroll updates -\u003e scroll updates and finger up (fling)\n\nWould all be one scroll, but the user isn\u0027t consistently scrolling.\n\n```\nThe interval during which the user has started a scroll ending after their finger leaves the screen and any resulting fling animations have finished.\n\nNote: This can contain periods of time where the finger is down and not moving and no active scrolling is occuring.\n\nNote: Sometimes if a user touches the screen quickly after letting go or chrome was hung and got into a bad state. A new scroll will start which will result in a slightly overlapping scroll. This can occur due to the last scroll still outputting frames (to get caught up) and the \"new\" scroll having started producing frames after the user has started scrolling again.\n```",
+      "range": {
+        "startLine": 139,
+        "startChar": 12,
+        "endLine": 139,
+        "endChar": 68
+      },
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96acde0d_058ed144",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-04T17:42:31Z",
+      "side": 1,
+      "message": "nit: presented\u0027 -\u003e presented.\u0027\n\n(adding period)",
+      "range": {
+        "startLine": 109,
+        "startChar": 90,
+        "endLine": 109,
+        "endChar": 99
+      },
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23765bd1_3e033e0d",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-04T17:42:31Z",
+      "side": 1,
+      "message": "nit: when the",
+      "range": {
+        "startLine": 109,
+        "startChar": 26,
+        "endLine": 109,
+        "endChar": 29
+      },
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7edbbe2a_69fab2a5",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-04T17:42:31Z",
+      "side": 1,
+      "message": "nit: add a sentence (keeping the current sentence).\n\n\"This is the period of time during which the user is viewing a frame that isn\u0027t correct.\"",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 99
+      },
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a4aad57_f8589233",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-04T17:42:31Z",
+      "side": 1,
+      "message": "Could we compute this in terms of the vsync_interval in the script?\n\nAs in Frames delayed: 1 (etc)",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 63
+      },
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a1e5db2_f3485f72",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-04T17:42:31Z",
+      "side": 1,
+      "message": "I assume this will be linkable to the \"Chrome Scroll Input Event Latencies\" track?",
+      "range": {
+        "startLine": 125,
+        "startChar": 6,
+        "endLine": 125,
+        "endChar": 57
+      },
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8048fe1d_b166b8c1",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-04T17:42:31Z",
+      "side": 1,
+      "message": "There is nothing in this section? Should this be there? Should the Expected/actual stuff from above be in here?",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 146,
+        "endChar": 56
+      },
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfb0311d_c484627f",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-04T17:42:31Z",
+      "side": 1,
+      "message": "Chrome Scroll Frame\n\n(we don\u0027t compute this for all frames)",
+      "range": {
+        "startLine": 65,
+        "startChar": 22,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
