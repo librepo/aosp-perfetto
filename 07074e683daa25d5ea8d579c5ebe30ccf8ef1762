@@ -33,6 +33,24 @@
       "message": "+Stephen, Harkiran — btw, should we get rid of this completely now?",
       "revId": "07074e683daa25d5ea8d579c5ebe30ccf8ef1762",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb3ead23_7ea1e6fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-04T12:59:28Z",
+      "side": 1,
+      "message": "This isn\u0027t our metric, its the chrome-gpu-metrics-team\u0027s metric should we ask them?\n\nMy opinion is that we should probably disable these by default (that and chrome_dropped_frames) aren\u0027t designed for non-expert usage and often actually lead to misunderstandings (dropped frames especially)",
+      "parentUuid": "3d527b07_bee460e1",
+      "revId": "07074e683daa25d5ea8d579c5ebe30ccf8ef1762",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
