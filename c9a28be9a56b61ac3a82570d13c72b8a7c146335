@@ -323,6 +323,24 @@
       "parentUuid": "56c72a6f_73a16c16",
       "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f8b139_977d2e77",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-04T14:33:06Z",
+      "side": 1,
+      "message": "I think chrome_scroll_jank_v2 is probably misnamed and I just missed it in review and probably both should just be scroll_jank_vX living in the chrome directory. 😄\n\n(Sorry this was in draft for apparently awhile)",
+      "parentUuid": "56c72a6f_73a16c16",
+      "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
