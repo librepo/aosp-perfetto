@@ -16,6 +16,40 @@
       "message": "ptal, thanks!",
       "revId": "f9cd5ef2e77e6383eac96057d357ccfd0f34a9cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f14eee6f_098957aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-04T08:21:31Z",
+      "side": 1,
+      "message": "Nice! It would be great to see a few more tests to assert a few more branches `optimise()` are working correctly, but otherwise looks great 😊!",
+      "revId": "f9cd5ef2e77e6383eac96057d357ccfd0f34a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d33d01c4_de7e78e9",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-04T08:21:31Z",
+      "side": 1,
+      "message": "I\u0027m not sure what `tents` means here. Typo of `events`?",
+      "revId": "f9cd5ef2e77e6383eac96057d357ccfd0f34a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
