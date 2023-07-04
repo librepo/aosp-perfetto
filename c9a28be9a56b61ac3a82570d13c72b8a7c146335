@@ -89,6 +89,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74605dc_b859e5f6",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v3.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-07-04T14:29:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "329700aa_1a331115",
+      "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0c12901_4f5ecfcd",
@@ -285,6 +303,24 @@
       "side": 1,
       "message": "I was following the naming convention for other similar files in this directory: e.g. chrome_scroll_jank_v2.sql, etc.\n\nHappy to change the name, though :).",
       "parentUuid": "15beaaea_42cd59b8",
+      "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "427b4332_72f38f92",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-07-04T14:29:02Z",
+      "side": 1,
+      "message": "Wdyt?",
+      "parentUuid": "56c72a6f_73a16c16",
       "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
