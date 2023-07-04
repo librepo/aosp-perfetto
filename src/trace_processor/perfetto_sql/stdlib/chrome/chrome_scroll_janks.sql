@@ -28,6 +28,9 @@ SELECT IMPORT('common.slices');
 --                                    the jank.
 -- @column sub_cause_of_jank STRING   The stage of cause_of_jank that caused the
 --                                    jank.
+-- @column frame_jank_id STRING       Arbitrary id for selecting the jank
+--                                    interval (to prevent confusion with event
+--                                    latency slice id).
 -- @column frame_jank_ts INT          The start timestamp where frame
 --                                    frame presentation was delayed.
 -- @column frame_jank_dur INT         The duration in ms of the delay in frame
@@ -41,6 +44,7 @@ SELECT
     s.name,
     e.cause_of_jank,
     e.sub_cause_of_jank,
+    ROW_NUMBER() OVER(ORDER BY ts) AS frame_jank_id,
     CAST(s.ts + s.dur - ((e.delay_since_last_frame - e.vsync_interval) * 1e6) AS INT) AS frame_jank_ts,
     CAST((e.delay_since_last_frame - e.vsync_interval) * 1e6 AS INT) AS frame_jank_dur
 FROM slice s

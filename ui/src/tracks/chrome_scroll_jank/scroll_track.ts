@@ -19,10 +19,6 @@ import {
   PrimaryTrackSortKey,
   SCROLLING_TRACK_GROUP,
 } from '../../common/state';
-import {
-  Columns,
-  GenericSliceDetailsTab,
-} from '../../frontend/generic_slice_details_tab';
 import {NamedSliceTrackTypes} from '../../frontend/named_slice_track';
 import {NewTrackArgs, Track} from '../../frontend/track';
 import {
@@ -32,13 +28,13 @@ import {
 } from '../custom_sql_table_slices';
 
 import {ScrollJankTracks as DecideTracksResult} from './index';
+import {ScrollDetailsPanel} from './scroll_details_panel';
 
 export {Data} from '../chrome_slices';
 
 export class TopLevelScrollTrack extends
     CustomSqlTableSliceTrack<NamedSliceTrackTypes> {
   static readonly kind = 'org.chromium.TopLevelScrolls.scrolls';
-  displayColumns: Columns = {};
 
   static create(args: NewTrackArgs): Track {
     return new TopLevelScrollTrack(args);
@@ -53,25 +49,16 @@ export class TopLevelScrollTrack extends
 
   getDetailsPanel(): CustomSqlDetailsPanelConfig {
     return {
-      kind: GenericSliceDetailsTab.kind,
+      kind: ScrollDetailsPanel.kind,
       config: {
         sqlTableName: this.tableName,
         title: 'Chrome Top Level Scrolls',
-        columns: this.displayColumns,
       },
     };
   }
 
   constructor(args: NewTrackArgs) {
     super(args);
-
-    this.displayColumns['id'] = {displayName: 'Scroll Id (gesture_scroll_id)'};
-    this.displayColumns['ts'] = {displayName: 'Start time'};
-    this.displayColumns['dur'] = {displayName: 'Duration'};
-  }
-
-  async initSqlTable(tableName: string) {
-    await super.initSqlTable(tableName);
   }
 }
 
