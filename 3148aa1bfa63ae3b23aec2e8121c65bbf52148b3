@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c80ce8_6a38e890",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-04T12:49:06Z",
+      "side": 1,
+      "message": "Updated this patch for two separate tracks and two separate details panels. In subsequent patches I\u0027ll be adding more metrics, an event latency table in the scrolling slice details panel, description of jank cause/subcause + links to the details panel for the jank track.\n\nNew display: https://screenshot.googleplex.com/8io45nLzX7seTQB\nScroll details panel: https://screenshot.googleplex.com/79yXoWChaqe7yVx\nJank details panel: https://screenshot.googleplex.com/QcAthsY2M3yWqZe\n\nPTAL thanks!",
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

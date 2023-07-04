@@ -426,6 +426,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd24b2fe_3a0bd4d4",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-04T12:49:06Z",
+      "side": 1,
+      "message": "Fixed to show individual scrolls in their own track.",
+      "parentUuid": "f839a805_cbe6f5e6",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 0
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e6f3705_c537585a",
@@ -521,6 +545,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83f8562c_71ab244d",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-04T12:49:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9987091_b6b10e1d",
+      "range": {
+        "startLine": 240,
+        "startChar": 42,
+        "endLine": 240,
+        "endChar": 56
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d83f179_c302f417",
@@ -606,6 +654,30 @@
       "side": 1,
       "message": "Regarding two separate tracks: I think this would be a bit more clutter/wasted visual space, and also interfere with the purpose of the top level summary track and would prefer to keep it to one track.\n\nWith multiple details panels - this seems reasonable as we\u0027re looking to expand the slice-specific functionality with tables/graphs/etc. However, if we keep the single track and won\u0027t know the exact details panel configuration until slice selection, perhaps I can refactor the slice-type-specific functionality to helper classes, and call it from TopLevelJankDetailsPanel.",
       "parentUuid": "eaf3be45_d876855f",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "b944c91839538037a6f7f5e65480a81853faa0a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75681126_9566fdda",
+        "filename": "ui/src/tracks/chrome_scroll_jank/top_level_jank_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-04T12:49:06Z",
+      "side": 1,
+      "message": "Per offline discussion, this is separated out into two tracks.",
+      "parentUuid": "654f670a_6c8420d0",
       "range": {
         "startLine": 80,
         "startChar": 0,
