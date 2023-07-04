@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b4d016a_b6b1238f",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-04T17:15:49Z",
+      "side": 1,
+      "message": "There should be a split but the split should be stdlib (to compute the tables and everything) and the metric proto filling sql (which is this CL)\n\nI believe you planned on moving this into the stdlib already right? but this is the file to put the proto filling metric stuff.",
+      "parentUuid": "09b9c4e6_ce132a0b",
+      "revId": "682c72cbd9c282b0b82e9b38cb3d4641509b34c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e00116c_3d3df74f",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
         "patchSetId": 3
