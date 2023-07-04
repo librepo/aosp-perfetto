@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76121d7e_306305e2",
+        "filename": "src/trace_processor/perfetto_sql/prelude/views.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-04T12:41:23Z",
+      "side": 1,
+      "message": "This is actually was intended to be NULL — the idea was to differentiate between the NULL value and the string \"NULL\" (with the former being shown in italics).",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 13
+      },
+      "revId": "1aa1efee0c6ca717443bf7dc92d9a584d281253d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
