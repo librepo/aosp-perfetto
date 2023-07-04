@@ -50,6 +50,24 @@
       "message": "I\u0027m not sure what `tents` means here. Typo of `events`?",
       "revId": "f9cd5ef2e77e6383eac96057d357ccfd0f34a9cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd9fa26_9db7822b",
+        "filename": "ui/src/common/event_set.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-04T12:03:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d33d01c4_de7e78e9",
+      "revId": "f9cd5ef2e77e6383eac96057d357ccfd0f34a9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
