@@ -290,7 +290,11 @@ class TestHelper : public Consumer {
   void OnAttach(bool, const TraceConfig&) override;
   void OnTraceStats(bool, const TraceStats&) override;
   void OnObservableEvents(const ObservableEvents&) override;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   void OnSessionCloned(bool, const std::string&) override;
+=======
+  void OnSessionCloned(const OnSessionClonedArgs&) override;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
   // Starts the tracing service if in kStartDaemons mode.
   void StartServiceIfRequired();

@@ -18,7 +18,14 @@ import {
   PivotTree,
   TableColumn,
 } from '../frontend/pivot_table_types';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {Direction} from './event_set';
+=======
+import {TopLevelScrollSelection} from '../tracks/scroll_jank/scroll_track';
+
+import {Direction} from './event_set';
+import {TPDuration, TPTime} from './time';
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 /**
  * A plain js object, holding objects of type |Class| keyed by string id.
@@ -39,9 +46,15 @@ export interface OmniboxState {
 }
 
 export interface VisibleState extends Timestamped {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   startSec: number;
   endSec: number;
   resolution: number;
+=======
+  start: TPTime;
+  end: TPTime;
+  resolution: TPDuration;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }
 
 export interface AreaSelection {
@@ -59,8 +72,8 @@ export interface AreaSelection {
 export type AreaById = Area&{id: string};
 
 export interface Area {
-  startSec: number;
-  endSec: number;
+  start: TPTime;
+  end: TPTime;
   tracks: string[];
 }
 
@@ -100,7 +113,13 @@ export const MAX_TIME = 180;
 // 28. Add a boolean indicating if non matching log entries are hidden.
 // 29. Add ftrace state. <-- Borked, state contains a non-serializable object.
 // 30. Convert ftraceFilter.excludedNames from Set<string> to string[].
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 export const STATE_VERSION = 30;
+=======
+// 31. Convert all timestamps to bigints.
+// 32. Add pendingDeeplink.
+export const STATE_VERSION = 31;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -268,8 +287,8 @@ export interface PermalinkConfig {
 }
 
 export interface TraceTime {
-  startSec: number;
-  endSec: number;
+  start: TPTime;
+  end: TPTime;
 }
 
 export interface FrontendLocalState {
@@ -284,7 +303,7 @@ export interface Status {
 export interface Note {
   noteType: 'DEFAULT';
   id: string;
-  timestamp: number;
+  timestamp: TPTime;
   color: string;
   text: string;
 }
@@ -311,14 +330,19 @@ export interface DebugSliceSelection {
   kind: 'DEBUG_SLICE';
   id: number;
   sqlTableName: string;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   startS: number;
   durationS: number;
+=======
+  start: TPTime;
+  duration: TPDuration;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }
 
 export interface CounterSelection {
   kind: 'COUNTER';
-  leftTs: number;
-  rightTs: number;
+  leftTs: TPTime;
+  rightTs: TPTime;
   id: number;
 }
 
@@ -326,7 +350,11 @@ export interface HeapProfileSelection {
   kind: 'HEAP_PROFILE';
   id: number;
   upid: number;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   ts: number;
+=======
+  ts: TPTime;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   type: ProfileType;
 }
 
@@ -334,6 +362,7 @@ export interface PerfSamplesSelection {
   kind: 'PERF_SAMPLES';
   id: number;
   upid: number;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   leftTs: number;
   rightTs: number;
   type: ProfileType;
@@ -344,6 +373,18 @@ export interface FlamegraphState {
   upids: number[];
   startNs: number;
   endNs: number;
+=======
+  leftTs: TPTime;
+  rightTs: TPTime;
+  type: ProfileType;
+}
+
+export interface FlamegraphState {
+  kind: 'FLAMEGRAPH_STATE';
+  upids: number[];
+  start: TPTime;
+  end: TPTime;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   type: ProfileType;
   viewingOption: FlamegraphStateViewingOption;
   focusRegex: string;
@@ -354,7 +395,7 @@ export interface CpuProfileSampleSelection {
   kind: 'CPU_PROFILE_SAMPLE';
   id: number;
   utid: number;
-  ts: number;
+  ts: TPTime;
 }
 
 export interface ChromeSliceSelection {
@@ -377,8 +418,13 @@ export interface LogSelection {
 export type Selection =
     (NoteSelection|SliceSelection|CounterSelection|HeapProfileSelection|
      CpuProfileSampleSelection|ChromeSliceSelection|ThreadStateSelection|
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
      AreaSelection|PerfSamplesSelection|LogSelection|DebugSliceSelection)&
     {trackId?: string};
+=======
+     AreaSelection|PerfSamplesSelection|LogSelection|DebugSliceSelection|
+     TopLevelScrollSelection)&{trackId?: string};
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 export type SelectionKind = Selection['kind'];  // 'THREAD_STATE' | 'SLICE' ...
 
 export interface Pagination {
@@ -511,6 +557,15 @@ export interface FtraceFilterState {
   excludedNames: string[];
 }
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+export interface PendingDeeplinkState {
+  ts?: string;
+  dur?: string;
+  tid?: string;
+}
+
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 export interface State {
   version: number;
   nextId: string;
@@ -570,8 +625,13 @@ export interface State {
   // Hovered and focused events
   hoveredUtid: number;
   hoveredPid: number;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   hoverCursorTimestamp: number;
   hoveredNoteTimestamp: number;
+=======
+  hoverCursorTimestamp: TPTime;
+  hoveredNoteTimestamp: TPTime;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   highlightedSliceId: number;
   focusedFlowIdLeft: number;
   focusedFlowIdRight: number;
@@ -605,11 +665,18 @@ export interface State {
 
   // Omnibox info.
   omniboxState: OmniboxState;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+
+  // Pending deeplink which will happen when we first finish opening a
+  // trace.
+  pendingDeeplink?: PendingDeeplinkState;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }
 
 export const defaultTraceTime = {
-  startSec: 0,
-  endSec: 10,
+  start: 0n,
+  end: BigInt(10e9),
 };
 
 export declare type RecordMode =
@@ -671,12 +738,17 @@ export function getDefaultRecordingTargets(): RecordingTarget[] {
 }
 
 export function getBuiltinChromeCategoryList(): string[] {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   // List of static Chrome categories, last updated at 2023-04-04 from HEAD of
+=======
+  // List of static Chrome categories, last updated at 2023-05-30 from HEAD of
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   // Chromium's //base/trace_event/builtin_categories.h.
   return [
     'accessibility',
     'AccountFetcherService',
     'android_webview',
+    'android_webview.timeline',
     'aogh',
     'audio',
     'base',

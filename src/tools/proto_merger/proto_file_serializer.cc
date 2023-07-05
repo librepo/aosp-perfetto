@@ -70,8 +70,16 @@ std::string SerializeOptions(const std::vector<ProtoFile::Option>& options) {
 
   std::string output;
   output += " [";
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   for (const auto& option : options) {
     output += option.key + " = " + option.value;
+=======
+  size_t n = options.size();
+  for (size_t i = 0; i < n; i++) {
+    output += options[i].key + " = " + options[i].value;
+    if (i != n - 1)
+      output += ", ";
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
   output += "]";
   return output;

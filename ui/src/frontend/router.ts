@@ -13,12 +13,27 @@
 // limitations under the License.
 
 import m from 'mithril';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {assertExists, assertTrue} from '../base/logging';
+=======
+
+import {assertExists, assertTrue} from '../base/logging';
+import {
+  oneOf,
+  optBool,
+  optStr,
+  record,
+  runValidator,
+  ValidatedType,
+} from '../controller/validators';
+
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {PageAttrs} from './pages';
 
 export const ROUTE_PREFIX = '#!';
 const DEFAULT_ROUTE = '/';
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 // A broken down representation of a route.
 // For instance: #!/record/gpu?local_cache_key=a0b1
 // becomes: {page: '/record', subpage: '/gpu', args: {local_cache_key: 'a0b1'}}
@@ -56,6 +71,67 @@ export type RouteArgs = {
   p?: string;    // DEPRECATED: for #!/record?p=cpu subpages (b/191255021).
   url?: string;  // For fetching traces from Cloud Storage.
 };
+=======
+const modes = ['embedded', undefined] as const;
+type Mode = typeof modes[number];
+
+// The set of args that can be set on the route via #!/page?a=1&b2.
+// Route args are orthogonal to pages (i.e. should NOT make sense only in a
+// only within a specific page, use /page/subpages for that).
+// Args are !== the querystring (location.search) which is sent to the
+// server. The route args are NOT sent to the HTTP server.
+// Given this URL:
+// http://host/?foo=1&bar=2#!/page/subpage?local_cache_key=a0b1&baz=3.
+//
+// location.search = 'foo=1&bar=2'.
+//   This is seen by the HTTP server. We really don't use querystrings as the
+//   perfetto UI is client only.
+//
+// location.hash = '#!/page/subpage?local_cache_key=a0b1'.
+//   This is client-only. All the routing logic in the Perfetto UI uses only
+//   this.
+
+const routeArgs = record({
+  // The local_cache_key is special and is persisted across navigations.
+  local_cache_key: optStr,
+
+  // These are transient and are really set only on startup.
+
+  // Are we loading a trace via ABT.
+  openFromAndroidBugTool: optBool,
+
+  // For permalink hash.
+  s: optStr,
+
+  // DEPRECATED: for #!/record?p=cpu subpages (b/191255021).
+  p: optStr,
+
+  // For fetching traces from Cloud Storage.
+  url: optStr,
+
+  // For the 'mode' of the UI. For example when the mode is 'embedded'
+  // some features are disabled.
+  mode: oneOf<Mode>(modes, undefined),
+
+  // Should we hide the sidebar?
+  hideSidebar: optBool,
+
+  // Deep link support
+  ts: optStr,
+  dur: optStr,
+  tid: optStr,
+});
+type RouteArgs = ValidatedType<typeof routeArgs>;
+
+// A broken down representation of a route.
+// For instance: #!/record/gpu?local_cache_key=a0b1
+// becomes: {page: '/record', subpage: '/gpu', args: {local_cache_key: 'a0b1'}}
+export interface Route {
+  page: string;
+  subpage: string;
+  args: RouteArgs;
+}
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 export interface RoutesMap {
   [key: string]: m.Component<PageAttrs>;
@@ -168,16 +244,62 @@ export class Router {
 
     const argsStart = hash.indexOf('?');
     const argsStr = argsStart < 0 ? '' : hash.substring(argsStart + 1);
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     const args = argsStr ? m.parseQueryString(hash.substring(argsStart)) : {};
+=======
+    const rawArgs =
+        argsStr ? m.parseQueryString(hash.substring(argsStart)) : {};
+
+    const args = runValidator(routeArgs, rawArgs).result;
+
+    // Javascript sadly distinguishes between foo[bar] === undefined
+    // and foo[bar] is not set at all. Here we need the second case to
+    // avoid making the URL ugly.
+    for (const key of Object.keys(args)) {
+      if ((args as any)[key] === undefined) {
+        delete (args as any)[key];
+      }
+    }
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
     return {page, subpage, args};
   }
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   // Like parseFragment() but takes a full URL.
   static parseUrl(url: string): Route {
     const hashPos = url.indexOf('#');
     const fragment = hashPos < 0 ? '' : url.substring(hashPos);
     return Router.parseFragment(fragment);
+=======
+  private static parseSearchParams(url: string): RouteArgs {
+    const query = (new URL(url)).search;
+    const rawArgs = m.parseQueryString(query);
+    const args = runValidator(routeArgs, rawArgs).result;
+
+    // Javascript sadly distinguishes between foo[bar] === undefined
+    // and foo[bar] is not set at all. Here we need the second case to
+    // avoid making the URL ugly.
+    for (const key of Object.keys(args)) {
+      if ((args as any)[key] === undefined) {
+        delete (args as any)[key];
+      }
+    }
+
+    return args;
+  }
+
+  // Like parseFragment() but takes a full URL.
+  static parseUrl(url: string): Route {
+    const searchArgs = Router.parseSearchParams(url);
+
+    const hashPos = url.indexOf('#');
+    const fragment = hashPos < 0 ? '' : url.substring(hashPos);
+    const route = Router.parseFragment(fragment);
+    route.args = Object.assign({}, searchArgs, route.args);
+
+    return route;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 
   // Throws if EVENT_LIMIT onhashchange events occur within WINDOW_MS.

@@ -34,7 +34,11 @@ class AndroidProbesParser {
   explicit AndroidProbesParser(TraceProcessorContext*);
 
   void ParseBatteryCounters(int64_t ts, ConstBytes);
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   void ParsePowerRails(int64_t ts, ConstBytes);
+=======
+  void ParsePowerRails(int64_t ts, uint64_t trace_packet_ts, ConstBytes);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   void ParseEnergyBreakdown(int64_t ts, ConstBytes);
   void ParseEntityStateResidency(int64_t ts, ConstBytes);
   void ParseAndroidLogPacket(ConstBytes);
@@ -56,6 +60,10 @@ class AndroidProbesParser {
   const StringId device_state_id_;
   const StringId battery_status_id_;
   const StringId plug_type_id_;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+  const StringId rail_packet_timestamp_id_;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 };
 }  // namespace trace_processor
 }  // namespace perfetto

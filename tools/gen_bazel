@@ -76,15 +76,60 @@ public_targets = [
 # exported publicly.
 default_targets = [
     '//src/base:perfetto_base_default_platform',
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+    '//src/cloud_trace_processor:cloud_trace_processor',
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     '//src/ipc:perfetto_ipc',
     '//src/ipc/protoc_plugin:ipc_plugin',
     '//src/protozero:protozero',
-    '//src/protozero/protoc_plugin:protozero_plugin',
     '//src/protozero/protoc_plugin:cppgen_plugin',
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     '//test:client_api_example',
     '//src/tools/proto_filter:proto_filter',
     '//src/tools/proto_merger:proto_merger',
+=======
+    '//src/protozero/protoc_plugin:protozero_plugin',
+    '//src/tools/proto_filter:proto_filter',
+    '//src/tools/proto_merger:proto_merger',
+    '//test:client_api_example',
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 ] + public_targets
+
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+# Proto target groups which will be made public.
+proto_groups = {
+    'config': {
+        'sources': ['//protos/perfetto/config:source_set'],
+        'visibility': ['//visibility:public'],
+    },
+    'trace': {
+        'sources': [
+            '//protos/perfetto/trace:non_minimal_source_set',
+            '//protos/perfetto/trace:minimal_source_set'
+        ],
+        'visibility': ALLOWLIST_PUBLIC_VISIBILITY,
+    },
+    'metrics': {
+        'sources': ['//protos/perfetto/metrics:source_set',],
+        'visibility': ['//visibility:public'],
+    },
+    'chromium': {
+        'sources': ['//protos/third_party/chromium:source_set',],
+        'visibility': ALLOWLIST_PUBLIC_VISIBILITY,
+    },
+    'chrome_metrics': {
+        'sources': ['//protos/perfetto/metrics/chrome:source_set',],
+        'visibility': ALLOWLIST_PUBLIC_VISIBILITY,
+    },
+}
+=======
+# Proto targets are required by internal build rules but don't need to be
+# exported publicly.
+proto_default_targets = [
+  '//protos/perfetto/cloud_trace_processor:lite'
+]
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 # Proto target groups which will be made public.
 proto_groups = {
@@ -786,6 +831,13 @@ exports_files(["NOTICE"])
     if plugin is None or plugin == 'source_set' or plugin == 'descriptor':
       continue
     gn.get_target(re.sub('(lite|zero|cpp|ipc)$', 'source_set', target.name))
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+
+  # Discover all the default proto targets so it will be generated next.
+  for target in sorted(proto_default_targets):
+    gn.get_target(target)
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
   # Generate targets for the transitive set of proto targets.
   labels = [

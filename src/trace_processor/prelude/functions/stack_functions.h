@@ -26,6 +26,7 @@
 namespace perfetto {
 namespace trace_processor {
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 class TraceProcessorContext;
 
 // Registers the stack manipulation related functions:
@@ -50,6 +51,33 @@ class TraceProcessorContext;
 //
 // See protos/perfetto/trace_processor/stack.proto
 base::Status RegisterStackFunctions(sqlite3* db,
+=======
+class PerfettoSqlEngine;
+class TraceProcessorContext;
+
+// Registers the stack manipulation related functions:
+//
+// STACK_FROM_STACK_PROFILE_FRAME(frame_id LONG)
+// Creates a stack with just the frame referenced by frame_id (reference to the
+// stack_profile_frame table)
+//
+// STACK_FROM_STACK_PROFILE_CALLSITE(callsite_id LONG, [annotate BOOLEAN])
+// Creates a stack by taking a callsite_id (reference to the
+// stack_profile_callsite table) and generating a list of frames (by walking the
+// stack_profile_callsite table)
+// Optionally annotates frames (annotate param has a default value of false)
+// *Important*: Annotations might interfere with certain aggregations, as we
+// will could have a frame that is annotated with different annotations. That
+// will lead to multiple functions being generated (same name, line etc, but
+// different annotation).
+//
+// CAT_STACKS(root BLOB/STRING, level_1 BLOB/STRING, …, leaf BLOB/STRING)
+// Creates a Stack by concatenating other Stacks. Also accepts strings for which
+// it generates a fake Frame
+//
+// See protos/perfetto/trace_processor/stack.proto
+base::Status RegisterStackFunctions(PerfettoSqlEngine* engine,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
                                     TraceProcessorContext* context);
 
 }  // namespace trace_processor

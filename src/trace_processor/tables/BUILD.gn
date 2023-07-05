@@ -23,6 +23,10 @@ perfetto_tp_tables("tables_python") {
     "memory_tables.py",
     "metadata_tables.py",
     "profiler_tables.py",
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+    "sched_tables.py",
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     "slice_tables.py",
     "trace_proto_tables.py",
     "track_tables.py",

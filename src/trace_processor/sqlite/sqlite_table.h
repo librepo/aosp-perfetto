@@ -27,20 +27,31 @@
 #include <vector>
 
 #include "perfetto/base/status.h"
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+#include "perfetto/ext/base/flat_hash_map.h"
+#include "perfetto/ext/base/status_or.h"
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/trace_processor/basic_types.h"
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+#include "src/trace_processor/db/table.h"
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 #include "src/trace_processor/sqlite/query_constraints.h"
 
 namespace perfetto {
 namespace trace_processor {
 
-class TraceStorage;
+class SqliteEngine;
+class TypedSqliteTableBase;
 
 // Abstract base class representing a SQLite virtual table. Implements the
 // common bookeeping required across all tables and allows subclasses to
 // implement a friendlier API than that required by SQLite.
 class SqliteTable : public sqlite3_vtab {
  public:
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   template <typename Context>
   using Factory =
       std::function<std::unique_ptr<SqliteTable>(sqlite3*, Context)>;
@@ -52,6 +63,14 @@ class SqliteTable : public sqlite3_vtab {
     kSourceGeqOpCode = SQLITE_INDEX_CONSTRAINT_FUNCTION + 1,
   };
 
+=======
+  // Custom opcodes used by subclasses of SqliteTable.
+  // Stored here as we need a central repository of opcodes to prevent clashes
+  // between different sub-classes.
+  enum CustomFilterOpcode {
+    kSourceGeqOpCode = SQLITE_INDEX_CONSTRAINT_FUNCTION + 1,
+  };
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   // Describes a column of this table.
   class Column {
    public:
@@ -74,15 +93,9 @@ class SqliteTable : public sqlite3_vtab {
     bool hidden_ = false;
   };
 
-  // When set it logs all BestIndex and Filter actions on the console.
-  static bool debug;
-
-  // Public for unique_ptr destructor calls.
-  virtual ~SqliteTable();
-
   // Abstract base class representing an SQLite Cursor. Presents a friendlier
   // API for subclasses to implement.
-  class Cursor : public sqlite3_vtab_cursor {
+  class BaseCursor : public sqlite3_vtab_cursor {
    public:
     // Enum for the history of calls to Filter.
     enum class FilterHistory : uint32_t {
@@ -97,40 +110,71 @@ class SqliteTable : public sqlite3_vtab {
       kSame = 1,
     };
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     explicit Cursor(SqliteTable* table);
     virtual ~Cursor();
+=======
+    explicit BaseCursor(SqliteTable* table);
+    virtual ~BaseCursor();
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
     // Methods to be implemented by derived table classes.
+    // Note: these methods are intentionally not virtual for performance
+    // reasons. As these methods are not defined, there will be compile errors
+    // thrown if any of these methods are missing.
 
     // Called to intialise the cursor with the constraints of the query.
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     virtual base::Status Filter(const QueryConstraints& qc,
                                 sqlite3_value**,
                                 FilterHistory) = 0;
+=======
+    base::Status Filter(const QueryConstraints& qc,
+                        sqlite3_value**,
+                        FilterHistory);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
     // Called to forward the cursor to the next row in the table.
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     virtual base::Status Next() = 0;
+=======
+    base::Status Next();
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
     // Called to check if the cursor has reached eof. Column will be called iff
     // this method returns true.
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     virtual bool Eof() = 0;
+=======
+    bool Eof();
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
     // Used to extract the value from the column at index |N|.
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     virtual base::Status Column(sqlite3_context* context, int N) = 0;
+=======
+    base::Status Column(sqlite3_context* context, int N);
+
+    SqliteTable* table() const { return table_; }
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
    protected:
-    Cursor(Cursor&) = delete;
-    Cursor& operator=(const Cursor&) = delete;
+    BaseCursor(BaseCursor&) = delete;
+    BaseCursor& operator=(const BaseCursor&) = delete;
 
-    Cursor(Cursor&&) noexcept = default;
-    Cursor& operator=(Cursor&&) = default;
+    BaseCursor(BaseCursor&&) noexcept = default;
+    BaseCursor& operator=(BaseCursor&&) = default;
 
    private:
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     friend class SqliteTable;
 
     int SetStatusAndReturn(base::Status status) {
       return table_->SetStatusAndReturn(status);
     }
 
+=======
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     SqliteTable* table_ = nullptr;
   };
 
@@ -160,6 +204,24 @@ class SqliteTable : public sqlite3_vtab {
     std::vector<size_t> primary_keys_;
   };
 
+  enum TableType {
+    // A table which automatically exists in the main schema and cannot be
+    // created with CREATE VIRTUAL TABLE.
+    // Note: the name value here matches the naming in the vtable docs of
+    // SQLite.
+    kEponymousOnly,
+
+    // A table which must be explicitly created using a CREATE VIRTUAL TABLE
+    // statement (i.e. does exist automatically).
+    kExplicitCreate,
+  };
+
+  // Public for unique_ptr destructor calls.
+  virtual ~SqliteTable();
+
+  // When set it logs all BestIndex and Filter actions on the console.
+  static bool debug;
+
  protected:
   // Populated by a BestIndex call to allow subclasses to tweak SQLite's
   // handling of sets of constraints.
@@ -186,6 +248,7 @@ class SqliteTable : public sqlite3_vtab {
     int64_t estimated_rows = 0;
   };
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   struct RegistrationFlags {
     // Specifies whether the table can also be written to.
     bool writable = false;
@@ -215,8 +278,11 @@ class SqliteTable : public sqlite3_vtab {
     bool requires_hidden_constraints = false;
   };
 
+=======
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   SqliteTable();
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   // Called by derived classes to register themselves with the SQLite db.
   // Note: this function is inlined here because we use the TTable template to
   // devirtualise the function calls.
@@ -371,9 +437,15 @@ class SqliteTable : public sqlite3_vtab {
     }
   }
 
+=======
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   // Methods to be implemented by derived table classes.
   virtual base::Status Init(int argc, const char* const* argv, Schema*) = 0;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   virtual std::unique_ptr<Cursor> CreateCursor() = 0;
+=======
+  virtual std::unique_ptr<BaseCursor> CreateCursor() = 0;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   virtual int BestIndex(const QueryConstraints& qc, BestIndexInfo* info) = 0;
 
   // Optional metods to implement.
@@ -383,6 +455,7 @@ class SqliteTable : public sqlite3_vtab {
 
   // At registration time, the function should also pass true for |read_write|.
   virtual base::Status Update(int, sqlite3_value**, sqlite3_int64*);
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 
   const Schema& schema() const { return schema_; }
   const std::string& module_name() const { return module_name_; }
@@ -395,12 +468,19 @@ class SqliteTable : public sqlite3_vtab {
       return std::unique_ptr<SqliteTable>(new TableType(db, std::move(ctx)));
     };
   }
+=======
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
   bool ReadConstraints(int idxNum, const char* idxStr, int argc);
 
-  // Overriden functions from sqlite3_vtab.
-  int OpenInternal(sqlite3_vtab_cursor**);
-  int BestIndexInternal(sqlite3_index_info*);
+  const Schema& schema() const { return schema_; }
+  const std::string& module_name() const { return module_name_; }
+  const std::string& name() const { return name_; }
+
+ private:
+  template <typename, typename>
+  friend class TypedSqliteTable;
+  friend class TypedSqliteTableBase;
 
   int SetStatusAndReturn(base::Status status) {
     if (!status.ok()) {
@@ -414,6 +494,13 @@ class SqliteTable : public sqlite3_vtab {
   SqliteTable(const SqliteTable&) = delete;
   SqliteTable& operator=(const SqliteTable&) = delete;
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+  // The engine class this table is registered with. Used for restoring/saving
+  // the table.
+  SqliteEngine* engine_ = nullptr;
+
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   // This name of the table. For tables created using CREATE VIRTUAL TABLE, this
   // will be the name of the table specified by the query. For automatically
   // created tables, this will be the same as the module name passed to
@@ -430,6 +517,177 @@ class SqliteTable : public sqlite3_vtab {
   QueryConstraints qc_cache_;
   int qc_hash_ = 0;
   int best_index_num_ = 0;
+};
+
+class TypedSqliteTableBase : public SqliteTable {
+ protected:
+  struct BaseModuleArg {
+    sqlite3_module module;
+    SqliteEngine* engine;
+  };
+
+  ~TypedSqliteTableBase() override;
+
+  static int xDestroy(sqlite3_vtab*);
+  static int xDestroyFatal(sqlite3_vtab*);
+
+  static int xConnectRestoreTable(sqlite3* xdb,
+                                  void* arg,
+                                  int argc,
+                                  const char* const* argv,
+                                  sqlite3_vtab** tab,
+                                  char** pzErr);
+  static int xDisconnectSaveTable(sqlite3_vtab*);
+
+  static int xOpen(sqlite3_vtab*, sqlite3_vtab_cursor**);
+  static int xBestIndex(sqlite3_vtab*, sqlite3_index_info*);
+
+  static base::Status DeclareAndAssignVtab(std::unique_ptr<SqliteTable> table,
+                                           sqlite3_vtab** tab);
+
+  base::Status InitInternal(SqliteEngine* engine,
+                            int argc,
+                            const char* const* argv);
+
+  int SetStatusAndReturn(base::Status status) {
+    if (!status.ok()) {
+      sqlite3_free(zErrMsg);
+      zErrMsg = sqlite3_mprintf("%s", status.c_message());
+      return SQLITE_ERROR;
+    }
+    return SQLITE_OK;
+  }
+};
+
+template <typename SubTable, typename Context>
+class TypedSqliteTable : public TypedSqliteTableBase {
+ public:
+  struct ModuleArg : BaseModuleArg {
+    Context context;
+  };
+
+  static std::unique_ptr<ModuleArg> CreateModuleArg(SqliteEngine* engine,
+                                                    Context ctx,
+                                                    TableType table_type,
+                                                    bool updatable) {
+    auto arg = std::make_unique<ModuleArg>();
+    arg->module = CreateModule(table_type, updatable);
+    arg->engine = engine;
+    arg->context = std::move(ctx);
+    return arg;
+  }
+
+ private:
+  static constexpr sqlite3_module CreateModule(TableType table_type,
+                                               bool updatable) {
+    sqlite3_module module;
+    memset(&module, 0, sizeof(sqlite3_module));
+    switch (table_type) {
+      case TableType::kEponymousOnly:
+        // Neither xCreate nor xDestroy should ever be called for
+        // eponymous-only tables.
+        module.xCreate = nullptr;
+        module.xDestroy = &xDestroyFatal;
+
+        // xConnect and xDisconnect will automatically be called with
+        // |module_name| == |name|.
+        module.xConnect = &xCreate;
+        module.xDisconnect = &xDestroy;
+        break;
+      case TableType::kExplicitCreate:
+        // xConnect and xDestroy will be called when the table is CREATE-ed and
+        // DROP-ed respectively.
+        module.xCreate = &xCreate;
+        module.xDestroy = &xDestroy;
+
+        // xConnect and xDisconnect can be called at any time.
+        module.xConnect = &xConnectRestoreTable;
+        module.xDisconnect = &xDisconnectSaveTable;
+        break;
+    }
+    module.xOpen = &xOpen;
+    module.xClose = &xClose;
+    module.xBestIndex = &xBestIndex;
+    module.xFindFunction = &xFindFunction;
+    module.xFilter = &xFilter;
+    module.xNext = &xNext;
+    module.xEof = &xEof;
+    module.xColumn = &xColumn;
+    module.xRowid = &xRowid;
+    if (updatable) {
+      module.xUpdate = &xUpdate;
+    }
+    return module;
+  }
+
+  static int xCreate(sqlite3* xdb,
+                     void* arg,
+                     int argc,
+                     const char* const* argv,
+                     sqlite3_vtab** tab,
+                     char** pzErr) {
+    auto* xdesc = static_cast<ModuleArg*>(arg);
+    std::unique_ptr<SubTable> table(
+        new SubTable(xdb, std::move(xdesc->context)));
+    base::Status status = table->InitInternal(xdesc->engine, argc, argv);
+    if (!status.ok()) {
+      *pzErr = sqlite3_mprintf("%s", status.c_message());
+      return SQLITE_ERROR;
+    }
+    status = DeclareAndAssignVtab(std::move(table), tab);
+    if (!status.ok()) {
+      *pzErr = sqlite3_mprintf("%s", status.c_message());
+      return SQLITE_ERROR;
+    }
+    return SQLITE_OK;
+  }
+  static int xClose(sqlite3_vtab_cursor* c) {
+    delete static_cast<typename SubTable::Cursor*>(c);
+    return SQLITE_OK;
+  }
+  static int xFindFunction(sqlite3_vtab* t,
+                           int,
+                           const char* name,
+                           void (**fn)(sqlite3_context*, int, sqlite3_value**),
+                           void** args) {
+    return static_cast<SubTable*>(t)->FindFunction(name, fn, args);
+  }
+  static int xFilter(sqlite3_vtab_cursor* vc,
+                     int i,
+                     const char* s,
+                     int a,
+                     sqlite3_value** v) {
+    auto* cursor = static_cast<typename SubTable::Cursor*>(vc);
+    bool is_cached = cursor->table()->ReadConstraints(i, s, a);
+    auto history = is_cached ? BaseCursor::FilterHistory::kSame
+                             : BaseCursor::FilterHistory::kDifferent;
+    auto* table = static_cast<SubTable*>(cursor->table());
+    return table->SetStatusAndReturn(
+        cursor->Filter(cursor->table()->qc_cache_, v, history));
+  }
+  static int xNext(sqlite3_vtab_cursor* c) {
+    auto* cursor = static_cast<typename SubTable::Cursor*>(c);
+    auto* table = static_cast<SubTable*>(cursor->table());
+    return table->SetStatusAndReturn(cursor->Next());
+  }
+  static int xEof(sqlite3_vtab_cursor* c) {
+    return static_cast<int>(static_cast<typename SubTable::Cursor*>(c)->Eof());
+  }
+  static int xColumn(sqlite3_vtab_cursor* c, sqlite3_context* a, int b) {
+    auto* cursor = static_cast<typename SubTable::Cursor*>(c);
+    auto* table = static_cast<SubTable*>(cursor->table());
+    return table->SetStatusAndReturn(cursor->Column(a, b));
+  }
+  static int xRowid(sqlite3_vtab_cursor*, sqlite3_int64*) {
+    return SQLITE_ERROR;
+  }
+  static int xUpdate(sqlite3_vtab* t,
+                     int a,
+                     sqlite3_value** v,
+                     sqlite3_int64* r) {
+    auto* table = static_cast<SubTable*>(t);
+    return table->SetStatusAndReturn(table->Update(a, v, r));
+  }
 };
 
 }  // namespace trace_processor

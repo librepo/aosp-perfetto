@@ -20,6 +20,7 @@ import {
   PivotTableQuery,
   PivotTableState,
 } from '../common/state';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {toNs} from '../common/time';
 import {
   getSelectedTrackIds,
@@ -102,6 +103,89 @@ export function areaFilter(area: Area): string {
   return `
     ts + dur > ${toNs(area.startSec)}
     and ts < ${toNs(area.endSec)}
+=======
+import {
+  getSelectedTrackIds,
+} from '../controller/aggregation/slice_aggregation_controller';
+
+import {globals} from './globals';
+import {
+  Aggregation,
+  TableColumn,
+} from './pivot_table_types';
+
+export interface Table {
+  name: string;
+  columns: string[];
+}
+
+export const sliceTable = {
+  name: 'slice',
+  columns: ['type', 'ts', 'dur', 'category', 'name', 'depth'],
+};
+
+// Columns of `slice` table available for aggregation.
+export const sliceAggregationColumns = [
+  'ts',
+  'dur',
+  'depth',
+  'thread_ts',
+  'thread_dur',
+  'thread_instruction_count',
+  'thread_instruction_delta',
+];
+
+// List of available tables to query, used to populate selectors of pivot
+// columns in the UI.
+export const tables: Table[] = [
+  sliceTable,
+  {
+    name: 'process',
+    columns: [
+      'type',
+      'pid',
+      'name',
+      'parent_upid',
+      'uid',
+      'android_appid',
+      'cmdline',
+    ],
+  },
+  {name: 'thread', columns: ['type', 'name', 'tid', 'upid', 'is_main_thread']},
+  {name: 'thread_track', columns: ['type', 'name', 'utid']},
+];
+
+// Queried "table column" is either:
+// 1. A real one, represented as object with table and column name.
+// 2. Pseudo-column 'count' that's rendered as '1' in SQL to use in queries like
+// `select sum(1), name from slice group by name`.
+
+export interface RegularColumn {
+  kind: 'regular';
+  table: string;
+  column: string;
+}
+
+export interface ArgumentColumn {
+  kind: 'argument';
+  argument: string;
+}
+
+// Exception thrown by query generator in case incoming parameters are not
+// suitable in order to build a correct query; these are caught by the UI and
+// displayed to the user.
+export class QueryGeneratorError extends Error {}
+
+// Internal column name for different rollover levels of aggregate columns.
+function aggregationAlias(aggregationIndex: number): string {
+  return `agg_${aggregationIndex}`;
+}
+
+export function areaFilter(area: Area): string {
+  return `
+    ts + dur > ${area.start}
+    and ts < ${area.end}
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     and track_id in (${getSelectedTrackIds(area).join(', ')})
   `;
 }

@@ -116,6 +116,10 @@ class Profiling(TestSuite):
             process {
               name: "system_server"
               uid: 1000
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+              pid: 2
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
             }
             mappings {
               path: "[anon: libc_malloc]"

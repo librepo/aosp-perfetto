@@ -21,7 +21,11 @@ packet {
       pid: 2
       rss_anon_kb: 1000
       vm_swap_kb: 0
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
       oom_score_adj: 0
+=======
+      oom_score_adj: -800
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     }
   }
 }

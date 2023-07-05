@@ -202,6 +202,7 @@ void SubscriptionTracker::Unregister(int32_t subscription_id) {
 
 // static
 const ProbesDataSource::Descriptor StatsdBinderDataSource::descriptor = {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     /*name*/ "android.statsd_binder",
     /*flags*/ Descriptor::kFlagsNone,
     /*fill_descriptor_func*/ nullptr,
@@ -266,6 +267,62 @@ void StatsdBinderDataSource::OnData(uint32_t reason,
       atom->AppendRawProtoBytes(it->data(), it->size());
       packet->Finalize();
     }
+=======
+    /*name*/ "android.statsd",
+    /*flags*/ Descriptor::kFlagsNone,
+    /*fill_descriptor_func*/ nullptr,
+};
+
+StatsdBinderDataSource::StatsdBinderDataSource(
+    base::TaskRunner* task_runner,
+    TracingSessionID session_id,
+    std::unique_ptr<TraceWriter> writer,
+    const DataSourceConfig& ds_config)
+    : ProbesDataSource(session_id, &descriptor),
+      task_runner_(task_runner),
+      writer_(std::move(writer)),
+      shell_subscription_(CreateStatsdShellConfig(ds_config)),
+      weak_factory_(this) {}
+
+StatsdBinderDataSource::~StatsdBinderDataSource() {
+  if (subscription_id_ >= 0) {
+    SubscriptionTracker::Get()->Unregister(subscription_id_);
+    subscription_id_ = -1;
+  }
+}
+
+void StatsdBinderDataSource::Start() {
+  // Don't bother actually connecting to statsd if no pull/push atoms
+  // were configured:
+  if (shell_subscription_.empty()) {
+    PERFETTO_LOG("Empty statsd config. Not connecting to statsd.");
+    return;
+  }
+
+  auto weak_this = weak_factory_.GetWeakPtr();
+  subscription_id_ = SubscriptionTracker::Get()->Register(
+      task_runner_, weak_this, shell_subscription_);
+}
+
+void StatsdBinderDataSource::OnData(uint32_t reason,
+                                    const uint8_t* data,
+                                    size_t sz) {
+  ShellDataDecoder message(data, sz);
+  if (message.has_atom()) {
+    TraceWriter::TracePacketHandle packet = writer_->NewTracePacket();
+
+    // The root packet gets the timestamp of *now* to aid in
+    // a) Packet sorting in trace_processor
+    // b) So we have some useful record of timestamp in case the statsd
+    //    one gets broken in some exciting way.
+    packet->set_timestamp(static_cast<uint64_t>(base::GetBootTimeNs().count()));
+
+    // Now put all the data. We rely on ShellData and StatsdAtom
+    // matching format exactly.
+    packet->AppendBytes(protos::pbzero::TracePacket::kStatsdAtomFieldNumber,
+                        message.begin(),
+                        static_cast<size_t>(message.end() - message.begin()));
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 
   // If we have the pending flush in progress resolve that:

@@ -20,6 +20,7 @@ import {AreaSelectionHandler} from './area_selection_handler';
 
 test('validAreaAfterUndefinedArea', () => {
   const areaId = '0';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   const latestArea: AreaById = {startSec: 0, endSec: 1, tracks: [], id: areaId};
   globals.state = createEmptyState();
   globals.state.currentSelection = {kind: 'AREA', areaId};
@@ -129,6 +130,115 @@ test('NonAreaSelectionAfterUndefinedArea', () => {
 
   globals.state
       .currentSelection = {kind: 'COUNTER', leftTs: 0, rightTs: 0, id: 1};
+=======
+  const latestArea: AreaById = {start: 0n, end: 1n, tracks: [], id: areaId};
+  globals.state = createEmptyState();
+  globals.state.currentSelection = {kind: 'AREA', areaId};
+  globals.state.areas[areaId] = latestArea;
+
+  const areaSelectionHandler = new AreaSelectionHandler();
+  const [hasAreaChanged, selectedArea] = areaSelectionHandler.getAreaChange();
+
+  expect(hasAreaChanged).toEqual(true);
+  expect(selectedArea).toEqual(latestArea);
+});
+
+test('UndefinedAreaAfterValidArea', () => {
+  const previousAreaId = '0';
+  const previous:
+      AreaById = {start: 0n, end: 1n, tracks: [], id: previousAreaId};
+  globals.state = createEmptyState();
+  globals.state.currentSelection = {
+    kind: 'AREA',
+    areaId: previousAreaId,
+  };
+  globals.state.areas[previousAreaId] = previous;
+  const areaSelectionHandler = new AreaSelectionHandler();
+  areaSelectionHandler.getAreaChange();
+
+  const currentAreaId = '1';
+  globals.state.currentSelection = {
+    kind: 'AREA',
+    areaId: currentAreaId,
+  };
+  const [hasAreaChanged, selectedArea] = areaSelectionHandler.getAreaChange();
+
+  expect(hasAreaChanged).toEqual(true);
+  expect(selectedArea).toEqual(undefined);
+});
+
+test('UndefinedAreaAfterUndefinedArea', () => {
+  globals.state.currentSelection = {kind: 'AREA', areaId: '0'};
+  const areaSelectionHandler = new AreaSelectionHandler();
+  areaSelectionHandler.getAreaChange();
+
+  globals.state.currentSelection = {kind: 'AREA', areaId: '1'};
+  const [hasAreaChanged, selectedArea] = areaSelectionHandler.getAreaChange();
+
+  expect(hasAreaChanged).toEqual(true);
+  expect(selectedArea).toEqual(undefined);
+});
+
+test('validAreaAfterValidArea', () => {
+  const previousAreaId = '0';
+  const previous:
+      AreaById = {start: 0n, end: 1n, tracks: [], id: previousAreaId};
+  globals.state = createEmptyState();
+  globals.state.currentSelection = {
+    kind: 'AREA',
+    areaId: previousAreaId,
+  };
+  globals.state.areas[previousAreaId] = previous;
+  const areaSelectionHandler = new AreaSelectionHandler();
+  areaSelectionHandler.getAreaChange();
+
+  const currentAreaId = '1';
+  const current: AreaById = {start: 1n, end: 2n, tracks: [], id: currentAreaId};
+  globals.state.currentSelection = {
+    kind: 'AREA',
+    areaId: currentAreaId,
+  };
+  globals.state.areas[currentAreaId] = current;
+  const [hasAreaChanged, selectedArea] = areaSelectionHandler.getAreaChange();
+
+  expect(hasAreaChanged).toEqual(true);
+  expect(selectedArea).toEqual(current);
+});
+
+test('sameAreaSelected', () => {
+  const previousAreaId = '0';
+  const previous:
+      AreaById = {start: 0n, end: 1n, tracks: [], id: previousAreaId};
+  globals.state = createEmptyState();
+  globals.state.currentSelection = {
+    kind: 'AREA',
+    areaId: previousAreaId,
+  };
+  globals.state.areas[previousAreaId] = previous;
+  const areaSelectionHandler = new AreaSelectionHandler();
+  areaSelectionHandler.getAreaChange();
+
+  const currentAreaId = '0';
+  const current: AreaById = {start: 0n, end: 1n, tracks: [], id: currentAreaId};
+  globals.state.currentSelection = {
+    kind: 'AREA',
+    areaId: currentAreaId,
+  };
+  globals.state.areas[currentAreaId] = current;
+  const [hasAreaChanged, selectedArea] = areaSelectionHandler.getAreaChange();
+
+  expect(hasAreaChanged).toEqual(false);
+  expect(selectedArea).toEqual(current);
+});
+
+test('NonAreaSelectionAfterUndefinedArea', () => {
+  globals.state.currentSelection = {kind: 'AREA', areaId: '0'};
+  const areaSelectionHandler = new AreaSelectionHandler();
+  areaSelectionHandler.getAreaChange();
+
+  globals.state
+      .currentSelection = {kind: 'COUNTER', leftTs: 0n, rightTs: 0n, id: 1};
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   const [hasAreaChanged, selectedArea] = areaSelectionHandler.getAreaChange();
 
   expect(hasAreaChanged).toEqual(false);

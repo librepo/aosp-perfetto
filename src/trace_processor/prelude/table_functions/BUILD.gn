@@ -39,6 +39,7 @@ source_set("table_functions") {
     "experimental_slice_layout.h",
     "flamegraph_construction_algorithms.cc",
     "flamegraph_construction_algorithms.h",
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     "table_function.cc",
     "table_function.h",
     "view.cc",
@@ -58,6 +59,39 @@ source_set("table_functions") {
     "../../tables",
     "../../types",
     "../../util",
+=======
+    "view.cc",
+    "view.h",
+  ]
+  deps = [
+    ":tables",
+    "../../../../gn:default_deps",
+    "../../../../gn:sqlite",
+    "../../../base",
+    "../../containers",
+    "../../db",
+    "../../importers/proto:full",
+    "../../importers/proto:minimal",
+    "../../sqlite",
+    "../../storage",
+    "../../tables",
+    "../../types",
+    "../../util",
+  ]
+  public_deps = [ ":interface" ]
+}
+
+source_set("interface") {
+  sources = [
+    "table_function.cc",
+    "table_function.h",
+  ]
+  deps = [
+    "../../../../gn:default_deps",
+    "../../../base",
+    "../../db",
+    "../../sqlite:query_constraints",
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   ]
 }
 

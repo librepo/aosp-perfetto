@@ -300,7 +300,11 @@ class TracingMuxerImpl : public TracingMuxer {
     void OnAttach(bool success, const TraceConfig&) override;
     void OnTraceStats(bool success, const TraceStats&) override;
     void OnObservableEvents(const ObservableEvents&) override;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     void OnSessionCloned(bool, const std::string&) override;
+=======
+    void OnSessionCloned(const OnSessionClonedArgs&) override;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
     void NotifyStartComplete();
     void NotifyError(const TracingError&);

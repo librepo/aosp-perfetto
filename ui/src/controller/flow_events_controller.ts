@@ -14,9 +14,16 @@
 
 import {Engine} from '../common/engine';
 import {featureFlags} from '../common/feature_flags';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {NUM, STR_NULL} from '../common/query_result';
+=======
+import {LONG, NUM, STR_NULL} from '../common/query_result';
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {Area} from '../common/state';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {fromNs, toNs} from '../common/time';
+=======
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {Flow, globals} from '../frontend/globals';
 import {publishConnectedFlows, publishSelectedFlows} from '../frontend/publish';
 import {
@@ -86,6 +93,7 @@ export class FlowEventsController extends Controller<'main'> {
         beginSliceName: STR_NULL,
         beginSliceChromeCustomName: STR_NULL,
         beginSliceCategory: STR_NULL,
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
         beginSliceStartTs: NUM,
         beginSliceEndTs: NUM,
         beginDepth: NUM,
@@ -118,6 +126,40 @@ export class FlowEventsController extends Controller<'main'> {
             it.beginSliceCategory === null ? 'NULL' : it.beginSliceCategory;
         const beginSliceStartTs = fromNs(it.beginSliceStartTs);
         const beginSliceEndTs = fromNs(it.beginSliceEndTs);
+=======
+        beginSliceStartTs: LONG,
+        beginSliceEndTs: LONG,
+        beginDepth: NUM,
+        beginThreadName: STR_NULL,
+        beginProcessName: STR_NULL,
+        endSliceId: NUM,
+        endTrackId: NUM,
+        endSliceName: STR_NULL,
+        endSliceChromeCustomName: STR_NULL,
+        endSliceCategory: STR_NULL,
+        endSliceStartTs: LONG,
+        endSliceEndTs: LONG,
+        endDepth: NUM,
+        endThreadName: STR_NULL,
+        endProcessName: STR_NULL,
+        name: STR_NULL,
+        category: STR_NULL,
+        id: NUM,
+      });
+      for (; it.valid(); it.next()) {
+        const beginSliceId = it.beginSliceId;
+        const beginTrackId = it.beginTrackId;
+        const beginSliceName =
+            it.beginSliceName === null ? 'NULL' : it.beginSliceName;
+        const beginSliceChromeCustomName =
+            it.beginSliceChromeCustomName === null ?
+            undefined :
+            it.beginSliceChromeCustomName;
+        const beginSliceCategory =
+            it.beginSliceCategory === null ? 'NULL' : it.beginSliceCategory;
+        const beginSliceStartTs = it.beginSliceStartTs;
+        const beginSliceEndTs = it.beginSliceEndTs;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
         const beginDepth = it.beginDepth;
         const beginThreadName =
             it.beginThreadName === null ? 'NULL' : it.beginThreadName;
@@ -133,8 +175,13 @@ export class FlowEventsController extends Controller<'main'> {
             it.endSliceChromeCustomName;
         const endSliceCategory =
             it.endSliceCategory === null ? 'NULL' : it.endSliceCategory;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
         const endSliceStartTs = fromNs(it.endSliceStartTs);
         const endSliceEndTs = fromNs(it.endSliceEndTs);
+=======
+        const endSliceStartTs = it.endSliceStartTs;
+        const endSliceEndTs = it.endSliceEndTs;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
         const endDepth = it.endDepth;
         const endThreadName =
             it.endThreadName === null ? 'NULL' : it.endThreadName;
@@ -241,8 +288,8 @@ export class FlowEventsController extends Controller<'main'> {
     const area = globals.state.areas[areaId];
     if (this.lastSelectedKind === 'AREA' && this.lastSelectedArea &&
         this.lastSelectedArea.tracks.join(',') === area.tracks.join(',') &&
-        this.lastSelectedArea.endSec === area.endSec &&
-        this.lastSelectedArea.startSec === area.startSec) {
+        this.lastSelectedArea.end === area.end &&
+        this.lastSelectedArea.start === area.start) {
       return;
     }
 
@@ -268,8 +315,8 @@ export class FlowEventsController extends Controller<'main'> {
 
     const tracks = `(${trackIds.join(',')})`;
 
-    const startNs = toNs(area.startSec);
-    const endNs = toNs(area.endSec);
+    const startNs = area.start;
+    const endNs = area.end;
 
     const query = `
     select

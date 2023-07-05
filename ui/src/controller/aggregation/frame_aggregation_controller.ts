@@ -15,6 +15,7 @@
 import {ColumnDef} from '../../common/aggregation_data';
 import {Engine} from '../../common/engine';
 import {Area, Sorting} from '../../common/state';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {toNs} from '../../common/time';
 import {globals} from '../../frontend/globals';
 import {
@@ -50,6 +51,42 @@ export class FrameAggregationController extends AggregationController {
         WHERE track_id IN (${selectedSqlTrackIds}) AND
         ts + dur > ${toNs(area.startSec)} AND
         ts < ${toNs(area.endSec)} group by jank_type`;
+=======
+import {globals} from '../../frontend/globals';
+import {
+  ACTUAL_FRAMES_SLICE_TRACK_KIND,
+  Config,
+} from '../../tracks/actual_frames';
+
+import {AggregationController} from './aggregation_controller';
+
+export class FrameAggregationController extends AggregationController {
+  async createAggregateView(engine: Engine, area: Area) {
+    await engine.query(`drop view if exists ${this.kind};`);
+
+    const selectedSqlTrackIds = [];
+    for (const trackId of area.tracks) {
+      const track = globals.state.tracks[trackId];
+      // Track will be undefined for track groups.
+      if (track !== undefined &&
+          track.kind === ACTUAL_FRAMES_SLICE_TRACK_KIND) {
+        selectedSqlTrackIds.push((track.config as Config).trackIds);
+      }
+    }
+    if (selectedSqlTrackIds.length === 0) return false;
+
+    const query = `create view ${this.kind} as
+        SELECT
+        jank_type,
+        count(1) as occurrences,
+        MIN(dur) as minDur,
+        AVG(dur) as meanDur,
+        MAX(dur) as maxDur
+        FROM actual_frame_timeline_slice
+        WHERE track_id IN (${selectedSqlTrackIds}) AND
+        ts + dur > ${area.start} AND
+        ts < ${area.end} group by jank_type`;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
     await engine.query(query);
     return true;

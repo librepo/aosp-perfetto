@@ -24,6 +24,7 @@ import {
   QueryArgs,
   ResetTraceProcessorArgs,
 } from './protos';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {NUM, NUM_NULL, STR} from './query_result';
 import {
   createQueryResult,
@@ -32,6 +33,22 @@ import {
   WritableQueryResult,
 } from './query_result';
 import {TimeSpan} from './time';
+=======
+import {LONG, LONG_NULL, NUM, STR} from './query_result';
+import {
+  createQueryResult,
+  QueryError,
+  QueryResult,
+  WritableQueryResult,
+} from './query_result';
+import {TPTime, TPTimeSpan} from './time';
+
+import TraceProcessorRpc = perfetto.protos.TraceProcessorRpc;
+import TraceProcessorRpcStream = perfetto.protos.TraceProcessorRpcStream;
+import TPM = perfetto.protos.TraceProcessorRpc.TraceProcessorMethod;
+import {Span} from '../common/time';
+import {BigintMath} from '../base/bigint_math';
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 import TraceProcessorRpc = perfetto.protos.TraceProcessorRpc;
 import TraceProcessorRpcStream = perfetto.protos.TraceProcessorRpcStream;
@@ -410,6 +427,7 @@ export abstract class Engine {
     return result.firstRow({cnt: NUM}).cnt;
   }
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   async getTraceTimeBounds(): Promise<TimeSpan> {
     const result = await this.query(
         `select start_ts as startTs, end_ts as endTs from trace_bounds`);
@@ -442,6 +460,40 @@ export abstract class Engine {
     }
 
     return new TimeSpan(startBound, endBound);
+=======
+  async getTraceTimeBounds(): Promise<Span<TPTime>> {
+    const result = await this.query(
+        `select start_ts as startTs, end_ts as endTs from trace_bounds`);
+    const bounds = result.firstRow({
+      startTs: LONG,
+      endTs: LONG,
+    });
+    return new TPTimeSpan(bounds.startTs, bounds.endTs);
+  }
+
+  async getTracingMetadataTimeBounds(): Promise<Span<TPTime>> {
+    const queryRes = await this.query(`select
+         name,
+         int_value as intValue
+         from metadata
+         where name = 'tracing_started_ns' or name = 'tracing_disabled_ns'
+         or name = 'all_data_source_started_ns'`);
+    let startBound = 0n;
+    let endBound = BigintMath.INT64_MAX;
+    const it = queryRes.iter({'name': STR, 'intValue': LONG_NULL});
+    for (; it.valid(); it.next()) {
+      const columnName = it.name;
+      const timestamp = it.intValue;
+      if (timestamp === null) continue;
+      if (columnName === 'tracing_disabled_ns') {
+        endBound = BigintMath.min(endBound, timestamp);
+      } else {
+        startBound = BigintMath.max(startBound, timestamp);
+      }
+    }
+
+    return new TPTimeSpan(startBound, endBound);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 
   getProxy(tag: string): EngineProxy {

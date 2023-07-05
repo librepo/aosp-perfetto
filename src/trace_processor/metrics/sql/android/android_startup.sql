@@ -82,6 +82,7 @@ SELECT CREATE_FUNCTION(
   '
 );
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 -- Define the view
 DROP VIEW IF EXISTS startup_view;
 CREATE VIEW startup_view AS
@@ -297,6 +298,242 @@ SELECT
       FROM android_startups l
       WHERE l.startup_id != launches.startup_id
         AND IS_SPANS_OVERLAPPING(l.ts, l.ts_end, launches.ts, launches.ts_end)
+=======
+-- Given a launch id and GLOB for a slice name, returns the N longest slice name and duration.
+SELECT CREATE_VIEW_FUNCTION(
+  'GET_LONG_SLICES_FOR_LAUNCH(startup_id INT, slice_name STRING, top_n INT)',
+  'slice_name STRING, slice_dur INT',
+  '
+    SELECT slice_name, slice_dur
+    FROM android_thread_slices_for_all_startups s
+    WHERE s.startup_id = $startup_id AND s.slice_name GLOB $slice_name
+    ORDER BY slice_dur DESC
+    LIMIT $top_n
+  '
+);
+
+-- Define the view
+DROP VIEW IF EXISTS startup_view;
+CREATE VIEW startup_view AS
+SELECT
+  AndroidStartupMetric_Startup(
+    'startup_id',launches.startup_id,
+    'startup_type', (
+      SELECT lp.startup_type
+      FROM android_startup_processes lp
+      WHERE lp.startup_id =launches.startup_id
+      LIMIT 1
+    ),
+    'package_name', launches.package,
+    'process_name', (
+      SELECT p.name
+      FROM android_startup_processes lp
+      JOIN process p USING (upid)
+      WHERE lp.startup_id =launches.startup_id
+      LIMIT 1
+    ),
+    'process', (
+      SELECT m.metadata
+      FROM process_metadata m
+      JOIN android_startup_processes p USING (upid)
+      WHERE p.startup_id =launches.startup_id
+      LIMIT 1
+    ),
+    'activities', (
+      SELECT RepeatedField(AndroidStartupMetric_Activity(
+        'name', (SELECT STR_SPLIT(s.slice_name, ':', 1)),
+        'method', (SELECT STR_SPLIT(s.slice_name, ':', 0)),
+        'ts_method_start', s.slice_ts
+        ))
+      FROM thread_slices_for_all_launches s
+      WHERE
+        s.startup_id =launches.startup_id
+        AND (s.slice_name GLOB 'performResume:*' OR s.slice_name GLOB 'performCreate:*')
+    ),
+    'long_binder_transactions', (
+      SELECT RepeatedField(
+        AndroidStartupMetric_BinderTransaction(
+          "duration", STARTUP_SLICE_PROTO(s.slice_dur),
+          "thread", s.thread_name,
+          "destination_thread", EXTRACT_ARG(s.arg_set_id, "destination name"),
+          "destination_process", s.process,
+          "flags", EXTRACT_ARG(s.arg_set_id, "flags"),
+          "code", EXTRACT_ARG(s.arg_set_id, "code"),
+          "data_size", EXTRACT_ARG(s.arg_set_id, "data_size")
+        )
+      )
+      FROM ANDROID_BINDER_TRANSACTION_SLICES_FOR_STARTUP(launches.startup_id, 5e7) s
+    ),
+    'zygote_new_process', EXISTS(SELECT TRUE FROM ZYGOTE_FORK_FOR_LAUNCH(launches.startup_id)),
+    'activity_hosting_process_count', (
+      SELECT COUNT(1) FROM android_startup_processes p
+      WHERE p.startup_id =launches.startup_id
+    ),
+    'event_timestamps', AndroidStartupMetric_EventTimestamps(
+      'intent_received', launches.ts,
+      'first_frame', launches.ts_end
+    ),
+    'to_first_frame', AndroidStartupMetric_ToFirstFrame(
+      'dur_ns', launches.dur,
+      'dur_ms', launches.dur / 1e6,
+      'main_thread_by_task_state', AndroidStartupMetric_TaskStateBreakdown(
+        'running_dur_ns', IFNULL(
+          MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE(launches.startup_id, 'Running'), 0
+        ),
+        'runnable_dur_ns', IFNULL(
+          MAIN_THREAD_TIME_FOR_LAUNCH_IN_RUNNABLE_STATE(launches.startup_id), 0
+        ),
+        'uninterruptible_sleep_dur_ns', IFNULL(
+          MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE(launches.startup_id, 'D*'), 0
+        ),
+        'interruptible_sleep_dur_ns', IFNULL(
+          MAIN_THREAD_TIME_FOR_LAUNCH_AND_STATE(launches.startup_id, 'S'), 0
+        ),
+        'uninterruptible_io_sleep_dur_ns', IFNULL(
+          MAIN_THREAD_TIME_FOR_LAUNCH_STATE_AND_IO_WAIT(launches.startup_id, 'D*', TRUE), 0
+        ),
+        'uninterruptible_non_io_sleep_dur_ns', IFNULL(
+          MAIN_THREAD_TIME_FOR_LAUNCH_STATE_AND_IO_WAIT(launches.startup_id, 'D*', FALSE), 0
+        )
+
+      ),
+      'mcycles_by_core_type', NULL_IF_EMPTY(AndroidStartupMetric_McyclesByCoreType(
+        'little', MCYCLES_FOR_LAUNCH_AND_CORE_TYPE(launches.startup_id, 'little'),
+        'big', MCYCLES_FOR_LAUNCH_AND_CORE_TYPE(launches.startup_id, 'big'),
+        'bigger', MCYCLES_FOR_LAUNCH_AND_CORE_TYPE(launches.startup_id, 'bigger'),
+        'unknown', MCYCLES_FOR_LAUNCH_AND_CORE_TYPE(launches.startup_id, 'unknown')
+      )),
+      'to_post_fork',
+      LAUNCH_TO_MAIN_THREAD_SLICE_PROTO(launches.startup_id, 'PostFork'),
+      'to_activity_thread_main',
+      LAUNCH_TO_MAIN_THREAD_SLICE_PROTO(launches.startup_id, 'ActivityThreadMain'),
+      'to_bind_application',
+      LAUNCH_TO_MAIN_THREAD_SLICE_PROTO(launches.startup_id, 'bindApplication'),
+      'time_activity_manager', (
+        SELECT STARTUP_SLICE_PROTO(l.ts - launches.ts)
+        FROM internal_startup_events l
+        WHERE l.ts BETWEEN launches.ts AND launches.ts + launches.dur
+      ),
+      'time_post_fork',
+      DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.startup_id, 'PostFork'),
+      'time_activity_thread_main',
+      DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.startup_id, 'ActivityThreadMain'),
+      'time_bind_application',
+      DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.startup_id, 'bindApplication'),
+      'time_activity_start',
+      DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.startup_id, 'activityStart'),
+      'time_activity_resume',
+      DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.startup_id, 'activityResume'),
+      'time_activity_restart',
+      DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.startup_id, 'activityRestart'),
+      'time_choreographer',
+      DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.startup_id, 'Choreographer#doFrame*'),
+      'time_inflate',
+      DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.startup_id, 'inflate'),
+      'time_get_resources',
+      DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.startup_id, 'ResourcesManager#getResources'),
+      'time_dex_open',
+      DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.startup_id, 'OpenDexFilesFromOat*'),
+      'time_verify_class',
+      DUR_SUM_SLICE_PROTO_FOR_LAUNCH(launches.startup_id, 'VerifyClass*'),
+      'time_gc_total', (
+        SELECT NULL_IF_EMPTY(STARTUP_SLICE_PROTO(TOTAL_GC_TIME_BY_LAUNCH(launches.startup_id)))
+      ),
+      'time_dex_open_thread_main',
+      DUR_SUM_MAIN_THREAD_SLICE_PROTO_FOR_LAUNCH(
+        launches.startup_id,
+        'OpenDexFilesFromOat*'),
+      'time_dlopen_thread_main',
+      DUR_SUM_MAIN_THREAD_SLICE_PROTO_FOR_LAUNCH(
+        launches.startup_id,
+        'dlopen:*.so'),
+      'time_lock_contention_thread_main',
+      DUR_SUM_MAIN_THREAD_SLICE_PROTO_FOR_LAUNCH(
+        launches.startup_id,
+        'Lock contention on*'
+      ),
+      'time_monitor_contention_thread_main',
+      DUR_SUM_MAIN_THREAD_SLICE_PROTO_FOR_LAUNCH(
+        launches.startup_id,
+        'Lock contention on a monitor*'
+      ),
+      'time_before_start_process', (
+        SELECT STARTUP_SLICE_PROTO(ts - launches.ts)
+        FROM ZYGOTE_FORK_FOR_LAUNCH(launches.startup_id)
+      ),
+      'time_jit_thread_pool_on_cpu', NULL_IF_EMPTY(STARTUP_SLICE_PROTO(
+        THREAD_TIME_FOR_LAUNCH_STATE_AND_THREAD(
+         launches.startup_id,
+          'Running',
+          'Jit thread pool'
+        )
+      )),
+      'time_gc_on_cpu', (
+        SELECT STARTUP_SLICE_PROTO(sum_dur)
+        FROM running_gc_slices_materialized
+        WHERE launches.startup_id = startup_id
+      ),
+      'time_during_start_process', (
+        SELECT STARTUP_SLICE_PROTO(dur)
+        FROM ZYGOTE_FORK_FOR_LAUNCH(launches.startup_id)
+      ),
+      'jit_compiled_methods', (
+        SELECT IIF(COUNT(1) = 0, NULL, COUNT(1))
+        FROM ANDROID_SLICES_FOR_STARTUP_AND_SLICE_NAME(launches.startup_id, 'JIT compiling*')
+        WHERE thread_name = 'Jit thread pool'
+      ),
+      'other_processes_spawned_count', (
+        SELECT COUNT(1)
+        FROM process
+        WHERE
+          process.start_ts BETWEEN launches.ts AND launches.ts + launches.dur
+          AND process.upid NOT IN (
+            SELECT upid FROM android_startup_processes
+            WHERE android_startup_processes.startup_id =launches.startup_id
+          )
+      )
+    ),
+    'hsc', NULL_IF_EMPTY(AndroidStartupMetric_HscMetrics(
+      'full_startup', (
+        SELECT STARTUP_SLICE_PROTO(h.ts_total)
+        FROM hsc_based_startup_times h
+        WHERE h.id =launches.startup_id
+      )
+    )),
+    'report_fully_drawn', NULL_IF_EMPTY(REPORT_FULLY_DRAWN_FOR_LAUNCH(launches.startup_id)),
+    'optimization_status', (
+      SELECT RepeatedField(AndroidStartupMetric_OptimizationStatus(
+        'location', SUBSTR(STR_SPLIT(slice_name, ' status=', 0), LENGTH('location=') + 1),
+        'odex_status', STR_SPLIT(STR_SPLIT(slice_name, ' status=', 1), ' filter=', 0),
+        'compilation_filter', STR_SPLIT(STR_SPLIT(slice_name, ' filter=', 1), ' reason=', 0),
+        'compilation_reason', STR_SPLIT(slice_name, ' reason=', 1)
+        ))
+      FROM (
+        SELECT *
+        FROM ANDROID_SLICES_FOR_STARTUP_AND_SLICE_NAME(
+         launches.startup_id,
+          'location=* status=* filter=* reason=*'
+        )
+        ORDER BY slice_name
+      )
+    ),
+    'verify_class', (
+      SELECT RepeatedField(AndroidStartupMetric_VerifyClass(
+        'name', STR_SPLIT(slice_name, "VerifyClass ", 1),
+        'dur_ns', slice_dur))
+      FROM GET_LONG_SLICES_FOR_LAUNCH(launches.startup_id, "VerifyClass *", 5)
+    ),
+    'startup_concurrent_to_launch', (
+      SELECT RepeatedField(package)
+      FROM android_startups l
+      WHERE l.startup_id != launches.startup_id
+        AND IS_SPANS_OVERLAPPING(l.ts, l.ts_end, launches.ts, launches.ts_end)
+    ),
+    'dlopen_file', (
+      SELECT RepeatedField(STR_SPLIT(slice_name, "dlopen: ", 1))
+      FROM android_thread_slices_for_all_startups s
+      WHERE startup_id = launches.startup_id AND slice_name GLOB "dlopen: *.so"
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     ),
     'system_state', AndroidStartupMetric_SystemState(
       'dex2oat_running',

@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/prelude/operators/span_join_operator.h"
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 #include "test/gtest_and_gmock.h"
 
 namespace perfetto {
@@ -56,6 +57,49 @@ class SpanJoinOperatorTableTest : public ::testing::Test {
 
  protected:
   ScopedDb db_;
+=======
+#include "src/trace_processor/sqlite/sqlite_engine.h"
+#include "test/gtest_and_gmock.h"
+
+namespace perfetto {
+namespace trace_processor {
+namespace {
+
+class SpanJoinOperatorTableTest : public ::testing::Test {
+ public:
+  SpanJoinOperatorTableTest() {
+    engine_.RegisterVirtualTableModule<SpanJoinOperatorTable>(
+        "span_join", nullptr, SqliteTable::TableType::kExplicitCreate, false);
+    engine_.RegisterVirtualTableModule<SpanJoinOperatorTable>(
+        "span_left_join", nullptr, SqliteTable::TableType::kExplicitCreate,
+        false);
+  }
+
+  void PrepareValidStatement(const std::string& sql) {
+    int size = static_cast<int>(sql.size());
+    sqlite3_stmt* stmt;
+    ASSERT_EQ(
+        sqlite3_prepare_v2(engine_.db(), sql.c_str(), size, &stmt, nullptr),
+        SQLITE_OK);
+    stmt_.reset(stmt);
+  }
+
+  void RunStatement(const std::string& sql) {
+    PrepareValidStatement(sql);
+    ASSERT_EQ(sqlite3_step(stmt_.get()), SQLITE_DONE);
+  }
+
+  void AssertNextRow(const std::vector<int64_t> elements) {
+    ASSERT_EQ(sqlite3_step(stmt_.get()), SQLITE_ROW);
+    for (size_t i = 0; i < elements.size(); ++i) {
+      ASSERT_EQ(sqlite3_column_int64(stmt_.get(), static_cast<int>(i)),
+                elements[i]);
+    }
+  }
+
+ protected:
+  SqliteEngine engine_;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   ScopedStmt stmt_;
 };
 

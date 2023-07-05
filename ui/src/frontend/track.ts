@@ -13,12 +13,24 @@
 // limitations under the License.
 
 import m from 'mithril';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 
 import {assertExists} from '../base/logging';
 import {Engine} from '../common/engine';
 import {TrackState} from '../common/state';
 import {TrackData} from '../common/track_data';
+=======
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+import {assertExists} from '../base/logging';
+import {Engine} from '../common/engine';
+import {TrackState} from '../common/state';
+import {TPTime} from '../common/time';
+import {TrackData} from '../common/track_data';
+
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {checkerboard} from './checkerboard';
 import {globals} from './globals';
 import {TrackButtonAttrs} from './track_panel';
@@ -130,9 +142,17 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
   render(ctx: CanvasRenderingContext2D) {
     globals.frontendLocalState.addVisibleTrack(this.trackState.id);
     if (this.data() === undefined && !this.frontendOnly) {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
       const {visibleWindowTime, timeScale} = globals.frontendLocalState;
       const startPx = Math.floor(timeScale.timeToPx(visibleWindowTime.start));
       const endPx = Math.ceil(timeScale.timeToPx(visibleWindowTime.end));
+=======
+      const {visibleWindowTime, visibleTimeScale} = globals.frontendLocalState;
+      const startPx =
+          Math.floor(visibleTimeScale.hpTimeToPx(visibleWindowTime.start));
+      const endPx =
+          Math.ceil(visibleTimeScale.hpTimeToPx(visibleWindowTime.end));
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       checkerboard(ctx, this.getHeight(), startPx, endPx);
     } else {
       this.renderCanvas(ctx);
@@ -175,7 +195,11 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
     y -= 10;
 
     // Ensure the box is on screen:
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     const endPx = globals.frontendLocalState.timeScale.endPx;
+=======
+    const endPx = globals.frontendLocalState.visibleTimeScale.pxSpan.end;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     if (x + width > endPx) {
       x -= x + width - endPx;
     }
@@ -205,7 +229,11 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
   // only for track types that support slices e.g. chrome_slice, async_slices
   // tStart - slice start time in seconds, tEnd - slice end time in seconds,
   // depth - slice depth
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   getSliceRect(_tStart: number, _tEnd: number, _depth: number): SliceRect
+=======
+  getSliceRect(_tStart: TPTime, _tEnd: TPTime, _depth: number): SliceRect
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       |undefined {
     return undefined;
   }

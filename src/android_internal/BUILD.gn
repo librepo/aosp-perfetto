@@ -32,6 +32,7 @@ if (perfetto_build_with_android) {
       "health_hal.cc",
       "incident_service.cc",
       "power_stats.cc",
+      "statsd.cc",
       "statsd_logging.cc",
       "tracing_service_proxy.cc",
     ]
@@ -53,7 +54,11 @@ if (perfetto_build_with_android) {
       "services",
       "tracingproxy",
       "utils",
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
       "libstatspull",
+=======
+      "statspull",
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     ]
 
     # This target should never depend on any other perfetto target to avoid ODR

@@ -167,6 +167,7 @@ class PERFETTO_EXPORT_COMPONENT DataSourceType {
   InstancesIterator BeginIteration(
       uint32_t cached_instances,
       DataSourceThreadLocalState* tls_state,
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
       typename TracePointTraits::TracePointData trace_point_data)
       PERFETTO_ALWAYS_INLINE {
     InstancesIterator it{};
@@ -187,6 +188,26 @@ class PERFETTO_EXPORT_COMPONENT DataSourceType {
                      DataSourceThreadLocalState* tls_state,
                      typename TracePointTraits::TracePointData trace_point_data)
       PERFETTO_ALWAYS_INLINE {
+=======
+      typename TracePointTraits::TracePointData trace_point_data) {
+    InstancesIterator it{};
+    it.cached_instances = cached_instances;
+    FirstActiveInstance<TracePointTraits>(&it, tls_state, trace_point_data);
+    return it;
+  }
+
+  // Advances `*iterator` to point to the next active instance of this data
+  // source type.
+  //
+  // `tls_state` is the thread local pointer obtained from TracePrologue.
+  //
+  // `TracePointTraits` and `trace_point_data` are customization point for
+  // getting the active instances bitmap.
+  template <typename TracePointTraits>
+  void NextIteration(InstancesIterator* iterator,
+                     DataSourceThreadLocalState* tls_state,
+                     typename TracePointTraits::TracePointData trace_point_data) {
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     iterator->i++;
     FirstActiveInstance<TracePointTraits>(iterator, tls_state,
                                           trace_point_data);

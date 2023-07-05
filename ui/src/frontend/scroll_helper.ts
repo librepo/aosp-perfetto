@@ -13,15 +13,19 @@
 // limitations under the License.
 
 import {Actions} from '../common/actions';
+import {
+  HighPrecisionTime,
+  HighPrecisionTimeSpan,
+} from '../common/high_precision_time';
 import {getContainingTrackId} from '../common/state';
-import {fromNs, TimeSpan, toNs} from '../common/time';
+import {TPTime} from '../common/time';
 
 import {globals} from './globals';
 
-const INCOMPLETE_SLICE_TIME_S = 0.00003;
 
 // Given a timestamp, if |ts| is not currently in view move the view to
 // center |ts|, keeping the same zoom level.
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 export function horizontalScrollToTs(ts: number) {
   const startNs = toNs(globals.frontendLocalState.visibleWindowTime.start);
   const endNs = toNs(globals.frontendLocalState.visibleWindowTime.end);
@@ -30,6 +34,18 @@ export function horizontalScrollToTs(ts: number) {
     // TODO(hjd): This is an ugly jump, we should do a smooth pan instead.
     globals.frontendLocalState.updateVisibleTime(new TimeSpan(
         fromNs(ts - currentViewNs / 2), fromNs(ts + currentViewNs / 2)));
+=======
+export function horizontalScrollToTs(ts: TPTime) {
+  const time = HighPrecisionTime.fromTPTime(ts);
+  const visibleWindow = globals.frontendLocalState.visibleWindowTime;
+  if (!visibleWindow.contains(time)) {
+    // TODO(hjd): This is an ugly jump, we should do a smooth pan instead.
+    const halfDuration = visibleWindow.duration.divide(2);
+    const newStart = time.sub(halfDuration);
+    const newWindow = new HighPrecisionTimeSpan(
+        newStart, newStart.add(visibleWindow.duration));
+    globals.frontendLocalState.updateVisibleTime(newWindow);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 }
 
@@ -46,6 +62,7 @@ export function horizontalScrollToTs(ts: number) {
 //   to cover 1/5 of the viewport.
 // - Otherwise, preserve the zoom range.
 export function focusHorizontalRange(
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     startTs: number, endTs: number, viewPercentage?: number) {
   const visibleDur = globals.frontendLocalState.visibleWindowTime.end -
       globals.frontendLocalState.visibleWindowTime.start;
@@ -55,7 +72,30 @@ export function focusHorizontalRange(
   if (toNs(selectDur) === -1) {  // Unfinished slice
     selectDur = INCOMPLETE_SLICE_TIME_S;
     endTs = startTs;
+=======
+    start: TPTime, end: TPTime, viewPercentage?: number) {
+  console.log('focusHorizontalRange', start, end);
+  const visible = globals.frontendLocalState.visibleWindowTime;
+  const trace = globals.stateTraceTime();
+  const select = HighPrecisionTimeSpan.fromTpTime(start, end);
+
+  if (viewPercentage !== undefined) {
+    if (viewPercentage <= 0.0 || viewPercentage > 1.0) {
+      console.warn(
+          'Invalid value for [viewPercentage]. ' +
+              'Value must be between 0.0 (exclusive) and 1.0 (inclusive).',
+      );
+      // Default to 50%.
+      viewPercentage = 0.5;
+    }
+    const paddingPercentage = 1.0 - viewPercentage;
+    const paddingTime = select.duration.multiply(paddingPercentage);
+    const halfPaddingTime = paddingTime.divide(2);
+    globals.frontendLocalState.updateVisibleTime(select.pad(halfPaddingTime));
+    return;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 
   if (viewPercentage !== undefined) {
     if (viewPercentage <= 0.0 || viewPercentage > 1.0) {
@@ -79,6 +119,39 @@ export function focusHorizontalRange(
     globals.frontendLocalState.updateVisibleTime(
         new TimeSpan(startTs - (selectDur * 2), endTs + (selectDur * 2)));
     return;
+=======
+  // If the range is too large to fit on the current zoom level, resize.
+  if (select.duration.gt(visible.duration.multiply(0.5))) {
+    const paddedRange = select.pad(select.duration.multiply(2));
+    globals.frontendLocalState.updateVisibleTime(paddedRange);
+    return;
+  }
+  // Calculate the new visible window preserving the zoom level.
+  let newStart = select.midpoint.sub(visible.duration.divide(2));
+  let newEnd = select.midpoint.add(visible.duration.divide(2));
+
+  // Adjust the new visible window if it intersects with the trace boundaries.
+  // It's needed to make the "update the zoom level if visible window doesn't
+  // change" logic reliable.
+  if (newEnd.gt(trace.end)) {
+    newStart = trace.end.sub(visible.duration);
+    newEnd = trace.end;
+  }
+  if (newStart.lt(trace.start)) {
+    newStart = trace.start;
+    newEnd = trace.start.add(visible.duration);
+  }
+
+  const view = new HighPrecisionTimeSpan(newStart, newEnd);
+
+  // If preserving the zoom doesn't change the visible window, update the zoom
+  // level.
+  if (view.start.eq(visible.start) && view.end.eq(visible.end)) {
+    const padded = select.pad(select.duration.multiply(2));
+    globals.frontendLocalState.updateVisibleTime(padded);
+  } else {
+    globals.frontendLocalState.updateVisibleTime(view);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
   const midpointTs = (endTs + startTs) / 2;
   // Calculate the new visible window preserving the zoom level.
@@ -155,9 +228,19 @@ export function verticalScrollToTrack(
 
 // Scroll vertically and horizontally to reach track (|trackId|) at |ts|.
 export function scrollToTrackAndTs(
-    trackId: string|number|undefined, ts: number, openGroup = false) {
+    trackId: string|number|undefined, ts: TPTime, openGroup = false) {
   if (trackId !== undefined) {
     verticalScrollToTrack(trackId, openGroup);
   }
   horizontalScrollToTs(ts);
 }
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+
+// Scroll vertically and horizontally to a track and time range
+export function reveal(
+    trackId: string|number, start: TPTime, end: TPTime, openGroup = false) {
+  verticalScrollToTrack(trackId, openGroup);
+  focusHorizontalRange(start, end);
+}
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)

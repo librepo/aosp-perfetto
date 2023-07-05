@@ -24,6 +24,7 @@ import synth_common
 from synth_common import ms_to_ns
 trace = synth_common.create_trace()
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 
 class Helper:
 
@@ -69,6 +70,11 @@ class Helper:
 
 
 helper = Helper(trace, start_id=1234, start_gesture_id=5678)
+=======
+from chrome_scroll_helper import ChromeScrollHelper
+
+helper = ChromeScrollHelper(trace, start_id=1234, start_gesture_id=5678)
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 helper.begin(from_ms=0, dur_ms=10)
 helper.update(from_ms=15, dur_ms=10)

@@ -73,9 +73,16 @@ class SchedEventTracker : public Destructible {
   void PushSchedWakingCompact(uint32_t cpu,
                               int64_t ts,
                               uint32_t wakee_pid,
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
                               int32_t target_cpu,
                               int32_t prio,
                               StringId comm_id);
+=======
+                              uint16_t target_cpu,
+                              uint16_t prio,
+                              StringId comm_id,
+                              uint16_t common_flags);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
  private:
   // Information retained from the preceding sched_switch seen on a given cpu.

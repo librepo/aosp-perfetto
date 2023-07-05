@@ -27,21 +27,45 @@
 namespace perfetto {
 namespace trace_processor {
 
-// Implements the SQLite table interface for db tables.
-class DbSqliteTable : public SqliteTable {
- public:
-  enum class TableComputation {
-    // Mode when the table is static (i.e. passed in at construction
-    // time).
-    kStatic,
+enum class DbSqliteTableComputation {
+  // Mode when the table is static (i.e. passed in at construction
+  // time).
+  kStatic,
 
+  // Mode when table is dynamically computed at filter time.
+  kDynamic,
+};
+
+struct DbSqliteTableContext {
+  QueryCache* cache;
+  DbSqliteTableComputation computation;
+
+  // Only valid when computation == TableComputation::kStatic.
+  const Table* static_table;
+
+  // Only valid when computation == TableComputation::kDynamic.
+  std::unique_ptr<TableFunction> generator;
+};
+
+// Implements the SQLite table interface for db tables.
+class DbSqliteTable final
+    : public TypedSqliteTable<DbSqliteTable, DbSqliteTableContext> {
+ public:
+  using TableComputation = DbSqliteTableComputation;
+  using Context = DbSqliteTableContext;
+
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     // Mode when table is dynamically computed at filter time.
     kDynamic,
   };
 
   class Cursor : public SqliteTable::Cursor {
+=======
+  class Cursor final : public SqliteTable::BaseCursor {
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
    public:
     Cursor(DbSqliteTable*, QueryCache*);
+    ~Cursor() final;
 
     Cursor(Cursor&&) noexcept = default;
     Cursor& operator=(Cursor&&) = default;
@@ -49,10 +73,17 @@ class DbSqliteTable : public SqliteTable {
     // Implementation of SqliteTable::Cursor.
     base::Status Filter(const QueryConstraints& qc,
                         sqlite3_value** argv,
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
                         FilterHistory) override;
     base::Status Next() override;
     bool Eof() override;
     base::Status Column(sqlite3_context*, int N) override;
+=======
+                        FilterHistory);
+    base::Status Next();
+    bool Eof();
+    base::Status Column(sqlite3_context*, int N);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
    private:
     enum class Mode {
@@ -109,6 +140,7 @@ class DbSqliteTable : public SqliteTable {
     double cost;
     uint32_t rows;
   };
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   struct Context {
     QueryCache* cache;
     TableComputation computation;
@@ -128,17 +160,26 @@ class DbSqliteTable : public SqliteTable {
   static void RegisterTable(sqlite3* db,
                             QueryCache* cache,
                             std::unique_ptr<TableFunction> generator);
+=======
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
   DbSqliteTable(sqlite3*, Context context);
-  virtual ~DbSqliteTable() override;
+  virtual ~DbSqliteTable() final;
 
   // Table implementation.
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   base::Status Init(int,
                     const char* const*,
                     SqliteTable::Schema*) override final;
   std::unique_ptr<SqliteTable::Cursor> CreateCursor() override;
   base::Status ModifyConstraints(QueryConstraints*) override final;
   int BestIndex(const QueryConstraints&, BestIndexInfo*) override final;
+=======
+  base::Status Init(int, const char* const*, SqliteTable::Schema*) final;
+  std::unique_ptr<SqliteTable::BaseCursor> CreateCursor() final;
+  base::Status ModifyConstraints(QueryConstraints*) final;
+  int BestIndex(const QueryConstraints&, BestIndexInfo*) final;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
   // These static functions are useful to allow other callers to make use
   // of them.

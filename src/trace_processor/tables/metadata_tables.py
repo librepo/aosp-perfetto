@@ -170,6 +170,7 @@ RAW_TABLE = Table(
         C('cpu', CppUint32()),
         C('utid', CppTableId(THREAD_TABLE)),
         C('arg_set_id', CppUint32()),
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     ],
     tabledoc=TableDoc(
         doc='''
@@ -210,6 +211,51 @@ FTRACE_EVENT_TABLE = Table(
       be empty if raw ftrace parsing has been disabled.
     ''',
         group='Misc',
+=======
+        C('common_flags', CppUint32())
+    ],
+    tabledoc=TableDoc(
+        doc='''
+          Contains 'raw' events from the trace for some types of events. This
+          table only exists for debugging purposes and should not be relied on
+          in production usecases (i.e. metrics, standard library etc).
+        ''',
+        group='Events',
+        columns={
+            'arg_set_id':
+                ColumnDoc(
+                    'The set of key/value pairs associated with this event.',
+                    joinable='args.arg_set_id'),
+            'ts':
+                'The timestamp of this event.',
+            'name':
+                '''
+                  The name of the event. For ftrace events, this will be the
+                  ftrace event name.
+                ''',
+            'cpu':
+                'The CPU this event was emitted on.',
+            'utid':
+                'The thread this event was emitted on.',
+            'common_flags':
+                'Ftrace event flags for this event. Currently only emitted for sched_waking events.'
+        }))
+
+FTRACE_EVENT_TABLE = Table(
+    python_module=__file__,
+    class_name='FtraceEventTable',
+    sql_name='ftrace_event',
+    parent=RAW_TABLE,
+    columns=[],
+    tabledoc=TableDoc(
+        doc='''
+          Contains all the ftrace events in the trace. This table exists only
+          for debugging purposes and should not be relied on in production
+          usecases (i.e. metrics, standard library etc). Note also that this
+          table might be empty if raw ftrace parsing has been disabled.
+        ''',
+        group='Events',
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
         columns={}))
 
 ARG_TABLE = Table(

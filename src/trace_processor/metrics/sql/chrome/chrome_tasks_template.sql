@@ -427,6 +427,10 @@ scheduler_tasks_with_mojo AS (
   WHERE
     s1.posted_from IN (
       "mojo/public/cpp/system/simple_watcher.cc:Notify",
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+      "mojo/public/cpp/system/simple_watcher.cc:ArmOrNotify",
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       "mojo/public/cpp/bindings/lib/connector.cc:PostDispatchNextMessageFromPipe",
       "ipc/ipc_mojo_bootstrap.cc:Accept")
 ),

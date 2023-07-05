@@ -18,6 +18,7 @@ import {
   ConversionJobName,
   ConversionJobStatus,
 } from '../common/conversion_jobs';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import traceconv from '../gen/traceconv';
 
 const selfWorker = self as {} as Worker;
@@ -188,6 +189,178 @@ function isConvertTraceToPprof(msg: Args): msg is ConvertTraceToPprofArgs {
 
 async function ConvertTraceToPprof(
 trace: Blob, pid: number, ts: number) {
+=======
+import {TPTime} from '../common/time';
+import traceconv from '../gen/traceconv';
+
+const selfWorker = self as {} as Worker;
+
+// TODO(hjd): The trace ends up being copied too many times due to how
+// blob works. We should reduce the number of copies.
+
+type Format = 'json'|'systrace';
+type Args = ConvertTraceAndDownloadArgs|ConvertTraceAndOpenInLegacyArgs|
+    ConvertTraceToPprofArgs;
+
+function updateStatus(status: string) {
+  selfWorker.postMessage({
+    kind: 'updateStatus',
+    status,
+  });
+}
+
+function updateJobStatus(name: ConversionJobName, status: ConversionJobStatus) {
+  selfWorker.postMessage({
+    kind: 'updateJobStatus',
+    name,
+    status,
+  });
+}
+
+function downloadFile(buffer: Uint8Array, name: string) {
+  selfWorker.postMessage({
+    kind: 'downloadFile',
+    buffer,
+    name,
+  }, [buffer.buffer]);
+}
+
+function openTraceInLegacy(buffer: Uint8Array) {
+  selfWorker.postMessage({
+    kind: 'openTraceInLegacy',
+    buffer,
+  });
+}
+
+function forwardError(error: string) {
+  selfWorker.postMessage({
+    kind: 'error',
+    error,
+  });
+}
+
+function fsNodeToBuffer(fsNode: traceconv.FileSystemNode): Uint8Array {
+  const fileSize = assertExists(fsNode.usedBytes);
+  return new Uint8Array(fsNode.contents.buffer, 0, fileSize);
+}
+
+async function runTraceconv(trace: Blob, args: string[]) {
+  const deferredRuntimeInitialized = defer<void>();
+  const module = traceconv({
+    noInitialRun: true,
+    locateFile: (s: string) => s,
+    print: updateStatus,
+    printErr: updateStatus,
+    onRuntimeInitialized: () => deferredRuntimeInitialized.resolve(),
+  });
+  await deferredRuntimeInitialized;
+  module.FS.mkdir('/fs');
+  module.FS.mount(
+      assertExists(module.FS.filesystems.WORKERFS),
+      {blobs: [{name: 'trace.proto', data: trace}]},
+      '/fs');
+  updateStatus('Converting trace');
+  module.callMain(args);
+  updateStatus('Trace conversion completed');
+  return module;
+}
+
+interface ConvertTraceAndDownloadArgs {
+  kind: 'ConvertTraceAndDownload';
+  trace: Blob;
+  format: Format;
+  truncate?: 'start'|'end';
+}
+
+function isConvertTraceAndDownload(msg: Args):
+    msg is ConvertTraceAndDownloadArgs {
+  if (msg.kind !== 'ConvertTraceAndDownload') {
+    return false;
+  }
+  if (msg.trace === undefined) {
+    throw new Error('ConvertTraceAndDownloadArgs missing trace');
+  }
+  if (msg.format !== 'json' && msg.format !== 'systrace') {
+    throw new Error('ConvertTraceAndDownloadArgs has bad format');
+  }
+  return true;
+}
+
+async function ConvertTraceAndDownload(
+    trace: Blob,
+    format: Format,
+    truncate?: 'start'|'end'): Promise<void> {
+  const jobName = format === 'json' ? 'convert_json' : 'convert_systrace';
+  updateJobStatus(jobName, ConversionJobStatus.InProgress);
+  const outPath = '/trace.json';
+  const args: string[] = [format];
+  if (truncate !== undefined) {
+    args.push('--truncate', truncate);
+  }
+  args.push('/fs/trace.proto', outPath);
+  try {
+    const module = await runTraceconv(trace, args);
+    const fsNode = module.FS.lookupPath(outPath).node;
+    downloadFile(fsNodeToBuffer(fsNode), `trace.${format}`);
+    module.FS.unlink(outPath);
+  } finally {
+    updateJobStatus(jobName, ConversionJobStatus.NotRunning);
+  }
+}
+
+interface ConvertTraceAndOpenInLegacyArgs {
+  kind: 'ConvertTraceAndOpenInLegacy';
+  trace: Blob;
+  truncate?: 'start'|'end';
+}
+
+function isConvertTraceAndOpenInLegacy(msg: Args):
+    msg is ConvertTraceAndOpenInLegacyArgs {
+  if (msg.kind !== 'ConvertTraceAndOpenInLegacy') {
+    return false;
+  }
+  return true;
+}
+
+async function ConvertTraceAndOpenInLegacy(
+trace: Blob, truncate?: 'start'|'end') {
+  const jobName = 'open_in_legacy';
+  updateJobStatus(jobName, ConversionJobStatus.InProgress);
+  const outPath = '/trace.json';
+  const args: string[] = ['json'];
+  if (truncate !== undefined) {
+    args.push('--truncate', truncate);
+  }
+  args.push('/fs/trace.proto', outPath);
+  try {
+    const module = await runTraceconv( trace, args);
+    const fsNode = module.FS.lookupPath(outPath).node;
+    const data = fsNode.contents.buffer;
+    const size = fsNode.usedBytes;
+    const buffer = new Uint8Array(data, 0, size);
+    openTraceInLegacy(buffer);
+    module.FS.unlink(outPath);
+  } finally {
+    updateJobStatus(jobName, ConversionJobStatus.NotRunning);
+  }
+}
+
+interface ConvertTraceToPprofArgs {
+  kind: 'ConvertTraceToPprof';
+  trace: Blob;
+  pid: number;
+  ts: TPTime;
+}
+
+function isConvertTraceToPprof(msg: Args): msg is ConvertTraceToPprofArgs {
+  if (msg.kind !== 'ConvertTraceToPprof') {
+    return false;
+  }
+  return true;
+}
+
+async function ConvertTraceToPprof(trace: Blob, pid: number, ts: TPTime) {
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   const jobName = 'convert_pprof';
   updateJobStatus(jobName, ConversionJobStatus.InProgress);
   const args = [

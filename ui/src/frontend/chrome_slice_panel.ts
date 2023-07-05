@@ -17,7 +17,13 @@ import m from 'mithril';
 import {sqliteString} from '../base/string_utils';
 import {Actions} from '../common/actions';
 import {Arg, ArgsTree, isArgTreeArray, isArgTreeMap} from '../common/arg_types';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {timeToCode} from '../common/time';
+=======
+import {EngineProxy} from '../common/engine';
+import {runQuery} from '../common/queries';
+import {TPDuration, tpDurationToSeconds, tpTimeToCode} from '../common/time';
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 import {FlowPoint, globals, SliceDetails} from './globals';
 import {PanelSize} from './panel';
@@ -52,6 +58,85 @@ const ITEMS: ContextMenuItem[] = [
          ORDER BY client_dur DESC`,
         'Binder by TXN',
         ),
+  },
+  {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+    name: 'Lock graph',
+    shouldDisplay: (slice: SliceDetails) => slice.id !== undefined,
+    getAction: (slice: SliceDetails) => runQueryInNewTab(
+        `SELECT IMPORT('android.monitor_contention');
+         DROP TABLE IF EXISTS FAST;
+         CREATE TABLE FAST
+         AS
+         WITH slice_process AS (
+         SELECT process.name, process.upid FROM slice
+         JOIN thread_track ON thread_track.id = slice.track_id
+         JOIN thread USING(utid)
+         JOIN process USING(upid)
+         WHERE slice.id = ${slice.id!}
+         )
+         SELECT *,
+         IIF(blocked_thread_name LIKE 'binder:%', 'binder', blocked_thread_name)
+          AS blocked_thread_name_norm,
+         IIF(blocking_thread_name LIKE 'binder:%', 'binder', blocking_thread_name)
+          AS blocking_thread_name_norm
+         FROM android_monitor_contention_chain, slice_process
+         WHERE android_monitor_contention_chain.upid = slice_process.upid;
+
+         WITH
+         R AS (
+         SELECT
+           id,
+           dur,
+           CAT_STACKS(blocked_thread_name_norm || ':' || short_blocked_method,
+             blocking_thread_name_norm || ':' || short_blocking_method) AS stack
+         FROM FAST
+         WHERE parent_id IS NULL
+         UNION ALL
+         SELECT
+         c.id,
+         c.dur AS dur,
+         CAT_STACKS(stack, blocking_thread_name_norm || ':' || short_blocking_method) AS stack
+         FROM FAST c, R AS p
+         WHERE p.id = c.parent_id
+         )
+         SELECT TITLE.process_name, EXPERIMENTAL_PROFILE(stack, 'duration', 'ns', dur) AS pprof
+         FROM R, (SELECT process_name FROM FAST LIMIT 1) TITLE;`,
+        'Lock graph',
+        ),
+  },
+];
+
+function getSliceContextMenuItems(slice: SliceDetails): PopupMenuItem[] {
+  return ITEMS.filter((item) => item.shouldDisplay(slice)).map((item) => {
+    return {
+      itemType: 'regular',
+      text: item.name,
+      callback: () => item.getAction(slice),
+    };
+  });
+=======
+    name: 'Binder call names',
+    shouldDisplay: () => true,
+    getAction: (slice: SliceDetails) => {
+      const engine = getEngine();
+      if (engine === undefined) return;
+      runQuery(`SELECT IMPORT('android.binder');`, engine)
+          .then(
+              () => runQueryInNewTab(
+                  `
+                SELECT s.ts, s.dur, tx.aidl_name AS name, s.id
+                FROM android_sync_binder_metrics_by_txn tx
+                  JOIN slice s ON tx.binder_txn_id = s.id
+                  JOIN thread_track ON s.track_id = thread_track.id
+                  JOIN thread USING (utid)
+                  JOIN process USING (upid)
+                WHERE aidl_name IS NOT NULL
+                  AND pid = ${slice.pid}
+                  AND tid = ${slice.tid}`,
+                  `Binder names (${slice.processName}:${slice.tid})`,
+                  ));
+    },
   },
   {
     name: 'Lock graph',
@@ -108,6 +193,16 @@ function getSliceContextMenuItems(slice: SliceDetails): PopupMenuItem[] {
       callback: () => item.getAction(slice),
     };
   });
+}
+
+function getEngine(): EngineProxy|undefined {
+  const engineId = globals.getCurrentEngine()?.id;
+  if (engineId === undefined) {
+    return undefined;
+  }
+  const engine = globals.engines.get(engineId)?.getProxy('SlicePanel');
+  return engine;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }
 
 // Table row contents is one of two things:
@@ -261,6 +356,7 @@ export class ChromeSliceDetailsPanel extends SlicePanel {
           !sliceInfo.category || sliceInfo.category === '[NULL]' ?
               'N/A' :
               sliceInfo.category);
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
       defaultBuilder.add('Start time', timeToCode(sliceInfo.ts));
       if (sliceInfo.absTime !== undefined) {
         defaultBuilder.add('Absolute Time', sliceInfo.absTime);
@@ -274,6 +370,25 @@ export class ChromeSliceDetailsPanel extends SlicePanel {
         const threadDurFractionSuffix = sliceInfo.threadDur === -1 ?
             '' :
             ` (${(sliceInfo.threadDur / sliceInfo.dur * 100).toFixed(2)}%)`;
+=======
+      defaultBuilder.add(
+          'Start time',
+          tpTimeToCode(sliceInfo.ts - globals.state.traceTime.start));
+      if (sliceInfo.absTime !== undefined) {
+        defaultBuilder.add('Absolute Time', sliceInfo.absTime);
+      }
+      defaultBuilder.add(
+          'Duration', this.computeDuration(sliceInfo.ts, sliceInfo.dur));
+      if (sliceInfo.threadTs !== undefined &&
+          sliceInfo.threadDur !== undefined) {
+        // If we have valid thread duration, also display a percentage of
+        // |threadDur| compared to |dur|.
+        const ratio = tpDurationToSeconds(sliceInfo.threadDur) /
+            tpDurationToSeconds(sliceInfo.dur);
+        const threadDurFractionSuffix = sliceInfo.threadDur === -1n ?
+            '' :
+            ` (${(ratio * 100).toFixed(2)}%)`;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
         defaultBuilder.add(
             'Thread duration',
             this.computeDuration(sliceInfo.threadTs, sliceInfo.threadDur) +
@@ -313,6 +428,7 @@ export class ChromeSliceDetailsPanel extends SlicePanel {
   }
 
   private fillFlowPanel(
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
       name: string, flows: {flow: FlowPoint, dur: number}[],
       includeProcessName: boolean, result: Map<string, TableBuilder>) {
     if (flows.length === 0) return;
@@ -328,6 +444,23 @@ export class ChromeSliceDetailsPanel extends SlicePanel {
             flow.sliceChromeCustomName,
       });
       builder.add('Delay', timeToCode(dur));
+=======
+      name: string, flows: {flow: FlowPoint, dur: TPDuration}[],
+      includeProcessName: boolean, result: Map<string, TableBuilder>) {
+    if (flows.length === 0) return;
+
+    const builder = new TableBuilder();
+    for (const {flow, dur} of flows) {
+      builder.add('Slice', {
+        kind: 'SLICE',
+        sliceId: flow.sliceId,
+        trackId: globals.state.uiTrackIdByTraceTrackId[flow.trackId],
+        description: flow.sliceChromeCustomName === undefined ?
+            flow.sliceName :
+            flow.sliceChromeCustomName,
+      });
+      builder.add('Delay', tpTimeToCode(dur));
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       builder.add(
           'Thread',
           includeProcessName ? `${flow.threadName} (${flow.processName})` :

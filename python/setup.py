@@ -8,7 +8,11 @@ setup(
     ],
     package_data={'perfetto.trace_processor': ['*.descriptor']},
     include_package_data=True,
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     version='0.6.0',
+=======
+    version='0.7.0',
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     license='apache-2.0',
     description='Python API for Perfetto\'s Trace Processor',
     author='Perfetto',

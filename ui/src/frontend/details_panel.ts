@@ -17,9 +17,18 @@ import m from 'mithril';
 import {Actions} from '../common/actions';
 import {isEmptyData} from '../common/aggregation_data';
 import {LogExists, LogExistsKey} from '../common/logs';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {addSelectionChangeObserver} from '../common/selection_observer';
 import {Selection} from '../common/state';
 import {DebugSliceDetailsTab} from '../tracks/debug/details_tab';
+=======
+import {pluginManager} from '../common/plugins';
+import {addSelectionChangeObserver} from '../common/selection_observer';
+import {Selection} from '../common/state';
+import {DebugSliceDetailsTab} from '../tracks/debug/details_tab';
+import {SCROLL_JANK_PLUGIN_ID} from '../tracks/scroll_jank';
+import {TOP_LEVEL_SCROLL_KIND} from '../tracks/scroll_jank/scroll_track';
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 import {AggregationPanel} from './aggregation_panel';
 import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
@@ -36,7 +45,11 @@ import {FtracePanel} from './ftrace_panel';
 import {globals} from './globals';
 import {LogPanel} from './logs_panel';
 import {NotesEditorTab} from './notes_panel';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {AnyAttrsVnode, PanelContainer} from './panel_container';
+=======
+import {AnyAttrsVnode} from './panel_container';
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {PivotTable} from './pivot_table';
 import {SliceDetailsPanel} from './slice_details_panel';
 import {ThreadStateTab} from './thread_state_tab';
@@ -45,6 +58,11 @@ const UP_ICON = 'keyboard_arrow_up';
 const DOWN_ICON = 'keyboard_arrow_down';
 const DRAG_HANDLE_HEIGHT_PX = 28;
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+export const CURRENT_SELECTION_TAG = 'current_selection';
+
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 function getDetailsHeight() {
   // This needs to be a function instead of a const to ensure the CSS constants
   // have been initialized by the time we perform this calculation;
@@ -147,7 +165,7 @@ class DragHandle implements m.ClassComponent<DragHandleAttrs> {
               onclick: () => {
                 this.isClosed = false;
                 this.isFullscreen = true;
-                this.resize(this.fullscreenHeight);
+                this.resize(this.fullscreenHeight - DRAG_HANDLE_HEIGHT_PX);
                 globals.rafScheduler.scheduleFullRedraw();
               },
               title: 'Open fullscreen',
@@ -167,7 +185,7 @@ class DragHandle implements m.ClassComponent<DragHandleAttrs> {
                   this.isFullscreen = false;
                   this.isClosed = true;
                   this.previousHeight = this.height;
-                  this.resize(DRAG_HANDLE_HEIGHT_PX);
+                  this.resize(0);
                 }
                 globals.rafScheduler.scheduleFullRedraw();
               },
@@ -178,6 +196,7 @@ class DragHandle implements m.ClassComponent<DragHandleAttrs> {
 }
 
 function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   const currentSelectionTag = 'current_selection';
   const bottomTabList = globals.bottomTabList;
   if (!bottomTabList) return;
@@ -224,6 +243,58 @@ function handleSelectionChange(newSelection?: Selection, _?: Selection): void {
           id: newSelection.id,
         },
       });
+=======
+  const currentSelectionTag = CURRENT_SELECTION_TAG;
+  const bottomTabList = globals.bottomTabList;
+  if (!bottomTabList) return;
+  if (newSelection === undefined) {
+    bottomTabList.closeTabByTag(currentSelectionTag);
+    return;
+  }
+  switch (newSelection.kind) {
+    case 'NOTE':
+      bottomTabList.addTab({
+        kind: NotesEditorTab.kind,
+        tag: currentSelectionTag,
+        config: {
+          id: newSelection.id,
+        },
+      });
+      break;
+    case 'AREA':
+      if (newSelection.noteId !== undefined) {
+        bottomTabList.addTab({
+          kind: NotesEditorTab.kind,
+          tag: currentSelectionTag,
+          config: {
+            id: newSelection.noteId,
+          },
+        });
+      }
+      break;
+    case 'THREAD_STATE':
+      bottomTabList.addTab({
+        kind: ThreadStateTab.kind,
+        tag: currentSelectionTag,
+        config: {
+          id: newSelection.id,
+        },
+      });
+      break;
+    case 'DEBUG_SLICE':
+      bottomTabList.addTab({
+        kind: DebugSliceDetailsTab.kind,
+        tag: currentSelectionTag,
+        config: {
+          sqlTableName: newSelection.sqlTableName,
+          id: newSelection.id,
+        },
+      });
+      break;
+    case TOP_LEVEL_SCROLL_KIND:
+      pluginManager.onDetailsPanelSelectionChange(
+          SCROLL_JANK_PLUGIN_ID, newSelection);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       break;
     default:
       bottomTabList.closeTabByTag(currentSelectionTag);
@@ -381,8 +452,16 @@ export class DetailsPanel implements m.ClassComponent {
     }
 
     const panel = currentTabDetails?.vnode;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     const panels = panel ? [panel] : [];
+=======
 
+    if (!panel) {
+      return null;
+    }
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     return m(
         '.details-content',
         {
@@ -390,7 +469,14 @@ export class DetailsPanel implements m.ClassComponent {
             height: `${this.detailsHeight}px`,
             display: detailsPanels.length > 0 ? null : 'none',
           },
+=======
+    return [
+      m(DragHandle, {
+        resize: (height: number) => {
+          this.detailsHeight = Math.max(height, 0);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
         },
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
         m(DragHandle, {
           resize: (height: number) => {
             this.detailsHeight = Math.max(height, DRAG_HANDLE_HEIGHT_PX);
@@ -400,8 +486,24 @@ export class DetailsPanel implements m.ClassComponent {
             return {key: tab.key, name: tab.name};
           }),
           currentTabKey: currentTabDetails?.key,
+=======
+        height: this.detailsHeight,
+        tabs: detailsPanels.map((tab) => {
+          return {key: tab.key, name: tab.name};
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
         }),
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
         m('.details-panel-container.x-scrollable',
           m(PanelContainer, {doesScroll: true, panels, kind: 'DETAILS'})));
+=======
+        currentTabKey: currentTabDetails?.key,
+      }),
+      m('.details-panel-container',
+        {
+          style: {height: `${this.detailsHeight}px`},
+        },
+        panel),
+    ];
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 }

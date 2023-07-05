@@ -13,14 +13,18 @@
 // limitations under the License.
 
 export interface SearchSummary {
-  tsStarts: Float64Array;
-  tsEnds: Float64Array;
+  tsStarts: BigInt64Array;
+  tsEnds: BigInt64Array;
   count: Uint8Array;
 }
 
 export interface CurrentSearchResults {
   sliceIds: Float64Array;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   tsStarts: Float64Array;
+=======
+  tsStarts: BigInt64Array;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   utids: Float64Array;
   trackIds: string[];
   sources: string[];

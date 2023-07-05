@@ -24,10 +24,17 @@ perfetto_py_library("trace_processor_table_generator") {
 
 perfetto_py_library("trace_processor_stdlib_docs") {
   sources = [
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     "generators/stdlib_docs/parse.py",
     "generators/stdlib_docs/stdlib.py",
     "generators/stdlib_docs/utils.py",
     "generators/stdlib_docs/validate.py",
+=======
+    "generators/stdlib_docs/extractor.py",
+    "generators/stdlib_docs/parse.py",
+    "generators/stdlib_docs/types.py",
+    "generators/stdlib_docs/utils.py",
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   ]
 }
 

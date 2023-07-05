@@ -61,7 +61,11 @@ import {
   UtidToTrackSortKey,
   VisibleState,
 } from './state';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {toNs} from './time';
+=======
+import {TPDuration, TPTime} from './time';
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 export const DEBUG_SLICE_TRACK_KIND = 'DebugSliceTrack';
 
@@ -89,8 +93,13 @@ export interface PostedTrace {
 }
 
 export interface PostedScrollToRange {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   timeStart: number;
   timeEnd: number;
+=======
+  timeStart: TPTime;
+  timeEnd: TPTime;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   viewPercentage?: number;
 }
 
@@ -458,6 +467,18 @@ export const StateActions = {
     }
   },
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+  maybeSetPendingDeeplink(
+      state: StateDraft, args: {ts?: string, dur?: string, tid?: string}) {
+    state.pendingDeeplink = args;
+  },
+
+  clearPendingDeeplink(state: StateDraft, _: {}) {
+    state.pendingDeeplink = undefined;
+  },
+
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   // TODO(hjd): engine.ready should be a published thing. If it's part
   // of the state it interacts badly with permalinks.
   setEngineReady(
@@ -552,6 +573,7 @@ export const StateActions = {
 
   addAutomaticNote(
       state: StateDraft,
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
       args: {timestamp: number, color: string, text: string}): void {
     const id = generateNextId(state);
     state.notes[id] = {
@@ -564,6 +586,20 @@ export const StateActions = {
   },
 
   addNote(state: StateDraft, args: {timestamp: number, color: string}): void {
+=======
+      args: {timestamp: TPTime, color: string, text: string}): void {
+    const id = generateNextId(state);
+    state.notes[id] = {
+      noteType: 'DEFAULT',
+      id,
+      timestamp: args.timestamp,
+      color: args.color,
+      text: args.text,
+    };
+  },
+
+  addNote(state: StateDraft, args: {timestamp: TPTime, color: string}): void {
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     const id = generateNextId(state);
     state.notes[id] = {
       noteType: 'DEFAULT',
@@ -606,6 +642,7 @@ export const StateActions = {
   },
 
   markArea(state: StateDraft, args: {area: Area, persistent: boolean}): void {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     const areaId = generateNextId(state);
     assertTrue(args.area.endSec >= args.area.startSec);
     state.areas[areaId] = {
@@ -614,6 +651,12 @@ export const StateActions = {
       endSec: args.area.endSec,
       tracks: args.area.tracks,
     };
+=======
+    const {start, end, tracks} = args.area;
+    assertTrue(start <= end);
+    const areaId = generateNextId(state);
+    state.areas[areaId] = {id: areaId, start, end, tracks};
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     const noteId = args.persistent ? generateNextId(state) : '0';
     const color = args.persistent ? randomColor() : '#344596';
     state.notes[noteId] = {
@@ -667,7 +710,7 @@ export const StateActions = {
 
   selectCounter(
       state: StateDraft,
-      args: {leftTs: number, rightTs: number, id: number, trackId: string}):
+      args: {leftTs: TPTime, rightTs: TPTime, id: number, trackId: string}):
       void {
         state.currentSelection = {
           kind: 'COUNTER',
@@ -680,7 +723,11 @@ export const StateActions = {
 
   selectHeapProfile(
       state: StateDraft,
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
       args: {id: number, upid: number, ts: number, type: ProfileType}): void {
+=======
+      args: {id: number, upid: number, ts: TPTime, type: ProfileType}): void {
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     state.currentSelection = {
       kind: 'HEAP_PROFILE',
       id: args.id,
@@ -690,6 +737,7 @@ export const StateActions = {
     };
     this.openFlamegraph(state, {
       type: args.type,
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
       startNs: toNs(state.traceTime.startSec),
       endNs: args.ts,
       upids: [args.upid],
@@ -702,6 +750,20 @@ export const StateActions = {
     upid: number,
     leftTs: number,
     rightTs: number,
+=======
+      start: state.traceTime.start,
+      end: args.ts,
+      upids: [args.upid],
+      viewingOption: DEFAULT_VIEWING_OPTION,
+    });
+  },
+
+  selectPerfSamples(state: StateDraft, args: {
+    id: number,
+    upid: number,
+    leftTs: TPTime,
+    rightTs: TPTime,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     type: ProfileType
   }): void {
     state.currentSelection = {
@@ -714,6 +776,7 @@ export const StateActions = {
     };
     this.openFlamegraph(state, {
       type: args.type,
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
       startNs: args.leftTs,
       endNs: args.rightTs,
       upids: [args.upid],
@@ -733,6 +796,27 @@ export const StateActions = {
       upids: args.upids,
       startNs: args.startNs,
       endNs: args.endNs,
+=======
+      start: args.leftTs,
+      end: args.rightTs,
+      upids: [args.upid],
+      viewingOption: PERF_SAMPLES_KEY,
+    });
+  },
+
+  openFlamegraph(state: StateDraft, args: {
+    upids: number[],
+    start: TPTime,
+    end: TPTime,
+    type: ProfileType,
+    viewingOption: FlamegraphStateViewingOption
+  }): void {
+    state.currentFlamegraphState = {
+      kind: 'FLAMEGRAPH_STATE',
+      upids: args.upids,
+      start: args.start,
+      end: args.end,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       type: args.type,
       viewingOption: args.viewingOption,
       focusRegex: '',
@@ -740,7 +824,7 @@ export const StateActions = {
   },
 
   selectCpuProfileSample(
-      state: StateDraft, args: {id: number, utid: number, ts: number}): void {
+      state: StateDraft, args: {id: number, utid: number, ts: TPTime}): void {
     state.currentSelection = {
       kind: 'CPU_PROFILE_SAMPLE',
       id: args.id,
@@ -784,6 +868,7 @@ export const StateActions = {
   selectDebugSlice(state: StateDraft, args: {
     id: number,
     sqlTableName: string,
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     startS: number,
     durationS: number,
     trackId: string,
@@ -794,6 +879,35 @@ export const StateActions = {
       sqlTableName: args.sqlTableName,
       startS: args.startS,
       durationS: args.durationS,
+=======
+    start: TPTime,
+    duration: TPDuration,
+    trackId: string,
+  }): void {
+    state.currentSelection = {
+      kind: 'DEBUG_SLICE',
+      id: args.id,
+      sqlTableName: args.sqlTableName,
+      start: args.start,
+      duration: args.duration,
+      trackId: args.trackId,
+    };
+  },
+
+  selectTopLevelScrollSlice(state: StateDraft, args: {
+    id: number,
+    sqlTableName: string,
+    start: TPTime,
+    duration: TPTime,
+    trackId: string,
+  }): void {
+    state.currentSelection = {
+      kind: 'TOP_LEVEL_SCROLL',
+      id: args.id,
+      sqlTableName: args.sqlTableName,
+      start: args.start,
+      duration: args.duration,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       trackId: args.trackId,
     };
   },
@@ -893,6 +1007,7 @@ export const StateActions = {
   },
 
   selectArea(state: StateDraft, args: {area: Area}): void {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     const areaId = generateNextId(state);
     assertTrue(args.area.endSec >= args.area.startSec);
     state.areas[areaId] = {
@@ -901,10 +1016,17 @@ export const StateActions = {
       endSec: args.area.endSec,
       tracks: args.area.tracks,
     };
+=======
+    const {start, end, tracks} = args.area;
+    assertTrue(start <= end);
+    const areaId = generateNextId(state);
+    state.areas[areaId] = {id: areaId, start, end, tracks};
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     state.currentSelection = {kind: 'AREA', areaId};
   },
 
   editArea(state: StateDraft, args: {area: Area, areaId: string}): void {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     assertTrue(args.area.endSec >= args.area.startSec);
     state.areas[args.areaId] = {
       id: args.areaId,
@@ -912,6 +1034,11 @@ export const StateActions = {
       endSec: args.area.endSec,
       tracks: args.area.tracks,
     };
+=======
+    const {start, end, tracks} = args.area;
+    assertTrue(start <= end);
+    state.areas[args.areaId] = {id: args.areaId, start, end, tracks};
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   },
 
   reSelectArea(state: StateDraft, args: {areaId: string, noteId: string}):
@@ -1031,11 +1158,19 @@ export const StateActions = {
     state.searchIndex = args.index;
   },
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   setHoverCursorTimestamp(state: StateDraft, args: {ts: number}) {
     state.hoverCursorTimestamp = args.ts;
   },
 
   setHoveredNoteTimestamp(state: StateDraft, args: {ts: number}) {
+=======
+  setHoverCursorTimestamp(state: StateDraft, args: {ts: TPTime}) {
+    state.hoverCursorTimestamp = args.ts;
+  },
+
+  setHoveredNoteTimestamp(state: StateDraft, args: {ts: TPTime}) {
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     state.hoveredNoteTimestamp = args.ts;
   },
 

@@ -18,6 +18,7 @@ SELECT IMPORT('android.process_metadata');
 
 DROP VIEW IF EXISTS process_metadata_table;
 CREATE VIEW process_metadata_table AS
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 SELECT * FROM android_process_metadata;
 
 DROP VIEW IF EXISTS uid_package_count;
@@ -43,6 +44,35 @@ SELECT
   NULL_IF_EMPTY(AndroidProcessMetadata(
     'name', process_name,
     'uid', uid,
+=======
+SELECT android_process_metadata.*, pid FROM android_process_metadata
+JOIN process USING(upid);
+
+DROP VIEW IF EXISTS uid_package_count;
+CREATE VIEW uid_package_count AS
+SELECT * FROM internal_uid_package_count;
+
+DROP VIEW IF EXISTS process_metadata;
+CREATE VIEW process_metadata AS
+WITH upid_packages AS (
+  SELECT
+    upid,
+    RepeatedField(AndroidProcessMetadata_Package(
+      'package_name', package_list.package_name,
+      'apk_version_code', package_list.version_code,
+      'debuggable', package_list.debuggable
+    )) AS packages_for_uid
+  FROM process
+  JOIN package_list ON process.android_appid = package_list.uid
+  GROUP BY upid
+)
+SELECT
+  upid,
+  NULL_IF_EMPTY(AndroidProcessMetadata(
+    'name', process_name,
+    'uid', uid,
+    'pid', pid,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     'package', NULL_IF_EMPTY(AndroidProcessMetadata_Package(
       'package_name', package_name,
       'apk_version_code', version_code,

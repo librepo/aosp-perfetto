@@ -17,6 +17,7 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_NULL_OVERLAY_H_
 #define SRC_TRACE_PROCESSOR_DB_NULL_OVERLAY_H_
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 #include <variant>
 #include "perfetto/ext/base/status_or.h"
 #include "src/trace_processor/db/column.h"
@@ -42,6 +43,28 @@ class NullOverlay : public ColumnOverlay {
 };
 
 }  // namespace column
+=======
+#include "src/trace_processor/db/storage/storage.h"
+
+namespace perfetto {
+namespace trace_processor {
+namespace overlays {
+
+// Overlay responsible for operations related to column nullability.
+class NullOverlay {
+ public:
+  explicit NullOverlay(const BitVector* null_bv) : null_bv_(null_bv) {}
+
+  void Filter(FilterOp, SqlValue, RowMap&) const;
+  void StableSort(uint32_t* rows, uint32_t rows_size) const;
+
+ private:
+  // Vector of data nullability.
+  const BitVector* null_bv_;
+};
+
+}  // namespace overlays
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }  // namespace trace_processor
 }  // namespace perfetto
 

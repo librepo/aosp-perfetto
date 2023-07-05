@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {ColumnType} from 'src/common/query_result';
 import {fromNs, toNs} from '../common/time';
 import {globals} from './globals';
@@ -57,6 +58,35 @@ export function timestampFromSqlNanos(nanos: ColumnType): TPTimestamp {
 export function toTraceTime(ts: TPTimestamp): number {
   const traceStartNs = toNs(globals.state.traceTime.startSec);
   return fromNs(Number(ts - BigInt(traceStartNs)));
+=======
+import {TPTime} from '../common/time';
+
+import {globals} from './globals';
+
+// Type-safe aliases for various flavours of ints Trace Processor exposes
+// (e.g. timestamp or ids into a given SQL table) and functions to work with
+// them.
+//
+// These rely on TypeScript's type branding: extending a number with additional
+// compile-time-only type information, which prevents "implicit" conversions
+// between different ids.
+
+// Timestamp (in nanoseconds) in the same time domain as Trace Processor is
+// exposing.
+export type TPTimestamp = TPTime&{
+  __type: 'TPTimestamp'
+}
+
+export function asTPTimestamp(v: bigint): TPTimestamp;
+export function asTPTimestamp(v?: bigint): TPTimestamp|undefined;
+export function asTPTimestamp(v?: bigint): TPTimestamp|undefined {
+  return v as (TPTimestamp | undefined);
+}
+
+// TODO: unify this with common/time.ts.
+export function toTraceTime(ts: TPTimestamp): TPTime {
+  return ts - globals.state.traceTime.start;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }
 
 // Unique id for a process, id into |process| table.

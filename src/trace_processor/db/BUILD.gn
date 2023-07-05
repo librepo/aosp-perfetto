@@ -20,11 +20,15 @@ source_set("db") {
     "base_id.h",
     "column.cc",
     "column.h",
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     "column_overlay.h",
+=======
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     "column_storage.cc",
     "column_storage.h",
     "column_storage_overlay.h",
     "compare.h",
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     "null_overlay.h",
     "numeric_storage.cc",
     "numeric_storage.h",
@@ -33,6 +37,10 @@ source_set("db") {
     "storage.h",
     "storage_overlay.h",
     "storage_variants.h",
+=======
+    "null_overlay.cc",
+    "null_overlay.h",
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     "table.cc",
     "table.h",
     "typed_column.h",
@@ -47,6 +55,11 @@ source_set("db") {
     "../../../include/perfetto/trace_processor",
     "../containers",
     "../util:glob",
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+    "overlays",
+    "storage",
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   ]
 }
 
@@ -59,7 +72,10 @@ perfetto_unittest_source_set("unittests") {
   sources = [
     "column_storage_overlay_unittest.cc",
     "compare_unittest.cc",
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     "storage_unittest.cc",
+=======
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     "view_unittest.cc",
   ]
   deps = [

@@ -79,6 +79,7 @@ export class RecordingConfigUtils {
 
 export function genTraceConfig(
     uiCfg: RecordConfig, targetInfo: TargetInfo): TraceConfig {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   const androidApiLevel = (targetInfo.targetType === 'ANDROID') ?
       targetInfo.androidApiLevel :
       undefined;
@@ -130,6 +131,66 @@ export function genTraceConfig(
   let procThreadAssociationPolling = false;
   let procThreadAssociationFtrace = false;
   let trackInitialOomScore = false;
+=======
+  const isAndroid = targetInfo.targetType === 'ANDROID';
+  const androidApiLevel = isAndroid ? targetInfo.androidApiLevel : undefined;
+  const protoCfg = new TraceConfig();
+  protoCfg.durationMs = uiCfg.durationMs;
+
+  // Auxiliary buffer for slow-rate events.
+  // Set to 1/8th of the main buffer size, with reasonable limits.
+  let slowBufSizeKb = uiCfg.bufferSizeMb * (1024 / 8);
+  slowBufSizeKb = Math.min(slowBufSizeKb, 2 * 1024);
+  slowBufSizeKb = Math.max(slowBufSizeKb, 256);
+
+  // Main buffer for ftrace and other high-freq events.
+  const fastBufSizeKb = uiCfg.bufferSizeMb * 1024 - slowBufSizeKb;
+
+  protoCfg.buffers.push(new BufferConfig());
+  protoCfg.buffers.push(new BufferConfig());
+  protoCfg.buffers[0].sizeKb = fastBufSizeKb;
+  protoCfg.buffers[1].sizeKb = slowBufSizeKb;
+
+  if (uiCfg.mode === 'STOP_WHEN_FULL') {
+    protoCfg.buffers[0].fillPolicy = BufferConfig.FillPolicy.DISCARD;
+    protoCfg.buffers[1].fillPolicy = BufferConfig.FillPolicy.DISCARD;
+  } else {
+    protoCfg.buffers[0].fillPolicy = BufferConfig.FillPolicy.RING_BUFFER;
+    protoCfg.buffers[1].fillPolicy = BufferConfig.FillPolicy.RING_BUFFER;
+    protoCfg.flushPeriodMs = 30000;
+    if (uiCfg.mode === 'LONG_TRACE') {
+      protoCfg.writeIntoFile = true;
+      protoCfg.fileWritePeriodMs = uiCfg.fileWritePeriodMs;
+      protoCfg.maxFileSizeBytes = uiCfg.maxFileSizeMb * 1e6;
+    }
+
+    // Clear incremental state every 5 seconds when tracing into a ring
+    // buffer.
+    const incStateConfig = new TraceConfig.IncrementalStateConfig();
+    incStateConfig.clearPeriodMs = 5000;
+    protoCfg.incrementalStateConfig = incStateConfig;
+  }
+
+  const ftraceEvents = new Set<string>(uiCfg.ftrace ? uiCfg.ftraceEvents : []);
+  const atraceCats = new Set<string>(uiCfg.atrace ? uiCfg.atraceCats : []);
+  const atraceApps = new Set<string>();
+  const chromeCategories = new Set<string>();
+  uiCfg.chromeCategoriesSelected.forEach((it) => chromeCategories.add(it));
+  uiCfg.chromeHighOverheadCategoriesSelected.forEach(
+      (it) => chromeCategories.add(it));
+
+  let procThreadAssociationPolling = false;
+  let procThreadAssociationFtrace = false;
+  let trackInitialOomScore = false;
+
+  if (isAndroid) {
+    const ds = new TraceConfig.DataSource();
+    ds.config = new DataSourceConfig();
+    ds.config.targetBuffer = 1;
+    ds.config.name = 'android.packages_list';
+    protoCfg.dataSources.push(ds);
+  }
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
   if (uiCfg.cpuSched) {
     procThreadAssociationPolling = true;

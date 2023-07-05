@@ -82,6 +82,10 @@ perfetto_sql_source_set("android") {
     "java_heap_histogram.sql",
     "java_heap_stats.sql",
     "mem_stats_priority_breakdown.sql",
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+    "network_activity_template.sql",
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     "p_state.sql",
     "power_drain_in_watts.sql",
     "power_profile_data.sql",

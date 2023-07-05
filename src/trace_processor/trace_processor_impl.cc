@@ -52,6 +52,7 @@
 #include "src/trace_processor/prelude/functions/create_view_function.h"
 #include "src/trace_processor/prelude/functions/import.h"
 #include "src/trace_processor/prelude/functions/layout_functions.h"
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 #include "src/trace_processor/prelude/functions/pprof_functions.h"
 #include "src/trace_processor/prelude/functions/register_function.h"
 #include "src/trace_processor/prelude/functions/sqlite3_str_split.h"
@@ -73,6 +74,31 @@
 #include "src/trace_processor/prelude/table_functions/table_function.h"
 #include "src/trace_processor/prelude/table_functions/view.h"
 #include "src/trace_processor/prelude/tables_views/tables_views.h"
+=======
+#include "src/trace_processor/prelude/functions/math.h"
+#include "src/trace_processor/prelude/functions/pprof_functions.h"
+#include "src/trace_processor/prelude/functions/sql_function.h"
+#include "src/trace_processor/prelude/functions/sqlite3_str_split.h"
+#include "src/trace_processor/prelude/functions/stack_functions.h"
+#include "src/trace_processor/prelude/functions/to_ftrace.h"
+#include "src/trace_processor/prelude/functions/utils.h"
+#include "src/trace_processor/prelude/functions/window_functions.h"
+#include "src/trace_processor/prelude/operators/span_join_operator.h"
+#include "src/trace_processor/prelude/operators/window_operator.h"
+#include "src/trace_processor/prelude/table_functions/ancestor.h"
+#include "src/trace_processor/prelude/table_functions/connected_flow.h"
+#include "src/trace_processor/prelude/table_functions/descendant.h"
+#include "src/trace_processor/prelude/table_functions/experimental_annotated_stack.h"
+#include "src/trace_processor/prelude/table_functions/experimental_counter_dur.h"
+#include "src/trace_processor/prelude/table_functions/experimental_flamegraph.h"
+#include "src/trace_processor/prelude/table_functions/experimental_flat_slice.h"
+#include "src/trace_processor/prelude/table_functions/experimental_sched_upid.h"
+#include "src/trace_processor/prelude/table_functions/experimental_slice_layout.h"
+#include "src/trace_processor/prelude/table_functions/table_function.h"
+#include "src/trace_processor/prelude/table_functions/view.h"
+#include "src/trace_processor/prelude/tables_views/tables_views.h"
+#include "src/trace_processor/sqlite/perfetto_sql_engine.h"
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 #include "src/trace_processor/sqlite/scoped_db.h"
 #include "src/trace_processor/sqlite/sql_stats_table.h"
 #include "src/trace_processor/sqlite/sqlite_table.h"
@@ -106,6 +132,7 @@ const char kAllTablesQuery[] =
     "* FROM sqlite_temp_master)";
 
 template <typename SqlFunction, typename Ptr = typename SqlFunction::Context*>
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 void RegisterFunction(sqlite3* db,
                       const char* name,
                       int argc,
@@ -113,6 +140,15 @@ void RegisterFunction(sqlite3* db,
                       bool deterministic = true) {
   auto status = RegisterSqlFunction<SqlFunction>(
       db, name, argc, std::move(context), deterministic);
+=======
+void RegisterFunction(PerfettoSqlEngine* engine,
+                      const char* name,
+                      int argc,
+                      Ptr context = nullptr,
+                      bool deterministic = true) {
+  auto status = engine->RegisterSqlFunction<SqlFunction>(
+      name, argc, std::move(context), deterministic);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   if (!status.ok())
     PERFETTO_ELOG("%s", status.c_message());
 }
@@ -238,7 +274,11 @@ std::vector<std::string> SanitizeMetricMountPaths(
 }
 
 void SetupMetrics(TraceProcessor* tp,
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
                   sqlite3* db,
+=======
+                  PerfettoSqlEngine* engine,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
                   std::vector<metrics::SqlMetricFile>* sql_metrics,
                   const std::vector<std::string>& extension_paths) {
   const std::vector<std::string> sanitized_extension_paths =
@@ -268,10 +308,18 @@ void SetupMetrics(TraceProcessor* tp,
     }
   }
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   RegisterFunction<metrics::NullIfEmpty>(db, "NULL_IF_EMPTY", 1);
   RegisterFunction<metrics::UnwrapMetricProto>(db, "UNWRAP_METRIC_PROTO", 2);
   RegisterFunction<metrics::RunMetric>(
       db, "RUN_METRIC", -1,
+=======
+  RegisterFunction<metrics::NullIfEmpty>(engine, "NULL_IF_EMPTY", 1);
+  RegisterFunction<metrics::UnwrapMetricProto>(engine, "UNWRAP_METRIC_PROTO",
+                                               2);
+  RegisterFunction<metrics::RunMetric>(
+      engine, "RUN_METRIC", -1,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       std::unique_ptr<metrics::RunMetric::Context>(
           new metrics::RunMetric::Context{tp, sql_metrics}));
 
@@ -279,8 +327,9 @@ void SetupMetrics(TraceProcessor* tp,
   // functions are supported.
   {
     auto ret = sqlite3_create_function_v2(
-        db, "RepeatedField", 1, SQLITE_UTF8, nullptr, nullptr,
-        metrics::RepeatedFieldStep, metrics::RepeatedFieldFinal, nullptr);
+        engine->sqlite_engine()->db(), "RepeatedField", 1, SQLITE_UTF8, nullptr,
+        nullptr, metrics::RepeatedFieldStep, metrics::RepeatedFieldFinal,
+        nullptr);
     if (ret)
       PERFETTO_FATAL("Error initializing RepeatedField");
   }
@@ -298,6 +347,7 @@ void InsertIntoTraceMetricsTable(sqlite3* db, const std::string& metric_name) {
   }
 }
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 void IncrementCountForStmt(sqlite3_stmt* stmt,
                            IteratorImpl::StmtMetadata* metadata) {
   metadata->statement_count++;
@@ -456,6 +506,35 @@ const char* TraceTypeToString(TraceType trace_type) {
 // Register SQL functions only used in local development instances.
 void RegisterDevFunctions(sqlite3* db) {
   RegisterFunction<WriteFile>(db, "WRITE_FILE", 2);
+=======
+const char* TraceTypeToString(TraceType trace_type) {
+  switch (trace_type) {
+    case kUnknownTraceType:
+      return "unknown";
+    case kProtoTraceType:
+      return "proto";
+    case kJsonTraceType:
+      return "json";
+    case kFuchsiaTraceType:
+      return "fuchsia";
+    case kSystraceTraceType:
+      return "systrace";
+    case kGzipTraceType:
+      return "gzip";
+    case kCtraceTraceType:
+      return "ctrace";
+    case kNinjaLogTraceType:
+      return "ninja_log";
+    case kAndroidBugreportTraceType:
+      return "android_bugreport";
+  }
+  PERFETTO_FATAL("For GCC");
+}
+
+// Register SQL functions only used in local development instances.
+void RegisterDevFunctions(PerfettoSqlEngine* engine) {
+  RegisterFunction<WriteFile>(engine, "WRITE_FILE", 2);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }
 
 sql_modules::NameToModule GetStdlibModules() {
@@ -511,12 +590,17 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
     context_.content_analyzer.reset(new ProtoContentAnalyzer(&context_));
   }
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   sqlite3_str_split_init(engine_.db());
+=======
+  sqlite3_str_split_init(engine_.sqlite_engine()->db());
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   RegisterAdditionalModules(&context_);
   InitializePreludeTablesViews(engine_.db());
 
   // New style function registration.
   if (cfg.enable_dev_features) {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     RegisterDevFunctions(engine_.db());
   }
   RegisterFunction<Glob>(engine_.db(), "glob", 2);
@@ -545,12 +629,41 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
                                engine_.db(), this, &sql_modules_}));
   RegisterFunction<ToFtrace>(
       engine_.db(), "TO_FTRACE", 1,
+=======
+    RegisterDevFunctions(&engine_);
+  }
+  RegisterFunction<Glob>(&engine_, "glob", 2);
+  RegisterFunction<Hash>(&engine_, "HASH", -1);
+  RegisterFunction<Base64Encode>(&engine_, "BASE64_ENCODE", 1);
+  RegisterFunction<Demangle>(&engine_, "DEMANGLE", 1);
+  RegisterFunction<SourceGeq>(&engine_, "SOURCE_GEQ", -1);
+  RegisterFunction<ExportJson>(&engine_, "EXPORT_JSON", 1,
+                               context_.storage.get(), false);
+  RegisterFunction<ExtractArg>(&engine_, "EXTRACT_ARG", 2,
+                               context_.storage.get());
+  RegisterFunction<AbsTimeStr>(&engine_, "ABS_TIME_STR", 1,
+                               context_.clock_converter.get());
+  RegisterFunction<ToMonotonic>(&engine_, "TO_MONOTONIC", 1,
+                                context_.clock_converter.get());
+  RegisterFunction<CreateFunction>(&engine_, "CREATE_FUNCTION", 3, &engine_);
+  RegisterFunction<CreateViewFunction>(
+      &engine_, "CREATE_VIEW_FUNCTION", 3,
+      std::unique_ptr<CreateViewFunction::Context>(
+          new CreateViewFunction::Context{engine_.sqlite_engine()->db()}));
+  RegisterFunction<Import>(
+      &engine_, "IMPORT", 1,
+      std::unique_ptr<Import::Context>(new Import::Context{
+          engine_.sqlite_engine()->db(), this, &sql_modules_}));
+  RegisterFunction<ToFtrace>(
+      &engine_, "TO_FTRACE", 1,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       std::unique_ptr<ToFtrace::Context>(new ToFtrace::Context{
           context_.storage.get(), SystraceSerializer(&context_)}));
 
   // Old style function registration.
   // TODO(lalitm): migrate this over to using RegisterFunction once aggregate
   // functions are supported.
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   RegisterLastNonNullFunction(engine_.db());
   RegisterValueAtMaxTsFunction(engine_.db());
   {
@@ -579,16 +692,78 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
 
   SetupMetrics(this, engine_.db(), &sql_metrics_,
                cfg.skip_builtin_metric_paths);
+=======
+  RegisterLastNonNullFunction(engine_.sqlite_engine()->db());
+  RegisterValueAtMaxTsFunction(engine_.sqlite_engine()->db());
+  {
+    base::Status status = RegisterStackFunctions(&engine_, &context_);
+    if (!status.ok())
+      PERFETTO_ELOG("%s", status.c_message());
+  }
+  {
+    base::Status status =
+        PprofFunctions::Register(engine_.sqlite_engine()->db(), &context_);
+    if (!status.ok())
+      PERFETTO_ELOG("%s", status.c_message());
+  }
+  {
+    base::Status status =
+        LayoutFunctions::Register(engine_.sqlite_engine()->db(), &context_);
+    if (!status.ok())
+      PERFETTO_ELOG("%s", status.c_message());
+  }
+  {
+    base::Status status = RegisterMathFunctions(engine_);
+    if (!status.ok())
+      PERFETTO_ELOG("%s", status.c_message());
+  }
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
   const TraceStorage* storage = context_.storage.get();
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   SqlStatsTable::RegisterTable(engine_.db(), storage);
   StatsTable::RegisterTable(engine_.db(), storage);
 
+=======
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   // Operator tables.
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   SpanJoinOperatorTable::RegisterTable(engine_.db(), storage);
   WindowOperatorTable::RegisterTable(engine_.db(), storage);
   CreateViewFunction::RegisterTable(engine_.db());
+=======
+  engine_.sqlite_engine()->RegisterVirtualTableModule<SpanJoinOperatorTable>(
+      "span_join", storage, SqliteTable::TableType::kExplicitCreate, false);
+  engine_.sqlite_engine()->RegisterVirtualTableModule<SpanJoinOperatorTable>(
+      "span_left_join", storage, SqliteTable::TableType::kExplicitCreate,
+      false);
+  engine_.sqlite_engine()->RegisterVirtualTableModule<SpanJoinOperatorTable>(
+      "span_outer_join", storage, SqliteTable::TableType::kExplicitCreate,
+      false);
+  engine_.sqlite_engine()->RegisterVirtualTableModule<WindowOperatorTable>(
+      "window", storage, SqliteTable::TableType::kExplicitCreate, true);
+  RegisterCreateViewFunctionModule(engine_.sqlite_engine());
+
+  // Initalize the tables and views in the prelude.
+  InitializePreludeTablesViews(engine_.sqlite_engine()->db());
+
+  auto stdlib_modules = GetStdlibModules();
+  for (auto module_it = stdlib_modules.GetIterator(); module_it; ++module_it) {
+    base::Status status =
+        RegisterSqlModule({module_it.key(), module_it.value(), false});
+    if (!status.ok())
+      PERFETTO_ELOG("%s", status.c_message());
+  }
+
+  SetupMetrics(this, &engine_, &sql_metrics_, cfg.skip_builtin_metric_paths);
+
+  // Legacy tables.
+  engine_.sqlite_engine()->RegisterVirtualTableModule<SqlStatsTable>(
+      "sqlstats", storage, SqliteTable::TableType::kEponymousOnly, false);
+  engine_.sqlite_engine()->RegisterVirtualTableModule<StatsTable>(
+      "stats", storage, SqliteTable::TableType::kEponymousOnly, false);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
   // Tables dynamically generated at query time.
   RegisterTableFunction(std::unique_ptr<ExperimentalFlamegraph>(
@@ -640,6 +815,10 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   RegisterDbTable(storage->flow_table());
   RegisterDbTable(storage->slice_table());
   RegisterDbTable(storage->sched_slice_table());
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+  RegisterDbTable(storage->spurious_sched_wakeup_table());
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   RegisterDbTable(storage->thread_state_table());
   RegisterDbTable(storage->gpu_slice_table());
 
@@ -733,7 +912,12 @@ void TraceProcessorImpl::Flush() {
       context_.storage->InternString(TraceTypeToString(context_.trace_type));
   context_.metadata_tracker->SetMetadata(metadata::trace_type,
                                          Variadic::String(trace_type_id));
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   BuildBoundsTable(engine_.db(), context_.storage->GetTraceTimestampBoundsNs());
+=======
+  BuildBoundsTable(engine_.sqlite_engine()->db(),
+                   context_.storage->GetTraceTimestampBoundsNs());
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }
 
 void TraceProcessorImpl::NotifyEndOfFile() {
@@ -771,7 +955,12 @@ void TraceProcessorImpl::NotifyEndOfFile() {
   // TraceProcessorStorageImpl::NotifyEndOfFile, this will be counted in
   // trace bounds: this is important for parsers like ninja which wait until
   // the end to flush all their data.
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   BuildBoundsTable(engine_.db(), context_.storage->GetTraceTimestampBoundsNs());
+=======
+  BuildBoundsTable(engine_.sqlite_engine()->db(),
+                   context_.storage->GetTraceTimestampBoundsNs());
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
   TraceProcessorStorageImpl::DestroyContext();
 }
@@ -815,6 +1004,7 @@ Iterator TraceProcessorImpl::ExecuteQuery(const std::string& sql) {
       context_.storage->mutable_sql_stats()->RecordQueryBegin(
           sql, base::GetWallTimeNs().count());
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   ScopedStmt stmt;
   IteratorImpl::StmtMetadata metadata;
   base::Status status =
@@ -824,14 +1014,28 @@ Iterator TraceProcessorImpl::ExecuteQuery(const std::string& sql) {
   std::unique_ptr<IteratorImpl> impl(
       new IteratorImpl(this, engine_.db(), status, std::move(stmt),
                        std::move(metadata), sql_stats_row));
+=======
+  base::StatusOr<PerfettoSqlEngine::ExecutionResult> result =
+      engine_.ExecuteUntilLastStatement(sql);
+  std::unique_ptr<IteratorImpl> impl(
+      new IteratorImpl(this, std::move(result), sql_stats_row));
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   return Iterator(std::move(impl));
 }
 
 void TraceProcessorImpl::InterruptQuery() {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   if (!engine_.db())
+=======
+  if (!engine_.sqlite_engine()->db())
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     return;
   query_interrupted_.store(true);
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   sqlite3_interrupt(engine_.db());
+=======
+  sqlite3_interrupt(engine_.sqlite_engine()->db());
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }
 
 bool TraceProcessorImpl::IsRootMetricField(const std::string& metric_name) {
@@ -923,7 +1127,11 @@ base::Status TraceProcessorImpl::RegisterMetric(const std::string& path,
           prev_path.c_str(), path.c_str(), metric.proto_field_name->c_str());
     }
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     InsertIntoTraceMetricsTable(engine_.db(), no_ext_name);
+=======
+    InsertIntoTraceMetricsTable(engine_.sqlite_engine()->db(), no_ext_name);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 
   sql_metrics_.emplace_back(metric);
@@ -951,7 +1159,11 @@ base::Status TraceProcessorImpl::ExtendMetricsProto(
     auto fn_name = desc.full_name().substr(desc.package_name().size() + 1);
     std::replace(fn_name.begin(), fn_name.end(), '.', '_');
     RegisterFunction<metrics::BuildProto>(
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
         engine_.db(), fn_name.c_str(), -1,
+=======
+        &engine_, fn_name.c_str(), -1,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
         std::unique_ptr<metrics::BuildProto::Context>(
             new metrics::BuildProto::Context{this, &pool_, i}));
   }

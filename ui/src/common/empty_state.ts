@@ -110,6 +110,7 @@ export function createEmptyState(): State {
       visibleState: {
         ...defaultTraceTime,
         lastUpdate: 0,
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
         resolution: 0,
       },
     },
@@ -144,6 +145,42 @@ export function createEmptyState(): State {
     hoveredPid: -1,
     hoverCursorTimestamp: -1,
     hoveredNoteTimestamp: -1,
+=======
+        resolution: 0n,
+      },
+    },
+
+    omniboxState: {
+      omnibox: '',
+      mode: 'SEARCH',
+    },
+
+    logsPagination: {
+      offset: 0,
+      count: 0,
+    },
+
+    ftracePagination: {
+      offset: 0,
+      count: 0,
+    },
+
+    ftraceFilter: {
+      excludedNames: [],
+    },
+
+    status: {msg: '', timestamp: 0},
+    currentSelection: null,
+    currentFlamegraphState: null,
+    traceConversionInProgress: false,
+
+    perfDebug: false,
+    sidebarVisible: true,
+    hoveredUtid: -1,
+    hoveredPid: -1,
+    hoverCursorTimestamp: -1n,
+    hoveredNoteTimestamp: -1n,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     highlightedSliceId: -1,
     focusedFlowIdLeft: -1,
     focusedFlowIdRight: -1,

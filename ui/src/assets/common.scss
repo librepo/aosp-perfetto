@@ -187,8 +187,23 @@ button.close {
   }
 }
 
-.query-table-container {
+@mixin table-font-size {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+$table-hover-color: hsl(214, 22%, 90%);
+
+$table-border-color: rgba(60, 76, 92, 0.4);
+
+$bottom-tab-padding: 10px;
+
+@mixin table-component {
+  @include bottom-panel-font;
+  @include table-font-size;
+
   width: 100%;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 }
 
 @mixin table-font-size {
@@ -207,6 +222,8 @@ $bottom-tab-padding: 10px;
   @include table-font-size;
 
   width: 100%;
+=======
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   border-collapse: collapse;
 
   thead {
@@ -270,8 +287,14 @@ $bottom-tab-padding: 10px;
   font-size: 14px;
   border: 0;
   thead td {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     position: sticky;
     top: 0;
+=======
+    // TODO(stevegolton): Get sticky working again.
+    // position: sticky;
+    // top: 0;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     background-color: hsl(214, 22%, 90%);
     color: #262f3c;
     text-align: center;
@@ -471,6 +494,7 @@ $bottom-tab-padding: 10px;
 
 .details-panel-container {
   box-shadow: #0000003b 0px 0px 3px 1px;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   position: relative;
   overflow-x: hidden;
   overflow-y: auto;
@@ -482,6 +506,9 @@ $bottom-tab-padding: 10px;
   grid-template-columns: 1fr;
   grid-template-rows: 1fr;
   grid-template-areas: "space";
+=======
+  overflow: auto;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }
 
 .pinned-panel-container {
@@ -520,9 +547,16 @@ canvas.main-canvas {
   position: relative; // Otherwise canvas covers panel dom.
 
   &.sticky {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     position: sticky;
     z-index: 3;
     top: 0;
+=======
+    // TODO(stevegolton): Get sticky working again.
+    // position: sticky;
+    z-index: 3;
+    // top: 0;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     background-color: hsl(215, 22%, 19%);
   }
 }
@@ -555,6 +589,9 @@ canvas.main-canvas {
 }
 
 header.overview {
+  position: sticky;
+  top: 0;
+  left: 0;
   display: flex;
   align-content: baseline;
   background-color: hsl(213, 22%, 82%);

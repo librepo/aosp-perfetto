@@ -28,7 +28,11 @@
 #include "src/trace_processor/prelude/functions/create_function_internal.h"
 #include "src/trace_processor/util/status_macros.h"
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 #include "src/trace_processor/prelude/functions/register_function.h"
+=======
+#include "src/trace_processor/prelude/functions/sql_function.h"
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 namespace perfetto {
 namespace trace_processor {

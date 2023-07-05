@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {Color} from '../common/colorizer';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 
 export interface Slice {
   // These properties are updated only once per query result when the Slice
@@ -20,6 +21,16 @@ export interface Slice {
   readonly id: number;
   readonly startS: number;
   readonly durationS: number;
+=======
+import {TPDuration, TPTime} from '../common/time';
+
+export interface Slice {
+  // These properties are updated only once per query result when the Slice
+  // object is created and don't change afterwards.
+  readonly id: number;
+  readonly start: TPTime;
+  readonly duration: TPDuration;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   readonly depth: number;
   readonly flags: number;
 

@@ -72,6 +72,7 @@ WorkerImpl::TracePoolShardSetTraces(
     // pools.
     auto tp = std::make_unique<TraceProcessorWrapper>(
         trace, thread_pool_, TraceProcessorWrapper::Statefulness::kStateless);
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     shard->tps.emplace_back(std::move(tp));
 
     auto load_trace_future =
@@ -84,6 +85,19 @@ WorkerImpl::TracePoolShardSetTraces(
                   return resp;
                 });
     streams.emplace_back(base::StreamFromFuture(std::move(load_trace_future)));
+=======
+    auto load_trace_future =
+        tp->LoadTrace(environment_->ReadFile(trace))
+            .ContinueWith(
+                [trace](base::Status status) -> base::Future<StatusOrResponse> {
+                  RETURN_IF_ERROR(status);
+                  protos::TracePoolShardSetTracesResponse resp;
+                  *resp.mutable_trace() = trace;
+                  return resp;
+                });
+    streams.emplace_back(base::StreamFromFuture(std::move(load_trace_future)));
+    shard->tps.emplace_back(std::move(tp));
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
   return base::FlattenStreams(std::move(streams));
 }

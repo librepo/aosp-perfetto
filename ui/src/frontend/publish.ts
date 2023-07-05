@@ -54,6 +54,14 @@ export function publishOverviewData(
   globals.rafScheduler.scheduleRedraw();
 }
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+export function clearOverviewData() {
+  globals.overviewStore.clear();
+  globals.rafScheduler.scheduleRedraw();
+}
+
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 export function publishTrackData(args: {id: string, data: {}}) {
   globals.setTrackData(args.id, args.data);
   if ([LogExistsKey, LogBoundsKey, LogEntriesKey].includes(args.id)) {

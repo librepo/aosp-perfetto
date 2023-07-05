@@ -29,6 +29,7 @@ source_set("functions") {
     "import.h",
     "layout_functions.cc",
     "layout_functions.h",
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     "pprof_functions.cc",
     "pprof_functions.h",
     "register_function.cc",
@@ -79,5 +80,71 @@ perfetto_unittest_source_set("unittests") {
     "../../../../gn:sqlite",
     "../../../base",
     "../../sqlite:sqlite_minimal",
+=======
+    "math.cc",
+    "math.h",
+    "pprof_functions.cc",
+    "pprof_functions.h",
+    "sqlite3_str_split.cc",
+    "sqlite3_str_split.h",
+    "stack_functions.cc",
+    "stack_functions.h",
+    "to_ftrace.cc",
+    "to_ftrace.h",
+    "utils.h",
+    "window_functions.h",
+  ]
+  deps = [
+    "../..:demangle",
+    "../..:export_json",
+    "../..:metatrace",
+    "../../../../gn:default_deps",
+    "../../../../gn:sqlite",
+    "../../../../include/perfetto/protozero:protozero",
+    "../../../../protos/perfetto/common:zero",
+    "../../../../protos/perfetto/trace:zero",
+    "../../../../protos/perfetto/trace/ftrace:zero",
+    "../../../../protos/perfetto/trace_processor:zero",
+    "../../../base",
+    "../../containers",
+    "../../db",
+    "../../importers/common",
+    "../../importers/ftrace:ftrace_descriptors",
+    "../../prelude/table_functions",
+    "../../sqlite",
+    "../../storage",
+    "../../types",
+    "../../util",
+    "../../util:profile_builder",
+    "../../util:sql_argument",
+    "../../util:stdlib",
+  ]
+  public_deps = [ ":interface" ]
+}
+
+source_set("interface") {
+  sources = [
+    "sql_function.cc",
+    "sql_function.h",
+  ]
+  deps = [
+    "../../../../gn:default_deps",
+    "../../../../gn:sqlite",
+    "../../../../include/perfetto/trace_processor:basic_types",
+    "../../../base",
+  ]
+}
+
+perfetto_unittest_source_set("unittests") {
+  testonly = true
+  sources = [ "sqlite3_str_split_unittest.cc" ]
+  deps = [
+    ":functions",
+    "../../../../gn:default_deps",
+    "../../../../gn:gtest_and_gmock",
+    "../../../../gn:sqlite",
+    "../../../base",
+    "../../sqlite",
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   ]
 }

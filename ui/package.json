@@ -30,7 +30,12 @@
     "pako": "^1.0.11",
     "protobufjs": "^6.9.0",
     "util": "^0.12.3",
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     "uuid": "^9.0.0"
+=======
+    "uuid": "^9.0.0",
+    "vega-lite": "^5.9.0"
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^24.0.1",

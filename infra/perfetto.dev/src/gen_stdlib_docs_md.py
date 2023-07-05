@@ -20,6 +20,7 @@ from __future__ import print_function
 import argparse
 import sys
 import json
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 from typing import List, Dict
 
 
@@ -28,6 +29,16 @@ class ModuleMd:
 
   def __init__(self, module_name: str,
                module_files: List[Dict[str, any]]) -> None:
+=======
+from typing import Any, List, Dict
+
+
+# Responsible for module level markdown generation.
+class ModuleMd:
+
+  def __init__(self, module_name: str, module_files: List[Dict[str,
+                                                               Any]]) -> None:
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     self.module_name = module_name
     self.files_md = [
         FileMd(module_name, file_dict) for file_dict in module_files

@@ -149,7 +149,16 @@ export abstract class AggregationController extends Controller<'main'> {
         } else if (item instanceof Uint8Array) {
           column.data[i] = internString('<Binary blob>');
         } else if (typeof item === 'bigint') {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
           // TODO(stevegolton) Handle potential loss of precision
+=======
+          // TODO(stevegolton) It would be nice to keep bigints as bigints for
+          // the purposes of aggregation, however the aggregation infrastructure
+          // is likely to be significantly reworked when we introduce EventSet,
+          // and the complexity of supporting bigints throughout the aggregation
+          // panels in it's current form is not worth it. Thus, we simply
+          // convert bigints to numbers.
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
           column.data[i] = Number(item);
         } else {
           column.data[i] = item;

@@ -20,6 +20,7 @@
 #include <sqlite3.h>
 #include <unordered_map>
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 #include "src/trace_processor/prelude/functions/register_function.h"
 
 namespace perfetto {
@@ -53,6 +54,22 @@ struct CreateFunction : public SqlFunction {
     sqlite3* db;
     State* state;
   };
+=======
+#include "src/trace_processor/prelude/functions/sql_function.h"
+#include "src/trace_processor/sqlite/scoped_db.h"
+#include "src/trace_processor/sqlite/sqlite_table.h"
+
+namespace perfetto {
+namespace trace_processor {
+
+class PerfettoSqlEngine;
+
+// Implementation of CREATE_FUNCTION SQL function.
+// See https://perfetto.dev/docs/analysis/metrics#metric-helper-functions for
+// usage of this function.
+struct CreateFunction : public SqlFunction {
+  using Context = PerfettoSqlEngine;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
   static constexpr bool kVoidReturn = true;
 

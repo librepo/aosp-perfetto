@@ -56,6 +56,12 @@ message AndroidBinderMetric {
 
     optional uint32 client_tid = 15;
     optional uint32 server_tid = 16;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+
+    optional uint32 client_pid = 17;
+    optional uint32 server_pid = 18;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 
   message ThreadStateBreakdown {

@@ -35,7 +35,14 @@ SELECT AndroidMonitorContentionMetric(
         'waiter_count', waiter_count,
         'blocking_thread_name', blocking_thread_name,
         'blocked_thread_name', blocked_thread_name,
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
         'process_name', process_name,
+=======
+        'blocked_thread_tid', blocked_thread_tid,
+        'blocking_thread_tid', blocking_thread_tid,
+        'process_name', process_name,
+        'pid', pid,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
         'is_blocked_thread_main', is_blocked_thread_main,
         'is_blocking_thread_main', is_blocking_thread_main,
         'binder_reply_ts', binder_reply_ts,
