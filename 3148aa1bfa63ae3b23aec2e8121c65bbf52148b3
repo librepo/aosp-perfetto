@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e33c0b_7073acbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-05T11:40:22Z",
+      "side": 1,
+      "message": "Depth was due to using the ts/dur for INTERNAL_LAYOUT function. Updated the data so the correct ts/dur fields are used to generate the depths.",
+      "parentUuid": "688c890f_cea05b61",
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7955ff25_80f1828d",
@@ -59,6 +77,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed0a61b_516e336d",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-05T11:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7955ff25_80f1828d",
+      "range": {
+        "startLine": 117,
+        "startChar": 37,
+        "endLine": 117,
+        "endChar": 38
+      },
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e904d70_47b33da2",
@@ -72,6 +114,30 @@
       "writtenOn": "2023-07-04T17:42:31Z",
       "side": 1,
       "message": "Nit: this isn\u0027t quite correct. Given that we have three/four states.\n\nTouch Down -\u003e touch \u0026 scroll updates -\u003e scroll updates \u0026 finger down -\u003e Finger down and no scroll updates -\u003e touch \u0026 scroll updates -\u003e scroll updates and finger up (fling)\n\nWould all be one scroll, but the user isn\u0027t consistently scrolling.\n\n```\nThe interval during which the user has started a scroll ending after their finger leaves the screen and any resulting fling animations have finished.\n\nNote: This can contain periods of time where the finger is down and not moving and no active scrolling is occuring.\n\nNote: Sometimes if a user touches the screen quickly after letting go or chrome was hung and got into a bad state. A new scroll will start which will result in a slightly overlapping scroll. This can occur due to the last scroll still outputting frames (to get caught up) and the \"new\" scroll having started producing frames after the user has started scrolling again.\n```",
+      "range": {
+        "startLine": 139,
+        "startChar": 12,
+        "endLine": 139,
+        "endChar": 68
+      },
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ece700ce_ca06b628",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-05T11:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e904d70_47b33da2",
       "range": {
         "startLine": 139,
         "startChar": 12,
@@ -151,6 +217,78 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f93110d7_405da865",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-05T11:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7edbbe2a_69fab2a5",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 99
+      },
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "422d8ff9_e347f981",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-05T11:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23765bd1_3e033e0d",
+      "range": {
+        "startLine": 109,
+        "startChar": 26,
+        "endLine": 109,
+        "endChar": 29
+      },
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "364a03bf_4107b512",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-05T11:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96acde0d_058ed144",
+      "range": {
+        "startLine": 109,
+        "startChar": 90,
+        "endLine": 109,
+        "endChar": 99
+      },
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a4aad57_f8589233",
@@ -164,6 +302,30 @@
       "writtenOn": "2023-07-04T17:42:31Z",
       "side": 1,
       "message": "Could we compute this in terms of the vsync_interval in the script?\n\nAs in Frames delayed: 1 (etc)",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 63
+      },
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "992d3415_a4c71247",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-05T11:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a4aad57_f8589233",
       "range": {
         "startLine": 123,
         "startChar": 1,
@@ -222,6 +384,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2921162f_79ad10d7",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-05T11:40:22Z",
+      "side": 1,
+      "message": "I have separated out the slice details (slice name, ts, dur) in the Details section and add the expected/actual stuff here - two fields are duplicated but I don\u0027t think this is necessarily a huge problem.",
+      "parentUuid": "8048fe1d_b166b8c1",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 146,
+        "endChar": 56
+      },
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bfb0311d_c484627f",
         "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_track.ts",
         "patchSetId": 7
@@ -233,6 +419,30 @@
       "writtenOn": "2023-07-04T17:42:31Z",
       "side": 1,
       "message": "Chrome Scroll Frame\n\n(we don\u0027t compute this for all frames)",
+      "range": {
+        "startLine": 65,
+        "startChar": 22,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "3148aa1bfa63ae3b23aec2e8121c65bbf52148b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a4647b9_62b49100",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-05T11:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfb0311d_c484627f",
       "range": {
         "startLine": 65,
         "startChar": 22,
