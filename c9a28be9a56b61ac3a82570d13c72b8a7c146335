@@ -359,6 +359,24 @@
       "parentUuid": "84f8b139_977d2e77",
       "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad523d1_6c4e8e08",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-05T10:08:23Z",
+      "side": 1,
+      "message": "Fair enough\n\nhttps://android-review.git.corp.google.com/c/platform/external/perfetto/+/1880050/comment/696ac10e_d15451f6/\n\nwas the origin of that TODO. Seems strange, but yeah then chrome/chrome_scroll_jank_v3.sql is what we have to do.",
+      "parentUuid": "e55200f0_c5be0810",
+      "revId": "c9a28be9a56b61ac3a82570d13c72b8a7c146335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
