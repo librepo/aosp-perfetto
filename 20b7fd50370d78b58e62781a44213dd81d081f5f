@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae718bea_9a0e109e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-05T11:06:28Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "20b7fd50370d78b58e62781a44213dd81d081f5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2684f1d_27389274",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-05T11:06:28Z",
+      "side": 1,
+      "message": "nit: not needed anymore",
+      "range": {
+        "startLine": 273,
+        "startChar": 5,
+        "endLine": 274,
+        "endChar": 38
+      },
+      "revId": "20b7fd50370d78b58e62781a44213dd81d081f5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
