@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2212b2ef_531161fc",
+        "filename": "src/trace_processor/db/column.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-05T14:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9071b46_e2748a6f",
+      "range": {
+        "startLine": 364,
+        "startChar": 28,
+        "endLine": 365,
+        "endChar": 48
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cf38351_6f3b8cb0",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-05T11:11:22Z",
       "side": 1,
       "message": "This should not be necessary",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 80
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64538512_4d7f1a35",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-05T14:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cf38351_6f3b8cb0",
       "range": {
         "startLine": 43,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f5cfa84_e4ac3778",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-05T14:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b182787_6b50143b",
+      "range": {
+        "startLine": 223,
+        "startChar": 26,
+        "endLine": 224,
+        "endChar": 48
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31edfdbf_44cdc32b",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-07-05T11:11:22Z",
       "side": 1,
       "message": "As before, we should CHECK. We should also not register this function at all if regex is not supported in trace_processor_impl",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 389,
+        "endChar": 35
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5fcd7b1_3fcc072a",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/utils.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-05T14:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31edfdbf_44cdc32b",
       "range": {
         "startLine": 388,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "696863e3_6fa957ba",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-05T14:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6089499d_5d7956a7",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 9
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "109c1f48_25d3d2a0",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-07-05T11:11:22Z",
       "side": 1,
       "message": "This CHECK is probably not needed",
+      "range": {
+        "startLine": 462,
+        "startChar": 52,
+        "endLine": 464,
+        "endChar": 70
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d74c0ff_70edf923",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-05T14:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "109c1f48_25d3d2a0",
       "range": {
         "startLine": 462,
         "startChar": 52,
@@ -185,6 +329,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c607dd89_f9d916d9",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-05T14:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f4726bd_63f9ea74",
+      "range": {
+        "startLine": 467,
+        "startChar": 10,
+        "endLine": 467,
+        "endChar": 48
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e75975_72998d56",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-05T14:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f65cf55_532e9778",
+      "range": {
+        "startLine": 467,
+        "startChar": 27,
+        "endLine": 467,
+        "endChar": 43
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "498b0b2e_0df8e04f",
@@ -198,6 +390,30 @@
       "writtenOn": "2023-07-05T11:11:22Z",
       "side": 1,
       "message": "You need to depend on default_deps as well.",
+      "range": {
+        "startLine": 171,
+        "startChar": 25,
+        "endLine": 172,
+        "endChar": 25
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab527c6_9cc69f11",
+        "filename": "src/trace_processor/util/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-05T14:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "498b0b2e_0df8e04f",
       "range": {
         "startLine": 171,
         "startChar": 25,
@@ -231,6 +447,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "060229b8_5714d53b",
+        "filename": "src/trace_processor/util/regex.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-05T14:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eed791a4_bc9d25aa",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2f97a27_3349fed1",
@@ -244,6 +484,30 @@
       "writtenOn": "2023-07-05T11:11:22Z",
       "side": 1,
       "message": "This would likely work better as a small class instead:\n```\nclass Regex {\n public:\n  Regex(const char*);\n  bool Search(const char*);\n};\n```\n\nThis also needs comments on all the functions.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2750f210_21403c3d",
+        "filename": "src/trace_processor/util/regex.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-05T14:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2f97a27_3349fed1",
       "range": {
         "startLine": 41,
         "startChar": 1,
