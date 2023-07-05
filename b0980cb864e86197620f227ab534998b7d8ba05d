@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a41785_d5824cdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-05T20:13:05Z",
+      "side": 1,
+      "message": "Hold on, how come there are no tests for this at all? Please add at least one test as described at https://perfetto.dev/docs/analysis/trace-processor#diff-tests",
+      "revId": "b0980cb864e86197620f227ab534998b7d8ba05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
