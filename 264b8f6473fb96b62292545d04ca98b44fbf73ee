@@ -34,6 +34,24 @@
       "parentUuid": "ee7572f4_bfacc29a",
       "revId": "264b8f6473fb96b62292545d04ca98b44fbf73ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b63d516_1556d550",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-05T10:52:24Z",
+      "side": 1,
+      "message": "If you\u0027ve followed the instructions at https://perfetto.dev/docs/contributing/getting-started and https://perfetto.dev/docs/contributing/common-tasks, you should run\n\n``tools/gen_all out/linux_clang_release``\n\nto regenerate all the auto-generated files.",
+      "parentUuid": "337d970f_4995efd6",
+      "revId": "264b8f6473fb96b62292545d04ca98b44fbf73ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
