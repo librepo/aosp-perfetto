@@ -13,6 +13,11 @@
 // limitations under the License.
 
 import m from 'mithril';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+
+import {raf} from '../core/raf_scheduler';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 import {globals} from './globals';
 
@@ -49,7 +54,11 @@ export class CookieConsent implements m.ClassComponent {
               onclick: () => {
                 this.showCookieConsent = false;
                 localStorage.setItem(COOKIE_ACK_KEY, 'true');
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
                 globals.rafScheduler.scheduleFullRedraw();
+=======
+                raf.scheduleFullRedraw();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
               },
             },
             'OK')),

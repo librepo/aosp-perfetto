@@ -16,6 +16,7 @@ import m from 'mithril';
 
 import {Actions, DEBUG_SLICE_TRACK_KIND} from '../../common/actions';
 import {EngineProxy} from '../../common/engine';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {Selection} from '../../common/state';
 import {OnSliceClickArgs} from '../../frontend/base_slice_track';
 import {globals} from '../../frontend/globals';
@@ -127,6 +128,110 @@ export async function addDebugTrack(
           order by ${sliceColumns.ts}
           rows between unbounded preceding and current row
         ) as depth
+=======
+import {globals} from '../../frontend/globals';
+import {
+  NamedSliceTrackTypes,
+} from '../../frontend/named_slice_track';
+import {NewTrackArgs} from '../../frontend/track';
+import {TrackButton, TrackButtonAttrs} from '../../frontend/track_panel';
+import {
+  CustomSqlDetailsPanelConfig,
+  CustomSqlTableDefConfig,
+  CustomSqlTableSliceTrack,
+} from '../custom_sql_table_slices';
+
+import {ARG_PREFIX} from './add_debug_track_menu';
+import {DebugSliceDetailsTab} from './details_tab';
+
+// Names of the columns of the underlying view to be used as ts / dur / name.
+export interface SliceColumns {
+  ts: string;
+  dur: string;
+  name: string;
+}
+
+export interface DebugTrackV2Config {
+  sqlTableName: string;
+  columns: SliceColumns;
+}
+
+interface DebugTrackV2Types extends NamedSliceTrackTypes {
+  config: DebugTrackV2Config;
+}
+
+export class DebugTrackV2 extends CustomSqlTableSliceTrack<DebugTrackV2Types> {
+  static readonly kind = DEBUG_SLICE_TRACK_KIND;
+
+  static create(args: NewTrackArgs) {
+    return new DebugTrackV2(args);
+  }
+
+  constructor(args: NewTrackArgs) {
+    super(args);
+  }
+
+  getSqlDataSource(): CustomSqlTableDefConfig {
+    return {
+      sqlTableName: this.config.sqlTableName,
+    };
+  }
+
+  getDetailsPanel(): CustomSqlDetailsPanelConfig {
+    return {
+      kind: DebugSliceDetailsTab.kind,
+      config: {
+        sqlTableName: this.config.sqlTableName,
+        title: 'Debug Slice',
+      },
+    };
+  }
+
+  async initSqlTable(tableName: string): Promise<void> {
+    super.initSqlTable(tableName);
+  }
+
+  getTrackShellButtons(): Array<m.Vnode<TrackButtonAttrs>> {
+    return [m(TrackButton, {
+      action: () => {
+        globals.dispatch(Actions.removeDebugTrack({trackId: this.trackId}));
+      },
+      i: 'close',
+      tooltip: 'Close',
+      showButton: true,
+    })];
+  }
+}
+
+let debugTrackCount = 0;
+
+export async function addDebugTrack(
+    engine: EngineProxy,
+    sqlViewName: string,
+    trackName: string,
+    sliceColumns: SliceColumns,
+    argColumns: string[]) {
+  // QueryResultTab has successfully created a view corresponding to |uuid|.
+  // To prepare displaying it as a track, we materialize it and compute depths.
+  const debugTrackId = ++debugTrackCount;
+  const sqlTableName = `materialized_${debugTrackId}_${sqlViewName}`;
+  // TODO(altimin): Support removing this table when the track is closed.
+  const dur = sliceColumns.dur === '0' ? 0 : sliceColumns.dur;
+  await engine.query(`
+      create table ${sqlTableName} as
+      with prepared_data as (
+        select
+          row_number() over () as id,
+          ${sliceColumns.ts} as ts,
+          ifnull(cast(${dur} as int), -1) as dur,
+          printf('%s', ${sliceColumns.name}) as name
+          ${argColumns.length > 0 ? ',' : ''}
+          ${argColumns.map((c) => `${c} as ${ARG_PREFIX}${c}`).join(',\n')}
+        from ${sqlViewName}
+      )
+      select
+        *
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
       from prepared_data
       order by ts;`);
 

@@ -23,6 +23,7 @@ import {
 } from '../common/logs';
 import {MetricResult} from '../common/metric_data';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 import {
   CounterDetails,
@@ -110,6 +111,96 @@ export function publishLoading(numQueuedQueries: number) {
   // TODO(hjd): Clean up loadingAnimation given that this now causes a full
   // redraw anyways. Also this should probably just go via the global state.
   globals.rafScheduler.scheduleFullRedraw();
+=======
+import {raf} from '../core/raf_scheduler';
+
+import {
+  CounterDetails,
+  CpuProfileDetails,
+  FlamegraphDetails,
+  Flow,
+  FtracePanelData,
+  FtraceStat,
+  globals,
+  QuantizedLoad,
+  SliceDetails,
+  ThreadDesc,
+  ThreadStateDetails,
+} from './globals';
+import {findCurrentSelection} from './keyboard_event_handler';
+
+export function publishOverviewData(
+    data: {[key: string]: QuantizedLoad|QuantizedLoad[]}) {
+  for (const [key, value] of Object.entries(data)) {
+    if (!globals.overviewStore.has(key)) {
+      globals.overviewStore.set(key, []);
+    }
+    if (value instanceof Array) {
+      globals.overviewStore.get(key)!.push(...value);
+    } else {
+      globals.overviewStore.get(key)!.push(value);
+    }
+  }
+  raf.scheduleRedraw();
+}
+
+export function clearOverviewData() {
+  globals.overviewStore.clear();
+  raf.scheduleRedraw();
+}
+
+export function publishTrackData(args: {id: string, data: {}}) {
+  globals.setTrackData(args.id, args.data);
+  if ([LogExistsKey, LogBoundsKey, LogEntriesKey].includes(args.id)) {
+    const data = globals.trackDataStore.get(LogExistsKey) as LogExists;
+    if (data && data.exists) raf.scheduleFullRedraw();
+  } else {
+    raf.scheduleRedraw();
+  }
+}
+
+export function publishMetricResult(metricResult: MetricResult) {
+  globals.setMetricResult(metricResult);
+  globals.publishRedraw();
+}
+
+export function publishSelectedFlows(selectedFlows: Flow[]) {
+  globals.selectedFlows = selectedFlows;
+  globals.publishRedraw();
+}
+
+export function publishCounterDetails(click: CounterDetails) {
+  globals.counterDetails = click;
+  globals.publishRedraw();
+}
+
+export function publishFlamegraphDetails(click: FlamegraphDetails) {
+  globals.flamegraphDetails = click;
+  globals.publishRedraw();
+}
+
+export function publishCpuProfileDetails(details: CpuProfileDetails) {
+  globals.cpuProfileDetails = details;
+  globals.publishRedraw();
+}
+
+export function publishFtraceCounters(counters: FtraceStat[]) {
+  globals.ftraceCounters = counters;
+  globals.publishRedraw();
+}
+
+export function publishConversionJobStatusUpdate(
+    job: ConversionJobStatusUpdate) {
+  globals.setConversionJobStatus(job.jobName, job.jobStatus);
+  globals.publishRedraw();
+}
+
+export function publishLoading(numQueuedQueries: number) {
+  globals.numQueuedQueries = numQueuedQueries;
+  // TODO(hjd): Clean up loadingAnimation given that this now causes a full
+  // redraw anyways. Also this should probably just go via the global state.
+  raf.scheduleFullRedraw();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 }
 
 export function publishBufferUsage(args: {percentage: number}) {

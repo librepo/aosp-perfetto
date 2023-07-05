@@ -14,8 +14,14 @@
 -- limitations under the License.
 --
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 SELECT RUN_METRIC(
   "chrome/chrome_tasks_template.sql",
   "slice_table_name", "slice",
   "function_prefix", ""
 );
+=======
+-- Compat layer for old clients.
+-- TODO(altimin): Remove it once everyone uses stdlib directly.
+SELECT IMPORT("chrome.tasks");
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)

@@ -502,8 +502,11 @@ class TracingMuxerImpl : public TracingMuxer {
       uint32_t backend_connection_id,
       DataSourceInstanceID,
       const DataSourceConfig&,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       uint64_t config_hash,
       uint64_t startup_config_hash,
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
       TracingSessionGlobalID startup_session_id);
   void StartDataSourceImpl(const FindDataSourceRes&);
   void StopDataSource_AsyncBeginImpl(const FindDataSourceRes&);

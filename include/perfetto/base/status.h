@@ -80,7 +80,11 @@ class PERFETTO_EXPORT_COMPONENT Status {
   // Gets the payload for the given |type_url| if one exists.
   //
   // Will always return std::nullopt if |ok()|.
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   std::optional<std::string_view> GetPayload(std::string_view type_url);
+=======
+  std::optional<std::string_view> GetPayload(std::string_view type_url) const;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
   // Sets the payload for the given key. The key should
   //

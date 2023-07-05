@@ -12,11 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {TPDuration, TPTime, tpTimeToCode} from '../common/time';
+=======
+import m from 'mithril';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {globals, SliceDetails} from './globals';
 import {Panel} from './panel';
+=======
+import {TPDuration, TPTime} from '../common/time';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 // To display process or thread, we want to concatenate their name with ID, but
 // either can be undefined and all the cases need to be considered carefully to
 // avoid `undefined undefined` showing up in the UI. This function does such
@@ -32,13 +41,48 @@ function getDisplayName(name: string|undefined, id: number|undefined): string|
     return id === undefined ? name : `${name} ${id}`;
   }
 }
+=======
+import {globals, SliceDetails} from './globals';
+import {Panel} from './panel';
+import {Duration} from './widgets/duration';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 export abstract class SlicePanel extends Panel {
   protected computeDuration(ts: TPTime, dur: TPDuration): string {
     return dur === -1n ? `${globals.state.traceTime.end - ts} (Did not end)` :
                          tpTimeToCode(dur);
+=======
+// To display process or thread, we want to concatenate their name with ID, but
+// either can be undefined and all the cases need to be considered carefully to
+// avoid `undefined undefined` showing up in the UI. This function does such
+// concatenation.
+//
+// Result can be undefined if both name and process are, in this case result is
+// not going to be displayed in the UI.
+function getDisplayName(name: string|undefined, id: number|undefined): string|
+    undefined {
+  if (name === undefined) {
+    return id === undefined ? undefined : `${id}`;
+  } else {
+    return id === undefined ? name : `${name} ${id}`;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
+  }
+}
+
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+export abstract class SlicePanel extends Panel {
+  protected computeDuration(ts: TPTime, dur: TPDuration): m.Children {
+    if (dur === -1n) {
+      const minDuration = globals.state.traceTime.end - ts;
+      return [m(Duration, {dur: minDuration}), ' (Did not end)'];
+    } else {
+      return m(Duration, {dur});
+    }
   }
 
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   protected getProcessThreadDetails(sliceInfo: SliceDetails) {
     return new Map<string, string|undefined>([
       ['Thread', getDisplayName(sliceInfo.threadName, sliceInfo.tid)],

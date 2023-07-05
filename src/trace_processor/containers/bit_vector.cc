@@ -83,9 +83,13 @@ BitVector::BitVector(std::vector<uint64_t> words,
                      std::vector<uint32_t> counts,
                      uint32_t size)
     : size_(size), counts_(std::move(counts)), words_(std::move(words)) {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   uint32_t words_size = static_cast<uint32_t>(words_.size());
   if (words_size % Block::kWords != 0)
     words_.resize(words_.size() + 8 - (words_.size() % 8u));
+=======
+  PERFETTO_CHECK(words_.size() % Block::kWords == 0);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 }
 
 void BitVector::Resize(uint32_t new_size, bool filler) {
@@ -170,9 +174,17 @@ BitVector::SetBitsIterator BitVector::IterateSetBits() const {
   return SetBitsIterator(this);
 }
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 BitVector BitVector::Not() const {
   Builder builder(size());
+=======
+void BitVector::Not() {
+  for (uint32_t i = 0; i < words_.size(); ++i) {
+    BitWord(&words_[i]).Not();
+  }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   // Append all words from all blocks except the last one.
   uint32_t full_words = builder.BitsInCompleteWordsUntilFull();
   for (uint32_t i = 0; i < full_words; ++i) {
@@ -187,6 +199,35 @@ BitVector BitVector::Not() const {
   }
 
   return std::move(builder).Build();
+=======
+  for (uint32_t i = 1; i < counts_.size(); ++i) {
+    counts_[i] = kBitsInBlock * i - counts_[i];
+  }
+}
+
+void BitVector::Or(const BitVector& sec) {
+  PERFETTO_CHECK(size_ == sec.size());
+  for (uint32_t i = 0; i < words_.size(); ++i) {
+    BitWord(&words_[i]).Or(sec.words_[i]);
+  }
+
+  for (uint32_t i = 1; i < counts_.size(); ++i) {
+    counts_[i] = counts_[i - 1] +
+                 ConstBlock(&words_[Block::kWords * (i - 1)]).CountSetBits();
+  }
+}
+
+void BitVector::And(const BitVector& sec) {
+  Resize(std::min(size_, sec.size_));
+  for (uint32_t i = 0; i < words_.size(); ++i) {
+    BitWord(&words_[i]).And(sec.words_[i]);
+  }
+
+  for (uint32_t i = 1; i < counts_.size(); ++i) {
+    counts_[i] = counts_[i - 1] +
+                 ConstBlock(&words_[Block::kWords * (i - 1)]).CountSetBits();
+  }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 }
 
 void BitVector::UpdateSetBits(const BitVector& update) {
@@ -285,6 +326,7 @@ void BitVector::UpdateSetBits(const BitVector& update) {
 
 BitVector BitVector::IntersectRange(uint32_t range_start,
                                     uint32_t range_end) const {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   uint32_t total_set_bits = CountSetBits();
   if (total_set_bits == 0 || range_start >= range_end)
     return BitVector();
@@ -304,6 +346,18 @@ BitVector BitVector::IntersectRange(uint32_t range_start,
 
   uint32_t front_bits = builder.BitsUntilWordBoundaryOrFull();
   uint32_t cur_index = start_idx;
+=======
+  // We should skip all bits until the index of first set bit bigger than
+  // |range_start|.
+  uint32_t end_idx = std::min(range_end, size());
+
+  if (range_start >= end_idx)
+    return BitVector();
+
+  Builder builder(end_idx, range_start);
+  uint32_t front_bits = builder.BitsUntilWordBoundaryOrFull();
+  uint32_t cur_index = range_start;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   for (uint32_t i = 0; i < front_bits; ++i, ++cur_index) {
     builder.Append(IsSet(cur_index));
   }

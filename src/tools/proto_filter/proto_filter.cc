@@ -39,6 +39,7 @@ const char kUsage[] =
 -F --filter_out:     Path of the filter bytecode file generated from the --schema-in definition.
 -T --filter_oct_out: Like --filter_out, but emits a octal-escaped C string suitable for .pbtx.
 -d --dedupe:         Minimize filter size by deduping leaf messages with same field ids.
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 Example usage:
 
@@ -184,6 +185,165 @@ int Main(int argc, char** argv) {
     PERFETTO_LOG("Loading proto schema from %s", schema_in.c_str());
     if (!filter.LoadMessageDefinition(schema_in, root_message_arg, proto_path,
                                       passthrough_fields)) {
+=======
+-x --passthrough:    Passthrough a nested message as an opaque bytes field.
+-g --filter_string:  Filter the string using separately specified rules before passing it through.
+
+Example usage:
+
+# Convert a .proto schema file into a diff-friendly list of messages/fields>
+
+  proto_filter -r perfetto.protos.Trace -s protos/perfetto/trace/trace.proto
+
+# Generate the filter bytecode from a .proto schema
+
+  proto_filter -r perfetto.protos.Trace -s protos/perfetto/trace/trace.proto \
+               -F /tmp/bytecode [--dedupe] \
+               [-x protos.Message:message_field_to_pass] \
+               [-r protos.Message:string_field_to_filter]
+
+# List the used/filtered fields from a trace file
+
+  proto_filter -r perfetto.protos.Trace -s protos/perfetto/trace/trace.proto \
+               -i test/data/example_android_trace_30s.pb -f /tmp/bytecode
+
+# Filter a trace using a filter bytecode
+
+  proto_filter -i test/data/example_android_trace_30s.pb -f /tmp/bytecode \
+               -o /tmp/filtered_trace
+
+# Show which fields are allowed by a filter bytecode
+
+  proto_filter -r perfetto.protos.Trace -s protos/perfetto/trace/trace.proto \
+               -f /tmp/bytecode
+)";
+
+int Main(int argc, char** argv) {
+  static const option long_options[] = {
+      {"help", no_argument, nullptr, 'h'},
+      {"version", no_argument, nullptr, 'v'},
+      {"dedupe", no_argument, nullptr, 'd'},
+      {"proto_path", required_argument, nullptr, 'I'},
+      {"schema_in", required_argument, nullptr, 's'},
+      {"root_message", required_argument, nullptr, 'r'},
+      {"msg_in", required_argument, nullptr, 'i'},
+      {"msg_out", required_argument, nullptr, 'o'},
+      {"filter_in", required_argument, nullptr, 'f'},
+      {"filter_out", required_argument, nullptr, 'F'},
+      {"filter_oct_out", required_argument, nullptr, 'T'},
+      {"passthrough", required_argument, nullptr, 'x'},
+      {"filter_string", required_argument, nullptr, 'g'},
+      {nullptr, 0, nullptr, 0}};
+
+  std::string msg_in;
+  std::string msg_out;
+  std::string filter_in;
+  std::string schema_in;
+  std::string filter_out;
+  std::string filter_oct_out;
+  std::string proto_path;
+  std::string root_message_arg;
+  std::set<std::string> passthrough_fields;
+  std::set<std::string> filter_string_fields;
+  bool dedupe = false;
+
+  for (;;) {
+    int option = getopt_long(argc, argv,
+                             "hvdI:s:r:i:o:f:F:T:x:g:", long_options, nullptr);
+
+    if (option == -1)
+      break;  // EOF.
+
+    if (option == 'v') {
+      printf("%s\n", base::GetVersionString());
+      exit(0);
+    }
+
+    if (option == 'd') {
+      dedupe = true;
+      continue;
+    }
+
+    if (option == 'I') {
+      proto_path = optarg;
+      continue;
+    }
+
+    if (option == 's') {
+      schema_in = optarg;
+      continue;
+    }
+
+    if (option == 'r') {
+      root_message_arg = optarg;
+      continue;
+    }
+
+    if (option == 'i') {
+      msg_in = optarg;
+      continue;
+    }
+
+    if (option == 'o') {
+      msg_out = optarg;
+      continue;
+    }
+
+    if (option == 'f') {
+      filter_in = optarg;
+      continue;
+    }
+
+    if (option == 'F') {
+      filter_out = optarg;
+      continue;
+    }
+
+    if (option == 'T') {
+      filter_oct_out = optarg;
+      continue;
+    }
+
+    if (option == 'x') {
+      passthrough_fields.insert(optarg);
+      continue;
+    }
+
+    if (option == 'g') {
+      filter_string_fields.insert(optarg);
+      continue;
+    }
+
+    if (option == 'h') {
+      fprintf(stdout, kUsage);
+      exit(0);
+    }
+
+    fprintf(stderr, kUsage);
+    exit(1);
+  }
+
+  if (msg_in.empty() && filter_in.empty() && schema_in.empty()) {
+    fprintf(stderr, kUsage);
+    return 1;
+  }
+
+  std::string msg_in_data;
+  if (!msg_in.empty()) {
+    PERFETTO_LOG("Loading proto-encoded message from %s", msg_in.c_str());
+    if (!base::ReadFile(msg_in, &msg_in_data)) {
+      PERFETTO_ELOG("Could not open message file %s", msg_in.c_str());
+      return 1;
+    }
+  }
+
+  protozero::FilterUtil filter;
+  if (!schema_in.empty()) {
+    PERFETTO_LOG("Loading proto schema from %s", schema_in.c_str());
+    if (!filter.LoadMessageDefinition(schema_in, root_message_arg, proto_path,
+                                      passthrough_fields,
+                                      filter_string_fields)) {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
       PERFETTO_ELOG("Failed to parse proto schema from %s", schema_in.c_str());
       return 1;
     }

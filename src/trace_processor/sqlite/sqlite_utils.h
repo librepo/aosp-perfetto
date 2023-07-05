@@ -23,6 +23,10 @@
 #include <cstddef>
 #include <cstring>
 #include <optional>
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+#include <string>
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 #include <utility>
 
 #include "perfetto/base/logging.h"
@@ -140,6 +144,7 @@ inline void ReportSqlValue(
   }
 }
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 inline ScopedSqliteString ExpandedSqlForStmt(sqlite3_stmt* stmt) {
   return ScopedSqliteString(sqlite3_expanded_sql(stmt));
 }
@@ -255,6 +260,67 @@ std::wstring SqliteValueToWString(sqlite3_value* value);
 // Given an SqlValue::Type, converts it to a human-readable string.
 // This should really only be used for debugging messages.
 const char* SqliteTypeToFriendlyString(SqlValue::Type type);
+=======
+inline void SetSqliteError(sqlite3_context* ctx, const base::Status& status) {
+  PERFETTO_CHECK(!status.ok());
+  sqlite3_result_error(ctx, status.c_message(), -1);
+}
+
+inline void SetSqliteError(sqlite3_context* ctx,
+                           const std::string& function_name,
+                           const base::Status& status) {
+  SetSqliteError(ctx, base::ErrStatus("%s: %s", function_name.c_str(),
+                                      status.c_message()));
+}
+
+// Exracts the given type from the SqlValue if |value| can fit
+// in the provided optional. Note that SqlValue::kNull will always
+// succeed and cause std::nullopt to be set.
+//
+// Returns base::ErrStatus if the type does not match or does not
+// fit in the width of the provided optional type (i.e. int64 value
+// not fitting in int32 optional).
+base::Status ExtractFromSqlValue(const SqlValue& value,
+                                 std::optional<int64_t>&);
+base::Status ExtractFromSqlValue(const SqlValue& value,
+                                 std::optional<int32_t>&);
+base::Status ExtractFromSqlValue(const SqlValue& value,
+                                 std::optional<uint32_t>&);
+base::Status ExtractFromSqlValue(const SqlValue& value, std::optional<double>&);
+base::Status ExtractFromSqlValue(const SqlValue& value,
+                                 std::optional<const char*>&);
+
+// Returns the column names for the table named by |raw_table_name|.
+base::Status GetColumnsForTable(sqlite3* db,
+                                const std::string& raw_table_name,
+                                std::vector<SqliteTable::Column>& columns);
+
+// Reads a `SQLITE_TEXT` value and returns it as a wstring (UTF-16) in the
+// default byte order. `value` must be a `SQLITE_TEXT`.
+std::wstring SqliteValueToWString(sqlite3_value* value);
+
+// Given an SqlValue::Type, converts it to a human-readable string.
+// This should really only be used for debugging messages.
+const char* SqliteTypeToFriendlyString(SqlValue::Type type);
+
+// Verifies if |argc| matches |expected_argc| and returns an appropriate error
+// message if they don't match.
+base::Status CheckArgCount(const char* function_name,
+                           size_t argc,
+                           size_t expected_argc);
+
+// Type-safe helpers to extract an arg value from a sqlite3_value*, returning an
+// appropriate message if it fails.
+base::StatusOr<int64_t> ExtractIntArg(const char* function_name,
+                                      const char* arg_name,
+                                      sqlite3_value* value);
+base::StatusOr<double> ExtractDoubleArg(const char* function_name,
+                                        const char* arg_name,
+                                        sqlite3_value* value);
+base::StatusOr<std::string> ExtractStringArg(const char* function_name,
+                                             const char* arg_name,
+                                             sqlite3_value* value);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 // Verifies if |value| has the type represented by |expected_type|.
 // Returns base::OkStatus if it does or an base::ErrStatus with an

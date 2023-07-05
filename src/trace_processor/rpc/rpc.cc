@@ -138,6 +138,11 @@ TraceProcessor::MetatraceCategories MetatraceCategoriesToPublicEnum(
       return TraceProcessor::MetatraceCategories::QUERY;
     case ProtoEnum::FUNCTION:
       return TraceProcessor::MetatraceCategories::FUNCTION;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+    case ProtoEnum::DB:
+      return TraceProcessor::MetatraceCategories::DB;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     case ProtoEnum::ALL:
       return TraceProcessor::MetatraceCategories::ALL;
     case ProtoEnum::NONE:

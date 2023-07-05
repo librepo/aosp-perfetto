@@ -32,11 +32,19 @@ class PkvmHypervisorCpuTracker {
  public:
   explicit PkvmHypervisorCpuTracker(TraceProcessorContext*);
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   static bool IsPkvmHypervisorEvent(uint16_t);
 
   void ParseHypEvent(uint32_t cput,
                      int64_t timestamp,
                      uint16_t event_id,
+=======
+  static bool IsPkvmHypervisorEvent(uint32_t /*event_id*/);
+
+  void ParseHypEvent(uint32_t cput,
+                     int64_t timestamp,
+                     uint32_t event_id,
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
                      protozero::ConstBytes blob);
 
  private:

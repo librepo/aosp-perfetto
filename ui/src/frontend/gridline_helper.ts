@@ -13,8 +13,18 @@
 // limitations under the License.
 
 import {assertTrue} from '../base/logging';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {Span, tpDurationToSeconds} from '../common/time';
 import {TPDuration, TPTime, TPTimeSpan} from '../common/time';
+=======
+import {
+  Span,
+  timestampOffset,
+  TPDuration,
+  tpDurationToSeconds,
+  TPTime,
+} from '../common/time';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 import {TRACK_BORDER_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
@@ -147,7 +157,11 @@ export interface Tick {
   time: TPTime;
 }
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 const MIN_PX_PER_STEP = 80;
+=======
+export const MIN_PX_PER_STEP = 120;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 export function getMaxMajorTicks(width: number) {
   return Math.max(1, Math.floor(width / MIN_PX_PER_STEP));
 }
@@ -214,6 +228,7 @@ export function drawGridLines(
   ctx.strokeStyle = TRACK_BORDER_COLOR;
   ctx.lineWidth = 1;
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   const {earliest, latest} = globals.frontendLocalState.visibleWindow;
   const span = new TPTimeSpan(earliest, latest);
   if (width > TRACK_SHELL_WIDTH && span.duration > 0n) {
@@ -221,6 +236,14 @@ export function drawGridLines(
     const map = timeScaleForVisibleWindow(TRACK_SHELL_WIDTH, width);
     for (const {type, time} of new TickGenerator(
              span, maxMajorTicks, globals.state.traceTime.start)) {
+=======
+  const span = globals.frontendLocalState.visibleTimeSpan;
+  if (width > TRACK_SHELL_WIDTH && span.duration > 0n) {
+    const maxMajorTicks = getMaxMajorTicks(width - TRACK_SHELL_WIDTH);
+    const map = timeScaleForVisibleWindow(TRACK_SHELL_WIDTH, width);
+    const offset = timestampOffset();
+    for (const {type, time} of new TickGenerator(span, maxMajorTicks, offset)) {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
       const px = Math.floor(map.tpTimeToPx(time));
       if (type === TickType.MAJOR) {
         ctx.beginPath();

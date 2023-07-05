@@ -54,9 +54,16 @@
 // showModal({title: 'Foo', content, buttons: ...});
 
 import m from 'mithril';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {defer} from '../base/deferred';
 import {assertExists, assertTrue} from '../base/logging';
 import {globals} from './globals';
+=======
+
+import {defer} from '../base/deferred';
+import {assertExists, assertTrue} from '../base/logging';
+import {raf} from '../core/raf_scheduler';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 export interface ModalDefinition {
   title: string;
@@ -89,7 +96,11 @@ export class Modal implements m.ClassComponent<ModalDefinition> {
     // The next view pass will kick-off the modalFadeOut CSS animation by
     // appending the .modal-hidden CSS class.
     this.requestClose = true;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     globals.rafScheduler.scheduleFullRedraw();
+=======
+    raf.scheduleFullRedraw();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 
   view(vnode: m.Vnode<ModalDefinition>) {
@@ -196,6 +207,7 @@ class ModalImpl implements m.ClassComponent<ModalImplAttrs> {
   onremove() {
     if (this.onClose !== undefined) {
       this.onClose();
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       globals.rafScheduler.scheduleFullRedraw();
     }
   }
@@ -277,6 +289,89 @@ export class ModalContainer {
   close() {
     this.closeGeneration = this.generation;
     globals.rafScheduler.scheduleFullRedraw();
+=======
+      raf.scheduleFullRedraw();
+    }
+  }
+
+  onclick(e: MouseEvent) {
+    e.stopPropagation();
+    // Only react when clicking on the backdrop. Don't close if the user clicks
+    // on the dialog itself.
+    const t = e.target;
+    if (t instanceof Element && t.classList.contains('modal-backdrop')) {
+      assertExists(this.parent).close();
+    }
+  }
+
+  onkeyupdown(e: KeyboardEvent) {
+    e.stopPropagation();
+    if (e.key === 'Escape' && e.type !== 'keyup') {
+      assertExists(this.parent).close();
+    }
+  }
+}
+
+
+// This is deliberately NOT a Mithril component. We want to manage the lifetime
+// independently (outside of Mithril), so we can render from outside the current
+// vdom sub-tree. ModalContainer instances should be singletons / globals.
+export class ModalContainer {
+  private attrs?: ModalDefinition;
+  private generation = 1; // Start with a generation > `closeGeneration`.
+  private closeGeneration = 0;
+
+  // This is the mithril component that is exposed to the embedder (e.g. see
+  // pages.ts). The caller is supposed to hyperscript this while building the
+  // vdom tree that should host the modal dialog.
+  readonly mithrilComponent = {
+    container: this,
+    view:
+        function() {
+          const thiz = this.container;
+          const attrs = thiz.attrs;
+          if (attrs === undefined) {
+            return null;
+          }
+          return [m(Modal, {
+            ...attrs,
+            onClose: () => {
+              // Remember the fact that the dialog was dismissed, in case the
+              // whole ModalContainer gets instantiated from a different page
+              // (which would cause the Modal to be destroyed and recreated).
+              thiz.closeGeneration = thiz.generation;
+              if (thiz.attrs?.onClose !== undefined) {
+                thiz.attrs.onClose();
+                raf.scheduleFullRedraw();
+              }
+            },
+            close: thiz.closeGeneration === thiz.generation ? true :
+                                                              attrs.close,
+            key: thiz.generation,
+          })];
+        },
+  };
+
+  // This should be called to show a new modal dialog. The modal dialog will
+  // be shown the next time something calls render() in a Mithril draw pass.
+  // This enforces the creation of a new dialog.
+  createNew(attrs: ModalDefinition) {
+    this.generation++;
+    this.updateVdom(attrs);
+  }
+
+  // Updates the current dialog or creates a new one if not existing. If a
+  // dialog exists already, this will update the DOM of the existing dialog.
+  // This should be called in at view() time by a nested Mithril component which
+  // wants to display a modal dialog (but wants it to render outside).
+  updateVdom(attrs: ModalDefinition) {
+    this.attrs = attrs;
+  }
+
+  close() {
+    this.closeGeneration = this.generation;
+    raf.scheduleFullRedraw();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 }
 
@@ -295,6 +390,10 @@ export async function showModal(attrs: ModalDefinition): Promise<void> {
     ...attrs,
     onClose: () => promise.resolve(),
   });
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   globals.rafScheduler.scheduleFullRedraw();
+=======
+  raf.scheduleFullRedraw();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   return promise;
 }

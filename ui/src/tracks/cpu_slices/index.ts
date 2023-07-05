@@ -22,6 +22,7 @@ import {
   drawIncompleteSlice,
 } from '../../common/canvas_utils';
 import {colorForThread} from '../../common/colorizer';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {PluginContext} from '../../common/plugin_api';
 import {LONG, NUM} from '../../common/query_result';
 import {
@@ -367,6 +368,349 @@ class CpuSliceTrack extends Track<Config, Data> {
           // Latency time with a white semi-transparent background.
           const latency = tStart - details.wakeupTs;
           const displayText = tpTimeToString(latency);
+=======
+import {LONG, NUM} from '../../common/query_result';
+import {formatDurationShort, TPDuration, TPTime} from '../../common/time';
+import {TrackData} from '../../common/track_data';
+import {
+  TrackController,
+} from '../../controller/track_controller';
+import {checkerboardExcept} from '../../frontend/checkerboard';
+import {globals} from '../../frontend/globals';
+import {NewTrackArgs, Track} from '../../frontend/track';
+import {PluginContext} from '../../public';
+
+export const CPU_SLICE_TRACK_KIND = 'CpuSliceTrack';
+
+export interface Data extends TrackData {
+  // Slices are stored in a columnar fashion. All fields have the same length.
+  ids: Float64Array;
+  starts: BigInt64Array;
+  ends: BigInt64Array;
+  utids: Uint32Array;
+  isIncomplete: Uint8Array;
+  lastRowId: number;
+}
+
+export interface Config {
+  cpu: number;
+}
+
+class CpuSliceTrackController extends TrackController<Config, Data> {
+  static readonly kind = CPU_SLICE_TRACK_KIND;
+
+  private cachedBucketSize = BIMath.INT64_MAX;
+  private maxDur: TPDuration = 0n;
+  private lastRowId = -1;
+
+  async onSetup() {
+    await this.query(`
+      create view ${this.tableName('sched')} as
+      select
+        ts,
+        dur,
+        utid,
+        id,
+        dur = -1 as isIncomplete
+      from sched
+      where cpu = ${this.config.cpu} and utid != 0
+    `);
+
+    const queryRes = await this.query(`
+      select ifnull(max(dur), 0) as maxDur, count(1) as rowCount
+      from ${this.tableName('sched')}
+    `);
+
+    const queryLastSlice = await this.query(`
+    select ifnull(max(id), -1) as lastSliceId from ${this.tableName('sched')}
+    `);
+    this.lastRowId = queryLastSlice.firstRow({lastSliceId: NUM}).lastSliceId;
+
+    const row = queryRes.firstRow({maxDur: LONG, rowCount: NUM});
+    this.maxDur = row.maxDur;
+    const rowCount = row.rowCount;
+    const bucketSize = this.calcCachedBucketSize(rowCount);
+    if (bucketSize === undefined) {
+      return;
+    }
+
+    await this.query(`
+      create table ${this.tableName('sched_cached')} as
+      select
+        (ts + ${bucketSize / 2n}) / ${bucketSize} * ${bucketSize} as cached_tsq,
+        ts,
+        max(dur) as dur,
+        utid,
+        id,
+        isIncomplete
+      from ${this.tableName('sched')}
+      group by cached_tsq, isIncomplete
+      order by cached_tsq
+    `);
+    this.cachedBucketSize = bucketSize;
+  }
+
+  async onBoundsChange(start: TPTime, end: TPTime, resolution: TPDuration):
+      Promise<Data> {
+    assertTrue(BIMath.popcount(resolution) === 1, `${resolution} not pow of 2`);
+
+    const isCached = this.cachedBucketSize <= resolution;
+    const queryTsq = isCached ?
+        `cached_tsq / ${resolution} * ${resolution}` :
+        `(ts + ${resolution / 2n}) / ${resolution} * ${resolution}`;
+    const queryTable =
+        isCached ? this.tableName('sched_cached') : this.tableName('sched');
+    const constraintColumn = isCached ? 'cached_tsq' : 'ts';
+
+    const queryRes = await this.query(`
+      select
+        ${queryTsq} as tsq,
+        ts,
+        max(dur) as dur,
+        utid,
+        id,
+        isIncomplete
+      from ${queryTable}
+      where
+        ${constraintColumn} >= ${start - this.maxDur} and
+        ${constraintColumn} <= ${end}
+      group by tsq, isIncomplete
+      order by tsq
+    `);
+
+    const numRows = queryRes.numRows();
+    const slices: Data = {
+      start,
+      end,
+      resolution,
+      length: numRows,
+      lastRowId: this.lastRowId,
+      ids: new Float64Array(numRows),
+      starts: new BigInt64Array(numRows),
+      ends: new BigInt64Array(numRows),
+      utids: new Uint32Array(numRows),
+      isIncomplete: new Uint8Array(numRows),
+    };
+
+    const it = queryRes.iter({
+      tsq: LONG,
+      ts: LONG,
+      dur: LONG,
+      utid: NUM,
+      id: NUM,
+      isIncomplete: NUM,
+    });
+    for (let row = 0; it.valid(); it.next(), row++) {
+      const startQ = it.tsq;
+      const start = it.ts;
+      const dur = it.dur;
+      const end = start + dur;
+
+      // If the slice is incomplete, the end calculated later.
+      if (!it.isIncomplete) {
+        const minEnd = startQ + resolution;
+        const endQ = BIMath.max(BIMath.quant(end, resolution), minEnd);
+        slices.ends[row] = endQ;
+      }
+
+      slices.starts[row] = startQ;
+      slices.utids[row] = it.utid;
+      slices.ids[row] = it.id;
+      slices.isIncomplete[row] = it.isIncomplete;
+    }
+
+    // If the slice is incomplete and it is the last slice in the track, the end
+    // of the slice would be the end of the visible window. Otherwise we end the
+    // slice with the beginning the next one.
+    for (let row = 0; row < slices.length; row++) {
+      if (!slices.isIncomplete[row]) {
+        continue;
+      }
+      const endTime = row === slices.length - 1 ? end : slices.starts[row + 1];
+      const minEnd = slices.starts[row] + resolution;
+      const endQ = BIMath.max(BIMath.quant(endTime, resolution), minEnd);
+      slices.ends[row] = endQ;
+    }
+    return slices;
+  }
+
+  async onDestroy() {
+    await this.query(`drop table if exists ${this.tableName('sched_cached')}`);
+  }
+}
+
+const MARGIN_TOP = 3;
+const RECT_HEIGHT = 24;
+const TRACK_HEIGHT = MARGIN_TOP * 2 + RECT_HEIGHT;
+
+class CpuSliceTrack extends Track<Config, Data> {
+  static readonly kind = CPU_SLICE_TRACK_KIND;
+  static create(args: NewTrackArgs): CpuSliceTrack {
+    return new CpuSliceTrack(args);
+  }
+
+  private mousePos?: {x: number, y: number};
+  private utidHoveredInThisTrack = -1;
+
+  constructor(args: NewTrackArgs) {
+    super(args);
+  }
+
+  getHeight(): number {
+    return TRACK_HEIGHT;
+  }
+
+  renderCanvas(ctx: CanvasRenderingContext2D): void {
+    // TODO: fonts and colors should come from the CSS and not hardcoded here.
+    const {visibleTimeScale, windowSpan} = globals.frontendLocalState;
+    const data = this.data();
+
+    if (data === undefined) return;  // Can't possibly draw anything.
+
+    // If the cached trace slices don't fully cover the visible time range,
+    // show a gray rectangle with a "Loading..." label.
+    checkerboardExcept(
+        ctx,
+        this.getHeight(),
+        windowSpan.start,
+        windowSpan.end,
+        visibleTimeScale.tpTimeToPx(data.start),
+        visibleTimeScale.tpTimeToPx(data.end));
+
+    this.renderSlices(ctx, data);
+  }
+
+  renderSlices(ctx: CanvasRenderingContext2D, data: Data): void {
+    const {
+      visibleTimeScale,
+      visibleTimeSpan,
+      visibleWindowTime,
+    } = globals.frontendLocalState;
+    assertTrue(data.starts.length === data.ends.length);
+    assertTrue(data.starts.length === data.utids.length);
+
+    const visWindowEndPx = visibleTimeScale.hpTimeToPx(visibleWindowTime.end);
+
+    ctx.textAlign = 'center';
+    ctx.font = '12px Roboto Condensed';
+    const charWidth = ctx.measureText('dbpqaouk').width / 8;
+
+    const startTime = visibleTimeSpan.start;
+    const endTime = visibleTimeSpan.end;
+
+    const rawStartIdx = data.ends.findIndex((end) => end >= startTime);
+    const startIdx = rawStartIdx === -1 ? 0 : rawStartIdx;
+
+    const [, rawEndIdx] = searchSegment(data.starts, endTime);
+    const endIdx = rawEndIdx === -1 ? data.starts.length : rawEndIdx;
+
+    for (let i = startIdx; i < endIdx; i++) {
+      const tStart = data.starts[i];
+      let tEnd = data.ends[i];
+      const utid = data.utids[i];
+
+      // If the last slice is incomplete, it should end with the end of the
+      // window, else it might spill over the window and the end would not be
+      // visible as a zigzag line.
+      if (data.ids[i] === data.lastRowId && data.isIncomplete[i]) {
+        tEnd = endTime;
+      }
+      const rectStart = visibleTimeScale.tpTimeToPx(tStart);
+      const rectEnd = visibleTimeScale.tpTimeToPx(tEnd);
+      const rectWidth = Math.max(1, rectEnd - rectStart);
+
+      const threadInfo = globals.threads.get(utid);
+      const pid = threadInfo && threadInfo.pid ? threadInfo.pid : -1;
+
+      const isHovering = globals.state.hoveredUtid !== -1;
+      const isThreadHovered = globals.state.hoveredUtid === utid;
+      const isProcessHovered = globals.state.hoveredPid === pid;
+      const color = colorForThread(threadInfo);
+      if (isHovering && !isThreadHovered) {
+        if (!isProcessHovered) {
+          color.l = 90;
+          color.s = 0;
+        } else {
+          color.l = Math.min(color.l + 30, 80);
+          color.s -= 20;
+        }
+      } else {
+        color.l = Math.min(color.l + 10, 60);
+        color.s -= 20;
+      }
+      ctx.fillStyle = `hsl(${color.h}, ${color.s}%, ${color.l}%)`;
+      if (data.isIncomplete[i]) {
+        drawIncompleteSlice(ctx, rectStart, MARGIN_TOP, rectWidth, RECT_HEIGHT);
+      } else {
+        ctx.fillRect(rectStart, MARGIN_TOP, rectWidth, RECT_HEIGHT);
+      }
+
+      // Don't render text when we have less than 5px to play with.
+      if (rectWidth < 5) continue;
+
+      // TODO: consider de-duplicating this code with the copied one from
+      // chrome_slices/frontend.ts.
+      let title = `[utid:${utid}]`;
+      let subTitle = '';
+      if (threadInfo) {
+        if (threadInfo.pid) {
+          let procName = threadInfo.procName || '';
+          if (procName.startsWith('/')) {  // Remove folder paths from name
+            procName = procName.substring(procName.lastIndexOf('/') + 1);
+          }
+          title = `${procName} [${threadInfo.pid}]`;
+          subTitle = `${threadInfo.threadName} [${threadInfo.tid}]`;
+        } else {
+          title = `${threadInfo.threadName} [${threadInfo.tid}]`;
+        }
+      }
+      const right = Math.min(visWindowEndPx, rectEnd);
+      const left = Math.max(rectStart, 0);
+      const visibleWidth = Math.max(right - left, 1);
+      title = cropText(title, charWidth, visibleWidth);
+      subTitle = cropText(subTitle, charWidth, visibleWidth);
+      const rectXCenter = left + visibleWidth / 2;
+      ctx.fillStyle = '#fff';
+      ctx.font = '12px Roboto Condensed';
+      ctx.fillText(title, rectXCenter, MARGIN_TOP + RECT_HEIGHT / 2 - 1);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+      ctx.font = '10px Roboto Condensed';
+      ctx.fillText(subTitle, rectXCenter, MARGIN_TOP + RECT_HEIGHT / 2 + 9);
+    }
+
+    const selection = globals.state.currentSelection;
+    const details = globals.sliceDetails;
+    if (selection !== null && selection.kind === 'SLICE') {
+      const [startIndex, endIndex] = searchEq(data.ids, selection.id);
+      if (startIndex !== endIndex) {
+        const tStart = data.starts[startIndex];
+        const tEnd = data.ends[startIndex];
+        const utid = data.utids[startIndex];
+        const color = colorForThread(globals.threads.get(utid));
+        const rectStart = visibleTimeScale.tpTimeToPx(tStart);
+        const rectEnd = visibleTimeScale.tpTimeToPx(tEnd);
+        const rectWidth = Math.max(1, rectEnd - rectStart);
+
+        // Draw a rectangle around the slice that is currently selected.
+        ctx.strokeStyle = `hsl(${color.h}, ${color.s}%, 30%)`;
+        ctx.beginPath();
+        ctx.lineWidth = 3;
+        ctx.strokeRect(rectStart, MARGIN_TOP - 1.5, rectWidth, RECT_HEIGHT + 3);
+        ctx.closePath();
+        // Draw arrow from wakeup time of current slice.
+        if (details.wakeupTs) {
+          const wakeupPos = visibleTimeScale.tpTimeToPx(details.wakeupTs);
+          const latencyWidth = rectStart - wakeupPos;
+          drawDoubleHeadedArrow(
+              ctx,
+              wakeupPos,
+              MARGIN_TOP + RECT_HEIGHT,
+              latencyWidth,
+              latencyWidth >= 20);
+          // Latency time with a white semi-transparent background.
+          const latency = tStart - details.wakeupTs;
+          const displayText = formatDurationShort(latency);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
           const measured = ctx.measureText(displayText);
           if (latencyWidth >= measured.width + 2) {
             ctx.fillStyle = 'rgba(255,255,255,0.7)';

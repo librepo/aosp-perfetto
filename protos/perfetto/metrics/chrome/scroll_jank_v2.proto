@@ -32,11 +32,20 @@ message ChromeScrollJankV2 {
   // The number of scroll janks. Similar to above, this excludes jank caused
   // due to `RendererCompositorQueueingDelay`, which can add nontrivial noise.
   optional int64 num_scroll_janks = 4 [(unit) = "count_smallerIsBetter"];
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   // The primary cause and duration for scroll jank, one for each jank.
   // There are exactly `num_scroll_janks` items in this field.
   message ScrollJankCauseAndDuration {
     optional string cause = 1;
     optional double duration_ms = 2 [(unit) = "ms_smallerIsBetter"];
+=======
+  // The primary cause, sub-cause, and duration for scroll jank, one for each
+  // jank. There are exactly `num_scroll_janks` items in this field.
+  message ScrollJankCauseAndDuration {
+    optional string cause = 1;
+    optional string sub_cause = 2;
+    optional double duration_ms = 3 [(unit) = "ms_smallerIsBetter"];
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
   repeated ScrollJankCauseAndDuration scroll_jank_causes_and_durations = 5;
 }

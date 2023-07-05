@@ -199,6 +199,11 @@ class ColumnStorageOverlay {
   // Returns the iterator over the rows in this ColumnStorageOverlay.
   Iterator IterateRows() const { return Iterator(row_map_.IterateRows()); }
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  const RowMap& row_map() const { return row_map_; }
+
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
  private:
   explicit ColumnStorageOverlay(RowMap rm) : row_map_(std::move(rm)) {}
 

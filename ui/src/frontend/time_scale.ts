@@ -86,6 +86,11 @@ export class TimeScale {
 }
 
 export class PxSpan {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  static readonly ZERO = new PxSpan(0, 0);
+
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   constructor(private _start: number, private _end: number) {
     assertTrue(_start <= _end, 'PxSpan start > end');
   }

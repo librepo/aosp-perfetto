@@ -251,6 +251,7 @@ class Chrome(TestSuite):
         trace=DataPath(
             'chrome_page_load_all_categories_not_extended.pftrace.gz'),
         query="""
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
         SELECT RUN_METRIC('chrome/chrome_tasks.sql');
 
         SELECT full_name as name, task_type, count() AS count
@@ -427,6 +428,238 @@ class Chrome(TestSuite):
         trace=DataPath('chrome_custom_navigation_trace.gz'),
         query="""
         SELECT RUN_METRIC('chrome/chrome_tasks.sql');
+=======
+        SELECT IMPORT('chrome.tasks');
+
+        SELECT full_name as name, task_type, count() AS count
+        FROM chrome_tasks
+        GROUP BY full_name, task_type
+        HAVING count >= 5
+        ORDER BY count DESC, name;
+        """,
+        out=Path('chrome_tasks.out'))
+
+  def test_top_level_java_choreographer_slices_top_level_java_chrome_tasks(
+      self):
+    return DiffTestBlueprint(
+        trace=DataPath('top_level_java_choreographer_slices'),
+        query="""
+        SELECT IMPORT('chrome.tasks');
+
+        SELECT
+          full_name,
+          task_type
+        FROM chrome_tasks
+        WHERE category = "toplevel,Java"
+        AND ts < 263904000000000
+        GROUP BY full_name, task_type;
+        """,
+        out=Path(
+            'top_level_java_choreographer_slices_top_level_java_chrome_tasks_test.out'
+        ))
+
+  # Chrome stack samples.
+  def test_chrome_stack_samples_for_task(self):
+    return DiffTestBlueprint(
+        trace=DataPath('chrome_stack_traces_symbolized_trace.pftrace'),
+        query="""
+        SELECT RUN_METRIC('chrome/chrome_stack_samples_for_task.sql',
+            'target_duration_ms', '0.000001',
+            'thread_name', '"CrBrowserMain"',
+            'task_name', '"sendTouchEvent"');
+
+        SELECT
+          sample.description,
+          sample.ts,
+          sample.depth
+        FROM chrome_stack_samples_for_task sample
+        JOIN (
+            SELECT
+              ts,
+              dur
+            FROM slice
+            WHERE ts = 696373965001470
+        ) test_slice
+        ON sample.ts >= test_slice.ts
+          AND sample.ts <= test_slice.ts + test_slice.dur
+        ORDER BY sample.ts, sample.depth;
+        """,
+        out=Path('chrome_stack_samples_for_task_test.out'))
+
+  # Log messages.
+  def test_chrome_log_message(self):
+    return DiffTestBlueprint(
+        trace=TextProto(r"""
+        packet {
+          timestamp: 0
+          incremental_state_cleared: true
+          trusted_packet_sequence_id: 1
+          track_descriptor {
+            uuid: 12345
+            thread {
+              pid: 123
+              tid: 345
+            }
+            parent_uuid: 0
+            chrome_thread {
+              thread_type: THREAD_POOL_FG_WORKER
+            }
+          }
+        }
+
+        packet {
+          trusted_packet_sequence_id: 1
+          timestamp: 10
+          track_event {
+            track_uuid: 12345
+            categories: "cat1"
+            type: TYPE_INSTANT
+            name: "slice1"
+            log_message {
+                body_iid: 1
+                source_location_iid: 3
+            }
+          }
+          interned_data {
+            log_message_body {
+                iid: 1
+                body: "log message"
+            }
+            source_locations {
+                iid: 3
+                function_name: "func"
+                file_name: "foo.cc"
+                line_number: 123
+            }
+          }
+        }
+        """),
+        query="""
+        SELECT utid, tag, msg, prio FROM android_logs;
+        """,
+        # If the log_message_body doesn't have any priority, a default 4 (i.e.
+        # INFO) is assumed (otherwise the UI will not show the message).
+        out=Csv("""
+        "utid","tag","msg","prio"
+        1,"foo.cc:123","log message",4
+        """))
+
+  def test_chrome_log_message_priority(self):
+    return DiffTestBlueprint(
+        trace=TextProto(r"""
+        packet {
+          timestamp: 0
+          incremental_state_cleared: true
+          trusted_packet_sequence_id: 1
+          track_descriptor {
+            uuid: 12345
+            thread {
+              pid: 123
+              tid: 345
+            }
+            parent_uuid: 0
+            chrome_thread {
+              thread_type: THREAD_POOL_FG_WORKER
+            }
+          }
+        }
+
+        packet {
+          trusted_packet_sequence_id: 1
+          timestamp: 10
+          track_event {
+            track_uuid: 12345
+            categories: "cat1"
+            type: TYPE_INSTANT
+            name: "slice1"
+            log_message {
+                body_iid: 1
+                source_location_iid: 3
+                prio: PRIO_WARN
+            }
+          }
+          interned_data {
+            log_message_body {
+                iid: 1
+                body: "log message"
+            }
+            source_locations {
+                iid: 3
+                function_name: "func"
+                file_name: "foo.cc"
+                line_number: 123
+            }
+          }
+        }
+        """),
+        query="""
+        SELECT utid, tag, msg, prio FROM android_logs;
+        """,
+        out=Csv("""
+        "utid","tag","msg","prio"
+        1,"foo.cc:123","log message",5
+        """))
+
+  def test_chrome_log_message_args(self):
+    return DiffTestBlueprint(
+        trace=TextProto(r"""
+        packet {
+          timestamp: 0
+          incremental_state_cleared: true
+          trusted_packet_sequence_id: 1
+          track_descriptor {
+            uuid: 12345
+            thread {
+              pid: 123
+              tid: 345
+            }
+            parent_uuid: 0
+            chrome_thread {
+              thread_type: THREAD_POOL_FG_WORKER
+            }
+          }
+        }
+
+        packet {
+          trusted_packet_sequence_id: 1
+          timestamp: 10
+          track_event {
+            track_uuid: 12345
+            categories: "cat1"
+            type: TYPE_INSTANT
+            name: "slice1"
+            log_message {
+                body_iid: 1
+                source_location_iid: 3
+            }
+          }
+          interned_data {
+            log_message_body {
+                iid: 1
+                body: "log message"
+            }
+            source_locations {
+                iid: 3
+                function_name: "func"
+                file_name: "foo.cc"
+                line_number: 123
+            }
+          }
+        }
+        """),
+        query=Path('chrome_log_message_args_test.sql'),
+        out=Csv("""
+        "log_message","function_name","file_name","line_number"
+        "log message","func","foo.cc",123
+        """))
+
+  # Chrome custom navigation event names
+  def test_chrome_custom_navigation_tasks(self):
+    return DiffTestBlueprint(
+        trace=DataPath('chrome_custom_navigation_trace.gz'),
+        query="""
+        SELECT IMPORT('chrome.tasks');
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
         SELECT full_name, task_type, count() AS count
         FROM chrome_tasks

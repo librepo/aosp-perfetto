@@ -77,6 +77,11 @@ const routeArgs = record({
   ts: optStr,
   dur: optStr,
   tid: optStr,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  pid: optStr,
+  query: optStr,
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 });
 type RouteArgs = ValidatedType<typeof routeArgs>;
 

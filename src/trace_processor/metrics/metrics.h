@@ -27,7 +27,12 @@
 #include "perfetto/protozero/message.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/trace_processor/trace_processor.h"
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 #include "src/trace_processor/prelude/functions/sql_function.h"
+=======
+#include "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/functions/sql_function.h"
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 #include "src/trace_processor/util/descriptors.h"
 
 #include "protos/perfetto/trace_processor/metrics_impl.pbzero.h"
@@ -175,7 +180,11 @@ struct BuildProto : public SqlFunction {
 // Implements the RUN_METRIC SQL function.
 struct RunMetric : public SqlFunction {
   struct Context {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     TraceProcessor* tp;
+=======
+    PerfettoSqlEngine* engine;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     std::vector<SqlMetricFile>* metrics;
   };
   static constexpr bool kVoidReturn = true;
@@ -199,7 +208,11 @@ struct UnwrapMetricProto : public SqlFunction {
 void RepeatedFieldStep(sqlite3_context* ctx, int argc, sqlite3_value** argv);
 void RepeatedFieldFinal(sqlite3_context* ctx);
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 base::Status ComputeMetrics(TraceProcessor* impl,
+=======
+base::Status ComputeMetrics(PerfettoSqlEngine*,
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
                             const std::vector<std::string> metrics_to_compute,
                             const std::vector<SqlMetricFile>& metrics,
                             const DescriptorPool& pool,

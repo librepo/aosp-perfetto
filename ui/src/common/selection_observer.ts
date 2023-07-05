@@ -15,6 +15,7 @@
 import {Selection} from './state';
 
 export type SelectionChangedObserver =
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     (newSelection?: Selection, oldSelection?: Selection) => void;
 
 const selectionObservers: SelectionChangedObserver[] = [];
@@ -23,6 +24,16 @@ export function onSelectionChanged(
     newSelection?: Selection, oldSelection?: Selection) {
   for (const observer of selectionObservers) {
     observer(newSelection, oldSelection);
+=======
+    (selection: Selection|undefined, openCurrentSelectionTab: boolean) => void;
+
+const selectionObservers: SelectionChangedObserver[] = [];
+
+export function onSelectionChanged(
+    selection: Selection|undefined, openCurrentSelectionTab: boolean) {
+  for (const observer of selectionObservers) {
+    observer(selection, openCurrentSelectionTab);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 }
 

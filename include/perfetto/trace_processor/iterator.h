@@ -83,6 +83,13 @@ class PERFETTO_EXPORT_COMPONENT Iterator {
   // This value is guaranteed to be <= |StatementCount()|.
   uint32_t StatementWithOutputCount();
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  // Returns the last executed statement SQL (including, potentially, the final
+  // statement which is iterated using this iterator).
+  std::string LastStatementSql();
+
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   // Returns the status of the iterator.
   util::Status Status();
 

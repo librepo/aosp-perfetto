@@ -71,6 +71,14 @@ def main():
     import_key = path.split(".sql")[0].replace("/", ".")
 
     docs = parse_file_to_dict(path, sql)
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+    if isinstance(docs, list):
+      for d in docs:
+        print(d)
+      return 1
+
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     assert isinstance(docs, dict)
     if not any(docs.values()):
       continue

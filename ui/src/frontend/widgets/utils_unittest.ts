@@ -12,7 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {findRef, isOrContains, toHTMLElement} from './utils';
+=======
+import {findRef, isOrContains, toHTMLElement} from '../../base/dom_utils';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 describe('isOrContains', () => {
   const parent = document.createElement('div');

@@ -23,6 +23,7 @@ export interface IconAttrs {
   filled?: boolean;
   // List of space separated class names forwarded to the icon.
   className?: string;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }
 
 export class Icon implements m.ClassComponent<IconAttrs> {
@@ -32,5 +33,18 @@ export class Icon implements m.ClassComponent<IconAttrs> {
         vnode.attrs.filled ? 'i.material-icons-filled' : 'i.material-icons',
         {class: classes},
         vnode.attrs.icon);
+=======
+  [htmlAttrs: string]: any;
+}
+
+export class Icon implements m.ClassComponent<IconAttrs> {
+  view({attrs}: m.Vnode<IconAttrs>): m.Child {
+    const {icon, filled, className, ...htmlAttrs} = attrs;
+    const classes = classNames(className);
+    return m(
+        filled ? 'i.material-icons-filled' : 'i.material-icons',
+        {class: classes, ...htmlAttrs},
+        icon);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 }

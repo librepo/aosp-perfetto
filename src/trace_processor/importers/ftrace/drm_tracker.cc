@@ -53,7 +53,11 @@ DrmTracker::DrmTracker(TraceProcessorContext* context)
       fence_arg_seqno_id_(context->storage->InternString("fence seqno")) {}
 
 void DrmTracker::ParseDrm(int64_t timestamp,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
                           int32_t field_id,
+=======
+                          uint32_t field_id,
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
                           uint32_t pid,
                           protozero::ConstBytes blob) {
   using protos::pbzero::FtraceEvent;

@@ -15,19 +15,30 @@
 import m from 'mithril';
 
 import {assertExists} from '../base/logging';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {Engine} from '../common/engine';
 import {TrackState} from '../common/state';
 import {TPTime} from '../common/time';
+=======
+import {EngineProxy} from '../common/engine';
+import {TrackState} from '../common/state';
+import {Span, TPDuration, TPTime} from '../common/time';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 import {TrackData} from '../common/track_data';
 
 import {checkerboard} from './checkerboard';
 import {globals} from './globals';
+import {PxSpan, TimeScale} from './time_scale';
 import {TrackButtonAttrs} from './track_panel';
 
 // Args passed to the track constructors when creating a new track.
 export interface NewTrackArgs {
   trackId: string;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   engine: Engine;
+=======
+  engine: EngineProxy;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 }
 
 // This interface forces track implementations to have some static properties.
@@ -55,7 +66,11 @@ export interface SliceRect {
 export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
   // The UI-generated track ID (not to be confused with the SQL track.id).
   protected readonly trackId: string;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   protected readonly engine: Engine;
+=======
+  protected readonly engine: EngineProxy;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
   // When true this is a new controller-less track type.
   // TODO(hjd): eventually all tracks will be controller-less and this
@@ -208,8 +223,15 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
   // only for track types that support slices e.g. chrome_slice, async_slices
   // tStart - slice start time in seconds, tEnd - slice end time in seconds,
   // depth - slice depth
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   getSliceRect(_tStart: TPTime, _tEnd: TPTime, _depth: number): SliceRect
       |undefined {
+=======
+  getSliceRect(
+      _visibleTimeScale: TimeScale, _visibleWindow: Span<TPTime, TPDuration>,
+      _windowSpan: PxSpan, _tStart: TPTime, _tEnd: TPTime,
+      _depth: number): SliceRect|undefined {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     return undefined;
   }
 }

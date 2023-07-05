@@ -14,7 +14,11 @@
 
 import {Protocol} from 'devtools-protocol';
 import {ProtocolProxyApi} from 'devtools-protocol/types/protocol-proxy-api';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import rpc from 'noice-json-rpc';
+=======
+import {Client} from 'noice-json-rpc';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 import {base64Encode} from '../base/string_utils';
 import {
@@ -58,7 +62,7 @@ export class ChromeTracingController extends RpcConsumerPort {
     this.uiPort = port;
     this.devtoolsSocket = new DevToolsSocket();
     this.devtoolsSocket.on('close', () => this.resetState());
-    const rpcClient = new rpc.Client(this.devtoolsSocket);
+    const rpcClient = new Client(this.devtoolsSocket);
     this.api = rpcClient.api();
     this.api.Tracing.on('tracingComplete', this.onTracingComplete.bind(this));
     this.api.Tracing.on('bufferUsage', this.onBufferUsage.bind(this));
@@ -178,7 +182,7 @@ export class ChromeTracingController extends RpcConsumerPort {
     };
     this.sendMessage(response);
     if (res.eof) return;
-    this.readBuffers(offset + res.data.length);
+    this.readBuffers(offset + chunk.length);
   }
 
   async disableTracing() {

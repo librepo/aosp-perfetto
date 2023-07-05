@@ -54,6 +54,7 @@ class BitVector {
   class Builder {
    public:
     // Creates a Builder for building a BitVector of |size| bits.
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     explicit Builder(uint32_t size) : words_(WordCount(size)), size_(size) {}
 
     // Skips forward |n| bits leaving them as zeroed.
@@ -128,6 +129,84 @@ class BitVector {
     std::vector<uint64_t> words_;
     uint32_t global_bit_offset_ = 0;
     uint32_t size_ = 0;
+=======
+    explicit Builder(uint32_t size, uint32_t skip = 0)
+        : words_(BlockCount(size) * Block::kWords),
+          global_bit_offset_(skip),
+          size_(size),
+          skipped_blocks_(skip / Block::kBits) {
+      PERFETTO_CHECK(global_bit_offset_ <= size_);
+    }
+
+    // Appends a single bit to the builder.
+    // Note: |AppendWord| is far more efficient than this method so should be
+    // preferred.
+    void Append(bool value) {
+      PERFETTO_DCHECK(global_bit_offset_ < size_);
+
+      words_[global_bit_offset_ / BitWord::kBits] |=
+          static_cast<uint64_t>(value) << global_bit_offset_ % BitWord::kBits;
+      global_bit_offset_++;
+    }
+
+    // Appends a whole word to the Builder. Builder has to end on a word
+    // boundary before calling this function.
+    void AppendWord(uint64_t word) {
+      PERFETTO_DCHECK(global_bit_offset_ % BitWord::kBits == 0);
+      PERFETTO_DCHECK(global_bit_offset_ + BitWord::kBits <= size_);
+
+      words_[global_bit_offset_ / BitWord::kBits] = word;
+      global_bit_offset_ += BitWord::kBits;
+    }
+
+    // Creates a BitVector from this Builder.
+    BitVector Build() && {
+      if (size_ == 0)
+        return BitVector();
+
+      std::vector<uint32_t> counts(BlockCount(size_));
+      PERFETTO_CHECK(skipped_blocks_ < counts.size());
+      for (uint32_t i = skipped_blocks_ + 1; i < counts.size(); ++i) {
+        counts[i] = counts[i - 1] +
+                    ConstBlock(&words_[Block::kWords * (i - 1)]).CountSetBits();
+      }
+      return BitVector(std::move(words_), std::move(counts), size_);
+    }
+
+    // Returns the number of bits which are in complete words which can be
+    // appended to this builder before having to fallback to |Append| due to
+    // being close to the end.
+    uint32_t BitsInCompleteWordsUntilFull() {
+      uint32_t next_word = WordCount(global_bit_offset_);
+      uint32_t end_word = WordFloor(size_);
+      uint32_t complete_words = next_word < end_word ? end_word - next_word : 0;
+      return complete_words * BitWord::kBits;
+    }
+
+    // Returns the number of bits which should be appended using |Append| either
+    // hitting a word boundary (and thus able to use |AppendWord|) or until the
+    // bitvector is full (i.e. no more Appends should happen), whichever would
+    // happen first.
+    uint32_t BitsUntilWordBoundaryOrFull() {
+      if (global_bit_offset_ == 0 && size_ < BitWord::kBits) {
+        return size_;
+      }
+      uint8_t word_bit_offset = global_bit_offset_ % BitWord::kBits;
+      return std::min(BitsUntilFull(),
+                      (BitWord::kBits - word_bit_offset) % BitWord::kBits);
+    }
+
+    // Returns the number of bits which should be appended using |Append| before
+    // hitting a word boundary (and thus able to use |AppendWord|) or until the
+    // bitvector is full (i.e. no more Appends should happen).
+    uint32_t BitsUntilFull() { return size_ - global_bit_offset_; }
+
+   private:
+    std::vector<uint64_t> words_;
+    uint32_t global_bit_offset_ = 0;
+    uint32_t size_ = 0;
+    uint32_t skipped_blocks_ = 0;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   };
 
   // Creates an empty bitvector.
@@ -145,8 +224,19 @@ class BitVector {
   // Create a copy of the bitvector.
   BitVector Copy() const;
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   // Create a bitwise Not copy of the bitvector.
   BitVector Not() const;
+=======
+  // Bitwise Not of the bitvector.
+  void Not();
+
+  // Bitwise Or of the bitvector.
+  void Or(const BitVector&);
+
+  // Bitwise Or of the bitvector.
+  void And(const BitVector&);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
   // Returns the size of the bitvector.
   uint32_t size() const { return static_cast<uint32_t>(size_); }
@@ -417,6 +507,15 @@ class BitVector {
 
     // Bitwise ors the given |mask| to the current value.
     void Or(uint64_t mask) { *word_ |= mask; }
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+
+    // Bitwise ands the given |mask| to the current value.
+    void And(uint64_t mask) { *word_ &= mask; }
+
+    // Bitwise not.
+    void Not() { *word_ = ~(*word_); }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
     // Sets the bit at the given index to true.
     void Set(uint32_t idx) {
@@ -503,9 +602,12 @@ class BitVector {
       PERFETTO_DCHECK(idx < kBits);
       return (*word_ >> idx) & 1ull;
     }
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
     // Bitwise not.
     uint64_t Not() const { return ~(*word_); }
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
     // Returns the index of the nth set bit.
     // Undefined if |n| >= |CountSetBits()|.
@@ -664,6 +766,15 @@ class BitVector {
 
       // Finally, we set the word block from the start to the end offset.
       BitWord(&start_word_[end.word_idx]).Set(0, end.bit_idx);
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+    }
+
+    void Or(Block& sec) {
+      for (uint32_t i = 0; i < kWords; ++i) {
+        BitWord(&start_word_[i]).Or(sec.start_word_[i]);
+      }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     }
 
     template <typename Filler>

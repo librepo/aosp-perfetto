@@ -45,6 +45,7 @@ struct PerfettoDsCallbacks {
   PerfettoDsOnSetupCb on_setup_cb;
   PerfettoDsOnStartCb on_start_cb;
   PerfettoDsOnStopCb on_stop_cb;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
   // These are called to create/delete custom thread-local instance state, which
   // can be accessed with PerfettoDsTracerImplGetCustomTls().
@@ -104,6 +105,71 @@ static inline bool PerfettoDsRegister(struct PerfettoDs* ds,
   }
   if (callbacks.on_stop_cb) {
     PerfettoDsSetOnStopCallback(ds_impl, callbacks.on_stop_cb);
+=======
+  PerfettoDsOnFlushCb on_flush_cb;
+
+  // These are called to create/delete custom thread-local instance state, which
+  // can be accessed with PerfettoDsTracerImplGetCustomTls().
+  PerfettoDsOnCreateCustomState on_create_tls_cb;
+  PerfettoDsOnDeleteCustomState on_delete_tls_cb;
+
+  // These are called to create/delete custom thread-local instance incremental
+  // state. Incremental state may be cleared periodically by the tracing service
+  // and can be accessed with PerfettoDsTracerImplGetIncrementalState().
+  PerfettoDsOnCreateCustomState on_create_incr_cb;
+  PerfettoDsOnDeleteCustomState on_delete_incr_cb;
+
+  // Passed to all the callbacks as the `user_arg` param.
+  void* user_arg;
+};
+
+static inline struct PerfettoDsCallbacks PerfettoDsNoCallbacks(void) {
+  struct PerfettoDsCallbacks ret = {
+      PERFETTO_NULL, PERFETTO_NULL, PERFETTO_NULL, PERFETTO_NULL, PERFETTO_NULL,
+      PERFETTO_NULL, PERFETTO_NULL, PERFETTO_NULL, PERFETTO_NULL};
+  return ret;
+}
+
+// Registers the data source type `ds`, named `data_source_name` with the global
+// perfetto producer.
+//
+// `callbacks` are called when certain events happen on the data source type.
+// PerfettoDsNoCallbacks() can be used if callbacks are not needed.
+//
+// TODO(ddiproietto): Accept the full DataSourceDescriptor, not just the
+// data_source_name
+static inline bool PerfettoDsRegister(struct PerfettoDs* ds,
+                                      const char* data_source_name,
+                                      struct PerfettoDsCallbacks callbacks) {
+  struct PerfettoDsImpl* ds_impl;
+  bool success;
+  // Build the DataSourceDescriptor protobuf message.
+  size_t data_source_name_len = strlen(data_source_name);
+  uint8_t* data_source_desc = PERFETTO_STATIC_CAST(
+      uint8_t*, malloc(data_source_name_len + PERFETTO_PB_VARINT_MAX_SIZE_32 +
+                       PERFETTO_PB_VARINT_MAX_SIZE_64));
+  uint8_t* write_ptr = data_source_desc;
+  const int32_t name_field_id = 1;  // perfetto.protos.DataSourceDescriptor.name
+  write_ptr = PerfettoPbWriteVarInt(
+      PerfettoPbMakeTag(name_field_id, PERFETTO_PB_WIRE_TYPE_DELIMITED),
+      write_ptr);
+  write_ptr = PerfettoPbWriteVarInt(data_source_name_len, write_ptr);
+  memcpy(write_ptr, data_source_name, data_source_name_len);
+  write_ptr += data_source_name_len;
+
+  ds_impl = PerfettoDsImplCreate();
+  if (callbacks.on_setup_cb) {
+    PerfettoDsSetOnSetupCallback(ds_impl, callbacks.on_setup_cb);
+  }
+  if (callbacks.on_start_cb) {
+    PerfettoDsSetOnStartCallback(ds_impl, callbacks.on_start_cb);
+  }
+  if (callbacks.on_stop_cb) {
+    PerfettoDsSetOnStopCallback(ds_impl, callbacks.on_stop_cb);
+  }
+  if (callbacks.on_flush_cb) {
+    PerfettoDsSetOnFlushCallback(ds_impl, callbacks.on_flush_cb);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
   if (callbacks.on_create_tls_cb) {
     PerfettoDsSetOnCreateTls(ds_impl, callbacks.on_create_tls_cb);

@@ -138,6 +138,7 @@ trace.add_actual_surface_frame_start_event(
     gpu_composition=0,
     jank_type=JankType.JANK_SF_CPU_DEADLINE_MISSED,
     prediction_type=PredictionType.PREDICTION_VALID)
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 trace.add_actual_surface_frame_start_event(
     ts=90000000,
     cookie=15,
@@ -151,6 +152,22 @@ trace.add_actual_surface_frame_start_event(
     jank_type=JankType.JANK_DROPPED,
     prediction_type=PredictionType.PREDICTION_VALID)
 trace.add_frame_end_event(ts=95000000, cookie=15)
+=======
+trace.add_frame_end_event(ts=95000000, cookie=15)
+trace.add_actual_surface_frame_start_event(
+    ts=90000000,
+    cookie=16,
+    token=100302,
+    display_frame_token=100312,
+    pid=1003,
+    layer_name="Layer1",
+    present_type=PresentType.PRESENT_DROPPED,
+    on_time_finish=0,
+    gpu_composition=0,
+    jank_type=JankType.JANK_DROPPED,
+    prediction_type=PredictionType.PREDICTION_VALID)
+trace.add_frame_end_event(ts=96000000, cookie=16)
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 trace.add_actual_surface_frame_start_event(
     ts=10000000,

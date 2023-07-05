@@ -12,19 +12,32 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 import m from 'mithril';
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+import m from 'mithril';
+=======
+import {EngineProxy} from '../common/engine';
+import {QueryResponse, runQuery} from '../common/queries';
+import {raf} from '../core/raf_scheduler';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
+
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {EngineProxy} from '../common/engine';
 import {QueryResponse, runQuery} from '../common/queries';
 
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 import {addTab} from './bottom_tab';
 import {globals} from './globals';
 import {createPage} from './pages';
 import {QueryHistoryComponent, queryHistoryStorage} from './query_history';
 import {QueryResultTab} from './query_result_tab';
 import {QueryTable} from './query_table';
+import {Callout} from './widgets/callout';
+import {Editor} from './widgets/editor';
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 const INPUT_PLACEHOLDER = 'Enter query and press Cmd/Ctrl + Enter';
 const INPUT_MIN_LINES = 2;
 const INPUT_MAX_LINES = 10;
@@ -65,6 +78,44 @@ export function runAnalyzeQuery(query: string) {
       globals.rafScheduler.scheduleFullRedraw();
     });
   }
+=======
+interface AnalyzePageState {
+  enteredText: string;
+  executedQuery?: string;
+  queryResult?: QueryResponse;
+  heightPx: string;
+}
+
+const state: AnalyzePageState = {
+  enteredText: '',
+  heightPx: '100px',
+};
+
+export function runAnalyzeQuery(query: string) {
+  state.executedQuery = query;
+  state.queryResult = undefined;
+  const engine = getEngine();
+  if (engine) {
+    runQuery(query, engine).then((resp: QueryResponse) => {
+      addTab({
+        kind: QueryResultTab.kind,
+        tag: 'query_page_query',
+        config: {
+          query: query,
+          title: 'Standalone Query',
+          prefetchedResponse: resp,
+        },
+      });
+      // We might have started to execute another query. Ignore it in that case.
+      if (state.executedQuery !== query) {
+        return;
+      }
+      state.queryResult = resp;
+      raf.scheduleFullRedraw();
+    });
+  }
+  raf.scheduleDelayedFullRedraw();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 }
 
 function getEngine(): EngineProxy|undefined {
@@ -77,14 +128,24 @@ function getEngine(): EngineProxy|undefined {
 }
 
 class QueryInput implements m.ClassComponent {
-  // How many lines to display if the user hasn't resized the input box.
-  displayLines = INPUT_MIN_LINES;
+  private resizeObserver?: ResizeObserver;
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   static onKeyDown(e: Event) {
     const event = e as KeyboardEvent;
     const target = e.target as HTMLTextAreaElement;
     const {selectionStart, selectionEnd} = target;
+=======
+  oncreate({dom}: m.CVnodeDOM): void {
+    this.resizeObserver = new ResizeObserver(() => {
+      state.heightPx = (dom as HTMLElement).style.height;
+    });
+    this.resizeObserver.observe(dom);
+    (dom as HTMLElement).style.height = state.heightPx;
+  }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     if (event.code === 'Enter' && (event.metaKey || event.ctrlKey)) {
       event.preventDefault();
       let query = target.value;
@@ -95,7 +156,14 @@ class QueryInput implements m.ClassComponent {
       queryHistoryStorage.saveQuery(query);
 
       runAnalyzeQuery(query);
+=======
+  onremove(): void {
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = undefined;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     }
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
     if (event.code === 'Tab') {
       // Handle tabs to insert spaces.
@@ -194,23 +262,34 @@ class QueryInput implements m.ClassComponent {
 
   onupdate(vnode: m.VnodeDOM) {
     this.setHeightBeforeResize(vnode.dom as HTMLElement);
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 
   view() {
-    return m('textarea.query-input', {
-      placeholder: INPUT_PLACEHOLDER,
-      onkeydown: (e: Event) => QueryInput.onKeyDown(e),
-      oninput: (e: Event) =>
-          this.onInput((e.target as HTMLTextAreaElement).value),
+    return m(Editor, {
+      initialText: state.enteredText,
+
+      onExecute: (text: string) => {
+        if (!text) {
+          return;
+        }
+        queryHistoryStorage.saveQuery(text);
+        runAnalyzeQuery(text);
+      },
+
+      onUpdate: (text: string) => {
+        state.enteredText = text;
+      },
     });
   }
 }
-
 
 export const AnalyzePage = createPage({
   view() {
     return m(
         '.analyze-page',
+        m(Callout, 'Enter query and press Cmd/Ctrl + Enter'),
         m(QueryInput),
         state.executedQuery === undefined ? null : m(QueryTable, {
           query: state.executedQuery,
@@ -218,8 +297,14 @@ export const AnalyzePage = createPage({
           onClose: () => {
             state.executedQuery = undefined;
             state.queryResult = undefined;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
             globals.rafScheduler.scheduleFullRedraw();
           },
+=======
+            raf.scheduleFullRedraw();
+          },
+          fillParent: false,
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
         }),
         m(QueryHistoryComponent));
   },

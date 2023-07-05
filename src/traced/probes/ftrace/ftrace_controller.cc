@@ -175,9 +175,14 @@ std::unique_ptr<FtraceController> FtraceController::Create(
 
   SyscallTable syscalls = SyscallTable::FromCurrentArch();
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   std::unique_ptr<FtraceConfigMuxer> muxer =
       std::unique_ptr<FtraceConfigMuxer>(new FtraceConfigMuxer(
           ftrace_procfs.get(), table.get(), std::move(syscalls), vendor_evts));
+=======
+  auto muxer = std::make_unique<FtraceConfigMuxer>(
+      ftrace_procfs.get(), table.get(), std::move(syscalls), vendor_evts);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   return std::unique_ptr<FtraceController>(
       new FtraceController(std::move(ftrace_procfs), std::move(table),
                            std::move(muxer), runner, observer));
@@ -190,9 +195,13 @@ FtraceController::FtraceController(std::unique_ptr<FtraceProcfs> ftrace_procfs,
                                    Observer* observer)
     : task_runner_(task_runner),
       observer_(observer),
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       symbolizer_(new LazyKernelSymbolizer()),
       primary_(std::move(ftrace_procfs), std::move(table), std::move(muxer)),
       ftrace_clock_snapshot_(new FtraceClockSnapshot()),
+=======
+      primary_(std::move(ftrace_procfs), std::move(table), std::move(muxer)),
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
       weak_factory_(this) {}
 
 FtraceController::~FtraceController() {
@@ -223,6 +232,7 @@ void FtraceController::StartIfNeeded(FtraceInstanceState* instance) {
 
   PERFETTO_DCHECK(instance->per_cpu.empty());
   size_t num_cpus = instance->ftrace_procfs->NumberOfCpus();
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   instance->per_cpu.clear();
   instance->per_cpu.reserve(num_cpus);
   size_t period_page_quota =
@@ -232,6 +242,18 @@ void FtraceController::StartIfNeeded(FtraceInstanceState* instance) {
         new CpuReader(cpu, instance->table.get(), symbolizer_.get(),
                       ftrace_clock_snapshot_.get(),
                       instance->ftrace_procfs->OpenPipeForCpu(cpu)));
+=======
+  const auto ftrace_clock = instance->ftrace_config_muxer->ftrace_clock();
+  instance->per_cpu.clear();
+  instance->per_cpu.reserve(num_cpus);
+  size_t period_page_quota =
+      instance->ftrace_config_muxer->GetPerCpuBufferSizePages();
+  for (size_t cpu = 0; cpu < num_cpus; cpu++) {
+    auto reader = std::make_unique<CpuReader>(
+        cpu, instance->ftrace_procfs->OpenPipeForCpu(cpu),
+        instance->table.get(), &symbolizer_, ftrace_clock,
+        &ftrace_clock_snapshot_);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     instance->per_cpu.emplace_back(std::move(reader), period_page_quota);
   }
 
@@ -239,8 +261,13 @@ void FtraceController::StartIfNeeded(FtraceInstanceState* instance) {
   // manual clock snapshots so that the trace parser can do a best effort
   // conversion back to boot. This is primarily for old kernels that predate
   // boot support, and therefore default to "global" clock.
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   if (instance == &primary_ && instance->ftrace_config_muxer->ftrace_clock() !=
                                    FtraceClock::FTRACE_CLOCK_UNSPECIFIED) {
+=======
+  if (instance == &primary_ &&
+      ftrace_clock != FtraceClock::FTRACE_CLOCK_UNSPECIFIED) {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     cpu_zero_stats_fd_ = primary_.ftrace_procfs->OpenCpuStats(0 /* cpu */);
     MaybeSnapshotFtraceClock();
   }
@@ -350,6 +377,7 @@ bool FtraceController::ReadTickForInstance(FtraceInstanceState* instance) {
 
   bool all_cpus_done = true;
   uint8_t* parsing_buf = reinterpret_cast<uint8_t*>(parsing_mem_.Get());
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   const auto ftrace_clock = instance->ftrace_config_muxer->ftrace_clock();
   for (size_t i = 0; i < instance->per_cpu.size(); i++) {
     size_t orig_quota = instance->per_cpu[i].period_page_quota;
@@ -359,6 +387,15 @@ bool FtraceController::ReadTickForInstance(FtraceInstanceState* instance) {
     size_t max_pages = std::min(orig_quota, kMaxPagesPerCpuPerReadTick);
     CpuReader& cpu_reader = *instance->per_cpu[i].reader;
     cpu_reader.set_ftrace_clock(ftrace_clock);
+=======
+  for (size_t i = 0; i < instance->per_cpu.size(); i++) {
+    size_t orig_quota = instance->per_cpu[i].period_page_quota;
+    if (orig_quota == 0)
+      continue;
+
+    size_t max_pages = std::min(orig_quota, kMaxPagesPerCpuPerReadTick);
+    CpuReader& cpu_reader = *instance->per_cpu[i].reader;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     size_t pages_read =
         cpu_reader.ReadCycle(parsing_buf, kParsingBufferSizePages, max_pages,
                              instance->started_data_sources);
@@ -452,7 +489,11 @@ void FtraceController::StopIfNeeded(FtraceInstanceState* instance) {
     return;
 
   if (!retain_ksyms_on_stop_) {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     symbolizer_->Destroy();
+=======
+    symbolizer_.Destroy();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
   retain_ksyms_on_stop_ = false;
 
@@ -513,7 +554,11 @@ bool FtraceController::StartDataSource(FtraceDataSource* data_source) {
   // Note that we're already recording data into the kernel ftrace
   // buffers while doing the symbol parsing.
   if (data_source->config().symbolize_ksyms()) {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     symbolizer_->GetOrCreateKernelSymbolMap();
+=======
+    symbolizer_.GetOrCreateKernelSymbolMap();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     // If at least one config sets the KSYMS_RETAIN flag, keep the ksysm map
     // around in StopIfNeeded().
     const auto KRET = FtraceConfig::KSYMS_RETAIN;
@@ -546,8 +591,13 @@ void FtraceController::DumpFtraceStats(FtraceDataSource* data_source,
     return;
 
   DumpAllCpuStats(instance->ftrace_procfs.get(), stats_out);
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   if (symbolizer_ && symbolizer_->is_valid()) {
     auto* symbol_map = symbolizer_->GetOrCreateKernelSymbolMap();
+=======
+  if (symbolizer_.is_valid()) {
+    auto* symbol_map = symbolizer_.GetOrCreateKernelSymbolMap();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     stats_out->kernel_symbols_parsed =
         static_cast<uint32_t>(symbol_map->num_syms());
     stats_out->kernel_symbols_mem_kb =
@@ -565,6 +615,7 @@ void FtraceController::MaybeSnapshotFtraceClock() {
   // Snapshot the boot clock *before* reading CPU stats so that
   // two clocks are as close togher as possible (i.e. if it was the
   // other way round, we'd skew by the const of string parsing).
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   ftrace_clock_snapshot_->boot_clock_ts = base::GetBootTimeNs().count();
 
   // A value of zero will cause this snapshot to be skipped.
@@ -668,6 +719,111 @@ FtraceController::CreateSecondaryInstance(const std::string& instance_name) {
       /* secondary_instance= */ true));
   return std::unique_ptr<FtraceInstanceState>(new FtraceInstanceState(
       std::move(ftrace_procfs), std::move(table), std::move(muxer)));
+=======
+  ftrace_clock_snapshot_.boot_clock_ts = base::GetBootTimeNs().count();
+
+  // A value of zero will cause this snapshot to be skipped.
+  ftrace_clock_snapshot_.ftrace_clock_ts =
+      ReadFtraceNowTs(cpu_zero_stats_fd_).value_or(0);
+}
+
+size_t FtraceController::GetStartedDataSourcesCount() const {
+  size_t cnt = primary_.started_data_sources.size();
+  for (auto& it : secondary_instances_) {
+    cnt += it.second->started_data_sources.size();
+  }
+  return cnt;
+}
+
+FtraceController::FtraceInstanceState::FtraceInstanceState(
+    std::unique_ptr<FtraceProcfs> ft,
+    std::unique_ptr<ProtoTranslationTable> ptt,
+    std::unique_ptr<FtraceConfigMuxer> fcm)
+    : ftrace_procfs(std::move(ft)),
+      table(std::move(ptt)),
+      ftrace_config_muxer(std::move(fcm)) {}
+
+FtraceController::FtraceInstanceState* FtraceController::GetOrCreateInstance(
+    const std::string& instance_name) {
+  FtraceInstanceState* maybe_existing = GetInstance(instance_name);
+  if (maybe_existing)
+    return maybe_existing;
+
+  PERFETTO_DCHECK(!instance_name.empty());
+  std::unique_ptr<FtraceInstanceState> instance =
+      CreateSecondaryInstance(instance_name);
+  if (!instance)
+    return nullptr;
+
+  auto it_and_inserted = secondary_instances_.emplace(
+      std::piecewise_construct, std::forward_as_tuple(instance_name),
+      std::forward_as_tuple(std::move(instance)));
+  PERFETTO_CHECK(it_and_inserted.second);
+  return it_and_inserted.first->second.get();
+}
+
+FtraceController::FtraceInstanceState* FtraceController::GetInstance(
+    const std::string& instance_name) {
+  if (instance_name.empty())
+    return &primary_;
+
+  auto it = secondary_instances_.find(instance_name);
+  return it != secondary_instances_.end() ? it->second.get() : nullptr;
+}
+
+void FtraceController::DestroyIfUnusedSeconaryInstance(
+    FtraceInstanceState* instance) {
+  if (instance == &primary_)
+    return;
+  for (auto it = secondary_instances_.begin(); it != secondary_instances_.end();
+       ++it) {
+    if (it->second.get() == instance &&
+        instance->ftrace_config_muxer->GetDataSourcesCount() == 0) {
+      // no data sources left referencing this secondary instance
+      secondary_instances_.erase(it);
+      return;
+    }
+  }
+  PERFETTO_FATAL("Bug in ftrace instance lifetimes");
+}
+
+// TODO(rsavitski): dedupe with FtraceController::Create.
+std::unique_ptr<FtraceController::FtraceInstanceState>
+FtraceController::CreateSecondaryInstance(const std::string& instance_name) {
+  std::optional<std::string> instance_path = AbsolutePathForInstance(
+      primary_.ftrace_procfs->GetRootPath(), instance_name);
+  if (!instance_path.has_value()) {
+    PERFETTO_ELOG("Invalid ftrace instance name: \"%s\"",
+                  instance_name.c_str());
+    return nullptr;
+  }
+
+  auto ftrace_procfs = FtraceProcfs::Create(*instance_path);
+  if (!ftrace_procfs) {
+    PERFETTO_ELOG("Failed to create ftrace procfs for \"%s\"",
+                  instance_path->c_str());
+    return nullptr;
+  }
+
+  auto table = ProtoTranslationTable::Create(
+      ftrace_procfs.get(), GetStaticEventInfo(), GetStaticCommonFieldsInfo());
+  if (!table) {
+    PERFETTO_ELOG("Failed to create proto translation table for \"%s\"",
+                  instance_path->c_str());
+    return nullptr;
+  }
+
+  // secondary instances don't support atrace and vendor tracepoint HAL
+  std::map<std::string, std::vector<GroupAndName>> vendor_evts;
+
+  auto syscalls = SyscallTable::FromCurrentArch();
+
+  auto muxer = std::make_unique<FtraceConfigMuxer>(
+      ftrace_procfs.get(), table.get(), std::move(syscalls), vendor_evts,
+      /* secondary_instance= */ true);
+  return std::make_unique<FtraceInstanceState>(
+      std::move(ftrace_procfs), std::move(table), std::move(muxer));
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 }
 
 // TODO(rsavitski): we want to eventually add support for the default

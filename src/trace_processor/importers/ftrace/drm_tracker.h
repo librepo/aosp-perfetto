@@ -35,7 +35,11 @@ class DrmTracker {
   explicit DrmTracker(TraceProcessorContext*);
 
   void ParseDrm(int64_t timestamp,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
                 int32_t field_id,
+=======
+                uint32_t field_id,
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
                 uint32_t pid,
                 protozero::ConstBytes blob);
 

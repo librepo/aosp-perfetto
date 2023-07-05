@@ -47,8 +47,29 @@
 // the next batch (if any) within the QueryResultImpl.
 // This object is part of the API exposed to tracks / controllers.
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+import protobuf from 'protobufjs/minimal';
+=======
+// Ensure protobuf is initialized.
+import '../core/static_initializers';
+
 import protobuf from 'protobufjs/minimal';
 
+import {defer, Deferred} from '../base/deferred';
+import {assertExists, assertFalse, assertTrue} from '../base/logging';
+import {utf8Decode} from '../base/string_utils';
+
+export const NUM = 0;
+export const STR = 'str';
+export const NUM_NULL: number|null = 1;
+export const STR_NULL: string|null = 'str_null';
+export const BLOB: Uint8Array = new Uint8Array();
+export const BLOB_NULL: Uint8Array|null = new Uint8Array();
+export const LONG: bigint = 0n;
+export const LONG_NULL: bigint|null = 1n;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
+
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 // Disable Long.js support in protobuf. This seems to be enabled only in tests
 // but not in production code. In any case, for now we want casting to number
 // accepting the 2**53 limitation. This is consistent with passing
@@ -56,6 +77,166 @@ import protobuf from 'protobufjs/minimal';
 // See also https://github.com/protobufjs/protobuf.js/issues/1253 .
 protobuf.util.Long = undefined as any;
 protobuf.configure();
+=======
+export type ColumnType = string|number|bigint|null|Uint8Array;
+export type SqlValue = ColumnType;
+
+const SHIFT_32BITS = 32n;
+
+// Fast decode varint int64 into a bigint
+// Inspired by
+// https://github.com/protobufjs/protobuf.js/blob/56b1e64979dae757b67a21d326e16acee39f2267/src/reader.js#L123
+export function decodeInt64Varint(buf: Uint8Array, pos: number): bigint {
+  let hi: number = 0;
+  let lo: number = 0;
+  let i = 0;
+
+  if (buf.length - pos > 4) {  // fast route (lo)
+    for (; i < 4; ++i) {
+      // 1st..4th
+      lo = (lo | (buf[pos] & 127) << i * 7) >>> 0;
+      if (buf[pos++] < 128) {
+        return BigInt(lo);
+      }
+    }
+    // 5th
+    lo = (lo | (buf[pos] & 127) << 28) >>> 0;
+    hi = (hi | (buf[pos] & 127) >> 4) >>> 0;
+    if (buf[pos++] < 128) {
+      return BigInt(hi) << SHIFT_32BITS | BigInt(lo);
+    }
+    i = 0;
+  } else {
+    for (; i < 3; ++i) {
+      if (pos >= buf.length) {
+        throw Error('Index out of range');
+      }
+      // 1st..3rd
+      lo = (lo | (buf[pos] & 127) << i * 7) >>> 0;
+      if (buf[pos++] < 128) {
+        return BigInt(lo);
+      }
+    }
+    // 4th
+    lo = (lo | (buf[pos++] & 127) << i * 7) >>> 0;
+    return BigInt(hi) << SHIFT_32BITS | BigInt(lo);
+  }
+  if (buf.length - pos > 4) {  // fast route (hi)
+    for (; i < 5; ++i) {
+      // 6th..10th
+      hi = (hi | (buf[pos] & 127) << i * 7 + 3) >>> 0;
+      if (buf[pos++] < 128) {
+        const big = BigInt(hi) << SHIFT_32BITS | BigInt(lo);
+        return BigInt.asIntN(64, big);
+      }
+    }
+  } else {
+    for (; i < 5; ++i) {
+      if (pos >= buf.length) {
+        throw Error('Index out of range');
+      }
+      // 6th..10th
+      hi = (hi | (buf[pos] & 127) << i * 7 + 3) >>> 0;
+      if (buf[pos++] < 128) {
+        const big = BigInt(hi) << SHIFT_32BITS | BigInt(lo);
+        return BigInt.asIntN(64, big);
+      }
+    }
+  }
+  throw Error('invalid varint encoding');
+}
+
+// Info that could help debug a query error. For example the query
+// in question, the stack where the query was issued, the active
+// plugin etc.
+export interface QueryErrorInfo {
+  query: string;
+}
+
+export class QueryError extends Error {
+  readonly query: string;
+
+  constructor(message: string, info: QueryErrorInfo) {
+    super(message);
+    this.query = info.query;
+  }
+
+  toString() {
+    return `Query: ${this.query}\n` + super.toString();
+  }
+}
+
+// One row extracted from an SQL result:
+export interface Row {
+  [key: string]: ColumnType;
+}
+
+// The methods that any iterator has to implement.
+export interface RowIteratorBase {
+  valid(): boolean;
+  next(): void;
+
+  // Reflection support for cases where the column names are not known upfront
+  // (e.g. the query result table for user-provided SQL queries).
+  // It throws if the passed column name doesn't exist.
+  // Example usage:
+  // for (const it = queryResult.iter({}); it.valid(); it.next()) {
+  //   for (const columnName : queryResult.columns()) {
+  //      console.log(it.get(columnName));
+  get(columnName: string): ColumnType;
+}
+
+// A RowIterator is a type that has all the fields defined in the query spec
+// plus the valid() and next() operators. This is to ultimately allow the
+// clients to do:
+// const result = await engine.query("select name, surname, id from people;");
+// const iter = queryResult.iter({name: STR, surname: STR, id: NUM});
+// for (; iter.valid(); iter.next())
+//  console.log(iter.name, iter.surname);
+export type RowIterator<T extends Row> = RowIteratorBase&T;
+
+function columnTypeToString(t: ColumnType): string {
+  switch (t) {
+    case NUM:
+      return 'NUM';
+    case NUM_NULL:
+      return 'NUM_NULL';
+    case STR:
+      return 'STR';
+    case STR_NULL:
+      return 'STR_NULL';
+    case BLOB:
+      return 'BLOB';
+    case BLOB_NULL:
+      return 'BLOB_NULL';
+    case LONG:
+      return 'LONG';
+    case LONG_NULL:
+      return 'LONG_NULL';
+    default:
+      return `INVALID(${t})`;
+  }
+}
+
+function isCompatible(actual: CellType, expected: ColumnType): boolean {
+  switch (actual) {
+    case CellType.CELL_NULL:
+      return expected === NUM_NULL || expected === STR_NULL ||
+          expected === BLOB_NULL || expected === LONG_NULL;
+    case CellType.CELL_VARINT:
+      return expected === NUM || expected === NUM_NULL || expected === LONG ||
+          expected === LONG_NULL;
+    case CellType.CELL_FLOAT64:
+      return expected === NUM || expected === NUM_NULL;
+    case CellType.CELL_STRING:
+      return expected === STR || expected === STR_NULL;
+    case CellType.CELL_BLOB:
+      return expected === BLOB || expected === BLOB_NULL;
+    default:
+      throw new Error(`Unknown CellType ${actual}`);
+  }
+}
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 import {defer, Deferred} from '../base/deferred';
 import {assertExists, assertFalse, assertTrue} from '../base/logging';
@@ -296,6 +477,12 @@ export interface QueryResult {
   // Returns the number of SQL statement that produced output rows. This number
   // is <= statementCount().
   statementWithOutputCount(): number;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+
+  // Returns the last SQL statement.
+  lastStatementSql(): string;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 }
 
 // Interface exposed to engine.ts to pump in the data as new row batches arrive.
@@ -326,6 +513,10 @@ class QueryResultImpl implements QueryResult, WritableQueryResult {
   private _errorInfo: QueryErrorInfo;
   private _statementCount = 0;
   private _statementWithOutputCount = 0;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  private _lastStatementSql = '';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
   constructor(errorInfo: QueryErrorInfo) {
     this._errorInfo = errorInfo;
@@ -368,6 +559,12 @@ class QueryResultImpl implements QueryResult, WritableQueryResult {
   statementWithOutputCount(): number {
     return this._statementWithOutputCount;
   }
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  lastStatementSql(): string {
+    return this._lastStatementSql;
+  }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
   iter<T extends Row>(spec: T): RowIterator<T> {
     const impl = new RowIteratorImplWithRowData(spec, this);
@@ -478,6 +675,13 @@ class QueryResultImpl implements QueryResult, WritableQueryResult {
           this._statementWithOutputCount = reader.uint32();
           break;
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+        case 6:
+          this._lastStatementSql = reader.string();
+          break;
+
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
         default:
           console.warn(`Unexpected QueryResult field ${tag >>> 3}`);
           reader.skipType(tag & 7);
@@ -913,6 +1117,12 @@ class WaitableQueryResultImpl implements QueryResult, WritableQueryResult,
   }
   statementWithOutputCount() {
     return this.impl.statementWithOutputCount();
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  }
+  lastStatementSql() {
+    return this.impl.lastStatementSql();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 
   // WritableQueryResult implementation.

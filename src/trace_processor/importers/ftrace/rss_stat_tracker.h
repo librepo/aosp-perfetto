@@ -33,7 +33,11 @@ class RssStatTracker {
   explicit RssStatTracker(TraceProcessorContext*);
 
   void ParseRssStat(int64_t ts,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
                     int32_t field_id,
+=======
+                    uint32_t field_id,
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
                     uint32_t pid,
                     ConstBytes blob);
   void ParseRssStat(int64_t ts,

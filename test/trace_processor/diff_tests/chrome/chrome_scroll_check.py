@@ -39,7 +39,16 @@ helper.begin(from_ms=60, dur_ms=10)
 helper.update(from_ms=75, dur_ms=10)
 helper.end(from_ms=90, dur_ms=10)
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 # Third scroll, won't have a GestureScrollEnd value.
+=======
+# Third scroll, will overlap with second scroll
+helper.begin(from_ms=80, dur_ms=10)
+helper.update(from_ms=95, dur_ms=10)
+helper.end(from_ms=100, dur_ms=10)
+
+# Fourth scroll, won't have a GestureScrollEnd value.
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 helper.begin(from_ms=120, dur_ms=10)
 helper.update(from_ms=135, dur_ms=10)
 helper.update(from_ms=150, dur_ms=10)

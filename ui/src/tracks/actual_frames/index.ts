@@ -13,12 +13,21 @@
 // limitations under the License.
 
 import {BigintMath as BIMath} from '../../base/bigint_math';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {PluginContext} from '../../common/plugin_api';
 import {LONG, LONG_NULL, NUM, STR} from '../../common/query_result';
 import {TPDuration, TPTime} from '../../common/time';
 import {TrackData} from '../../common/track_data';
 import {TrackController} from '../../controller/track_controller';
 import {NewTrackArgs, Track} from '../../frontend/track';
+=======
+import {LONG, LONG_NULL, NUM, STR} from '../../common/query_result';
+import {TPDuration, TPTime} from '../../common/time';
+import {TrackData} from '../../common/track_data';
+import {TrackController} from '../../controller/track_controller';
+import {NewTrackArgs, Track} from '../../frontend/track';
+import {PluginContext} from '../../public';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 import {ChromeSliceTrack} from '../chrome_slices';
 
 export const ACTUAL_FRAMES_SLICE_TRACK_KIND = 'ActualFramesSliceTrack';

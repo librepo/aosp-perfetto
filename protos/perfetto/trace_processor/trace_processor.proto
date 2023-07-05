@@ -209,6 +209,12 @@ message QueryResult {
 
   // The number of statements which produced output rows in the provided SQL.
   optional uint32 statement_with_output_count = 5;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+
+  // The last statement in the provided SQL.
+  optional string last_statement_sql = 6;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 }
 
 // Input for the /status endpoint.

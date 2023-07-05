@@ -16,12 +16,16 @@ import {BigintMath} from '../base/bigint_math';
 import {assertExists} from '../base/logging';
 import {Actions, DeferredAction} from '../common/actions';
 import {AggregateData} from '../common/aggregation_data';
-import {Args, ArgsTree} from '../common/arg_types';
+import {Args} from '../common/arg_types';
+import {CommandManager} from '../common/commands';
 import {
   ConversionJobName,
   ConversionJobStatus,
 } from '../common/conversion_jobs';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {createEmptyState} from '../common/empty_state';
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 import {Engine} from '../common/engine';
 import {
   HighPrecisionTime,
@@ -29,6 +33,7 @@ import {
 } from '../common/high_precision_time';
 import {MetricResult} from '../common/metric_data';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {CallsiteInfo, EngineConfig, ProfileType, State} from '../common/state';
 import {Span, tpTimeFromSeconds} from '../common/time';
 import {
@@ -36,13 +41,34 @@ import {
   TPTime,
   TPTimeSpan,
 } from '../common/time';
+=======
+import {onSelectionChanged} from '../common/selection_observer';
+import {CallsiteInfo, EngineConfig, ProfileType, State} from '../common/state';
+import {
+  Span,
+  TPDuration,
+  TPTime,
+  tpTimeFromSeconds,
+  TPTimeSpan,
+} from '../common/time';
+import {setPerfHooks} from '../core/perf';
+import {raf} from '../core/raf_scheduler';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 import {Analytics, initAnalytics} from './analytics';
 import {BottomTabList} from './bottom_tab';
 import {FrontendLocalState} from './frontend_local_state';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {RafScheduler} from './raf_scheduler';
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 import {Router} from './router';
 import {ServiceWorkerController} from './service_worker_controller';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+import {SliceSqlId, TPTimestamp} from './sql_types';
+import {createStore, Store} from './store';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 import {PxSpan, TimeScale} from './time_scale';
 
 type Dispatch = (action: DeferredAction) => void;
@@ -76,7 +102,6 @@ export interface SliceDetails {
   packageName?: string;
   versionCode?: number;
   args?: Args;
-  argsTree?: ArgsTree;
   description?: Description;
 }
 
@@ -85,9 +110,15 @@ export interface FlowPoint {
 
   sliceName: string;
   sliceCategory: string;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   sliceId: number;
   sliceStartTs: TPTime;
   sliceEndTs: TPTime;
+=======
+  sliceId: SliceSqlId;
+  sliceStartTs: TPTimestamp;
+  sliceEndTs: TPTimestamp;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   // Thread and process info. Only set in sliceSelected not in areaSelected as
   // the latter doesn't display per-flow info and it'd be a waste to join
   // additional tables for undisplayed info in that case. Nothing precludes
@@ -216,9 +247,12 @@ class Globals {
 
   private _testing = false;
   private _dispatch?: Dispatch = undefined;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   private _state?: State = undefined;
+=======
+  private _store?: Store<State>;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   private _frontendLocalState?: FrontendLocalState = undefined;
-  private _rafScheduler?: RafScheduler = undefined;
   private _serviceWorkerController?: ServiceWorkerController = undefined;
   private _logging?: Analytics = undefined;
   private _isInternalUser: boolean|undefined = undefined;
@@ -249,6 +283,10 @@ class Globals {
   private _hideSidebar?: boolean = undefined;
   private _ftraceCounters?: FtraceStat[] = undefined;
   private _ftracePanelData?: FtracePanelData = undefined;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  private _cmdManager?: CommandManager = undefined;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
@@ -269,12 +307,30 @@ class Globals {
 
   engines = new Map<string, Engine>();
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   initialize(dispatch: Dispatch, router: Router) {
+=======
+  initialize(
+      dispatch: Dispatch, router: Router, initialState: State,
+      cmdManager: CommandManager) {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     this._dispatch = dispatch;
     this._router = router;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     this._state = createEmptyState();
+=======
+    this._store = createStore(initialState);
+    this._cmdManager = cmdManager;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     this._frontendLocalState = new FrontendLocalState();
-    this._rafScheduler = new RafScheduler();
+
+    setPerfHooks(
+        () => this.state.perfDebug,
+        () => this.dispatch(Actions.togglePerfDebug({})));
+
+    raf.beforeRedraw = () => this.frontendLocalState.clearVisibleTracks();
+    raf.afterRedraw = () => this.frontendLocalState.sendVisibleTracks();
+
     this._serviceWorkerController = new ServiceWorkerController();
     this._testing =
         self.location && self.location.search.indexOf('testing=1') >= 0;
@@ -297,6 +353,14 @@ class Globals {
     this.engines.clear();
   }
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  // Only initialises the store - useful for testing.
+  initStore(initialState: State) {
+    this._store = createStore(initialState);
+  }
+
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   get router(): Router {
     return assertExists(this._router);
   }
@@ -310,11 +374,11 @@ class Globals {
   }
 
   get state(): State {
-    return assertExists(this._state);
+    return assertExists(this._store).state;
   }
 
-  set state(state: State) {
-    this._state = assertExists(state);
+  get store(): Store<State> {
+    return assertExists(this._store);
   }
 
   get dispatch(): Dispatch {
@@ -326,14 +390,17 @@ class Globals {
     for (const action of actions) {
       dispatch(action);
     }
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 
   get frontendLocalState() {
     return assertExists(this._frontendLocalState);
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 
-  get rafScheduler() {
-    return assertExists(this._rafScheduler);
+  get frontendLocalState() {
+    return assertExists(this._frontendLocalState);
   }
 
   get logging() {
@@ -562,6 +629,21 @@ class Globals {
     const timePerPx = timeScale.pxDeltaToDuration(this.quantPx);
 
     return BigintMath.bitFloor(timePerPx.toTPTime('floor'));
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+  }
+
+  getCurrentEngine(): EngineConfig|undefined {
+    return this.state.engine;
+  }
+
+  get ftracePanelData(): FtracePanelData|undefined {
+    return this._ftracePanelData;
+  }
+
+  set ftracePanelData(data: FtracePanelData|undefined) {
+    this._ftracePanelData = data;
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 
   getCurrentEngine(): EngineConfig|undefined {
@@ -576,19 +658,39 @@ class Globals {
     this._ftracePanelData = data;
   }
 
-  makeSelection(action: DeferredAction<{}>, tabToOpen = 'current_selection') {
+  makeSelection(
+      action: DeferredAction<{}>, tab: string|null = 'current_selection') {
+    const previousState = this.state;
     // A new selection should cancel the current search selection.
     globals.dispatch(Actions.setSearchIndex({index: -1}));
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     const tab = action.type === 'deselect' ? undefined : tabToOpen;
     globals.dispatch(Actions.setCurrentTab({tab}));
+=======
+    if (action.type === 'deselect') {
+      globals.dispatch(Actions.setCurrentTab({tab: undefined}));
+    } else if (tab !== null) {
+      globals.dispatch(Actions.setCurrentTab({tab: tab}));
+    }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     globals.dispatch(action);
+
+    // HACK(stevegolton + altimin): This is a workaround to allow passing the
+    // next tab state to the Bottom Tab API
+    if (this.state.currentSelection !== previousState.currentSelection) {
+      // TODO(altimin): Currently we are not triggering this when changing
+      // the set of selected tracks via toggling per-track checkboxes.
+      // Fix that.
+      onSelectionChanged(
+          this.state.currentSelection ?? undefined,
+          tab === 'current_selection');
+    }
   }
 
   resetForTesting() {
     this._dispatch = undefined;
-    this._state = undefined;
+    this._store = undefined;
     this._frontendLocalState = undefined;
-    this._rafScheduler = undefined;
     this._serviceWorkerController = undefined;
 
     // TODO(hjd): Unify trackDataStore, queryResults, overviewStore, threads.
@@ -638,7 +740,50 @@ class Globals {
   // however pending RAFs and workers seem to outlive the |window| and need to
   // be cleaned up explicitly.
   shutdown() {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     this._rafScheduler!.shutdown();
+=======
+    raf.shutdown();
+  }
+
+  // Get a timescale that covers the entire trace
+  getTraceTimeScale(pxSpan: PxSpan): TimeScale {
+    const {start, end} = this.state.traceTime;
+    const traceTime = HighPrecisionTimeSpan.fromTpTime(start, end);
+    return TimeScale.fromHPTimeSpan(traceTime, pxSpan);
+  }
+
+  // Get the trace time bounds
+  stateTraceTime(): Span<HighPrecisionTime> {
+    const {start, end} = this.state.traceTime;
+    return HighPrecisionTimeSpan.fromTpTime(start, end);
+  }
+
+  stateTraceTimeTP(): Span<TPTime> {
+    const {start, end} = this.state.traceTime;
+    return new TPTimeSpan(start, end);
+  }
+
+  // Get the state version of the visible time bounds
+  stateVisibleTime(): Span<TPTime> {
+    const {start, end} = this.state.frontendLocalState.visibleState;
+    return new TPTimeSpan(start, end);
+  }
+
+  // How many pixels to use for one quanta of horizontal resolution
+  get quantPx(): number {
+    const quantPx = (self as {} as {quantPx: number | undefined}).quantPx;
+    if (quantPx) {
+      return quantPx;
+    } else {
+      // Default to 1px per quanta if not defined
+      return 1;
+    }
+  }
+
+  get commandManager(): CommandManager {
+    return assertExists(this._cmdManager);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 
   // Get a timescale that covers the entire trace

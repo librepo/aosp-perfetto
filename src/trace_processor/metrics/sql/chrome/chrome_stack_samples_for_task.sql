@@ -23,6 +23,7 @@
 -- @task_name: a task name following chrome_tasks.sql naming convention to
 -- find stack samples on.
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 SELECT RUN_METRIC('chrome/chrome_tasks.sql');
 
@@ -36,6 +37,17 @@ SELECT CREATE_FUNCTION(
     ELSE demangle($frame_name)
    END)'
 );
+=======
+SELECT IMPORT('chrome.tasks');
+
+CREATE PERFETTO FUNCTION DescribeSymbol(symbol STRING, frame_name STRING)
+RETURNS STRING AS
+SELECT COALESCE($symbol,
+  CASE WHEN demangle($frame_name) IS NULL
+  THEN $frame_name
+  ELSE demangle($frame_name)
+  END);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 -- Get all Chrome tasks that match a specific name on a specific thread.
 -- The timestamps for those tasks are going to be used later on to gather

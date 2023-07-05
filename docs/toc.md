@@ -69,6 +69,10 @@
   * [perfetto cmdline](reference/perfetto-cli.md)
   * [heap_profile cmdline](reference/heap_profile-cli.md)
   * [Synthetic TrackEvent](reference/synthetic-track-event.md)
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  * [Android Version Notes](reference/android-version-notes.md)
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 * [Contributing](#)
     * [Getting started](contributing/getting-started.md)

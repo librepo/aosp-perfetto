@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import m from 'mithril';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {classNames} from '../classnames';
 import {Icon} from './icon';
 import {Popup, PopupPosition} from './popup';
@@ -64,6 +65,61 @@ export class MenuItem implements m.ClassComponent<MenuItemAttrs> {
           popupPosition: PopupPosition.RightStart,
           trigger: m(MenuItem, {
             rightIcon: rightIcon ?? 'chevron_right',
+=======
+
+import {hasChildren} from '../../base/mithril_utils';
+import {classNames} from '../classnames';
+
+import {Icon} from './icon';
+import {Popup, PopupPosition} from './popup';
+
+export interface MenuItemAttrs {
+  // Text to display on the menu button.
+  label: string;
+  // Optional left icon.
+  icon?: string;
+  // Optional right icon.
+  rightIcon?: string;
+  // Make the item appear greyed out block any interaction with it. No events
+  // will be fired.
+  // Defaults to false.
+  disabled?: boolean;
+  // Always show the button as if the "active" pseudo class were applied, which
+  // makes the button look permanently pressed.
+  // Useful for when the button represents some toggleable state, such as
+  // showing/hiding a popup menu.
+  // Defaults to false.
+  active?: boolean;
+  // If this menu item is a descendant of a popup, this setting means that
+  // clicking it will result in the popup being dismissed.
+  // Defaults to false when menuitem has children, true otherwise.
+  closePopupOnClick?: boolean;
+  // Remaining attributes forwarded to the underlying HTML element.
+  [htmlAttrs: string]: any;
+}
+
+// An interactive menu element with an icon.
+// If this node has children, a nested popup menu will be rendered.
+export class MenuItem implements m.ClassComponent<MenuItemAttrs> {
+  view(vnode: m.CVnode<MenuItemAttrs>): m.Children {
+    if (hasChildren(vnode)) {
+      return this.renderNested(vnode);
+    } else {
+      return this.renderSingle(vnode);
+    }
+  }
+
+  private renderNested({attrs, children}: m.CVnode<MenuItemAttrs>) {
+    const {rightIcon = 'arrow_right', closePopupOnClick = false, ...rest} =
+        attrs;
+
+    return m(
+        PopupMenu2,
+        {
+          popupPosition: PopupPosition.RightStart,
+          trigger: m(MenuItem, {
+            rightIcon: rightIcon ?? 'arrow_right',
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
             closePopupOnClick,
             ...rest,
           }),

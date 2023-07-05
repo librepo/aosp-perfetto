@@ -17,9 +17,14 @@ import m from 'mithril';
 import {Actions} from '../common/actions';
 import {randomColor} from '../common/colorizer';
 import {AreaNote, Note} from '../common/state';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {
   tpTimeToString,
 } from '../common/time';
+=======
+import {timestampOffset} from '../common/time';
+import {raf} from '../core/raf_scheduler';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 import {
   BottomTab,
@@ -36,7 +41,15 @@ import {
   timeScaleForVisibleWindow,
 } from './gridline_helper';
 import {Panel, PanelSize} from './panel';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {isTraceLoaded} from './sidebar';
+=======
+import {Icons} from './semantic_icons';
+import {isTraceLoaded} from './sidebar';
+import {asTPTimestamp} from './sql_types';
+import {Button} from './widgets/button';
+import {Timestamp} from './widgets/timestamp';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 const FLAG_WIDTH = 16;
 const AREA_TRIANGLE_WIDTH = 10;
@@ -61,11 +74,15 @@ export class NotesPanel extends Panel {
   oncreate({dom}: m.CVnodeDOM) {
     dom.addEventListener('mousemove', (e: Event) => {
       this.hoveredX = (e as PerfettoMouseEvent).layerX - TRACK_SHELL_WIDTH;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       globals.rafScheduler.scheduleRedraw();
+=======
+      raf.scheduleRedraw();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     }, {passive: true});
     dom.addEventListener('mouseenter', (e: Event) => {
       this.hoveredX = (e as PerfettoMouseEvent).layerX - TRACK_SHELL_WIDTH;
-      globals.rafScheduler.scheduleRedraw();
+      raf.scheduleRedraw();
     });
     dom.addEventListener('mouseout', () => {
       this.hoveredX = null;
@@ -123,6 +140,7 @@ export class NotesPanel extends Panel {
     ctx.rect(TRACK_SHELL_WIDTH, 0, size.width - TRACK_SHELL_WIDTH, size.height);
     ctx.clip();
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     const span = globals.frontendLocalState.visibleWindow.timestampSpan;
     const {visibleTimeScale} = globals.frontendLocalState;
     if (size.width > TRACK_SHELL_WIDTH && span.duration > 0n) {
@@ -130,6 +148,16 @@ export class NotesPanel extends Panel {
       const map = timeScaleForVisibleWindow(TRACK_SHELL_WIDTH, size.width);
       for (const {type, time} of new TickGenerator(
                span, maxMajorTicks, globals.state.traceTime.start)) {
+=======
+    const span = globals.frontendLocalState.visibleTimeSpan;
+    const {visibleTimeScale} = globals.frontendLocalState;
+    if (size.width > TRACK_SHELL_WIDTH && span.duration > 0n) {
+      const maxMajorTicks = getMaxMajorTicks(size.width - TRACK_SHELL_WIDTH);
+      const map = timeScaleForVisibleWindow(TRACK_SHELL_WIDTH, size.width);
+      const offset = timestampOffset();
+      const tickGen = new TickGenerator(span, maxMajorTicks, offset);
+      for (const {type, time} of tickGen) {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
         const px = Math.floor(map.tpTimeToPx(time));
         if (type === TickType.MAJOR) {
           ctx.fillRect(px, 0, 1, size.height);
@@ -325,12 +353,21 @@ export class NotesEditorTab extends BottomTab<NotesEditorTabConfig> {
     if (note === undefined) {
       return m('.', `No Note with id ${this.config.id}`);
     }
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     const startTime = getStartTimestamp(note) - globals.state.traceTime.start;
+=======
+    const startTime = getStartTimestamp(note);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     return m(
         '.notes-editor-panel',
         m('.notes-editor-panel-heading-bar',
           m('.notes-editor-panel-heading',
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
             `Annotation at ${tpTimeToString(startTime)}`),
+=======
+            `Annotation at `,
+            m(Timestamp, {ts: asTPTimestamp(startTime)})),
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
           m('input[type=text]', {
             onkeydown: (e: Event) => {
               e.stopImmediatePropagation();
@@ -354,6 +391,7 @@ export class NotesEditorTab extends BottomTab<NotesEditorTabConfig> {
                 }));
               },
             })),
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
           m('button',
             {
               onclick: () => {
@@ -361,8 +399,18 @@ export class NotesEditorTab extends BottomTab<NotesEditorTabConfig> {
                 globals.dispatch(Actions.setCurrentTab({tab: undefined}));
                 globals.rafScheduler.scheduleFullRedraw();
               },
+=======
+          m(Button, {
+            label: 'Remove',
+            icon: Icons.Delete,
+            minimal: true,
+            onclick: () => {
+              globals.dispatch(Actions.removeNote({id: this.config.id}));
+              globals.dispatch(Actions.setCurrentTab({tab: undefined}));
+              raf.scheduleFullRedraw();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
             },
-            'Remove')),
+          })),
     );
   }
 }

@@ -12,28 +12,55 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 // Need to turn off Long
 import '../common/query_result';
+=======
+// Keep this import first.
+import '../core/static_initializers';
+import '../gen/all_plugins';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {Patch, produce} from 'immer';
+=======
+import {Draft} from 'immer';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 import m from 'mithril';
 
 import {defer} from '../base/deferred';
 import {assertExists, reportError, setErrorHandler} from '../base/logging';
 import {Actions, DeferredAction, StateActions} from '../common/actions';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {createEmptyState} from '../common/empty_state';
 import {RECORDING_V2_FLAG} from '../common/feature_flags';
 import {initializeImmerJs} from '../common/immer_init';
 import {pluginManager, pluginRegistry} from '../common/plugins';
 import {onSelectionChanged} from '../common/selection_observer';
 import {State} from '../common/state';
+=======
+import {CommandManager} from '../common/commands';
+import {createEmptyState} from '../common/empty_state';
+import {RECORDING_V2_FLAG} from '../common/feature_flags';
+import {pluginManager, pluginRegistry} from '../common/plugins';
+import {State} from '../common/state';
+import {setTimestampFormat, TimestampFormat} from '../common/time';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 import {initWasm} from '../common/wasm_engine_proxy';
 import {initController, runControllers} from '../controller';
 import {
   isGetCategoriesResponse,
 } from '../controller/chrome_proxy_record_controller';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+import {raf} from '../core/raf_scheduler';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {AnalyzePage} from './analyze_page';
+=======
+import {addTab} from './bottom_tab';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 import {initCssConstants} from './css_constants';
 import {registerDebugGlobals} from './debug';
 import {maybeShowErrorDialog} from './error_dialog';
@@ -41,13 +68,20 @@ import {installFileDropHandler} from './file_drop_handler';
 import {FlagsPage} from './flags_page';
 import {globals} from './globals';
 import {HomePage} from './home_page';
+import {InsightsPage} from './insights_page';
 import {initLiveReloadIfLocalhost} from './live_reload';
 import {MetricsPage} from './metrics_page';
 import {postMessageHandler} from './post_message_handler';
+import {QueryPage} from './query_page';
 import {RecordPage, updateAvailableAdbDevices} from './record_page';
 import {RecordPageV2} from './record_page_v2';
 import {Router} from './router';
 import {CheckHttpRpcConnection} from './rpc_http_dialog';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+import {SqlTableTab} from './sql_table/tab';
+import {SqlTables} from './sql_table/well_known_tables';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 import {TraceInfoPage} from './trace_info_page';
 import {maybeOpenTraceFromRoute} from './trace_url_handler';
 import {ViewerPage} from './viewer_page';
@@ -56,46 +90,44 @@ import {WidgetsPage} from './widgets_page';
 const EXTENSION_ID = 'lfmkphfpdbjijhpomgecfikhfohaoine';
 
 class FrontendApi {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   private state: State;
 
   constructor() {
     this.state = createEmptyState();
+=======
+  constructor() {
+    globals.store.subscribe(this.handleStoreUpdate);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 
-  dispatchMultiple(actions: DeferredAction[]) {
-    const oldState = this.state;
-    const patches: Patch[] = [];
-    for (const action of actions) {
-      const originalLength = patches.length;
-      const morePatches = this.applyAction(action);
-      patches.length += morePatches.length;
-      for (let i = 0; i < morePatches.length; ++i) {
-        patches[i + originalLength] = morePatches[i];
-      }
-    }
-
-    if (this.state === oldState) {
-      return;
-    }
-
-    // Update overall state.
-    globals.state = this.state;
-
-    // If the visible time in the global state has been updated more recently
-    // than the visible time handled by the frontend @ 60fps, update it. This
-    // typically happens when restoring the state from a permalink.
-    globals.frontendLocalState.mergeState(this.state.frontendLocalState);
+  private handleStoreUpdate = (state: State, oldState: State) => {
+    // If the visible time in the global state has been updated more
+    // recently than the visible time handled by the frontend @ 60fps,
+    // update it. This typically happens when restoring the state from a
+    // permalink.
+    globals.frontendLocalState.mergeState(state.frontendLocalState);
 
     // Only redraw if something other than the frontendLocalState changed.
     let key: keyof State;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     for (key in this.state) {
+=======
+    for (key in state) {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
       if (key !== 'frontendLocalState' && key !== 'visibleTracks' &&
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
           oldState[key] !== this.state[key]) {
         globals.rafScheduler.scheduleFullRedraw();
+=======
+          oldState[key] !== state[key]) {
+        raf.scheduleFullRedraw();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
         break;
       }
     }
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     if (this.state.currentSelection !== oldState.currentSelection) {
       // TODO(altimin): Currently we are not triggering this when changing
       // the set of selected tracks via toggling per-track checkboxes.
@@ -113,7 +145,13 @@ class FrontendApi {
       }, 0);
     }
   }
+=======
+    // Run in microtask to aboid avoid reentry
+    setTimeout(runControllers, 0);
+  };
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   private applyAction(action: DeferredAction): Patch[] {
     const patches: Patch[] = [];
 
@@ -133,6 +171,15 @@ class FrontendApi {
           }
         });
     return patches;
+=======
+  dispatchMultiple(actions: DeferredAction[]) {
+    const edits = actions.map((action) => {
+      return (draft: Draft<State>) => {
+        (StateActions as any)[action.type](draft, action.args);
+      };
+    });
+    globals.store.edit(edits);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 }
 
@@ -178,6 +225,10 @@ function setupContentSecurityPolicy() {
       'https://www.google-analytics.com',
       'https://www.googletagmanager.com',
     ],
+    'style-src': [
+      `'self'`,
+      `'unsafe-inline'`,
+    ],
     'navigate-to': ['https://*.perfetto.dev', 'self'],
   };
   const meta = document.createElement('meta');
@@ -194,7 +245,7 @@ function main() {
   setupContentSecurityPolicy();
 
   // Load the css. The load is asynchronous and the CSS is not ready by the time
-  // appenChild returns.
+  // appendChild returns.
   const cssLoadPromise = defer<void>();
   const css = document.createElement('link');
   css.rel = 'stylesheet';
@@ -224,7 +275,10 @@ function main() {
   const extensionLocalChannel = new MessageChannel();
 
   initWasm(globals.root);
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   initializeImmerJs();
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   initController(extensionLocalChannel.port1);
 
   const dispatch = (action: DeferredAction) => {
@@ -235,6 +289,7 @@ function main() {
     '/': HomePage,
     '/viewer': ViewerPage,
     '/record': RECORDING_V2_FLAG.get() ? RecordPageV2 : RecordPage,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     '/query': AnalyzePage,
     '/flags': FlagsPage,
     '/metrics': MetricsPage,
@@ -252,10 +307,91 @@ function main() {
   globals.hideSidebar = route.args.hideSidebar === true;
 
   globals.initialize(dispatch, router);
+=======
+    '/query': QueryPage,
+    '/insights': InsightsPage,
+    '/flags': FlagsPage,
+    '/metrics': MetricsPage,
+    '/info': TraceInfoPage,
+    '/widgets': WidgetsPage,
+  });
+  router.onRouteChanged = (route) => {
+    raf.scheduleFullRedraw();
+    maybeOpenTraceFromRoute(route);
+  };
+
+  // These need to be set before globals.initialize.
+  const route = Router.parseUrl(window.location.href);
+  globals.embeddedMode = route.args.mode === 'embedded';
+  globals.hideSidebar = route.args.hideSidebar === true;
+
+  const cmdManager = new CommandManager();
+
+  // Register some "core" commands.
+  // TODO(stevegolton): Find a better place to put this.
+  cmdManager.registerCommandSource({
+    commands() {
+      return [
+        {
+          id: 'dev.perfetto.SetTimestampFormatTimecodes',
+          name: 'Set timestamp format: Timecode',
+          callback: () => {
+            setTimestampFormat(TimestampFormat.Timecode);
+            raf.scheduleFullRedraw();
+          },
+        },
+        {
+          id: 'dev.perfetto.SetTimestampFormatSeconds',
+          name: 'Set timestamp format: Seconds',
+          callback: () => {
+            setTimestampFormat(TimestampFormat.Seconds);
+            raf.scheduleFullRedraw();
+          },
+        },
+        {
+          id: 'dev.perfetto.SetTimestampFormatRaw',
+          name: 'Set timestamp format: Raw',
+          callback: () => {
+            setTimestampFormat(TimestampFormat.Raw);
+            raf.scheduleFullRedraw();
+          },
+        },
+        {
+          id: 'dev.perfetto.SetTimestampFormatLocaleRaw',
+          name: 'Set timestamp format: Raw (formatted)',
+          callback: () => {
+            setTimestampFormat(TimestampFormat.RawLocale);
+            raf.scheduleFullRedraw();
+          },
+        },
+        {
+          id: 'dev.perfetto.ShowSliceTabe',
+          name: 'Show slice table',
+          callback: () => {
+            addTab({
+              kind: SqlTableTab.kind,
+              config: {
+                table: SqlTables.slice,
+                displayName: 'slice',
+              },
+            });
+          },
+        },
+      ];
+    },
+  });
+
+  globals.initialize(dispatch, router, createEmptyState(), cmdManager);
+
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   globals.serviceWorkerController.install();
 
   const frontendApi = new FrontendApi();
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   globals.publishRedraw = () => globals.rafScheduler.scheduleFullRedraw();
+=======
+  globals.publishRedraw = () => raf.scheduleFullRedraw();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
   // We proxy messages between the extension and the controller because the
   // controller's worker can't access chrome.runtime.
@@ -304,6 +440,11 @@ function main() {
   for (const plugin of pluginRegistry.values()) {
     pluginManager.activatePlugin(plugin.pluginId);
   }
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+
+  cmdManager.registerCommandSource(pluginManager);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 }
 
 function onCssLoaded() {
@@ -312,7 +453,11 @@ function onCssLoaded() {
   // And replace it with the root <main> element which will be used by mithril.
   document.body.innerHTML = '<main></main>';
   const main = assertExists(document.body.querySelector('main'));
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   globals.rafScheduler.domRedraw = () => {
+=======
+  raf.domRedraw = () => {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     m.render(main, globals.router.resolve());
   };
 
@@ -343,6 +488,11 @@ function onCssLoaded() {
       ts: route.args.ts,
       tid: route.args.tid,
       dur: route.args.dur,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+      pid: route.args.dur,
+      query: route.args.query,
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     }));
 
     if (!globals.embeddedMode) {

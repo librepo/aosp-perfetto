@@ -30,6 +30,7 @@ import {
   getEnabledMetatracingCategories,
   isMetatracingEnabled,
 } from '../common/metatracing';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {
   LONG,
   NUM,
@@ -66,6 +67,42 @@ import {
   publishOverviewData,
   publishThreads,
 } from '../frontend/publish';
+=======
+import {pluginManager} from '../common/plugins';
+import {
+  LONG,
+  NUM,
+  NUM_NULL,
+  QueryError,
+  STR,
+  STR_NULL,
+} from '../common/query_result';
+import {onSelectionChanged} from '../common/selection_observer';
+import {
+  defaultTraceTime,
+  EngineMode,
+  PendingDeeplinkState,
+  ProfileType,
+} from '../common/state';
+import {Span, TPTime, TPTimeSpan} from '../common/time';
+import {resetEngineWorker, WasmEngineProxy} from '../common/wasm_engine_proxy';
+import {BottomTabList} from '../frontend/bottom_tab';
+import {
+  FtraceStat,
+  globals,
+  QuantizedLoad,
+  ThreadDesc,
+} from '../frontend/globals';
+import {showModal} from '../frontend/modal';
+import {
+  clearOverviewData,
+  publishFtraceCounters,
+  publishMetricError,
+  publishOverviewData,
+  publishThreads,
+} from '../frontend/publish';
+import {runQueryInNewTab} from '../frontend/query_result_tab';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 import {Router} from '../frontend/router';
 
 import {
@@ -137,7 +174,12 @@ const METRICS = [
   'android_batt',
   'android_other_traces',
   'chrome_dropped_frames',
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   'chrome_long_latency',
+=======
+  // TODO(289365196): Reenable:
+  // 'chrome_long_latency',
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   'trace_metadata',
   'android_trusty_workqueues',
 ];
@@ -342,6 +384,10 @@ export class TraceController extends Controller<States> {
   }
 
   onDestroy() {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+    pluginManager.onTraceClose();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     globals.engines.delete(this.engineId);
   }
 
@@ -532,6 +578,7 @@ export class TraceController extends Controller<States> {
     if (pendingDeeplink !== undefined) {
       globals.dispatch(Actions.clearPendingDeeplink({}));
       await this.selectPendingDeeplink(pendingDeeplink);
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     }
 
     // If the trace was shared via a permalink, it might already have a
@@ -555,6 +602,36 @@ export class TraceController extends Controller<States> {
         }));
       }
     }
+=======
+      if (pendingDeeplink.query !== undefined) {
+        runQueryInNewTab(pendingDeeplink.query, 'Deeplink Query');
+      }
+    }
+
+    // If the trace was shared via a permalink, it might already have a
+    // selection. Emit onSelectionChanged to ensure that the components (like
+    // current selection details) react to it.
+    if (globals.state.currentSelection !== null) {
+      onSelectionChanged(globals.state.currentSelection, true);
+    }
+
+    globals.dispatch(Actions.maybeExpandOnlyTrackGroup({}));
+
+    // Trace Processor doesn't support the reliable range feature for JSON
+    // traces.
+    if (!isJsonTrace && ENABLE_CHROME_RELIABLE_RANGE_ANNOTATION_FLAG.get()) {
+      const reliableRangeStart = await computeTraceReliableRangeStart(engine);
+      if (reliableRangeStart > 0) {
+        globals.dispatch(Actions.addAutomaticNote({
+          timestamp: reliableRangeStart,
+          color: '#ff0000',
+          text: 'Reliable Range Start',
+        }));
+      }
+    }
+
+    pluginManager.onTraceLoad(globals.store, engine);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
     return engineMode;
   }

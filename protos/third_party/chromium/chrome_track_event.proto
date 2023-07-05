@@ -46,10 +46,16 @@ message BlinkTaskScope {
 }
 
 message ChromeTaskAnnotator {
+  enum DelayPolicy {
+    FLEXIBLE_NO_SOONER = 0;
+    FLEXIBLE_PREFER_EARLY = 1;
+    PRECISE = 2;
+  }
   optional uint32 ipc_hash = 1;
   // The delay in microseconds that was specified, if any, when this task was
   // posted. This is only valid for delayed tasks.
   optional uint64 task_delay_us = 2;
+  optional DelayPolicy delay_policy = 3;
 }
 
 message ChromeBrowserContext {
@@ -650,6 +656,7 @@ message BackForwardCacheCanStoreDocumentResult {
     ACTIVATION_NAVIGATION_DISALLOWED_FOR_BUG_1234857 = 53;
     ERROR_DOCUMENT = 54;
     FENCED_FRAMES_EMBEDDER = 55;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 
   optional BackForwardCacheNotRestoredReason
@@ -1201,6 +1208,594 @@ message ScrollDeltas {
   // GPU frame.
   repeated float segregated_predicted_deltas_in_gpu_frame_y = 14;
 }
+=======
+    COOKIE_DISABLED = 56;
+    HTTP_AUTH_REQUIRED = 57;
+  }
+
+  optional BackForwardCacheNotRestoredReason
+      back_forward_cache_not_restored_reason = 1;
+}
+
+message RendererMainThreadTaskExecution {
+  enum TaskType {
+    TASK_TYPE_UNKNOWN = 0;
+    TASK_TYPE_DOM_MANIPULATION = 1;
+    TASK_TYPE_USER_INTERACTION = 2;
+    TASK_TYPE_NETWORKING = 3;
+    TASK_TYPE_NETWORKING_CONTROL = 4;
+    TASK_TYPE_HISTORY_TRAVERSAL = 5;
+    TASK_TYPE_EMBED = 6;
+    TASK_TYPE_MEDIA_ELEMENT_EVENT = 7;
+    TASK_TYPE_CANVAS_BLOB_SERIALIZATION = 8;
+    TASK_TYPE_MICROTASK = 9;
+    TASK_TYPE_JAVASCRIPT_TIMER_DELAYED_HIGH_NESTING = 10;
+    TASK_TYPE_REMOTE_EVENT = 11;
+    TASK_TYPE_WEB_SOCKET = 12;
+    TASK_TYPE_POSTED_MESSAGE = 13;
+    TASK_TYPE_UNSHIPPED_PORT_MESSAGE = 14;
+    TASK_TYPE_FILE_READING = 15;
+    TASK_TYPE_DATABASE_ACCESS = 16;
+    TASK_TYPE_PRESENTATION = 17;
+    TASK_TYPE_SENSOR = 18;
+    TASK_TYPE_PERFORMANCE_TIMELINE = 19;
+    TASK_TYPE_WEB_GL = 20;
+    TASK_TYPE_IDLE_TASK = 21;
+    TASK_TYPE_MISC_PLATFORM_API = 22;
+    TASK_TYPE_INTERNAL_DEFAULT = 23;
+    TASK_TYPE_INTERNAL_LOADING = 24;
+
+    TASK_TYPE_INTERNAL_TEST = 26;
+    TASK_TYPE_INTERNAL_WEB_CRYPTO = 27;
+
+    TASK_TYPE_INTERNAL_MEDIA = 29;
+    TASK_TYPE_INTERNAL_MEDIA_REALTIME = 30;
+
+    TASK_TYPE_INTERNAL_USER_INTERACTION = 32;
+    TASK_TYPE_INTERNAL_INSPECTOR = 33;
+
+    TASK_TYPE_MAIN_THREAD_TASK_QUEUE_V8 = 37;
+    TASK_TYPE_MAIN_THREAD_TASK_QUEUE_COMPOSITOR = 38;
+    TASK_TYPE_MAIN_THREAD_TASK_QUEUE_DEFAULT = 39;
+    TASK_TYPE_MAIN_THREAD_TASK_QUEUE_INPUT = 40;
+    TASK_TYPE_MAIN_THREAD_TASK_QUEUE_IDLE = 41;
+
+    TASK_TYPE_MAIN_THREAD_TASK_QUEUE_CONTROL = 43;
+    TASK_TYPE_INTERNAL_INTERSECTION_OBSERVER = 44;
+    TASK_TYPE_COMPOSITOR_THREAD_TASK_QUEUE_DEFAULT = 45;
+    TASK_TYPE_WORKER_THREAD_TASK_QUEUE_DEFAULT = 46;
+    TASK_TYPE_WORKER_THREAD_TASK_QUEUE_V8 = 47;
+    TASK_TYPE_WORKER_THREAD_TASK_QUEUE_COMPOSITOR = 48;
+    TASK_TYPE_COMPOSITOR_THREAD_TASK_QUEUE_INPUT = 49;
+
+    // TODO(crbug.com/860545): Obsolete. Remove.
+    TASK_TYPE_NETWORKING_WITH_URL_LOADER_ANNOTATION = 50;
+
+    TASK_TYPE_WORKER_ANIMATION = 51;
+
+    TASK_TYPE_INTERNAL_TRANSLATION = 55;
+    TASK_TYPE_FONT_LOADING = 56;
+    TASK_TYPE_APPLICATION_LIFECYCLE = 57;
+    TASK_TYPE_BACKGROUND_FETCH = 58;
+    TASK_TYPE_PERMISSION = 59;
+    TASK_TYPE_SERVICE_WORKER_CLIENT_MESSAGE = 60;
+    TASK_TYPE_INTERNAL_CONTENT_CAPTURE = 61;
+    TASK_TYPE_MAIN_THREAD_TASK_QUEUE_MEMORY_PURGE = 62;
+    TASK_TYPE_INTERNAL_NAVIGATION_ASSOCIATED = 63;
+    TASK_TYPE_INTERNAL_NAVIGATION_ASSOCIATED_UNFREEZABLE = 64;
+    TASK_TYPE_INTERNAL_CONTINUE_SCRIPT_LOADING = 65;
+    TASK_TYPE_WEB_LOCKS = 66;
+    TASK_TYPE_WEB_SCHEDULING_POSTED_TASK = 67;
+    TASK_TYPE_INTERNAL_FRAME_LIFE_CYCLE_CONTROL = 68;
+    TASK_TYPE_MAIN_THREAD_TASK_QUEUE_NON_WAKING = 69;
+    TASK_TYPE_INTERNAL_FIND_IN_PAGE = 70;
+    TASK_TYPE_INTERNAL_HIGH_PRIORITY_LOCAL_FRAME = 71;
+    TASK_TYPE_JAVASCRIPT_TIMER_IMMEDIATE = 72;
+    TASK_TYPE_JAVASCRIPT_TIMER_DELAYED_LOW_NESTING = 73;
+    TASK_TYPE_MAIN_THREAD_TASK_QUEUE_IPC_TRACKING = 74;
+    TASK_TYPE_NETWORKING_UNFREEZABLE = 75;
+    TASK_TYPE_WAKE_LOCK = 76;
+    TASK_TYPE_INTERNAL_INPUT_BLOCKING = 77;
+    TASK_TYPE_WEB_GPU = 78;
+    TASK_TYPE_INTERNAL_POST_MESSAGE_FORWARDING = 79;
+    TASK_TYPE_INTERNAL_NAVIGATION_CANCELLATION = 80;
+    TASK_TYPE_LOW_PRIORITY_SCRIPT_EXECUTION = 81;
+    TASK_TYPE_STORAGE = 82;
+    TASK_TYPE_NETWORKING_UNFREEZABLE_IMAGE_LOADING = 83;
+  }
+
+  enum FrameType {
+    FRAME_TYPE_UNSPECIFIED = 0;
+    FRAME_TYPE_MAIN_FRAME = 1;
+    FRAME_TYPE_SAME_ORIGIN_SUBFRAME = 2;
+    FRAME_TYPE_CROSS_ORIGIN_SUBFRAME = 3;
+  }
+
+  optional TaskType task_type = 1;
+
+  // FrameScheduler related data
+  optional bool frame_visible = 2;
+  optional bool page_visible = 3;
+  optional FrameType frame_type = 4;
+  optional bool is_ad_frame = 5;
+}
+
+message EventLatency {
+  enum EventType {
+    EVENT_TYPE_UNSPECIFIED = 0;
+    MOUSE_PRESSED = 1;
+    MOUSE_RELEASED = 2;
+    MOUSE_WHEEL = 3;
+    KEY_PRESSED = 4;
+    KEY_RELEASED = 5;
+    TOUCH_PRESSED = 6;
+    TOUCH_RELEASED = 7;
+    TOUCH_MOVED = 8;
+    GESTURE_SCROLL_BEGIN = 9;
+    GESTURE_SCROLL_UPDATE = 10;
+    GESTURE_SCROLL_END = 11;
+    GESTURE_DOUBLE_TAP = 12;
+    GESTURE_LONG_PRESS = 13;
+    GESTURE_LONG_TAP = 14;
+    GESTURE_SHOW_PRESS = 15;
+    GESTURE_TAP = 16;
+    GESTURE_TAP_CANCEL = 17;
+    GESTURE_TAP_DOWN = 18;
+    GESTURE_TAP_UNCONFIRMED = 19;
+    GESTURE_TWO_FINGER_TAP = 20;
+    FIRST_GESTURE_SCROLL_UPDATE = 21;
+    MOUSE_DRAGGED = 22;
+    GESTURE_PINCH_BEGIN = 23;
+    GESTURE_PINCH_END = 24;
+    GESTURE_PINCH_UPDATE = 25;
+    INERTIAL_GESTURE_SCROLL_UPDATE = 26;
+    MOUSE_MOVED_EVENT = 27;
+  }
+
+  optional EventType event_type = 1;
+  optional bool has_high_latency = 2;
+  repeated string high_latency_stage = 3;
+}
+
+message ProcessSingleton {
+  enum RemoteProcessInteractionResult {
+    INTERACTION_RESULT_UNSPECIFIED = 0;
+    TERMINATE_FAILED = 1;
+    REMOTE_PROCESS_NOT_FOUND = 2;
+    TERMINATE_WAIT_TIMEOUT = 3;
+    RUNNING_PROCESS_NOTIFY_ERROR = 4;
+    TERMINATE_NOT_ENOUGH_PERMISSIONS = 5;
+    REMOTE_PROCESS_SHUTTING_DOWN = 6;
+    PROFILE_UNLOCKED = 7;
+    PROFILE_UNLOCKED_BEFORE_KILL = 8;
+    SAME_BROWSER_INSTANCE = 9;
+    SAME_BROWSER_INSTANCE_BEFORE_KILL = 10;
+    FAILED_TO_EXTRACT_PID = 11;
+    INVALID_LOCK_FILE = 12;
+    ORPHANED_LOCK_FILE = 13;
+    USER_REFUSED_TERMINATION = 14;
+    TERMINATE_SUCCEEDED = 100;
+  }
+
+  enum RemoteHungProcessTerminateReason {
+    TERMINATE_REASON_UNSPECIFIED = 0;
+    USER_ACCEPTED_TERMINATION = 1;
+    NO_VISIBLE_WINDOW_FOUND = 2;
+    NOTIFY_ATTEMPTS_EXCEEDED = 3;
+    SOCKET_WRITE_FAILED = 4;
+    SOCKET_READ_FAILED = 5;
+  }
+
+  optional RemoteProcessInteractionResult remote_process_interaction_result = 1;
+  optional RemoteHungProcessTerminateReason remote_process_terminate_reason = 2;
+}
+
+message NavigationHandle {
+  optional int64 navigation_id = 1;
+  optional bool has_committed = 2;
+  optional bool is_error_page = 3;
+  optional FrameTreeNodeInfo frame_tree_node = 4;
+  optional RenderFrameHost render_frame_host = 5;
+
+  // Additional untyped debug information associated with this
+  // NavigationHandle/Request, populated via TracedProto::AddDebugAnnotations
+  // API.
+  repeated DebugAnnotation debug_annotations = 99;
+}
+
+enum DeviceThermalState {
+  DEVICE_THERMAL_STATE_UNKNOWN = 0;
+  DEVICE_THERMAL_STATE_NOMINAL = 1;
+  DEVICE_THERMAL_STATE_FAIR = 2;
+  DEVICE_THERMAL_STATE_SERIOUS = 3;
+  DEVICE_THERMAL_STATE_CRITICAL = 4;
+}
+
+// Used to log which Android IPC was called and how long it took.
+message AndroidIPC {
+  optional string name = 1;
+  optional int64 dur_ms = 2;
+}
+
+message SequenceManagerTask {
+  enum Priority {
+    UNKNOWN = 0;
+    CONTROL_PRIORITY = 1;
+    HIGHEST_PRIORITY = 2;
+    VERY_HIGH_PRIORITY = 3;
+    HIGH_PRIORITY = 4;
+    NORMAL_PRIORITY = 5;
+    LOW_PRIORITY = 6;
+    BEST_EFFORT_PRIORITY = 7;
+
+    // Renderer-specific priorities.
+    HIGH_PRIORITY_CONTINUATION = 8;
+    NORMAL_PRIORITY_CONTINUATION = 9;
+    LOW_PRIORITY_CONTINUATION = 10;
+    EXTREMELY_HIGH_PRIORITY = 11;
+  }
+
+  enum QueueName {
+    UNKNOWN_TQ = 0;
+    DEFAULT_TQ = 1;
+    TASK_ENVIRONMENT_DEFAULT_TQ = 2;
+    TEST2_TQ = 3;
+    TEST_TQ = 4;
+    CONTROL_TQ = 5;
+
+    SUBTHREAD_CONTROL_TQ = 6;
+    SUBTHREAD_DEFAULT_TQ = 7;
+    SUBTHREAD_INPUT_TQ = 8;
+
+    UI_BEST_EFFORT_TQ = 9;
+    UI_BOOTSTRAP_TQ = 10;
+    UI_CONTROL_TQ = 11;
+    UI_DEFAULT_TQ = 12;
+    UI_NAVIGATION_NETWORK_RESPONSE_TQ = 13;
+    UI_RUN_ALL_PENDING_TQ = 14;
+    UI_SERVICE_WORKER_STORAGE_CONTROL_RESPONSE_TQ = 15;
+    UI_THREAD_TQ = 16;
+    UI_USER_BLOCKING_TQ = 17;
+    UI_USER_INPUT_TQ = 18;
+    UI_USER_VISIBLE_TQ = 19;
+
+    IO_BEST_EFFORT_TQ = 20;
+    IO_BOOTSTRAP_TQ = 21;
+    IO_CONTROL_TQ = 22;
+    IO_DEFAULT_TQ = 23;
+    IO_NAVIGATION_NETWORK_RESPONSE_TQ = 24;
+    IO_RUN_ALL_PENDING_TQ = 25;
+    IO_SERVICE_WORKER_STORAGE_CONTROL_RESPONSE_TQ = 26;
+    IO_THREAD_TQ = 27;
+    IO_USER_BLOCKING_TQ = 28;
+    IO_USER_INPUT_TQ = 29;
+    IO_USER_VISIBLE_TQ = 30;
+
+    COMPOSITOR_TQ = 31;
+    DETACHED_TQ = 32;
+    FRAME_DEFERRABLE_TQ = 33;
+    FRAME_LOADING_CONTROL_TQ = 34;
+    FRAME_LOADING_TQ = 35;
+    FRAME_PAUSABLE_TQ = 36;
+    FRAME_THROTTLEABLE_TQ = 37;
+    FRAME_UNPAUSABLE_TQ = 38;
+    IDLE_TQ = 39;
+    INPUT_TQ = 40;
+    IPC_TRACKING_FOR_CACHED_PAGES_TQ = 41;
+    NON_WAKING_TQ = 42;
+    OTHER_TQ = 43;
+    V8_TQ = 44;
+    WEB_SCHEDULING_TQ = 45;
+
+    WORKER_IDLE_TQ = 46;
+    WORKER_PAUSABLE_TQ = 47;
+    WORKER_THREAD_INTERNAL_TQ = 48;
+    WORKER_THROTTLEABLE_TQ = 49;
+    WORKER_UNPAUSABLE_TQ = 50;
+    WORKER_WEB_SCHEDULING_TQ = 51;
+
+    UI_USER_BLOCKING_DEFERRABLE_TQ = 52;
+    IO_USER_BLOCKING_DEFERRABLE_TQ = 53;
+
+    UI_BEFORE_UNLOAD_BROWSER_RESPONSE_TQ = 54;
+    IO_BEFORE_UNLOAD_BROWSER_RESPONSE_TQ = 55;
+  }
+
+  optional Priority priority = 1;
+  optional QueueName queue_name = 2;
+}
+
+message AndroidToolbar {
+  enum BlockCaptureReason {
+    BLOCKED_UNKNOWN = 0;
+    BLOCKED_TOOLBAR_OR_RESULT_NULL = 1;
+    BLOCKED_VIEW_NOT_DIRTY = 2;
+    BLOCKED_SNAPSHOT_SAME = 3;
+    BLOCKED_URL_BAR_HAS_FOCUS = 4;
+    BLOCKED_URL_BAR_FOCUS_IN_PROGRESS = 5;
+    BLOCKED_OPTIONAL_BUTTON_ANIMATION_IN_PROGRESS = 6;
+    BLOCKED_STATUS_ICON_ANIMATION_IN_PROGRESS = 7;
+    BLOCKED_SCROLL_ABLATION = 8;
+    BLOCKED_BROWSER_CONTROLS_LOCKED = 9;
+    BLOCKED_TAB_SWITCHER_MODE = 10;
+    BLOCKED_COMPOSITOR_IN_MOTION = 11;
+    BLOCKED_NTP_Y_TRANSLATION = 12;
+  }
+  enum AllowCaptureReason {
+    ALLOWED_UNKNOWN = 0;
+    ALLOWED_FORCE_CAPTURE = 1;
+    ALLOWED_SNAPSHOT_DIFFERENCE = 2;
+  }
+  enum SnapshotDifference {
+    DIFF_NONE = 0;
+    DIFF_NULL = 1;
+    DIFF_TINT = 2;
+    DIFF_TAB_COUNT = 3;
+    DIFF_OPTIONAL_BUTTON = 4;
+    DIFF_VISUAL_STATE = 5;
+    DIFF_SECURITY_ICON = 6;
+    DIFF_SHOWING_UPDATE_BADGE = 7;
+    DIFF_PAINT_PREVIEW = 8;
+    DIFF_PROGRESS = 9;
+    DIFF_LOCATION_BAR_WIDTH = 10;
+    DIFF_URL_TEXT = 11;
+    DIFF_HOME_BUTTON = 12;
+    DIFF_TITLE_TEXT = 13;
+    DIFF_CCT_ANIMATION = 14;
+    DIFF_BOOKMARK_BUTTON = 15;
+    DIFF_BACK_BUTTON = 16;
+    DIFF_FORWARD_BUTTON = 17;
+    DIFF_RELOAD_BUTTON = 18;
+  }
+
+  optional BlockCaptureReason block_capture_reason = 1;
+  optional AllowCaptureReason allow_capture_reason = 2;
+  optional SnapshotDifference snapshot_difference = 3;
+}
+
+message ActiveProcesses {
+  repeated int32 pid = 1;
+}
+
+message UkmPageLoadTimingUpdate {
+  // This can be used to uniquely identify a navigation from the point of view
+  // of UKM.
+  optional int64 ukm_source_id = 1;
+
+  // The URL of a page can change throughout its lifetime. This is the current
+  // url when this timing update was dispatched.
+  optional string latest_url = 2;
+
+  // Latest fully aggregated value of Cumulative Layout Shift.
+  optional float latest_cumulative_layout_shift = 3;
+
+  // Latest fully aggregated value of Largest Contentful Paint.
+  optional double latest_largest_contentful_paint_ms = 4;
+
+  optional double first_contentful_paint_ms = 5;
+}
+
+// A serialisation of v8StackFrame class.
+message V8StackFrame {
+  // Code location (path to the script and line/column number)
+  message ScriptLocation {
+    optional string source_url = 1;
+    optional int64 line_number = 2;
+    optional int64 column_number = 3;
+  }
+
+  // The name of the function that was called
+  optional string function_name = 1;
+
+  // If the function was defined in a script, contains the location within the
+  // script.
+  optional ScriptLocation script_location = 2;
+}
+
+// Serializes the blink::ExecutionContext object.
+message BlinkExecutionContext {
+  // Definition of different context types.
+  enum ContextType {
+    UNKNOWN_CONTEXT = 0;
+    WINDOW = 1;
+    WORKLET = 2;
+    DEDICATED_WORKER = 3;
+    SHARED_WORKER = 4;
+    SERVICE_WORKER = 5;
+  }
+
+  // Definition of world type.
+  enum WorldType {
+    WORLD_UNKNOWN = 0;
+    WORLD_MAIN = 1;
+    WORLD_ISOLATED = 2;
+    WORLD_INSPECTOR_ISOLATED = 3;
+    WORLD_REG_EXP = 4;
+    WORLD_FOR_V8_CONTEXT_SNAPSHOT_NON_MAIN = 5;
+    WORLD_WORKER = 6;
+    WORLD_SHADOW_REALM = 7;
+  }
+
+  optional ContextType type = 1;
+  // Contains url of frame or worker.
+  optional string url = 2;
+  // The origin of the execution context.
+  optional string origin = 3;
+  // The world type of the execution context.
+  optional WorldType world_type = 4;
+}
+
+// Serializes the blink::SourceLocation object.
+message BlinkSourceLocation {
+  optional string function_name = 1;
+  optional int32 script_id = 2;
+  optional string url = 3;
+  optional int32 line_number = 4;
+  optional int32 column_number = 5;
+  optional string stack_trace = 6;
+  repeated V8StackFrame stack_frames = 7;
+}
+
+// Contains the meta information for high entropy events (like api calls)
+// that are to be traced for debugging in the context of identifiability study.
+message BlinkHighEntropyAPI {
+  // Serialization of a parameter passed to a javascript function.
+  // Contains the stringified type of the object and some string representation
+  // of its value.
+  message JSFunctionArgument {
+    // Definition of different types of function parameters.
+    enum ArgumentType {
+      UNKNOWN_TYPE = 0;
+      NULL_TYPE = 1;
+      UNDEFINED = 2;
+      BIGINT = 3;
+      BOOLEAN = 4;
+      FUNCTION = 5;
+      NUMBER = 6;
+      STRING = 7;
+      SYMBOL = 8;
+      OBJECT = 9;
+    }
+    optional ArgumentType type = 1;
+    optional string value = 2;
+  }
+
+  // Describes a Javascript API call.
+  message CalledJsApi {
+    // Contains class and function name of api called
+    // similar to "Navigator.languages.get".
+    optional string identifier = 1;
+    repeated JSFunctionArgument func_arguments = 2;
+
+    // Deprecated in favour of outer source_location.
+    optional BlinkSourceLocation source_location = 3;
+  }
+  optional BlinkExecutionContext execution_context = 1;
+  optional CalledJsApi called_api = 2;
+  optional BlinkSourceLocation source_location = 3;
+
+  // Describes lookup of a font.
+  message FontLookup {
+    enum FontLookupType {
+      FONT_LOOKUP_UNKNOWN_TYPE = 0;
+      FONT_LOOKUP_UNIQUE_OR_FAMILY_NAME = 1;
+      FONT_LOOKUP_UNIQUE_NAME_ONLY = 2;
+    }
+    optional FontLookupType type = 1;
+    optional string name = 2;
+    optional uint64 weight = 3;
+    optional uint64 width = 4;
+    optional uint64 slope = 5;
+  }
+  optional FontLookup font_lookup = 4;
+}
+
+// Contains information about a tab switch measurement.
+message TabSwitchMeasurement {
+  // Possible outcomes of a tab switch. Maps to
+  // blink::ContentToVisibleTimeReporter::TabSwitchResult.
+  enum Result {
+    RESULT_UNSPECIFIED = 0;
+    // A frame was successfully presented after a tab switch.
+    RESULT_SUCCESS = 1;
+    // Tab was hidden before a frame was presented after a tab switch.
+    RESULT_INCOMPLETE = 2;
+    // TabWasShown called twice for a frame without TabWasHidden between. Treat
+    // the first TabWasShown as an incomplete tab switch.
+    RESULT_MISSED_TAB_HIDE = 3;
+  }
+
+  // State of the target tab. Corresponds to the suffixes of the
+  // Browser.TabSwitchResult2.* histograms.
+  enum TabState {
+    STATE_UNSPECIFIED = 0;
+    // The tab has frames in the frame cache, which can be composited in the
+    // browser process.
+    STATE_WITH_SAVED_FRAMES = 1;
+    // The tab has no frames in the frame cache so must be rendered and
+    // composited in a renderer process.
+    STATE_LOADED_NO_SAVED_FRAMES = 2;
+    // The tab has no frames in the frame cache and is not fully loaded, so it
+    // must be reloaded before it can be rendered and composited in a renderer
+    // process.
+    STATE_NOT_LOADED_NO_SAVED_FRAMES = 3;
+  }
+
+  optional Result result = 1;
+  optional TabState tab_state = 2;
+}
+
+// Data about scroll deltas and offsets.
+// All values are in physical screen pixels.
+message ScrollDeltas {
+  // The trace_id of the current input.
+  optional int64 trace_id = 1;
+  // The original delta for current input. That is, this is the delta that
+  // the Browser receives from Android, but already scaled to the device's
+  // screen.
+  optional float original_delta_x = 2;
+  optional float original_delta_y = 3;
+  // The trace_id of the input that the current input is coalesced with.
+  // If input is not coalesced, this field is null.
+  optional int64 coalesced_to_trace_id = 4;
+  // The delta which arrived to compositor.
+  // This is the sum of all the inputs coalesced together
+  // with the resampler applied to them.
+  // This delta is used to calculate a |visual_offset|.
+  optional float provided_to_compositor_delta_x = 5;
+  optional float provided_to_compositor_delta_y = 6;
+  // The offset which compositor set.
+  optional int64 visual_offset_x = 7;
+  optional int64 visual_offset_y = 8;
+
+  // Data which GPU returns.
+  // Number of inputs which were shown together in one GPU frame.
+  optional int32 event_count_in_gpu_frame = 9;
+  // The trace_ids of inputs which were shown together in one GPU frame.
+  repeated int64 trace_ids_in_gpu_frame = 10;
+  // The sum of original deltas of inputs which were shown together in one GPU
+  // frame.
+  optional float original_delta_in_gpu_frame_y = 11;
+  // The sum of predicted deltas of inputs which were shown together in one GPU
+  // frame.
+  optional float predicted_delta_in_gpu_frame_y = 12;
+  // The array of original deltas of inputs which were shown together in one GPU
+  // frame.
+  repeated float segregated_original_deltas_in_gpu_frame_y = 13;
+  // The array of predicted deltas of inputs which were shown together in one
+  // GPU frame.
+  repeated float segregated_predicted_deltas_in_gpu_frame_y = 14;
+}
+
+// Debug information for system layer of audio rendering on Windows.
+message WinRenderAudioFromSource {
+  // Buffer size used by the platform.
+  optional uint32 iaudioclient_buffer_size_frames = 1;
+  // Number of available frames in the platform buffer.
+  optional uint32 iaudioclient_buffer_unfilled_frames = 2;
+  // Number of frames requested from the audio stream client.
+  optional uint32 packet_size_frames = 3;
+  // Total number of frames requested from the client and written to the
+  // platform buffer during the stream lifetime.
+  optional uint64 num_written_frames = 4;
+  // Total number of frames played by the platform during the stream lifetime.
+  optional uint64 num_played_out_frames = 5;
+  // Device frequency reported by the platform; used to convert the stream
+  // position to frames.
+  optional uint64 iaudioclock_device_frequency = 6;
+  // Stream position reported by the platform.
+  optional uint64 iaudioclock_stream_position = 7;
+  // Performance counter position reported by the platform.
+  optional uint64 iaudioclock_qpc_position = 8;
+  // Stream position increase since the last call, converted to milliseconds.
+  optional int64 iaudioclock_stream_position_increase_ms = 9;
+  // Performance counter position since the last call, converted to
+  // milliseconds.
+  optional int64 iaudioclock_qpc_position_increase_ms = 10;
+  // Estimated playout delay, milliseconds.
+  optional int64 playout_delay_ms = 11;
+};
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 message ChromeTrackEvent {
   // Extension range for Chrome: 1000-1999
@@ -1306,5 +1901,10 @@ message ChromeTrackEvent {
     optional TabSwitchMeasurement tab_switch_measurement = 1046;
 
     optional ScrollDeltas scroll_deltas = 1047;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+
+    optional WinRenderAudioFromSource win_render_audio_from_source = 1048;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 }

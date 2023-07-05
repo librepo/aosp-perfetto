@@ -269,6 +269,10 @@ void QueryResultSerializer::SerializeMetadata(
     res->add_column_names(iter_->GetColumnName(c));
   res->set_statement_count(iter_->StatementCount());
   res->set_statement_with_output_count(iter_->StatementCountWithOutput());
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  res->set_last_statement_sql(iter_->LastStatementSql());
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 }
 
 }  // namespace trace_processor

@@ -52,7 +52,10 @@ export function horizontalScrollToTs(ts: TPTime) {
 // - Otherwise, preserve the zoom range.
 export function focusHorizontalRange(
     start: TPTime, end: TPTime, viewPercentage?: number) {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   console.log('focusHorizontalRange', start, end);
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   const visible = globals.frontendLocalState.visibleWindowTime;
   const trace = globals.stateTraceTime();
   const select = HighPrecisionTimeSpan.fromTpTime(start, end);

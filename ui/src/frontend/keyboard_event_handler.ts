@@ -248,9 +248,13 @@ function findTimeRangeOfSelection(): {startTs: TPTime, endTs: TPTime} {
     }
   } else if (selection.kind === 'LOG') {
     // TODO(hjd): Make focus selection work for logs.
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   } else if (
       selection.kind === 'DEBUG_SLICE' ||
       selection.kind === 'TOP_LEVEL_SCROLL') {
+=======
+  } else if (selection.kind === 'GENERIC_SLICE') {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     startTs = selection.start;
     if (selection.duration > 0) {
       endTs = startTs + selection.duration;

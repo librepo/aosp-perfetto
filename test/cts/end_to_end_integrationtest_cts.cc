@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 /*
  * Copyright (C) 2018 The Android Open Source Project
  *
@@ -110,3 +111,5 @@ TEST_F(PerfettoCtsTest, TestProducerIsolatedService) {
 }
 
 }  // namespace perfetto
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)

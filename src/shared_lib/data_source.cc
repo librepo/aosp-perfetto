@@ -46,6 +46,7 @@ struct PerfettoDsImpl {
   PerfettoDsOnSetupCb on_setup_cb = nullptr;
   PerfettoDsOnStartCb on_start_cb = nullptr;
   PerfettoDsOnStopCb on_stop_cb = nullptr;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
   // These are called to create/delete custom thread-local instance state.
   PerfettoDsOnCreateCustomState on_create_tls_cb = nullptr;
@@ -307,6 +308,299 @@ PerfettoDsAsyncStopper* PerfettoDsOnStopArgsPostpone(
 }
 
 void PerfettoDsStopDone(PerfettoDsAsyncStopper* stopper) {
+=======
+  PerfettoDsOnFlushCb on_flush_cb = nullptr;
+
+  // These are called to create/delete custom thread-local instance state.
+  PerfettoDsOnCreateCustomState on_create_tls_cb = nullptr;
+  PerfettoDsOnDeleteCustomState on_delete_tls_cb = nullptr;
+
+  // These are called to create/delete custom thread-local instance incremental
+  // state.
+  PerfettoDsOnCreateCustomState on_create_incr_cb = nullptr;
+  PerfettoDsOnDeleteCustomState on_delete_incr_cb = nullptr;
+
+  // Passed to all the callbacks as the `user_arg` param.
+  void* cb_user_arg;
+
+  DataSourceType cpp_type;
+  std::atomic<bool> enabled{false};
+  std::mutex mu;
+  // Guarded by mu
+  std::bitset<perfetto::internal::kMaxDataSourceInstances> enabled_instances;
+
+  bool IsRegistered() {
+    return cpp_type.static_state()->index !=
+           perfetto::internal::kMaxDataSources;
+  }
+};
+
+namespace perfetto {
+namespace shlib {
+
+// These are only exposed to tests.
+
+void ResetDataSourceTls() {
+  memset(g_tls_cache, 0, sizeof(g_tls_cache));
+}
+
+void DsImplDestroy(struct PerfettoDsImpl* ds_impl) {
+  delete ds_impl;
+}
+
+}  // namespace shlib
+}  // namespace perfetto
+
+namespace {
+
+// Represents a global data source instance (there can be more than one of these
+// for a single data source type).
+class ShlibDataSource : public perfetto::DataSourceBase {
+ public:
+  explicit ShlibDataSource(PerfettoDsImpl* type) : type_(*type) {}
+
+  void OnSetup(const SetupArgs& args) override {
+    if (type_.on_setup_cb) {
+      std::vector<uint8_t> serialized_config = args.config->SerializeAsArray();
+      inst_ctx_ = type_.on_setup_cb(
+          &type_, args.internal_instance_index, serialized_config.data(),
+          serialized_config.size(), type_.cb_user_arg);
+    }
+    std::lock_guard<std::mutex> lock(type_.mu);
+    const bool was_enabled = type_.enabled_instances.any();
+    type_.enabled_instances.set(args.internal_instance_index);
+    if (!was_enabled && type_.enabled_instances.any()) {
+      type_.enabled.store(true, std::memory_order_release);
+    }
+  }
+
+  void OnStart(const StartArgs& args) override {
+    if (type_.on_start_cb) {
+      type_.on_start_cb(&type_, args.internal_instance_index, type_.cb_user_arg,
+                        inst_ctx_);
+    }
+  }
+
+  void OnStop(const StopArgs& args) override {
+    if (type_.on_stop_cb) {
+      type_.on_stop_cb(
+          &type_, args.internal_instance_index, type_.cb_user_arg, inst_ctx_,
+          const_cast<PerfettoDsOnStopArgs*>(
+              reinterpret_cast<const PerfettoDsOnStopArgs*>(&args)));
+    }
+
+    std::lock_guard<std::mutex> lock(type_.mu);
+    type_.enabled_instances.reset(args.internal_instance_index);
+    if (type_.enabled_instances.none()) {
+      type_.enabled.store(false, std::memory_order_release);
+    }
+  }
+
+  void OnFlush(const FlushArgs& args) override {
+    if (type_.on_flush_cb) {
+      type_.on_flush_cb(
+          &type_, args.internal_instance_index, type_.cb_user_arg, inst_ctx_,
+          const_cast<PerfettoDsOnFlushArgs*>(
+              reinterpret_cast<const PerfettoDsOnFlushArgs*>(&args)));
+    }
+  }
+
+  const PerfettoDsImpl& type() const { return type_; }
+
+  void* inst_ctx() const { return inst_ctx_; }
+
+ private:
+  PerfettoDsImpl& type_;
+  void* inst_ctx_ = nullptr;
+};
+
+struct DataSourceTraits {
+  static DataSourceThreadLocalState* GetDataSourceTLS(
+      perfetto::internal::DataSourceStaticState* static_state,
+      perfetto::internal::TracingTLS* root_tls) {
+    auto* ds_tls = &root_tls->data_sources_tls[static_state->index];
+    // ds_tls->static_state can be:
+    // * nullptr
+    // * equal to static_state
+    // * equal to the static state of a different data source, in tests (when
+    //   ResetForTesting() has been used)
+    // In any case, there's no need to do anything, the caller will reinitialize
+    // static_state.
+    return ds_tls;
+  }
+};
+
+struct TracePointTraits {
+  using TracePointData = DataSourceType*;
+  static std::atomic<uint32_t>* GetActiveInstances(TracePointData s) {
+    return s->valid_instances();
+  }
+};
+
+DataSourceInstanceThreadLocalState::ObjectWithDeleter CreateShlibTls(
+    DataSourceInstanceThreadLocalState* tls_inst,
+    uint32_t inst_idx,
+    void* ctx) {
+  auto* ds_impl = reinterpret_cast<PerfettoDsImpl*>(ctx);
+
+  void* custom_state = ds_impl->on_create_tls_cb(
+      ds_impl, inst_idx, reinterpret_cast<PerfettoDsTracerImpl*>(tls_inst),
+      ds_impl->cb_user_arg);
+  return DataSourceInstanceThreadLocalState::ObjectWithDeleter(
+      custom_state, ds_impl->on_delete_tls_cb);
+}
+
+DataSourceInstanceThreadLocalState::ObjectWithDeleter
+CreateShlibIncrementalState(DataSourceInstanceThreadLocalState* tls_inst,
+                            uint32_t inst_idx,
+                            void* ctx) {
+  auto* ds_impl = reinterpret_cast<PerfettoDsImpl*>(ctx);
+
+  void* custom_state = ds_impl->on_create_incr_cb(
+      ds_impl, inst_idx, reinterpret_cast<PerfettoDsTracerImpl*>(tls_inst),
+      ds_impl->cb_user_arg);
+  return DataSourceInstanceThreadLocalState::ObjectWithDeleter(
+      custom_state, ds_impl->on_delete_incr_cb);
+}
+
+}  // namespace
+
+// Exposed through data_source_abi.h
+std::atomic<bool> perfetto_atomic_false{false};
+
+struct PerfettoDsImpl* PerfettoDsImplCreate() {
+  return new PerfettoDsImpl();
+}
+
+void PerfettoDsSetOnSetupCallback(struct PerfettoDsImpl* ds_impl,
+                                  PerfettoDsOnSetupCb cb) {
+  PERFETTO_CHECK(!ds_impl->IsRegistered());
+  ds_impl->on_setup_cb = cb;
+}
+
+void PerfettoDsSetOnStartCallback(struct PerfettoDsImpl* ds_impl,
+                                  PerfettoDsOnStartCb cb) {
+  PERFETTO_CHECK(!ds_impl->IsRegistered());
+  ds_impl->on_start_cb = cb;
+}
+
+void PerfettoDsSetOnStopCallback(struct PerfettoDsImpl* ds_impl,
+                                 PerfettoDsOnStopCb cb) {
+  PERFETTO_CHECK(!ds_impl->IsRegistered());
+  ds_impl->on_stop_cb = cb;
+}
+
+void PerfettoDsSetOnFlushCallback(struct PerfettoDsImpl* ds_impl,
+                                  PerfettoDsOnFlushCb cb) {
+  PERFETTO_CHECK(!ds_impl->IsRegistered());
+  ds_impl->on_flush_cb = cb;
+}
+
+void PerfettoDsSetOnCreateTls(struct PerfettoDsImpl* ds_impl,
+                              PerfettoDsOnCreateCustomState cb) {
+  PERFETTO_CHECK(!ds_impl->IsRegistered());
+  ds_impl->on_create_tls_cb = cb;
+}
+
+void PerfettoDsSetOnDeleteTls(struct PerfettoDsImpl* ds_impl,
+                              PerfettoDsOnDeleteCustomState cb) {
+  PERFETTO_CHECK(!ds_impl->IsRegistered());
+  ds_impl->on_delete_tls_cb = cb;
+}
+
+void PerfettoDsSetOnCreateIncr(struct PerfettoDsImpl* ds_impl,
+                               PerfettoDsOnCreateCustomState cb) {
+  PERFETTO_CHECK(!ds_impl->IsRegistered());
+  ds_impl->on_create_incr_cb = cb;
+}
+
+void PerfettoDsSetOnDeleteIncr(struct PerfettoDsImpl* ds_impl,
+                               PerfettoDsOnDeleteCustomState cb) {
+  PERFETTO_CHECK(!ds_impl->IsRegistered());
+  ds_impl->on_delete_incr_cb = cb;
+}
+
+void PerfettoDsSetCbUserArg(struct PerfettoDsImpl* ds_impl, void* user_arg) {
+  PERFETTO_CHECK(!ds_impl->IsRegistered());
+  ds_impl->cb_user_arg = user_arg;
+}
+
+bool PerfettoDsImplRegister(struct PerfettoDsImpl* ds_impl,
+                            PERFETTO_ATOMIC(bool) * *enabled_ptr,
+                            const void* descriptor,
+                            size_t descriptor_size) {
+  perfetto::DataSourceDescriptor dsd;
+  dsd.ParseFromArray(descriptor, descriptor_size);
+
+  std::unique_ptr<PerfettoDsImpl> data_source_type(ds_impl);
+
+  auto factory = [ds_impl]() {
+    return std::unique_ptr<perfetto::DataSourceBase>(
+        new ShlibDataSource(ds_impl));
+  };
+
+  DataSourceType::CreateCustomTlsFn create_custom_tls_fn = nullptr;
+  DataSourceType::CreateIncrementalStateFn create_incremental_state_fn =
+      nullptr;
+  void* cb_ctx = nullptr;
+  if (data_source_type->on_create_incr_cb &&
+      data_source_type->on_delete_incr_cb) {
+    create_incremental_state_fn = CreateShlibIncrementalState;
+    cb_ctx = data_source_type.get();
+  }
+  if (data_source_type->on_create_tls_cb &&
+      data_source_type->on_delete_tls_cb) {
+    create_custom_tls_fn = CreateShlibTls;
+    cb_ctx = data_source_type.get();
+  }
+
+  perfetto::internal::DataSourceParams params;
+  params.supports_multiple_instances = true;
+  params.requires_callbacks_under_lock = false;
+  bool success = data_source_type->cpp_type.Register(
+      dsd, factory, params, perfetto::BufferExhaustedPolicy::kDrop,
+      create_custom_tls_fn, create_incremental_state_fn, cb_ctx);
+  if (!success) {
+    return false;
+  }
+  *enabled_ptr = &data_source_type->enabled;
+  perfetto::base::ignore_result(data_source_type.release());
+  return true;
+}
+
+void PerfettoDsImplUpdateDescriptor(struct PerfettoDsImpl* ds_impl,
+                                    const void* descriptor,
+                                    size_t descriptor_size) {
+  perfetto::DataSourceDescriptor dsd;
+  dsd.ParseFromArray(descriptor, descriptor_size);
+
+  ds_impl->cpp_type.UpdateDescriptor(dsd);
+}
+
+PerfettoDsAsyncStopper* PerfettoDsOnStopArgsPostpone(
+    PerfettoDsOnStopArgs* args) {
+  auto* cb = new std::function<void()>();
+  *cb = reinterpret_cast<const ShlibDataSource::StopArgs*>(args)
+            ->HandleStopAsynchronously();
+  return reinterpret_cast<PerfettoDsAsyncStopper*>(cb);
+}
+
+void PerfettoDsStopDone(PerfettoDsAsyncStopper* stopper) {
+  auto* cb = reinterpret_cast<std::function<void()>*>(stopper);
+  (*cb)();
+  delete cb;
+}
+
+PerfettoDsAsyncFlusher* PerfettoDsOnFlushArgsPostpone(
+    PerfettoDsOnFlushArgs* args) {
+  auto* cb = new std::function<void()>();
+  *cb = reinterpret_cast<const ShlibDataSource::FlushArgs*>(args)
+            ->HandleFlushAsynchronously();
+  return reinterpret_cast<PerfettoDsAsyncFlusher*>(cb);
+}
+
+void PerfettoDsFlushDone(PerfettoDsAsyncFlusher* stopper) {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   auto* cb = reinterpret_cast<std::function<void()>*>(stopper);
   (*cb)();
   delete cb;

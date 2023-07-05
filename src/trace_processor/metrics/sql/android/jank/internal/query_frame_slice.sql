@@ -61,7 +61,11 @@
 -- `relevant_slice_table_name` is not correct (e.g. missing cuj_id).
 DROP TABLE IF EXISTS {{table_name_prefix}}_query_slice;
 CREATE TABLE {{table_name_prefix}}_query_slice AS
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 SELECT
+=======
+SELECT DISTINCT
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   slice.cuj_id,
   slice.utid,
   slice.id,

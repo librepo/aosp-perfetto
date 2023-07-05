@@ -19,6 +19,7 @@ import {featureFlags} from './feature_flags';
 import {toNs} from './time';
 
 const METATRACING_BUFFER_SIZE = 100000;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 const JS_THREAD_ID = 2;
 
 import MetatraceCategories = perfetto.protos.MetatraceCategories;
@@ -117,6 +118,144 @@ export function traceEventEnd(traceEvent: TraceEventScope) {
     eventName: traceEvent.eventName,
     startNs: traceEvent.startNs,
     durNs: now() - traceEvent.startNs,
+=======
+
+export enum MetatraceTrackId {
+  // 1 is reserved for the Trace Processor track.
+  // Events emitted by the JS main thread.
+  kMainThread = 2,
+  // Async track for the status (e.g. "loading tracks") shown to the user
+  // in the omnibox.
+  kOmniboxStatus = 3,
+}
+
+import MetatraceCategories = perfetto.protos.MetatraceCategories;
+
+const AOMT_FLAG = featureFlags.register({
+  id: 'alwaysOnMetatracing',
+  name: 'Enable always-on-metatracing',
+  description: 'Enables trace events in the UI and trace processor',
+  defaultValue: false,
+});
+
+const AOMT_DETAILED_FLAG = featureFlags.register({
+  id: 'alwaysOnMetatracing_detailed',
+  name: 'Detailed always-on-metatracing',
+  description: 'Enables recording additional events for trace event',
+  defaultValue: false,
+});
+
+function getInitialCategories(): MetatraceCategories|undefined {
+  if (!AOMT_FLAG.get()) return undefined;
+  if (AOMT_DETAILED_FLAG.get()) return MetatraceCategories.ALL;
+  return MetatraceCategories.TOPLEVEL;
+}
+
+let enabledCategories: MetatraceCategories|undefined = getInitialCategories();
+
+export function enableMetatracing(categories?: MetatraceCategories) {
+  enabledCategories = categories || MetatraceCategories.ALL;
+}
+
+export function disableMetatracingAndGetTrace(): Uint8Array {
+  enabledCategories = undefined;
+  return readMetatrace();
+}
+
+export function isMetatracingEnabled(): boolean {
+  return enabledCategories !== undefined;
+}
+
+export function getEnabledMetatracingCategories(): MetatraceCategories|
+    undefined {
+  return enabledCategories;
+}
+
+interface TraceEvent {
+  eventName: string;
+  startNs: number;
+  durNs: number;
+  track: MetatraceTrackId;
+  args?: {[key: string]: string};
+}
+
+const traceEvents: TraceEvent[] = [];
+
+function readMetatrace(): Uint8Array {
+  const eventToPacket = (e: TraceEvent): TracePacket => {
+    const metatraceEvent = PerfettoMetatrace.create({
+      eventName: e.eventName,
+      threadId: e.track,
+      eventDurationNs: e.durNs,
+    });
+    for (const [key, value] of Object.entries(e.args ?? {})) {
+      metatraceEvent.args.push(PerfettoMetatrace.Arg.create({
+        key,
+        value,
+      }));
+    }
+    return TracePacket.create({
+      timestamp: e.startNs,
+      timestampClockId: 1,
+      perfettoMetatrace: metatraceEvent,
+    });
+  };
+  const packets: TracePacket[] = [];
+  for (const event of traceEvents) {
+    packets.push(eventToPacket(event));
+  }
+  const trace = Trace.create({
+    packet: packets,
+  });
+  return Trace.encode(trace).finish();
+}
+
+interface TraceEventParams {
+  track?: MetatraceTrackId;
+  args?: {[key: string]: string};
+}
+
+export type TraceEventScope = {
+  startNs: number; eventName: string;
+  params?: TraceEventParams;
+};
+
+const correctedTimeOrigin = new Date().getTime() - performance.now();
+
+function now(): number {
+  return toNs((correctedTimeOrigin + performance.now()) / 1000);
+}
+
+export function traceEvent<T>(
+    name: string, event: () => T, params?: TraceEventParams): T {
+  const scope = traceEventBegin(name, params);
+  try {
+    const result = event();
+    return result;
+  } finally {
+    traceEventEnd(scope);
+  }
+}
+
+export function traceEventBegin(
+    eventName: string, params?: TraceEventParams): TraceEventScope {
+  return {
+    eventName,
+    startNs: now(),
+    params: params,
+  };
+}
+
+export function traceEventEnd(traceEvent: TraceEventScope) {
+  if (!isMetatracingEnabled()) return;
+
+  traceEvents.push({
+    eventName: traceEvent.eventName,
+    startNs: traceEvent.startNs,
+    durNs: now() - traceEvent.startNs,
+    track: traceEvent.params?.track ?? MetatraceTrackId.kMainThread,
+    args: traceEvent.params?.args,
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   });
   while (traceEvents.length > METATRACING_BUFFER_SIZE) {
     traceEvents.shift();

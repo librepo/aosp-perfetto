@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 // Copyright (C) 2019 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -561,3 +562,5 @@ export class ChromeSliceDetailsPanel extends SlicePanel {
     return what;
   }
 }
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)

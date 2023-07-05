@@ -47,8 +47,11 @@ class BreakpadSymbolizer : public Symbolizer {
     file_path_for_testing_ = path;
   }
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   bool BuildIdNeedsHexConversion() override { return false; }
 
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
  private:
   std::string symbol_dir_path_;
   std::string file_path_for_testing_;

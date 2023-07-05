@@ -42,6 +42,7 @@ import {ACTUAL_FRAMES_SLICE_TRACK_KIND} from '../tracks/actual_frames';
 import {ANDROID_LOGS_TRACK_KIND} from '../tracks/android_log';
 import {ASYNC_SLICE_TRACK_KIND} from '../tracks/async_slices';
 import {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   decideTracks as scrollJankDecideTracks,
 } from '../tracks/chrome_scroll_jank';
 import {SLICE_TRACK_KIND} from '../tracks/chrome_slices';
@@ -76,6 +77,58 @@ const TRACKS_V2_FLAG = featureFlags.register({
   description: 'Show tracks built on top of the Track V2 API.',
   defaultValue: false,
 });
+=======
+  ENABLE_SCROLL_JANK_PLUGIN_V2,
+  getScrollJankTracks,
+  INPUT_LATENCY_TRACK,
+} from '../tracks/chrome_scroll_jank';
+import {
+  decideTracks as scrollJankDecideTracks,
+} from '../tracks/chrome_scroll_jank/chrome_tasks_scroll_jank_track';
+import {SLICE_TRACK_KIND} from '../tracks/chrome_slices';
+import {COUNTER_TRACK_KIND, CounterScaleOptions} from '../tracks/counter';
+import {CPU_FREQ_TRACK_KIND} from '../tracks/cpu_freq';
+import {CPU_PROFILE_TRACK_KIND} from '../tracks/cpu_profile';
+import {CPU_SLICE_TRACK_KIND} from '../tracks/cpu_slices';
+import {
+  EXPECTED_FRAMES_SLICE_TRACK_KIND,
+} from '../tracks/expected_frames';
+import {FTRACE_RAW_TRACK_KIND} from '../tracks/ftrace';
+import {HEAP_PROFILE_TRACK_KIND} from '../tracks/heap_profile';
+import {NULL_TRACK_KIND} from '../tracks/null_track';
+import {
+  PERF_SAMPLES_PROFILE_TRACK_KIND,
+} from '../tracks/perf_samples_profile';
+import {
+  PROCESS_SCHEDULING_TRACK_KIND,
+} from '../tracks/process_scheduling';
+import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary';
+import {THREAD_STATE_TRACK_KIND} from '../tracks/thread_state';
+import {THREAD_STATE_TRACK_V2_KIND} from '../tracks/thread_state_v2';
+
+const TRACKS_V2_FLAG = featureFlags.register({
+  id: 'tracksV2.1',
+  name: 'Tracks V2',
+  description: 'Show tracks built on top of the Track V2 API.',
+  defaultValue: false,
+});
+
+const TRACKS_V2_COMPARE_FLAG = featureFlags.register({
+  id: 'tracksV2Compare',
+  name: 'Tracks V2: Also show V1 tracks',
+  description:
+      'Show V1 tracks side by side with V2 tracks. Does nothing if TracksV2 is not enabled.',
+  defaultValue: false,
+});
+
+function showV2(): boolean {
+  return TRACKS_V2_FLAG.get();
+}
+
+function showV1(): boolean {
+  return !showV2() || (showV2() && TRACKS_V2_COMPARE_FLAG.get());
+}
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 const MEM_DMA_COUNTER_NAME = 'mem.dma_heap';
 const MEM_DMA = 'mem.dma_buffer';
@@ -243,6 +296,7 @@ class TrackDecider {
   }
 
   async addScrollJankTracks(engine: Engine): Promise<void> {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     const topLevelScrolls = addTopLevelScrollTrack(engine);
     const topLevelScrollsResult = await topLevelScrolls;
     let originalLength = this.tracksToAdd.length;
@@ -258,6 +312,16 @@ class TrackDecider {
     this.tracksToAdd.length += eventLatencyResult.tracksToAdd.length;
     for (let i = 0; i < eventLatencyResult.tracksToAdd.length; ++i) {
       this.tracksToAdd[i + originalLength] = eventLatencyResult.tracksToAdd[i];
+=======
+    const scrollJankTracks = getScrollJankTracks(engine);
+    const scrollJankTracksResult = await scrollJankTracks;
+    const originalLength = this.tracksToAdd.length;
+    this.tracksToAdd.length += scrollJankTracksResult.tracksToAdd.length;
+
+    for (let i = 0; i < scrollJankTracksResult.tracksToAdd.length; ++i) {
+      this.tracksToAdd[i + originalLength] =
+          scrollJankTracksResult.tracksToAdd[i];
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     }
   }
 
@@ -359,7 +423,11 @@ class TrackDecider {
       parentName: STR_NULL,
       parentId: NUM_NULL,
       trackIds: STR,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       maxDepth: NUM,
+=======
+      maxDepth: NUM_NULL,
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     });
 
     const parentIdToGroupId = new Map<number, string>();
@@ -376,6 +444,14 @@ class TrackDecider {
       const maxDepth = it.maxDepth;
       let trackGroup = SCROLLING_TRACK_GROUP;
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+      // If there are no slices in this track, skip it.
+      if (maxDepth === null) {
+        continue;
+      }
+
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
       if (parentTrackId !== null) {
         const groupId = parentIdToGroupId.get(parentTrackId);
         if (groupId === undefined) {
@@ -744,9 +820,13 @@ class TrackDecider {
   }
 
   async addFtraceTrack(engine: EngineProxy): Promise<void> {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     const query = `select distinct cpu
           from ftrace_event
           where cpu + 1 > 1 or utid + 1 > 1`;
+=======
+    const query = 'select distinct cpu from ftrace_event';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
     const result = await engine.query(query);
     const it = result.iter({cpu: NUM});
@@ -942,6 +1022,7 @@ class TrackDecider {
         // the track creation as well.
         continue;
       }
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       const kind = THREAD_STATE_TRACK_KIND;
       this.tracksToAdd.push({
         engineId: this.engineId,
@@ -954,6 +1035,40 @@ class TrackDecider {
         },
         config: {utid, tid},
       });
+=======
+
+      const priority = InThreadTrackSortKey.THREAD_SCHEDULING_STATE_TRACK;
+
+      if (showV1()) {
+        const kind = THREAD_STATE_TRACK_KIND;
+        this.tracksToAdd.push({
+          engineId: this.engineId,
+          kind: THREAD_STATE_TRACK_KIND,
+          name: TrackDecider.getTrackName({utid, tid, threadName, kind}),
+          trackGroup: uuid,
+          trackSortKey: {
+            utid,
+            priority,
+          },
+          config: {utid, tid},
+        });
+      }
+
+      if (showV2()) {
+        const kind = THREAD_STATE_TRACK_V2_KIND;
+        this.tracksToAdd.push({
+          engineId: this.engineId,
+          kind,
+          name: TrackDecider.getTrackName({utid, tid, threadName, kind}),
+          trackGroup: uuid,
+          trackSortKey: {
+            utid,
+            priority,
+          },
+          config: {utid, tid},
+        });
+      }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     }
   }
 
@@ -1089,6 +1204,7 @@ class TrackDecider {
       trackIds: STR,
       processName: STR_NULL,
       pid: NUM_NULL,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       maxDepth: NUM,
     });
     for (; it.valid(); it.next()) {
@@ -1099,6 +1215,23 @@ class TrackDecider {
       const processName = it.processName;
       const pid = it.pid;
       const maxDepth = it.maxDepth;
+=======
+      maxDepth: NUM_NULL,
+    });
+    for (; it.valid(); it.next()) {
+      const upid = it.upid;
+      const trackName = it.trackName;
+      const rawTrackIds = it.trackIds;
+      const trackIds = rawTrackIds.split(',').map((v) => Number(v));
+      const processName = it.processName;
+      const pid = it.pid;
+      const maxDepth = it.maxDepth;
+
+      if (maxDepth === null) {
+        // If there are no slices in this track, skip it.
+        continue;
+      }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
       const uuid = this.getUuid(0, upid);
 
@@ -1148,6 +1281,7 @@ class TrackDecider {
       trackIds: STR,
       processName: STR_NULL,
       pid: NUM_NULL,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       maxDepth: NUM,
     });
     for (; it.valid(); it.next()) {
@@ -1158,6 +1292,23 @@ class TrackDecider {
       const processName = it.processName;
       const pid = it.pid;
       const maxDepth = it.maxDepth;
+=======
+      maxDepth: NUM_NULL,
+    });
+    for (; it.valid(); it.next()) {
+      const upid = it.upid;
+      const trackName = it.trackName;
+      const rawTrackIds = it.trackIds;
+      const trackIds = rawTrackIds.split(',').map((v) => Number(v));
+      const processName = it.processName;
+      const pid = it.pid;
+      const maxDepth = it.maxDepth;
+
+      if (maxDepth === null) {
+        // If there are no slices in this track, skip it.
+        continue;
+      }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
       const uuid = this.getUuid(0, upid);
 
@@ -1207,6 +1358,7 @@ class TrackDecider {
       trackIds: STR,
       processName: STR_NULL,
       pid: NUM_NULL,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       maxDepth: NUM,
     });
 
@@ -1218,6 +1370,24 @@ class TrackDecider {
       const processName = it.processName;
       const pid = it.pid;
       const maxDepth = it.maxDepth;
+=======
+      maxDepth: NUM_NULL,
+    });
+
+    for (; it.valid(); it.next()) {
+      const upid = it.upid;
+      const trackName = it.trackName;
+      const rawTrackIds = it.trackIds;
+      const trackIds = rawTrackIds.split(',').map((v) => Number(v));
+      const processName = it.processName;
+      const pid = it.pid;
+      const maxDepth = it.maxDepth;
+
+      if (maxDepth === null) {
+        // If there are no slices in this track, skip it.
+        continue;
+      }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
       const uuid = this.getUuid(0, upid);
 
@@ -1283,6 +1453,7 @@ class TrackDecider {
       const kind = SLICE_TRACK_KIND;
       const name = TrackDecider.getTrackName(
           {name: trackName, utid, tid, threadName, kind});
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       this.tracksToAdd.push({
         engineId: this.engineId,
         kind,
@@ -1302,6 +1473,29 @@ class TrackDecider {
       });
 
       if (TRACKS_V2_FLAG.get()) {
+=======
+      if (showV1()) {
+        this.tracksToAdd.push({
+          engineId: this.engineId,
+          kind,
+          name,
+          trackGroup: uuid,
+          trackSortKey: {
+            utid,
+            priority: isDefaultTrackForScope ?
+                InThreadTrackSortKey.DEFAULT_TRACK :
+                InThreadTrackSortKey.ORDINARY,
+          },
+          config: {
+            trackId,
+            maxDepth,
+            tid,
+          },
+        });
+      }
+
+      if (showV2()) {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
         this.tracksToAdd.push({
           engineId: this.engineId,
           kind: 'GenericSliceTrack',
@@ -1719,6 +1913,7 @@ class TrackDecider {
         'max_layout_depth(track_count INT, track_ids STRING)',
         'INT',
         '
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
           select ifnull(iif(
             $track_count = 1,
             (
@@ -1731,6 +1926,20 @@ class TrackDecider {
               from experimental_slice_layout($track_ids)
             )
           ), 0);
+=======
+          select iif(
+            $track_count = 1,
+            (
+              select max(depth)
+              from slice
+              where track_id = cast($track_ids AS int)
+            ),
+            (
+              select max(layout_depth)
+              from experimental_slice_layout($track_ids)
+            )
+          );
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
         '
       );
     `);

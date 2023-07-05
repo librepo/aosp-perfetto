@@ -14,6 +14,7 @@
 
 import {searchSegment} from '../../base/binary_search';
 import {Actions} from '../../common/actions';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {PluginContext} from '../../common/plugin_api';
 import {LONG} from '../../common/query_result';
 import {ProfileType} from '../../common/state';
@@ -24,6 +25,18 @@ import {FLAMEGRAPH_HOVERED_COLOR} from '../../frontend/flamegraph';
 import {globals} from '../../frontend/globals';
 import {TimeScale} from '../../frontend/time_scale';
 import {NewTrackArgs, Track} from '../../frontend/track';
+=======
+import {LONG} from '../../common/query_result';
+import {ProfileType} from '../../common/state';
+import {TPDuration, TPTime} from '../../common/time';
+import {TrackData} from '../../common/track_data';
+import {TrackController} from '../../controller/track_controller';
+import {FLAMEGRAPH_HOVERED_COLOR} from '../../frontend/flamegraph';
+import {globals} from '../../frontend/globals';
+import {TimeScale} from '../../frontend/time_scale';
+import {NewTrackArgs, Track} from '../../frontend/track';
+import {PluginContext} from '../../public';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 export const PERF_SAMPLES_PROFILE_TRACK_KIND = 'PerfSamplesProfileTrack';
 

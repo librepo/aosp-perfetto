@@ -25,6 +25,7 @@ enum MetatraceCategories {
   TOPLEVEL = 1 << 0,
   QUERY = 1 << 1,
   FUNCTION = 1 << 2,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
   NONE = 0,
   ALL = TOPLEVEL | QUERY | FUNCTION,
@@ -34,6 +35,18 @@ struct MetatraceConfig {
   MetatraceConfig();
 
   MetatraceCategories categories = MetatraceCategories::ALL;
+=======
+  DB = 1 << 3,
+
+  NONE = 0,
+  ALL = TOPLEVEL | QUERY | FUNCTION | DB,
+};
+
+struct MetatraceConfig {
+  MetatraceConfig();
+
+  MetatraceCategories categories = MetatraceCategories::TOPLEVEL;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   // Requested buffer size. The implemenation may choose to allocate a larger
   // buffer size for efficiency.
   size_t override_buffer_size = 0;

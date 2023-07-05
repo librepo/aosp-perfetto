@@ -17,7 +17,11 @@ import("../gn/fuzzer.gni")
 import("../gn/perfetto.gni")
 
 if (!build_with_chromium && enable_perfetto_integration_tests) {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   source_set("integrationtests") {
+=======
+  source_set("perfetto_end_to_end_integrationtests") {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     testonly = true
     deps = [
       ":test_helper",

@@ -14,6 +14,11 @@
 // limitations under the License.
 
 import m from 'mithril';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+
+import {raf} from '../core/raf_scheduler';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 import {globals} from './globals';
 import {
@@ -50,6 +55,7 @@ class KeyMappingsHelp implements m.ClassComponent {
     nativeKeyboardLayoutMap()
         .then((keyMap: KeyboardLayoutMap) => {
           this.keyMap = keyMap;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
           globals.rafScheduler.scheduleFullRedraw();
         })
         .catch((e) => {
@@ -64,6 +70,22 @@ class KeyMappingsHelp implements m.ClassComponent {
             // layouts which is not feasible.
             this.keyMap = new EnglishQwertyKeyboardLayoutMap();
             globals.rafScheduler.scheduleFullRedraw();
+=======
+          raf.scheduleFullRedraw();
+        })
+        .catch((e) => {
+          if (e instanceof NotSupportedError ||
+              e.toString().includes('SecurityError')) {
+            // Keyboard layout is unavailable. Since showing the keyboard
+            // mappings correct for the user's keyboard layout is a nice-to-
+            // have, and users with non-QWERTY layouts are usually aware of the
+            // fact that the are using non-QWERTY layouts, we resort to showing
+            // English QWERTY mappings as a best-effort approach.
+            // The alternative would be to show key mappings for all keyboard
+            // layouts which is not feasible.
+            this.keyMap = new EnglishQwertyKeyboardLayoutMap();
+            raf.scheduleFullRedraw();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
           } else {
             // Something unexpected happened. Either the browser doesn't conform
             // to the keyboard API spec, or the keyboard API spec has changed!

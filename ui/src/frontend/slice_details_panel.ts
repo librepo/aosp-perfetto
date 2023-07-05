@@ -16,6 +16,7 @@ import m from 'mithril';
 
 import {Actions} from '../common/actions';
 import {translateState} from '../common/thread_state';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {tpTimeToCode} from '../common/time';
 import {globals, SliceDetails, ThreadDesc} from './globals';
 import {scrollToTrackAndTs} from './scroll_helper';
@@ -143,6 +144,183 @@ export class SliceDetailsPanel extends SlicePanel {
           '.details-table-multicolumn',
           m('table.half-width-panel', tableRows),
           this.renderSchedLatencyInfo(sliceInfo),
+=======
+
+import {Anchor} from './anchor';
+import {globals, SliceDetails, ThreadDesc} from './globals';
+import {scrollToTrackAndTs} from './scroll_helper';
+import {SlicePanel} from './slice_panel';
+import {asTPTimestamp} from './sql_types';
+import {DetailsShell} from './widgets/details_shell';
+import {Duration} from './widgets/duration';
+import {GridLayout} from './widgets/grid_layout';
+import {Section} from './widgets/section';
+import {SqlRef} from './widgets/sql_ref';
+import {Timestamp} from './widgets/timestamp';
+import {Tree, TreeNode} from './widgets/tree';
+
+export class SliceDetailsPanel extends SlicePanel {
+  view() {
+    const sliceInfo = globals.sliceDetails;
+    if (sliceInfo.utid === undefined) return;
+    const threadInfo = globals.threads.get(sliceInfo.utid);
+
+    return m(
+        DetailsShell,
+        {
+          title: 'CPU Sched Slice',
+          description: this.renderDescription(sliceInfo),
+        },
+        m(
+            GridLayout,
+            this.renderDetails(sliceInfo, threadInfo),
+            this.renderSchedLatencyInfo(sliceInfo),
+            ),
+    );
+  }
+
+  private renderDescription(sliceInfo: SliceDetails) {
+    const threadInfo = globals.threads.get(sliceInfo.wakerUtid!);
+    if (!threadInfo) {
+      return null;
+    }
+    return `${threadInfo.procName} [${threadInfo.pid}]`;
+  }
+
+  private renderSchedLatencyInfo(sliceInfo: SliceDetails): m.Children {
+    if (!this.hasSchedLatencyInfo(sliceInfo)) {
+      return null;
+    }
+    return m(
+        Section,
+        {title: 'Scheduling Latency'},
+        m(
+            '.slice-details-latency-panel',
+            m('img.slice-details-image', {
+              src: `${globals.root}assets/scheduling_latency.png`,
+            }),
+            this.renderWakeupText(sliceInfo),
+            this.renderDisplayLatencyText(sliceInfo),
+            ),
+    );
+  }
+
+  private renderWakeupText(sliceInfo: SliceDetails): m.Children {
+    if (sliceInfo.wakerUtid === undefined) {
+      return null;
+    }
+    const threadInfo = globals.threads.get(sliceInfo.wakerUtid!);
+    if (!threadInfo) {
+      return null;
+    }
+    const ts = asTPTimestamp(sliceInfo.wakeupTs!);
+    return m(
+        '.slice-details-wakeup-text',
+        m('',
+          `Wakeup @ `,
+          m(Timestamp, {ts}),
+          ` on CPU ${sliceInfo.wakerCpu} by`),
+        m('', `P: ${threadInfo.procName} [${threadInfo.pid}]`),
+        m('', `T: ${threadInfo.threadName} [${threadInfo.tid}]`),
+    );
+  }
+
+  private renderDisplayLatencyText(sliceInfo: SliceDetails): m.Children {
+    if (sliceInfo.ts === undefined || sliceInfo.wakeupTs === undefined) {
+      return null;
+    }
+
+    const latency = sliceInfo.ts - sliceInfo.wakeupTs;
+    return m(
+        '.slice-details-latency-text',
+        m('', `Scheduling latency: `, m(Duration, {dur: latency})),
+        m('.text-detail',
+          `This is the interval from when the task became eligible to run
+        (e.g. because of notifying a wait queue it was suspended on) to
+        when it started running.`),
+    );
+  }
+
+  private hasSchedLatencyInfo({wakeupTs, wakerUtid}: SliceDetails): boolean {
+    return wakeupTs !== undefined && wakerUtid !== undefined;
+  }
+
+  private renderThreadDuration(sliceInfo: SliceDetails) {
+    if (sliceInfo.threadDur !== undefined && sliceInfo.threadTs !== undefined) {
+      return m(TreeNode, {
+        icon: 'timer',
+        left: 'Thread Duration',
+        right: this.computeDuration(sliceInfo.threadTs, sliceInfo.threadDur),
+      });
+    } else {
+      return null;
+    }
+  }
+
+  private renderDetails(sliceInfo: SliceDetails, threadInfo?: ThreadDesc):
+      m.Children {
+    if (!threadInfo || sliceInfo.ts === undefined ||
+        sliceInfo.dur === undefined) {
+      return null;
+    } else {
+      const extras: m.Children = [];
+
+      for (const [key, value] of this.getProcessThreadDetails(sliceInfo)) {
+        if (value !== undefined) {
+          extras.push(m(TreeNode, {left: key, right: value}));
+        }
+      }
+
+      const treeNodes = [
+        m(TreeNode, {
+          left: 'Process',
+          right: `${threadInfo.procName} [${threadInfo.pid}]`,
+        }),
+        m(TreeNode, {
+          left: 'Thread',
+          right:
+              m(Anchor,
+                {
+                  icon: 'call_made',
+                  onclick: () => {
+                    this.goToThread();
+                  },
+                },
+                `${threadInfo.threadName} [${threadInfo.tid}]`),
+        }),
+        m(TreeNode, {
+          left: 'Cmdline',
+          right: threadInfo.cmdline,
+        }),
+        m(TreeNode, {
+          left: 'Start time',
+          right: m(Timestamp, {ts: asTPTimestamp(sliceInfo.ts)}),
+        }),
+        m(TreeNode, {
+          left: 'Duration',
+          right: this.computeDuration(sliceInfo.ts, sliceInfo.dur),
+        }),
+        this.renderThreadDuration(sliceInfo),
+        m(TreeNode, {
+          left: 'Prio',
+          right: sliceInfo.priority,
+        }),
+        m(TreeNode, {
+          left: 'End State',
+          right: translateState(sliceInfo.endState),
+        }),
+        m(TreeNode, {
+          left: 'SQL ID',
+          right: m(SqlRef, {table: 'sched', id: sliceInfo.id}),
+        }),
+        ...extras,
+      ];
+
+      return m(
+          Section,
+          {title: 'Details'},
+          m(Tree, treeNodes),
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
       );
     }
   }

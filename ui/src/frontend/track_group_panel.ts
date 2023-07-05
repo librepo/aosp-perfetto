@@ -58,8 +58,16 @@ export class TrackGroupPanel extends Panel<Attrs> {
     const engineId = this.summaryTrackState.engineId;
     const engine = globals.engines.get(engineId);
     if (engine !== undefined) {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       this.summaryTrack =
           trackCreator.create({trackId: this.summaryTrackState.id, engine});
+=======
+      this.summaryTrack = trackCreator.create({
+        trackId: this.summaryTrackState.id,
+        engine: engine.getProxy(`Track; kind: ${
+            this.summaryTrackState.kind}; id: ${this.summaryTrackState.id}`),
+      });
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     }
   }
 

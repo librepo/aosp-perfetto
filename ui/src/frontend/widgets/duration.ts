@@ -14,6 +14,7 @@
 
 import m from 'mithril';
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {TPDuration, tpTimeToCode} from '../../common/time';
 
 interface DurationAttrs {
@@ -23,5 +24,16 @@ interface DurationAttrs {
 export class Duration implements m.ClassComponent<DurationAttrs> {
   view(vnode: m.Vnode<DurationAttrs>) {
     return tpTimeToCode(vnode.attrs.dur);
+=======
+import {formatDuration, TPDuration} from '../../common/time';
+
+interface DurationAttrs {
+  dur: TPDuration;
+}
+
+export class Duration implements m.ClassComponent<DurationAttrs> {
+  view(vnode: m.Vnode<DurationAttrs>) {
+    return formatDuration(vnode.attrs.dur);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 }

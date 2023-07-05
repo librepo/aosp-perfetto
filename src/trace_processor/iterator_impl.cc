@@ -18,7 +18,11 @@
 
 #include "perfetto/base/time.h"
 #include "perfetto/trace_processor/trace_processor_storage.h"
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 #include "src/trace_processor/sqlite/perfetto_sql_engine.h"
+=======
+#include "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h"
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 #include "src/trace_processor/sqlite/scoped_db.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/trace_processor_impl.h"
@@ -85,5 +89,12 @@ uint32_t Iterator::StatementWithOutputCount() {
   return iterator_->StatementCountWithOutput();
 }
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+std::string Iterator::LastStatementSql() {
+  return iterator_->LastStatementSql();
+}
+
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 }  // namespace trace_processor
 }  // namespace perfetto

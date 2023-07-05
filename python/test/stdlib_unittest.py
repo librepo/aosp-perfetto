@@ -73,6 +73,7 @@ CREATE TABLE foo_table AS
 {DESC}
 {ARGS_STR}
 {RET_STR}
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 SELECT CREATE_FUNCTION(
   'FOO_FN({ARGS_SQL_STR})',
   '{RET_SQL_STR}',
@@ -265,6 +266,194 @@ SELECT CREATE_FUNCTION(
   '{RET_SQL_STR}',
   '{SQL_STR}'
 );
+=======
+CREATE PERFETTO FUNCTION FOO_FN({ARGS_SQL_STR})
+RETURNS {RET_SQL_STR}
+AS
+{SQL_STR};
+    '''.strip())
+    assert isinstance(res, dict)
+
+    fn = res['functions'][0]
+    self.assertEqual(fn['name'], 'FOO_FN')
+    self.assertEqual(fn['desc'], 'First line. Second line.')
+    self.assertEqual(
+        fn['args'], {
+            'utid': {
+                'type': 'INT',
+                'desc': 'Utid of thread.',
+            },
+            'name': {
+                'type': 'STRING',
+                'desc': 'String name.',
+            },
+        })
+    self.assertEqual(fn['return_type'], 'BOOL')
+    self.assertEqual(fn['return_desc'], 'Exists.')
+
+  def test_valid_view_function(self):
+    res = parse_file_to_dict(
+        'foo/bar.sql', f'''
+{DESC}
+{ARGS_STR}
+{COLS_STR}
+SELECT CREATE_VIEW_FUNCTION(
+  'FOO_VIEW_FN({ARGS_SQL_STR})',
+  '{COLS_SQL_STR}',
+  '{SQL_STR}'
+);
+    '''.strip())
+    assert isinstance(res, dict)
+
+    fn = res['view_functions'][0]
+    self.assertEqual(fn['name'], 'FOO_VIEW_FN')
+    self.assertEqual(fn['desc'], 'First line. Second line.')
+    self.assertEqual(
+        fn['args'], {
+            'utid': {
+                'type': 'INT',
+                'desc': 'Utid of thread.',
+            },
+            'name': {
+                'type': 'STRING',
+                'desc': 'String name.',
+            },
+        })
+    self.assertEqual(fn['cols'], {
+        'slice_id': 'Id of slice.',
+        'slice_name': 'Name of slice.'
+    })
+
+  def test_missing_module_name(self):
+    res = parse_file_to_dict(
+        'foo/bar.sql', f'''
+{DESC}
+{COLS_STR}
+CREATE TABLE bar_table AS
+{SQL_STR};
+    '''.strip())
+    assert isinstance(res, list)
+
+  def test_common_does_not_include_module_name(self):
+    res = parse_file_to_dict(
+        'common/bar.sql', f'''
+{DESC}
+{COLS_STR}
+CREATE TABLE common_table AS
+{SQL_STR};
+    '''.strip())
+    assert isinstance(res, list)
+
+  def test_cols_typo(self):
+    res = parse_file_to_dict(
+        'foo/bar.sql', f'''
+{DESC}
+--
+-- @column slice_id2          Foo.
+-- @column slice_name         Bar.
+CREATE TABLE bar_table AS
+{SQL_STR};
+    '''.strip())
+    assert isinstance(res, list)
+
+  def test_cols_no_desc(self):
+    res = parse_file_to_dict(
+        'foo/bar.sql', f'''
+{DESC}
+--
+-- @column slice_id
+-- @column slice_name         Bar.
+CREATE TABLE bar_table AS
+{SQL_STR};
+    '''.strip())
+    assert isinstance(res, list)
+
+  def test_args_typo(self):
+    res = parse_file_to_dict(
+        'foo/bar.sql', f'''
+{DESC}
+--
+-- @arg utid2 INT              Uint.
+-- @arg name STRING           String name.
+{RET_STR}
+CREATE PERFETTO FUNCTION FOO_FN({ARGS_SQL_STR})
+RETURNS {RET_SQL_STR}
+AS
+{SQL_STR};
+    '''.strip())
+    assert isinstance(res, list)
+
+  def test_args_no_desc(self):
+    res = parse_file_to_dict(
+        'foo/bar.sql', f'''
+{DESC}
+--
+-- @arg utid INT
+-- @arg name STRING           String name.
+{RET_STR}
+CREATE PERFETTO FUNCTION FOO_FN({ARGS_SQL_STR})
+RETURNS {RET_SQL_STR}
+AS
+{SQL_STR};
+    '''.strip())
+    assert isinstance(res, list)
+
+  def test_ret_no_desc(self):
+    res = parse_file_to_dict(
+        'foo/bar.sql', f'''
+{DESC}
+{ARGS_STR}
+--
+-- @ret BOOL
+CREATE PERFETTO FUNCTION FOO_FN({ARGS_SQL_STR})
+RETURNS {RET_SQL_STR}
+AS
+{SQL_STR};
+    '''.strip())
+    assert isinstance(res, list)
+
+  def test_multiline_desc(self):
+    res = parse_file_to_dict(
+        'foo/bar.sql', f'''
+-- This
+-- is
+--
+-- a
+--      very
+--
+-- long
+--
+-- description.
+{ARGS_STR}
+{RET_STR}
+CREATE PERFETTO FUNCTION FOO_FN({ARGS_SQL_STR})
+RETURNS {RET_SQL_STR}
+AS
+{SQL_STR};
+    '''.strip())
+    assert isinstance(res, dict)
+
+    fn = res['functions'][0]
+    self.assertEqual(fn['desc'], 'This is a very long description.')
+
+  def test_multiline_arg_desc(self):
+    res = parse_file_to_dict(
+        'foo/bar.sql', f'''
+{DESC}
+--
+-- @arg utid INT              Uint
+-- spread
+--
+-- across lines.
+-- @arg name STRING            String name
+--                             which spans across multiple lines
+-- inconsistently.
+{RET_STR}
+CREATE PERFETTO FUNCTION FOO_FN({ARGS_SQL_STR})
+RETURNS {RET_SQL_STR}
+AS
+{SQL_STR};
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     '''.strip())
     assert isinstance(res, dict)
 

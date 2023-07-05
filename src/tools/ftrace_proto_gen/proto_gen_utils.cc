@@ -32,12 +32,16 @@ namespace perfetto {
 namespace {
 
 std::string RunClangFmt(const std::string& input) {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_MAC)
   const std::string platform = "mac";
 #else
   const std::string platform = "linux64";
 #endif
   base::Subprocess clang_fmt({"buildtools/" + platform + "/clang-format"});
+=======
+  base::Subprocess clang_fmt({"third_party/clang-format/clang-format"});
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   clang_fmt.args.stdout_mode = base::Subprocess::OutputMode::kBuffer;
   clang_fmt.args.stderr_mode = base::Subprocess::OutputMode::kInherit;
   clang_fmt.args.input = input;

@@ -36,6 +36,7 @@ interface AddDebugTrackMenuAttrs {
 
 export class AddDebugTrackMenu implements
     m.ClassComponent<AddDebugTrackMenuAttrs> {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   name: string = '';
   sliceColumns: SliceColumns;
 
@@ -67,6 +68,58 @@ export class AddDebugTrackMenu implements
                 selected: this.sliceColumns[name] === column ? true : undefined,
               },
               column));
+=======
+  readonly columns: string[];
+
+  name: string = '';
+  sliceColumns: SliceColumns;
+  arrangeBy?: {
+    type: 'thread'|'process',
+    column: string,
+  };
+
+  constructor(vnode: m.Vnode<AddDebugTrackMenuAttrs>) {
+    this.columns = [...vnode.attrs.columns];
+
+    const chooseDefaultOption = (name: string) => {
+      for (const column of vnode.attrs.columns) {
+        if (column === name) return column;
+      }
+      for (const column of vnode.attrs.columns) {
+        if (column.endsWith(`_${name}`)) return column;
+      }
+      // Debug tracks support data without dur, in which case it's treated as
+      // 0.
+      if (name === 'dur') {
+        return '0';
+      }
+      return vnode.attrs.columns[0];
+    };
+
+    this.sliceColumns = {
+      ts: chooseDefaultOption('ts'),
+      dur: chooseDefaultOption('dur'),
+      name: chooseDefaultOption('name'),
+    };
+  }
+
+  view(vnode: m.Vnode<AddDebugTrackMenuAttrs>) {
+    const renderSelect = (name: 'ts'|'dur'|'name') => {
+      const options = [];
+      for (const column of vnode.attrs.columns) {
+        options.push(
+            m('option',
+              {
+                selected: this.sliceColumns[name] === column ? true : undefined,
+              },
+              column));
+      }
+      if (name === 'dur') {
+        options.push(
+            m('option',
+              {selected: this.sliceColumns[name] === '0' ? true : undefined},
+              m('i', '0')));
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
       }
       return [
         m(FormLabel,

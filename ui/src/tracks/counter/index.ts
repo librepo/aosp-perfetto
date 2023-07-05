@@ -17,6 +17,7 @@ import m from 'mithril';
 import {searchSegment} from '../../base/binary_search';
 import {assertTrue} from '../../base/logging';
 import {Actions} from '../../common/actions';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {
   EngineProxy,
   LONG,
@@ -34,6 +35,25 @@ import {globals} from '../../frontend/globals';
 import {NewTrackArgs, Track} from '../../frontend/track';
 import {Button} from '../../frontend/widgets/button';
 import {MenuItem, PopupMenu2} from '../../frontend/widgets/menu';
+=======
+import {TPDuration, TPTime, tpTimeToSeconds} from '../../common/time';
+import {TrackData} from '../../common/track_data';
+import {TrackController} from '../../controller/track_controller';
+import {checkerboardExcept} from '../../frontend/checkerboard';
+import {globals} from '../../frontend/globals';
+import {NewTrackArgs, Track} from '../../frontend/track';
+import {Button} from '../../frontend/widgets/button';
+import {MenuItem, PopupMenu2} from '../../frontend/widgets/menu';
+import {
+  EngineProxy,
+  LONG,
+  LONG_NULL,
+  NUM,
+  PluginContext,
+  STR,
+  TrackInfo,
+} from '../../public';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 export const COUNTER_TRACK_KIND = 'CounterTrack';
 

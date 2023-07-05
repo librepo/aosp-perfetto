@@ -54,7 +54,11 @@ FROM rss_and_swap_span
 JOIN (
   SELECT max(start_ts), upid
   FROM process
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   WHERE name = 'cameraserver'
+=======
+  WHERE name GLOB '*cameraserver'
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   LIMIT 1
 ) AS cameraserver USING (upid);
 

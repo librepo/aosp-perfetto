@@ -32,7 +32,12 @@ Status ErrStatus(const char* format, ...) {
   return status;
 }
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 std::optional<std::string_view> Status::GetPayload(std::string_view type_url) {
+=======
+std::optional<std::string_view> Status::GetPayload(
+    std::string_view type_url) const {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   if (ok()) {
     return std::nullopt;
   }

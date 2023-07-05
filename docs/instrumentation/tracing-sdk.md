@@ -30,7 +30,11 @@ repository](/examples/sdk/README.md).
 To start using the Client API, first check out the latest SDK release:
 
 ```bash
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 git clone https://android.googlesource.com/platform/external/perfetto -b v34.0
+=======
+git clone https://android.googlesource.com/platform/external/perfetto -b v35.0
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 ```
 
 The SDK consists of two files, `sdk/perfetto.h` and `sdk/perfetto.cc`. These are

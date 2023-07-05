@@ -18,7 +18,10 @@
  * containing it is discarded by Chrome (e.g. because the tab was not used for
  * a long time) or when the user accidentally hits reload.
  */
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {ignoreCacheUnactionableErrors} from './errors';
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 import {TraceArrayBufferSource, TraceSource} from './state';
 
 const TRACE_CACHE_NAME = 'cached_traces';
@@ -44,6 +47,7 @@ async function cacheDelete(key: Request): Promise<boolean> {
     const cache = await getCache();
     if (cache === undefined) return false;  // Cache storage not supported.
     return cache.delete(key);
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   } catch (e) {
     return ignoreCacheUnactionableErrors(e, false);
   }
@@ -76,6 +80,47 @@ async function cacheKeys(): Promise<readonly Request[]> {
     return cache.keys();
   } catch (e) {
     return ignoreCacheUnactionableErrors(e, []);
+=======
+  } catch (_) {
+    // TODO(288483453): Reinstate:
+    // return ignoreCacheUnactionableErrors(e, false);
+    return false;
+  }
+}
+
+async function cachePut(key: string, value: Response): Promise<void> {
+  try {
+    const cache = await getCache();
+    if (cache === undefined) return;  // Cache storage not supported.
+    cache.put(key, value);
+  } catch (_) {
+    // TODO(288483453): Reinstate:
+    // ignoreCacheUnactionableErrors(e, undefined);
+  }
+}
+
+async function cacheMatch(key: Request|string): Promise<Response|undefined> {
+  try {
+    const cache = await getCache();
+    if (cache === undefined) return undefined;  // Cache storage not supported.
+    return cache.match(key);
+  } catch (_) {
+    // TODO(288483453): Reinstate:
+    // ignoreCacheUnactionableErrors(e, undefined);
+    return undefined;
+  }
+}
+
+async function cacheKeys(): Promise<readonly Request[]> {
+  try {
+    const cache = await getCache();
+    if (cache === undefined) return [];  // Cache storage not supported.
+    return cache.keys();
+  } catch (e) {
+    // TODO(288483453): Reinstate:
+    // return ignoreCacheUnactionableErrors(e, []);
+    return [];
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 }
 

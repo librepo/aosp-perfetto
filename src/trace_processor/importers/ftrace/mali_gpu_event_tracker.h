@@ -28,9 +28,15 @@ class TraceProcessorContext;
 class MaliGpuEventTracker {
  public:
   explicit MaliGpuEventTracker(TraceProcessorContext*);
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   void ParseMaliGpuEvent(int64_t timestamp, int32_t field_id, uint32_t pid);
   void ParseMaliGpuIrqEvent(int64_t timestamp,
                             int32_t field_id,
+=======
+  void ParseMaliGpuEvent(int64_t timestamp, uint32_t field_id, uint32_t pid);
+  void ParseMaliGpuIrqEvent(int64_t timestamp,
+                            uint32_t field_id,
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
                             uint32_t cpu,
                             protozero::ConstBytes blob);
 

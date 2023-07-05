@@ -12,8 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {PluginContext} from '../../common/plugin_api';
 import {NewTrackArgs, Track} from '../../frontend/track';
+=======
+import {NewTrackArgs, Track} from '../../frontend/track';
+import {PluginContext} from '../../public';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 export const NULL_TRACK_KIND = 'NullTrack';
 

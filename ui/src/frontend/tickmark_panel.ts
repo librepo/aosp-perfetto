@@ -14,7 +14,11 @@
 
 import m from 'mithril';
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {TPTimeSpan} from '../common/time';
+=======
+import {timestampOffset} from '../common/time';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
@@ -43,12 +47,23 @@ export class TickmarkPanel extends Panel {
     ctx.rect(TRACK_SHELL_WIDTH, 0, size.width - TRACK_SHELL_WIDTH, size.height);
     ctx.clip();
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     const visibleSpan = globals.frontendLocalState.visibleWindow.timestampSpan;
     if (size.width > TRACK_SHELL_WIDTH && visibleSpan.duration > 0n) {
       const maxMajorTicks = getMaxMajorTicks(size.width - TRACK_SHELL_WIDTH);
       const map = timeScaleForVisibleWindow(TRACK_SHELL_WIDTH, size.width);
       for (const {type, time} of new TickGenerator(
                visibleSpan, maxMajorTicks, globals.state.traceTime.start)) {
+=======
+    const visibleSpan = globals.frontendLocalState.visibleTimeSpan;
+    if (size.width > TRACK_SHELL_WIDTH && visibleSpan.duration > 0n) {
+      const maxMajorTicks = getMaxMajorTicks(size.width - TRACK_SHELL_WIDTH);
+      const map = timeScaleForVisibleWindow(TRACK_SHELL_WIDTH, size.width);
+
+      const offset = timestampOffset();
+      const tickGen = new TickGenerator(visibleSpan, maxMajorTicks, offset);
+      for (const {type, time} of tickGen) {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
         const px = Math.floor(map.tpTimeToPx(time));
         if (type === TickType.MAJOR) {
           ctx.fillRect(px, 0, 1, size.height);
@@ -60,8 +75,12 @@ export class TickmarkPanel extends Panel {
     for (let i = 0; i < data.tsStarts.length; i++) {
       const tStart = data.tsStarts[i];
       const tEnd = data.tsEnds[i];
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       const segmentSpan = new TPTimeSpan(tStart, tEnd);
       if (!visibleSpan.intersects(segmentSpan)) {
+=======
+      if (!visibleSpan.intersects(tStart, tEnd)) {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
         continue;
       }
       const rectStart =
@@ -75,7 +94,11 @@ export class TickmarkPanel extends Panel {
           size.height);
     }
     const index = globals.state.searchIndex;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     if (index !== -1 && index <= globals.currentSearchResults.tsStarts.length) {
+=======
+    if (index !== -1 && index < globals.currentSearchResults.tsStarts.length) {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
       const start = globals.currentSearchResults.tsStarts[index];
       const triangleStart =
           Math.max(visibleTimeScale.tpTimeToPx(start), 0) + TRACK_SHELL_WIDTH;

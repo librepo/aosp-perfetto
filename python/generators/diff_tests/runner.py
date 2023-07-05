@@ -239,6 +239,7 @@ class TestCaseRunner:
                       stderr.decode('utf8'), tp.returncode, perf_lines)
 
   # Run a query based Diff Test.
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   def __run_query_test(self, trace_path: str) -> TestResult:
     # Fetch expected text.
     if self.test.expected_path:
@@ -349,6 +350,119 @@ class TestCaseRunner:
     def write_cmdlines():
       res = ""
       if not gen_trace_file:
+=======
+  def __run_query_test(self, trace_path: str, keep_query: bool) -> TestResult:
+    # Fetch expected text.
+    if self.test.expected_path:
+      with open(self.test.expected_path, 'r') as expected_file:
+        expected = expected_file.read()
+    else:
+      expected = self.test.blueprint.out.contents
+
+    # Fetch query.
+    if self.test.blueprint.is_query_file():
+      query = self.test.query_path
+    else:
+      tmp_query_file = tempfile.NamedTemporaryFile(delete=False)
+      with open(tmp_query_file.name, 'w') as query_file:
+        query_file.write(self.test.blueprint.query)
+      query = tmp_query_file.name
+
+    tmp_perf_file = tempfile.NamedTemporaryFile(delete=False)
+    cmd = [
+        self.trace_processor_path,
+        '--analyze-trace-proto-content',
+        '--crop-track-events',
+        '-q',
+        query,
+        '--perf-file',
+        tmp_perf_file.name,
+        trace_path,
+    ]
+    tp = subprocess.Popen(
+        cmd,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env=get_env(ROOT_DIR))
+    (stdout, stderr) = tp.communicate()
+
+    if not self.test.blueprint.is_query_file() and not keep_query:
+      tmp_query_file.close()
+      os.remove(tmp_query_file.name)
+    perf_lines = [line.decode('utf8') for line in tmp_perf_file.readlines()]
+    tmp_perf_file.close()
+    os.remove(tmp_perf_file.name)
+
+    actual = stdout.decode('utf8')
+    if self.test.blueprint.is_out_binaryproto():
+      actual = self.__output_to_text_proto(actual, self.test.blueprint.out)
+
+    return TestResult(self.test, trace_path, cmd, expected, actual,
+                      stderr.decode('utf8'), tp.returncode, perf_lines)
+
+  def __run(self, metrics_descriptor_paths: List[str],
+            extension_descriptor_paths: List[str], keep_input,
+            rebase) -> Tuple[TestResult, str]:
+    # We can't use delete=True here. When using that on Windows, the
+    # resulting file is opened in exclusive mode (in turn that's a subtle
+    # side-effect of the underlying CreateFile(FILE_ATTRIBUTE_TEMPORARY))
+    # and TP fails to open the passed path.
+    gen_trace_file = None
+    if self.test.blueprint.is_trace_file():
+      if self.test.trace_path.endswith('.py'):
+        gen_trace_file = tempfile.NamedTemporaryFile(delete=False)
+        serialize_python_trace(ROOT_DIR, self.trace_descriptor_path,
+                               self.test.trace_path, gen_trace_file)
+
+      elif self.test.trace_path.endswith('.textproto'):
+        gen_trace_file = tempfile.NamedTemporaryFile(delete=False)
+        serialize_textproto_trace(self.trace_descriptor_path,
+                                  extension_descriptor_paths,
+                                  self.test.trace_path, gen_trace_file)
+
+    elif self.test.blueprint.is_trace_textproto():
+      gen_trace_file = tempfile.NamedTemporaryFile(delete=False)
+      proto = create_message_factory([self.trace_descriptor_path] +
+                                     extension_descriptor_paths,
+                                     'perfetto.protos.Trace')()
+      text_format.Merge(self.test.blueprint.trace.contents, proto)
+      gen_trace_file.write(proto.SerializeToString())
+      gen_trace_file.flush()
+
+    else:
+      gen_trace_file = tempfile.NamedTemporaryFile(delete=False)
+      with open(gen_trace_file.name, 'w') as trace_file:
+        trace_file.write(self.test.blueprint.trace.contents)
+
+    if gen_trace_file:
+      trace_path = os.path.realpath(gen_trace_file.name)
+    else:
+      trace_path = self.test.trace_path
+
+    str = f"{self.colors.yellow('[ RUN      ]')} {self.test.name}\n"
+
+    if self.test.type == TestType.QUERY:
+      result = self.__run_query_test(trace_path, keep_input)
+    elif self.test.type == TestType.METRIC:
+      result = self.__run_metrics_test(
+          trace_path,
+          create_message_factory(metrics_descriptor_paths,
+                                 'perfetto.protos.TraceMetrics'))
+    else:
+      assert False
+
+    if gen_trace_file:
+      if keep_input:
+        str += f"Saving generated input trace: {trace_path}\n"
+      else:
+        gen_trace_file.close()
+        os.remove(trace_path)
+
+    def write_cmdlines():
+      res = ""
+      if self.test.trace_path and (self.test.trace_path.endswith('.textproto')
+                                   or self.test.trace_path.endswith('.py')):
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
         res += 'Command to generate trace:\n'
         res += 'tools/serialize_test_trace.py '
         res += '--descriptor {} {} > {}\n'.format(

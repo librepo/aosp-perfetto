@@ -173,6 +173,7 @@ FROM all_main_thread_relevant_slices s
 SELECT
     name,
     COUNT(*) AS occurrences,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     CAST(MAX(dur) / 1e6 AS INT) AS max_dur_ms,
     CAST(MIN(dur) / 1e6 AS INT) AS min_dur_ms,
     CAST(SUM(dur) / 1e6 AS INT) AS total_dur_ms,
@@ -209,6 +210,47 @@ SELECT AndroidBlockingCallsCujMetric('cuj', (
                 FROM android_blocking_calls_cuj_calls b
                 WHERE b.cuj_id = cuj.cuj_id and b.upid = cuj.upid
                 ORDER BY total_dur_ms DESC
+=======
+    MAX(dur) AS max_dur_ns,
+    MIN(dur) AS min_dur_ns,
+    SUM(dur) AS total_dur_ns,
+    upid,
+    cuj_id,
+    cuj_name,
+    process_name
+FROM
+    main_thread_slices_scoped_to_cujs
+GROUP BY name, upid, cuj_id, cuj_name, process_name
+ORDER BY cuj_id;
+
+
+DROP VIEW IF EXISTS android_blocking_calls_cuj_metric_output;
+CREATE VIEW android_blocking_calls_cuj_metric_output AS
+SELECT AndroidBlockingCallsCujMetric('cuj', (
+    SELECT RepeatedField(
+        AndroidBlockingCallsCujMetric_Cuj(
+            'id', cuj_id,
+            'name', cuj_name,
+            'process', process_metadata,
+            'ts',  cuj.ts,
+            'dur', cuj.dur,
+            'blocking_calls', (
+                SELECT RepeatedField(
+                    AndroidBlockingCall(
+                        'name', b.name,
+                        'cnt', b.occurrences,
+                        'total_dur_ms', CAST(total_dur_ns / 1e6 AS INT),
+                        'max_dur_ms', CAST(max_dur_ns / 1e6 AS INT),
+                        'min_dur_ms', CAST(min_dur_ns / 1e6 AS INT),
+                        'total_dur_ns', b.total_dur_ns,
+                        'max_dur_ns', b.max_dur_ns,
+                        'min_dur_ns', b.min_dur_ns
+                    )
+                )
+                FROM android_blocking_calls_cuj_calls b
+                WHERE b.cuj_id = cuj.cuj_id and b.upid = cuj.upid
+                ORDER BY total_dur_ns DESC
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
             )
         )
     )

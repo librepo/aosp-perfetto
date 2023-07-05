@@ -16,6 +16,7 @@
 # This tool checks that every SQL object created without prefix
 # 'internal_' is documented with proper schema.
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import os
 import sys
 
@@ -38,6 +39,57 @@ def main():
 
       res = parse_file_to_dict(path, sql)
       errors += res if isinstance(res, list) else []
+=======
+import argparse
+import os
+import sys
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(ROOT_DIR))
+
+from python.generators.stdlib_docs.parse import parse_file_to_dict
+
+
+def main():
+  parser = argparse.ArgumentParser()
+  parser.add_argument(
+      '--stdlib-sources',
+      default=os.path.join(ROOT_DIR, "src", "trace_processor", "stdlib"))
+  args = parser.parse_args()
+  errors = []
+  for root, _, files in os.walk(args.stdlib_sources, topdown=True):
+    for f in files:
+      path = os.path.join(root, f)
+      if not path.endswith(".sql"):
+        continue
+      with open(path, 'r') as f:
+        sql = f.read()
+
+      res = parse_file_to_dict(path, sql)
+      errors += res if isinstance(res, list) else []
+
+      # Ban the use of LIKE in non-comment lines.
+      lines = [l.strip() for l in sql.split('\n')]
+      for line in lines:
+        if line.startswith('--'):
+          continue
+
+        if 'like' in line.casefold():
+          errors.append('LIKE is banned in trace processor metrics. '
+                        'Prefer GLOB instead.')
+          errors.append('Offending file: %s' % path)
+
+      # Ban the use of CREATE_FUNCTION.
+      for line in lines:
+        if line.startswith('--'):
+          continue
+
+        if 'create_function' in line.casefold():
+          errors.append('CREATE_FUNCTION is deprecated in trace processor. '
+                        'Prefer CREATE PERFETTO FUNCTION instead.')
+          errors.append('Offending file: %s' % path)
+
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   sys.stderr.write("\n".join(errors))
   sys.stderr.write("\n")
   return 0 if not errors else 1

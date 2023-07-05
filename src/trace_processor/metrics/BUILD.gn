@@ -47,7 +47,12 @@ source_set("metrics") {
     "../../../protos/perfetto/trace_processor:metrics_impl_zero",
     "../../base",
     "../../protozero:protozero",
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     "../prelude/functions",
+=======
+    "../perfetto_sql/engine",
+    "../perfetto_sql/intrinsics/functions",
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     "../sqlite",
   ]
   public_deps = [

@@ -34,6 +34,7 @@ export interface ProcessInfo {
   versionCode?: number;
 }
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 async function getProcessInfo(
     engine: EngineProxy, upid: Upid): Promise<ProcessInfo> {
   const it = (await engine.query(`
@@ -118,4 +119,98 @@ export async function getThreadInfo(
 
 export function getThreadName(info?: ThreadInfo): string|undefined {
   return getDisplayName(info?.name, info?.tid);
+=======
+export async function getProcessInfo(
+    engine: EngineProxy, upid: Upid): Promise<ProcessInfo> {
+  const it = (await engine.query(`
+              SELECT pid, name, uid FROM process WHERE upid = ${upid};
+            `)).iter({pid: NUM, name: STR_NULL, uid: NUM_NULL});
+  if (!it.valid()) {
+    return {upid};
+  }
+  const result: ProcessInfo = {
+    upid,
+    pid: it.pid,
+    name: it.name || undefined,
+  };
+
+  if (it.pid === null) {
+    return result;
+  }
+  result.pid = it.pid || undefined;
+
+  if (it.uid === undefined) {
+    return result;
+  }
+
+  const packageResult = await engine.query(`
+                SELECT
+                  package_name as packageName,
+                  version_code as versionCode
+                FROM package_list WHERE uid = ${it.uid};
+              `);
+  // The package_list table is not populated in some traces so we need to
+  // check if the result has returned any rows.
+  if (packageResult.numRows() > 0) {
+    const packageDetails = packageResult.firstRow({
+      packageName: STR,
+      versionCode: NUM,
+    });
+    result.packageName = packageDetails.packageName;
+    result.versionCode = packageDetails.versionCode || undefined;
+  }
+  return result;
+}
+
+function getDisplayName(name: string|undefined, id: number|undefined): string|
+    undefined {
+  if (name === undefined) {
+    return id === undefined ? undefined : `${id}`;
+  }
+  return id === undefined ? name : `${name} [${id}]`;
+}
+
+export function getProcessName(info?: ProcessInfo): string|undefined {
+  return getDisplayName(info?.name, info?.pid);
+}
+
+export interface ThreadInfo {
+  utid: Utid;
+  tid?: number;
+  name?: string;
+  process?: ProcessInfo;
+}
+
+export async function getThreadInfo(
+    engine: EngineProxy, utid: Utid): Promise<ThreadInfo> {
+  const it = (await engine.query(`
+        SELECT tid, name, upid
+        FROM thread
+        WHERE utid = ${utid};
+    `)).iter({tid: NUM, name: STR_NULL, upid: NUM_NULL});
+  if (!it.valid()) {
+    return {
+      utid,
+    };
+  }
+  const upid = fromNumNull(it.upid) as (Upid | undefined);
+  return {
+    utid,
+    tid: it.tid,
+    name: it.name || undefined,
+    process: upid ? await getProcessInfo(engine, upid) : undefined,
+  };
+}
+
+export function getThreadName(info?: ThreadInfo): string|undefined {
+  return getDisplayName(info?.name, info?.tid);
+}
+
+// Return the full thread name, including the process name.
+export function getFullThreadName(info?: ThreadInfo): string|undefined {
+  if (info?.process === undefined) {
+    return getThreadName(info);
+  }
+  return `${getThreadName(info)} ${getProcessName(info.process)}`;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 }

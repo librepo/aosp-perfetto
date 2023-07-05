@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 export type Arg = string|
     {kind: 'SLICE', trackId: string, sliceId: number, description?: string};
 export type Args = Map<string, Arg>;
@@ -29,3 +30,8 @@ export function isArgTreeArray(item: ArgsTree): item is ArgsTreeArray {
 export function isArgTreeMap(item: ArgsTree): item is ArgsTreeMap {
   return typeof item === 'object' && !Array.isArray(item);
 }
+=======
+export type ArgValue =
+    string|{kind: 'SLICE', trackId: string, sliceId: number, rawValue: string};
+export type Args = Map<string, ArgValue>;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)

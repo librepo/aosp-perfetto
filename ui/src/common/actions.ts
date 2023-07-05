@@ -16,8 +16,19 @@ import {Draft} from 'immer';
 
 import {assertExists, assertTrue, assertUnreachable} from '../base/logging';
 import {RecordConfig} from '../controller/record_config_types';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+import {globals} from '../frontend/globals';
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
+import {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  GenericSliceDetailsTabConfig,
+  GenericSliceDetailsTabConfigBase,
+} from '../frontend/generic_slice_details_tab';
 import {globals} from '../frontend/globals';
 import {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   Aggregation,
   AggregationFunction,
   TableColumn,
@@ -34,7 +45,17 @@ import {
 } from './dragndrop_logic';
 import {createEmptyState} from './empty_state';
 import {DEFAULT_VIEWING_OPTION, PERF_SAMPLES_KEY} from './flamegraph_util';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {traceEventBegin, traceEventEnd, TraceEventScope} from './metatracing';
+=======
+import {
+  MetatraceTrackId,
+  traceEvent,
+  traceEventBegin,
+  traceEventEnd,
+  TraceEventScope,
+} from './metatracing';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 import {
   AdbRecordingTarget,
   Area,
@@ -46,6 +67,10 @@ import {
   NewEngineMode,
   OmniboxState,
   Pagination,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  PendingDeeplinkState,
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   PivotTableResult,
   PrimaryTrackSortKey,
   ProfileType,
@@ -126,6 +151,7 @@ function generateNextId(draft: StateDraft): string {
 // tracks are removeable.
 function removeTrack(state: StateDraft, trackId: string) {
   const track = state.tracks[trackId];
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   delete state.tracks[trackId];
 
   const removeTrackId = (arr: string[]) => {
@@ -137,6 +163,25 @@ function removeTrack(state: StateDraft, trackId: string) {
     removeTrackId(state.scrollingTracks);
   } else if (track.trackGroup !== undefined) {
     removeTrackId(state.trackGroups[track.trackGroup].tracks);
+=======
+  if (track === undefined) {
+    return;
+  }
+  delete state.tracks[trackId];
+
+  const removeTrackId = (arr: string[]) => {
+    const index = arr.indexOf(trackId);
+    if (index !== -1) arr.splice(index, 1);
+  };
+
+  if (track.trackGroup === SCROLLING_TRACK_GROUP) {
+    removeTrackId(state.scrollingTracks);
+  } else if (track.trackGroup !== undefined) {
+    const trackGroup = state.trackGroups[track.trackGroup];
+    if (trackGroup !== undefined) {
+      removeTrackId(trackGroup.tracks);
+    }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
   state.pinnedTracks = state.pinnedTracks.filter((id) => id !== trackId);
 }
@@ -227,7 +272,10 @@ export const StateActions = {
       if (track.trackGroup === SCROLLING_TRACK_GROUP) {
         state.scrollingTracks.push(id);
       } else if (track.trackGroup !== undefined) {
-        assertExists(state.trackGroups[track.trackGroup]).tracks.push(id);
+        const group = state.trackGroups[track.trackGroup];
+        if (group !== undefined) {
+          group.tracks.push(id);
+        }
       }
     });
   },
@@ -296,8 +344,15 @@ export const StateActions = {
 
   removeDebugTrack(state: StateDraft, args: {trackId: string}): void {
     const track = state.tracks[args.trackId];
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     assertTrue(track.kind === DEBUG_SLICE_TRACK_KIND);
     removeTrack(state, args.trackId);
+=======
+    if (track !== undefined) {
+      assertTrue(track.kind === DEBUG_SLICE_TRACK_KIND);
+      removeTrack(state, args.trackId);
+    }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   },
 
   removeVisualisedArgTracks(state: StateDraft, args: {trackIds: string[]}) {
@@ -458,8 +513,12 @@ export const StateActions = {
     }
   },
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   maybeSetPendingDeeplink(
       state: StateDraft, args: {ts?: string, dur?: string, tid?: string}) {
+=======
+  maybeSetPendingDeeplink(state: StateDraft, args: PendingDeeplinkState) {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     state.pendingDeeplink = args;
   },
 
@@ -523,7 +582,12 @@ export const StateActions = {
     if (statusTraceEvent) {
       traceEventEnd(statusTraceEvent);
     }
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     statusTraceEvent = traceEventBegin(args.msg);
+=======
+    statusTraceEvent =
+        traceEventBegin(args.msg, {track: MetatraceTrackId.kOmniboxStatus});
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     state.status = args;
   },
 
@@ -786,6 +850,7 @@ export const StateActions = {
         state.pendingScrollId = args.scroll ? args.id : undefined;
       },
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   selectDebugSlice(state: StateDraft, args: {
     id: number,
     sqlTableName: string,
@@ -817,6 +882,31 @@ export const StateActions = {
       start: args.start,
       duration: args.duration,
       trackId: args.trackId,
+=======
+  selectGenericSlice(state: StateDraft, args: {
+    id: number,
+    sqlTableName: string,
+    start: TPTime,
+    duration: TPDuration,
+    trackId: string,
+    detailsPanelConfig:
+        {kind: string, config: GenericSliceDetailsTabConfigBase},
+  }): void {
+    const detailsPanelConfig: GenericSliceDetailsTabConfig = {
+      id: args.id,
+      ...args.detailsPanelConfig.config,
+    };
+
+    state.currentSelection = {
+      kind: 'GENERIC_SLICE',
+      id: args.id,
+      sqlTableName: args.sqlTableName,
+      start: args.start,
+      duration: args.duration,
+      trackId: args.trackId,
+      detailsPanelConfig:
+          {kind: args.detailsPanelConfig.kind, config: detailsPanelConfig},
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     };
   },
 
@@ -1054,7 +1144,17 @@ export const StateActions = {
   },
 
   setCurrentTab(state: StateDraft, args: {tab: string|undefined}) {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     state.currentTab = args.tab;
+=======
+    traceEvent('setCurrentTab', () => {
+      state.currentTab = args.tab;
+    }, {
+      args: {
+        tab: args.tab ?? '<undefined>',
+      },
+    });
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   },
 
   toggleAllTrackGroups(state: StateDraft, args: {collapsed: boolean}) {

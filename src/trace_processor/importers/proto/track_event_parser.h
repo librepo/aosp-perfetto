@@ -92,6 +92,10 @@ class TrackEventParser {
   const StringId log_message_source_location_function_name_key_id_;
   const StringId log_message_source_location_file_name_key_id_;
   const StringId log_message_source_location_line_number_key_id_;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  const StringId log_message_priority_id_;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   const StringId source_location_function_name_key_id_;
   const StringId source_location_file_name_key_id_;
   const StringId source_location_line_number_key_id_;
@@ -129,7 +133,11 @@ class TrackEventParser {
   ChromeStringLookup chrome_string_lookup_;
   std::array<StringId, 4> counter_unit_ids_;
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   std::vector<uint16_t> reflect_fields_;
+=======
+  std::vector<uint32_t> reflect_fields_;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
   ActiveChromeProcessesTracker active_chrome_processes_tracker_;
 };

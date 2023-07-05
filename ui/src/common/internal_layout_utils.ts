@@ -17,6 +17,7 @@
 //
 // Fields:
 // @columns: a string array list of the columns to be selected from the table.
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 // @layoutParams: a config of the timestamp (ts) and duration (dur) fields
 // required by the internal_layout function.
 // @sourceTable: the table in the FROM clause, source of the data.
@@ -46,5 +47,35 @@ export function generateSqlWithInternalLayout(sqlArgs: GenerateSqlArgs):
     sql += ' ORDER BY ' + sqlArgs.orderByClause;
   }
   sql += ';';
+=======
+// required by the internal_layout function.
+// @sourceTable: the table in the FROM clause, source of the data.
+// @whereClause: the WHERE clause to filter data from the source table.
+// @orderByClause: the ORDER BY clause for the query data.
+interface GenerateSqlArgs {
+  columns: string[];
+  sourceTable: string;
+  ts: string;
+  dur: string;
+  whereClause?: string;
+  orderByClause?: string;
+}
+
+// Function to generate a SELECT statement utilizing the internal_layout
+// SQL function as a depth field.
+export function generateSqlWithInternalLayout(sqlArgs: GenerateSqlArgs):
+    string {
+  let sql = `SELECT ` + sqlArgs.columns.toString() +
+      `, internal_layout(${sqlArgs.ts}, ${sqlArgs.dur}) OVER (ORDER BY ${
+                sqlArgs.ts}` +
+      ' ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS depth' +
+      ' FROM ' + sqlArgs.sourceTable;
+  if (sqlArgs.whereClause !== undefined) {
+    sql += ' WHERE ' + sqlArgs.whereClause;
+  }
+  if (sqlArgs.orderByClause !== undefined) {
+    sql += ' ORDER BY ' + sqlArgs.orderByClause;
+  }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   return sql;
 }

@@ -54,6 +54,7 @@ PERFETTO_SDK_EXPORT struct PerfettoDsImpl* PerfettoDsImplCreate(void);
 // points to a serialized perfetto.protos.DataSourceConfig message,
 // `ds_config_size` bytes long. `user_arg` is the value passed to
 // PerfettoDsSetCbUserArg().
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 typedef void* (*PerfettoDsOnSetupCb)(PerfettoDsInstanceIndex inst_id,
                                      void* ds_config,
                                      size_t ds_config_size,
@@ -113,6 +114,102 @@ PERFETTO_SDK_EXPORT void PerfettoDsSetOnStartCallback(struct PerfettoDsImpl*,
 
 PERFETTO_SDK_EXPORT void PerfettoDsSetOnStopCallback(struct PerfettoDsImpl*,
                                                      PerfettoDsOnStopCb);
+=======
+typedef void* (*PerfettoDsOnSetupCb)(struct PerfettoDsImpl*,
+                                     PerfettoDsInstanceIndex inst_id,
+                                     void* ds_config,
+                                     size_t ds_config_size,
+                                     void* user_arg);
+
+// Called when tracing starts for a data source instance. `user_arg` is the
+// value passed to PerfettoDsSetCbUserArg(). `inst_ctx` is the return
+// value of PerfettoDsOnSetupCb.
+typedef void (*PerfettoDsOnStartCb)(struct PerfettoDsImpl*,
+                                    PerfettoDsInstanceIndex inst_id,
+                                    void* user_arg,
+                                    void* inst_ctx);
+
+// Internal handle used to perform operations from the OnStop callback.
+struct PerfettoDsOnStopArgs;
+
+// Internal handle used to signal when the data source stop operation is
+// complete.
+struct PerfettoDsAsyncStopper;
+
+// Tells the tracing service to postpone the stopping of a data source instance.
+// The returned handle can be used to signal the tracing service when the data
+// source instance can be stopped.
+PERFETTO_SDK_EXPORT struct PerfettoDsAsyncStopper* PerfettoDsOnStopArgsPostpone(
+    struct PerfettoDsOnStopArgs*);
+
+// Tells the tracing service to stop a data source instance (whose stop
+// operation was previously postponed with PerfettoDsOnStopArgsPostpone).
+PERFETTO_SDK_EXPORT void PerfettoDsStopDone(struct PerfettoDsAsyncStopper*);
+
+// Called when tracing stops for a data source instance. `user_arg` is the value
+// passed to PerfettoDsSetCbUserArg(). `inst_ctx` is the return value of
+// PerfettoDsOnSetupCb. `args` can be used to postpone stopping this data source
+// instance.
+typedef void (*PerfettoDsOnStopCb)(struct PerfettoDsImpl*,
+                                   PerfettoDsInstanceIndex inst_id,
+                                   void* user_arg,
+                                   void* inst_ctx,
+                                   struct PerfettoDsOnStopArgs* args);
+
+// Internal handle used to perform operations from the OnFlush callback.
+struct PerfettoDsOnFlushArgs;
+
+// Internal handle used to signal when the data source flush operation is
+// complete.
+struct PerfettoDsAsyncFlusher;
+
+// Tells the tracing service to postpone acknowledging the flushing of a data
+// source instance. The returned handle can be used to signal the tracing
+// service when the data source instance flushing has completed.
+PERFETTO_SDK_EXPORT struct PerfettoDsAsyncFlusher*
+PerfettoDsOnFlushArgsPostpone(struct PerfettoDsOnFlushArgs*);
+
+// Tells the tracing service that the flush operation is complete for a data
+// source instance (whose stop operation was previously postponed with
+// PerfettoDsOnFlushArgsPostpone).
+PERFETTO_SDK_EXPORT void PerfettoDsFlushDone(struct PerfettoDsAsyncFlusher*);
+
+// Called when tracing stops for a data source instance. `user_arg` is the value
+// passed to PerfettoDsSetCbUserArg(). `inst_ctx` is the return value of
+// PerfettoDsOnSetupCb. `args` can be used to postpone stopping this data source
+// instance.
+typedef void (*PerfettoDsOnFlushCb)(struct PerfettoDsImpl*,
+                                    PerfettoDsInstanceIndex inst_id,
+                                    void* user_arg,
+                                    void* inst_ctx,
+                                    struct PerfettoDsOnFlushArgs* args);
+
+// Creates custom state (either thread local state or incremental state) for
+// instance `inst_id`. `user_arg` is the value passed to
+// PerfettoDsSetCbUserArg().
+typedef void* (*PerfettoDsOnCreateCustomState)(
+    struct PerfettoDsImpl*,
+    PerfettoDsInstanceIndex inst_id,
+    struct PerfettoDsTracerImpl* tracer,
+    void* user_arg);
+
+// Deletes the previously created custom state `obj`.
+typedef void (*PerfettoDsOnDeleteCustomState)(void* obj);
+
+// Setters for callbacks: can not be called after PerfettoDsImplRegister().
+
+PERFETTO_SDK_EXPORT void PerfettoDsSetOnSetupCallback(struct PerfettoDsImpl*,
+                                                      PerfettoDsOnSetupCb);
+
+PERFETTO_SDK_EXPORT void PerfettoDsSetOnStartCallback(struct PerfettoDsImpl*,
+                                                      PerfettoDsOnStartCb);
+
+PERFETTO_SDK_EXPORT void PerfettoDsSetOnStopCallback(struct PerfettoDsImpl*,
+                                                     PerfettoDsOnStopCb);
+
+PERFETTO_SDK_EXPORT void PerfettoDsSetOnFlushCallback(struct PerfettoDsImpl*,
+                                                      PerfettoDsOnFlushCb);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 // Callbacks for custom per instance thread local state.
 PERFETTO_SDK_EXPORT void PerfettoDsSetOnCreateTls(

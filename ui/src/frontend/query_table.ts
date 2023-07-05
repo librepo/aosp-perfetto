@@ -14,11 +14,19 @@
 
 
 import m from 'mithril';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {BigintMath} from '../base/bigint_math';
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
+import {BigintMath} from '../base/bigint_math';
 import {Actions} from '../common/actions';
 import {QueryResponse} from '../common/queries';
 import {Row} from '../common/query_result';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+import {formatDurationShort, tpDurationFromNanos} from '../common/time';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 import {Anchor} from './anchor';
 import {copyToClipboard, queryResponseToClipboard} from './clipboard';
@@ -28,6 +36,11 @@ import {Panel} from './panel';
 import {Router} from './router';
 import {reveal} from './scroll_helper';
 import {Button} from './widgets/button';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+import {Callout} from './widgets/callout';
+import {DetailsShell} from './widgets/details_shell';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 interface QueryTableRowAttrs {
   row: Row;
@@ -108,6 +121,10 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
             // account for cases when dblclick fires late.
             ondblclick: () => this.highlightSlice(row),
             clickable: true,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+            title: 'Go to slice',
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
           },
           cells);
     } else {
@@ -183,6 +200,7 @@ class QueryTableContent implements m.ClassComponent<QueryTableContentAttrs> {
     if (resp.error) {
       return m('.query-error', `SQL error: ${resp.error}`);
     } else {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       return m('table.query-table', m('thead', tableHeader), m('tbody', rows));
     }
   }
@@ -235,8 +253,33 @@ export class QueryTable extends Panel<QueryTableAttrs> {
 
     if (resp === undefined) {
       return headers;
+=======
+      return m(
+          'table.pf-query-table', m('thead', tableHeader), m('tbody', rows));
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     }
+  }
+}
 
+interface QueryTableAttrs {
+  query: string;
+  onClose: () => void;
+  resp?: QueryResponse;
+  contextButtons?: m.Child[];
+  fillParent: boolean;
+}
+
+export class QueryTable extends Panel<QueryTableAttrs> {
+  view({attrs}: m.CVnode<QueryTableAttrs>) {
+    const {
+      resp,
+      query,
+      onClose,
+      contextButtons = [],
+      fillParent,
+    } = attrs;
+
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     if (resp.statementWithOutputCount > 1) {
       headers.push(
           m('header.overview',
@@ -246,6 +289,73 @@ export class QueryTable extends Panel<QueryTableAttrs> {
     }
 
     return [...headers, m(QueryTableContent, {resp})];
+=======
+    return m(
+        DetailsShell,
+        {
+          title: this.renderTitle(resp),
+          description: query,
+          buttons: this.renderButtons(query, onClose, contextButtons, resp),
+          fillParent,
+        },
+        resp && this.renderTableContent(resp),
+    );
+  }
+
+  renderTitle(resp?: QueryResponse) {
+    if (!resp) {
+      return 'Query - running';
+    }
+    const result = resp.error ? 'error' : `${resp.rows.length} rows`;
+    const msToNs = 1e6;
+    const dur =
+        formatDurationShort(tpDurationFromNanos(resp.durationMs * msToNs));
+    return `Query result (${result}) - ${dur}`;
+  }
+
+  renderButtons(
+      query: string, onClose: () => void, contextButtons: m.Child[],
+      resp?: QueryResponse) {
+    return [
+      contextButtons,
+      m(Button, {
+        label: 'Copy query',
+        minimal: true,
+        onclick: () => {
+          copyToClipboard(query);
+        },
+      }),
+      (resp && resp.error === undefined) && m(Button, {
+        label: 'Copy result (.tsv)',
+        minimal: true,
+        onclick: () => {
+          queryResponseToClipboard(resp);
+        },
+      }),
+      m(Button, {
+        minimal: true,
+        label: 'Close',
+        onclick: onClose,
+      }),
+    ];
+  }
+
+  renderTableContent(resp: QueryResponse) {
+    return m(
+        '.pf-query-panel',
+        resp.statementWithOutputCount > 1 &&
+            m('.pf-query-warning',
+              m(
+                  Callout,
+                  {icon: 'warning'},
+                  `${resp.statementWithOutputCount} out of ${
+                      resp.statementCount} `,
+                  'statements returned a result. ',
+                  'Only the results for the last statement are displayed.',
+                  )),
+        m(QueryTableContent, {resp}),
+    );
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 
   renderCanvas() {}

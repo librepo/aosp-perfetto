@@ -383,6 +383,12 @@ class Column {
   }
   Constraint is_null() const {
     return Constraint{index_in_table_, FilterOp::kIsNull, SqlValue()};
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  }
+  Constraint glob_value(SqlValue value) const {
+    return Constraint{index_in_table_, FilterOp::kGlob, value};
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 
   // Returns an Order for each Order type for this Column.
@@ -413,6 +419,11 @@ class Column {
     PERFETTO_DCHECK(tc_internal::TypeHandler<T>::is_optional == IsNullable());
     return *static_cast<ColumnStorage<stored_type<T>>*>(storage_);
   }
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+
+  const ColumnStorageBase& storage_base() const { return *storage_; }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
  protected:
   // Returns the backing sparse vector cast to contain data of type T.

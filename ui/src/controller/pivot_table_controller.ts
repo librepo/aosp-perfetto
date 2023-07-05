@@ -197,7 +197,11 @@ export class PivotTableController extends Controller<{}> {
     }
 
     // ES6 Set does not have .every method, only Array does.
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     for (const track in tracks) {
+=======
+    for (const track of tracks) {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
       if (!this.lastQueryAreaTracks.has(track)) {
         return false;
       }

@@ -44,9 +44,13 @@ export async function waitForPerfettoIdle(page: Page, minIdleMs?: number) {
     const isShowingMsg = !!(await page.$('.omnibox.message-mode'));
     const isShowingAnim = !!(await page.$('.progress.progress-anim'));
     const hasPendingRedraws =
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
         await (
             await page.evaluateHandle('globals.rafScheduler.hasPendingRedraws'))
             .jsonValue();
+=======
+        await (await page.evaluateHandle('raf.hasPendingRedraws')).jsonValue();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
     if (isShowingAnim || isShowingMsg || hasPendingRedraws) {
       consecutiveIdleTicks = 0;

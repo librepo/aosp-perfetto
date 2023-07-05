@@ -44,11 +44,19 @@ SELECT
   window_end_id,
   blocked_gesture,
   cis.upid,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   GET_SCROLL_TYPE(blocked_gesture, lts.interface_name) AS scroll_type
 FROM chrome_input_to_browser_interval_slice_ids cis
 LEFT JOIN (
   SELECT
     m.interface_name,
+=======
+  GET_SCROLL_TYPE(blocked_gesture, lts.task_name) AS scroll_type
+FROM chrome_input_to_browser_interval_slice_ids cis
+LEFT JOIN (
+  SELECT
+    m.task_name,
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     m.id,
     upid,
     s.ts,

@@ -17,7 +17,11 @@ from dataclasses import dataclass
 from re import Match
 from typing import List, Optional, Tuple
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 from python.generators.stdlib_docs.types import ObjKind
+=======
+from python.generators.stdlib_docs.utils import ObjKind
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 from python.generators.stdlib_docs.utils import extract_comment
 from python.generators.stdlib_docs.utils import match_pattern
 from python.generators.stdlib_docs.utils import PATTERN_BY_KIND

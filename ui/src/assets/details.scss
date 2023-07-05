@@ -253,7 +253,9 @@
   .auto-layout {
     table-layout: auto;
   }
+}
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   .slice-details-latency-panel {
     // This panel is set to relative to make this panel a positioned element
     // This is to allow the absolute text panels below to be positioned relative
@@ -283,7 +285,41 @@
       width: 360px;
       height: 300px;
     }
+=======
+.slice-details-latency-panel {
+  // This panel is set to relative to make this panel a positioned element
+  // This is to allow the absolute text panels below to be positioned relative
+  // to this panel and not our parent.
+  position: relative;
+  user-select: text;
+
+  .text-detail {
+    font-size: smaller;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
+
+  .slice-details-wakeup-text {
+    position: absolute;
+    left: 40px;
+    top: 20px;
+  }
+
+  .slice-details-latency-text {
+    position: absolute;
+    left: 106px;
+    top: 90px;
+  }
+
+  .slice-details-image {
+    user-select: none;
+    width: 180px;
+    height: 150px;
+  }
+}
+
+.details-table-multicolumn {
+  display: flex;
+  user-select: "text";
 }
 
 .details-table-multicolumn {
@@ -364,6 +400,7 @@
     }
   }
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   button {
     background: #262f3c;
     color: white;
@@ -375,6 +412,8 @@
     margin: auto 0 auto 1rem;
   }
 
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   input[type="text"] {
     flex-grow: 1;
     border-radius: 4px;

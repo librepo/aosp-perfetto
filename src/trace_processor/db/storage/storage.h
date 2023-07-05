@@ -32,6 +32,7 @@ class Storage {
 
   // Searches for elements which match |op| and |value| between |range.start|
   // and |range.end|.
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   //
   // Returns a BitVector of size |range.end| with the position of the 1s
   // representing the positions which matched and 0s otherwise. The first
@@ -75,6 +76,21 @@ class Storage {
                                               SqlValue value,
                                               uint32_t* indices,
                                               uint32_t indices_count) const = 0;
+=======
+  virtual RangeOrBitVector Search(FilterOp op,
+                                  SqlValue value,
+                                  RowMap::Range range) const = 0;
+
+  // Searches for elements which match |op| and |value| at the positions given
+  // by |indices| array.
+  // If the order defined by |indices| makes storage sorted, |sorted| flag
+  // should be set to true.
+  virtual RangeOrBitVector IndexSearch(FilterOp op,
+                                       SqlValue value,
+                                       uint32_t* indices,
+                                       uint32_t indices_count,
+                                       bool sorted = false) const = 0;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
   // Sorts |rows| in ascending order with the comparator:
   // data[rows[a]] < data[rows[b]].

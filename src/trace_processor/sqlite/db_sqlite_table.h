@@ -20,7 +20,11 @@
 #include "perfetto/base/status.h"
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/db/table.h"
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 #include "src/trace_processor/prelude/table_functions/table_function.h"
+=======
+#include "src/trace_processor/perfetto_sql/intrinsics/table_functions/table_function.h"
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 #include "src/trace_processor/sqlite/query_cache.h"
 #include "src/trace_processor/sqlite/sqlite_table.h"
 

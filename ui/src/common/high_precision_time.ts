@@ -214,6 +214,7 @@ export class HighPrecisionTimeSpan implements Span<HighPrecisionTime> {
   readonly start: HighPrecisionTime;
   readonly end: HighPrecisionTime;
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   constructor(start: TPTime|HighPrecisionTime, end: TPTime|HighPrecisionTime) {
     this.start = (start instanceof HighPrecisionTime) ?
         start :
@@ -263,6 +264,59 @@ export class HighPrecisionTimeSpan implements Span<HighPrecisionTime> {
 
   intersects(x: Span<HighPrecisionTime>): boolean {
     return !(x.end.lte(this.start) || x.start.gte(this.end));
+=======
+  static readonly ZERO = new HighPrecisionTimeSpan(
+      HighPrecisionTime.ZERO,
+      HighPrecisionTime.ZERO,
+  );
+
+  constructor(start: TPTime|HighPrecisionTime, end: TPTime|HighPrecisionTime) {
+    this.start = (start instanceof HighPrecisionTime) ?
+        start :
+        HighPrecisionTime.fromTPTime(start);
+    this.end = (end instanceof HighPrecisionTime) ?
+        end :
+        HighPrecisionTime.fromTPTime(end);
+    assertTrue(
+        this.start.lte(this.end),
+        `TimeSpan start [${this.start}] cannot be greater than end [${
+            this.end}]`);
+  }
+
+  static fromTpTime(start: TPTime, end: TPTime): HighPrecisionTimeSpan {
+    return new HighPrecisionTimeSpan(
+        HighPrecisionTime.fromTPTime(start),
+        HighPrecisionTime.fromTPTime(end),
+    );
+  }
+
+  get duration(): HighPrecisionTime {
+    return this.end.sub(this.start);
+  }
+
+  get midpoint(): HighPrecisionTime {
+    return this.start.add(this.end).divide(2);
+  }
+
+  equals(other: Span<HighPrecisionTime>): boolean {
+    return this.start.eq(other.start) && this.end.eq(other.end);
+  }
+
+  contains(x: HighPrecisionTime|Span<HighPrecisionTime>): boolean {
+    if (x instanceof HighPrecisionTime) {
+      return this.start.lte(x) && x.lt(this.end);
+    } else {
+      return this.start.lte(x.start) && x.end.lte(this.end);
+    }
+  }
+
+  intersectsSpan(x: Span<HighPrecisionTime>): boolean {
+    return !(x.end.lte(this.start) || x.start.gte(this.end));
+  }
+
+  intersects(start: HighPrecisionTime, end: HighPrecisionTime): boolean {
+    return !(end.lte(this.start) || start.gte(this.end));
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 
   add(time: HighPrecisionTime): Span<HighPrecisionTime> {

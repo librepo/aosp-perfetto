@@ -21,7 +21,10 @@
 
 #include <algorithm>
 #include <array>
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 #include <utility>
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 #include "perfetto/base/task_runner.h"
 #include "perfetto/base/time.h"
@@ -38,9 +41,6 @@
 #include "protos/perfetto/trace/ps/process_tree.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
-// TODO(primiano): the code in this file assumes that PIDs are never recycled
-// and that processes/threads never change names. Neither is always true.
-
 // The notion of PID in the Linux kernel is a bit confusing.
 // - PID: is really the thread id (for the main thread: PID == TID).
 // - TGID (thread group ID): is the Unix Process ID (the actual PID).
@@ -48,8 +48,20 @@
 //   of the process.
 // So, in this file, |pid| might refer to either a process id or a thread id.
 
-namespace perfetto {
+// Dealing with PID reuse: the knowledge of which PIDs were already scraped is
+// forgotten on every |ClearIncrementalState| if the trace config sets
+// |incremental_state_config|. Additionally, there's a proactive invalidation
+// whenever we see a task rename ftrace event, as that's a good signal that the
+// /proc/pid/cmdline needs updating.
+// TODO(rsavitski): consider invalidating on task creation or death ftrace
+// events if available.
+//
+// TODO(rsavitski): we're not emitting an explicit description of the main
+// thread (instead, it's implied by the process entry). This might be slightly
+// inaccurate in edge cases like wanting to know the primary thread's name
+// (comm) based on procfs alone.
 
+namespace perfetto {
 namespace {
 
 int32_t ReadNextNumericDir(DIR* dirp) {
@@ -63,12 +75,50 @@ int32_t ReadNextNumericDir(DIR* dirp) {
   return 0;
 }
 
-inline int ToInt(const std::string& str) {
-  return atoi(str.c_str());
+std::string ProcStatusEntry(const std::string& buf, const char* key) {
+  auto begin = buf.find(key);
+  if (begin == std::string::npos)
+    return "";
+  begin = buf.find_first_not_of(" \t", begin + strlen(key));
+  if (begin == std::string::npos)
+    return "";
+  auto end = buf.find('\n', begin);
+  if (end == std::string::npos || end <= begin)
+    return "";
+  return buf.substr(begin, end - begin);
 }
 
-inline uint32_t ToU32(const char* str) {
-  return static_cast<uint32_t>(strtol(str, nullptr, 10));
+// Parses out the thread IDs in each non-root PID namespace from
+// /proc/tid/status. Returns true if there is at least one non-root PID
+// namespace.
+template <typename Callback>
+bool ParseNamespacedTids(const std::string& proc_status, Callback callback) {
+  std::string str = ProcStatusEntry(proc_status, "NSpid:");
+  if (str.empty())
+    return false;
+
+  base::StringSplitter ss(std::move(str), '\t');
+  ss.Next();  // first element = root tid that we already know
+  bool namespaced = false;
+  while (ss.Next()) {
+    namespaced = true;
+    std::optional<int32_t> nstid = base::CStringToInt32(ss.cur_token());
+    PERFETTO_DCHECK(nstid.has_value());
+    callback(nstid.value_or(0));
+  }
+  return namespaced;
+}
+
+// Note: conversions intentionally not checking that the full string was
+// numerical as calling code depends on discarding suffixes in cases such as:
+// * "92 kB" -> 92
+// * "1000 2000" -> 1000
+inline int32_t ToInt32(const std::string& str) {
+  return static_cast<int32_t>(strtol(str.c_str(), nullptr, 10));
+}
+
+inline uint32_t ToUInt32(const char* str) {
+  return static_cast<uint32_t>(strtoul(str, nullptr, 10));
 }
 
 }  // namespace
@@ -84,12 +134,10 @@ ProcessStatsDataSource::ProcessStatsDataSource(
     base::TaskRunner* task_runner,
     TracingSessionID session_id,
     std::unique_ptr<TraceWriter> writer,
-    const DataSourceConfig& ds_config,
-    std::unique_ptr<CpuFreqInfo> cpu_freq_info)
+    const DataSourceConfig& ds_config)
     : ProbesDataSource(session_id, &descriptor),
       task_runner_(task_runner),
       writer_(std::move(writer)),
-      cpu_freq_info_(std::move(cpu_freq_info)),
       weak_factory_(this) {
   using protos::pbzero::ProcessStatsConfig;
   ProcessStatsConfig::Decoder cfg(ds_config.process_stats_config_raw());
@@ -148,7 +196,13 @@ void ProcessStatsDataSource::WriteAllProcesses() {
     return;
   base::FlatSet<int32_t> pids;
   while (int32_t pid = ReadNextNumericDir(*proc_dir)) {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     WriteProcessOrThread(pid);
+=======
+    std::string pid_status = ReadProcPidFile(pid, "status");
+    bool namespaced_process = WriteProcess(pid, pid_status);
+
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     base::StackString<128> task_path("/proc/%d/task", pid);
     base::ScopedDir task_dir(opendir(task_path.c_str()));
     if (!task_dir)
@@ -157,15 +211,20 @@ void ProcessStatsDataSource::WriteAllProcesses() {
     while (int32_t tid = ReadNextNumericDir(*task_dir)) {
       if (tid == pid)
         continue;
-      if (record_thread_names_) {
-        WriteProcessOrThread(tid);
+      if (record_thread_names_ || namespaced_process) {
+        std::string tid_status = ReadProcPidFile(tid, "status");
+        WriteDetailedThread(tid, pid, tid_status);
       } else {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
         // If we are not interested in thread names, there is no need to open
         // a proc file for each thread. We can save time and directly write the
         // thread record. Note that we still read proc_status for recording
         // NSpid entries.
         std::string proc_status = ReadProcPidFile(tid, "status");
         WriteThread(tid, pid, /*optional_name=*/nullptr, proc_status);
+=======
+        WriteThread(tid, pid);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
       }
     }
 
@@ -173,7 +232,11 @@ void ProcessStatsDataSource::WriteAllProcesses() {
   }
   FinalizeCurPacket();
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   // Also collect any fds open when starting up
+=======
+  // Also collect any fds open when starting up (niche option).
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   for (const auto pid : pids) {
     cur_ps_stats_process_ = nullptr;
     WriteFds(pid);
@@ -254,8 +317,13 @@ void ProcessStatsDataSource::WriteProcessOrThread(int32_t pid) {
   std::string proc_status = ReadProcPidFile(pid, "status");
   if (proc_status.empty())
     return;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   int tgid = ToInt(ReadProcStatusEntry(proc_status, "Tgid:"));
   int tid = ToInt(ReadProcStatusEntry(proc_status, "Pid:"));
+=======
+  int32_t tgid = ToInt32(ProcStatusEntry(proc_status, "Tgid:"));
+  int32_t tid = ToInt32(ProcStatusEntry(proc_status, "Pid:"));
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   if (tgid <= 0 || tid <= 0)
     return;
 
@@ -267,6 +335,7 @@ void ProcessStatsDataSource::WriteProcessOrThread(int32_t pid) {
   }
   if (pid != tgid) {
     PERFETTO_DCHECK(!seen_pids_.count(pid));
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     std::string thread_name;
     if (record_thread_names_)
       thread_name = ReadProcStatusEntry(proc_status, "Name:");
@@ -301,19 +370,34 @@ void ProcessStatsDataSource::ReadNamespacedTids(int32_t tid,
     auto maybe_int32 = base::CStringToInt32(ss.cur_token());
     PERFETTO_DCHECK(maybe_int32.has_value());
     *it++ = *maybe_int32;
+=======
+    WriteDetailedThread(pid, tgid, proc_status);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 }
 
-void ProcessStatsDataSource::WriteProcess(int32_t pid,
+// Returns true if the process is within a PID namespace.
+bool ProcessStatsDataSource::WriteProcess(int32_t pid,
                                           const std::string& proc_status) {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   PERFETTO_DCHECK(ToInt(ReadProcStatusEntry(proc_status, "Tgid:")) == pid);
   // Assert that |proc_status| is not for a non-main thread.
   PERFETTO_DCHECK(ToInt(ReadProcStatusEntry(proc_status, "Pid:")) == pid);
+=======
+  PERFETTO_DCHECK(ToInt32(ProcStatusEntry(proc_status, "Pid:")) == pid);
+
+  // pid might've been reused for a non-main thread before our procfs read
+  if (PERFETTO_UNLIKELY(pid != ToInt32(ProcStatusEntry(proc_status, "Tgid:"))))
+    return false;
+
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   auto* proc = GetOrCreatePsTree()->add_processes();
   proc->set_pid(pid);
-  proc->set_ppid(ToInt(ReadProcStatusEntry(proc_status, "PPid:")));
+  proc->set_ppid(ToInt32(ProcStatusEntry(proc_status, "PPid:")));
   // Uid will have multiple entries, only return first (real uid).
-  proc->set_uid(ToInt(ReadProcStatusEntry(proc_status, "Uid:")));
+  proc->set_uid(ToInt32(ProcStatusEntry(proc_status, "Uid:")));
+  bool namespaced = ParseNamespacedTids(
+      proc_status, [proc](int32_t nspid) { proc->add_nspid(nspid); });
 
   // Optionally write namespace-local PIDs.
   TidArray nspids = {};
@@ -330,23 +414,33 @@ void ProcessStatsDataSource::WriteProcess(int32_t pid,
       // Some kernels can miss the NUL terminator due to a bug. b/147438623.
       cmdline.push_back('\0');
     }
-    using base::StringSplitter;
-    for (StringSplitter ss(&cmdline[0], cmdline.size(), '\0'); ss.Next();)
+    for (base::StringSplitter ss(&cmdline[0], cmdline.size(), '\0');
+         ss.Next();) {
       proc->add_cmdline(ss.cur_token());
+    }
   } else {
     // Nothing in cmdline so use the thread name instead (which is == "comm").
-    proc->add_cmdline(ReadProcStatusEntry(proc_status, "Name:").c_str());
+    proc->add_cmdline(ProcStatusEntry(proc_status, "Name:").c_str());
   }
   seen_pids_.insert({pid, pid});
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  return namespaced;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 }
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 void ProcessStatsDataSource::WriteThread(int32_t tid,
                                          int32_t tgid,
                                          const char* optional_name,
                                          const std::string& proc_status) {
+=======
+void ProcessStatsDataSource::WriteThread(int32_t tid, int32_t tgid) {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   auto* thread = GetOrCreatePsTree()->add_threads();
   thread->set_tid(tid);
   thread->set_tgid(tgid);
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   if (optional_name)
     thread->set_name(optional_name);
 
@@ -357,6 +451,28 @@ void ProcessStatsDataSource::WriteThread(int32_t tid,
     if (nstid == 0)  // No more elements.
       break;
     thread->add_nstid(nstid);
+=======
+  seen_pids_.insert({tid, tgid});
+}
+
+// Emit thread proto that requires /proc/tid/status contents. May also be called
+// from places where the proc status contents are already available, but might
+// end up unused.
+void ProcessStatsDataSource::WriteDetailedThread(
+    int32_t tid,
+    int32_t tgid,
+    const std::string& proc_status) {
+  auto* thread = GetOrCreatePsTree()->add_threads();
+  thread->set_tid(tid);
+  thread->set_tgid(tgid);
+
+  ParseNamespacedTids(proc_status,
+                      [thread](int32_t nstid) { thread->add_nstid(nstid); });
+
+  if (record_thread_names_) {
+    std::string thread_name = ProcStatusEntry(proc_status, "Name:");
+    thread->set_name(thread_name.c_str());
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
   seen_pids_.insert({tid, tgid});
 }
@@ -383,6 +499,7 @@ std::string ProcessStatsDataSource::ReadProcPidFile(int32_t pid,
   return contents;
 }
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 std::string ProcessStatsDataSource::ReadProcStatusEntry(const std::string& buf,
                                                         const char* key) {
   auto begin = buf.find(key);
@@ -397,6 +514,8 @@ std::string ProcessStatsDataSource::ReadProcStatusEntry(const std::string& buf,
   return buf.substr(begin, end - begin);
 }
 
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 void ProcessStatsDataSource::StartNewPacketIfNeeded() {
   if (cur_packet_)
     return;
@@ -475,10 +594,6 @@ void ProcessStatsDataSource::Tick(
 }
 
 void ProcessStatsDataSource::WriteAllProcessStats() {
-  // TODO(primiano): implement filtering of processes by names.
-  // TODO(primiano): Have a pid cache to avoid wasting cycles reading kthreads
-  // proc files over and over. Same for non-filtered processes (see above).
-
   CacheProcFsScanStartTimestamp();
   PERFETTO_METATRACE_SCOPED(TAG_PROC_POLLERS, PS_WRITE_ALL_PROCESS_STATS);
   base::ScopedDir proc_dir = OpenProcDir();
@@ -514,14 +629,18 @@ void ProcessStatsDataSource::WriteAllProcessStats() {
     std::string oom_score_adj = ReadProcPidFile(pid, "oom_score_adj");
     if (!oom_score_adj.empty()) {
       CachedProcessStats& cached = process_stats_cache_[pid];
-      auto counter = ToInt(oom_score_adj);
+      int32_t counter = ToInt32(oom_score_adj);
       if (counter != cached.oom_score_adj) {
         GetOrCreateStatsProcess(pid)->set_oom_score_adj(counter);
         cached.oom_score_adj = counter;
       }
     }
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     // Ensure we write data on any fds not seen before
+=======
+    // Ensure we write data on any fds not seen before (niche option).
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     WriteFds(pid);
 
     pids.insert(pid);
@@ -559,59 +678,60 @@ bool ProcessStatsDataSource::WriteMemCounters(int32_t pid,
       key.push_back('\0');
       value.push_back('\0');
 
-      // |value| will contain "1234 KB". We rely on strtol() (in ToU32()) to
-      // stop parsing at the first non-numeric character.
+      // |value| will contain "1234 KB". We rely on ToUInt32() to stop parsing
+      // at the first non-numeric character.
       if (strcmp(key.data(), "VmSize") == 0) {
         // Assume that if we see VmSize we'll see also the others.
         proc_status_has_mem_counters = true;
 
-        auto counter = ToU32(value.data());
+        auto counter = ToUInt32(value.data());
         if (counter != cached.vm_size_kb) {
           GetOrCreateStatsProcess(pid)->set_vm_size_kb(counter);
           cached.vm_size_kb = counter;
         }
       } else if (strcmp(key.data(), "VmLck") == 0) {
-        auto counter = ToU32(value.data());
+        auto counter = ToUInt32(value.data());
         if (counter != cached.vm_locked_kb) {
           GetOrCreateStatsProcess(pid)->set_vm_locked_kb(counter);
           cached.vm_locked_kb = counter;
         }
       } else if (strcmp(key.data(), "VmHWM") == 0) {
-        auto counter = ToU32(value.data());
+        auto counter = ToUInt32(value.data());
         if (counter != cached.vm_hvm_kb) {
           GetOrCreateStatsProcess(pid)->set_vm_hwm_kb(counter);
           cached.vm_hvm_kb = counter;
         }
       } else if (strcmp(key.data(), "VmRSS") == 0) {
-        auto counter = ToU32(value.data());
+        auto counter = ToUInt32(value.data());
         if (counter != cached.vm_rss_kb) {
           GetOrCreateStatsProcess(pid)->set_vm_rss_kb(counter);
           cached.vm_rss_kb = counter;
         }
       } else if (strcmp(key.data(), "RssAnon") == 0) {
-        auto counter = ToU32(value.data());
+        auto counter = ToUInt32(value.data());
         if (counter != cached.rss_anon_kb) {
           GetOrCreateStatsProcess(pid)->set_rss_anon_kb(counter);
           cached.rss_anon_kb = counter;
         }
       } else if (strcmp(key.data(), "RssFile") == 0) {
-        auto counter = ToU32(value.data());
+        auto counter = ToUInt32(value.data());
         if (counter != cached.rss_file_kb) {
           GetOrCreateStatsProcess(pid)->set_rss_file_kb(counter);
           cached.rss_file_kb = counter;
         }
       } else if (strcmp(key.data(), "RssShmem") == 0) {
-        auto counter = ToU32(value.data());
+        auto counter = ToUInt32(value.data());
         if (counter != cached.rss_shmem_kb) {
           GetOrCreateStatsProcess(pid)->set_rss_shmem_kb(counter);
           cached.rss_shmem_kb = counter;
         }
       } else if (strcmp(key.data(), "VmSwap") == 0) {
-        auto counter = ToU32(value.data());
+        auto counter = ToUInt32(value.data());
         if (counter != cached.vm_swap_kb) {
           GetOrCreateStatsProcess(pid)->set_vm_swap_kb(counter);
           cached.vm_swap_kb = counter;
         }
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       // The entries below come from smaps_rollup, WriteAllProcessStats merges
       // everything into the same buffer for convenience.
       } else if (strcmp(key.data(), "Rss") == 0) {
@@ -640,6 +760,36 @@ bool ProcessStatsDataSource::WriteMemCounters(int32_t pid,
         }
       } else if (strcmp(key.data(), "Pss_Shmem") == 0) {
          auto counter = ToU32(value.data());
+=======
+        // The entries below come from smaps_rollup, WriteAllProcessStats merges
+        // everything into the same buffer for convenience.
+      } else if (strcmp(key.data(), "Rss") == 0) {
+        auto counter = ToUInt32(value.data());
+        if (counter != cached.smr_rss_kb) {
+          GetOrCreateStatsProcess(pid)->set_smr_rss_kb(counter);
+          cached.smr_rss_kb = counter;
+        }
+      } else if (strcmp(key.data(), "Pss") == 0) {
+        auto counter = ToUInt32(value.data());
+        if (counter != cached.smr_pss_kb) {
+          GetOrCreateStatsProcess(pid)->set_smr_pss_kb(counter);
+          cached.smr_pss_kb = counter;
+        }
+      } else if (strcmp(key.data(), "Pss_Anon") == 0) {
+        auto counter = ToUInt32(value.data());
+        if (counter != cached.smr_pss_anon_kb) {
+          GetOrCreateStatsProcess(pid)->set_smr_pss_anon_kb(counter);
+          cached.smr_pss_anon_kb = counter;
+        }
+      } else if (strcmp(key.data(), "Pss_File") == 0) {
+        auto counter = ToUInt32(value.data());
+        if (counter != cached.smr_pss_file_kb) {
+          GetOrCreateStatsProcess(pid)->set_smr_pss_file_kb(counter);
+          cached.smr_pss_file_kb = counter;
+        }
+      } else if (strcmp(key.data(), "Pss_Shmem") == 0) {
+        auto counter = ToUInt32(value.data());
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
         if (counter != cached.smr_pss_shmem_kb) {
           GetOrCreateStatsProcess(pid)->set_smr_pss_shmem_kb(counter);
           cached.smr_pss_shmem_kb = counter;

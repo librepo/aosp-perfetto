@@ -94,8 +94,12 @@ std::map<UnsymbolizedMapping, std::vector<uint64_t>> GetUnsymbolizedFrames(
     // TODO(b/148109467): Remove workaround once all active Chrome versions
     // write raw bytes instead of a string as build_id.
     std::string raw_build_id = it.Get(1).AsString();
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     if (convert_build_id_to_bytes &&
         !trace_processor::util::IsHexModuleId(base::StringView(raw_build_id))) {
+=======
+    if (!trace_processor::util::IsHexModuleId(base::StringView(raw_build_id))) {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
       build_id = FromHex(raw_build_id);
     } else {
       build_id = raw_build_id;

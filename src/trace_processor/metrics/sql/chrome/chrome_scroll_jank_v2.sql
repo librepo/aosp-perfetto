@@ -39,7 +39,16 @@ SELECT
   COUNT(*) AS num_scroll_janks,
   RepeatedField(
     ChromeScrollJankV2_ScrollJankCauseAndDuration(
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       'cause', cause.cause_of_jank, 'duration_ms', jank.dur / 1.0e6))
+=======
+      'cause',
+      cause.cause_of_jank,
+      'sub_cause',
+      cause.sub_cause_of_jank,
+      'duration_ms',
+      jank.dur / 1.0e6))
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     AS scroll_jank_causes_and_durations
 FROM
   scroll_event_latency_jank AS jank

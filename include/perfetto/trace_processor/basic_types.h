@@ -23,6 +23,10 @@
 #include <stdint.h>
 #include <functional>
 #include <string>
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+#include <unordered_map>
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 #include <utility>
 #include <vector>
 
@@ -149,7 +153,18 @@ struct PERFETTO_EXPORT_COMPONENT Config {
 
   // When set to true, trace processor will be augmented with a bunch of helpful
   // features for local development such as extra SQL fuctions.
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   bool enable_dev_features = false;
+=======
+  //
+  // Note that the features behind this flag are subject to breakage without
+  // backward compability guarantees at any time.
+  bool enable_dev_features = false;
+
+  // Sets developer-only flags to the provided values. Does not have any affect
+  // unless |enable_dev_features| = true.
+  std::unordered_map<std::string, std::string> dev_flags;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 };
 
 // Represents a dynamically typed value returned by SQL.
@@ -246,7 +261,11 @@ struct SqlModule {
 
   // If true, SqlModule will override registered module with the same name. Can
   // only be set if enable_dev_features is true, otherwise will throw an error.
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   bool allow_module_override;
+=======
+  bool allow_module_override = false;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 };
 
 }  // namespace trace_processor

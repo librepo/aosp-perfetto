@@ -31,6 +31,11 @@ ProtoEnum MetatraceCategoriesToProtoEnum(MetatraceCategories categories) {
     result = static_cast<ProtoEnum>(result | ProtoEnum::FUNCTION);
   if (categories & MetatraceCategories::QUERY)
     result = static_cast<ProtoEnum>(result | ProtoEnum::QUERY);
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  if (categories & MetatraceCategories::DB)
+    result = static_cast<ProtoEnum>(result | ProtoEnum::DB);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   return result;
 }
 

@@ -63,7 +63,17 @@ class StatsdModule : public ProtoImporterModule {
 
   ~StatsdModule() override;
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   void ParseTracePacketData(const protos::pbzero::TracePacket_Decoder& decoder,
+=======
+  ModuleResult TokenizePacket(const protos::pbzero::TracePacket::Decoder&,
+                              TraceBlobView* packet,
+                              int64_t packet_timestamp,
+                              PacketSequenceState* state,
+                              uint32_t field_id) override;
+
+  void ParseTracePacketData(const protos::pbzero::TracePacket::Decoder& decoder,
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
                             int64_t ts,
                             const TracePacketData&,
                             uint32_t field_id) override;

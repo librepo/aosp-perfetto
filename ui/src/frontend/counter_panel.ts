@@ -14,19 +14,27 @@
 
 import m from 'mithril';
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {tpTimeToCode} from '../common/time';
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 import {globals} from './globals';
-import {Panel} from './panel';
+import {asTPTimestamp} from './sql_types';
+import {DetailsShell} from './widgets/details_shell';
+import {Duration} from './widgets/duration';
+import {GridLayout} from './widgets/grid_layout';
+import {Section} from './widgets/section';
+import {Timestamp} from './widgets/timestamp';
+import {Tree, TreeNode} from './widgets/tree';
 
-interface CounterDetailsPanelAttrs {}
-
-export class CounterDetailsPanel extends Panel<CounterDetailsPanelAttrs> {
+export class CounterDetailsPanel implements m.ClassComponent {
   view() {
     const counterInfo = globals.counterDetails;
     if (counterInfo && counterInfo.startTime &&
         counterInfo.name !== undefined && counterInfo.value !== undefined &&
         counterInfo.delta !== undefined && counterInfo.duration !== undefined) {
       return m(
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
           '.details-panel',
           m('.details-panel-heading', m('h2', `Counter Details`)),
           m(
@@ -52,10 +60,40 @@ export class CounterDetailsPanel extends Panel<CounterDetailsPanelAttrs> {
                      m('td', `${tpTimeToCode(counterInfo.duration)}`)),
                  ])],
               ));
+=======
+          DetailsShell,
+          {title: 'Counter', description: `${counterInfo.name}`},
+          m(GridLayout,
+            m(
+                Section,
+                {title: 'Properties'},
+                m(
+                    Tree,
+                    m(TreeNode, {left: 'Name', right: `${counterInfo.name}`}),
+                    m(TreeNode, {
+                      left: 'Start time',
+                      right:
+                          m(Timestamp,
+                            {ts: asTPTimestamp(counterInfo.startTime)}),
+                    }),
+                    m(TreeNode, {
+                      left: 'Value',
+                      right: `${counterInfo.value.toLocaleString()}`,
+                    }),
+                    m(TreeNode, {
+                      left: 'Delta',
+                      right: `${counterInfo.delta.toLocaleString()}`,
+                    }),
+                    m(TreeNode, {
+                      left: 'Duration',
+                      right: m(Duration, {dur: counterInfo.duration}),
+                    }),
+                    ),
+                )),
+      );
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     } else {
-      return m(
-          '.details-panel',
-          m('.details-panel-heading', m('h2', `Counter Details`)));
+      return m(DetailsShell, {title: 'Counter', description: 'Loading...'});
     }
   }
 

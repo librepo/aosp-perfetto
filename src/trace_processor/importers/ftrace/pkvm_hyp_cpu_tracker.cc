@@ -35,6 +35,7 @@ PkvmHypervisorCpuTracker::PkvmHypervisorCpuTracker(
       hyp_enter_reason_(context->storage->InternString("hyp_enter_reason")) {}
 
 // static
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 bool PkvmHypervisorCpuTracker::IsPkvmHypervisorEvent(uint16_t event_id) {
   using protos::pbzero::FtraceEvent;
   switch (event_id) {
@@ -52,6 +53,25 @@ bool PkvmHypervisorCpuTracker::IsPkvmHypervisorEvent(uint16_t event_id) {
 void PkvmHypervisorCpuTracker::ParseHypEvent(uint32_t cpu,
                                              int64_t timestamp,
                                              uint16_t event_id,
+=======
+bool PkvmHypervisorCpuTracker::IsPkvmHypervisorEvent(uint32_t event_id) {
+  using protos::pbzero::FtraceEvent;
+  switch (event_id) {
+    case FtraceEvent::kHypEnterFieldNumber:
+    case FtraceEvent::kHypExitFieldNumber:
+    case FtraceEvent::kHostHcallFieldNumber:
+    case FtraceEvent::kHostMemAbortFieldNumber:
+    case FtraceEvent::kHostSmcFieldNumber:
+      return true;
+    default:
+      return false;
+  }
+}
+
+void PkvmHypervisorCpuTracker::ParseHypEvent(uint32_t cpu,
+                                             int64_t timestamp,
+                                             uint32_t event_id,
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
                                              protozero::ConstBytes blob) {
   using protos::pbzero::FtraceEvent;
   switch (event_id) {

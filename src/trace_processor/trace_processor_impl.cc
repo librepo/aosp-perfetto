@@ -47,6 +47,7 @@
 #include "src/trace_processor/importers/proto/content_analyzer.h"
 #include "src/trace_processor/importers/systrace/systrace_trace_parser.h"
 #include "src/trace_processor/iterator_impl.h"
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 #include "src/trace_processor/prelude/functions/clock_functions.h"
 #include "src/trace_processor/prelude/functions/create_function.h"
 #include "src/trace_processor/prelude/functions/create_view_function.h"
@@ -76,6 +77,41 @@
 #include "src/trace_processor/prelude/tables_views/tables_views.h"
 #include "src/trace_processor/sqlite/perfetto_sql_engine.h"
 #include "src/trace_processor/sqlite/scoped_db.h"
+=======
+#include "src/trace_processor/metrics/metrics.h"
+#include "src/trace_processor/metrics/sql/amalgamated_sql_metrics.h"
+#include "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/functions/clock_functions.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/functions/create_function.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/functions/create_view_function.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/functions/import.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/functions/layout_functions.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/functions/math.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/functions/pprof_functions.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/functions/sql_function.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/functions/sqlite3_str_split.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/functions/stack_functions.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/functions/to_ftrace.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/functions/utils.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/functions/window_functions.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/operators/span_join_operator.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/operators/window_operator.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/table_functions/ancestor.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/table_functions/connected_flow.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/table_functions/descendant.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_annotated_stack.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_counter_dur.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_flamegraph.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_flat_slice.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_sched_upid.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_slice_layout.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/table_functions/table_function.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/table_functions/view.h"
+#include "src/trace_processor/perfetto_sql/prelude/tables_views.h"
+#include "src/trace_processor/perfetto_sql/stdlib/stdlib.h"
+#include "src/trace_processor/sqlite/scoped_db.h"
+#include "src/trace_processor/sqlite/sql_source.h"
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 #include "src/trace_processor/sqlite/sql_stats_table.h"
 #include "src/trace_processor/sqlite/sqlite_table.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
@@ -95,9 +131,12 @@
 #include "src/trace_processor/metrics/all_chrome_metrics.descriptor.h"
 #include "src/trace_processor/metrics/all_webview_metrics.descriptor.h"
 #include "src/trace_processor/metrics/metrics.descriptor.h"
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 #include "src/trace_processor/metrics/metrics.h"
 #include "src/trace_processor/metrics/sql/amalgamated_sql_metrics.h"
 #include "src/trace_processor/stdlib/amalgamated_stdlib.h"
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 namespace perfetto {
 namespace trace_processor {
@@ -113,7 +152,11 @@ void RegisterFunction(PerfettoSqlEngine* engine,
                       int argc,
                       Ptr context = nullptr,
                       bool deterministic = true) {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   auto status = engine->RegisterSqlFunction<SqlFunction>(
+=======
+  auto status = engine->RegisterCppFunction<SqlFunction>(
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
       name, argc, std::move(context), deterministic);
   if (!status.ok())
     PERFETTO_ELOG("%s", status.c_message());
@@ -276,7 +319,11 @@ void SetupMetrics(TraceProcessor* tp,
   RegisterFunction<metrics::RunMetric>(
       engine, "RUN_METRIC", -1,
       std::unique_ptr<metrics::RunMetric::Context>(
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
           new metrics::RunMetric::Context{tp, sql_metrics}));
+=======
+          new metrics::RunMetric::Context{engine, sql_metrics}));
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
   // TODO(lalitm): migrate this over to using RegisterFunction once aggregate
   // functions are supported.
@@ -384,6 +431,21 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
     context_.content_analyzer.reset(new ProtoContentAnalyzer(&context_));
   }
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  auto v2 = context_.config.dev_flags.find("enable_db2_filtering");
+  if (v2 != context_.config.dev_flags.end()) {
+    if (v2->second == "true") {
+      Table::kUseFilterV2 = true;
+    } else if (v2->second == "false") {
+      Table::kUseFilterV2 = false;
+    } else {
+      PERFETTO_ELOG("Unknown value for enable_db2_filtering %s",
+                    v2->second.c_str());
+    }
+  }
+
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   sqlite3_str_split_init(engine_.sqlite_engine()->db());
   RegisterAdditionalModules(&context_);
 
@@ -402,6 +464,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
                                context_.storage.get());
   RegisterFunction<AbsTimeStr>(&engine_, "ABS_TIME_STR", 1,
                                context_.clock_converter.get());
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   RegisterFunction<ToMonotonic>(&engine_, "TO_MONOTONIC", 1,
                                 context_.clock_converter.get());
   RegisterFunction<CreateFunction>(&engine_, "CREATE_FUNCTION", 3, &engine_);
@@ -413,6 +476,20 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
       &engine_, "IMPORT", 1,
       std::unique_ptr<Import::Context>(new Import::Context{
           engine_.sqlite_engine()->db(), this, &sql_modules_}));
+=======
+  RegisterFunction<Reverse>(&engine_, "REVERSE", 1);
+  RegisterFunction<ToMonotonic>(&engine_, "TO_MONOTONIC", 1,
+                                context_.clock_converter.get());
+  RegisterFunction<ToTimecode>(&engine_, "TO_TIMECODE", 1);
+  RegisterFunction<CreateFunction>(&engine_, "CREATE_FUNCTION", 3, &engine_);
+  RegisterFunction<CreateViewFunction>(&engine_, "CREATE_VIEW_FUNCTION", 3,
+                                       &engine_);
+  RegisterFunction<ExperimentalMemoize>(&engine_, "EXPERIMENTAL_MEMOIZE", 1,
+                                        &engine_);
+  RegisterFunction<Import>(&engine_, "IMPORT", 1,
+                           std::unique_ptr<Import::Context>(
+                               new Import::Context{&engine_, &sql_modules_}));
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   RegisterFunction<ToFtrace>(
       &engine_, "TO_FTRACE", 1,
       std::unique_ptr<ToFtrace::Context>(new ToFtrace::Context{
@@ -450,6 +527,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
 
   // Operator tables.
   engine_.sqlite_engine()->RegisterVirtualTableModule<SpanJoinOperatorTable>(
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       "span_join", storage, SqliteTable::TableType::kExplicitCreate, false);
   engine_.sqlite_engine()->RegisterVirtualTableModule<SpanJoinOperatorTable>(
       "span_left_join", storage, SqliteTable::TableType::kExplicitCreate,
@@ -460,6 +538,18 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   engine_.sqlite_engine()->RegisterVirtualTableModule<WindowOperatorTable>(
       "window", storage, SqliteTable::TableType::kExplicitCreate, true);
   RegisterCreateViewFunctionModule(engine_.sqlite_engine());
+=======
+      "span_join", &engine_, SqliteTable::TableType::kExplicitCreate, false);
+  engine_.sqlite_engine()->RegisterVirtualTableModule<SpanJoinOperatorTable>(
+      "span_left_join", &engine_, SqliteTable::TableType::kExplicitCreate,
+      false);
+  engine_.sqlite_engine()->RegisterVirtualTableModule<SpanJoinOperatorTable>(
+      "span_outer_join", &engine_, SqliteTable::TableType::kExplicitCreate,
+      false);
+  engine_.sqlite_engine()->RegisterVirtualTableModule<WindowOperatorTable>(
+      "window", storage, SqliteTable::TableType::kExplicitCreate, true);
+  RegisterCreateViewFunctionModule(&engine_);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
   // Initalize the tables and views in the prelude.
   InitializePreludeTablesViews(engine_.sqlite_engine()->db());
@@ -579,6 +669,10 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
 
   RegisterDbTable(storage->expected_frame_timeline_slice_table());
   RegisterDbTable(storage->actual_frame_timeline_slice_table());
+
+  RegisterDbTable(storage->surfaceflinger_layers_snapshot_table());
+  RegisterDbTable(storage->surfaceflinger_layer_table());
+  RegisterDbTable(storage->surfaceflinger_transactions_table());
 
   RegisterDbTable(storage->metadata_table());
   RegisterDbTable(storage->cpu_table());
@@ -709,7 +803,12 @@ Iterator TraceProcessorImpl::ExecuteQuery(const std::string& sql) {
           sql, base::GetWallTimeNs().count());
 
   base::StatusOr<PerfettoSqlEngine::ExecutionResult> result =
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       engine_.ExecuteUntilLastStatement(sql);
+=======
+      engine_.ExecuteUntilLastStatement(
+          SqlSource::FromExecuteQuery(sql.c_str()));
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   std::unique_ptr<IteratorImpl> impl(
       new IteratorImpl(this, std::move(result), sql_stats_row));
   return Iterator(std::move(impl));
@@ -741,6 +840,7 @@ base::Status TraceProcessorImpl::RegisterSqlModule(SqlModule sql_module) {
         "shell, you need to pass the --dev flag and use --override-sql-module "
         "to pass the module path.",
         name.c_str());
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
   for (auto const& name_and_sql : sql_module.files) {
     if (sql_modules::GetModuleName(name_and_sql.first) != name) {
@@ -764,15 +864,39 @@ base::Status TraceProcessorImpl::RegisterMetric(const std::string& path,
       stripped_sql.append(sp.cur_token());
       stripped_sql.push_back('\n');
     }
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
+  for (auto const& name_and_sql : sql_module.files) {
+    if (sql_modules::GetModuleName(name_and_sql.first) != name) {
+      return base::ErrStatus(
+          "File import key doesn't match the module name. First part of import "
+          "key should be module name. Import key: %s, module name: %s.",
+          name_and_sql.first.c_str(), name.c_str());
+    }
+    new_module.import_key_to_file.Insert(name_and_sql.first,
+                                         {name_and_sql.second, false});
+  }
+  sql_modules_.Insert(name, std::move(new_module));
+  return base::OkStatus();
+}
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+base::Status TraceProcessorImpl::RegisterMetric(const std::string& path,
+                                                const std::string& sql) {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   // Check if the metric with the given path already exists and if it does,
   // just update the SQL associated with it.
   auto it = std::find_if(
       sql_metrics_.begin(), sql_metrics_.end(),
       [&path](const metrics::SqlMetricFile& m) { return m.path == path; });
   if (it != sql_metrics_.end()) {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     it->sql = stripped_sql;
+=======
+    it->sql = sql;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     return base::OkStatus();
   }
 
@@ -788,7 +912,7 @@ base::Status TraceProcessorImpl::RegisterMetric(const std::string& path,
 
   metrics::SqlMetricFile metric;
   metric.path = path;
-  metric.sql = stripped_sql;
+  metric.sql = sql;
 
   if (IsRootMetricField(no_ext_name)) {
     metric.proto_field_name = no_ext_name;
@@ -854,7 +978,7 @@ base::Status TraceProcessorImpl::ComputeMetric(
     return base::Status("Root metrics proto descriptor not found");
 
   const auto& root_descriptor = pool_.descriptors()[opt_idx.value()];
-  return metrics::ComputeMetrics(this, metric_names, sql_metrics_, pool_,
+  return metrics::ComputeMetrics(&engine_, metric_names, sql_metrics_, pool_,
                                  root_descriptor, metrics_proto);
 }
 

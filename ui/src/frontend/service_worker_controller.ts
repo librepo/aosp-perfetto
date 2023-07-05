@@ -19,7 +19,11 @@
 // Design doc: http://go/perfetto-offline.
 
 import {reportError} from '../base/logging';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {ignoreCacheUnactionableErrors} from '../common/errors';
+=======
+import {raf} from '../core/raf_scheduler';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 import {globals} from './globals';
 
@@ -32,6 +36,7 @@ class BypassCache {
   static async isBypassed(): Promise<boolean> {
     try {
       return await caches.has(BYPASS_ID);
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     } catch (e) {
       return ignoreCacheUnactionableErrors(e, false);
     }
@@ -46,6 +51,25 @@ class BypassCache {
       }
     } catch (e) {
       ignoreCacheUnactionableErrors(e, undefined);
+=======
+    } catch (_) {
+      // TODO(288483453): Reinstate:
+      // return ignoreCacheUnactionableErrors(e, false);
+      return false;
+    }
+  }
+
+  static async setBypass(bypass: boolean): Promise<void> {
+    try {
+      if (bypass) {
+        await caches.open(BYPASS_ID);
+      } else {
+        await caches.delete(BYPASS_ID);
+      }
+    } catch (_) {
+      // TODO(288483453): Reinstate:
+      // ignoreCacheUnactionableErrors(e, undefined);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     }
   }
 }
@@ -71,11 +95,11 @@ export class ServiceWorkerController {
       }
       this.install();
     }
-    globals.rafScheduler.scheduleFullRedraw();
+    raf.scheduleFullRedraw();
   }
 
   onStateChange(sw: ServiceWorker) {
-    globals.rafScheduler.scheduleFullRedraw();
+    raf.scheduleFullRedraw();
     if (sw.state === 'installing') {
       this._installing = true;
     } else if (sw.state === 'activated') {

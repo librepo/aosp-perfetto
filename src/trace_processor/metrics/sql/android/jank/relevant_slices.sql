@@ -13,6 +13,7 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 SELECT CREATE_FUNCTION(
   'VSYNC_FROM_NAME(slice_name STRING)',
   'STRING',
@@ -179,6 +180,169 @@ JOIN directly_connected_flow(app_timeline.id) flow
   ON flow.slice_in = app_timeline.id
 JOIN actual_frame_timeline_slice sf_timeline
   ON flow.slice_out = sf_timeline.id
+=======
+CREATE PERFETTO FUNCTION VSYNC_FROM_NAME(slice_name STRING)
+RETURNS STRING AS
+SELECT CAST(STR_SPLIT($slice_name, " ", 1) AS INTEGER);
+
+CREATE PERFETTO FUNCTION GPU_COMPLETION_FENCE_ID_FROM_NAME(slice_name STRING)
+RETURNS STRING AS
+SELECT
+  CASE
+    WHEN
+      $slice_name GLOB "GPU completion fence *"
+    THEN
+      CAST(STR_SPLIT($slice_name, " ", 3) AS INTEGER)
+    WHEN
+      $slice_name GLOB "Trace GPU completion fence *"
+    THEN
+      CAST(STR_SPLIT($slice_name, " ", 4) AS INTEGER)
+    WHEN
+      $slice_name GLOB "waiting for GPU completion *"
+    THEN
+      CAST(STR_SPLIT($slice_name, " ", 4) AS INTEGER)
+    WHEN
+      $slice_name GLOB "Trace HWC release fence *"
+    THEN
+      CAST(STR_SPLIT($slice_name, " ", 4) AS INTEGER)
+    WHEN
+      $slice_name GLOB "waiting for HWC release *"
+    THEN
+      CAST(STR_SPLIT($slice_name, " ", 4) AS INTEGER)
+    ELSE NULL
+  END;
+
+-- Find Choreographer#doFrame slices that are between the CUJ markers.
+-- We extract vsync IDs from doFrame slice names and use these as the source
+-- of truth that allow us to get correct slices on the other threads.
+DROP TABLE IF EXISTS android_jank_cuj_do_frame_slice;
+CREATE TABLE android_jank_cuj_do_frame_slice AS
+SELECT
+  cuj.cuj_id,
+  main_thread.upid,
+  main_thread.utid,
+  slice.*,
+  slice.ts + slice.dur AS ts_end,
+  VSYNC_FROM_NAME(slice.name) AS vsync
+FROM android_jank_cuj cuj
+JOIN slice
+  ON slice.ts + slice.dur >= cuj.ts AND slice.ts <= cuj.ts_end
+JOIN android_jank_cuj_main_thread main_thread
+  ON cuj.cuj_id = main_thread.cuj_id
+    AND main_thread.track_id = slice.track_id
+WHERE
+  slice.name GLOB 'Choreographer#doFrame*'
+-- Ignore child slice e.g. "Choreographer#doFrame - resynced to 1234 in 20.0ms"
+  AND slice.name not GLOB '*resynced*'
+  AND slice.dur > 0;
+
+
+-- Store render thread DrawFrames by matching in the vsync IDs extracted from
+-- doFrame slices. In case of multiple layers being drawn, there might be
+-- multiple DrawFrames for a single vsync.
+DROP TABLE IF EXISTS android_jank_cuj_draw_frame_slice;
+CREATE TABLE android_jank_cuj_draw_frame_slice AS
+SELECT
+  cuj_id,
+  render_thread.upid,
+  render_thread.utid,
+  slice.*,
+  slice.ts + slice.dur AS ts_end,
+  VSYNC_FROM_NAME(slice.name) AS vsync
+FROM android_jank_cuj_do_frame_slice do_frame
+JOIN android_jank_cuj_render_thread render_thread USING (cuj_id)
+JOIN slice
+  ON slice.track_id = render_thread.track_id
+WHERE slice.name GLOB 'DrawFrame*'
+  AND VSYNC_FROM_NAME(slice.name) = do_frame.vsync
+  AND slice.dur > 0;
+
+-- Find descendants of DrawFrames which contain the GPU completion fence ID that
+-- is used for signaling that the GPU finished drawing.
+DROP TABLE IF EXISTS android_jank_cuj_gpu_completion_fence;
+CREATE TABLE android_jank_cuj_gpu_completion_fence AS
+SELECT
+  cuj_id,
+  vsync,
+  draw_frame.id AS draw_frame_slice_id,
+  GPU_COMPLETION_FENCE_ID_FROM_NAME(fence.name) AS fence_idx
+FROM android_jank_cuj_draw_frame_slice draw_frame
+JOIN descendant_slice(draw_frame.id) fence
+  ON fence.name GLOB '*GPU completion fence*';
+
+-- Similarly find descendants of DrawFrames which have the HWC release fence ID
+DROP TABLE IF EXISTS android_jank_cuj_hwc_release_fence;
+CREATE TABLE android_jank_cuj_hwc_release_fence AS
+SELECT
+  cuj_id,
+  vsync,
+  draw_frame.id AS draw_frame_slice_id,
+  GPU_COMPLETION_FENCE_ID_FROM_NAME(fence.name) AS fence_idx
+FROM android_jank_cuj_draw_frame_slice draw_frame
+JOIN descendant_slice(draw_frame.id) fence
+  ON fence.name GLOB '*HWC release fence *';
+
+-- Find HWC release slices which indicate when the HWC released the buffer.
+DROP TABLE IF EXISTS android_jank_cuj_hwc_release_slice;
+CREATE TABLE android_jank_cuj_hwc_release_slice AS
+SELECT
+  fence.cuj_id,
+  vsync,
+  slice.*,
+  slice.ts + slice.dur AS ts_end,
+  fence.fence_idx,
+  draw_frame_slice_id
+FROM android_jank_cuj_hwc_release_thread hwc_release_thread
+JOIN slice USING (track_id)
+JOIN android_jank_cuj_hwc_release_fence fence
+  ON fence.cuj_id = hwc_release_thread.cuj_id
+    AND fence.fence_idx = GPU_COMPLETION_FENCE_ID_FROM_NAME(slice.name)
+WHERE
+  slice.name GLOB 'waiting for HWC release *'
+  AND slice.dur > 0;
+
+-- Find GPU completion slices which indicate when the GPU finished drawing.
+DROP TABLE IF EXISTS android_jank_cuj_gpu_completion_slice;
+CREATE TABLE android_jank_cuj_gpu_completion_slice AS
+SELECT
+  fence.cuj_id,
+  vsync,
+  slice.*,
+  slice.ts + slice.dur AS ts_end,
+  hwc_release.ts_end AS hwc_release_ts_end,
+  fence.fence_idx
+FROM android_jank_cuj_gpu_completion_thread gpu_completion_thread
+JOIN slice USING (track_id)
+JOIN android_jank_cuj_gpu_completion_fence fence
+  ON fence.cuj_id = gpu_completion_thread.cuj_id
+  AND fence.fence_idx = GPU_COMPLETION_FENCE_ID_FROM_NAME(slice.name)
+LEFT JOIN android_jank_cuj_hwc_release_slice hwc_release
+  USING (cuj_id, vsync, draw_frame_slice_id)
+WHERE
+  slice.name GLOB 'waiting for GPU completion *'
+  AND slice.dur > 0;
+
+-- Match the frame timeline on the app side with the frame timeline on the SF side.
+-- This way we get the vsyncs IDs of SF frames within the CUJ.
+-- Note that there might be multiple SF vsync IDs that match a single App vsync ID, e.g.
+-- if one App layer produced a frame later and it was picked up by the next SF frame.
+DROP TABLE IF EXISTS android_jank_cuj_app_to_sf_match;
+CREATE TABLE android_jank_cuj_app_to_sf_match AS
+SELECT
+  cuj_id,
+  do_frame.upid AS app_upid,
+  do_frame.vsync AS app_vsync,
+  sf_process.upid AS sf_upid,
+  CAST(sf_timeline.name AS INTEGER) AS sf_vsync
+FROM android_jank_cuj_do_frame_slice do_frame
+JOIN actual_frame_timeline_slice app_timeline
+  ON do_frame.upid = app_timeline.upid
+    AND do_frame.vsync = CAST(app_timeline.name AS INTEGER)
+JOIN directly_connected_flow(app_timeline.id) flow
+  ON flow.slice_out = app_timeline.id
+JOIN actual_frame_timeline_slice sf_timeline
+  ON flow.slice_in = sf_timeline.id
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 JOIN android_jank_cuj_sf_process sf_process
   ON sf_timeline.upid = sf_process.upid
 -- In cases where there are multiple layers drawn we would have separate frame timeline

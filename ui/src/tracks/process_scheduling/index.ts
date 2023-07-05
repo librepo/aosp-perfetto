@@ -14,6 +14,7 @@
 
 import {BigintMath as BIMath} from '../../base/bigint_math';
 import {searchEq, searchRange, searchSegment} from '../../base/binary_search';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 import {assertTrue} from '../../base/logging';
 import {Actions} from '../../common/actions';
@@ -26,6 +27,19 @@ import {TrackController} from '../../controller/track_controller';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
 import {NewTrackArgs, Track} from '../../frontend/track';
+=======
+import {assertTrue} from '../../base/logging';
+import {Actions} from '../../common/actions';
+import {colorForThread} from '../../common/colorizer';
+import {LONG, NUM, QueryResult} from '../../common/query_result';
+import {TPDuration, TPTime} from '../../common/time';
+import {TrackData} from '../../common/track_data';
+import {TrackController} from '../../controller/track_controller';
+import {checkerboardExcept} from '../../frontend/checkerboard';
+import {globals} from '../../frontend/globals';
+import {NewTrackArgs, Track} from '../../frontend/track';
+import {PluginContext} from '../../public';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 export const PROCESS_SCHEDULING_TRACK_KIND = 'ProcessSchedulingTrack';
 

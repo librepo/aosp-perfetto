@@ -14,6 +14,7 @@
 
 import m from 'mithril';
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {assertExists, assertFalse, assertTrue} from '../base/logging';
 
 import {
@@ -27,15 +28,40 @@ import {
 } from './flow_events_renderer';
 import {globals} from './globals';
 import {isPanelVNode, Panel, PanelSize} from './panel';
+=======
+import {assertExists, assertFalse} from '../base/logging';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 import {
   debugNow,
   perfDebug,
   perfDisplay,
+  PerfStatsSource,
   RunningStatistics,
   runningStatStr,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 } from './perf';
 import {TrackGroupAttrs} from './viewer_page';
+=======
+} from '../core/perf';
+import {raf} from '../core/raf_scheduler';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+import {
+  SELECTION_STROKE_COLOR,
+  TOPBAR_HEIGHT,
+  TRACK_SHELL_WIDTH,
+} from './css_constants';
+import {
+  FlowEventsRenderer,
+  FlowEventsRendererArgs,
+} from './flow_events_renderer';
+import {globals} from './globals';
+import {isPanelVNode, Panel, PanelSize} from './panel';
+import {TrackGroupAttrs} from './viewer_page';
+
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 // If the panel container scrolls, the backing canvas height is
 // SCROLLING_CANVAS_OVERDRAW_FACTOR * parent container height.
 const SCROLLING_CANVAS_OVERDRAW_FACTOR = 1.2;
@@ -58,7 +84,8 @@ interface PanelInfo {
   y: number;
 }
 
-export class PanelContainer implements m.ClassComponent<Attrs> {
+export class PanelContainer implements m.ClassComponent<Attrs>,
+                                       PerfStatsSource {
   // These values are updated with proper values in oncreate.
   private parentWidth = 0;
   private parentHeight = 0;
@@ -168,7 +195,7 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
   constructor(vnode: m.CVnode<Attrs>) {
     this.attrs = vnode.attrs;
     this.canvasRedrawer = () => this.redrawCanvas();
-    globals.rafScheduler.addRedrawCallback(this.canvasRedrawer);
+    raf.addRedrawCallback(this.canvasRedrawer);
     perfDisplay.addContainer(this);
     this.flowEventsRenderer = new FlowEventsRenderer();
   }
@@ -195,7 +222,7 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
       this.readParentSizeFromDom(vnodeDom.dom);
       this.updateCanvasDimensions();
       this.repositionCanvas();
-      globals.rafScheduler.scheduleFullRedraw();
+      raf.scheduleFullRedraw();
     };
 
     // Once ResizeObservers are out, we can stop accessing the window here.
@@ -206,7 +233,7 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
       this.parentOnScroll = () => {
         this.scrollTop = assertExists(vnodeDom.dom.parentElement).scrollTop;
         this.repositionCanvas();
-        globals.rafScheduler.scheduleRedraw();
+        raf.scheduleRedraw();
       };
       vnodeDom.dom.parentElement!.addEventListener(
           'scroll', this.parentOnScroll, {passive: true});
@@ -215,7 +242,7 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
 
   onremove({attrs, dom}: m.CVnodeDOM<Attrs>) {
     window.removeEventListener('resize', this.onResize);
-    globals.rafScheduler.removeRedrawCallback(this.canvasRedrawer);
+    raf.removeRedrawCallback(this.canvasRedrawer);
     if (attrs.doesScroll) {
       dom.parentElement!.removeEventListener('scroll', this.parentOnScroll);
     }
@@ -498,6 +525,7 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     this.perfStats.panelsOnCanvas = panelsOnCanvas;
   }
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   renderPerfStats(index: number) {
     assertTrue(perfDebug());
     return [m(
@@ -507,6 +535,15 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
           `${this.perfStats.totalPanels} panels, ` +
               `${this.perfStats.panelsOnCanvas} on canvas.`),
         m('div', runningStatStr(this.perfStats.renderStats)))];
+=======
+  renderPerfStats() {
+    return [
+      m('div',
+        `${this.perfStats.totalPanels} panels, ` +
+            `${this.perfStats.panelsOnCanvas} on canvas.`),
+      m('div', runningStatStr(this.perfStats.renderStats)),
+    ];
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 
   private getCanvasOverdrawHeightPerSide() {

@@ -14,7 +14,11 @@
 -- limitations under the License.
 --
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 -- Creates a span view for counters that may be global or associated with a 
+=======
+-- Creates a span view for counters that may be global or associated with a
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 -- process, assuming that in the latter case we don't actually care about the
 -- process (probably because it's always system_server). We may want to erase
 -- this distinction for example when merging system properties and atrace

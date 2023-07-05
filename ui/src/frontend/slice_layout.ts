@@ -20,6 +20,7 @@ export interface SliceLayoutBase {
   // We have a optimization for when maxDepth - minDepth == 1 so it is useful
   // to set this correctly:
   maxDepth: number;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }
 
 export const SLICE_LAYOUT_BASE_DEFAULTS: SliceLayoutBase = Object.freeze({
@@ -67,6 +68,59 @@ export const SLICE_LAYOUT_FLAT_DEFAULTS: SliceLayoutFlat = Object.freeze({
   maxDepth: 1,
   heightMode: 'FIXED',
   fixedHeight: 30,
+=======
+  titleSizePx?: number;
+  subtitleSizePx?: number;
+}
+
+export const SLICE_LAYOUT_BASE_DEFAULTS: SliceLayoutBase = Object.freeze({
+  padding: 3,
+  rowSpacing: 0,
+  minDepth: 0,
+  // A realistic bound to avoid tracks with unlimited height. If somebody wants
+  // extremely deep tracks they need to change this explicitly.
+  maxDepth: 128,
+});
+
+export interface SliceLayoutFixed extends SliceLayoutBase {
+  heightMode: 'FIXED';
+  fixedHeight: number;  // Outer height of the track.
+}
+
+export const SLICE_LAYOUT_FIXED_DEFAULTS: SliceLayoutFixed = Object.freeze({
+  ...SLICE_LAYOUT_BASE_DEFAULTS,
+  heightMode: 'FIXED',
+  fixedHeight: 30,
+});
+
+export interface SliceLayoutFitContent extends SliceLayoutBase {
+  heightMode: 'FIT_CONTENT';
+  sliceHeight: number;  // Only when heightMode = 'FIT_CONTENT'.
+}
+
+export const SLICE_LAYOUT_FIT_CONTENT_DEFAULTS: SliceLayoutFitContent =
+    Object.freeze({
+      ...SLICE_LAYOUT_BASE_DEFAULTS,
+      heightMode: 'FIT_CONTENT',
+      sliceHeight: 18,
+    });
+
+export interface SliceLayoutFlat extends SliceLayoutBase {
+  heightMode: 'FIXED';
+  fixedHeight: number;  // Outer height of the track.
+  minDepth: 0;
+  maxDepth: 1;
+}
+
+export const SLICE_LAYOUT_FLAT_DEFAULTS: SliceLayoutFlat = Object.freeze({
+  ...SLICE_LAYOUT_BASE_DEFAULTS,
+  minDepth: 0,
+  maxDepth: 1,
+  heightMode: 'FIXED',
+  fixedHeight: 18,
+  titleSizePx: 10,
+  padding: 3,
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 });
 
 export type SliceLayout =

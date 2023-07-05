@@ -989,6 +989,7 @@
   }
 
   .chrome-categories {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     margin: var(--record-section-padding) 0;
 
     display: flex;
@@ -1021,6 +1022,13 @@
         }
       }
     }
+=======
+    padding-top: 8px;
+    padding-bottom: 8px;
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 
   .dropdown {

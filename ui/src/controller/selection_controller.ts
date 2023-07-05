@@ -13,7 +13,11 @@
 // limitations under the License.
 
 import {assertTrue} from '../base/logging';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {Arg, Args} from '../common/arg_types';
+=======
+import {Args, ArgValue} from '../common/arg_types';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 import {Engine} from '../common/engine';
 import {
   LONG,
@@ -41,7 +45,6 @@ import {
 } from '../frontend/publish';
 import {SLICE_TRACK_KIND} from '../tracks/chrome_slices';
 
-import {parseArgs} from './args_parser';
 import {Controller} from './controller';
 
 export interface SelectionControllerArgs {
@@ -214,7 +217,6 @@ export class SelectionController extends Controller<'main'> {
       }
     }
 
-    const argsTree = parseArgs(args);
     const selected: SliceDetails = {
       id: selectedId,
       ts,
@@ -225,7 +227,10 @@ export class SelectionController extends Controller<'main'> {
       name,
       category,
       args,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       argsTree,
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     };
 
     if (trackId !== undefined) {
@@ -273,7 +278,7 @@ export class SelectionController extends Controller<'main'> {
   }
 
   async getArgs(argId: number): Promise<Args> {
-    const args = new Map<string, Arg>();
+    const args = new Map<string, ArgValue>();
     const query = `
       select
         key AS name,
@@ -291,9 +296,12 @@ export class SelectionController extends Controller<'main'> {
       const value = it.value || 'NULL';
       if (name === 'destination slice id' && !isNaN(Number(value))) {
         const destTrackId = await this.getDestTrackId(value);
-        args.set(
-            'Destination Slice',
-            {kind: 'SLICE', trackId: destTrackId, sliceId: Number(value)});
+        args.set('Destination Slice', {
+          kind: 'SLICE',
+          trackId: destTrackId,
+          sliceId: Number(value),
+          rawValue: value,
+        });
       } else {
         args.set(name, value);
       }
@@ -424,7 +432,11 @@ export class SelectionController extends Controller<'main'> {
     return {startTime: ts, value, delta, duration, name};
   }
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   async schedulingDetails(ts: TPTime, utid: number|Long) {
+=======
+  async schedulingDetails(ts: TPTime, utid: number) {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     // Find the ts of the first wakeup before the current slice.
     const wakeResult = await this.args.engine.query(`
       select ts, waker_utid as wakerUtid

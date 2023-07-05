@@ -109,6 +109,10 @@ class TypedColumn : public Column {
   Constraint ne(sql_value_type v) const { return ne_value(ToSqlValue(v)); }
   Constraint ge(sql_value_type v) const { return ge_value(ToSqlValue(v)); }
   Constraint le(sql_value_type v) const { return le_value(ToSqlValue(v)); }
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  Constraint glob(sql_value_type v) const { return glob_value(ToSqlValue(v)); }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
   // Implements equality between two items of type |T|.
   static constexpr bool Equals(T a, T b) { return TH::Equals(a, b); }

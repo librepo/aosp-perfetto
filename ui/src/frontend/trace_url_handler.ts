@@ -23,6 +23,7 @@ import {showModal} from './modal';
 import {Route, Router} from './router';
 import {taskTracker} from './task_tracker';
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 export function maybeOpenTraceFromRoute(route: Route) {
   if (route.args.s) {
     // /?s=xxxx for permalinks.
@@ -35,6 +36,29 @@ export function maybeOpenTraceFromRoute(route: Route) {
     // This really works only for GCS because the Content Security Policy
     // forbids any other url.
     loadTraceFromUrl(route.args.url);
+=======
+function getCurrentTraceUrl(): undefined|string {
+  const source = globals.getCurrentEngine()?.source;
+  if (source && source.type === 'URL') {
+    return source.url;
+  }
+  return undefined;
+}
+
+export function maybeOpenTraceFromRoute(route: Route) {
+  if (route.args.s) {
+    // /?s=xxxx for permalinks.
+    globals.dispatch(Actions.loadPermalink({hash: route.args.s}));
+    return;
+  }
+
+  const url = route.args.url;
+  if (url && url !== getCurrentTraceUrl()) {
+    // /?url=https://commondatastorage.googleapis.com/bucket/trace
+    // This really works only for GCS because the Content Security Policy
+    // forbids any other url.
+    loadTraceFromUrl(url);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     return;
   }
 

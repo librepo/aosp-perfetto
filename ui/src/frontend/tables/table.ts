@@ -23,6 +23,7 @@ import {
   SortDirection,
   withDirection,
 } from '../../base/comparison_utils';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {globals} from '../globals';
 import {
   menuItem,
@@ -143,6 +144,128 @@ export class TableData<T> {
         comparingBy((index: number) => this.data[index], info.ordering),
         info.direction));
     globals.rafScheduler.scheduleFullRedraw();
+=======
+import {raf} from '../../core/raf_scheduler';
+import {
+  menuItem,
+  PopupMenuButton,
+  popupMenuIcon,
+  PopupMenuItem,
+} from '../popup_menu';
+
+export interface ColumnDescriptorAttrs<T> {
+  // Context menu items displayed on the column header.
+  contextMenu?: PopupMenuItem[];
+
+  // Unique column ID, used to identify which column is currently sorted.
+  columnId?: string;
+
+  // Sorting predicate: if provided, column would be sortable.
+  ordering?: ComparisonFn<T>;
+
+  // Simpler way to provide a sorting: instead of full predicate, the function
+  // can map the row for "sorting key" associated with the column.
+  sortKey?: (value: T) => SortableValue;
+}
+
+export class ColumnDescriptor<T> {
+  name: string;
+  render: (row: T) => m.Child;
+  id: string;
+  contextMenu?: PopupMenuItem[];
+  ordering?: ComparisonFn<T>;
+
+  constructor(
+      name: string, render: (row: T) => m.Child,
+      attrs?: ColumnDescriptorAttrs<T>) {
+    this.name = name;
+    this.render = render;
+    this.id = attrs?.columnId === undefined ? name : attrs.columnId;
+
+    if (attrs === undefined) {
+      return;
+    }
+
+    if (attrs.sortKey !== undefined && attrs.ordering !== undefined) {
+      throw new Error('only one way to order a column should be specified');
+    }
+
+    if (attrs.sortKey !== undefined) {
+      this.ordering = comparingBy(attrs.sortKey, compareUniversal);
+    }
+    if (attrs.ordering !== undefined) {
+      this.ordering = attrs.ordering;
+    }
+  }
+}
+
+export function numberColumn<T>(
+    name: string, getter: (t: T) => number, contextMenu?: PopupMenuItem[]):
+    ColumnDescriptor<T> {
+  return new ColumnDescriptor<T>(name, getter, {contextMenu, sortKey: getter});
+}
+
+export function stringColumn<T>(
+    name: string, getter: (t: T) => string, contextMenu?: PopupMenuItem[]):
+    ColumnDescriptor<T> {
+  return new ColumnDescriptor<T>(name, getter, {contextMenu, sortKey: getter});
+}
+
+interface SortingInfo<T> {
+  columnId: string;
+  direction: SortDirection;
+  // TODO(ddrone): figure out if storing this can be avoided.
+  ordering: ComparisonFn<T>;
+}
+
+// Encapsulated table data, that contains the input to be displayed, as well as
+// some helper information to allow sorting.
+export class TableData<T> {
+  data: T[];
+  private _sortingInfo?: SortingInfo<T>;
+  private permutation: number[];
+
+  constructor(data: T[]) {
+    this.data = data;
+    this.permutation = range(data.length);
+  }
+
+  * iterateItems(): Generator<T> {
+    for (const index of this.permutation) {
+      yield this.data[index];
+    }
+  }
+
+  items(): T[] {
+    return Array.from(this.iterateItems());
+  }
+
+  setItems(newItems: T[]) {
+    this.data = newItems;
+    this.permutation = range(newItems.length);
+    if (this._sortingInfo !== undefined) {
+      this.reorder(this._sortingInfo);
+    }
+    raf.scheduleFullRedraw();
+  }
+
+  resetOrder() {
+    this.permutation = range(this.data.length);
+    this._sortingInfo = undefined;
+    raf.scheduleFullRedraw();
+  }
+
+  get sortingInfo(): SortingInfo<T>|undefined {
+    return this._sortingInfo;
+  }
+
+  reorder(info: SortingInfo<T>) {
+    this._sortingInfo = info;
+    this.permutation.sort(withDirection(
+        comparingBy((index: number) => this.data[index], info.ordering),
+        info.direction));
+    raf.scheduleFullRedraw();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 }
 

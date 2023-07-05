@@ -15,6 +15,7 @@
 import m from 'mithril';
 
 import {SortDirection} from '../common/state';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 import {globals} from './globals';
 
@@ -159,6 +160,151 @@ export class PopupMenuButton implements m.ClassComponent<PopupMenuButtonAttrs> {
                     this.expandedGroups.add(item.itemId);
                   }
                   globals.rafScheduler.scheduleFullRedraw();
+=======
+import {raf} from '../core/raf_scheduler';
+
+export interface RegularPopupMenuItem {
+  itemType: 'regular';
+  // Display text
+  text: string;
+  // Action on menu item click
+  callback: () => void;
+}
+
+// Helper function for simplifying defining menus.
+export function menuItem(
+    text: string, action: () => void): RegularPopupMenuItem {
+  return {
+    itemType: 'regular',
+    text,
+    callback: action,
+  };
+}
+
+export interface GroupPopupMenuItem {
+  itemType: 'group';
+  text: string;
+  itemId: string;
+  children: PopupMenuItem[];
+}
+
+export type PopupMenuItem = RegularPopupMenuItem|GroupPopupMenuItem;
+
+export interface PopupMenuButtonAttrs {
+  // Icon for button opening a menu
+  icon: string;
+  // List of popup menu items
+  items: PopupMenuItem[];
+}
+
+// To ensure having at most one popup menu on the screen at a time, we need to
+// listen to click events on the whole page and close currently opened popup, if
+// there's any. This class, used as a singleton, does exactly that.
+class PopupHolder {
+  // Invariant: global listener should be register if and only if this.popup is
+  // not undefined.
+  popup: PopupMenuButton|undefined = undefined;
+  initialized = false;
+  listener: (e: MouseEvent) => void;
+
+  constructor() {
+    this.listener = (e: MouseEvent) => {
+      // Only handle those events that are not part of dropdown menu themselves.
+      const hasDropdown =
+          e.composedPath().find(PopupHolder.isDropdownElement) !== undefined;
+      if (!hasDropdown) {
+        this.ensureHidden();
+      }
+    };
+  }
+
+  static isDropdownElement(target: EventTarget) {
+    if (target instanceof HTMLElement) {
+      return target.tagName === 'DIV' && target.classList.contains('dropdown');
+    }
+    return false;
+  }
+
+  ensureHidden() {
+    if (this.popup !== undefined) {
+      this.popup.setVisible(false);
+    }
+  }
+
+  clear() {
+    if (this.popup !== undefined) {
+      this.popup = undefined;
+      window.removeEventListener('click', this.listener);
+    }
+  }
+
+  showPopup(popup: PopupMenuButton) {
+    this.ensureHidden();
+    this.popup = popup;
+    window.addEventListener('click', this.listener);
+  }
+}
+
+// Singleton instance of PopupHolder
+const popupHolder = new PopupHolder();
+
+// For a table column that can be sorted; the standard popup icon should
+// reflect the current sorting direction. This function returns an icon
+// corresponding to optional SortDirection according to which the column is
+// sorted. (Optional because column might be unsorted)
+export function popupMenuIcon(sortDirection?: SortDirection) {
+  switch (sortDirection) {
+    case undefined:
+      return 'more_horiz';
+    case 'DESC':
+      return 'arrow_drop_down';
+    case 'ASC':
+      return 'arrow_drop_up';
+  }
+}
+
+// Component that displays a button that shows a popup menu on click.
+export class PopupMenuButton implements m.ClassComponent<PopupMenuButtonAttrs> {
+  popupShown = false;
+  expandedGroups: Set<string> = new Set();
+
+  setVisible(visible: boolean) {
+    this.popupShown = visible;
+    if (this.popupShown) {
+      popupHolder.showPopup(this);
+    } else {
+      popupHolder.clear();
+    }
+    raf.scheduleFullRedraw();
+  }
+
+  renderItem(item: PopupMenuItem): m.Child {
+    switch (item.itemType) {
+      case 'regular':
+        return m(
+            'button.open-menu',
+            {
+              onclick: () => {
+                item.callback();
+                // Hide the menu item after the action has been invoked
+                this.setVisible(false);
+              },
+            },
+            item.text);
+      case 'group':
+        const isExpanded = this.expandedGroups.has(item.itemId);
+        return m(
+            'div',
+            m('button.open-menu.disallow-selection',
+              {
+                onclick: () => {
+                  if (this.expandedGroups.has(item.itemId)) {
+                    this.expandedGroups.delete(item.itemId);
+                  } else {
+                    this.expandedGroups.add(item.itemId);
+                  }
+                  raf.scheduleFullRedraw();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
                 },
               },
               // Show text with up/down arrow, depending on expanded state.

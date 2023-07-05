@@ -13,7 +13,11 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 -- This metric will be deprecated soon. All of the tables have been 
+=======
+-- This metric will be deprecated soon. All of the tables have been
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 -- migrated to SQL standard library and can be imported from:
 SELECT IMPORT('android.startup.startups');
 

@@ -15,11 +15,19 @@
 import m from 'mithril';
 
 import {Actions} from '../common/actions';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {tpTimeToCode} from '../common/time';
+=======
+import {raf} from '../core/raf_scheduler';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 import {Flow, globals} from './globals';
 import {BLANK_CHECKBOX, CHECKBOX} from './icons';
 import {Panel, PanelSize} from './panel';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+import {Duration} from './widgets/duration';
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 export const ALL_CATEGORIES = '_all_';
 
@@ -95,7 +103,11 @@ export class FlowEventsPanel extends Panel {
 
       const data = [
         m('td.flow-link', args, outgoing ? 'Outgoing' : 'Incoming'),
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
         m('td.flow-link', args, tpTimeToCode(flow.dur)),
+=======
+        m('td.flow-link', args, m(Duration, {dur: flow.dur})),
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
         m('td.flow-link', args, otherEnd.sliceId.toString()),
         m('td.flow-link', args, otherEnd.sliceName),
         m('td.flow-link', args, flow.begin.threadName),
@@ -169,7 +181,7 @@ export class FlowEventsAreaSelectedPanel extends Panel {
                 });
               }
               globals.visibleFlowCategories.set(ALL_CATEGORIES, !allWasChecked);
-              globals.rafScheduler.scheduleFullRedraw();
+              raf.scheduleFullRedraw();
             },
           },
           allWasChecked ? CHECKBOX : BLANK_CHECKBOX)),
@@ -189,7 +201,7 @@ export class FlowEventsAreaSelectedPanel extends Panel {
                   globals.visibleFlowCategories.set(ALL_CATEGORIES, false);
                 }
                 globals.visibleFlowCategories.set(cat, !wasChecked);
-                globals.rafScheduler.scheduleFullRedraw();
+                raf.scheduleFullRedraw();
               },
             },
             wasChecked ? CHECKBOX : BLANK_CHECKBOX)),

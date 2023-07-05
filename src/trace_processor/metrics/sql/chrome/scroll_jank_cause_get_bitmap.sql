@@ -55,7 +55,11 @@ GROUP BY trace_id;
 --------------------------------------------------------------------------------
 
 -- Keeping only the GestureScrollUpdates join the maximum flows on the browser
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 -- thread. 
+=======
+-- thread.
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 DROP VIEW IF EXISTS scroll_with_browser_flows;
 CREATE VIEW scroll_with_browser_flows AS
 SELECT

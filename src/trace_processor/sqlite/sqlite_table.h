@@ -252,6 +252,7 @@ class TypedSqliteTableBase : public SqliteTable {
   struct BaseModuleArg {
     sqlite3_module module;
     SqliteEngine* engine;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   };
 
   ~TypedSqliteTableBase() override;
@@ -367,6 +368,127 @@ class TypedSqliteTable : public TypedSqliteTableBase {
       *pzErr = sqlite3_mprintf("%s", status.c_message());
       return SQLITE_ERROR;
     }
+=======
+    TableType table_type;
+  };
+
+  ~TypedSqliteTableBase() override;
+
+  static int xDestroy(sqlite3_vtab*);
+  static int xDestroyFatal(sqlite3_vtab*);
+
+  static int xConnectRestoreTable(sqlite3* xdb,
+                                  void* arg,
+                                  int argc,
+                                  const char* const* argv,
+                                  sqlite3_vtab** tab,
+                                  char** pzErr);
+  static int xDisconnectSaveTable(sqlite3_vtab*);
+
+  static int xOpen(sqlite3_vtab*, sqlite3_vtab_cursor**);
+  static int xBestIndex(sqlite3_vtab*, sqlite3_index_info*);
+
+  static base::Status DeclareAndAssignVtab(std::unique_ptr<SqliteTable> table,
+                                           sqlite3_vtab** tab);
+
+  base::Status InitInternal(SqliteEngine* engine,
+                            int argc,
+                            const char* const* argv);
+
+  int SetStatusAndReturn(base::Status status) {
+    if (!status.ok()) {
+      sqlite3_free(zErrMsg);
+      zErrMsg = sqlite3_mprintf("%s", status.c_message());
+      return SQLITE_ERROR;
+    }
+    return SQLITE_OK;
+  }
+};
+
+template <typename SubTable, typename Context>
+class TypedSqliteTable : public TypedSqliteTableBase {
+ public:
+  struct ModuleArg : public BaseModuleArg {
+    Context context;
+  };
+
+  static std::unique_ptr<ModuleArg> CreateModuleArg(SqliteEngine* engine,
+                                                    Context ctx,
+                                                    TableType table_type,
+                                                    bool updatable) {
+    auto arg = std::make_unique<ModuleArg>();
+    arg->module = CreateModule(table_type, updatable);
+    arg->engine = engine;
+    arg->table_type = table_type;
+    arg->context = std::move(ctx);
+    return arg;
+  }
+
+ private:
+  static constexpr sqlite3_module CreateModule(TableType table_type,
+                                               bool updatable) {
+    sqlite3_module module;
+    memset(&module, 0, sizeof(sqlite3_module));
+    switch (table_type) {
+      case TableType::kEponymousOnly:
+        // Neither xCreate nor xDestroy should ever be called for
+        // eponymous-only tables.
+        module.xCreate = nullptr;
+        module.xDestroy = &xDestroyFatal;
+
+        // xConnect and xDisconnect will automatically be called with
+        // |module_name| == |name|.
+        module.xConnect = &xCreate;
+        module.xDisconnect = &xDestroy;
+        break;
+      case TableType::kExplicitCreate:
+        // xConnect and xDestroy will be called when the table is CREATE-ed and
+        // DROP-ed respectively.
+        module.xCreate = &xCreate;
+        module.xDestroy = &xDestroy;
+
+        // xConnect and xDisconnect can be called at any time.
+        module.xConnect = &xConnectRestoreTable;
+        module.xDisconnect = &xDisconnectSaveTable;
+        break;
+    }
+    module.xOpen = &xOpen;
+    module.xClose = &xClose;
+    module.xBestIndex = &xBestIndex;
+    module.xFindFunction = &xFindFunction;
+    module.xFilter = &xFilter;
+    module.xNext = &xNext;
+    module.xEof = &xEof;
+    module.xColumn = &xColumn;
+    module.xRowid = &xRowid;
+    if (updatable) {
+      module.xUpdate = &xUpdate;
+    }
+    return module;
+  }
+
+  static int xCreate(sqlite3* xdb,
+                     void* arg,
+                     int argc,
+                     const char* const* argv,
+                     sqlite3_vtab** tab,
+                     char** pzErr) {
+    auto* xdesc = static_cast<ModuleArg*>(arg);
+    std::unique_ptr<SubTable> table(
+        new SubTable(xdb, std::move(xdesc->context)));
+    SubTable* table_ptr = table.get();
+    base::Status status = table->InitInternal(xdesc->engine, argc, argv);
+    if (!status.ok()) {
+      *pzErr = sqlite3_mprintf("%s", status.c_message());
+      return SQLITE_ERROR;
+    }
+    status = DeclareAndAssignVtab(std::move(table), tab);
+    if (!status.ok()) {
+      *pzErr = sqlite3_mprintf("%s", status.c_message());
+      return SQLITE_ERROR;
+    }
+    xdesc->engine->OnSqliteTableCreated(table_ptr->name(), xdesc->table_type);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     return SQLITE_OK;
   }
   static int xClose(sqlite3_vtab_cursor* c) {

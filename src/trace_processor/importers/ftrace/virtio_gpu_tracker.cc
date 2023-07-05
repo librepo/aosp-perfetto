@@ -126,7 +126,11 @@ VirtioGpuTracker::VirtioGpuTracker(TraceProcessorContext* context)
       virtgpu_cursor_queue_(context, "Cursor") {}
 
 void VirtioGpuTracker::ParseVirtioGpu(int64_t timestamp,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
                                       int32_t field_id,
+=======
+                                      uint32_t field_id,
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
                                       uint32_t pid,
                                       protozero::ConstBytes blob) {
   using protos::pbzero::FtraceEvent;

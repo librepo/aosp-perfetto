@@ -114,6 +114,7 @@ void DecreaseIndents(std::string* out) {
   out->erase(out->size() - 2);
 }
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 void PrintUnknownVarIntField(uint16_t id, int64_t value, std::string* out) {
   StrAppend(out, std::to_string(id), ": ", std::to_string(value));
 }
@@ -121,6 +122,15 @@ void PrintUnknownVarIntField(uint16_t id, int64_t value, std::string* out) {
 void PrintEnumField(const FieldDescriptor& fd,
                     const DescriptorPool& pool,
                     uint16_t id,
+=======
+void PrintUnknownVarIntField(uint32_t id, int64_t value, std::string* out) {
+  StrAppend(out, std::to_string(id), ": ", std::to_string(value));
+}
+
+void PrintEnumField(const FieldDescriptor& fd,
+                    const DescriptorPool& pool,
+                    uint32_t id,
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
                     int32_t enum_value,
                     std::string* out) {
   auto opt_enum_descriptor_idx =

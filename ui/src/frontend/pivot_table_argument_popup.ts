@@ -15,6 +15,7 @@
  */
 
 import m from 'mithril';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {globals} from './globals';
 
 interface ArgumentPopupArgs {
@@ -44,6 +45,38 @@ export class ArgumentPopup implements m.ClassComponent<ArgumentPopupArgs> {
     this.argument = arg;
     attrs.onArgumentChange(arg);
     globals.rafScheduler.scheduleFullRedraw();
+=======
+
+import {raf} from '../core/raf_scheduler';
+
+interface ArgumentPopupArgs {
+  onArgumentChange: (arg: string) => void;
+  knownArguments: string[];
+}
+
+function longestString(array: string[]): string {
+  if (array.length === 0) {
+    return '';
+  }
+
+  let answer = array[0];
+  for (let i = 1; i < array.length; i++) {
+    if (array[i].length > answer.length) {
+      answer = array[i];
+    }
+  }
+  return answer;
+}
+
+// Component rendering popup for entering an argument name to use as a pivot.
+export class ArgumentPopup implements m.ClassComponent<ArgumentPopupArgs> {
+  argument = '';
+
+  setArgument(attrs: ArgumentPopupArgs, arg: string) {
+    this.argument = arg;
+    attrs.onArgumentChange(arg);
+    raf.scheduleFullRedraw();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 
   renderMatches(attrs: ArgumentPopupArgs): m.Child[] {

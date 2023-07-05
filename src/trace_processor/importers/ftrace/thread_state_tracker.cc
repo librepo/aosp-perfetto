@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 #include "src/trace_processor/importers/ftrace/thread_state_tracker.h"
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 namespace perfetto {
 namespace trace_processor {
@@ -82,6 +83,81 @@ void ThreadStateTracker::PushWakingEvent(int64_t event_ts,
 void ThreadStateTracker::PushNewTaskEvent(int64_t event_ts,
                                          UniqueTid utid,
                                          UniqueTid waker_utid) {
+=======
+#include <optional>
+
+namespace perfetto {
+namespace trace_processor {
+ThreadStateTracker::ThreadStateTracker(TraceStorage* storage)
+    : storage_(storage),
+      running_string_id_(storage->InternString("Running")),
+      runnable_string_id_(storage->InternString("R")) {}
+ThreadStateTracker::~ThreadStateTracker() = default;
+
+void ThreadStateTracker::PushSchedSwitchEvent(int64_t event_ts,
+                                              uint32_t cpu,
+                                              UniqueTid prev_utid,
+                                              StringId prev_state,
+                                              UniqueTid next_utid) {
+  // Code related to previous utid. If the thread wasn't running before we know
+  // we lost data and should close the slice accordingly.
+  bool data_loss_cond =
+      HasPreviousRowNumbersForUtid(prev_utid) &&
+      !IsRunning(RowNumToRef(prev_row_numbers_for_thread_[prev_utid]->last_row)
+                     .state());
+  ClosePendingState(event_ts, prev_utid, data_loss_cond);
+  AddOpenState(event_ts, prev_utid, prev_state);
+
+  // Code related to next utid.
+  // Due to forced migration, it is possible for the same thread to be
+  // scheduled on different CPUs at the same time.
+  // We work around this problem by truncating the previous state to the start
+  // of this state and starting the next state normally. This is why we don't
+  // check whether previous state is running/runnable. See b/186509316 for
+  // details and an example on when this happens.
+  ClosePendingState(event_ts, next_utid, false);
+  AddOpenState(event_ts, next_utid, running_string_id_, cpu);
+}
+
+void ThreadStateTracker::PushWakingEvent(int64_t event_ts,
+                                         UniqueTid utid,
+                                         UniqueTid waker_utid,
+                                         std::optional<uint16_t> common_flags) {
+  // Only open new runnable state if thread already had a sched switch event.
+  if (!HasPreviousRowNumbersForUtid(utid)) {
+    return;
+  }
+  auto last_row_ref = RowNumToRef(prev_row_numbers_for_thread_[utid]->last_row);
+
+  // Occasionally, it is possible to get a waking event for a thread
+  // which is already in a runnable state. When this happens (or if the thread
+  // is running), we just ignore the waking event. See b/186509316 for details
+  // and an example on when this happens. Only blocked events can be waken up.
+  if (!IsBlocked(last_row_ref.state())) {
+    // If we receive a waking event while we are not blocked, we ignore this
+    // in the |thread_state| table but we track in the |sched_wakeup| table.
+    // The |thread_state_id| in |sched_wakeup| is the current running/runnable
+    // event.
+    std::optional<uint32_t> irq_context =
+        common_flags
+            ? std::make_optional(CommonFlagsToIrqContext(*common_flags))
+            : std::nullopt;
+    storage_->mutable_spurious_sched_wakeup_table()->Insert(
+        {event_ts, prev_row_numbers_for_thread_[utid]->last_row.row_number(),
+         irq_context, utid, waker_utid});
+    return;
+  }
+
+  // Close the sleeping state and open runnable state.
+  ClosePendingState(event_ts, utid, false);
+  AddOpenState(event_ts, utid, runnable_string_id_, std::nullopt, waker_utid,
+               common_flags);
+}
+
+void ThreadStateTracker::PushNewTaskEvent(int64_t event_ts,
+                                          UniqueTid utid,
+                                          UniqueTid waker_utid) {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   AddOpenState(event_ts, utid, runnable_string_id_, std::nullopt, waker_utid);
 }
 

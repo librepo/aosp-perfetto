@@ -15,7 +15,11 @@ Dependencies:
 First, check out the latest Perfetto release:
 
 ```bash
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 git clone https://android.googlesource.com/platform/external/perfetto -b v34.0
+=======
+git clone https://android.googlesource.com/platform/external/perfetto -b v35.0
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 ```
 
 Then, build using CMake:

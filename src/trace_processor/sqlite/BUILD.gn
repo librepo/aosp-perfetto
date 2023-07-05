@@ -20,6 +20,7 @@ source_set("sqlite") {
   sources = [
     "db_sqlite_table.cc",
     "db_sqlite_table.h",
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     "perfetto_sql_engine.cc",
     "perfetto_sql_engine.h",
     "perfetto_sql_parser.cc",
@@ -78,6 +79,62 @@ perfetto_unittest_source_set("unittests") {
   sources = [
     "db_sqlite_table_unittest.cc",
     "perfetto_sql_parser_unittest.cc",
+=======
+    "query_cache.h",
+    "scoped_db.h",
+    "sql_source.cc",
+    "sql_source.h",
+    "sql_stats_table.cc",
+    "sql_stats_table.h",
+    "sqlite_engine.cc",
+    "sqlite_engine.h",
+    "sqlite_table.cc",
+    "sqlite_table.h",
+    "sqlite_tokenizer.cc",
+    "sqlite_tokenizer.h",
+    "sqlite_utils.cc",
+    "sqlite_utils.h",
+    "sqlite_utils.h",
+    "stats_table.cc",
+    "stats_table.h",
+  ]
+  deps = [
+    ":query_constraints",
+    "..:metatrace",
+    "../../../gn:default_deps",
+    "../../../gn:sqlite",
+    "../../../include/perfetto/trace_processor",
+    "../../../protos/perfetto/trace/ftrace:zero",
+    "../../base",
+    "../containers",
+    "../db",
+    "../importers/common",
+    "../importers/ftrace:ftrace_descriptors",
+    "../perfetto_sql/intrinsics/table_functions:interface",
+    "../storage",
+    "../types",
+    "../util",
+    "../util:profile_builder",
+  ]
+}
+
+source_set("query_constraints") {
+  sources = [
+    "query_constraints.cc",
+    "query_constraints.h",
+  ]
+  deps = [
+    "../../../gn:default_deps",
+    "../../../gn:sqlite",
+    "../../base",
+  ]
+}
+
+perfetto_unittest_source_set("unittests") {
+  testonly = true
+  sources = [
+    "db_sqlite_table_unittest.cc",
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     "query_constraints_unittest.cc",
     "sqlite_tokenizer_unittest.cc",
     "sqlite_utils_unittest.cc",

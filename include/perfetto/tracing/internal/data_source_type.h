@@ -182,9 +182,16 @@ class PERFETTO_EXPORT_COMPONENT DataSourceType {
   // `TracePointTraits` and `trace_point_data` are customization point for
   // getting the active instances bitmap.
   template <typename TracePointTraits>
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   void NextIteration(InstancesIterator* iterator,
                      DataSourceThreadLocalState* tls_state,
                      typename TracePointTraits::TracePointData trace_point_data) {
+=======
+  void NextIteration(
+      InstancesIterator* iterator,
+      DataSourceThreadLocalState* tls_state,
+      typename TracePointTraits::TracePointData trace_point_data) {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     iterator->i++;
     FirstActiveInstance<TracePointTraits>(iterator, tls_state,
                                           trace_point_data);

@@ -15,6 +15,7 @@
 
 set -e -u
 ROOT_DIR="$(dirname $(cd -P ${BASH_SOURCE[0]%/*}; pwd))"
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 NODE_PATH="$ROOT_DIR/ui/node"
 ESLINT_PATH="$ROOT_DIR/ui/node_modules/.bin/eslint"
 
@@ -24,3 +25,17 @@ if [[ ! -x "$ESLINT_PATH" ]]; then
 fi
 
 exec "$NODE_PATH" "$ESLINT_PATH" "$@"
+=======
+ESLINT_PATH="$ROOT_DIR/ui/node_modules/.bin/eslint"
+
+if [[ ! -x "$ESLINT_PATH" ]]; then
+  echo "eslint not found ($ESLINT_PATH). Run '$ROOT_DIR/tools/install-build-deps --ui'"
+  exit 1
+fi
+
+# Need to add node to the search path.
+TOOLS_PATH="$ROOT_DIR/tools"
+PATH=$TOOLS_PATH:$PATH
+
+exec "$ESLINT_PATH" "$@"
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)

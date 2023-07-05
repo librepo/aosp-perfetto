@@ -271,7 +271,11 @@ base::Status ExportTraceToDatabase(const std::string& output_name) {
 
   base::Status status = attach_it.Status();
   if (!status.ok())
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     return base::ErrStatus("SQLite error: %s", status.c_message());
+=======
+    return base::ErrStatus("%s", status.c_message());
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
   // Export real and virtual tables.
   auto tables_it = g_tp->ExecuteQuery(
@@ -289,11 +293,19 @@ base::Status ExportTraceToDatabase(const std::string& output_name) {
 
     status = export_it.Status();
     if (!status.ok())
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       return base::ErrStatus("SQLite error: %s", status.c_message());
+=======
+      return base::ErrStatus("%s", status.c_message());
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
   status = tables_it.Status();
   if (!status.ok())
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     return base::ErrStatus("SQLite error: %s", status.c_message());
+=======
+    return base::ErrStatus("%s", status.c_message());
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
   // Export views.
   auto views_it =
@@ -313,18 +325,30 @@ base::Status ExportTraceToDatabase(const std::string& output_name) {
 
     status = export_it.Status();
     if (!status.ok())
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       return base::ErrStatus("SQLite error: %s", status.c_message());
+=======
+      return base::ErrStatus("%s", status.c_message());
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
   status = views_it.Status();
   if (!status.ok())
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     return base::ErrStatus("SQLite error: %s", status.c_message());
+=======
+    return base::ErrStatus("%s", status.c_message());
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
   auto detach_it = g_tp->ExecuteQuery("DETACH DATABASE perfetto_export");
   bool detach_has_more = attach_it.Next();
   PERFETTO_DCHECK(!detach_has_more);
   status = detach_it.Status();
   return status.ok() ? base::OkStatus()
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
                      : base::ErrStatus("SQLite error: %s", status.c_message());
+=======
+                     : base::ErrStatus("%s", status.c_message());
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 }
 
 class ErrorPrinter : public google::protobuf::io::ErrorCollector {
@@ -413,6 +437,7 @@ base::Status RunMetrics(const std::vector<MetricNameAndPath>& metrics,
     base::Status status =
         g_tp->ComputeMetricText(metric_names, TraceProcessor::kProtoText, &out);
     if (!status.ok()) {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       return base::ErrStatus("Error when computing metrics: %s",
                              status.c_message());
     }
@@ -428,6 +453,17 @@ base::Status RunMetrics(const std::vector<MetricNameAndPath>& metrics,
                            status.c_message());
   }
 
+=======
+      return status;
+    }
+    out += '\n';
+    fwrite(out.c_str(), sizeof(char), out.size(), stdout);
+    return base::OkStatus();
+  }
+
+  std::vector<uint8_t> metric_result;
+  RETURN_IF_ERROR(g_tp->ComputeMetric(metric_names, &metric_result));
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   switch (format) {
     case OutputFormat::kJson: {
       // TODO(b/182165266): Handle this using ComputeMetricText.
@@ -517,7 +553,7 @@ void PrintQueryResultInteractively(Iterator* it,
 
   base::Status status = it->Status();
   if (!status.ok()) {
-    PERFETTO_ELOG("SQLite error: %s", status.c_message());
+    fprintf(stderr, "%s\n", status.c_message());
   }
   printf("\nQuery executed in %.3f ms\n\n",
          static_cast<double>((t_end - t_start).count()) / 1E6);
@@ -572,7 +608,11 @@ base::Status RunQueriesWithoutOutput(const std::string& sql_query) {
 
 base::Status RunQueriesAndPrintResult(const std::string& sql_query,
                                       FILE* output) {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   PERFETTO_ILOG("Executing query: %s", sql_query.c_str());
+=======
+  PERFETTO_DLOG("Executing query: %s", sql_query.c_str());
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   auto query_start = std::chrono::steady_clock::now();
 
   auto it = g_tp->ExecuteQuery(sql_query);
@@ -676,6 +716,11 @@ metatrace::MetatraceCategories ParseMetatraceCategories(std::string s) {
       result = static_cast<Cat>(result | Cat::FUNCTION);
     } else if (cur == "query") {
       result = static_cast<Cat>(result | Cat::QUERY);
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+    } else if (cur == "db") {
+      result = static_cast<Cat>(result | Cat::DB);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     } else {
       PERFETTO_ELOG("Unknown metatrace category %s", cur.data());
       exit(1);
@@ -704,17 +749,26 @@ struct CommandLineOptions {
   std::string metatrace_path;
   size_t metatrace_buffer_capacity = 0;
   metatrace::MetatraceCategories metatrace_categories =
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       metatrace::MetatraceCategories::ALL;
   bool dev = false;
   bool no_ftrace_raw = false;
   bool analyze_trace_proto_content = false;
   bool crop_track_events = false;
+=======
+      metatrace::MetatraceCategories::TOPLEVEL;
+  bool dev = false;
+  bool no_ftrace_raw = false;
+  bool analyze_trace_proto_content = false;
+  bool crop_track_events = false;
+  std::vector<std::string> dev_flags;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 };
 
 void PrintUsage(char** argv) {
   PERFETTO_ELOG(R"(
 Interactive trace processor shell.
-Usage: %s [OPTIONS] trace_file.pb
+Usage: %s [FLAGS] trace_file.pb
 
 Options:
  -h, --help                           Prints this guide.
@@ -739,6 +793,7 @@ Options:
  -e, --export FILE                    Export the contents of trace processor
                                       into an SQLite database after running any
                                       metrics or queries specified.
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
  -m, --metatrace FILE                 Enables metatracing of trace processor
                                       writing the resulting trace into FILE.
  --metatrace-buffer-capacity N        Sets metatrace event buffer to capture
@@ -762,6 +817,30 @@ Options:
                                       *should not* be enabled on production
                                       builds. The features behind this flag can
                                       break at any time without any warning.
+=======
+
+Feature flags:
+ --full-sort                          Forces the trace processor into performing
+                                      a full sort ignoring any windowing
+                                      logic.
+ --no-ftrace-raw                      Prevents ingestion of typed ftrace events
+                                      into the raw table. This significantly
+                                      reduces the memory usage of trace
+                                      processor when loading traces containing
+                                      ftrace events.
+ --analyze-trace-proto-content        Enables trace proto content analysis in
+                                      trace processor.
+ --crop-track-events                  Ignores track event outside of the
+                                      range of interest in trace processor.
+ --dev                                Enables features which are reserved for
+                                      local development use only and
+                                      *should not* be enabled on production
+                                      builds. The features behind this flag can
+                                      break at any time without any warning.
+ --dev-flag KEY=VALUE                 Set a development flag to the given value.
+                                      Does not have any affect unless --dev is
+                                      specified.
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 Standard library:
  --add-sql-module MODULE_PATH         Files from the directory will be treated
@@ -794,7 +873,19 @@ Metrics:
                                       Loads metric proto and sql files from
                                       DISK_PATH/protos and DISK_PATH/sql
                                       respectively, and mounts them onto
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
                                       VIRTUAL_PATH.)",
+=======
+                                      VIRTUAL_PATH.
+
+Metatracing:
+ -m, --metatrace FILE                 Enables metatracing of trace processor
+                                      writing the resulting trace into FILE.
+ --metatrace-buffer-capacity N        Sets metatrace event buffer to capture
+                                      last N events.
+ --metatrace-categories CATEGORIES    A comma-separated list of metatrace
+                                      categories to enable.)",
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
                 argv[0]);
 }
 
@@ -816,6 +907,10 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
     OPT_METATRACE_CATEGORIES,
     OPT_ANALYZE_TRACE_PROTO_CONTENT,
     OPT_CROP_TRACK_EVENTS,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+    OPT_DEV_FLAG,
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   };
 
   static const option long_options[] = {
@@ -848,6 +943,10 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
       {"pre-metrics", required_argument, nullptr, OPT_PRE_METRICS},
       {"metrics-output", required_argument, nullptr, OPT_METRICS_OUTPUT},
       {"metric-extension", required_argument, nullptr, OPT_METRIC_EXTENSION},
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+      {"dev-flag", required_argument, nullptr, OPT_DEV_FLAG},
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
       {nullptr, 0, nullptr, 0}};
 
   bool explicit_interactive = false;
@@ -983,6 +1082,14 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
 
     if (option == OPT_METRIC_EXTENSION) {
       command_line_options.raw_metric_extensions.push_back(optarg);
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+      continue;
+    }
+
+    if (option == OPT_DEV_FLAG) {
+      command_line_options.dev_flags.push_back(optarg);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
       continue;
     }
 
@@ -1082,7 +1189,13 @@ base::Status LoadTrace(const std::string& trace_file_path, double* size_mb) {
 base::Status RunQueries(const std::string& query_file_path,
                         bool expect_output) {
   std::string queries;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   base::ReadFile(query_file_path.c_str(), &queries);
+=======
+  if (!base::ReadFile(query_file_path.c_str(), &queries)) {
+    return base::ErrStatus("Unable to read file %s", query_file_path.c_str());
+  }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
   base::Status status;
   if (expect_output) {
@@ -1091,8 +1204,12 @@ base::Status RunQueries(const std::string& query_file_path,
     status = RunQueriesWithoutOutput(queries);
   }
   if (!status.ok()) {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     return base::ErrStatus("Encountered error while running queries: %s",
                            status.c_message());
+=======
+    return base::ErrStatus("%s", status.c_message());
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
   return base::OkStatus();
 }
@@ -1461,6 +1578,33 @@ base::Status StartInteractiveShell(const InteractiveOptions& options) {
         g_tp->RestoreInitialTables();
       } else if (strcmp(command, "read") == 0 && strlen(arg)) {
         base::Status status = RunQueries(arg, true);
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+        if (!status.ok()) {
+          PERFETTO_ELOG("%s", status.c_message());
+        }
+      } else if (strcmp(command, "width") == 0 && strlen(arg)) {
+        std::optional<uint32_t> width = base::CStringToUInt32(arg);
+        if (!width) {
+          PERFETTO_ELOG("Invalid column width specified");
+          continue;
+        }
+        column_width = *width;
+      } else if (strcmp(command, "load-metrics-sql") == 0) {
+        base::Status status =
+            LoadMetricsAndExtensionsSql(options.metrics, options.extensions);
+        if (!status.ok()) {
+          PERFETTO_ELOG("%s", status.c_message());
+        }
+      } else if (strcmp(command, "run-metrics") == 0) {
+        if (options.metrics.empty()) {
+          PERFETTO_ELOG("No metrics specified on command line");
+          continue;
+        }
+
+        base::Status status =
+            RunMetrics(options.metrics, options.metric_format, *options.pool);
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
         if (!status.ok()) {
           PERFETTO_ELOG("%s", status.c_message());
         }
@@ -1486,7 +1630,7 @@ base::Status StartInteractiveShell(const InteractiveOptions& options) {
         base::Status status =
             RunMetrics(options.metrics, options.metric_format, *options.pool);
         if (!status.ok()) {
-          PERFETTO_ELOG("%s", status.c_message());
+          fprintf(stderr, "%s\n", status.c_message());
         }
       } else {
         PrintShellUsage();
@@ -1573,6 +1717,17 @@ base::Status TraceProcessorMain(int argc, char** argv) {
 
   if (options.dev) {
     config.enable_dev_features = true;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+    for (const auto& flag_pair : options.dev_flags) {
+      auto kv = base::SplitString(flag_pair, "=");
+      if (kv.size() != 2) {
+        PERFETTO_ELOG("Ignoring unknown dev flag format %s", flag_pair.c_str());
+        continue;
+      }
+      config.dev_flags.emplace(kv[0], kv[1]);
+    }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 
   std::unique_ptr<TraceProcessor> tp = TraceProcessor::CreateInstance(config);
@@ -1634,7 +1789,10 @@ base::Status TraceProcessorMain(int argc, char** argv) {
     RETURN_IF_ERROR(RunQueries(options.pre_metrics_path, false));
   }
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   std::vector<MetricNameAndPath> metrics;
   if (!options.metric_names.empty()) {
     RETURN_IF_ERROR(LoadMetrics(options.metric_names, pool, metrics));
@@ -1702,7 +1860,7 @@ base::Status TraceProcessorMain(int argc, char** argv) {
 int main(int argc, char** argv) {
   auto status = perfetto::trace_processor::TraceProcessorMain(argc, argv);
   if (!status.ok()) {
-    PERFETTO_ELOG("%s", status.c_message());
+    fprintf(stderr, "%s\n", status.c_message());
     return 1;
   }
   return 0;

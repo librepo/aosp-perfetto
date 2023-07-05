@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   BoolType,
   Event,
   IdType,
@@ -68,4 +69,105 @@ export function eventMayHaveNonKeyTypeValues(): Event<KeySet> {
   };
 
   return event;
+=======
+  Bool,
+  Event,
+  EventSet,
+  Id,
+  KeySet,
+  Null,
+  Num,
+  Str,
+  UntypedEventSet,
+} from './event_set';
+
+export function eventMustHaveAllKeys(): Event<KeySet> {
+  const ks = {
+    id: Id,
+    foo: Str,
+  };
+
+  // @ts-expect-error
+  const event: Event<typeof ks> = {
+    id: 'myid',
+  };
+
+  return event;
+}
+
+export function eventMustNotHaveExtraKeys(): Event<KeySet> {
+  const ks = {
+    id: Id,
+    foo: Str,
+    bar: Num,
+    baz: Bool,
+    xyzzy: Null,
+  };
+
+  const event: Event<typeof ks> = {
+    id: 'myid',
+    foo: 'foo',
+    bar: 32,
+    baz: false,
+    xyzzy: null,
+    // @ts-expect-error
+    plugh: 42,
+  };
+
+  return event;
+}
+
+export function eventsCanBeWellFormed(): Event<KeySet> {
+  const ks = {
+    id: Id,
+    foo: Str,
+    bar: Num,
+    baz: Bool,
+    xyzzy: Null,
+  };
+
+  const event: Event<typeof ks> = {
+    id: 'myid',
+    foo: 'foo',
+    bar: 32,
+    baz: false,
+    xyzzy: null,
+  };
+
+  return event;
+}
+
+
+const lettersKeySet = {
+  num: Num,
+  char: Str,
+};
+
+export async function badMaterialisation(input: EventSet<typeof lettersKeySet>):
+    Promise<UntypedEventSet> {
+  {
+    const a = await input.materialise({
+      baz: Num,
+    });
+    // @ts-expect-error
+    a.events;
+  }
+
+  {
+    // This is fine:
+    const a = await input.materialise(lettersKeySet);
+    a.events;
+  }
+
+  {
+    // So is this:
+    const a = await input.materialise({
+      num: Num,
+      char: Str,
+    });
+    a.events;
+  }
+
+  return input;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 }

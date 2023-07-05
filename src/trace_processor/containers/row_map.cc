@@ -150,10 +150,14 @@ RowMap Select(const std::vector<uint32_t>& iv,
 }
 
 Variant IntersectInternal(BitVector& first, const BitVector& second) {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   for (auto set_bit = first.IterateSetBits(); set_bit; set_bit.Next()) {
     if (!second.IsSet(set_bit.index()))
       set_bit.Clear();
   }
+=======
+  first.And(second);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   return std::move(first);
 }
 
@@ -244,6 +248,22 @@ RowMap RowMap::Copy() const {
     return RowMap(*vec);
   }
   NoVariantMatched();
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+}
+
+OutputIndex RowMap::Max() const {
+  if (auto* range = std::get_if<Range>(&data_)) {
+    return range->end;
+  }
+  if (auto* bv = std::get_if<BitVector>(&data_)) {
+    return bv->size();
+  }
+  if (auto* vec = std::get_if<IndexVector>(&data_)) {
+    return vec->empty() ? 0 : *std::max_element(vec->begin(), vec->end()) + 1;
+  }
+  NoVariantMatched();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 }
 
 RowMap RowMap::SelectRowsSlow(const RowMap& selector) const {

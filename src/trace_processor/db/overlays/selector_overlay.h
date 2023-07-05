@@ -18,6 +18,7 @@
 #define SRC_TRACE_PROCESSOR_DB_OVERLAYS_SELECTOR_OVERLAY_H_
 
 #include "src/trace_processor/db/overlays/storage_overlay.h"
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 namespace perfetto {
 namespace trace_processor {
@@ -43,6 +44,38 @@ class SelectorOverlay : public StorageOverlay {
 
  private:
   BitVector* selected_;
+=======
+#include "src/trace_processor/db/overlays/types.h"
+
+namespace perfetto {
+namespace trace_processor {
+namespace overlays {
+
+// Overlay responsible for selecting specific rows from Storage.
+class SelectorOverlay : public StorageOverlay {
+ public:
+  explicit SelectorOverlay(const BitVector* selected) : selected_(selected) {}
+
+  StorageRange MapToStorageRange(TableRange) const override;
+
+  TableRangeOrBitVector MapToTableRangeOrBitVector(StorageRange,
+                                                   OverlayOp) const override;
+
+  TableBitVector MapToTableBitVector(StorageBitVector,
+                                     OverlayOp) const override;
+
+  BitVector IsStorageLookupRequired(OverlayOp,
+                                    const TableIndexVector&) const override;
+
+  StorageIndexVector MapToStorageIndexVector(TableIndexVector) const override;
+
+  BitVector IndexSearch(OverlayOp, const TableIndexVector&) const override;
+
+  CostEstimatePerRow EstimateCostPerRow(OverlayOp) const override;
+
+ private:
+  const BitVector* selected_;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 };
 
 }  // namespace overlays

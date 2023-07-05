@@ -47,7 +47,10 @@
 #include "src/tracing/core/null_trace_writer.h"
 #include "src/tracing/internal/tracing_muxer_fake.h"
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 #include "protos/perfetto/config/chrome/chrome_config.gen.h"
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 #include "protos/perfetto/config/interceptor_config.gen.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
@@ -137,12 +140,39 @@ class FlushArgsImpl : public DataSourceBase::FlushArgs {
   mutable std::function<void()> async_flush_closure;
 };
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 uint64_t ComputeConfigHash(const DataSourceConfig& config) {
   base::Hasher hasher;
   std::string config_bytes = config.SerializeAsString();
   hasher.Update(config_bytes.data(), config_bytes.size());
   return hasher.digest();
 }
+=======
+// Holds an earlier TracingMuxerImpl instance after ResetForTesting() is called.
+static TracingMuxerImpl* g_prev_instance{};
+
+template <typename RegisteredBackend>
+struct CompareBackendByType {
+  static int BackendTypePriority(BackendType type) {
+    switch (type) {
+      case kSystemBackend:
+        return 0;
+      case kInProcessBackend:
+        return 1;
+      case kCustomBackend:
+        return 2;
+      // The UnspecifiedBackend has the highest priority so that
+      // TracingBackendFake is the last one on the backend lists.
+      case kUnspecifiedBackend:
+        break;
+    }
+    return 3;
+  }
+  bool operator()(BackendType type, const RegisteredBackend& b) {
+    return BackendTypePriority(type) < BackendTypePriority(b.type);
+  }
+};
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 // Holds an earlier TracingMuxerImpl instance after ResetForTesting() is called.
 static TracingMuxerImpl* g_prev_instance{};
@@ -1210,6 +1240,7 @@ static bool MaybeAdoptStartupTracingInDataSource(
     DataSourceInstanceID instance_id,
     const DataSourceConfig& cfg,
     const std::vector<RegisteredDataSource>& data_sources) {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   uint64_t startup_config_hash = ComputeStartupConfigHash(cfg);
 
   for (const auto& rds : data_sources) {
@@ -1237,6 +1268,33 @@ static bool MaybeAdoptStartupTracingInDataSource(
         internal_state->buffer_id =
             static_cast<internal::BufferId>(cfg.target_buffer());
         internal_state->config_hash = ComputeConfigHash(cfg);
+=======
+  for (const auto& rds : data_sources) {
+    DataSourceStaticState* static_state = rds.static_state;
+    for (uint32_t i = 0; i < kMaxDataSourceInstances; i++) {
+      auto* internal_state = static_state->TryGet(i);
+
+      if (internal_state &&
+          internal_state->startup_target_buffer_reservation.load(
+              std::memory_order_relaxed) &&
+          internal_state->data_source_instance_id == 0 &&
+          internal_state->backend_id == backend_id &&
+          internal_state->backend_connection_id == backend_connection_id &&
+          internal_state->config &&
+          internal_state->data_source->CanAdoptStartupSession(
+              *internal_state->config, cfg)) {
+        PERFETTO_DLOG("Setting up data source %" PRIu64
+                      " %s by adopting it from a startup tracing session",
+                      instance_id, cfg.name().c_str());
+
+        std::lock_guard<std::recursive_mutex> lock(internal_state->lock);
+        // Set the associations. The actual takeover happens in
+        // StartDataSource().
+        internal_state->data_source_instance_id = instance_id;
+        internal_state->buffer_id =
+            static_cast<internal::BufferId>(cfg.target_buffer());
+        internal_state->config.reset(new DataSourceConfig(cfg));
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
         // TODO(eseckler): Should the data souce config provided by the service
         // be allowed to specify additional interceptors / additional data
@@ -1263,7 +1321,10 @@ void TracingMuxerImpl::SetupDataSource(TracingBackendId backend_id,
                                            instance_id, cfg, data_sources_)) {
     return;
   }
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   uint64_t config_hash = ComputeConfigHash(cfg);
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
   for (const auto& rds : data_sources_) {
     if (rds.descriptor.name() != cfg.name())
@@ -1283,8 +1344,8 @@ void TracingMuxerImpl::SetupDataSource(TracingBackendId backend_id,
         continue;
       auto* internal_state =
           reinterpret_cast<DataSourceState*>(&static_state.instances[i]);
-      if (internal_state->backend_id == backend_id &&
-          internal_state->config_hash == config_hash) {
+      if (internal_state->backend_id == backend_id && internal_state->config &&
+          *internal_state->config == cfg) {
         active_for_config = true;
         break;
       }
@@ -1297,8 +1358,12 @@ void TracingMuxerImpl::SetupDataSource(TracingBackendId backend_id,
     }
 
     SetupDataSourceImpl(rds, backend_id, backend_connection_id, instance_id,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
                         cfg, config_hash, /*startup_config_hash=*/0,
                         /*startup_session_id=*/0);
+=======
+                        cfg, /*startup_session_id=*/0);
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     return;
   }
 }
@@ -1309,8 +1374,11 @@ TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::SetupDataSourceImpl(
     uint32_t backend_connection_id,
     DataSourceInstanceID instance_id,
     const DataSourceConfig& cfg,
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     uint64_t config_hash,
     uint64_t startup_config_hash,
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     TracingSessionGlobalID startup_session_id) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   DataSourceStaticState& static_state = *rds.static_state;
@@ -1338,6 +1406,7 @@ TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::SetupDataSourceImpl(
                      DataSourceInstanceID>::value,
         "data_source_instance_id type mismatch");
     internal_state->muxer_id_for_testing = muxer_id_for_testing_;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
     if (startup_session_id) {
       RegisteredProducerBackend& backend = *FindProducerBackendById(backend_id);
@@ -1363,6 +1432,32 @@ TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::SetupDataSourceImpl(
     internal_state->config_hash = config_hash;
     internal_state->startup_session_id = startup_session_id;
     internal_state->startup_config_hash = startup_config_hash;
+=======
+    RegisteredProducerBackend& backend = *FindProducerBackendById(backend_id);
+
+    if (startup_session_id) {
+      uint16_t& last_reservation =
+          backend.producer->last_startup_target_buffer_reservation_;
+      if (last_reservation == std::numeric_limits<uint16_t>::max()) {
+        PERFETTO_ELOG(
+            "Startup buffer reservations exhausted, dropping data source");
+        return FindDataSourceRes();
+      }
+      internal_state->startup_target_buffer_reservation.store(
+          ++last_reservation, std::memory_order_relaxed);
+    } else {
+      internal_state->startup_target_buffer_reservation.store(
+          0, std::memory_order_relaxed);
+    }
+
+    internal_state->backend_id = backend_id;
+    internal_state->backend_connection_id = backend_connection_id;
+    internal_state->data_source_instance_id = instance_id;
+    internal_state->buffer_id =
+        static_cast<internal::BufferId>(cfg.target_buffer());
+    internal_state->config.reset(new DataSourceConfig(cfg));
+    internal_state->startup_session_id = startup_session_id;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     internal_state->data_source = rds.factory();
     internal_state->interceptor = nullptr;
     internal_state->interceptor_id = 0;
@@ -1393,6 +1488,10 @@ TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::SetupDataSourceImpl(
 
     DataSourceBase::SetupArgs setup_args;
     setup_args.config = &cfg;
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+    setup_args.backend_type = backend.type;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     setup_args.internal_instance_index = i;
 
     if (!rds.requires_callbacks_under_lock)
@@ -1582,6 +1681,10 @@ void TracingMuxerImpl::StopDataSource_AsyncEnd(TracingBackendId backend_id,
                                                   std::memory_order_relaxed);
     ds.internal_state->data_source.reset();
     ds.internal_state->interceptor.reset();
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+    ds.internal_state->config.reset();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     startup_buffer_reservation =
         ds.internal_state->startup_target_buffer_reservation.load(
             std::memory_order_relaxed);
@@ -2458,8 +2561,11 @@ TracingMuxerImpl::CreateStartupTracingSession(
               rds, backend_id,
               backend.producer->connection_id_.load(std::memory_order_relaxed),
               /*instance_id=*/0, ds_cfg.config(),
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
               ComputeConfigHash(ds_cfg.config()),
               ComputeStartupConfigHash(ds_cfg.config()),
+=======
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
               /*startup_session_id=*/session_id);
           if (ds) {
             StartDataSourceImpl(ds);

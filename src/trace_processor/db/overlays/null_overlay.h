@@ -18,6 +18,7 @@
 #define SRC_TRACE_PROCESSOR_DB_OVERLAYS_NULL_OVERLAY_H_
 
 #include "src/trace_processor/db/overlays/storage_overlay.h"
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 namespace perfetto {
 namespace trace_processor {
@@ -45,6 +46,40 @@ class NullOverlay : public StorageOverlay {
  private:
   // Non null data in the overlay.
   BitVector* non_null_;
+=======
+#include "src/trace_processor/db/overlays/types.h"
+
+namespace perfetto {
+namespace trace_processor {
+namespace overlays {
+
+// Introduces the layer of nullability - spreads out the storage with nulls
+// using BitVector.
+class NullOverlay : public StorageOverlay {
+ public:
+  explicit NullOverlay(const BitVector* null) : non_null_(std::move(null)) {}
+
+  StorageRange MapToStorageRange(TableRange) const override;
+
+  TableRangeOrBitVector MapToTableRangeOrBitVector(StorageRange,
+                                                   OverlayOp) const override;
+
+  TableBitVector MapToTableBitVector(StorageBitVector,
+                                     OverlayOp) const override;
+
+  BitVector IsStorageLookupRequired(OverlayOp,
+                                    const TableIndexVector&) const override;
+
+  StorageIndexVector MapToStorageIndexVector(TableIndexVector) const override;
+
+  BitVector IndexSearch(OverlayOp, const TableIndexVector&) const override;
+
+  CostEstimatePerRow EstimateCostPerRow(OverlayOp) const override;
+
+ private:
+  // Non null data in the overlay.
+  const BitVector* non_null_;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 };
 
 }  // namespace overlays

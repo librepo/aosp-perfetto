@@ -223,8 +223,14 @@ void GenerateEventInfo(const std::vector<std::string>& events_info,
   s += std::string("// ") + __FILE__ + "\n";
   s += "// Do not edit.\n";
   s += R"(
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 #include "perfetto/protozero/proto_utils.h"
 #include "src/traced/probes/ftrace/event_info.h"
+=======
+#include "src/traced/probes/ftrace/event_info.h"
+
+#include "perfetto/protozero/proto_utils.h"
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 
 namespace perfetto {
 

@@ -64,7 +64,11 @@
         font-weight: 400;
       }
     }
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     &.command-mode {
+=======
+    &.query-mode {
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
       background-color: #111;
       border-radius: 0;
       width: 100%;
@@ -84,6 +88,17 @@
         padding-top: 5px;
       }
     }
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+    &.command-mode {
+      &:before {
+        @include material-icon("chevron_right");
+        margin: 5px;
+        color: #aaa;
+        grid-area: icon;
+      }
+    }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     &.message-mode {
       background-color: hsl(0, 0%, 89%);
       border-radius: $pf-border-radius;
@@ -230,7 +245,41 @@
 }
 
 .hide-sidebar {
-  .command-mode {
+  .query-mode {
     padding-left: 48px;
+  }
+}
+
+.pf-cmd-container {
+  margin: 2px;
+}
+
+.pf-cmd {
+  font-family: $pf-font;
+  cursor: pointer;
+  display: grid;
+  width: 400px;
+  grid-template-columns: [titles]1fr [icon]auto;
+  padding: 4px;
+  border-radius: $pf-border-radius;
+  align-items: center;
+  &:hover {
+    background-color: $pf-minimal-background-hover;
+  }
+  &.pf-highlighted {
+    background-color: $pf-primary-background;
+    color: white;
+  }
+  i {
+    grid-column: icon;
+    grid-row: 1 / span 2;
+  }
+  h1 {
+    grid-column: titles;
+    font-size: larger;
+  }
+  h2 {
+    grid-column: titles;
+    font-size: smaller;
   }
 }

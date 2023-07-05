@@ -102,4 +102,12 @@ export class BigintMath {
   static ratio(dividend: bigint, divisor: bigint): number {
     return Number(dividend) / Number(divisor);
   }
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+
+  // Calculates the absolute value of a n.
+  static abs(n: bigint) {
+    return n < 0n ? -1n * n : n;
+  }
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 }

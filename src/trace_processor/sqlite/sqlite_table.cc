@@ -72,6 +72,13 @@ std::string OpToDebugString(int op) {
       return "is null";
     case SQLITE_INDEX_CONSTRAINT_ISNOTNULL:
       return "is not null";
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+    case SQLITE_INDEX_CONSTRAINT_IS:
+      return "is";
+    case SQLITE_INDEX_CONSTRAINT_ISNOT:
+      return "is not";
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
     case SQLITE_INDEX_CONSTRAINT_GLOB:
       return "glob";
     case SQLITE_INDEX_CONSTRAINT_LIMIT:
@@ -285,7 +292,13 @@ base::Status TypedSqliteTableBase::DeclareAndAssignVtab(
 }
 
 int TypedSqliteTableBase::xDestroy(sqlite3_vtab* t) {
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   delete static_cast<SqliteTable*>(t);
+=======
+  auto* table = static_cast<SqliteTable*>(t);
+  table->engine_->OnSqliteTableDestroyed(table->name_);
+  delete table;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   return SQLITE_OK;
 }
 

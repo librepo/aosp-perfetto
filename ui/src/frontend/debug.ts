@@ -16,6 +16,7 @@ import {produce} from 'immer';
 import m from 'mithril';
 
 import {Actions} from '../common/actions';
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {getSchema} from '../common/schema';
 
 import {globals} from './globals';
@@ -37,4 +38,33 @@ export function registerDebugGlobals() {
   window.globals = globals;
   window.Actions = Actions;
   window.produce = produce;
+=======
+import {pluginManager} from '../common/plugins';
+import {getSchema} from '../common/schema';
+import {raf} from '../core/raf_scheduler';
+
+import {globals} from './globals';
+
+
+declare global {
+  interface Window {
+    m: typeof m;
+    getSchema: typeof getSchema;
+    globals: typeof globals;
+    Actions: typeof Actions;
+    produce: typeof produce;
+    pluginManager: typeof pluginManager
+    raf: typeof raf;
+  }
+}
+
+export function registerDebugGlobals() {
+  window.getSchema = getSchema;
+  window.m = m;
+  window.globals = globals;
+  window.Actions = Actions;
+  window.produce = produce;
+  window.pluginManager = pluginManager;
+  window.raf = raf;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 }

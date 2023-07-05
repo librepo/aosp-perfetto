@@ -18,6 +18,7 @@ import {globals} from '../frontend/globals';
 
 import {AreaSelectionHandler} from './area_selection_handler';
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 test('validAreaAfterUndefinedArea', () => {
   const areaId = '0';
   const latestArea: AreaById = {start: 0n, end: 1n, tracks: [], id: areaId};
@@ -127,6 +128,139 @@ test('NonAreaSelectionAfterUndefinedArea', () => {
 
   globals.state
       .currentSelection = {kind: 'COUNTER', leftTs: 0n, rightTs: 0n, id: 1};
+=======
+beforeAll(() => {
+  // Ensure store exists and reset to a known state.
+  globals.initStore(createEmptyState());
+});
+
+test('validAreaAfterUndefinedArea', () => {
+  const areaId = '0';
+  const latestArea: AreaById = {start: 0n, end: 1n, tracks: [], id: areaId};
+  globals.store.edit((draft) => {
+    draft.currentSelection = {kind: 'AREA', areaId: areaId};
+    draft.areas[areaId] = latestArea;
+  });
+
+  const areaSelectionHandler = new AreaSelectionHandler();
+  const [hasAreaChanged, selectedArea] = areaSelectionHandler.getAreaChange();
+
+  expect(hasAreaChanged).toEqual(true);
+  expect(selectedArea).toEqual(latestArea);
+});
+
+test('UndefinedAreaAfterValidArea', () => {
+  const previousAreaId = '0';
+  const previous:
+      AreaById = {start: 0n, end: 1n, tracks: [], id: previousAreaId};
+  globals.store.edit((draft) => {
+    draft.currentSelection = {
+      kind: 'AREA',
+      areaId: previousAreaId,
+    };
+    draft.areas[previousAreaId] = previous;
+  });
+  const areaSelectionHandler = new AreaSelectionHandler();
+  areaSelectionHandler.getAreaChange();
+
+  const currentAreaId = '1';
+  globals.store.edit((draft) => {
+    draft.currentSelection = {
+      kind: 'AREA',
+      areaId: currentAreaId,
+    };
+  });
+  const [hasAreaChanged, selectedArea] = areaSelectionHandler.getAreaChange();
+
+  expect(hasAreaChanged).toEqual(true);
+  expect(selectedArea).toEqual(undefined);
+});
+
+test('UndefinedAreaAfterUndefinedArea', () => {
+  globals.store.edit((draft) => {
+    draft.currentSelection = {kind: 'AREA', areaId: '0'};
+  });
+  const areaSelectionHandler = new AreaSelectionHandler();
+  areaSelectionHandler.getAreaChange();
+
+  globals.store.edit((draft) => {
+    draft.currentSelection = {kind: 'AREA', areaId: '1'};
+  });
+  const [hasAreaChanged, selectedArea] = areaSelectionHandler.getAreaChange();
+
+  expect(hasAreaChanged).toEqual(true);
+  expect(selectedArea).toEqual(undefined);
+});
+
+test('validAreaAfterValidArea', () => {
+  const previousAreaId = '0';
+  const previous:
+      AreaById = {start: 0n, end: 1n, tracks: [], id: previousAreaId};
+  globals.store.edit((draft) => {
+    draft.currentSelection = {
+      kind: 'AREA',
+      areaId: previousAreaId,
+    };
+    draft.areas[previousAreaId] = previous;
+  });
+  const areaSelectionHandler = new AreaSelectionHandler();
+  areaSelectionHandler.getAreaChange();
+
+  const currentAreaId = '1';
+  const current: AreaById = {start: 1n, end: 2n, tracks: [], id: currentAreaId};
+  globals.store.edit((draft) => {
+    draft.currentSelection = {
+      kind: 'AREA',
+      areaId: currentAreaId,
+    };
+    draft.areas[currentAreaId] = current;
+  });
+  const [hasAreaChanged, selectedArea] = areaSelectionHandler.getAreaChange();
+
+  expect(hasAreaChanged).toEqual(true);
+  expect(selectedArea).toEqual(current);
+});
+
+test('sameAreaSelected', () => {
+  const previousAreaId = '0';
+  const previous:
+      AreaById = {start: 0n, end: 1n, tracks: [], id: previousAreaId};
+  globals.store.edit((draft) => {
+    draft.currentSelection = {
+      kind: 'AREA',
+      areaId: previousAreaId,
+    };
+    draft.areas[previousAreaId] = previous;
+  });
+  const areaSelectionHandler = new AreaSelectionHandler();
+  areaSelectionHandler.getAreaChange();
+
+  const currentAreaId = '0';
+  const current: AreaById = {start: 0n, end: 1n, tracks: [], id: currentAreaId};
+  globals.store.edit((draft) => {
+    draft.currentSelection = {
+      kind: 'AREA',
+      areaId: currentAreaId,
+    };
+    draft.areas[currentAreaId] = current;
+  });
+  const [hasAreaChanged, selectedArea] = areaSelectionHandler.getAreaChange();
+
+  expect(hasAreaChanged).toEqual(false);
+  expect(selectedArea).toEqual(current);
+});
+
+test('NonAreaSelectionAfterUndefinedArea', () => {
+  globals.store.edit((draft) => {
+    draft.currentSelection = {kind: 'AREA', areaId: '0'};
+  });
+  const areaSelectionHandler = new AreaSelectionHandler();
+  areaSelectionHandler.getAreaChange();
+
+  globals.store.edit((draft) => {
+    draft.currentSelection = {kind: 'COUNTER', leftTs: 0n, rightTs: 0n, id: 1};
+  });
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   const [hasAreaChanged, selectedArea] = areaSelectionHandler.getAreaChange();
 
   expect(hasAreaChanged).toEqual(false);

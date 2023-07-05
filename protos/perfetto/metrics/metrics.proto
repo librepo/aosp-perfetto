@@ -20,6 +20,10 @@ package perfetto.protos;
 
 import "protos/perfetto/metrics/android/android_frame_timeline_metric.proto";
 import "protos/perfetto/metrics/android/batt_metric.proto";
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+import "protos/perfetto/metrics/android/android_sysui_notifications_blocking_calls_metric.proto";
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 import "protos/perfetto/metrics/android/android_blocking_calls_cuj_metric.proto";
 import "protos/perfetto/metrics/android/cpu_metric.proto";
 import "protos/perfetto/metrics/android/camera_metric.proto";
@@ -102,7 +106,11 @@ message TraceAnalysisStats {
 
 // Root message for all Perfetto-based metrics.
 //
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 // Next id: 50
+=======
+// Next id: 52
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
 message TraceMetrics {
   reserved 4, 10, 13, 14, 16, 19;
 
@@ -239,6 +247,11 @@ message TraceMetrics {
 
   optional AndroidMonitorContentionMetric android_monitor_contention = 50;
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+=======
+  optional AndroidSysUINotificationsBlockingCallsMetric android_sysui_notifications_blocking_calls_metric = 51;
+
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   // Demo extensions.
   extensions 450 to 499;
 

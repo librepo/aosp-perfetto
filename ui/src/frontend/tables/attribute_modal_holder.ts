@@ -14,6 +14,7 @@
 
 import m from 'mithril';
 
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {globals} from '../globals';
 import {fullscreenModalContainer, ModalDefinition} from '../modal';
 import {AnyAttrsVnode} from '../panel_container';
@@ -33,6 +34,28 @@ export class AttributeModalHolder {
     this.showModal = true;
     fullscreenModalContainer.createNew(this.renderModal());
     globals.rafScheduler.scheduleFullRedraw();
+=======
+import {raf} from '../../core/raf_scheduler';
+import {globals} from '../globals';
+import {fullscreenModalContainer, ModalDefinition} from '../modal';
+import {AnyAttrsVnode} from '../panel_container';
+import {ArgumentPopup} from '../pivot_table_argument_popup';
+
+export class AttributeModalHolder {
+  showModal = false;
+  typedArgument = '';
+
+  callback: (arg: string) => void;
+
+  constructor(callback: (arg: string) => void) {
+    this.callback = callback;
+  }
+
+  start() {
+    this.showModal = true;
+    fullscreenModalContainer.createNew(this.renderModal());
+    raf.scheduleFullRedraw();
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
   }
 
   private renderModal(): ModalDefinition {

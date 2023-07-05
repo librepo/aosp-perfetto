@@ -55,6 +55,7 @@ GROUP BY 1, 2;
 
 -- Given a launch id and core type, returns the number of mcycles consumed
 -- on CPUs of that core type during the launch.
+<<<<<<< HEAD   (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 SELECT CREATE_FUNCTION(
   'MCYCLES_FOR_LAUNCH_AND_CORE_TYPE(startup_id INT, core_type STRING)',
   'INT',
@@ -124,3 +125,63 @@ SELECT CREATE_FUNCTION(
     ORDER BY mcycles DESC LIMIT 1;
   '
 );
+=======
+CREATE PERFETTO FUNCTION MCYCLES_FOR_LAUNCH_AND_CORE_TYPE(startup_id INT, core_type STRING)
+RETURNS INT AS
+SELECT mcycles
+FROM mcycles_per_core_type_per_launch m
+WHERE m.startup_id = $startup_id AND m.core_type = $core_type;
+
+-- Contains the process using the most mcycles during the launch
+-- *excluding the process being started*.
+-- Materialized to avoid span-joining once per launch.
+DROP TABLE IF EXISTS top_mcyles_process_excluding_started_per_launch;
+CREATE TABLE top_mcyles_process_excluding_started_per_launch AS
+WITH mcycles_per_launch_and_process AS MATERIALIZED (
+  SELECT
+    startup_id,
+    upid,
+    CAST(SUM(dur * freq_khz / 1000) / 1e9 AS INT) AS mcycles
+  FROM cpu_freq_sched_per_thread_per_launch c
+  JOIN thread USING (utid)
+  JOIN process USING (upid)
+  WHERE
+    utid != 0
+    AND upid NOT IN (
+      SELECT upid
+      FROM android_startup_processes l
+    )
+  GROUP BY startup_id, upid
+)
+SELECT *
+FROM (
+  SELECT
+    *,
+    ROW_NUMBER() OVER (PARTITION BY startup_id ORDER BY mcycles DESC) AS mcycles_rank
+  FROM mcycles_per_launch_and_process
+)
+WHERE mcycles_rank <= 5;
+
+-- Given a launch id, returns the name of the processes consuming the most
+-- mcycles during the launch excluding the process being started.
+CREATE PERFETTO FUNCTION N_MOST_ACTIVE_PROCESS_NAMES_FOR_LAUNCH(startup_id INT)
+RETURNS STRING AS
+SELECT RepeatedField(process_name)
+FROM (
+  SELECT IFNULL(process.name, "[NULL]") AS process_name
+  FROM top_mcyles_process_excluding_started_per_launch
+  JOIN process USING (upid)
+  WHERE startup_id = $startup_id
+  ORDER BY mcycles DESC
+);
+
+-- Given a launch id, returns the most active process name.
+CREATE PERFETTO FUNCTION MOST_ACTIVE_PROCESS_FOR_LAUNCH(startup_id INT)
+RETURNS STRING AS
+SELECT process.name AS process_name
+FROM top_mcyles_process_excluding_started_per_launch
+JOIN process USING (upid)
+WHERE startup_id = $startup_id
+ORDER BY mcycles DESC
+LIMIT 1;
+>>>>>>> BRANCH (45332e ui: Support deeplink queries)
