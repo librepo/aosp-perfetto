@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2088f855_02eeab0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-05T17:22:20Z",
+      "side": 1,
+      "message": "Thanks for the fix. CI is failing because of aosp/2649001, not this CL. I\u0027ve sent out a revert at aosp/2648364",
+      "revId": "81f1fee5c944ac84db8abee9dc43709a1b0ee07e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
