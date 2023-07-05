@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd1d0e8_e2e986c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-07-05T16:47:23Z",
+      "side": 1,
+      "message": "Sorry for the churn!",
+      "revId": "6ae713cd1ce16f14287393a5d03c4c3e9e4fcc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
