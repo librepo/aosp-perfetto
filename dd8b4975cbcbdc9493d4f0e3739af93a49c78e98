@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5303815c_ac289b26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-07-05T14:40:07Z",
+      "side": 1,
+      "message": "The Perfetto CI failure (\"Consumer unexpectedly disconnected from the service (errno: 0, Success)\") appears to be an infra failure to me -- will therefore ignore it.",
+      "revId": "dd8b4975cbcbdc9493d4f0e3739af93a49c78e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
