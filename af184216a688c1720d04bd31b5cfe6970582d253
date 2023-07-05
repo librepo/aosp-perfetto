@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad9d4d51_36a58940",
+        "filename": "ui/src/assets/home_page.scss",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2012010
+      },
+      "writtenOn": "2023-07-05T20:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86d31c2b_dd88d2ff",
+      "revId": "af184216a688c1720d04bd31b5cfe6970582d253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abb7cb63_9913ee3a",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-06-30T21:28:04Z",
       "side": 1,
       "message": "Find/replace typo here",
+      "revId": "af184216a688c1720d04bd31b5cfe6970582d253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a169e7_c5f25fb2",
+        "filename": "ui/src/assets/sidebar.scss",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 2012010
+      },
+      "writtenOn": "2023-07-05T20:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abb7cb63_9913ee3a",
       "revId": "af184216a688c1720d04bd31b5cfe6970582d253",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -92,6 +128,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8991d7ac_ff94dd59",
+        "filename": "ui/src/assets/sidebar.scss",
+        "patchSetId": 12
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 2012010
+      },
+      "writtenOn": "2023-07-05T20:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b1f0383_43f20024",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 41
+      },
+      "revId": "af184216a688c1720d04bd31b5cfe6970582d253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "735e10de_38b4034d",
@@ -105,6 +165,24 @@
       "writtenOn": "2023-06-30T21:18:48Z",
       "side": 1,
       "message": "I\u0027d probably go with `$pf-minimal-background-hover;` here",
+      "revId": "af184216a688c1720d04bd31b5cfe6970582d253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ad008ed_71a1ece1",
+        "filename": "ui/src/assets/widgets/tree.scss",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2012010
+      },
+      "writtenOn": "2023-07-05T20:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "735e10de_38b4034d",
       "revId": "af184216a688c1720d04bd31b5cfe6970582d253",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

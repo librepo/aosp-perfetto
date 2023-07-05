@@ -176,6 +176,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae06d52_f34954a5",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 2012010
+      },
+      "writtenOn": "2023-07-05T20:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8f3aaf8_9e08282a",
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0212dd49_8fe707fd",
@@ -189,6 +207,24 @@
       "writtenOn": "2023-06-30T21:18:48Z",
       "side": 1,
       "message": "This should be closer to how it looked before.\n```suggestion\n    background-color: var(--main-background-color);\n```",
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f3d3ac_b0ec44e6",
+        "filename": "ui/src/assets/widgets/details_shell.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 2012010
+      },
+      "writtenOn": "2023-07-05T20:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0212dd49_8fe707fd",
       "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -210,6 +246,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fddc4208_43778eb4",
+        "filename": "ui/src/assets/widgets/details_shell.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 2012010
+      },
+      "writtenOn": "2023-07-05T20:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41e9df56_6edbd02a",
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03d53890_2bd8f8fc",
@@ -223,6 +277,24 @@
       "writtenOn": "2023-06-30T21:18:48Z",
       "side": 1,
       "message": "I don\u0027t think `--border-color` is semantically the right colour for this. I\u0027d rather have this as a separate color like `--minimal-hover-colour` or similar.",
+      "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ddc44e1_4f93f4e6",
+        "filename": "ui/src/assets/widgets/theme.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 2012010
+      },
+      "writtenOn": "2023-07-05T20:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03d53890_2bd8f8fc",
       "revId": "cd5f1342163b72d4a097666bf5c70e209e6a7c2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
