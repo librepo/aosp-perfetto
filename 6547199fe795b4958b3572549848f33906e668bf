@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9071b46_e2748a6f",
+        "filename": "src/trace_processor/db/column.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-05T11:11:22Z",
+      "side": 1,
+      "message": "Can you put this in the else branch and use PERFETTO_FATAL instead to print a nice error message?",
+      "range": {
+        "startLine": 364,
+        "startChar": 28,
+        "endLine": 365,
+        "endChar": 48
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cf38351_6f3b8cb0",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-05T11:11:22Z",
+      "side": 1,
+      "message": "This should not be necessary",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 80
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b182787_6b50143b",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-05T11:11:22Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 223,
+        "startChar": 26,
+        "endLine": 224,
+        "endChar": 48
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31edfdbf_44cdc32b",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/utils.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-05T11:11:22Z",
+      "side": 1,
+      "message": "As before, we should CHECK. We should also not register this function at all if regex is not supported in trace_processor_impl",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 389,
+        "endChar": 35
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6089499d_5d7956a7",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-05T11:11:22Z",
+      "side": 1,
+      "message": "nit: constexpr",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 9
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "109c1f48_25d3d2a0",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-05T11:11:22Z",
+      "side": 1,
+      "message": "This CHECK is probably not needed",
+      "range": {
+        "startLine": 462,
+        "startChar": 52,
+        "endLine": 464,
+        "endChar": 70
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f65cf55_532e9778",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-05T11:11:22Z",
+      "side": 1,
+      "message": "You haven\u0027t checked if value is a string so this can crash.",
+      "range": {
+        "startLine": 467,
+        "startChar": 27,
+        "endLine": 467,
+        "endChar": 43
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f4726bd_63f9ea74",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-05T11:11:22Z",
+      "side": 1,
+      "message": "Why not print this error message?",
+      "range": {
+        "startLine": 467,
+        "startChar": 10,
+        "endLine": 467,
+        "endChar": 48
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "498b0b2e_0df8e04f",
+        "filename": "src/trace_processor/util/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-05T11:11:22Z",
+      "side": 1,
+      "message": "You need to depend on default_deps as well.",
+      "range": {
+        "startLine": 171,
+        "startChar": 25,
+        "endLine": 172,
+        "endChar": 25
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed791a4_bc9d25aa",
+        "filename": "src/trace_processor/util/regex.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-05T11:11:22Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2f97a27_3349fed1",
+        "filename": "src/trace_processor/util/regex.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-05T11:11:22Z",
+      "side": 1,
+      "message": "This would likely work better as a small class instead:\n```\nclass Regex {\n public:\n  Regex(const char*);\n  bool Search(const char*);\n};\n```\n\nThis also needs comments on all the functions.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "6547199fe795b4958b3572549848f33906e668bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
