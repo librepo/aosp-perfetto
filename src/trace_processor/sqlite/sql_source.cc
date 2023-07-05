@@ -57,82 +57,8 @@ std::pair<uint32_t, uint32_t> UpdateLineAndColumnForOffset(
 
 }  // namespace
 
-SqlSource::SqlSource(std::string sql,
-                     std::string name,
-                     bool include_traceback_header,
-                     uint32_t line,
-                     uint32_t col)
-    : sql_(std::move(sql)),
-      name_(std::move(name)),
-      include_traceback_header_(include_traceback_header),
-      line_(line),
-      col_(col) {}
-
-SqlSource SqlSource::FromExecuteQuery(std::string sql) {
-  return SqlSource(std::move(sql), "File \"stdin\"", true, 1, 1);
-}
-
-SqlSource SqlSource::FromMetric(std::string sql, const std::string& name) {
-  return SqlSource(std::move(sql), "Metric \"" + name + "\"", true, 1, 1);
-}
-
-SqlSource SqlSource::FromFunction(std::string sql, const std::string& name) {
-  return SqlSource(std::move(sql), "Function \"" + name + "\"", false, 1, 1);
-}
-
-SqlSource SqlSource::FromMetricFile(std::string sql, const std::string& name) {
-  return SqlSource(std::move(sql), "Metric file \"" + name + "\"", false, 1, 1);
-}
-
-SqlSource SqlSource::FromModuleImport(std::string sql,
-                                      const std::string& module) {
-  return SqlSource(std::move(sql), "Module import \"" + module + "\"", false, 1,
-                   1);
-}
-
-SqlSource SqlSource::FromSpanJoin(std::string sql, const std::string& name) {
-  return SqlSource(std::move(sql), "Span Join Table \"" + name + "\"", false, 1,
-                   1);
-}
-
-SqlSource SqlSource::Substr(uint32_t offset, uint32_t len) const {
-  auto line_and_col = UpdateLineAndColumnForOffset(sql_, line_, col_, offset);
-  return SqlSource(sql_.substr(offset, len), name_, include_traceback_header_,
-                   line_and_col.first, line_and_col.second);
-}
-
-std::string SqlSource::AsTracebackFrame(
-    std::optional<uint32_t> opt_offset) const {
-  uint32_t offset = opt_offset.value_or(0);
-
-  size_t start_idx = offset - std::min<size_t>(128ul, offset);
-  if (offset > 0) {
-    size_t prev_nl = sql_.rfind('\n', offset - 1);
-    if (prev_nl != std::string::npos) {
-      start_idx = std::max(prev_nl + 1, start_idx);
-    }
-  }
-
-  size_t end_idx = std::min<size_t>(offset + 128ul, sql_.size());
-  size_t next_nl = sql_.find('\n', offset);
-  if (next_nl != std::string::npos) {
-    end_idx = std::min(next_nl, end_idx);
-  }
-  size_t caret_pos = offset - start_idx;
-
-  std::string header;
-  if (include_traceback_header_) {
-    header = "Traceback (most recent call last):\n";
-  }
-
-  auto line_and_col = UpdateLineAndColumnForOffset(sql_, line_, col_, offset);
-  std::string sql_segment = sql_.substr(start_idx, end_idx - start_idx);
-  std::string caret = std::string(caret_pos, ' ') + "^";
-  base::StackString<1024> str("%s  %s line %u col %u\n    %s\n    %s\n",
-                              header.c_str(), name_.c_str(), line_and_col.first,
-                              line_and_col.second, sql_segment.c_str(),
-                              caret.c_str());
-  return str.ToStdString();
+std::string SqlSource::AsTraceback(std::optional<uint32_t>) const {
+  return "";
 }
 
 }  // namespace trace_processor

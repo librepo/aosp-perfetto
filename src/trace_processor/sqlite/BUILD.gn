@@ -22,6 +22,8 @@ source_set("sqlite") {
     "db_sqlite_table.h",
     "query_cache.h",
     "scoped_db.h",
+    "raw_sql_source.cc",
+    "raw_sql_source.h",
     "sql_source.cc",
     "sql_source.h",
     "sql_stats_table.cc",

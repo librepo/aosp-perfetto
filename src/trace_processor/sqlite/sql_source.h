@@ -21,77 +21,44 @@
 #include <string>
 #include <string_view>
 #include <tuple>
+#include <vector>
+
+#include "src/trace_processor/sqlite/raw_sql_source.h"
 
 namespace perfetto {
 namespace trace_processor {
 
-// An SQL string which retains knowledge of the source of the SQL (i.e. stdlib
-// module, ExecuteQuery etc).
-//
-// The reason this class exists is to allow much better error messages as we
-// can not only render of the snippet of SQL which is failing but also point
-// to the correct line number in the context of the whole SQL file.
+// An SQL string (potentially expanded) which retains context about all
+// expansions. This allows generating error messages which contain full context
+// about exactly where the error happened and any expansions (macro, inline
+// functions) which may have happened.
 class SqlSource {
  public:
-  // Creates a SqlSource instance wrapping SQL passed to
-  // |TraceProcessor::ExecuteQuery|.
-  static SqlSource FromExecuteQuery(std::string sql);
-
-  // Creates a SqlSource instance wrapping SQL executed when running a metric.
-  static SqlSource FromMetric(std::string sql, const std::string& metric_file);
-
-  // Creates a SqlSource instance wrapping SQL executed when running a metric
-  // file (i.e. with RUN_METRIC).
-  static SqlSource FromMetricFile(std::string sql,
-                                  const std::string& metric_file);
-
-  // Creates a SqlSource instance wrapping SQL executed when importing a module.
-  static SqlSource FromModuleImport(std::string sql, const std::string& module);
-
-  // Creates a SqlSource instance wrapping SQL executed when running a function.
-  static SqlSource FromFunction(std::string sql, const std::string& function);
-
-  // Creates a SqlSource instance wrapping SQL executed when executing a SPAN
-  // JOIN.
-  static SqlSource FromSpanJoin(std::string sql,
-                                const std::string& span_join_table);
-
-  // Creates a SqlSource instance with the SQL taken as a substring starting at
-  // |offset| with |len| characters.
-  SqlSource Substr(uint32_t offset, uint32_t len) const;
-
   // Returns the this SqlSource instance as a string which can be appended as a
-  // "traceback" frame to an error message. Callers can pass an optional
-  // |offset| parameter which indicates the exact location of the error in the
-  // SQL string.
+  // "traceback" to an error message. Callers can pass an optional |offset|
+  // parameter which indicates the exact location of the error in the SQL
+  // string.
   //
   // Specifically, this string will include:
   //  a) context about the source of the SQL
   //  b) line and column number of the error
   //  c) a snippet of the SQL and a caret (^) character pointing to the location
   //     of the error.
-  std::string AsTracebackFrame(std::optional<uint32_t> offset) const;
+  std::string AsTraceback(std::optional<uint32_t> offset) const;
 
   // Returns the SQL backing this SqlSource instance;
   const std::string& sql() const { return sql_; }
 
-  bool operator==(const SqlSource& other) const {
-    return std::tie(sql_, line_, col_) ==
-           std::tie(other.sql_, other.line_, other.col_);
-  }
-
  private:
-  SqlSource(std::string sql,
-            std::string name,
-            bool include_traceback_header,
-            uint32_t line,
-            uint32_t col);
+  struct ExpansionNode {
+    uint32_t offset = 0;
+    uint32_t length = 0;
+    RawSqlSource raw_source;
+    std::vector<ExpansionNode> children;
+  };
 
   std::string sql_;
-  std::string name_;
-  bool include_traceback_header_ = false;
-  uint32_t line_ = 1;
-  uint32_t col_ = 1;
+  ExpansionNode root_;
 };
 
 }  // namespace trace_processor
