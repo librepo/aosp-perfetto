@@ -220,6 +220,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6bf35dee_f3675540",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-07-05T09:01:35Z",
+      "side": 1,
+      "message": "If you have run it on the whole file, why did it just change your added code?\n\nI would push for keeping the changes consistent with the file and the rest of our formatting norms, no strong opinions though 😊",
+      "parentUuid": "f33a686b_decb724c",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 2
+      },
+      "revId": "682c72cbd9c282b0b82e9b38cb3d4641509b34c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7f6aa50_f6c4da81",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
         "patchSetId": 3
