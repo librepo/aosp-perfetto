@@ -29,10 +29,11 @@ SELECT CREATE_FUNCTION(
 -- window starts at the first thread creation per <process, thread_name_prefix>.
 --
 -- @column process_name            Process name creating threads.
+-- @column pid                     Process pid creating threads.
 -- @column thread_name_prefix      String prefix of thread names created.
 -- @column max_count_per_sec       Max number of threads created within a time window.
 SELECT CREATE_VIEW_FUNCTION(
-    'ANDROID_THREAD_CREATION_SPAM(min_thread_dur FLOAT, window_dur FLOAT)',
+    'ANDROID_THREAD_CREATION_SPAM(min_thread_dur FLOAT, sliding_window_dur FLOAT)',
     'process_name STRING, pid INT, thread_name_prefix STRING, max_count_per_sec INT',
     '
     WITH
@@ -46,7 +47,7 @@ SELECT CREATE_VIEW_FUNCTION(
             OVER (
               PARTITION BY upid, thread.name
               ORDER BY thread.start_ts
-              RANGE BETWEEN CURRENT ROW AND CAST($window_dur AS INT64) FOLLOWING
+              RANGE BETWEEN CURRENT ROW AND CAST($sliding_window_dur AS INT64) FOLLOWING
             ) AS count
         FROM thread
         JOIN process
