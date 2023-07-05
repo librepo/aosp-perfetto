@@ -16,6 +16,52 @@
       "message": "This change is ready for review.",
       "revId": "c748b36522de26955ac6ca5c024969c6af6b2e2c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a762969_e9b7b089",
+        "filename": "src/trace_processor/importers/common/clock_converter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-05T15:39:43Z",
+      "side": 1,
+      "message": "If the function is for tests it should be in the name, i.e SetTimezoneOffsetForTests",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 24
+      },
+      "revId": "c748b36522de26955ac6ca5c024969c6af6b2e2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbe3e4e5_73f5dec0",
+        "filename": "src/trace_processor/importers/common/clock_converter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-05T15:39:43Z",
+      "side": 1,
+      "message": "uint32_t",
+      "range": {
+        "startLine": 93,
+        "startChar": 16,
+        "endLine": 93,
+        "endChar": 19
+      },
+      "revId": "c748b36522de26955ac6ca5c024969c6af6b2e2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
