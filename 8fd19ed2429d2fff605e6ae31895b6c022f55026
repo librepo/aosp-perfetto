@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6261b3fe_5af2092d",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-05T14:09:29Z",
+      "side": 1,
+      "message": "ftrace_event not ftrace",
+      "range": {
+        "startLine": 976,
+        "startChar": 49,
+        "endLine": 976,
+        "endChar": 55
+      },
+      "revId": "8fd19ed2429d2fff605e6ae31895b6c022f55026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
