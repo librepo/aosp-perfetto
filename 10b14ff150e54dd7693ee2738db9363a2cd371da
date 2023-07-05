@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44db5b69_40bc45c9",
+        "filename": "src/trace_processor/util/regex.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-05T14:11:31Z",
+      "side": 1,
+      "message": "nit: Create would be more appropriate",
+      "range": {
+        "startLine": 64,
+        "startChar": 31,
+        "endLine": 64,
+        "endChar": 34
+      },
+      "revId": "10b14ff150e54dd7693ee2738db9363a2cd371da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
