@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b08f190_a22e429e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-05T16:06:33Z",
+      "side": 1,
+      "message": "Removing reviewers as I will be revising this patch to merge the janky frame presentation and the top-level event latency tracks.",
+      "revId": "f892856907ead18a65f5ea9ef143655bd4e8cb60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
