@@ -40,6 +40,14 @@ import {Section} from '../../frontend/widgets/section';
 import {SqlRef} from '../../frontend/widgets/sql_ref';
 import {Timestamp} from '../../frontend/widgets/timestamp';
 import {dictToTreeNodes, Tree} from '../../frontend/widgets/tree';
+import {
+  getSliceForTrack,
+  getTopLevelJankSlice,
+  TopLevelJankSlice,
+} from './scroll_jank_slices';
+import {
+  TopLevelEventLatencyTrack,
+} from './top_level_janky_event_latencies_track';
 
 interface Data {
   name: string;
@@ -58,7 +66,9 @@ interface Data {
 export class ScrollJankV3DetailsPanel extends
     BottomTab<GenericSliceDetailsTabConfig> {
   static readonly kind = 'org.perfetto.ScrollJankV3DetailsPanel';
+  loaded = false;
   data: Data|undefined;
+  private topLevelJankSlice?: TopLevelJankSlice;
 
   static create(args: NewBottomTabArgs): ScrollJankV3DetailsPanel {
     return new ScrollJankV3DetailsPanel(args);
@@ -97,7 +107,16 @@ export class ScrollJankV3DetailsPanel extends
       eventLatencyId: iter.eventLatencyId,
     };
 
+    await this.loadLinks();
+    this.loaded = true;
     raf.scheduleFullRedraw();
+  }
+
+  private async loadLinks() {
+    if (exists(this.data)) {
+      this.topLevelJankSlice =
+          await getTopLevelJankSlice(this.engine, this.data.eventLatencyId);
+    }
   }
 
   private renderMetricsDictionary(): m.Child[] {
@@ -111,7 +130,12 @@ export class ScrollJankV3DetailsPanel extends
       metrics['Frame Presentation Delay Duration'] =
           m(Duration, {dur: tpDurationFromSql(this.data.dur)});
       metrics['Frames Delayed'] = this.data.delayedFrameCount;
-      metrics['Original Event Latency'] = this.data.eventLatencyId;
+      metrics['Original Event Latency'] = exists(this.topLevelJankSlice) ?
+          getSliceForTrack(
+              this.topLevelJankSlice,
+              TopLevelEventLatencyTrack.kind,
+              sqlValueToString(this.data.eventLatencyId)) :
+          this.data.eventLatencyId;
     }
 
 
@@ -178,7 +202,7 @@ export class ScrollJankV3DetailsPanel extends
   }
 
   isLoading() {
-    return this.data === undefined;
+    return !this.loaded;
   }
 
   renderTabCanvas() {
