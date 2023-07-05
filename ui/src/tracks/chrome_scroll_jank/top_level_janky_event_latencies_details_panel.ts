@@ -23,6 +23,7 @@ import {
   TPTime,
   tpTimeFromSql,
 } from '../../common/time';
+import {raf} from '../../core/raf_scheduler';
 import {
   BottomTab,
   bottomTabRegistry,
@@ -50,9 +51,14 @@ import {
 } from './event_latency_slice';
 import {ScrollJankPluginState} from './index';
 import {
+  getJankIntervalSlice,
+  getSliceForTrack,
+  JankIntervalSlice,
+} from './scroll_jank_slices';
+import {ScrollJankV3Track} from './scroll_jank_v3_track';
+import {
   TopLevelEventLatencyTrack,
 } from './top_level_janky_event_latencies_track';
-import {raf} from '../../core/raf_scheduler';
 
 interface Data {
   id: number;
@@ -84,6 +90,7 @@ export class JankyEventLatenciesDetailsPanel extends
   private eventLatencySliceDetails?: EventLatencySlice;
   private causeSliceDetails?: EventLatencySlice;
   private subcauseSliceDetails?: EventLatencySlice;
+  private jankyIntervalSlice?: JankIntervalSlice;
 
   data: Data|undefined;
 
@@ -151,6 +158,8 @@ export class JankyEventLatenciesDetailsPanel extends
     this.sliceDetails = await getSliceDetails(this.engine, this.config.id);
     this.eventLatencySliceDetails =
         await getEventLatencySlice(this.engine, this.config.id);
+    this.jankyIntervalSlice =
+        await getJankIntervalSlice(this.engine, this.config.id);
 
     if (this.hasCause()) {
       this.causeSliceDetails = await getEventLatencyDescendantSlice(
@@ -211,6 +220,15 @@ export class JankyEventLatenciesDetailsPanel extends
         }));
       }
     }
+    if (exists(this.jankyIntervalSlice)) {
+      details.push(m(TreeNode, {
+        left: getSliceForTrack(
+            this.jankyIntervalSlice,
+            ScrollJankV3Track.kind,
+            'Janky Frame Presentation details'),
+        right: '',
+      }));
+    }
 
     // TODO(b/278844325): add links to the correct process/track for cause.
 
@@ -246,7 +264,7 @@ export class JankyEventLatenciesDetailsPanel extends
   }
 
   isLoading() {
-    return this.loaded;
+    return !this.loaded;
   }
 
   renderTabCanvas() {
