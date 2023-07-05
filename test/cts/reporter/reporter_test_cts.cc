@@ -42,6 +42,7 @@ TEST(PerfettoReporterTest, TestEndToEndReport) {
   trace_config.add_buffers()->set_size_kb(1024);
   trace_config.set_duration_ms(200);
   trace_config.set_allow_user_build_tracing(true);
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 
   auto* ds_config = trace_config.add_data_sources()->mutable_config();
   ds_config->set_name("android.perfetto.FakeProducer");
@@ -72,6 +73,47 @@ TEST(PerfettoReporterTest, TestEndToEndReport) {
   auto perfetto_proc = Exec("perfetto",
                             {
                                 "--upload",
+=======
+  trace_config.set_unique_session_name("TestEndToEndReport");
+
+  // Make the trace as small as possible (see b/282508742).
+  auto* builtin = trace_config.mutable_builtin_data_sources();
+  builtin->set_disable_clock_snapshotting(true);
+  builtin->set_disable_system_info(true);
+  builtin->set_disable_service_events(true);
+  builtin->set_disable_chunk_usage_histograms(true);
+
+  auto* ds_config = trace_config.add_data_sources()->mutable_config();
+  ds_config->set_name("android.perfetto.FakeProducer");
+  ds_config->set_target_buffer(0);
+
+  base::Uuid uuid = base::Uuidv4();
+  trace_config.set_trace_uuid_lsb(uuid.lsb());
+  trace_config.set_trace_uuid_msb(uuid.msb());
+
+  static constexpr uint32_t kRandomSeed = 42;
+  static constexpr uint32_t kEventCount = 1;
+  static constexpr uint32_t kMessageSizeBytes = 2;
+  ds_config->mutable_for_testing()->set_seed(kRandomSeed);
+  ds_config->mutable_for_testing()->set_message_count(kEventCount);
+  ds_config->mutable_for_testing()->set_message_size(kMessageSizeBytes);
+  ds_config->mutable_for_testing()->set_send_batch_on_register(true);
+
+  auto* report_config = trace_config.mutable_android_report_config();
+  report_config->set_reporter_service_package("android.perfetto.cts.reporter");
+  report_config->set_reporter_service_class(
+      "android.perfetto.cts.reporter.PerfettoReportService");
+  report_config->set_use_pipe_in_framework_for_testing(true);
+
+  // We have to construct all the processes we want to fork before we start the
+  // service with |StartServiceIfRequired()|. this is because it is unsafe
+  // (could deadlock) to fork after we've spawned some threads which might
+  // printf (and thus hold locks).
+  auto perfetto_proc = Exec("perfetto",
+                            {
+                                "--upload",
+                                "--no-guardrails",
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
                                 "-c",
                                 "-",
                             },

@@ -572,6 +572,7 @@ TEST(BitVectorUnittest, Builder) {
   ASSERT_FALSE(bv.IsSet(2));
 }
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 TEST(BitVectorUnittest, BuilderStressTest) {
   // Space for 128 words and 1 bit
   uint32_t size = 8 * 1024 + 1;
@@ -607,6 +608,61 @@ TEST(BitVectorUnittest, BuilderStressTest) {
   builder.Append(1);
 
   BitVector bv = std::move(builder).Build();
+=======
+TEST(BitVectorUnittest, BuilderCountSetBits) {
+  // 16 words and 1 bit
+  BitVector::Builder builder(1025);
+
+  // 100100011010001010110011110001001 as a hex literal, with 15 set bits.
+  uint64_t word = 0x123456789;
+  for (uint32_t i = 0; i < 16; ++i) {
+    builder.AppendWord(word);
+  }
+  builder.Append(1);
+  BitVector bv = std::move(builder).Build();
+
+  ASSERT_EQ(bv.CountSetBits(500), 120u);
+  ASSERT_EQ(bv.CountSetBits(), 16 * 15 + 1u);
+}
+
+TEST(BitVectorUnittest, BuilderStressTest) {
+  // Space for 128 words and 1 bit
+  uint32_t size = 8 * 1024 + 1;
+  BitVector::Builder builder(size);
+
+  // 15 full words + 40 bits
+  for (uint32_t i = 0; i < 1000; ++i) {
+    builder.Append(1);
+  }
+  ASSERT_EQ(builder.BitsUntilFull(), size - 1000);
+
+  // 24 bits to hit word boundary. We filled 16 words now.
+  for (uint32_t i = 0; i < 24; ++i) {
+    builder.Append(0);
+  }
+  ASSERT_EQ(builder.BitsUntilFull(), size - 1024);
+  ASSERT_EQ(builder.BitsUntilWordBoundaryOrFull(), 0u);
+
+  // 100100011010001010110011110001001 as a hex literal, with 15 set bits.
+  uint64_t word = 0x123456789;
+
+  // Add all of the remaining words.
+  ASSERT_EQ(builder.BitsInCompleteWordsUntilFull(), (128 - 16) * 64u);
+  ASSERT_EQ(builder.BitsUntilFull(), (128 - 16) * 64u + 1);
+  for (uint32_t i = 0; i < (128 - 16); ++i) {
+    builder.AppendWord(word);
+  }
+
+  ASSERT_EQ(builder.BitsUntilWordBoundaryOrFull(), 0u);
+  ASSERT_EQ(builder.BitsUntilFull(), 1u);
+
+  // One last bit.
+  builder.Append(1);
+
+  BitVector bv = std::move(builder).Build();
+
+  ASSERT_EQ(bv.CountSetBits(), 2681u);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   ASSERT_EQ(bv.size(), 8u * 1024u + 1u);
 
   ASSERT_TRUE(bv.IsSet(0));

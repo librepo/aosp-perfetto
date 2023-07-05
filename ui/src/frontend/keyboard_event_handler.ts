@@ -14,6 +14,7 @@
 
 import {Actions} from '../common/actions';
 import {Area} from '../common/state';
+import {TPTime} from '../common/time';
 
 import {Flow, globals} from './globals';
 import {toggleHelp} from './help_modal';
@@ -23,7 +24,8 @@ import {
 } from './scroll_helper';
 import {executeSearch} from './search_handler';
 
-const INSTANT_FOCUS_DURATION_S = 1 / 1e9;  // 1 ns.
+const INSTANT_FOCUS_DURATION = 1n;
+const INCOMPLETE_SLICE_DURATION = 30_000n;
 type Direction = 'Forward'|'Backward';
 
 // Handles all key events than are not handled by the
@@ -55,8 +57,13 @@ export function handleKey(e: KeyboardEvent, down: boolean): boolean {
     if (selection !== null && selection.kind === 'AREA') {
       const area = globals.state.areas[selection.areaId];
       const coversEntireTimeRange =
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
           globals.state.traceTime.startSec === area.startSec &&
           globals.state.traceTime.endSec === area.endSec;
+=======
+          globals.state.traceTime.start === area.start &&
+          globals.state.traceTime.end === area.end;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       if (!coversEntireTimeRange) {
         // If the current selection is an area which does not cover the entire
         // time range, preserve the list of selected tracks and expand the time
@@ -71,10 +78,18 @@ export function handleKey(e: KeyboardEvent, down: boolean): boolean {
       // If the current selection is not an area, select all.
       tracksToSelect = Object.keys(globals.state.tracks);
     }
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     globals.dispatch(Actions.selectArea({
       area: {
         startSec: globals.state.traceTime.startSec,
         endSec: globals.state.traceTime.endSec,
+=======
+    const {start, end} = globals.state.traceTime;
+    globals.dispatch(Actions.selectArea({
+      area: {
+        start,
+        end,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
         tracks: tracksToSelect,
       },
     }));
@@ -201,8 +216,13 @@ function moveByFocusedFlow(direction: Direction): void {
   }
 }
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 function findTimeRangeOfSelection(): {startTs: number, endTs: number} {
+=======
+function findTimeRangeOfSelection(): {startTs: TPTime, endTs: TPTime} {
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   const selection = globals.state.currentSelection;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   let startTs = -1;
   let endTs = -1;
   if (selection === null) {
@@ -251,6 +271,58 @@ function findTimeRangeOfSelection(): {startTs: number, endTs: number} {
       endTs = startTs + selection.durationS;
     } else {
       endTs = startTs + INSTANT_FOCUS_DURATION_S;
+=======
+  let startTs = -1n;
+  let endTs = -1n;
+  if (selection === null) {
+    return {startTs, endTs};
+  } else if (selection.kind === 'SLICE' || selection.kind === 'CHROME_SLICE') {
+    const slice = globals.sliceDetails;
+    if (slice.ts && slice.dur !== undefined && slice.dur > 0) {
+      startTs = slice.ts;
+      endTs = startTs + slice.dur;
+    } else if (slice.ts) {
+      startTs = slice.ts;
+      // This will handle either:
+      // a)slice.dur === -1 -> unfinished slice
+      // b)slice.dur === 0  -> instant event
+      endTs = slice.dur === -1n ? startTs + INCOMPLETE_SLICE_DURATION :
+                                  startTs + INSTANT_FOCUS_DURATION;
+    }
+  } else if (selection.kind === 'THREAD_STATE') {
+    const threadState = globals.threadStateDetails;
+    if (threadState.ts && threadState.dur) {
+      startTs = threadState.ts;
+      endTs = startTs + threadState.dur;
+    }
+  } else if (selection.kind === 'COUNTER') {
+    startTs = selection.leftTs;
+    endTs = selection.rightTs;
+  } else if (selection.kind === 'AREA') {
+    const selectedArea = globals.state.areas[selection.areaId];
+    if (selectedArea) {
+      startTs = selectedArea.start;
+      endTs = selectedArea.end;
+    }
+  } else if (selection.kind === 'NOTE') {
+    const selectedNote = globals.state.notes[selection.id];
+    // Notes can either be default or area notes. Area notes are handled
+    // above in the AREA case.
+    if (selectedNote && selectedNote.noteType === 'DEFAULT') {
+      startTs = selectedNote.timestamp;
+      endTs = selectedNote.timestamp + INSTANT_FOCUS_DURATION;
+    }
+  } else if (selection.kind === 'LOG') {
+    // TODO(hjd): Make focus selection work for logs.
+  } else if (
+      selection.kind === 'DEBUG_SLICE' ||
+      selection.kind === 'TOP_LEVEL_SCROLL') {
+    startTs = selection.start;
+    if (selection.duration > 0) {
+      endTs = startTs + selection.duration;
+    } else {
+      endTs = startTs + INSTANT_FOCUS_DURATION;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     }
   }
 
@@ -260,12 +332,12 @@ function findTimeRangeOfSelection(): {startTs: number, endTs: number} {
 
 function lockSliceSpan(persistent = false) {
   const range = findTimeRangeOfSelection();
-  if (range.startTs !== -1 && range.endTs !== -1 &&
+  if (range.startTs !== -1n && range.endTs !== -1n &&
       globals.state.currentSelection !== null) {
     const tracks = globals.state.currentSelection.trackId ?
         [globals.state.currentSelection.trackId] :
         [];
-    const area: Area = {startSec: range.startTs, endSec: range.endTs, tracks};
+    const area: Area = {start: range.startTs, end: range.endTs, tracks};
     globals.dispatch(Actions.markArea({area, persistent}));
   }
 }
@@ -275,7 +347,11 @@ export function findCurrentSelection() {
   if (selection === null) return;
 
   const range = findTimeRangeOfSelection();
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   if (range.startTs !== -1 && range.endTs !== -1) {
+=======
+  if (range.startTs !== -1n && range.endTs !== -1n) {
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     focusHorizontalRange(range.startTs, range.endTs);
   }
 

@@ -15,6 +15,7 @@
 import m from 'mithril';
 
 import {ColumnType} from '../../common/query_result';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {
   BottomTab,
   bottomTabRegistry,
@@ -94,6 +95,78 @@ export class DebugSliceDetailsTab extends BottomTab<DebugSliceDetalsTabConfig> {
     }
     return m(
         'div.details-panel',
+=======
+import {tpDurationFromSql, tpTimeFromSql} from '../../common/time';
+import {
+  BottomTab,
+  bottomTabRegistry,
+  NewBottomTabArgs,
+} from '../../frontend/bottom_tab';
+import {globals} from '../../frontend/globals';
+import {asTPTimestamp} from '../../frontend/sql_types';
+import {Duration} from '../../frontend/widgets/duration';
+import {Timestamp} from '../../frontend/widgets/timestamp';
+import {dictToTree} from '../../frontend/widgets/tree';
+
+import {ARG_PREFIX} from './add_debug_track_menu';
+
+interface DebugSliceDetailsTabConfig {
+  sqlTableName: string;
+  id: number;
+}
+
+function SqlValueToString(val: ColumnType) {
+  if (val instanceof Uint8Array) {
+    return `<blob length=${val.length}>`;
+  }
+  if (val === null) {
+    return 'NULL';
+  }
+  return val.toString();
+}
+
+export class DebugSliceDetailsTab extends
+    BottomTab<DebugSliceDetailsTabConfig> {
+  static readonly kind = 'org.perfetto.DebugSliceDetailsTab';
+
+  data: {[key: string]: ColumnType}|undefined;
+
+  static create(args: NewBottomTabArgs): DebugSliceDetailsTab {
+    return new DebugSliceDetailsTab(args);
+  }
+
+  constructor(args: NewBottomTabArgs) {
+    super(args);
+
+    this.engine
+        .query(`select * from ${this.config.sqlTableName} where id = ${
+            this.config.id}`)
+        .then((queryResult) => {
+          this.data = queryResult.firstRow({});
+          globals.rafScheduler.scheduleFullRedraw();
+        });
+  }
+
+  viewTab() {
+    if (this.data === undefined) {
+      return m('h2', 'Loading');
+    }
+    const left = dictToTree({
+      'Name': this.data['name'] as string,
+      'Start time':
+          m(Timestamp, {ts: asTPTimestamp(tpTimeFromSql(this.data['ts']))}),
+      'Duration': m(Duration, {dur: tpDurationFromSql(this.data['dur'])}),
+      'Debug slice id': `${this.config.sqlTableName}[${this.config.id}]`,
+    });
+    const args: {[key: string]: m.Child} = {};
+    for (const key of Object.keys(this.data)) {
+      if (key.startsWith(ARG_PREFIX)) {
+        args[key.substr(ARG_PREFIX.length)] = SqlValueToString(this.data[key]);
+      }
+    }
+    return m(
+        '.details-panel',
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
         m('header.overview', m('span', 'Debug Slice')),
         m('.details-table-multicolumn',
           {

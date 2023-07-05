@@ -14,6 +14,7 @@
 
 import m from 'mithril';
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {timeToCode} from '../../common/time';
 import {toTraceTime, TPTimestamp} from '../sql_types';
 
@@ -24,5 +25,17 @@ interface TimestampAttrs {
 export class Timestamp implements m.ClassComponent<TimestampAttrs> {
   view(vnode: m.Vnode<TimestampAttrs>) {
     return timeToCode(toTraceTime(vnode.attrs.ts));
+=======
+import {tpTimeToCode} from '../../common/time';
+import {toTraceTime, TPTimestamp} from '../sql_types';
+
+interface TimestampAttrs {
+  ts: TPTimestamp;
+}
+
+export class Timestamp implements m.ClassComponent<TimestampAttrs> {
+  view(vnode: m.Vnode<TimestampAttrs>) {
+    return tpTimeToCode(toTraceTime(vnode.attrs.ts));
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 }

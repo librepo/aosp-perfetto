@@ -159,7 +159,11 @@ export class QueryError extends Error {
 
 // One row extracted from an SQL result:
 export interface Row {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   [key: string]: ColumnType;
+=======
+  [key: string]: ColumnType|undefined;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }
 
 // The methods that any iterator has to implement.

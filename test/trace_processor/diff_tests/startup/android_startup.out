@@ -42,7 +42,12 @@ android_startup {
         package_name: "com.google.android.calendar"
         apk_version_code: 123
         debuggable: false
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
       }
+=======
+      },
+      pid: 3
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     }
     report_fully_drawn {
       dur_ns: 198

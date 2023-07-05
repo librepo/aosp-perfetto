@@ -290,7 +290,11 @@ void TestHelper::OnTraceStats(bool, const TraceStats&) {}
 
 void TestHelper::OnObservableEvents(const ObservableEvents&) {}
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 void TestHelper::OnSessionCloned(bool, const std::string&) {}
+=======
+void TestHelper::OnSessionCloned(const OnSessionClonedArgs&) {}
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 // static
 const char* TestHelper::GetDefaultModeConsumerSocketName() {

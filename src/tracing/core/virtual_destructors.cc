@@ -38,6 +38,10 @@ SharedMemoryArbiter::~SharedMemoryArbiter() = default;
 
 // TODO(primiano): make pure virtual after various 3way patches.
 void ConsumerEndpoint::CloneSession(TracingSessionID) {}
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 void Consumer::OnSessionCloned(bool, const std::string&) {}
+=======
+void Consumer::OnSessionCloned(const OnSessionClonedArgs&) {}
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 }  // namespace perfetto

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {TimeSpan} from '../common/time';
 
 import {getStepSize, Tick, TickGenerator, TickType} from './gridline_helper';
@@ -21,37 +22,136 @@ const pattern1 = '|....:....';
 const pattern2 = '|.:.';
 const pattern5 = '|....';
 const timeScale = new TimeScale(new TimeSpan(0, 1), [1, 2]);
+=======
+import {TPTimeSpan} from '../common/time';
+
+import {getPattern, TickGenerator, TickType} from './gridline_helper';
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 test('gridline helper to have sensible step sizes', () => {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   expect(getStepSize(10, 14)).toEqual([1, pattern1]);
   expect(getStepSize(30, 14)).toEqual([5, pattern5]);
   expect(getStepSize(60, 14)).toEqual([5, pattern5]);
   expect(getStepSize(100, 14)).toEqual([10, pattern1]);
+=======
+  expect(getPattern(1n)).toEqual([1n, '|']);
+  expect(getPattern(2n)).toEqual([2n, '|:']);
+  expect(getPattern(3n)).toEqual([5n, '|....']);
+  expect(getPattern(4n)).toEqual([5n, '|....']);
+  expect(getPattern(5n)).toEqual([5n, '|....']);
+  expect(getPattern(7n)).toEqual([10n, '|....:....']);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   expect(getStepSize(10, 21)).toEqual([0.5, pattern5]);
   expect(getStepSize(30, 21)).toEqual([2, pattern2]);
   expect(getStepSize(60, 21)).toEqual([5, pattern5]);
   expect(getStepSize(100, 21)).toEqual([5, pattern5]);
+=======
+  expect(getPattern(10n)).toEqual([10n, '|....:....']);
+  expect(getPattern(20n)).toEqual([20n, '|.:.']);
+  expect(getPattern(50n)).toEqual([50n, '|....']);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   expect(getStepSize(10, 3)).toEqual([5, pattern5]);
   expect(getStepSize(30, 3)).toEqual([10, pattern1]);
   expect(getStepSize(60, 3)).toEqual([20, pattern2]);
   expect(getStepSize(100, 3)).toEqual([50, pattern5]);
 
   expect(getStepSize(800, 4)).toEqual([200, pattern2]);
+=======
+  expect(getPattern(100n)).toEqual([100n, '|....:....']);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 });
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 test('gridline helper to scale to very small and very large values', () => {
   expect(getStepSize(.01, 14)).toEqual([.001, pattern1]);
   expect(getStepSize(10000, 14)).toEqual([1000, pattern1]);
 });
+=======
+describe('TickGenerator', () => {
+  it('can generate ticks with span starting at origin', () => {
+    const tickGen = new TickGenerator(new TPTimeSpan(0n, 10n), 1);
+    const expected = [
+      {type: TickType.MAJOR, time: 0n},
+      {type: TickType.MINOR, time: 1n},
+      {type: TickType.MINOR, time: 2n},
+      {type: TickType.MINOR, time: 3n},
+      {type: TickType.MINOR, time: 4n},
+      {type: TickType.MEDIUM, time: 5n},
+      {type: TickType.MINOR, time: 6n},
+      {type: TickType.MINOR, time: 7n},
+      {type: TickType.MINOR, time: 8n},
+      {type: TickType.MINOR, time: 9n},
+    ];
+    const actual = Array.from(tickGen!);
+    expect(actual).toStrictEqual(expected);
+    expect(tickGen!.digits).toEqual(8);
+  });
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 test('gridline helper to always return a reasonable number of steps', () => {
   for (let i = 1; i <= 1000; i++) {
     const [stepSize, _] = getStepSize(i, 14);
     expect(Math.round(i / stepSize)).toBeGreaterThanOrEqual(6);
     expect(Math.round(i / stepSize)).toBeLessThanOrEqual(14);
   }
+=======
+  it('can generate ticks when span has an offset', () => {
+    const tickGen = new TickGenerator(new TPTimeSpan(10n, 20n), 1);
+    const expected = [
+      {type: TickType.MAJOR, time: 10n},
+      {type: TickType.MINOR, time: 11n},
+      {type: TickType.MINOR, time: 12n},
+      {type: TickType.MINOR, time: 13n},
+      {type: TickType.MINOR, time: 14n},
+      {type: TickType.MEDIUM, time: 15n},
+      {type: TickType.MINOR, time: 16n},
+      {type: TickType.MINOR, time: 17n},
+      {type: TickType.MINOR, time: 18n},
+      {type: TickType.MINOR, time: 19n},
+    ];
+    const actual = Array.from(tickGen!);
+    expect(actual).toStrictEqual(expected);
+    expect(tickGen!.digits).toEqual(8);
+  });
+
+  it('can generate ticks when span is large', () => {
+    const tickGen =
+        new TickGenerator(new TPTimeSpan(1000000000n, 2000000000n), 1);
+    const expected = [
+      {type: TickType.MAJOR, time: 1000000000n},
+      {type: TickType.MINOR, time: 1100000000n},
+      {type: TickType.MINOR, time: 1200000000n},
+      {type: TickType.MINOR, time: 1300000000n},
+      {type: TickType.MINOR, time: 1400000000n},
+      {type: TickType.MEDIUM, time: 1500000000n},
+      {type: TickType.MINOR, time: 1600000000n},
+      {type: TickType.MINOR, time: 1700000000n},
+      {type: TickType.MINOR, time: 1800000000n},
+      {type: TickType.MINOR, time: 1900000000n},
+    ];
+    const actual = Array.from(tickGen!);
+    expect(actual).toStrictEqual(expected);
+    expect(tickGen!.digits).toEqual(0);
+  });
+
+  it('throws an error when timespan duration is 0', () => {
+    expect(() => {
+      new TickGenerator(new TPTimeSpan(0n, 0n), 1);
+    }).toThrow(Error);
+  });
+
+  it('throws an error when max ticks is 0', () => {
+    expect(() => {
+      new TickGenerator(new TPTimeSpan(0n, 1n), 0);
+    }).toThrow(Error);
+  });
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 });
 
 describe('TickGenerator with range 0.0-1.0 and room for 2 labels', () => {

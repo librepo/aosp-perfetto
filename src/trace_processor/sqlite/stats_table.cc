@@ -25,9 +25,13 @@ namespace trace_processor {
 StatsTable::StatsTable(sqlite3*, const TraceStorage* storage)
     : storage_(storage) {}
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 void StatsTable::RegisterTable(sqlite3* db, const TraceStorage* storage) {
   SqliteTable::Register<StatsTable>(db, storage, "stats", RegistrationFlags{});
 }
+=======
+StatsTable::~StatsTable() = default;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 util::Status StatsTable::Init(int, const char* const*, Schema* schema) {
   *schema = Schema(
@@ -47,8 +51,8 @@ util::Status StatsTable::Init(int, const char* const*, Schema* schema) {
   return util::OkStatus();
 }
 
-std::unique_ptr<SqliteTable::Cursor> StatsTable::CreateCursor() {
-  return std::unique_ptr<SqliteTable::Cursor>(new Cursor(this));
+std::unique_ptr<SqliteTable::BaseCursor> StatsTable::CreateCursor() {
+  return std::unique_ptr<SqliteTable::BaseCursor>(new Cursor(this));
 }
 
 int StatsTable::BestIndex(const QueryConstraints&, BestIndexInfo*) {
@@ -56,8 +60,15 @@ int StatsTable::BestIndex(const QueryConstraints&, BestIndexInfo*) {
 }
 
 StatsTable::Cursor::Cursor(StatsTable* table)
-    : SqliteTable::Cursor(table), table_(table), storage_(table->storage_) {}
+    : SqliteTable::BaseCursor(table),
+      table_(table),
+      storage_(table->storage_) {}
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+StatsTable::Cursor::~Cursor() = default;
+
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 base::Status StatsTable::Cursor::Filter(const QueryConstraints&,
                                         sqlite3_value**,
                                         FilterHistory) {

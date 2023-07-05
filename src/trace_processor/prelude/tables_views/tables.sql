@@ -20,4 +20,10 @@ CREATE TABLE debug_slices(
   ts BIGINT,
   dur BIGINT,
   depth BIGINT
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 );
+=======
+);
+
+CREATE VIRTUAL TABLE window USING window();
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)

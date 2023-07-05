@@ -27,6 +27,7 @@ import {
   PivotTableResult,
   SortDirection,
 } from '../common/state';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {fromNs, timeToCode} from '../common/time';
 
 import {globals} from './globals';
@@ -200,6 +201,181 @@ export class PivotTable extends Panel<PivotTableAttrs> {
         (column.column === 'dur' || column.column === 'thread_dur')) {
       if (typeof value === 'number') {
         return timeToCode(fromNs(value));
+=======
+import {tpTimeToCode} from '../common/time';
+
+import {globals} from './globals';
+import {Panel} from './panel';
+import {
+  aggregationIndex,
+  areaFilter,
+  extractArgumentExpression,
+  sliceAggregationColumns,
+  tables,
+} from './pivot_table_query_generator';
+import {
+  Aggregation,
+  AggregationFunction,
+  columnKey,
+  PivotTree,
+  TableColumn,
+} from './pivot_table_types';
+import {PopupMenuButton, popupMenuIcon, PopupMenuItem} from './popup_menu';
+import {runQueryInNewTab} from './query_result_tab';
+import {ReorderableCell, ReorderableCellGroup} from './reorderable_cells';
+import {AttributeModalHolder} from './tables/attribute_modal_holder';
+
+
+interface PathItem {
+  tree: PivotTree;
+  nextKey: ColumnType;
+}
+
+interface PivotTableAttrs {
+  selectionArea: PivotTableAreaState;
+}
+
+interface DrillFilter {
+  column: TableColumn;
+  value: ColumnType;
+}
+
+function drillFilterColumnName(column: TableColumn): string {
+  switch (column.kind) {
+    case 'argument':
+      return extractArgumentExpression(column.argument, 'slice');
+    case 'regular':
+      return `${column.table}.${column.column}`;
+  }
+}
+
+// Convert DrillFilter to SQL condition to be used in WHERE clause.
+function renderDrillFilter(filter: DrillFilter): string {
+  const column = drillFilterColumnName(filter.column);
+  if (filter.value === null) {
+    return `${column} IS NULL`;
+  } else if (typeof filter.value === 'number') {
+    return `${column} = ${filter.value}`;
+  } else if (filter.value instanceof Uint8Array) {
+    throw new Error(`BLOB as DrillFilter not implemented`);
+  } else if (typeof filter.value === 'bigint') {
+    return `${column} = ${filter.value}`;
+  }
+  return `${column} = ${sqliteString(filter.value)}`;
+}
+
+function readableColumnName(column: TableColumn) {
+  switch (column.kind) {
+    case 'argument':
+      return `Argument ${column.argument}`;
+    case 'regular':
+      return `${column.table}.${column.column}`;
+  }
+}
+
+export function markFirst(index: number) {
+  if (index === 0) {
+    return '.first';
+  }
+  return '';
+}
+
+export class PivotTable extends Panel<PivotTableAttrs> {
+  constructor() {
+    super();
+    this.attributeModalHolder = new AttributeModalHolder((arg) => {
+      globals.dispatch(Actions.setPivotTablePivotSelected({
+        column: {kind: 'argument', argument: arg},
+        selected: true,
+      }));
+      globals.dispatch(
+          Actions.setPivotTableQueryRequested({queryRequested: true}));
+    });
+  }
+
+  get pivotState() {
+    return globals.state.nonSerializableState.pivotTable;
+  }
+  get constrainToArea() {
+    return globals.state.nonSerializableState.pivotTable.constrainToArea;
+  }
+
+  renderCanvas(): void {}
+
+  renderDrillDownCell(area: Area, filters: DrillFilter[]) {
+    return m(
+        'td',
+        m('button',
+          {
+            title: 'All corresponding slices',
+            onclick: () => {
+              const queryFilters = filters.map(renderDrillFilter);
+              if (this.constrainToArea) {
+                queryFilters.push(areaFilter(area));
+              }
+              const query = `
+                select slice.* from slice
+                left join thread_track on slice.track_id = thread_track.id
+                left join thread using (utid)
+                left join process using (upid)
+                where ${queryFilters.join(' and \n')}
+              `;
+              // TODO(ddrone): the UI of running query as if it was a canned or
+              // custom query is a temporary one, replace with a proper UI.
+              runQueryInNewTab(query, 'Pivot table details');
+            },
+          },
+          m('i.material-icons', 'arrow_right')));
+  }
+
+  renderSectionRow(
+      area: Area, path: PathItem[], tree: PivotTree,
+      result: PivotTableResult): m.Vnode {
+    const renderedCells = [];
+    for (let j = 0; j + 1 < path.length; j++) {
+      renderedCells.push(m('td', m('span.indent', ' '), `${path[j].nextKey}`));
+    }
+
+    const treeDepth = result.metadata.pivotColumns.length;
+    const colspan = treeDepth - path.length + 1;
+    const button =
+        m('button',
+          {
+            onclick: () => {
+              tree.isCollapsed = !tree.isCollapsed;
+              globals.rafScheduler.scheduleFullRedraw();
+            },
+          },
+          m('i.material-icons',
+            tree.isCollapsed ? 'expand_more' : 'expand_less'));
+
+    renderedCells.push(
+        m('td', {colspan}, button, `${path[path.length - 1].nextKey}`));
+
+    for (let i = 0; i < result.metadata.aggregationColumns.length; i++) {
+      const renderedValue = this.renderCell(
+          result.metadata.aggregationColumns[i].column, tree.aggregates[i]);
+      renderedCells.push(m('td' + markFirst(i), renderedValue));
+    }
+
+    const drillFilters: DrillFilter[] = [];
+    for (let i = 0; i < path.length; i++) {
+      drillFilters.push({
+        value: `${path[i].nextKey}`,
+        column: result.metadata.pivotColumns[i],
+      });
+    }
+
+    renderedCells.push(this.renderDrillDownCell(area, drillFilters));
+    return m('tr', renderedCells);
+  }
+
+  renderCell(column: TableColumn, value: ColumnType): string {
+    if (column.kind === 'regular' &&
+        (column.column === 'dur' || column.column === 'thread_dur')) {
+      if (typeof value === 'bigint') {
+        return tpTimeToCode(value);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       }
     }
     return `${value}`;

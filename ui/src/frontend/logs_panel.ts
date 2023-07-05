@@ -16,14 +16,14 @@ import m from 'mithril';
 
 import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
+import {HighPrecisionTimeSpan} from '../common/high_precision_time';
 import {
   LogBounds,
   LogBoundsKey,
   LogEntries,
   LogEntriesKey,
 } from '../common/logs';
-import {formatTimestamp} from '../common/time';
-import {TimeSpan} from '../common/time';
+import {formatTPTime, TPTime} from '../common/time';
 
 import {SELECTED_LOG_ROWS_COLOR} from './css_constants';
 import {globals} from './globals';
@@ -58,16 +58,22 @@ export class LogPanel extends Panel<{}> {
   }
 
   oncreate({dom}: m.CVnodeDOM) {
-    this.scrollContainer = assertExists(
-        dom.parentElement!.parentElement!.parentElement as HTMLElement);
+    this.scrollContainer = assertExists(dom.parentElement as HTMLElement);
     this.scrollContainer.addEventListener(
         'scroll', this.onScroll.bind(this), {passive: true});
+    // TODO(stevegolton): Type assersions are a source of bugs.
+    // Let's try to find another way of doing this.
     this.bounds = globals.trackDataStore.get(LogBoundsKey) as LogBounds;
     this.entries = globals.trackDataStore.get(LogEntriesKey) as LogEntries;
     this.recomputeVisibleRowsAndUpdate();
   }
 
   onbeforeupdate(_: m.CVnodeDOM) {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+    // TODO(stevegolton): Type assersions are a source of bugs.
+    // Let's try to find another way of doing this.
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     this.bounds = globals.trackDataStore.get(LogBoundsKey) as LogBounds;
     this.entries = globals.trackDataStore.get(LogEntriesKey) as LogEntries;
     this.recomputeVisibleRowsAndUpdate();
@@ -79,12 +85,20 @@ export class LogPanel extends Panel<{}> {
     globals.rafScheduler.scheduleFullRedraw();
   }
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   onRowOver(ts: number) {
+=======
+  onRowOver(ts: TPTime) {
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     globals.dispatch(Actions.setHoverCursorTimestamp({ts}));
   }
 
   onRowOut() {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     globals.dispatch(Actions.setHoverCursorTimestamp({ts: -1}));
+=======
+    globals.dispatch(Actions.setHoverCursorTimestamp({ts: -1n}));
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 
   private totalRows():
@@ -92,17 +106,28 @@ export class LogPanel extends Panel<{}> {
     if (!this.bounds) {
       return {isStale: false, total: 0, offset: 0, count: 0};
     }
-    const {total, startTs, endTs, firstRowTs, lastRowTs} = this.bounds;
+    const {
+      totalVisibleLogs,
+      firstVisibleLogTs,
+      lastVisibleLogTs,
+    } = this.bounds;
     const vis = globals.frontendLocalState.visibleWindowTime;
-    const leftSpan = new TimeSpan(startTs, firstRowTs);
-    const rightSpan = new TimeSpan(lastRowTs, endTs);
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     const isStaleLeft = !leftSpan.isInBounds(vis.start);
     const isStaleRight = !rightSpan.isInBounds(vis.end);
     const isStale = isStaleLeft || isStaleRight;
     const offset = Math.min(this.visibleRowOffset, total);
     const visCount = Math.min(total - offset, this.visibleRowCount);
     return {isStale, total, count: visCount, offset};
+=======
+    const visibleLogSpan =
+        new HighPrecisionTimeSpan(firstVisibleLogTs, lastVisibleLogTs);
+    const isStale = !vis.contains(visibleLogSpan);
+    const offset = Math.min(this.visibleRowOffset, totalVisibleLogs);
+    const visCount = Math.min(totalVisibleLogs - offset, this.visibleRowCount);
+    return {isStale, total: totalVisibleLogs, count: visCount, offset};
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 
   view(_: m.CVnode<{}>) {
@@ -146,11 +171,14 @@ export class LogPanel extends Panel<{}> {
               {
                 'class': isStale ? 'stale' : '',
                 style,
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
                 'onmouseover': this.onRowOver.bind(this, ts / 1e9),
+=======
+                'onmouseover': this.onRowOver.bind(this, ts),
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
                 'onmouseout': this.onRowOut.bind(this),
               },
-              m('.cell',
-                formatTimestamp(ts / 1e9 - globals.state.traceTime.startSec)),
+              m('.cell', formatTPTime(ts - globals.state.traceTime.start)),
               m('.cell', priorityLetter || '?'),
               m('.cell', tags[i]),
               hasProcessNames ? m('.cell.with-process', processNames[i]) :

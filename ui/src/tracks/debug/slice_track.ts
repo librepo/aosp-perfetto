@@ -78,8 +78,13 @@ export class DebugTrackV2 extends NamedSliceTrack<DebugTrackV2Types> {
     globals.dispatch(Actions.selectDebugSlice({
       id: args.slice.id,
       sqlTableName: this.config.sqlTableName,
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
       startS: args.slice.startS,
       durationS: args.slice.durationS,
+=======
+      start: args.slice.start,
+      duration: args.slice.duration,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       trackId: this.trackId,
     }));
   }

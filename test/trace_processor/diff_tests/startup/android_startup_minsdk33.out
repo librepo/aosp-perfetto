@@ -63,6 +63,10 @@ android_startup {
         apk_version_code: 123
         debuggable: true
       }
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+      pid: 3
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     }
     event_timestamps {
       intent_received: 220

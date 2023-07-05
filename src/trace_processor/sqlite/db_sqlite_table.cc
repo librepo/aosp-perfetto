@@ -135,6 +135,7 @@ DbSqliteTable::DbSqliteTable(sqlite3*, Context context)
       generator_(std::move(context.generator)) {}
 DbSqliteTable::~DbSqliteTable() = default;
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 void DbSqliteTable::RegisterTable(sqlite3* db,
                                   QueryCache* cache,
                                   const Table* table,
@@ -161,6 +162,8 @@ void DbSqliteTable::RegisterTable(sqlite3* db,
                                                 table_name, flags);
 }
 
+=======
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 base::Status DbSqliteTable::Init(int, const char* const*, Schema* schema) {
   switch (computation_) {
     case TableComputation::kStatic:
@@ -395,14 +398,15 @@ DbSqliteTable::QueryCost DbSqliteTable::EstimateCost(
   return QueryCost{final_cost, current_row_count};
 }
 
-std::unique_ptr<SqliteTable::Cursor> DbSqliteTable::CreateCursor() {
+std::unique_ptr<SqliteTable::BaseCursor> DbSqliteTable::CreateCursor() {
   return std::unique_ptr<Cursor>(new Cursor(this, cache_));
 }
 
 DbSqliteTable::Cursor::Cursor(DbSqliteTable* sqlite_table, QueryCache* cache)
-    : SqliteTable::Cursor(sqlite_table),
+    : SqliteTable::BaseCursor(sqlite_table),
       db_sqlite_table_(sqlite_table),
       cache_(cache) {}
+DbSqliteTable::Cursor::~Cursor() = default;
 
 void DbSqliteTable::Cursor::TryCacheCreateSortedTable(
     const QueryConstraints& qc,

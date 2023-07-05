@@ -1,4 +1,7 @@
 
 "scroll_processing_ms","scroll_jank_processing_ms","scroll_jank_percentage"
 12374.560000,154.217000,1.246242
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 
+=======
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)

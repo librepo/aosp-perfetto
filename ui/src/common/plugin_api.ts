@@ -15,6 +15,7 @@
 import {EngineProxy} from '../common/engine';
 import {TrackControllerFactory} from '../controller/track_controller';
 import {TrackCreator} from '../frontend/track';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 
 export {EngineProxy} from '../common/engine';
 export {
@@ -66,6 +67,72 @@ export interface PluginContext {
   // could be registered in dev.perfetto.CounterTrack - a whole
   // different plugin.
   registerTrack(track: TrackCreator): void;
+=======
+import {Selection} from './state';
+
+export {EngineProxy} from '../common/engine';
+export {
+  LONG,
+  LONG_NULL,
+  NUM,
+  NUM_NULL,
+  STR,
+  STR_NULL,
+} from '../common/query_result';
+
+export interface TrackInfo {
+  // The id of this 'type' of track. This id is used to select the
+  // correct |TrackCreator| to construct the track.
+  trackKind: string;
+
+  // A human readable name for this specific track. It will normally be
+  // displayed on the left-hand-side of the track.
+  name: string;
+
+  // An opaque config for the track.
+  config: {};
+}
+
+// Called any time a trace is loaded. Plugins should return all
+// potential tracks. Zero or more of the provided tracks may be
+// instantiated depending on the users choices.
+export type TrackProvider = (engine: EngineProxy) => Promise<TrackInfo[]>;
+
+// The public API plugins use to extend the UI. This is passed to each
+// plugin via the exposed 'activate' function.
+export interface PluginContext {
+  // DEPRECATED. In prior versions of the UI tracks were split into a
+  // 'TrackController' and a 'Track'. In more recent versions of the UI
+  // the functionality of |TrackController| has been merged into Track so
+  // |TrackController|s are not necessary in new code.
+  registerTrackController(track: TrackControllerFactory): void;
+
+  // Register a |TrackProvider|. |TrackProvider|s return |TrackInfo| for
+  // all potential tracks in a trace. The core UI selects some of these
+  // |TrackInfo|s and constructs concrete Track instances using the
+  // registered |TrackCreator|s.
+  registerTrackProvider(provider: TrackProvider): void;
+
+  // Register a track factory. The core UI invokes |TrackCreator| to
+  // construct tracks discovered by invoking |TrackProvider|s.
+  // The split between 'construction' and 'discovery' allows
+  // plugins to reuse common tracks for new data. For example: the
+  // dev.perfetto.AndroidGpu plugin could register a TrackProvider
+  // which returns GPU counter tracks. The counter track factory itself
+  // could be registered in dev.perfetto.CounterTrack - a whole
+  // different plugin.
+  registerTrack(track: TrackCreator): void;
+
+  // Register custom functionality to specify how the plugin should handle
+  // selection changes for tracks in this plugin.
+  //
+  // Params:
+  // @onDetailsPanelSelectionChange a function that takes a Selection as its
+  // parameter and performs whatever must happen on the details panel when the
+  // selection is invoked.
+  registerOnDetailsPanelSelectionChange(
+      onDetailsPanelSelectionChange: (newSelection?: Selection) => void): void;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }
 
 export interface PluginInfo {

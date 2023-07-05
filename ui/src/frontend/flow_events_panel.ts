@@ -15,7 +15,11 @@
 import m from 'mithril';
 
 import {Actions} from '../common/actions';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {timeToCode} from '../common/time';
+=======
+import {tpTimeToCode} from '../common/time';
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 import {Flow, globals} from './globals';
 import {BLANK_CHECKBOX, CHECKBOX} from './icons';
@@ -95,7 +99,11 @@ export class FlowEventsPanel extends Panel {
 
       const data = [
         m('td.flow-link', args, outgoing ? 'Outgoing' : 'Incoming'),
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
         m('td.flow-link', args, timeToCode(flow.dur)),
+=======
+        m('td.flow-link', args, tpTimeToCode(flow.dur)),
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
         m('td.flow-link', args, otherEnd.sliceId.toString()),
         m('td.flow-link', args, otherEnd.sliceName),
         m('td.flow-link', args, flow.begin.threadName),

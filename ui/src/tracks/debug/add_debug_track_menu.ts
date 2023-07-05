@@ -89,6 +89,7 @@ export class AddDebugTrackMenu implements
         m(FormLabel,
           {for: 'track_name',
           },
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
           'Name'),
         m(TextInput, {
           id: 'track_name',
@@ -110,6 +111,29 @@ export class AddDebugTrackMenu implements
             m(Button, {
               label: 'Show',
               className: 'pf-close-parent-popup-on-click',
+=======
+          'Track name'),
+        m(TextInput, {
+          id: 'track_name',
+          onkeydown: (e: KeyboardEvent) => {
+            // Allow Esc to close popup.
+            if (e.key === 'Escape') return;
+            e.stopPropagation();
+          },
+          oninput: (e: KeyboardEvent) => {
+            if (!e.target) return;
+            this.name = (e.target as HTMLInputElement).value;
+          },
+        }),
+        renderSelect('ts'),
+        renderSelect('dur'),
+        renderSelect('name'),
+        m(
+            FormButtonBar,
+            m(Button, {
+              label: 'Show',
+              dismissPopup: true,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
               onclick: (e: Event) => {
                 e.preventDefault();
                 addDebugTrack(

@@ -14,22 +14,38 @@
 
 
 import m from 'mithril';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+import {BigintMath} from '../base/bigint_math';
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 import {Actions} from '../common/actions';
 import {QueryResponse} from '../common/queries';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {ColumnType, Row} from '../common/query_result';
 import {fromNs} from '../common/time';
 import {Anchor} from './anchor';
+=======
+import {Row} from '../common/query_result';
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+import {Anchor} from './anchor';
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {copyToClipboard, queryResponseToClipboard} from './clipboard';
 import {downloadData} from './download_utils';
 import {globals} from './globals';
 import {Panel} from './panel';
 import {Router} from './router';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {
   focusHorizontalRange,
   verticalScrollToTrack,
 } from './scroll_helper';
+=======
+import {reveal} from './scroll_helper';
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {Button} from './widgets/button';
 
 interface QueryTableRowAttrs {
@@ -37,6 +53,7 @@ interface QueryTableRowAttrs {
   columns: string[];
 }
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 // Convert column value to number if it's a bigint or a number, otherwise throw
 function colToNumber(colValue: ColumnType): number {
   if (typeof colValue === 'bigint') {
@@ -46,9 +63,68 @@ function colToNumber(colValue: ColumnType): number {
   } else {
     throw Error('Value is not a number or a bigint');
   }
+=======
+type Numeric = bigint|number;
+
+function isIntegral(x: Row[string]): x is Numeric {
+  return typeof x === 'bigint' ||
+      (typeof x === 'number' && Number.isInteger(x));
+}
+
+function hasTs(row: Row): row is Row&{ts: Numeric} {
+  return ('ts' in row && isIntegral(row.ts));
+}
+
+function hasDur(row: Row): row is Row&{dur: Numeric} {
+  return ('dur' in row && isIntegral(row.dur));
+}
+
+function hasTrackId(row: Row): row is Row&{track_id: Numeric} {
+  return ('track_id' in row && isIntegral(row.track_id));
+}
+
+function hasType(row: Row): row is Row&{type: string} {
+  return ('type' in row && typeof row.type === 'string');
+}
+
+function hasId(row: Row): row is Row&{id: Numeric} {
+  return ('id' in row && isIntegral(row.id));
+}
+
+function hasSliceId(row: Row): row is Row&{slice_id: Numeric} {
+  return ('slice_id' in row && isIntegral(row.slice_id));
+}
+
+// These are properties that a row should have in order to be "slice-like",
+// insofar as it represents a time range and a track id which can be revealed
+// or zoomed-into on the timeline.
+type Sliceish = {
+  ts: Numeric,
+  dur: Numeric,
+  track_id: Numeric
+};
+
+export function isSliceish(row: Row): row is Row&Sliceish {
+  return hasTs(row) && hasDur(row) && hasTrackId(row);
+}
+
+// Attempts to extract a slice ID from a row, or undefined if none can be found
+export function getSliceId(row: Row): number|undefined {
+  if (hasType(row) && row.type.includes('slice')) {
+    if (hasId(row)) {
+      return Number(row.id);
+    }
+  } else {
+    if (hasSliceId(row)) {
+      return Number(row.slice_id);
+    }
+  }
+  return undefined;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }
 
 class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   static columnsContainsSliceLocation(columns: string[]) {
     const requiredColumns = ['ts', 'dur', 'track_id'];
     for (const col of requiredColumns) {
@@ -91,9 +167,11 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
     }
   }
 
+=======
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   view(vnode: m.Vnode<QueryTableRowAttrs>) {
-    const cells = [];
     const {row, columns} = vnode.attrs;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     for (const col of columns) {
       const value = row[col];
       if (value instanceof Uint8Array) {
@@ -109,26 +187,75 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
       } else {
         cells.push(m('td', value));
       }
+=======
+    const cells = columns.map((col) => this.renderCell(col, row[col]));
+
+    // TODO(dproy): Make click handler work from analyze page.
+    if (Router.parseUrl(window.location.href).page === '/viewer' &&
+        isSliceish(row)) {
+      return m(
+          'tr',
+          {
+            onclick: () => this.highlightSlice(row, globals.state.currentTab),
+            // TODO(altimin): Consider improving the logic here (e.g. delay?) to
+            // account for cases when dblclick fires late.
+            ondblclick: () => this.highlightSlice(row),
+            clickable: true,
+          },
+          cells);
+    } else {
+      return m('tr', cells);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     }
-    const containsSliceLocation =
-        QueryTableRow.columnsContainsSliceLocation(columns);
-    const maybeOnClick = containsSliceLocation ?
-        (e: Event) => QueryTableRow.rowOnClickHandler(e, row, 'QueryResults') :
-        null;
-    const maybeOnDblClick = containsSliceLocation ?
-        (e: Event) =>
-            QueryTableRow.rowOnClickHandler(e, row, 'CurrentSelection') :
-        null;
+  }
+
+  private renderCell(name: string, value: Row[string]) {
+    if (value instanceof Uint8Array) {
+      return m('td', this.renderBlob(name, value));
+    } else {
+      return m('td', `${value}`);
+    }
+  }
+
+  private renderBlob(name: string, value: Uint8Array) {
     return m(
-        'tr',
+        Anchor,
         {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
           'onclick': maybeOnClick,
           // TODO(altimin): Consider improving the logic here (e.g. delay?) to
           // account for cases when dblclick fires late.
           'ondblclick': maybeOnDblClick,
           'clickable': containsSliceLocation,
+=======
+          onclick: () => downloadData(`${name}.blob`, value),
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
         },
-        cells);
+        `Blob (${value.length} bytes)`);
+  }
+
+  private highlightSlice(row: Row&Sliceish, nextTab?: string) {
+    const trackId = Number(row.track_id);
+    const sliceStart = BigInt(row.ts);
+    // row.dur can be negative. Clamp to 1ns.
+    const sliceDur = BigintMath.max(BigInt(row.dur), 1n);
+    const uiTrackId = globals.state.uiTrackIdByTraceTrackId[trackId];
+    if (uiTrackId !== undefined) {
+      reveal(uiTrackId, sliceStart, sliceStart + sliceDur, true);
+      const sliceId = getSliceId(row);
+      if (sliceId !== undefined) {
+        this.selectSlice(sliceId, uiTrackId, nextTab);
+      }
+    }
+  }
+
+  private selectSlice(sliceId: number, uiTrackId: string, nextTab?: string) {
+    const action = Actions.selectChromeSlice({
+      id: sliceId,
+      trackId: uiTrackId,
+      table: 'slice',
+    });
+    globals.makeSelection(action, nextTab);
   }
 }
 
@@ -158,6 +285,7 @@ class QueryTableContent implements m.ClassComponent<QueryTableContentAttrs> {
     if (resp.error) {
       return m('.query-error', `SQL error: ${resp.error}`);
     } else {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
       return m(
           '.query-table-container.x-scrollable',
           m('table.query-table', m('thead', tableHeader), m('tbody', rows)));
@@ -212,6 +340,60 @@ export class QueryTable extends Panel<QueryTableAttrs> {
 
     if (resp === undefined) {
       return m('div', ...headers);
+=======
+      return m('table.query-table', m('thead', tableHeader), m('tbody', rows));
+    }
+  }
+}
+
+interface QueryTableAttrs {
+  query: string;
+  onClose: () => void;
+  resp?: QueryResponse;
+  contextButtons?: m.Child[];
+}
+
+export class QueryTable extends Panel<QueryTableAttrs> {
+  view(vnode: m.CVnode<QueryTableAttrs>) {
+    const resp = vnode.attrs.resp;
+
+    const header: m.Child[] = [
+      m('span',
+        resp ? `Query result - ${Math.round(resp.durationMs)} ms` :
+               `Query - running`),
+      m('span.code.text-select', vnode.attrs.query),
+      m('span.spacer'),
+      ...(vnode.attrs.contextButtons ?? []),
+      m(Button, {
+        label: 'Copy query',
+        minimal: true,
+        onclick: () => {
+          copyToClipboard(vnode.attrs.query);
+        },
+      }),
+    ];
+    if (resp) {
+      if (resp.error === undefined) {
+        header.push(m(Button, {
+          label: 'Copy result (.tsv)',
+          minimal: true,
+          onclick: () => {
+            queryResponseToClipboard(resp);
+          },
+        }));
+      }
+    }
+    header.push(m(Button, {
+      label: 'Close',
+      minimal: true,
+      onclick: () => vnode.attrs.onClose(),
+    }));
+
+    const headers = [m('header.overview', ...header)];
+
+    if (resp === undefined) {
+      return headers;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     }
 
     if (resp.statementWithOutputCount > 1) {
@@ -222,7 +404,11 @@ export class QueryTable extends Panel<QueryTableAttrs> {
                 `statement are displayed in the table below.`));
     }
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     return m('div', ...headers, m(QueryTableContent, {resp}));
+=======
+    return [...headers, m(QueryTableContent, {resp})];
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 
   renderCanvas() {}

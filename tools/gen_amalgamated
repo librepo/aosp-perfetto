@@ -44,6 +44,10 @@ default_targets = [
 # line).
 gn_args = ' '.join([
     'enable_perfetto_ipc=true',
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+    'enable_perfetto_zlib=false',
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     'is_debug=false',
     'is_perfetto_build_generator=true',
     'is_perfetto_embedder=true',

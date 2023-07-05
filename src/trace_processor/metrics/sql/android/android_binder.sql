@@ -45,11 +45,21 @@ SELECT AndroidBinderMetric(
         'client_ts', client_ts,
         'client_dur', client_dur,
         'client_tid', client_tid,
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
         'server_process', server_process,
         'server_thread', server_thread,
         'server_ts', server_ts,
         'server_dur', server_dur,
         'server_tid', server_tid,
+=======
+        'client_pid', client_pid,
+        'server_process', server_process,
+        'server_thread', server_thread,
+        'server_ts', server_ts,
+        'server_dur', server_dur,
+        'server_tid', server_tid,
+        'server_pid', server_pid,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
         'thread_states', (
           SELECT RepeatedField(
             AndroidBinderMetric_ThreadStateBreakdown(

@@ -14,6 +14,7 @@
 
 import m from 'mithril';
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {fromNs, timeToCode} from '../../common/time';
 
 interface DurationAttrs {
@@ -23,5 +24,16 @@ interface DurationAttrs {
 export class Duration implements m.ClassComponent<DurationAttrs> {
   view(vnode: m.Vnode<DurationAttrs>) {
     return timeToCode(fromNs(vnode.attrs.dur));
+=======
+import {TPDuration, tpTimeToCode} from '../../common/time';
+
+interface DurationAttrs {
+  dur: TPDuration;
+}
+
+export class Duration implements m.ClassComponent<DurationAttrs> {
+  view(vnode: m.Vnode<DurationAttrs>) {
+    return tpTimeToCode(vnode.attrs.dur);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 }

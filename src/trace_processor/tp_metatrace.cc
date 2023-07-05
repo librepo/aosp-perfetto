@@ -24,6 +24,7 @@ namespace {
 
 using ProtoEnum = protos::pbzero::MetatraceCategories;
 ProtoEnum MetatraceCategoriesToProtoEnum(MetatraceCategories categories) {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   switch (categories) {
     case MetatraceCategories::TOPLEVEL:
       return ProtoEnum::TOPLEVEL;
@@ -37,6 +38,16 @@ ProtoEnum MetatraceCategoriesToProtoEnum(MetatraceCategories categories) {
       return ProtoEnum::NONE;
   }
   return ProtoEnum::NONE;
+=======
+  ProtoEnum result = ProtoEnum::NONE;
+  if (categories & MetatraceCategories::TOPLEVEL)
+    result = static_cast<ProtoEnum>(result | ProtoEnum::TOPLEVEL);
+  if (categories & MetatraceCategories::FUNCTION)
+    result = static_cast<ProtoEnum>(result | ProtoEnum::FUNCTION);
+  if (categories & MetatraceCategories::QUERY)
+    result = static_cast<ProtoEnum>(result | ProtoEnum::QUERY);
+  return result;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }
 
 }  // namespace

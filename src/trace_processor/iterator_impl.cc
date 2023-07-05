@@ -18,6 +18,10 @@
 
 #include "perfetto/base/time.h"
 #include "perfetto/trace_processor/trace_processor_storage.h"
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+#include "src/trace_processor/sqlite/perfetto_sql_engine.h"
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 #include "src/trace_processor/sqlite/scoped_db.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/trace_processor_impl.h"
@@ -25,17 +29,28 @@
 namespace perfetto {
 namespace trace_processor {
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 IteratorImpl::IteratorImpl(TraceProcessorImpl* trace_processor,
                            sqlite3* db,
                            base::Status status,
                            ScopedStmt stmt,
                            StmtMetadata metadata,
                            uint32_t sql_stats_row)
+=======
+IteratorImpl::IteratorImpl(
+    TraceProcessorImpl* trace_processor,
+    base::StatusOr<PerfettoSqlEngine::ExecutionResult> result,
+    uint32_t sql_stats_row)
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     : trace_processor_(trace_processor),
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
       db_(db),
       status_(std::move(status)),
       stmt_(std::move(stmt)),
       stmt_metadata_(std::move(metadata)),
+=======
+      result_(std::move(result)),
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       sql_stats_row_(sql_stats_row) {}
 
 IteratorImpl::~IteratorImpl() {

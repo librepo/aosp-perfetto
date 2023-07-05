@@ -42,7 +42,13 @@ enum TraceProcessorApiVersion {
   // every time a new feature that the UI depends on is being introduced (e.g.
   // new tables, new SQL operators, metrics that are required by the UI).
   // See also StatusResult.api_version (below).
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   TRACE_PROCESSOR_CURRENT_API_VERSION = 6;
+=======
+  // Changes:
+  // 7. Introduce GUESS_CPU_SIZE
+  TRACE_PROCESSOR_CURRENT_API_VERSION = 7;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }
 
 // At lowest level, the wire-format of the RPC procol is a linear sequence of

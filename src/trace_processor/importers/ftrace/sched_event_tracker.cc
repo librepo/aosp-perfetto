@@ -212,6 +212,7 @@ void SchedEventTracker::PushSchedSwitchCompact(uint32_t cpu,
 void SchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
                                                int64_t ts,
                                                uint32_t wakee_pid,
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
                                                int32_t target_cpu,
                                                int32_t prio,
                                                StringId comm_id) {
@@ -260,6 +261,62 @@ void SchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
   auto wakee_utid = context_->process_tracker->GetOrCreateThread(wakee_pid);
   ThreadStateTracker::GetOrCreate(context_)->PushWakingEvent(ts, wakee_utid,
                                                              curr_utid);
+=======
+                                               uint16_t target_cpu,
+                                               uint16_t prio,
+                                               StringId comm_id,
+                                               uint16_t common_flags) {
+  // At this stage all events should be globally timestamp ordered.
+  if (ts < context_->event_tracker->max_timestamp()) {
+    PERFETTO_ELOG(
+        "sched_waking event out of order by %.4f ms, skipping",
+        static_cast<double>(context_->event_tracker->max_timestamp() - ts) /
+            1e6);
+    context_->storage->IncrementStats(stats::sched_waking_out_of_order);
+    return;
+  }
+  context_->event_tracker->UpdateMaxTimestamp(ts);
+
+  // We infer the task that emitted the event (i.e. common_pid) from the
+  // scheduling slices. Drop the event if we haven't seen any sched_switch
+  // events for this cpu yet.
+  // Note that if sched_switch wasn't enabled, we will have to skip all
+  // compact waking events.
+  auto* pending_sched = PendingSchedByCPU(cpu);
+  if (pending_sched->last_utid == std::numeric_limits<UniqueTid>::max()) {
+    context_->storage->IncrementStats(stats::compact_sched_waking_skipped);
+    return;
+  }
+  auto curr_utid = pending_sched->last_utid;
+
+  if (PERFETTO_LIKELY(context_->config.ingest_ftrace_in_raw_table)) {
+    tables::FtraceEventTable::Row row;
+    row.ts = ts;
+    row.name = sched_waking_id_;
+    row.cpu = cpu;
+    row.utid = curr_utid;
+    row.common_flags = common_flags;
+
+    // Add an entry to the raw table.
+    RawId id = context_->storage->mutable_ftrace_event_table()->Insert(row).id;
+
+    using SW = protos::pbzero::SchedWakingFtraceEvent;
+    auto inserter = context_->args_tracker->AddArgsTo(id);
+    auto add_raw_arg = [this, &inserter](int field_num, Variadic var) {
+      StringId key = sched_waking_field_ids_[static_cast<size_t>(field_num)];
+      inserter.AddArg(key, var);
+    };
+    add_raw_arg(SW::kCommFieldNumber, Variadic::String(comm_id));
+    add_raw_arg(SW::kPidFieldNumber, Variadic::Integer(wakee_pid));
+    add_raw_arg(SW::kPrioFieldNumber, Variadic::Integer(prio));
+    add_raw_arg(SW::kTargetCpuFieldNumber, Variadic::Integer(target_cpu));
+  }
+
+  // Add a waking entry to the ThreadState table.
+  auto wakee_utid = context_->process_tracker->GetOrCreateThread(wakee_pid);
+  ThreadStateTracker::GetOrCreate(context_)->PushWakingEvent(
+      ts, wakee_utid, curr_utid, common_flags);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }
 
 PERFETTO_ALWAYS_INLINE

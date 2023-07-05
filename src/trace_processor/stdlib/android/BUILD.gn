@@ -18,9 +18,19 @@ perfetto_sql_source_set("android") {
   deps = [ "startup" ]
   sources = [
     "battery.sql",
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     "binder.sql",
     "monitor_contention.sql",
     "process_metadata.sql",
     "slices.sql",
+=======
+    "battery_stats.sql",
+    "binder.sql",
+    "monitor_contention.sql",
+    "network_packets.sql",
+    "process_metadata.sql",
+    "slices.sql",
+    "statsd.sql",
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   ]
 }

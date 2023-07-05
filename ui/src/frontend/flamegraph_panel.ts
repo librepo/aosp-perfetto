@@ -28,6 +28,7 @@ import {
   FlamegraphStateViewingOption,
   ProfileType,
 } from '../common/state';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {timeToCode} from '../common/time';
 import {profileType} from '../controller/flamegraph_controller';
 
@@ -281,6 +282,304 @@ export class FlamegraphDetailsPanel extends Panel<FlamegraphDetailsPanelAttrs> {
 
   onMouseOut() {
     this.flamegraph.onMouseOut();
+=======
+import {tpTimeToCode} from '../common/time';
+import {profileType} from '../controller/flamegraph_controller';
+
+import {Flamegraph, NodeRendering} from './flamegraph';
+import {globals} from './globals';
+import {Modal, ModalDefinition} from './modal';
+import {Panel, PanelSize} from './panel';
+import {debounce} from './rate_limiters';
+import {Router} from './router';
+import {getCurrentTrace} from './sidebar';
+import {convertTraceToPprofAndDownload} from './trace_converter';
+import {Button} from './widgets/button';
+import {findRef} from './widgets/utils';
+
+interface FlamegraphDetailsPanelAttrs {}
+
+const HEADER_HEIGHT = 30;
+
+function toSelectedCallsite(c: CallsiteInfo|undefined): string {
+  if (c !== undefined && c.name !== undefined) {
+    return c.name;
+  }
+  return '(none)';
+}
+
+const RENDER_SELF_AND_TOTAL: NodeRendering = {
+  selfSize: 'Self',
+  totalSize: 'Total',
+};
+const RENDER_OBJ_COUNT: NodeRendering = {
+  selfSize: 'Self objects',
+  totalSize: 'Subtree objects',
+};
+
+export class FlamegraphDetailsPanel extends Panel<FlamegraphDetailsPanelAttrs> {
+  private profileType?: ProfileType = undefined;
+  private ts = 0n;
+  private pids: number[] = [];
+  private flamegraph: Flamegraph = new Flamegraph([]);
+  private focusRegex = '';
+  private updateFocusRegexDebounced = debounce(() => {
+    this.updateFocusRegex();
+  }, 20);
+  private canvas?: HTMLCanvasElement;
+
+  view() {
+    const flamegraphDetails = globals.flamegraphDetails;
+    if (flamegraphDetails && flamegraphDetails.type !== undefined &&
+        flamegraphDetails.start !== undefined &&
+        flamegraphDetails.dur !== undefined &&
+        flamegraphDetails.pids !== undefined &&
+        flamegraphDetails.upids !== undefined) {
+      this.profileType = profileType(flamegraphDetails.type);
+      this.ts = flamegraphDetails.start + flamegraphDetails.dur;
+      this.pids = flamegraphDetails.pids;
+      if (flamegraphDetails.flamegraph) {
+        this.flamegraph.updateDataIfChanged(
+            this.nodeRendering(), flamegraphDetails.flamegraph);
+      }
+      const height = flamegraphDetails.flamegraph ?
+          this.flamegraph.getHeight() + HEADER_HEIGHT :
+          0;
+      return m(
+          '.details-panel',
+          this.maybeShowModal(flamegraphDetails.graphIncomplete),
+          m('.details-panel-heading.flamegraph-profile',
+            {onclick: (e: MouseEvent) => e.stopPropagation()},
+            [
+              m('div.options',
+                [
+                  m('div.title', this.getTitle()),
+                  this.getViewingOptionButtons(),
+                ]),
+              m('div.details',
+                [
+                  m('div.selected',
+                    `Selected function: ${
+                        toSelectedCallsite(
+                            flamegraphDetails.expandedCallsite)}`),
+                  m('div.time',
+                    `Snapshot time: ${tpTimeToCode(flamegraphDetails.dur)}`),
+                  m('input[type=text][placeholder=Focus]', {
+                    oninput: (e: Event) => {
+                      const target = (e.target as HTMLInputElement);
+                      this.focusRegex = target.value;
+                      this.updateFocusRegexDebounced();
+                    },
+                    // Required to stop hot-key handling:
+                    onkeydown: (e: Event) => e.stopPropagation(),
+                  }),
+                  (this.profileType === ProfileType.NATIVE_HEAP_PROFILE ||
+                   this.profileType === ProfileType.JAVA_HEAP_SAMPLES) &&
+                      m(Button, {
+                        icon: 'file_download',
+                        onclick: () => {
+                          this.downloadPprof();
+                        },
+                      }),
+                ]),
+            ]),
+          m(`canvas[ref=canvas]`, {
+            style: `height:${height}px; width:100%`,
+            onmousemove: (e: MouseEvent) => {
+              const {offsetX, offsetY} = e;
+              this.onMouseMove({x: offsetX, y: offsetY});
+            },
+            onmouseout: () => {
+              this.onMouseOut();
+            },
+            onclick: (e: MouseEvent) => {
+              const {offsetX, offsetY} = e;
+              this.onMouseClick({x: offsetX, y: offsetY});
+            },
+          }),
+      );
+    } else {
+      return m(
+          '.details-panel',
+          m('.details-panel-heading', m('h2', `Flamegraph Profile`)));
+    }
+  }
+
+
+  private maybeShowModal(graphIncomplete?: boolean) {
+    if (!graphIncomplete || globals.state.flamegraphModalDismissed) {
+      return undefined;
+    }
+    return m(Modal, {
+      title: 'The flamegraph is incomplete',
+      vAlign: 'TOP',
+      content: m('div',
+          'The current trace does not have a fully formed flamegraph'),
+      buttons: [
+        {
+          text: 'Show the errors',
+          primary: true,
+          action: () => Router.navigate('#!/info'),
+        },
+        {
+          text: 'Skip',
+          action: () => {
+            globals.dispatch(Actions.dismissFlamegraphModal({}));
+            globals.rafScheduler.scheduleFullRedraw();
+          },
+        },
+      ],
+    } as ModalDefinition);
+  }
+
+  private getTitle(): string {
+    switch (this.profileType!) {
+      case ProfileType.HEAP_PROFILE:
+        return 'Heap profile:';
+      case ProfileType.NATIVE_HEAP_PROFILE:
+        return 'Native heap profile:';
+      case ProfileType.JAVA_HEAP_SAMPLES:
+        return 'Java heap samples:';
+      case ProfileType.JAVA_HEAP_GRAPH:
+        return 'Java heap graph:';
+      case ProfileType.PERF_SAMPLE:
+        return 'Profile:';
+      default:
+        throw new Error('unknown type');
+    }
+  }
+
+  private nodeRendering(): NodeRendering {
+    if (this.profileType === undefined) {
+      return {};
+    }
+    const viewingOption = globals.state.currentFlamegraphState!.viewingOption;
+    switch (this.profileType) {
+      case ProfileType.JAVA_HEAP_GRAPH:
+        if (viewingOption === OBJECTS_ALLOCATED_NOT_FREED_KEY) {
+          return RENDER_OBJ_COUNT;
+        } else {
+          return RENDER_SELF_AND_TOTAL;
+        }
+      case ProfileType.HEAP_PROFILE:
+      case ProfileType.NATIVE_HEAP_PROFILE:
+      case ProfileType.JAVA_HEAP_SAMPLES:
+      case ProfileType.PERF_SAMPLE:
+        return RENDER_SELF_AND_TOTAL;
+      default:
+        throw new Error('unknown type');
+    }
+  }
+
+  private updateFocusRegex() {
+    globals.dispatch(Actions.changeFocusFlamegraphState({
+      focusRegex: this.focusRegex,
+    }));
+  }
+
+  getViewingOptionButtons(): m.Children {
+    return m(
+        'div',
+        ...FlamegraphDetailsPanel.selectViewingOptions(
+            assertExists(this.profileType)));
+  }
+
+  downloadPprof() {
+    const engine = globals.getCurrentEngine();
+    if (!engine) return;
+    getCurrentTrace()
+        .then((file) => {
+          assertTrue(
+              this.pids.length === 1,
+              'Native profiles can only contain one pid.');
+          convertTraceToPprofAndDownload(file, this.pids[0], this.ts);
+        })
+        .catch((error) => {
+          throw new Error(`Failed to get current trace ${error}`);
+        });
+  }
+
+  private changeFlamegraphData() {
+    const data = globals.flamegraphDetails;
+    const flamegraphData = data.flamegraph === undefined ? [] : data.flamegraph;
+    this.flamegraph.updateDataIfChanged(
+        this.nodeRendering(), flamegraphData, data.expandedCallsite);
+  }
+
+  oncreate({dom}: m.CVnodeDOM<FlamegraphDetailsPanelAttrs>) {
+    this.canvas = FlamegraphDetailsPanel.findCanvasElement(dom);
+    // TODO(stevegolton): If we truely want to be standalone, then we shouldn't
+    // rely on someone else calling the rafScheduler when the window is resized,
+    // but it's good enough for now as we know the ViewerPage will do it.
+    globals.rafScheduler.addRedrawCallback(this.rafRedrawCallback);
+  }
+
+  onupdate({dom}: m.CVnodeDOM<FlamegraphDetailsPanelAttrs>) {
+    this.canvas = FlamegraphDetailsPanel.findCanvasElement(dom);
+  }
+
+  onremove(_vnode: m.CVnodeDOM<FlamegraphDetailsPanelAttrs>) {
+    globals.rafScheduler.removeRedrawCallback(this.rafRedrawCallback);
+  }
+
+  private static findCanvasElement(dom: Element): HTMLCanvasElement|undefined {
+    const canvas = findRef(dom, 'canvas');
+    if (canvas && canvas instanceof HTMLCanvasElement) {
+      return canvas;
+    } else {
+      return undefined;
+    }
+  }
+
+  private rafRedrawCallback = () => {
+    if (this.canvas) {
+      const canvas = this.canvas;
+      canvas.width = canvas.offsetWidth * devicePixelRatio;
+      canvas.height = canvas.offsetHeight * devicePixelRatio;
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.save();
+        ctx.scale(devicePixelRatio, devicePixelRatio);
+        const {offsetWidth: width, offsetHeight: height} = canvas;
+        this.renderLocalCanvas(ctx, {width, height});
+        ctx.restore();
+      }
+    }
+  };
+
+  renderCanvas() {
+    // No-op
+  }
+
+  private renderLocalCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+    this.changeFlamegraphData();
+    const current = globals.state.currentFlamegraphState;
+    if (current === null) return;
+    const unit =
+        current.viewingOption === SPACE_MEMORY_ALLOCATED_NOT_FREED_KEY ||
+            current.viewingOption === ALLOC_SPACE_MEMORY_ALLOCATED_KEY ?
+        'B' :
+        '';
+    this.flamegraph.draw(ctx, size.width, size.height, 0, 0, unit);
+  }
+
+  private onMouseClick({x, y}: {x: number, y: number}): boolean {
+    const expandedCallsite = this.flamegraph.onMouseClick({x, y});
+    globals.dispatch(Actions.expandFlamegraphState({expandedCallsite}));
+    return true;
+  }
+
+  private onMouseMove({x, y}: {x: number, y: number}): boolean {
+    this.flamegraph.onMouseMove({x, y});
+    globals.rafScheduler.scheduleFullRedraw();
+    return true;
+  }
+
+  private onMouseOut() {
+    this.flamegraph.onMouseOut();
+    globals.rafScheduler.scheduleFullRedraw();
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 
   private static selectViewingOptions(profileType: ProfileType) {

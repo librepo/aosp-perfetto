@@ -27,6 +27,7 @@ import {
   TrackProvider,
 } from './plugin_api';
 import {Registry} from './registry';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 
 // Every plugin gets its own PluginContext. This is how we keep track
 // what each plugin is doing and how we can blame issues on particular
@@ -122,6 +123,118 @@ export class PluginManager {
       }
     }
     return promises;
+=======
+import {Selection} from './state';
+
+// Every plugin gets its own PluginContext. This is how we keep track
+// what each plugin is doing and how we can blame issues on particular
+// plugins.
+export class PluginContextImpl implements PluginContext {
+  readonly pluginId: string;
+  onDetailsPanelSelectionChange?: (newSelection?: Selection) => void;
+  private trackProviders: TrackProvider[];
+
+  constructor(pluginId: string) {
+    this.pluginId = pluginId;
+    this.trackProviders = [];
+  }
+
+  // ==================================================================
+  // The plugin facing API of PluginContext:
+  registerTrackController(track: TrackControllerFactory): void {
+    trackControllerRegistry.register(track);
+  }
+
+  registerTrack(track: TrackCreator): void {
+    trackRegistry.register(track);
+  }
+
+  registerTrackProvider(provider: TrackProvider) {
+    this.trackProviders.push(provider);
+  }
+
+  registerOnDetailsPanelSelectionChange(
+      onDetailsPanelSelectionChange: (newSelection?: Selection) => void) {
+    this.onDetailsPanelSelectionChange = onDetailsPanelSelectionChange;
+  }
+  // ==================================================================
+
+  // ==================================================================
+  // Internal facing API:
+  findPotentialTracks(engine: Engine): Promise<TrackInfo[]>[] {
+    const proxy = engine.getProxy(this.pluginId);
+    return this.trackProviders.map((f) => f(proxy));
+  }
+
+  // Unload the plugin. Ideally no plugin code runs after this point.
+  // PluginContext should unregister everything.
+  revoke() {
+    // TODO(hjd): Remove from trackControllerRegistry, trackRegistry,
+    // etc.
+  }
+  // ==================================================================
+}
+
+// 'Static' registry of all known plugins.
+export class PluginRegistry extends Registry<PluginInfo> {
+  constructor() {
+    super((info) => info.pluginId);
+  }
+}
+
+export class PluginManager {
+  private registry: PluginRegistry;
+  private contexts: Map<string, PluginContextImpl>;
+
+  constructor(registry: PluginRegistry) {
+    this.registry = registry;
+    this.contexts = new Map();
+  }
+
+  activatePlugin(pluginId: string): void {
+    if (this.isActive(pluginId)) {
+      return;
+    }
+    const pluginInfo = this.registry.get(pluginId);
+    const context = new PluginContextImpl(pluginId);
+    this.contexts.set(pluginId, context);
+    pluginInfo.activate(context);
+  }
+
+  deactivatePlugin(pluginId: string): void {
+    const context = this.getPluginContext(pluginId);
+    if (context === undefined) {
+      return;
+    }
+    context.revoke();
+    this.contexts.delete(pluginId);
+  }
+
+  isActive(pluginId: string): boolean {
+    return this.getPluginContext(pluginId) !== undefined;
+  }
+
+  getPluginContext(pluginId: string): PluginContextImpl|undefined {
+    return this.contexts.get(pluginId);
+  }
+
+  findPotentialTracks(engine: Engine): Promise<TrackInfo[]>[] {
+    const promises = [];
+    for (const context of this.contexts.values()) {
+      for (const promise of context.findPotentialTracks(engine)) {
+        promises.push(promise);
+      }
+    }
+    return promises;
+  }
+
+  onDetailsPanelSelectionChange(pluginId: string, newSelection?: Selection) {
+    const pluginContext = this.getPluginContext(pluginId);
+    if (pluginContext === undefined) return;
+    if (pluginContext.onDetailsPanelSelectionChange) {
+      pluginContext.onDetailsPanelSelectionChange(newSelection);
+    }
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 }
 

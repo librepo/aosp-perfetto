@@ -68,6 +68,7 @@ export class MenuItem implements m.ClassComponent<MenuItemAttrs> {
             ...rest,
           }),
           showArrow: false,
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
         },
         children,
     );
@@ -147,6 +148,95 @@ export class PopupMenu2 implements m.ClassComponent<PopupMenu2Attrs> {
           trigger,
           position: popupPosition,
           closeOnContentClick: true,
+=======
+          createNewGroup: false,
+        },
+        children,
+    );
+  }
+
+  private renderSingle({attrs}: m.CVnode<MenuItemAttrs>) {
+    const {
+      label,
+      icon,
+      rightIcon,
+      disabled,
+      active,
+      closePopupOnClick = true,
+      ...htmlAttrs
+    } = attrs;
+
+    const classes = classNames(
+        active && 'pf-active',
+        !disabled && closePopupOnClick && Popup.DISMISS_POPUP_GROUP_CLASS,
+    );
+
+    return m(
+        'button.pf-menu-item' + (disabled ? '[disabled]' : ''),
+        {class: classes, ...htmlAttrs},
+        icon && m(Icon, {className: 'pf-left-icon', icon}),
+        rightIcon && m(Icon, {className: 'pf-right-icon', icon: rightIcon}),
+        label,
+    );
+  }
+};
+
+// An element which shows a dividing line between menu items.
+export class MenuDivider implements m.ClassComponent {
+  view() {
+    return m('.pf-menu-divider');
+  }
+};
+
+// A siple container for a menu.
+// The menu contents are passed in as children, and are typically MenuItems or
+// MenuDividers, but really they can be any Mithril component.
+export class Menu implements m.ClassComponent {
+  view({children}: m.CVnode) {
+    return m('.pf-menu', children);
+  }
+};
+
+interface PopupMenu2Attrs {
+  // The trigger is mithril component which is used to toggle the popup when
+  // clicked, and provides the anchor on the page which the popup shall hover
+  // next to, and to which the popup's arrow shall point. The popup shall move
+  // around the page with this component, as if attached to it.
+  // This trigger can be any mithril component, but it is typically a Button,
+  // an Icon, or some other interactive component.
+  // Beware this element will have its `onclick`, `ref`, and `active` attributes
+  // overwritten.
+  trigger: m.Vnode<any, any>;
+  // Which side of the trigger to place to popup.
+  // Defaults to "bottom".
+  popupPosition?: PopupPosition;
+  // Whether we should show the little arrow pointing to the trigger.
+  // Defaults to true.
+  showArrow?: boolean;
+  // Whether this popup should form a new popup group.
+  // When nesting popups, grouping controls how popups are closed.
+  // When closing popups via the Escape key, each group is closed one by one,
+  // starting at the topmost group in the stack.
+  // When using a magic button to close groups (see DISMISS_POPUP_GROUP_CLASS),
+  // only the group in which the button lives and it's children will be closed.
+  // Defaults to true.
+  createNewGroup?: boolean;
+}
+
+// A combination of a Popup and a Menu component.
+// The menu contents are passed in as children, and are typically MenuItems or
+// MenuDividers, but really they can be any Mithril component.
+export class PopupMenu2 implements m.ClassComponent<PopupMenu2Attrs> {
+  view({attrs, children}: m.CVnode<PopupMenu2Attrs>) {
+    const {trigger, popupPosition = PopupPosition.Bottom, ...popupAttrs} =
+        attrs;
+
+    return m(
+        Popup,
+        {
+          trigger,
+          position: popupPosition,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
           ...popupAttrs,
         },
         m(Menu, children));

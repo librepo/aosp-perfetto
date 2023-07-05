@@ -27,11 +27,16 @@
 #include "src/trace_processor/db/column_storage.h"
 #include "src/trace_processor/db/column_storage_overlay.h"
 #include "src/trace_processor/db/compare.h"
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+#include "src/trace_processor/db/storage/types.h"
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 #include "src/trace_processor/db/typed_column_internal.h"
 
 namespace perfetto {
 namespace trace_processor {
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 // Represents the possible filter operations on a column.
 enum class FilterOp {
   kEq,
@@ -43,20 +48,28 @@ enum class FilterOp {
   kIsNull,
   kIsNotNull,
   kGlob,
+=======
+// Helper class for converting a type to a ColumnType.
+template <typename T>
+struct ColumnTypeHelper;
+template <>
+struct ColumnTypeHelper<int32_t> {
+  static constexpr ColumnType ToColumnType() { return ColumnType::kInt32; }
 };
-
-// Represents a constraint on a column.
-struct Constraint {
-  uint32_t col_idx;
-  FilterOp op;
-  SqlValue value;
+template <>
+struct ColumnTypeHelper<uint32_t> {
+  static constexpr ColumnType ToColumnType() { return ColumnType::kUint32; }
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 };
-
-// Represents an order by operation on a column.
-struct Order {
-  uint32_t col_idx;
-  bool desc;
+template <>
+struct ColumnTypeHelper<int64_t> {
+  static constexpr ColumnType ToColumnType() { return ColumnType::kInt64; }
 };
+template <>
+struct ColumnTypeHelper<double> {
+  static constexpr ColumnType ToColumnType() { return ColumnType::kDouble; }
+};
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 
 // The enum type of the column.
 // Public only to stop GCC complaining about templates being defined in a
@@ -74,7 +87,14 @@ enum class ColumnType {
 
   // Types which don't have any data backing them.
   kDummy,
+=======
+template <>
+struct ColumnTypeHelper<StringPool::Id> {
+  static constexpr ColumnType ToColumnType() { return ColumnType::kString; }
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 };
+template <typename T>
+struct ColumnTypeHelper<std::optional<T>> : public ColumnTypeHelper<T> {};
 
 // Helper class for converting a type to a ColumnType.
 template <typename T>

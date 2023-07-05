@@ -90,6 +90,7 @@ WITH
       thread.name AS thread_name,
       thread.utid AS utid,
       thread.tid AS tid,
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
       process.upid AS upid,
       slice.ts,
       slice.dur,
@@ -141,6 +142,63 @@ SELECT
   server_upid,
   server_utid,
   server_tid,
+=======
+      process.pid AS pid,
+      process.upid AS upid,
+      slice.ts,
+      slice.dur,
+      thread.is_main_thread
+    FROM slice
+    JOIN thread_track ON slice.track_id = thread_track.id
+    JOIN thread USING (utid)
+    JOIN process USING (upid)
+    LEFT JOIN broken_binder_txn ON broken_binder_txn.id = slice.id
+    WHERE slice.name = 'binder transaction'
+    AND broken_binder_txn.id IS NULL
+  ),
+  binder_reply AS (
+    SELECT
+      binder_txn.*,
+      binder_reply.ts AS server_ts,
+      binder_reply.dur AS server_dur,
+      binder_reply.id AS binder_reply_id,
+      reply_thread.name AS server_thread,
+      reply_process.name AS server_process,
+      reply_thread.utid AS server_utid,
+      reply_thread.tid AS server_tid,
+      reply_process.pid AS server_pid,
+      reply_process.upid AS server_upid,
+      aidl.name AS aidl_name
+    FROM binder_txn
+    JOIN flow binder_flow ON binder_txn.binder_txn_id = binder_flow.slice_out
+    JOIN slice binder_reply ON binder_flow.slice_in = binder_reply.id
+    JOIN thread_track reply_thread_track
+      ON binder_reply.track_id = reply_thread_track.id
+    JOIN thread reply_thread ON reply_thread.utid = reply_thread_track.utid
+    JOIN process reply_process ON reply_process.upid = reply_thread.upid
+    LEFT JOIN slice aidl
+      ON aidl.parent_id = binder_reply.id AND aidl.name LIKE 'AIDL::%'
+  )
+SELECT
+  MIN(aidl_name) AS aidl_name,
+  binder_txn_id,
+  process_name AS client_process,
+  thread_name AS client_thread,
+  upid AS client_upid,
+  utid AS client_utid,
+  tid AS client_tid,
+  pid AS client_pid,
+  is_main_thread,
+  ts AS client_ts,
+  dur AS client_dur,
+  binder_reply_id,
+  server_process,
+  server_thread,
+  server_upid,
+  server_utid,
+  server_tid,
+  server_pid,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   server_ts,
   server_dur
 FROM binder_reply

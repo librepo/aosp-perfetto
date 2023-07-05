@@ -380,6 +380,13 @@ TEST_F(ProcessStatsDataSourceTest, ProcessStats) {
                   p * 100 + iter * 10 + 1, p * 100 + iter * 10 + 2);
               return ret.ToStdString();
             }));
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+
+    // By default scan_smaps_rollup is off and /proc/<pid>/smaps_rollup
+    // shouldn't be read.
+    EXPECT_CALL(*data_source, ReadProcPidFile(pid, "smaps_rollup")).Times(0);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
     EXPECT_CALL(*data_source, ReadProcPidFile(pid, "oom_score_adj"))
         .WillRepeatedly(Invoke(
@@ -506,6 +513,8 @@ TEST_F(ProcessStatsDataSourceTest, NamespacedProcess) {
           "Name: foo\nTgid:\t42\nPid:   42\nPPid:  17\nNSpid:\t42\t2\n"));
   EXPECT_CALL(*data_source, ReadProcPidFile(42, "cmdline"))
       .WillOnce(Return(std::string("foo\0bar\0baz\0", 12)));
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
 
   EXPECT_CALL(*data_source, ReadProcPidFile(43, "status"))
       .WillOnce(Return(
@@ -533,6 +542,130 @@ TEST_F(ProcessStatsDataSourceTest, NamespacedProcess) {
   ASSERT_EQ(first_thread.tgid(), 42);
   auto nstid = first_thread.nstid();
   EXPECT_THAT(nstid, ElementsAre(3));
+}
+
+TEST_F(ProcessStatsDataSourceTest, ScanSmapsRollupIsOn) {
+  DataSourceConfig ds_config;
+  ProcessStatsConfig cfg;
+  cfg.set_proc_stats_poll_ms(1);
+  cfg.set_resolve_process_fds(true);
+  cfg.set_scan_smaps_rollup(true);
+  cfg.add_quirks(ProcessStatsConfig::DISABLE_ON_DEMAND);
+  ds_config.set_process_stats_config_raw(cfg.SerializeAsString());
+  auto data_source = GetProcessStatsDataSource(ds_config);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+  EXPECT_CALL(*data_source, ReadProcPidFile(43, "status"))
+      .WillOnce(Return(
+          "Name: foo\nTgid:\t42\nPid:   43\nPPid:  17\nNSpid:\t43\t3\n"));
+
+  // It's possible that OnPids() is called with a non-main thread is seen before
+  // the main thread for a process. When this happens, the data source
+  // will WriteProcess(42) first and then WriteThread(43).
+  data_source->OnPids({43});
+  data_source->OnPids({42});  // This will be a no-op.
+=======
+  // Populate a fake /proc/ directory.
+  auto fake_proc = base::TempDir::Create();
+  const int kPids[] = {1, 2};
+  std::vector<std::string> dirs_to_delete;
+  for (int pid : kPids) {
+    base::StackString<256> path("%s/%d", fake_proc.path().c_str(), pid);
+    dirs_to_delete.push_back(path.ToStdString());
+    EXPECT_EQ(mkdir(path.c_str(), 0755), 0)
+        << "mkdir('" << path.c_str() << "') failed";
+  }
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+  auto trace = writer_raw_->GetAllTracePackets();
+  ASSERT_EQ(trace.size(), 1u);
+  auto ps_tree = trace[0].process_tree();
+  ASSERT_EQ(ps_tree.processes_size(), 1);
+  auto first_process = ps_tree.processes()[0];
+  ASSERT_EQ(first_process.pid(), 42);
+  ASSERT_EQ(first_process.ppid(), 17);
+  auto nspid = first_process.nspid();
+  EXPECT_THAT(nspid, ElementsAre(2));
+=======
+  auto checkpoint = task_runner_.CreateCheckpoint("all_done");
+  const auto fake_proc_path = fake_proc.path();
+  EXPECT_CALL(*data_source, OpenProcDir())
+      .WillRepeatedly(Invoke([&fake_proc_path] {
+        return base::ScopedDir(opendir(fake_proc_path.c_str()));
+      }));
+  EXPECT_CALL(*data_source, GetProcMountpoint())
+      .WillRepeatedly(
+          Invoke([&fake_proc_path] { return fake_proc_path.c_str(); }));
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
+
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+  ASSERT_EQ(ps_tree.threads_size(), 1);
+  auto first_thread = ps_tree.threads()[0];
+  ASSERT_EQ(first_thread.tid(), 43);
+  ASSERT_EQ(first_thread.tgid(), 42);
+  auto nstid = first_thread.nstid();
+  EXPECT_THAT(nstid, ElementsAre(3));
+=======
+  const int kNumIters = 4;
+  int iter = 0;
+  for (int pid : kPids) {
+    EXPECT_CALL(*data_source, ReadProcPidFile(pid, "status"))
+        .WillRepeatedly(
+            Invoke([checkpoint, &iter](int32_t p, const std::string&) {
+              base::StackString<1024> ret(
+                  "Name:	pid_10\nVmSize:	 %d kB\nVmRSS:\t%d  kB\n",
+                  p * 100 + iter * 10 + 1, p * 100 + iter * 10 + 2);
+              return ret.ToStdString();
+            }));
+    EXPECT_CALL(*data_source, ReadProcPidFile(pid, "smaps_rollup"))
+        .WillRepeatedly(
+            Invoke([checkpoint, &iter](int32_t p, const std::string&) {
+              base::StackString<1024> ret(
+                  "Name:	pid_10\nRss:	 %d kB\nPss:\t%d  kB\n",
+                  p * 100 + iter * 10 + 4, p * 100 + iter * 10 + 5);
+              return ret.ToStdString();
+            }));
+
+    EXPECT_CALL(*data_source, ReadProcPidFile(pid, "oom_score_adj"))
+        .WillRepeatedly(Invoke(
+            [checkpoint, kPids, &iter](int32_t inner_pid, const std::string&) {
+              auto oom_score = inner_pid * 100 + iter * 10 + 3;
+              if (inner_pid == kPids[base::ArraySize(kPids) - 1]) {
+                if (++iter == kNumIters)
+                  checkpoint();
+              }
+              return std::to_string(oom_score);
+            }));
+  }
+
+  data_source->Start();
+  task_runner_.RunUntilCheckpoint("all_done");
+  data_source->Flush(1 /* FlushRequestId */, []() {});
+
+  std::vector<protos::gen::ProcessStats::Process> processes;
+  auto trace = writer_raw_->GetAllTracePackets();
+  for (const auto& packet : trace) {
+    for (const auto& process : packet.process_stats().processes()) {
+      processes.push_back(process);
+    }
+  }
+  ASSERT_EQ(processes.size(), kNumIters * base::ArraySize(kPids));
+  iter = 0;
+  for (const auto& proc_counters : processes) {
+    int32_t pid = proc_counters.pid();
+    ASSERT_EQ(static_cast<int>(proc_counters.smr_rss_kb()),
+              pid * 100 + iter * 10 + 4);
+    ASSERT_EQ(static_cast<int>(proc_counters.smr_pss_kb()),
+              pid * 100 + iter * 10 + 5);
+    if (pid == kPids[base::ArraySize(kPids) - 1])
+      iter++;
+  }
+  for (auto path = dirs_to_delete.rbegin(); path != dirs_to_delete.rend();
+       path++)
+    base::Rmdir(*path);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }
 
 }  // namespace

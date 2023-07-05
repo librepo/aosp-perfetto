@@ -71,6 +71,7 @@ class ProfilingMetrics(TestSuite):
             process {
               name: "system_server"
               uid: 1000
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
             }
             samples {
               ts: 10
@@ -81,6 +82,20 @@ class ProfilingMetrics(TestSuite):
               obj_count: 6
               reachable_obj_count: 3
               anon_rss_and_swap_size: 4096000
+=======
+              pid: 2
+            }
+            samples {
+              ts: 10
+              heap_size: 1760
+              heap_native_size: 0
+              reachable_heap_size: 352
+              reachable_heap_native_size: 0
+              obj_count: 6
+              reachable_obj_count: 3
+              anon_rss_and_swap_size: 4096000
+              oom_score_adj: 0
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
               roots {
                 root_type: "ROOT_JAVA_FRAME"
                 type_name: "DeobfuscatedA[]"

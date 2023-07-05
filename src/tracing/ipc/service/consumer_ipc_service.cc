@@ -480,6 +480,7 @@ void ConsumerIPCService::RemoteConsumer::CloseObserveEventsResponseStream() {
 }
 
 void ConsumerIPCService::RemoteConsumer::OnSessionCloned(
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     bool success,
     const std::string& error) {
   if (!clone_session_response.IsBound())
@@ -488,6 +489,17 @@ void ConsumerIPCService::RemoteConsumer::OnSessionCloned(
   auto resp = ipc::AsyncResult<protos::gen::CloneSessionResponse>::Create();
   resp->set_success(success);
   resp->set_error(error);
+=======
+    const OnSessionClonedArgs& args) {
+  if (!clone_session_response.IsBound())
+    return;
+
+  auto resp = ipc::AsyncResult<protos::gen::CloneSessionResponse>::Create();
+  resp->set_success(args.success);
+  resp->set_error(args.error);
+  resp->set_uuid_msb(args.uuid.msb());
+  resp->set_uuid_lsb(args.uuid.lsb());
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   std::move(clone_session_response).Resolve(std::move(resp));
 }
 

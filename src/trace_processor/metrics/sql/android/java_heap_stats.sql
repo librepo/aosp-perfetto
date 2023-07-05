@@ -65,6 +65,7 @@ base_stats AS (
   SELECT * FROM base_stat_counts JOIN heap_roots_proto USING (upid, graph_sample_ts)
 ),
 -- Find closest value
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 closest_anon_swap AS (
   SELECT
     upid,
@@ -104,6 +105,64 @@ heap_graph_sample_protos AS (
     )) AS sample_protos
   FROM base_stats
   LEFT JOIN closest_anon_swap USING (upid, graph_sample_ts)
+=======
+closest_anon_swap_oom AS (
+  SELECT
+    upid,
+    graph_sample_ts,
+    (
+      SELECT anon_swap_val
+      FROM (
+        SELECT
+          ts, dur,
+          CAST(anon_and_swap_val AS INTEGER) AS anon_swap_val,
+          ABS(ts - base_stats.graph_sample_ts) AS diff
+        FROM anon_and_swap_span
+        WHERE upid = base_stats.upid)
+      WHERE
+        (graph_sample_ts >= ts AND graph_sample_ts < ts + dur)
+        -- If the first memory sample for the UPID comes *after* the heap profile
+        -- accept it if close (500ms)
+        OR (graph_sample_ts < ts AND diff <= 500 * 1e6)
+      ORDER BY diff LIMIT 1
+    ) AS anon_swap_val,
+    (
+      SELECT oom_score_val
+      FROM (
+        SELECT
+          ts, dur,
+          oom_score_val,
+          ABS(ts - base_stats.graph_sample_ts) AS diff
+        FROM oom_score_span
+        WHERE upid = base_stats.upid)
+      WHERE
+        (graph_sample_ts >= ts AND graph_sample_ts < ts + dur)
+        -- If the first memory sample for the UPID comes *after* the heap profile
+        -- accept it if close (500ms)
+        OR (graph_sample_ts < ts AND diff <= 500 * 1e6)
+      ORDER BY diff LIMIT 1
+    ) AS oom_score_val
+  FROM base_stats
+),
+-- Group by upid
+heap_graph_sample_protos AS (
+  SELECT
+    base_stats.upid,
+    RepeatedField(JavaHeapStats_Sample(
+      'ts', graph_sample_ts,
+      'heap_size', total_size,
+      'heap_native_size', total_native_size,
+      'obj_count', total_obj_count,
+      'reachable_heap_size', reachable_size,
+      'reachable_heap_native_size', reachable_native_size,
+      'reachable_obj_count', reachable_obj_count,
+      'roots', roots,
+      'anon_rss_and_swap_size', closest_anon_swap_oom.anon_swap_val,
+      'oom_score_adj', closest_anon_swap_oom.oom_score_val
+    )) AS sample_protos
+  FROM base_stats
+  LEFT JOIN closest_anon_swap_oom USING (upid, graph_sample_ts)
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   GROUP BY 1
 )
 SELECT JavaHeapStats(

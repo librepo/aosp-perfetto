@@ -43,7 +43,11 @@ export async function queryResponseToClipboard(resp: QueryResponse):
     const line = [];
     for (const col of resp.columns) {
       const value = row[col];
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
       line.push(value === null ? 'NULL' : value.toString());
+=======
+      line.push(value === null ? 'NULL' : `${value}`);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     }
     lines.push(line);
   }

@@ -35,10 +35,19 @@ struct alignas(8) InlineSchedSwitch {
 
 struct alignas(8) InlineSchedWaking {
   int32_t pid;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   int32_t target_cpu;
   int32_t prio;
   StringPool::Id comm;
 };
+=======
+  uint16_t target_cpu;
+  uint16_t prio;
+  StringPool::Id comm;
+  uint16_t common_flags;
+};
+static_assert(sizeof(InlineSchedWaking) == 16);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 struct alignas(8) JsonEvent {
   std::string value;

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import m from 'mithril';
 
 import {Actions} from '../common/actions';
@@ -33,4 +34,31 @@ export function registerDebugGlobals() {
   window.m = m;
   window.globals = globals;
   window.Actions = Actions;
+=======
+import {produce} from 'immer';
+import m from 'mithril';
+
+import {Actions} from '../common/actions';
+import {getSchema} from '../common/schema';
+
+import {globals} from './globals';
+
+
+declare global {
+  interface Window {
+    m: typeof m;
+    getSchema: typeof getSchema;
+    globals: typeof globals;
+    Actions: typeof Actions;
+    produce: typeof produce;
+  }
+}
+
+export function registerDebugGlobals() {
+  window.getSchema = getSchema;
+  window.m = m;
+  window.globals = globals;
+  window.Actions = Actions;
+  window.produce = produce;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }

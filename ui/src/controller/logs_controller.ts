@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {BigintMath} from '../base/bigint_math';
 import {Engine} from '../common/engine';
 import {
   LogBounds,
@@ -20,20 +21,32 @@ import {
   LogEntriesKey,
   LogExistsKey,
 } from '../common/logs';
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 import {NUM, STR} from '../common/query_result';
 import {escapeGlob, escapeQuery} from '../common/query_utils';
 import {LogFilteringCriteria} from '../common/state';
 import {fromNs, TimeSpan, toNsCeil, toNsFloor} from '../common/time';
+=======
+import {LONG, LONG_NULL, NUM, STR} from '../common/query_result';
+import {escapeGlob, escapeQuery} from '../common/query_utils';
+import {LogFilteringCriteria} from '../common/state';
+import {Span} from '../common/time';
+import {
+  TPTime,
+  TPTimeSpan,
+} from '../common/time';
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {globals} from '../frontend/globals';
 import {publishTrackData} from '../frontend/publish';
 
 import {Controller} from './controller';
 
 async function updateLogBounds(
-    engine: Engine, span: TimeSpan): Promise<LogBounds> {
-  const vizStartNs = toNsFloor(span.start);
-  const vizEndNs = toNsCeil(span.end);
+    engine: Engine, span: Span<TPTime>): Promise<LogBounds> {
+  const vizStartNs = span.start;
+  const vizEndNs = span.end;
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   const countResult = await engine.query(`select
       ifnull(min(ts), 0) as minTs,
       ifnull(max(ts), 0) as maxTs,
@@ -41,18 +54,47 @@ async function updateLogBounds(
      from filtered_logs
         where ts >= ${vizStartNs}
         and ts <= ${vizEndNs}`);
+=======
+  const vizFilter = `ts between ${vizStartNs} and ${vizEndNs}`;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   const countRow = countResult.firstRow({minTs: NUM, maxTs: NUM, countTs: NUM});
+=======
+  const result = await engine.query(`select
+      min(ts) as minTs,
+      max(ts) as maxTs,
+      min(case when ${vizFilter} then ts end) as minVizTs,
+      max(case when ${vizFilter} then ts end) as maxVizTs,
+      count(case when ${vizFilter} then ts end) as countTs
+    from filtered_logs`);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   const firstRowNs = countRow.minTs;
   const lastRowNs = countRow.maxTs;
   const total = countRow.countTs;
+=======
+  const data = result.firstRow({
+    minTs: LONG_NULL,
+    maxTs: LONG_NULL,
+    minVizTs: LONG_NULL,
+    maxVizTs: LONG_NULL,
+    countTs: NUM,
+  });
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   const minResult = await engine.query(`
      select ifnull(max(ts), 0) as maxTs from filtered_logs where ts < ${
       vizStartNs}`);
   const startNs = minResult.firstRow({maxTs: NUM}).maxTs;
+=======
+  const firstLogTs = data.minTs ?? 0n;
+  const lastLogTs = data.maxTs ?? BigintMath.INT64_MAX;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   const maxResult = await engine.query(`
      select ifnull(min(ts), 0) as minTs from filtered_logs where ts > ${
       vizEndNs}`);
@@ -68,14 +110,24 @@ async function updateLogBounds(
     firstRowTs,
     lastRowTs,
     total,
+=======
+  const bounds: LogBounds = {
+    firstLogTs,
+    lastLogTs,
+    firstVisibleLogTs: data.minVizTs ?? firstLogTs,
+    lastVisibleLogTs: data.maxVizTs ?? lastLogTs,
+    totalVisibleLogs: data.countTs,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   };
+
+  return bounds;
 }
 
 async function updateLogEntries(
-    engine: Engine, span: TimeSpan, pagination: Pagination):
+    engine: Engine, span: Span<TPTime>, pagination: Pagination):
     Promise<LogEntries> {
-  const vizStartNs = toNsFloor(span.start);
-  const vizEndNs = toNsCeil(span.end);
+  const vizStartNs = span.start;
+  const vizEndNs = span.end;
   const vizSqlBounds = `ts >= ${vizStartNs} and ts <= ${vizEndNs}`;
 
   const rowsResult = await engine.query(`
@@ -101,7 +153,11 @@ async function updateLogEntries(
   const processName = [];
 
   const it = rowsResult.iter({
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     ts: NUM,
+=======
+    ts: LONG,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     prio: NUM,
     tag: STR,
     msg: STR,
@@ -179,7 +235,7 @@ export interface LogsControllerArgs {
  */
 export class LogsController extends Controller<'main'> {
   private engine: Engine;
-  private span: TimeSpan;
+  private span: Span<TPTime>;
   private pagination: Pagination;
   private hasLogs = false;
   private logFilteringCriteria?: LogFilteringCriteria;
@@ -189,7 +245,7 @@ export class LogsController extends Controller<'main'> {
   constructor(args: LogsControllerArgs) {
     super('main');
     this.engine = args.engine;
-    this.span = new TimeSpan(0, 10);
+    this.span = new TPTimeSpan(0n, BigInt(10e9));
     this.pagination = new Pagination(0, 0);
     this.hasAnyLogs().then((exists) => {
       this.hasLogs = exists;
@@ -226,8 +282,12 @@ export class LogsController extends Controller<'main'> {
   }
 
   private async updateLogTracks() {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     const traceTime = globals.state.frontendLocalState.visibleState;
     const newSpan = new TimeSpan(traceTime.startSec, traceTime.endSec);
+=======
+    const newSpan = globals.stateVisibleTime();
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     const oldSpan = this.span;
 
     const pagination = globals.state.logsPagination;

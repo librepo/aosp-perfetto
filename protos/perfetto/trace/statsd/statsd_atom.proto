@@ -20,7 +20,11 @@ package perfetto.protos;
 // Deliberate empty message. See comment on StatsdAtom#atom below.
 message Atom {}
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 // One or more statsd atoms. Ideally this should continue to match:
+=======
+// One or more statsd atoms. This must continue to match:
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 // perfetto/protos/third_party/statsd/shell_data.proto
 // So that we can efficiently add data from statsd directly to the
 // trace.

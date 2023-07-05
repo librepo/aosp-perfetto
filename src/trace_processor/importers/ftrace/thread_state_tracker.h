@@ -49,6 +49,7 @@ class ThreadStateTracker : public Destructible {
                             UniqueTid next_utid);
 
   // Will add a runnable state for utid and close the previously blocked one.
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   void PushWakingEvent(int64_t event_ts, UniqueTid utid, UniqueTid waker_utid);
 
   // Will add a runnable state for utid. For a new task there are no previous
@@ -67,6 +68,32 @@ class ThreadStateTracker : public Destructible {
                     std::optional<uint32_t> cpu = std::nullopt,
                     std::optional<UniqueTid> waker_utid = std::nullopt);
   void ClosePendingState(int64_t end_ts, UniqueTid utid, bool data_loss);
+=======
+  void PushWakingEvent(int64_t event_ts,
+                       UniqueTid utid,
+                       UniqueTid waker_utid,
+                       std::optional<uint16_t> common_flags = std::nullopt);
+
+  // Will add a runnable state for utid. For a new task there are no previous
+  // states to close.
+  void PushNewTaskEvent(int64_t event_ts, UniqueTid utid, UniqueTid waker_utid);
+
+  // Updates the current blocked state for utid with blocked reason.
+  void PushBlockedReason(UniqueTid utid,
+                         std::optional<bool> io_wait,
+                         std::optional<StringId> blocked_function);
+
+ private:
+  void AddOpenState(int64_t ts,
+                    UniqueTid utid,
+                    StringId state,
+                    std::optional<uint16_t> cpu = std::nullopt,
+                    std::optional<UniqueTid> waker_utid = std::nullopt,
+                    std::optional<uint16_t> common_flags = std::nullopt);
+  void ClosePendingState(int64_t end_ts, UniqueTid utid, bool data_loss);
+
+  uint32_t CommonFlagsToIrqContext(uint32_t common_flags);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
   bool IsRunning(StringId state);
   bool IsBlocked(StringId state);

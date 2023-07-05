@@ -479,10 +479,18 @@ void ConsumerIPCClientImpl::CloneSession(TracingSessionID tsid) {
           // If the IPC fails, we are talking to an older version of the service
           // that didn't support CloneSession at all.
           weak_this->consumer_->OnSessionCloned(
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
               false, "CloneSession IPC not supported");
         } else {
           weak_this->consumer_->OnSessionCloned(response->success(),
                                                 response->error());
+=======
+              {false, "CloneSession IPC not supported", {}});
+        } else {
+          base::Uuid uuid(response->uuid_lsb(), response->uuid_msb());
+          weak_this->consumer_->OnSessionCloned(
+              {response->success(), response->error(), uuid});
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
         }
       });
   consumer_port_.CloneSession(req, std::move(async_response));

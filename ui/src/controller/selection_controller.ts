@@ -16,6 +16,7 @@ import {assertTrue} from '../base/logging';
 import {Arg, Args} from '../common/arg_types';
 import {Engine} from '../common/engine';
 import {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   NUM,
   NUM_NULL,
   STR,
@@ -24,6 +25,25 @@ import {
 import {ChromeSliceSelection} from '../common/state';
 import {fromNs, toNs} from '../common/time';
 import {SliceDetails, ThreadStateDetails} from '../frontend/globals';
+=======
+  LONG,
+  NUM,
+  NUM_NULL,
+  STR,
+  STR_NULL,
+} from '../common/query_result';
+import {ChromeSliceSelection} from '../common/state';
+import {
+  tpDurationFromSql,
+  TPTime,
+  tpTimeFromSql,
+} from '../common/time';
+import {
+  CounterDetails,
+  SliceDetails,
+  ThreadStateDetails,
+} from '../frontend/globals';
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 import {globals} from '../frontend/globals';
 import {
   publishCounterDetails,
@@ -176,6 +196,7 @@ export class SelectionController extends Controller<'main'> {
         case 'id':
           break;
         case 'ts':
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
           ts = fromNs(Number(v)) - globals.state.traceTime.startSec;
           break;
         case 'thread_ts':
@@ -192,6 +213,24 @@ export class SelectionController extends Controller<'main'> {
           break;
         case 'thread_dur':
           threadDur = fromNs(Number(v));
+=======
+          ts = tpTimeFromSql(v);
+          break;
+        case 'thread_ts':
+          threadTs = tpTimeFromSql(v);
+          break;
+        case 'absTime':
+          if (v) absTime = `${v}`;
+          break;
+        case 'name':
+          name = `${v}`;
+          break;
+        case 'dur':
+          dur = tpDurationFromSql(v);
+          break;
+        case 'thread_dur':
+          threadDur = tpDurationFromSql(v);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
           break;
         case 'category':
         case 'cat':
@@ -326,6 +365,7 @@ export class SelectionController extends Controller<'main'> {
     const selection = globals.state.currentSelection;
     if (result.numRows() > 0 && selection) {
       const row = result.firstRow({
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
         ts: NUM,
         dur: NUM,
       });
@@ -333,6 +373,15 @@ export class SelectionController extends Controller<'main'> {
       const timeFromStart = fromNs(ts) - globals.state.traceTime.startSec;
       const dur = fromNs(row.dur);
       const selected: ThreadStateDetails = {ts: timeFromStart, dur};
+=======
+        ts: LONG,
+        dur: LONG,
+      });
+      const selected: ThreadStateDetails = {
+        ts: row.ts,
+        dur: row.dur,
+      };
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       publishThreadStateDetails(selected);
     }
   }
@@ -353,6 +402,7 @@ export class SelectionController extends Controller<'main'> {
     const selection = globals.state.currentSelection;
     if (result.numRows() > 0 && selection) {
       const row = result.firstRow({
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
         ts: NUM,
         dur: NUM,
         priority: NUM,
@@ -371,6 +421,25 @@ export class SelectionController extends Controller<'main'> {
       const threadStateId = row.threadStateId || undefined;
       const selected: SliceDetails = {
         ts: timeFromStart,
+=======
+        ts: LONG,
+        dur: LONG,
+        priority: NUM,
+        endState: STR_NULL,
+        utid: NUM,
+        cpu: NUM,
+        threadStateId: NUM_NULL,
+      });
+      const ts = row.ts;
+      const dur = row.dur;
+      const priority = row.priority;
+      const endState = row.endState;
+      const utid = row.utid;
+      const cpu = row.cpu;
+      const threadStateId = row.threadStateId || undefined;
+      const selected: SliceDetails = {
+        ts,
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
         dur,
         priority,
         endState,
@@ -391,7 +460,8 @@ export class SelectionController extends Controller<'main'> {
     }
   }
 
-  async counterDetails(ts: number, rightTs: number, id: number) {
+  async counterDetails(ts: TPTime, rightTs: TPTime, id: number):
+      Promise<CounterDetails> {
     const counter = await this.args.engine.query(
         `SELECT value, track_id as trackId FROM counter WHERE id = ${id}`);
     const row = counter.iter({
@@ -407,17 +477,31 @@ export class SelectionController extends Controller<'main'> {
           IFNULL(value, 0) as value
         FROM counter WHERE ts < ${ts} and track_id = ${trackId}`);
     const previousValue = previous.firstRow({value: NUM}).value;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     const endTs =
         rightTs !== -1 ? rightTs : toNs(globals.state.traceTime.endSec);
+=======
+    const endTs = rightTs !== -1n ? rightTs : globals.state.traceTime.end;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     const delta = value - previousValue;
     const duration = endTs - ts;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     const startTime = fromNs(ts) - globals.state.traceTime.startSec;
     const uiTrackId = globals.state.uiTrackIdByTraceTrackId[trackId];
     const name = uiTrackId ? globals.state.tracks[uiTrackId].name : undefined;
     return {startTime, value, delta, duration, name};
+=======
+    const uiTrackId = globals.state.uiTrackIdByTraceTrackId[trackId];
+    const name = uiTrackId ? globals.state.tracks[uiTrackId].name : undefined;
+    return {startTime: ts, value, delta, duration, name};
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   async schedulingDetails(ts: number, utid: number|Long) {
+=======
+  async schedulingDetails(ts: TPTime, utid: number|Long) {
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     // Find the ts of the first wakeup before the current slice.
     const wakeResult = await this.args.engine.query(`
       select ts, waker_utid as wakerUtid
@@ -430,7 +514,11 @@ export class SelectionController extends Controller<'main'> {
       return undefined;
     }
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     const wakeFirstRow = wakeResult.firstRow({ts: NUM, wakerUtid: NUM_NULL});
+=======
+    const wakeFirstRow = wakeResult.firstRow({ts: LONG, wakerUtid: NUM_NULL});
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     const wakeupTs = wakeFirstRow.ts;
     const wakerUtid = wakeFirstRow.wakerUtid;
     if (wakerUtid === null) {
@@ -449,7 +537,11 @@ export class SelectionController extends Controller<'main'> {
     // If this is the first sched slice for this utid or if the wakeup found
     // was after the previous slice then we know the wakeup was for this slice.
     if (prevSchedResult.numRows() !== 0 &&
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
         wakeupTs < prevSchedResult.firstRow({ts: NUM}).ts) {
+=======
+        wakeupTs < prevSchedResult.firstRow({ts: LONG}).ts) {
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
       return undefined;
     }
 
@@ -468,7 +560,11 @@ export class SelectionController extends Controller<'main'> {
     }
 
     const wakerRow = wakerResult.firstRow({cpu: NUM});
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
     return {wakeupTs: fromNs(wakeupTs), wakerUtid, wakerCpu: wakerRow.cpu};
+=======
+    return {wakeupTs, wakerUtid, wakerCpu: wakerRow.cpu};
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 
   async computeThreadDetails(utid: number):

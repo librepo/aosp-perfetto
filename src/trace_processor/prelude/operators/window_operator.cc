@@ -27,6 +27,7 @@ using namespace sqlite_utils;
 }  // namespace
 
 WindowOperatorTable::WindowOperatorTable(sqlite3*, const TraceStorage*) {}
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 
 void WindowOperatorTable::RegisterTable(sqlite3* db,
                                         const TraceStorage* storage) {
@@ -106,6 +107,80 @@ base::Status WindowOperatorTable::Update(int argc,
 
 WindowOperatorTable::Cursor::Cursor(WindowOperatorTable* table)
     : SqliteTable::Cursor(table), table_(table) {}
+=======
+WindowOperatorTable::~WindowOperatorTable() = default;
+
+base::Status WindowOperatorTable::Init(int,
+                                       const char* const*,
+                                       Schema* schema) {
+  const bool kHidden = true;
+  *schema = Schema(
+      {
+          // These are the operator columns:
+          SqliteTable::Column(Column::kRowId, "rowid", SqlValue::Type::kLong,
+                              kHidden),
+          SqliteTable::Column(Column::kQuantum, "quantum",
+                              SqlValue::Type::kLong, kHidden),
+          SqliteTable::Column(Column::kWindowStart, "window_start",
+                              SqlValue::Type::kLong, kHidden),
+          SqliteTable::Column(Column::kWindowDur, "window_dur",
+                              SqlValue::Type::kLong, kHidden),
+          // These are the ouput columns:
+          SqliteTable::Column(Column::kTs, "ts", SqlValue::Type::kLong),
+          SqliteTable::Column(Column::kDuration, "dur", SqlValue::Type::kLong),
+          SqliteTable::Column(Column::kQuantumTs, "quantum_ts",
+                              SqlValue::Type::kLong),
+      },
+      {Column::kRowId});
+  return base::OkStatus();
+}
+
+std::unique_ptr<SqliteTable::BaseCursor> WindowOperatorTable::CreateCursor() {
+  return std::unique_ptr<SqliteTable::BaseCursor>(new Cursor(this));
+}
+
+int WindowOperatorTable::BestIndex(const QueryConstraints&, BestIndexInfo*) {
+  return SQLITE_OK;
+}
+
+base::Status WindowOperatorTable::ModifyConstraints(QueryConstraints* qc) {
+  // Remove ordering on timestamp if it is the only ordering as we are already
+  // sorted on TS. This makes span joining significantly faster.
+  const auto& ob = qc->order_by();
+  if (ob.size() == 1 && ob[0].iColumn == Column::kTs && !ob[0].desc) {
+    qc->mutable_order_by()->clear();
+  }
+  return base::OkStatus();
+}
+
+base::Status WindowOperatorTable::Update(int argc,
+                                         sqlite3_value** argv,
+                                         sqlite3_int64*) {
+  // We only support updates to ts and dur. Disallow deletes (argc == 1) and
+  // inserts (argv[0] == null).
+  if (argc < 2 || sqlite3_value_type(argv[0]) == SQLITE_NULL) {
+    return base::ErrStatus(
+        "Invalid number/value of arguments when updating window table");
+  }
+
+  int64_t new_quantum = sqlite3_value_int64(argv[3]);
+  int64_t new_start = sqlite3_value_int64(argv[4]);
+  int64_t new_dur = sqlite3_value_int64(argv[5]);
+  if (new_dur == 0) {
+    return base::ErrStatus("Cannot set duration of window table to zero.");
+  }
+
+  quantum_ = new_quantum;
+  window_start_ = new_start;
+  window_dur_ = new_dur;
+
+  return base::OkStatus();
+}
+
+WindowOperatorTable::Cursor::Cursor(WindowOperatorTable* table)
+    : SqliteTable::BaseCursor(table), table_(table) {}
+WindowOperatorTable::Cursor::~Cursor() = default;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 base::Status WindowOperatorTable::Cursor::Filter(const QueryConstraints& qc,
                                                  sqlite3_value** argv,

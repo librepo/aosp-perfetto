@@ -19,6 +19,10 @@
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/proc_utils.h"
 #include "perfetto/ext/base/scoped_file.h"
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+#include "perfetto/ext/base/string_splitter.h"
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 
 #include <fcntl.h>
 #include <stdio.h>
@@ -201,6 +205,7 @@ void ReportFinalizeTraceUuidToAtrace(const base::Uuid& uuid) {
 const char* kStateDir = "/data/misc/perfetto-traces";
 
 PerfettoCmd::PerfettoCmd() {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   PERFETTO_DCHECK(!g_perfetto_cmd);
   g_perfetto_cmd = this;
 }
@@ -210,6 +215,19 @@ PerfettoCmd::~PerfettoCmd() {
   g_perfetto_cmd = nullptr;
   if (ctrl_c_handler_installed_) {
     task_runner_.RemoveFileDescriptorWatch(ctrl_c_evt_.fd());
+=======
+  // Only the main thread instance on the main thread will receive ctrl-c.
+  if (!g_perfetto_cmd)
+    g_perfetto_cmd = this;
+}
+
+PerfettoCmd::~PerfettoCmd() {
+  if (g_perfetto_cmd == this) {
+    g_perfetto_cmd = nullptr;
+    if (ctrl_c_handler_installed_) {
+      task_runner_.RemoveFileDescriptorWatch(ctrl_c_evt_.fd());
+    }
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 }
 
@@ -228,6 +246,12 @@ Usage: %s
                              session, identified by its ID (see --query).
   --config         -c      : /path/to/trace/config/file or - for stdin
   --out            -o      : /path/to/out/trace/file or - for stdout
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+                             If using CLONE_SNAPSHOT triggers, each snapshot
+                             will be saved in a new file with a counter suffix
+                             (e.g., file.0, file.1, file.2).
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   --txt                    : Parse config as pbtxt. Not for production use.
                              Not a stable API.
   --query                  : Queries the service state and prints it as
@@ -339,6 +363,10 @@ std::optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
     return 1;
   }
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+  optind = 1;  // Reset getopt state. It's reused by the snapshot thread.
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   for (;;) {
     int option =
         getopt_long(argc, argv, "hc:o:dDt:b:s:a:", long_options, nullptr);
@@ -365,6 +393,14 @@ std::optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
         opts.categories.emplace_back("power/gpu_frequency");
         PERFETTO_CHECK(CreateConfigFromOptions(opts, &test_config));
         trace_config_raw = test_config.SerializeAsString();
+      } else if (strcmp(optarg, ":mem") == 0) {
+        // This is used by OnCloneSnapshotTriggerReceived(), which passes the
+        // original trace config as a member field. This is needed because, in
+        // the new PerfettoCmd instance, we need to know upfront trace config
+        // fields that affect the behaviour of perfetto_cmd, e.g., the guardrail
+        // overrides, the unique_session_name, the reporter API package etc.
+        PERFETTO_CHECK(!snapshot_config_.empty());
+        trace_config_raw = snapshot_config_;
       } else {
         if (!base::ReadFile(optarg, &trace_config_raw)) {
           PERFETTO_PLOG("Could not open %s", optarg);
@@ -573,7 +609,11 @@ std::optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
 
   bool parsed = false;
   const bool will_trace_or_trigger = !is_attach() && !query_service_;
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   if (!will_trace_or_trigger || clone_tsid_) {
+=======
+  if (!will_trace_or_trigger) {
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     if ((!trace_config_raw.empty() || has_config_options)) {
       PERFETTO_ELOG("Cannot specify a trace config with this option");
       return 1;
@@ -587,7 +627,7 @@ std::optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
     }
     parsed = CreateConfigFromOptions(config_options, trace_config_.get());
   } else {
-    if (trace_config_raw.empty()) {
+    if (trace_config_raw.empty() && !clone_tsid_) {
       PERFETTO_ELOG("The TraceConfig is empty");
       return 1;
     }
@@ -784,8 +824,17 @@ std::optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
       packet_writer_ = CreateFilePacketWriter(trace_out_stream_.get());
   }
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   if (trace_config_->compression_type() ==
       TraceConfig::COMPRESSION_TYPE_DEFLATE) {
+=======
+  // TODO(b/281043457): this code path will go away after Android U. Compression
+  // has been moved to the service. This code is here only as a fallback in case
+  // of bugs in the U timeframe.
+  if (trace_config_->compress_from_cli() &&
+      trace_config_->compression_type() ==
+          TraceConfig::COMPRESSION_TYPE_DEFLATE) {
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     if (packet_writer_) {
 #if PERFETTO_BUILDFLAG(PERFETTO_ZLIB)
       packet_writer_ = CreateZipPacketWriter(std::move(packet_writer_));
@@ -819,6 +868,10 @@ std::optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
 #endif
     }
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+    PERFETTO_CHECK(!snapshot_thread_);  // No threads before demonization.
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
     base::Daemonize([this]() -> int {
       background_wait_pipe_.wr.reset();
 
@@ -992,9 +1045,22 @@ void PerfettoCmd::OnConnect() {
   connected_ = true;
   LogUploadEvent(PerfettoStatsdAtom::kOnConnect);
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
   if (background_wait_) {
     consumer_endpoint_->ObserveEvents(
         perfetto::ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED);
+=======
+  uint32_t events_mask = 0;
+  if (GetTriggerMode(*trace_config_) ==
+      TraceConfig::TriggerConfig::CLONE_SNAPSHOT) {
+    events_mask |= ObservableEvents::TYPE_CLONE_TRIGGER_HIT;
+  }
+  if (background_wait_) {
+    events_mask |= ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED;
+  }
+  if (events_mask) {
+    consumer_endpoint_->ObserveEvents(events_mask);
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   }
 
   if (query_service_) {
@@ -1119,6 +1185,14 @@ void PerfettoCmd::ReadbackTraceDataAndQuit(const std::string& error) {
     // be marked as "E" in the event log. Hence why LOG and not ELOG here.
     PERFETTO_LOG("Service error: %s", error.c_str());
 
+    // In case of errors don't leave a partial file around. This happens
+    // frequently in the case of --save-for-bugreport if there is no eligible
+    // trace. See also b/279753347 .
+    if (bytes_written_ == 0 && !trace_out_path_.empty() &&
+        trace_out_path_ != "-") {
+      remove(trace_out_path_.c_str());
+    }
+
     // Update guardrail state even if we failed. This is for two
     // reasons:
     // 1. Keeps compatibility with pre-stats code which used to
@@ -1214,6 +1288,12 @@ bool PerfettoCmd::OpenOutputFile() {
 }
 
 void PerfettoCmd::SetupCtrlCSignalHandler() {
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+  // Only the main thread instance should handle CTRL+C.
+  if (g_perfetto_cmd != this)
+    return;
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   ctrl_c_handler_installed_ = true;
   base::InstallCtrlCHandler([] {
     if (!g_perfetto_cmd)
@@ -1282,6 +1362,7 @@ void PerfettoCmd::OnTraceStats(bool /*success*/,
   // TODO(eseckler): Support GetTraceStats().
 }
 
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
 void PerfettoCmd::OnSessionCloned(bool success, const std::string& error) {
   PERFETTO_DLOG("Cloned tracing session %" PRIu64 ", success=%d",
                 clone_tsid_.value_or(0), success);
@@ -1293,6 +1374,20 @@ void PerfettoCmd::OnSessionCloned(bool success, const std::string& error) {
 
   // Kick off the readback and file finalization (as if we started tracing and
   // reached the duration_ms timeout).
+=======
+void PerfettoCmd::OnSessionCloned(const OnSessionClonedArgs& args) {
+  PERFETTO_DLOG("Cloned tracing session %" PRIu64 ", success=%d",
+                clone_tsid_.value_or(0), args.success);
+  std::string full_error;
+  if (!args.success) {
+    full_error = "Failed to clone tracing session " +
+                 std::to_string(clone_tsid_.value_or(0)) + ": " + args.error;
+  }
+
+  // Kick off the readback and file finalization (as if we started tracing and
+  // reached the duration_ms timeout).
+  uuid_ = args.uuid.ToString();
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
   ReadbackTraceDataAndQuit(full_error);
 }
 
@@ -1413,6 +1508,72 @@ void PerfettoCmd::OnObservableEvents(
   if (observable_events.all_data_sources_started()) {
     NotifyBgProcessPipe(kBackgroundOk);
   }
+<<<<<<< HEAD   (1b8de4 Merge remote-tracking branch 'origin/ui-canary' into ui-stab)
+=======
+  if (observable_events.has_clone_trigger_hit()) {
+    int64_t tsid = observable_events.clone_trigger_hit().tracing_session_id();
+    OnCloneSnapshotTriggerReceived(static_cast<TracingSessionID>(tsid));
+  }
+}
+
+void PerfettoCmd::OnCloneSnapshotTriggerReceived(TracingSessionID tsid) {
+  PERFETTO_DLOG("Creating snapshot for tracing session %" PRIu64, tsid);
+
+  // Only the main thread instance should be handling snapshots.
+  // We should never end up in a state where each secondary PerfettoCmd
+  // instance handles other snapshots and creates other threads.
+  PERFETTO_CHECK(g_perfetto_cmd == this);
+
+  std::string cmdline;
+  auto add_argv = [&cmdline](const std::string& str) {
+    cmdline.append(str);
+    cmdline.append("\0", 1);
+  };
+  add_argv("perfetto");
+  add_argv("--config");
+  add_argv(":mem");  // Use the copied config from `snapshot_config_`.
+  add_argv("--clone");
+  add_argv(std::to_string(tsid));
+  if (upload_flag_) {
+    add_argv("--upload");
+  } else if (!trace_out_path_.empty()) {
+    add_argv("--out");
+    add_argv(trace_out_path_ + "." + std::to_string(snapshot_count_++));
+  } else {
+    PERFETTO_FATAL("Cannot use CLONE_SNAPSHOT with the current cmdline args");
+  }
+
+  if (!snapshot_thread_) {
+    // The destructor of the main-thread's PerfettoCmdMain will destroy and
+    // join the secondary thread that we are crating here.
+    snapshot_thread_.reset(new base::ThreadTaskRunner(
+        base::ThreadTaskRunner::CreateAndStart("snapshot")));
+  }
+
+  // We need to pass a copy of the trace config to the new PerfettoCmd instance
+  // because the trace config defines a bunch of properties that are used by the
+  // cmdline client (reporter API package, guardrails, etc).
+  std::string trace_config_copy = trace_config_->SerializeAsString();
+
+  snapshot_thread_->PostTask([tsid, cmdline, trace_config_copy] {
+    int argc = 0;
+    char* argv[32];
+    // `splitter` needs to live on the stack for the whole scope as it owns the
+    // underlying string storage (that gets std::moved) passed PerfettoCmd.
+    base::StringSplitter splitter(std::move(cmdline), '\0');
+    while (splitter.Next()) {
+      argv[argc++] = splitter.cur_token();
+      PERFETTO_CHECK(static_cast<size_t>(argc) < base::ArraySize(argv));
+    }
+    perfetto::PerfettoCmd cmd;
+    cmd.snapshot_config_ = std::move(trace_config_copy);
+    auto cmdline_res = cmd.ParseCmdlineAndMaybeDaemonize(argc, argv);
+    PERFETTO_CHECK(!cmdline_res.has_value());  // No daemonization expected.
+    int res = cmd.ConnectToServiceRunAndMaybeNotify();
+    if (res)
+      PERFETTO_ELOG("Cloning session %" PRIu64 " failed (%d)", tsid, res);
+  });
+>>>>>>> BRANCH (5f456d Merge remote-tracking branch 'origin/master' into ui-canary)
 }
 
 void PerfettoCmd::LogUploadEvent(PerfettoStatsdAtom atom) {
