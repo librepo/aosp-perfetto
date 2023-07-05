@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c93ac5_fd64459f",
+        "filename": "protos/perfetto/metrics/chrome/scroll_jank_v3.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-07-05T13:44:56Z",
+      "side": 1,
+      "message": "Good idea! Done.",
+      "parentUuid": "ab0091de_85399916",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "682c72cbd9c282b0b82e9b38cb3d4641509b34c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09b9c4e6_ce132a0b",
@@ -242,6 +266,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16277ebb_945236ee",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-07-05T13:44:56Z",
+      "side": 1,
+      "message": "Correct, I only formatted modified lines. I\u0027ve now manually made the \"AS\" formatting consistent with the file :).",
+      "parentUuid": "6bf35dee_f3675540",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 2
+      },
+      "revId": "682c72cbd9c282b0b82e9b38cb3d4641509b34c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7f6aa50_f6c4da81",
@@ -374,6 +422,30 @@
       "side": 1,
       "message": "did you forget to upload the patch?",
       "parentUuid": "95397514_fb49a114",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 47
+      },
+      "revId": "682c72cbd9c282b0b82e9b38cb3d4641509b34c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7530f67a_f4e8dc56",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-07-05T13:44:56Z",
+      "side": 1,
+      "message": "Yes, I think so, sorry! Fixed.",
+      "parentUuid": "9d441bfb_988e467f",
       "range": {
         "startLine": 261,
         "startChar": 0,
