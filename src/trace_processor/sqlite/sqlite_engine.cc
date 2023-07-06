@@ -130,10 +130,10 @@ SqliteEngine::~SqliteEngine() {
   PERFETTO_CHECK(sqlite_tables_.size() == 0);
 }
 
-base::StatusOr<SqliteEngine::PreparedStatement> SqliteEngine::PrepareStatement(
-    SqlSource sql) {
+SqliteEngine::PreparedStatement SqliteEngine::PrepareStatement(SqlSource sql) {
   PERFETTO_TP_TRACE(metatrace::Category::QUERY, "QUERY_PREPARE");
   sqlite3_stmt* raw_stmt = nullptr;
+  PreparedStatement statement{ScopedStmt(raw_stmt), std::move(sql)};
   int err =
       sqlite3_prepare_v2(db_.get(), sql.sql().c_str(), -1, &raw_stmt, nullptr);
   if (err != SQLITE_OK) {
@@ -141,12 +141,13 @@ base::StatusOr<SqliteEngine::PreparedStatement> SqliteEngine::PrepareStatement(
     std::string frame = sql.AsTracebackFrame(GetErrorOffset());
     base::Status status = base::ErrStatus("%s%s", frame.c_str(), errmsg);
     status.SetPayload("perfetto.dev/has_traceback", "true");
-    return status;
+    statement.status_ = std::move(status);
+    return statement;
   }
   if (!raw_stmt) {
-    return base::ErrStatus("No SQL to execute");
+    statement.status_ = base::ErrStatus("No SQL to execute");
   }
-  return PreparedStatement{ScopedStmt(raw_stmt), std::move(sql)};
+  return statement;
 }
 
 base::Status SqliteEngine::RegisterFunction(const char* name,
