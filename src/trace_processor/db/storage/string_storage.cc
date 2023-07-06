@@ -218,6 +218,7 @@ RangeOrBitVector StringStorage::Search(FilterOp op,
     }
     case FilterOp::kRegex:
       if constexpr (regex::IsRegexSupported()) {
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
         base::StatusOr<regex::Regex> regex =
             regex::Regex::Create(sql_val.AsString());
         if (!regex.status().ok()) {
@@ -236,6 +237,7 @@ RangeOrBitVector StringStorage::Search(FilterOp op,
         utils::LinearSearchWithComparator(
             StringPool::Id::Null(), start,
             RegexFullStringPool{string_pool_, regex.value()}, builder);
+#endif
         break;
       } else {
         PERFETTO_DFATAL("Regex not supported");
