@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ecfd52_a7cf06be",
+        "filename": "src/trace_processor/perfetto_sql/engine/created_table_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-06T13:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eadff4db_900b43c6",
+      "range": {
+        "startLine": 67,
+        "startChar": 46,
+        "endLine": 67,
+        "endChar": 56
+      },
+      "revId": "6433c7aa976c94c1f54a8f63e8b71f3860c54012",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10bc91db_d9dd1e28",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-06T03:40:28Z",
       "side": 1,
       "message": "Just in case you want to tackle this now, while we are here. \n\nCurrently it results in horrible \"no query solution\" error messages when an incorrect number of columns is passed. \n\nIt would be better to explicitly return an error when filtering — given that we already have some checks there, I wonder if we could drop the checks here?",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 73
+      },
+      "revId": "6433c7aa976c94c1f54a8f63e8b71f3860c54012",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b12e4a60_22e19d4c",
+        "filename": "src/trace_processor/perfetto_sql/engine/created_table_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-06T13:40:29Z",
+      "side": 1,
+      "message": "Fixing this is actually very complicated so needs to be tackled in a different CL.",
+      "parentUuid": "10bc91db_d9dd1e28",
       "range": {
         "startLine": 83,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4aadf5e_fcb43d85",
+        "filename": "src/trace_processor/perfetto_sql/engine/created_table_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-06T13:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d689424_18370d84",
+      "range": {
+        "startLine": 135,
+        "startChar": 38,
+        "endLine": 135,
+        "endChar": 58
+      },
+      "revId": "6433c7aa976c94c1f54a8f63e8b71f3860c54012",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17ae6a3b_8402f726",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c8b763_83ad3592",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-06T13:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17ae6a3b_8402f726",
+      "range": {
+        "startLine": 341,
+        "startChar": 28,
+        "endLine": 341,
+        "endChar": 48
+      },
+      "revId": "6433c7aa976c94c1f54a8f63e8b71f3860c54012",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30e2a16d_94a98ab6",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-07-06T03:40:28Z",
       "side": 1,
       "message": "I\u0027m sad that PerfettoSqlEngine has to know about the statement reuse. I assume that there is no way to keep this contained in CreatedTableFunction due to lifetime issues?",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 0
+      },
+      "revId": "6433c7aa976c94c1f54a8f63e8b71f3860c54012",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "970759ec_64f3b7f4",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-06T13:40:29Z",
+      "side": 1,
+      "message": "Exactly. Yeah it\u0027s annoying we need the engine to know but OTOH coupling between these two is not too bad since they now together.",
+      "parentUuid": "30e2a16d_94a98ab6",
       "range": {
         "startLine": 110,
         "startChar": 0,
