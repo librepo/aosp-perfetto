@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0b9bece_af6369ce",
+        "filename": "src/trace_processor/util/regex.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-06T08:56:21Z",
+      "side": 1,
+      "message": "Please, use PERFETTO_FATAL. We definitely want to crash if we get here. Same in search.",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "ac2cb008685aefc72783f3ba3343a08da499b55b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
