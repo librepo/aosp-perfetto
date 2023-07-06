@@ -16,6 +16,24 @@
       "message": "Can you send me the trace by email? I\u0027ll take care of doing the upload.",
       "revId": "3ce85ff0f6ed86fd1808604e0b605b8c7992b42a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e90f82ff_54d4e8cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-07-06T16:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "815ee93f_305d422a",
+      "revId": "3ce85ff0f6ed86fd1808604e0b605b8c7992b42a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
