@@ -39,6 +39,30 @@
       },
       "revId": "72dc31f4e2678a8e950c610bf9a444352b354709",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e363ed98_7264c708",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-06T12:06:26Z",
+      "side": 1,
+      "message": "Regex is the more standard word that everyone uses (outside of the SQLite operator keyword which IMO was a strange choice).",
+      "parentUuid": "80e9dea5_b8571477",
+      "range": {
+        "startLine": 19,
+        "startChar": 44,
+        "endLine": 19,
+        "endChar": 49
+      },
+      "revId": "72dc31f4e2678a8e950c610bf9a444352b354709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
