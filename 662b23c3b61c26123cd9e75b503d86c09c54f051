@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e71bd72a_7d3c1d4d",
+        "filename": "src/trace_processor/importers/common/clock_converter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2023-07-06T13:34:56Z",
+      "side": 1,
+      "message": "I think `PERFETTO_CHECK` should not be used here. In the test case, since `timezone_offset_s_` is set first, a crash will occur when `MaybeInitialize` is initialized (because `timezone_offset_s_` already has a value).\n\nThe online environment is running normally.",
+      "parentUuid": "0286a2c2_8f424853",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 36
+      },
+      "revId": "662b23c3b61c26123cd9e75b503d86c09c54f051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "016ded15_4f59c2ae",
         "filename": "src/trace_processor/importers/common/clock_converter.h",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-06T12:24:08Z",
       "side": 1,
       "message": "nit: SetTimezoneOffsetForTesting",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 32
+      },
+      "revId": "662b23c3b61c26123cd9e75b503d86c09c54f051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06878565_91177deb",
+        "filename": "src/trace_processor/importers/common/clock_converter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2023-07-06T13:34:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "016ded15_4f59c2ae",
       "range": {
         "startLine": 65,
         "startChar": 7,
@@ -60,6 +108,30 @@
       "writtenOn": "2023-07-06T12:24:08Z",
       "side": 1,
       "message": "nit: timezone_offset_s_",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 93,
+        "endChar": 42
+      },
+      "revId": "662b23c3b61c26123cd9e75b503d86c09c54f051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49eb4a60_94135250",
+        "filename": "src/trace_processor/importers/common/clock_converter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2023-07-06T13:34:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a216715e_32666d90",
       "range": {
         "startLine": 93,
         "startChar": 25,
