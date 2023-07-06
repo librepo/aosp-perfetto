@@ -1,0 +1,429 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d6f49d3_164a3320",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T04:09:51Z",
+      "side": 1,
+      "message": "lgtm % nits and minor comments",
+      "revId": "cb24cd58a90e06450e3c2bfef95fe7bc5f1180ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "842ac7e6_dcbd4afd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T04:09:51Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be quite correct — this is the delay in terms of number of vsyncs rather than this jank causing some additional frames to be delayed.\n\nSo, \n\n\"How many vsyncs this frame missed its deadline by\".",
+      "range": {
+        "startLine": 31,
+        "startChar": 38,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "cb24cd58a90e06450e3c2bfef95fe7bc5f1180ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "850d9823_5e40a418",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T04:09:51Z",
+      "side": 1,
+      "message": "Let\u0027s focus on the meaning rather than semantics:\n\nFrame presentation interval is the delta between when the frame was supposed to be presented and when it was actually presented.",
+      "range": {
+        "startLine": 53,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 75
+      },
+      "revId": "cb24cd58a90e06450e3c2bfef95fe7bc5f1180ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2729236_5d0b1376",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T04:09:51Z",
+      "side": 1,
+      "message": "INT?",
+      "range": {
+        "startLine": 54,
+        "startChar": 14,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "cb24cd58a90e06450e3c2bfef95fe7bc5f1180ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c736210_c0f18606",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T04:09:51Z",
+      "side": 1,
+      "message": "Let\u0027s just say \"Unique id\" (the default should be that \"id\" is scoped to this table — we should add the comment if it\u0027s not the case).",
+      "range": {
+        "startLine": 54,
+        "startChar": 38,
+        "endLine": 56,
+        "endChar": 56
+      },
+      "revId": "cb24cd58a90e06450e3c2bfef95fe7bc5f1180ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a33a0c_9c1f69b3",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T04:09:51Z",
+      "side": 1,
+      "message": "scrolls",
+      "range": {
+        "startLine": 76,
+        "startChar": 11,
+        "endLine": 76,
+        "endChar": 14
+      },
+      "revId": "cb24cd58a90e06450e3c2bfef95fe7bc5f1180ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce69f145_a19e57e4",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T04:09:51Z",
+      "side": 1,
+      "message": "IFNULL(scroll_start_ts, ts)",
+      "range": {
+        "startLine": 79,
+        "startChar": 10,
+        "endLine": 82,
+        "endChar": 13
+      },
+      "revId": "cb24cd58a90e06450e3c2bfef95fe7bc5f1180ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda26ba9_7eee85fd",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T04:09:51Z",
+      "side": 1,
+      "message": "IFNULL(scroll_end_ts, scroll_start_ts + dur)",
+      "range": {
+        "startLine": 83,
+        "startChar": 10,
+        "endLine": 87,
+        "endChar": 13
+      },
+      "revId": "cb24cd58a90e06450e3c2bfef95fe7bc5f1180ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e065e5b1_0e3c0946",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T04:09:51Z",
+      "side": 1,
+      "message": "If this table is always the same, let\u0027s make it a constant rather than adding it to the config.",
+      "range": {
+        "startLine": 88,
+        "startChar": 15,
+        "endLine": 88,
+        "endChar": 39
+      },
+      "revId": "cb24cd58a90e06450e3c2bfef95fe7bc5f1180ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b784b1e5_298736b0",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T04:09:51Z",
+      "side": 1,
+      "message": "String literals (`foo`) instead of explicit string concatenation, please.",
+      "range": {
+        "startLine": 141,
+        "startChar": 67,
+        "endLine": 141,
+        "endChar": 68
+      },
+      "revId": "cb24cd58a90e06450e3c2bfef95fe7bc5f1180ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35524630_6f1da242",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T04:09:51Z",
+      "side": 1,
+      "message": "nit: Chrome",
+      "revId": "cb24cd58a90e06450e3c2bfef95fe7bc5f1180ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f44824f6_76a0ddfa",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T04:09:51Z",
+      "side": 1,
+      "message": "We should cover loadMetrics under \"is loading\" as well.",
+      "range": {
+        "startLine": 202,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 35
+      },
+      "revId": "cb24cd58a90e06450e3c2bfef95fe7bc5f1180ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae6d06b_9e5d545f",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T04:09:51Z",
+      "side": 1,
+      "message": "Same as above: if we know the table, we should specify it in this file (otherwise it makes this code significantly harder to follow).",
+      "range": {
+        "startLine": 81,
+        "startChar": 13,
+        "endLine": 81,
+        "endChar": 37
+      },
+      "revId": "cb24cd58a90e06450e3c2bfef95fe7bc5f1180ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f6b62a_4492f735",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T04:09:51Z",
+      "side": 1,
+      "message": "nit: just \"delay\", \"duration\" is implied by \"delay\".",
+      "range": {
+        "startLine": 111,
+        "startChar": 34,
+        "endLine": 111,
+        "endChar": 48
+      },
+      "revId": "cb24cd58a90e06450e3c2bfef95fe7bc5f1180ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6944e328_7e1417ee",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T04:09:51Z",
+      "side": 1,
+      "message": "String literals here as well.",
+      "range": {
+        "startLine": 124,
+        "startChar": 7,
+        "endLine": 124,
+        "endChar": 9
+      },
+      "revId": "cb24cd58a90e06450e3c2bfef95fe7bc5f1180ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c61fc9_7e0e354e",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T04:09:51Z",
+      "side": 1,
+      "message": "Do we need to specify them here, given that we have custom rendering for them anyway?",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 65,
+        "endChar": 25
+      },
+      "revId": "cb24cd58a90e06450e3c2bfef95fe7bc5f1180ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab810b4f_94d57ab5",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T04:09:51Z",
+      "side": 1,
+      "message": "Could we avoid passing tableName here, given that we already specify custom kind?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 37
+      },
+      "revId": "cb24cd58a90e06450e3c2bfef95fe7bc5f1180ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef19513d_192868b6",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T04:09:51Z",
+      "side": 1,
+      "message": "Just \"Chrome Scroll Janks\"?",
+      "range": {
+        "startLine": 100,
+        "startChar": 11,
+        "endLine": 100,
+        "endChar": 49
+      },
+      "revId": "cb24cd58a90e06450e3c2bfef95fe7bc5f1180ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a9757f6_7079b27c",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T04:09:51Z",
+      "side": 1,
+      "message": "Just \"Chrome Scrolls\"?",
+      "range": {
+        "startLine": 56,
+        "startChar": 16,
+        "endLine": 56,
+        "endChar": 40
+      },
+      "revId": "cb24cd58a90e06450e3c2bfef95fe7bc5f1180ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
