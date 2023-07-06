@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abd571b5_3a31d7cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-06T14:11:13Z",
+      "side": 1,
+      "message": "Can you also incorporate the fixes from aosp/2646793 - happy to abandon that and land this.",
+      "revId": "079d8a37627e410c95be5628b82dd6dc1ef7f901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
