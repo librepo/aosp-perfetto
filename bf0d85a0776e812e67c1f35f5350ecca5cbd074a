@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b260f3c_2e89718f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2023-07-06T14:09:11Z",
+      "side": 1,
+      "message": "Help Presubmit-Ready +1, thanks.",
+      "revId": "bf0d85a0776e812e67c1f35f5350ecca5cbd074a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
