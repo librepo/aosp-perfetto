@@ -19,6 +19,7 @@
 
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/status_or.h"
+#include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/sql_function.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/table_functions/table_function.h"
@@ -45,7 +46,7 @@ class PerfettoSqlEngine {
     ExecutionStats stats;
   };
 
-  PerfettoSqlEngine();
+  explicit PerfettoSqlEngine(StringPool* pool);
 
   // Executes all the statements in |sql| and returns a |ExecutionResult|
   // object. The metadata will reference all the statements executed and the
@@ -108,6 +109,8 @@ class PerfettoSqlEngine {
   // |name|.
   void RegisterTable(const Table& table, const std::string& name);
 
+  base::Status RegisterSqlTable(std::string name, SqlSource sql);
+
   // Registers a trace processor C++ table function with SQLite.
   void RegisterTableFunction(std::unique_ptr<TableFunction> fn);
 
@@ -115,6 +118,7 @@ class PerfettoSqlEngine {
 
  private:
   std::unique_ptr<QueryCache> query_cache_;
+  StringPool* pool_ = nullptr;
   SqliteEngine engine_;
 };
 

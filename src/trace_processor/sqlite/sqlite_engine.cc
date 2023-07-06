@@ -20,6 +20,7 @@
 #include <optional>
 #include <utility>
 
+#include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
@@ -61,7 +62,6 @@ void InitializeSqlite(sqlite3* db) {
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_PERCENTILE)
   sqlite3_percentile_init(db, &error, nullptr);
   if (error) {
-    PERFETTO_ELOG("Error initializing: %s", error);
     sqlite3_free(error);
   }
 #endif

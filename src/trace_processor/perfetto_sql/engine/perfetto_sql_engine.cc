@@ -21,7 +21,7 @@
 #include <variant>
 
 #include "perfetto/base/status.h"
-#include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_view.h"
 #include "src/trace_processor/perfetto_sql/engine/created_function.h"
 #include "src/trace_processor/perfetto_sql/engine/function_util.h"
@@ -30,7 +30,6 @@
 #include "src/trace_processor/sqlite/scoped_db.h"
 #include "src/trace_processor/sqlite/sql_source.h"
 #include "src/trace_processor/sqlite/sqlite_engine.h"
-#include "src/trace_processor/sqlite/sqlite_utils.h"
 #include "src/trace_processor/tp_metatrace.h"
 #include "src/trace_processor/util/status_macros.h"
 
@@ -89,13 +88,14 @@ base::Status AddTracebackIfNeeded(base::Status status,
 
 }  // namespace
 
-PerfettoSqlEngine::PerfettoSqlEngine() : query_cache_(new QueryCache()) {}
+PerfettoSqlEngine::PerfettoSqlEngine(StringPool* pool)
+    : query_cache_(new QueryCache()), pool_(pool) {}
 
 void PerfettoSqlEngine::RegisterTable(const Table& table,
                                       const std::string& table_name) {
   DbSqliteTable::Context context{query_cache_.get(),
                                  DbSqliteTable::TableComputation::kStatic,
-                                 &table, nullptr};
+                                 &table, nullptr, nullptr};
   engine_.RegisterVirtualTableModule<DbSqliteTable>(
       table_name, std::move(context), SqliteTable::kEponymousOnly, false);
 
@@ -108,7 +108,6 @@ void PerfettoSqlEngine::RegisterTable(const Table& table,
   sqlite3_exec(engine_.db(), insert_sql, nullptr, nullptr, &error);
   sqlite3_free(insert_sql);
   if (error) {
-    PERFETTO_ELOG("Error adding table to perfetto_tables: %s", error);
     sqlite3_free(error);
   }
 }
@@ -118,7 +117,7 @@ void PerfettoSqlEngine::RegisterTableFunction(
   std::string table_name = fn->TableName();
   DbSqliteTable::Context context{query_cache_.get(),
                                  DbSqliteTable::TableComputation::kDynamic,
-                                 nullptr, std::move(fn)};
+                                 nullptr, nullptr, std::move(fn)};
   engine_.RegisterVirtualTableModule<DbSqliteTable>(
       table_name, std::move(context), SqliteTable::kEponymousOnly, false);
 }
@@ -169,6 +168,13 @@ PerfettoSqlEngine::ExecuteUntilLastStatement(SqlSource sql_source) {
             &parser.statement())) {
       RETURN_IF_ERROR(AddTracebackIfNeeded(
           RegisterSqlFunction(cf->prototype, cf->returns, cf->sql), copy));
+      // Since the rest of the code requires a statement, just use a no-value
+      // dummy statement.
+      source = SqlSource::FromExecuteQuery("SELECT 0 WHERE 0");
+    } else if (auto* cqt = std::get_if<PerfettoSqlParser::CreateSqlTable>(
+                   &parser.statement())) {
+      RETURN_IF_ERROR(
+          AddTracebackIfNeeded(RegisterSqlTable(cqt->name, cqt->sql), copy));
       // Since the rest of the code requires a statement, just use a no-value
       // dummy statement.
       source = SqlSource::FromExecuteQuery("SELECT 0 WHERE 0");
@@ -279,6 +285,83 @@ base::Status PerfettoSqlEngine::RegisterSqlFunction(std::string prototype_str,
   return CreatedFunction::ValidateOrPrepare(
       ctx, std::move(prototype), std::move(prototype_str),
       std::move(*opt_return_type), std::move(return_type_str), std::move(sql));
+}
+
+base::Status PerfettoSqlEngine::RegisterSqlTable(std::string name,
+                                                 SqlSource sql) {
+  auto stmt_or = engine_.PrepareStatement(sql);
+  RETURN_IF_ERROR(stmt_or->status());
+  SqliteEngine::PreparedStatement stmt = std::move(stmt_or.value());
+
+  uint32_t columns =
+      static_cast<uint32_t>(sqlite3_column_count(stmt.sqlite_stmt()));
+  std::vector<std::string> column_names;
+  for (uint32_t i = 0; i < columns; ++i) {
+    column_names.push_back(
+        sqlite3_column_name(stmt.sqlite_stmt(), static_cast<int>(i)));
+
+    if (column_names.back().empty()) {
+      return base::ErrStatus(
+          "CREATE PERFETTO TABLE: column name must not be empty");
+    }
+  }
+
+  size_t column_count = column_names.size();
+  auto table = std::make_unique<SqlTable>(pool_, std::move(column_names));
+  uint32_t rows = 0;
+  int res;
+  for (res = sqlite3_step(stmt.sqlite_stmt()); res == SQLITE_ROW;
+       ++rows, res = sqlite3_step(stmt.sqlite_stmt())) {
+    for (uint32_t i = 0; i < column_count; ++i) {
+      int int_i = static_cast<int>(i);
+      switch (sqlite3_column_type(stmt.sqlite_stmt(), int_i)) {
+        case SQLITE_NULL:
+          RETURN_IF_ERROR(table->AddNull(i));
+          break;
+        case SQLITE_INTEGER:
+          RETURN_IF_ERROR(table->AddInteger(
+              i, sqlite3_column_int64(stmt.sqlite_stmt(), int_i)));
+          break;
+        case SQLITE_FLOAT:
+          RETURN_IF_ERROR(table->AddFloat(
+              i, sqlite3_column_double(stmt.sqlite_stmt(), int_i)));
+          break;
+        case SQLITE_TEXT: {
+          RETURN_IF_ERROR(table->AddText(
+              i, reinterpret_cast<const char*>(
+                     sqlite3_column_text(stmt.sqlite_stmt(), int_i))));
+          break;
+        }
+        case SQLITE_BLOB:
+          return base::ErrStatus(
+              "CREATE PERFETTO TABLE: bytes columns are not supported");
+      }
+    }
+  }
+  if (res != SQLITE_DONE) {
+    // TODO: fix
+    return base::ErrStatus("Error");
+  }
+  RETURN_IF_ERROR(table->AddColumnsAndOverlays(rows));
+
+  DbSqliteTable::Context context{query_cache_.get(),
+                                 DbSqliteTable::TableComputation::kSql, nullptr,
+                                 std::move(table), nullptr};
+  engine_.RegisterVirtualTableModule<DbSqliteTable>(
+      name, std::move(context), SqliteTable::kEponymousOnly, false);
+
+  // Register virtual tables into an internal 'perfetto_tables' table.
+  // This is used for iterating through all the tables during a database
+  // export.
+  char* insert_sql = sqlite3_mprintf(
+      "INSERT INTO perfetto_tables(name) VALUES('%q')", name.c_str());
+  char* error = nullptr;
+  sqlite3_exec(engine_.db(), insert_sql, nullptr, nullptr, &error);
+  sqlite3_free(insert_sql);
+  if (error) {
+    sqlite3_free(error);
+  }
+  return base::OkStatus();
 }
 
 base::Status PerfettoSqlEngine::EnableSqlFunctionMemoization(
