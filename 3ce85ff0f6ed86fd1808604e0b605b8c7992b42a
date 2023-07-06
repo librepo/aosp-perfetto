@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "815ee93f_305d422a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-06T12:07:24Z",
+      "side": 1,
+      "message": "Can you send me the trace by email? I\u0027ll take care of doing the upload.",
+      "revId": "3ce85ff0f6ed86fd1808604e0b605b8c7992b42a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
