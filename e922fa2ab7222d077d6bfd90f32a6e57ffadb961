@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc1d4f0_c4d00faf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-06T18:36:43Z",
+      "side": 1,
+      "message": "LGTM (but I cannot +2 until master/main migration is completed).",
+      "revId": "e922fa2ab7222d077d6bfd90f32a6e57ffadb961",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
