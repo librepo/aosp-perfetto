@@ -16,6 +16,29 @@
       "message": "PTAL thanks!",
       "revId": "72dc31f4e2678a8e950c610bf9a444352b354709",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e9dea5_b8571477",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-06T12:05:22Z",
+      "side": 1,
+      "message": "regexp?",
+      "range": {
+        "startLine": 19,
+        "startChar": 44,
+        "endLine": 19,
+        "endChar": 49
+      },
+      "revId": "72dc31f4e2678a8e950c610bf9a444352b354709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
