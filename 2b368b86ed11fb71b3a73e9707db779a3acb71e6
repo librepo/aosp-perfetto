@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbe7cd85_651f0c8b",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T03:49:02Z",
+      "side": 1,
+      "message": "We only have \"Android apps \u0026 svcs\", which is different from callstack sampling.\n\nAlso, this top-level section is shown only when Android target is selected, so I think it\u0027s fine as is.",
+      "parentUuid": "2635b1fa_06526651",
+      "range": {
+        "startLine": 684,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 40
+      },
+      "revId": "2b368b86ed11fb71b3a73e9707db779a3acb71e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c9028ef_f1d276f5",
         "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
         "patchSetId": 3
