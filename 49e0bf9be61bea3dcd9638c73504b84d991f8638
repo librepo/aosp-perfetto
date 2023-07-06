@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "742cf983_26a1aa7b",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-06T03:50:42Z",
+      "side": 1,
+      "message": "I wanted to tag you, but tagging wasn\u0027t working for me, so I ended sending a separate comment.\n\nYes, I\u0027m not worried about recording v2 at this point.",
+      "parentUuid": "508fd4e9_6da05b28",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 24
+      },
+      "revId": "49e0bf9be61bea3dcd9638c73504b84d991f8638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3605d99_bc30323e",
