@@ -24,7 +24,7 @@ CREATE TABLE {{table_name}}_stats (
 );
 
 DROP TABLE IF EXISTS {{table_name}}_delta;
-CREATE TABLE {{table_name}}_delta AS
+CREATE PERFETTO TABLE {{table_name}}_delta AS
 WITH rolling_delta AS (
   -- emits one row per ts point
   SELECT
