@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/perfetto_sql/intrinsics/operators/span_join_operator.h"
 
+#include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h"
 #include "src/trace_processor/sqlite/sqlite_engine.h"
 #include "test/gtest_and_gmock.h"
@@ -57,7 +58,8 @@ class SpanJoinOperatorTableTest : public ::testing::Test {
   }
 
  protected:
-  PerfettoSqlEngine engine_;
+  StringPool pool_;
+  PerfettoSqlEngine engine_{&pool_};
   ScopedStmt stmt_;
 };
 
