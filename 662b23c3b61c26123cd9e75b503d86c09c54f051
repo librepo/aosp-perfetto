@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0286a2c2_8f424853",
+        "filename": "src/trace_processor/importers/common/clock_converter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-06T12:24:08Z",
+      "side": 1,
+      "message": "I would `PERFETTO_CHECK(!timezone_offset_s.has_value());` instead.",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 36
+      },
+      "revId": "662b23c3b61c26123cd9e75b503d86c09c54f051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "016ded15_4f59c2ae",
+        "filename": "src/trace_processor/importers/common/clock_converter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-06T12:24:08Z",
+      "side": 1,
+      "message": "nit: SetTimezoneOffsetForTesting",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 32
+      },
+      "revId": "662b23c3b61c26123cd9e75b503d86c09c54f051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a216715e_32666d90",
+        "filename": "src/trace_processor/importers/common/clock_converter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-06T12:24:08Z",
+      "side": 1,
+      "message": "nit: timezone_offset_s_",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 93,
+        "endChar": 42
+      },
+      "revId": "662b23c3b61c26123cd9e75b503d86c09c54f051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
