@@ -185,9 +185,9 @@ PerfettoSqlEngine::ExecuteUntilLastStatement(SqlSource sql_source) {
     std::optional<SqliteEngine::PreparedStatement> cur_stmt;
     {
       PERFETTO_TP_TRACE(metatrace::Category::QUERY, "QUERY_PREPARE");
-      auto stmt_or = engine_.PrepareStatement(std::move(*source));
-      RETURN_IF_ERROR(stmt_or.status());
-      cur_stmt = std::move(stmt_or.value());
+      auto stmt = engine_.PrepareStatement(std::move(*source));
+      RETURN_IF_ERROR(stmt.status());
+      cur_stmt = std::move(stmt);
     }
 
     // The only situation where we'd have an ok status but also no prepared
