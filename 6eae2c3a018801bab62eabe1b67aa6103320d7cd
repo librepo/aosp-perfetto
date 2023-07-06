@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bce886f_8a6863d7",
+        "filename": "test/data/codec-framedecoder-trace.pftrace.sha256",
+        "patchSetId": 21
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-06T16:50:16Z",
+      "side": 1,
+      "message": "Please change the SHA here to 4b5b272aee9527e57c7cc369e0471eff8616ad2c8e40ce30f870f697640b0be2 which is the actual SHA of the file you sent.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 64
+      },
+      "revId": "6eae2c3a018801bab62eabe1b67aa6103320d7cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
