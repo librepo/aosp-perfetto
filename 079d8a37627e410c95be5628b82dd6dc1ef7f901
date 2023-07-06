@@ -16,6 +16,24 @@
       "message": "Can you also incorporate the fixes from aosp/2646793 - happy to abandon that and land this.",
       "revId": "079d8a37627e410c95be5628b82dd6dc1ef7f901",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce528cc8_9babdc3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-06T14:13:43Z",
+      "side": 1,
+      "message": "Sure, will do so in the next upload, thanks!",
+      "parentUuid": "abd571b5_3a31d7cf",
+      "revId": "079d8a37627e410c95be5628b82dd6dc1ef7f901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
