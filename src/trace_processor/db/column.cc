@@ -364,6 +364,7 @@ void Column::FilterIntoStringSlow(FilterOp op,
     }
     case FilterOp::kRegex: {
       if constexpr (regex::IsRegexSupported()) {
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
         auto regex = regex::Regex::Create(str_value.c_str());
         if (!regex.status().ok()) {
           rm->Clear();
@@ -373,6 +374,7 @@ void Column::FilterIntoStringSlow(FilterOp op,
           auto v = GetStringPoolStringAtIdx(idx);
           return v.data() != nullptr && regex->Search(v.c_str());
         });
+#endif
       } else {
         PERFETTO_FATAL("Regex not supported");
       }
