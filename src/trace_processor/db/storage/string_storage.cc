@@ -95,7 +95,6 @@ struct GlobFullStringPool {
   std::vector<uint8_t> matches_;
 };
 
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 
 struct Regex {
   bool operator()(StringPool::Id rhs, regex::Regex& pattern) const {
@@ -121,8 +120,6 @@ struct RegexFullStringPool {
   StringPool* pool_;
   std::vector<uint8_t> matches_;
 };
-
-#endif
 
 struct IsNull {
   bool operator()(StringPool::Id rhs, StringPool::Id) const {
