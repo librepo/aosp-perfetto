@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43bf4dd0_86a6a3d4",
+        "filename": "src/trace_processor/db/query_executor_benchmark.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2023-07-06T21:30:18Z",
+      "side": 1,
+      "message": "Naive drive-by: To the extent that this is a benchmark and we might care about performance, do we want to pass `string_row` by const reference, instead of by copy like we are now?",
+      "revId": "4f8afb7cdcb549ef497436addd6c4497aa7aba71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
