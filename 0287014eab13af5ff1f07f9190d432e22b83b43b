@@ -16,6 +16,24 @@
       "message": "This needs to be cherry-picked to the main branch as I cannot +2 otherwise.",
       "revId": "0287014eab13af5ff1f07f9190d432e22b83b43b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e53b8aa_3378f62b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-07T09:48:19Z",
+      "side": 1,
+      "message": "I followed the steps at go/android-cherry and have aosp/2650294 on main, thanks!",
+      "parentUuid": "f5b07271_244b28a6",
+      "revId": "0287014eab13af5ff1f07f9190d432e22b83b43b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
