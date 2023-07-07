@@ -20,6 +20,7 @@
 #include <stack>
 
 #include "perfetto/base/status.h"
+#include "perfetto/ext/base/string_view.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/perfetto_sql/engine/function_util.h"
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h"
@@ -72,9 +73,26 @@ base::Status CreateFunction::Run(PerfettoSqlEngine* engine,
   std::string prototype_str = extract_string(prototype_value).ToStdString();
   std::string return_type_str = extract_string(return_type_value).ToStdString();
   std::string sql_defn_str = extract_string(sql_defn_value).ToStdString();
-  return engine->RegisterSqlFunction(
-      false, prototype_str, return_type_str,
-      SqlSource::FromFunction(std::move(sql_defn_str), prototype_str));
+
+  static constexpr char kSqlTemplate[] =
+      R"""(CREATE OR REPLACE PERFETTO FUNCTION %s RETURNS %s AS %s;)""";
+
+  base::StringView function_name;
+  RETURN_IF_ERROR(
+      ParseFunctionName(base::StringView(prototype_str), function_name));
+
+  std::string function_name_str = function_name.ToStdString();
+
+  NullTermStringView sql_defn(sql_defn_str);
+  std::string formatted_sql(sql_defn.size() + 1024, '\0');
+  size_t size = base::SprintfTrunc(
+      formatted_sql.data(), formatted_sql.size(), kSqlTemplate,
+      prototype_str.c_str(), return_type_str.c_str(), sql_defn_str.c_str());
+  formatted_sql.resize(size);
+
+  auto res = engine->Execute(SqlSource::FromFunction(std::move(formatted_sql),
+                                                     function_name_str.data()));
+  return res.status();
 }
 
 base::Status ExperimentalMemoize::Run(PerfettoSqlEngine* engine,

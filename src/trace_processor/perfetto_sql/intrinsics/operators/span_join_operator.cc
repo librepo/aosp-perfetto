@@ -731,11 +731,11 @@ util::Status SpanJoinOperatorTable::Query::NextSliceState() {
 }
 
 util::Status SpanJoinOperatorTable::Query::Rewind() {
-  auto res = engine_->sqlite_engine()->PrepareStatement(
+  auto res = engine_->ExecuteUntilLastStatement(
       SqlSource::FromSpanJoin(sql_query_, table_->name()));
   cursor_eof_ = false;
   RETURN_IF_ERROR(res.status());
-  stmt_ = std::move(res.value());
+  stmt_ = std::move(res->stmt);
 
   RETURN_IF_ERROR(CursorNext());
 

@@ -105,8 +105,10 @@ CreatedTableFunction::GetOrCreateStatement() {
   if (opt_stmt) {
     return std::move(*opt_stmt);
   }
-  return context_.engine->sqlite_engine()->PrepareStatement(
+  auto status_or = context_.engine->ExecuteUntilLastStatement(
       SqlSource::FromFunction(context_.sql_defn_str, context_.prototype_str));
+  RETURN_IF_ERROR(status_or.status());
+  return std::move(status_or->stmt);
 }
 
 void CreatedTableFunction::ReturnStatementForReuse(

@@ -83,7 +83,7 @@ base::Status AddTracebackIfNeeded(base::Status status,
   if (status.GetPayload("perfetto.dev/has_traceback") == "true") {
     return status;
   }
-  std::string traceback = source.AsTracebackFrame(std::nullopt);
+  std::string traceback = source.AsTraceback(std::nullopt);
   status = base::ErrStatus("%s%s", traceback.c_str(), status.c_message());
   status.SetPayload("perfetto.dev/has_traceback", "true");
   return status;
@@ -170,7 +170,7 @@ PerfettoSqlEngine::ExecuteUntilLastStatement(SqlSource sql_source) {
     if (auto* cf = std::get_if<PerfettoSqlParser::CreateFunction>(
             &parser.statement())) {
       auto source_or = ExecuteCreateFunction(*cf);
-      RETURN_IF_ERROR(AddTracebackIfNeeded(source_or.status(), copy));
+      RETURN_IF_ERROR(AddTracebackIfNeeded(source_or.status(), cf->sql));
       source = std::move(source_or.value());
     } else {
       // If none of the above matched, this must just be an SQL statement

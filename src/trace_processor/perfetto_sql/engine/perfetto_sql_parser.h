@@ -43,7 +43,6 @@ class PerfettoSqlParser {
   // PerfettoSQL statement and should be directly executed with SQLite.
   struct SqliteSql {
     SqlSource sql;
-    bool operator==(const SqliteSql& c) const { return sql == c.sql; }
   };
   // Indicates that the specified SQL was a CREATE PERFETTO FUNCTION statement
   // with the following parameters.
@@ -53,10 +52,6 @@ class PerfettoSqlParser {
     std::string returns;
     SqlSource sql;
     bool is_table;
-    bool operator==(const CreateFunction& c) const {
-      return std::tie(replace, prototype, returns, sql, is_table) ==
-             std::tie(replace, c.prototype, c.returns, c.sql, is_table);
-    }
   };
   using Statement = std::variant<SqliteSql, CreateFunction>;
 
