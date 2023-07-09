@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd7d35d5_97e1b137",
+        "filename": "ui/src/frontend/sql_table/tab.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-09T20:56:30Z",
+      "side": 1,
+      "message": "I do not disagree, but as far as \"close\" button is concerned, the higher-order bit for me is to keep all \"close\" buttons we have consistent, so we should replace all of them with icon-only buttons together.",
+      "parentUuid": "2acf15b4_1235c886",
+      "revId": "2170f713452cf829660cca93dc90ca7607e360d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bb37f38_de5c2c3a",
         "filename": "ui/src/frontend/sql_table/table.ts",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2023-06-22T10:26:21Z",
       "side": 1,
       "message": "Nit: Is this \u0027div\u0027 really required?",
+      "revId": "2170f713452cf829660cca93dc90ca7607e360d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "728ad34a_954b30af",
+        "filename": "ui/src/frontend/sql_table/table.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-09T20:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bb37f38_de5c2c3a",
       "revId": "2170f713452cf829660cca93dc90ca7607e360d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -65,6 +101,30 @@
       "writtenOn": "2023-06-22T10:26:21Z",
       "side": 1,
       "message": "Nit: Out of date comment?",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 35
+      },
+      "revId": "2170f713452cf829660cca93dc90ca7607e360d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f28800c6_f8d8be09",
+        "filename": "ui/src/frontend/sql_table/table.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-09T20:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9468147_a3bc42ed",
       "range": {
         "startLine": 132,
         "startChar": 0,
@@ -98,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c4d31b5_59a100ac",
+        "filename": "ui/src/frontend/sql_table/table.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-09T20:56:30Z",
+      "side": 1,
+      "message": "Done — added VerticalLayout widget.\n\nOverall I think that this panel does pretty standard things and I want standard things to be solved with standard widgets rather that adding CSS for every small feature.",
+      "parentUuid": "f33e1fcf_54b26f42",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 14
+      },
+      "revId": "2170f713452cf829660cca93dc90ca7607e360d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c739657_d395e6ff",
@@ -111,6 +195,24 @@
       "writtenOn": "2023-06-22T10:26:21Z",
       "side": 1,
       "message": "I think this whole thing being the trigger leads to slightly surprising behaviour - the whole header is clickable, not just the anchor.\n\nCould try `inline-flex` above which would stop it from filling the available space, but the anchor alone really should be the trigger, but I appreciate this is what caused the buggy popup placement.\n\nI think the whole thing can be fixed by always putting the anchor inside the flex container, but only rendering `column.expression` when `showColumnExpressions` is set.\n\nE.g.\n```\nm(\u0027div\u0027, {style: \u0027display: flex; ...\u0027},\n  renderTitleWithPopup(title),\n  showColumnExpressions \u0026\u0026 column.expression,\n);\n```",
+      "revId": "2170f713452cf829660cca93dc90ca7607e360d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "371128dd_6a1f282a",
+        "filename": "ui/src/frontend/sql_table/table.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-09T20:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c739657_d395e6ff",
       "revId": "2170f713452cf829660cca93dc90ca7607e360d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
