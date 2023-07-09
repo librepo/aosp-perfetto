@@ -26,5 +26,7 @@ export class Icons {
   static readonly AddColumn = 'add';
   static readonly Close = 'close';
   static readonly Hide = 'visibility_off';
+  static readonly Show = 'visibility';
   static readonly Filter = 'filter_list';
+  static readonly Menu = 'menu';
 }

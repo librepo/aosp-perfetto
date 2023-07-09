@@ -16,7 +16,8 @@ import {arrayEquals} from '../../base/array_utils';
 import {SortDirection} from '../../base/comparison_utils';
 import {sqliteString} from '../../base/string_utils';
 import {EngineProxy} from '../../common/engine';
-import {NUM, Row} from '../../common/query_result';
+import {runQuery} from '../../common/queries';
+import {Row} from '../../common/query_result';
 import {raf} from '../../core/raf_scheduler';
 import {
   constraintsToQueryPrefix,
@@ -244,28 +245,22 @@ export class SqlTableState {
 
   private async loadRowCount(): Promise<RowCount|undefined> {
     const filters = Array.from(this.filters);
-    const res = await this.engine.query(this.getCountRowsSQLQuery());
-    if (res.error() !== undefined) return undefined;
+    const res = await runQuery(this.getCountRowsSQLQuery(), this.engine);
+    if (res.error !== undefined) return undefined;
     return {
-      count: res.firstRow({count: NUM}).count,
+      count: Number(res.rows[0]['count']),
       filters: filters,
     };
   }
 
   private async loadData(): Promise<Data> {
-    const queryRes = await this.engine.query(this.getPaginatedSQLQuery());
-    const rows: Row[] = [];
-    for (const it = queryRes.iter({}); it.valid(); it.next()) {
-      const row: Row = {};
-      for (const column of queryRes.columns()) {
-        row[column] = it.get(column);
-      }
-      rows.push(row);
-    }
+    const queryRes = await runQuery(this.getPaginatedSQLQuery(), this.engine, {
+      convertNullsToString: false,
+    });
 
     return {
-      rows,
-      error: queryRes.error(),
+      rows: queryRes.rows,
+      error: queryRes.error,
     };
   }
 
@@ -281,7 +276,7 @@ export class SqlTableState {
 
     // Delay the visual update by 50ms to avoid flickering (if the query returns
     // before the data is loaded.
-    setTimeout(() => raf.scheduleFullRedraw(), 50);
+    raf.scheduleDelayedFullRedraw();
 
     if (updateRowCount) {
       this.rowCount = await this.loadRowCount();
@@ -345,8 +340,9 @@ export class SqlTableState {
     return this.orderBy[0].direction;
   }
 
-  addColumn(column: Column, index: number) {
-    this.columns.splice(index + 1, 0, column);
+  addColumn(column: Column, index?: number) {
+    this.columns.splice(
+        index !== undefined ? index + 1 : this.columns.length, 0, column);
     this.reload({offset: 'keep'});
   }
 

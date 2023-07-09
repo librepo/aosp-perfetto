@@ -17,11 +17,14 @@ import m from 'mithril';
 import {EngineProxy} from '../../common/engine';
 import {Row} from '../../common/query_result';
 import {Anchor} from '../anchor';
+import {globals} from '../globals';
 import {Icons} from '../semantic_icons';
 import {BasicTable} from '../widgets/basic_table';
 import {Button} from '../widgets/button';
 import {MenuDivider, MenuItem, PopupMenu2} from '../widgets/menu';
 import {Spinner} from '../widgets/spinner';
+import {TextInput} from '../widgets/text_input';
+import {VerticalLayout} from '../widgets/vertical_layout';
 
 import {ArgumentSelector} from './argument_selector';
 import {argColumn, Column, columnFromSqlTableColumn} from './column';
@@ -31,6 +34,8 @@ import {isArgSetIdColumn, SqlTableDescription} from './table_description';
 
 export interface SqlTableConfig {
   readonly state: SqlTableState;
+  // Whether to show the underlying column expressions in the table header.
+  readonly showColumnExpressions?: boolean;
 }
 
 export class SqlTable implements m.ClassComponent<SqlTableConfig> {
@@ -101,18 +106,34 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
             ),
       }));
     }
+    result.push(m(
+        MenuItem,
+        {
+          label: 'From SQL expression',
+        },
+        m(AddExpressionColumnMenu, {
+          addColumn,
+        }),
+        ));
     return result;
   }
 
-  renderColumnHeader(column: Column, index: number) {
+  renderColumnHeader(attrs: SqlTableConfig, column: Column, index: number) {
     const sorted = this.state.isSortedBy(column);
     const icon = sorted === 'ASC' ?
         Icons.SortedAsc :
         sorted === 'DESC' ? Icons.SortedDesc : Icons.ContextMenu;
-    return m(
+    const showColumnExpressions = attrs.showColumnExpressions ?? false;
+    const popup = m(
         PopupMenu2,
         {
-          trigger: m(Anchor, {icon}, column.title),
+          trigger:
+              m('div',
+                m(Anchor,
+                  {
+                    icon,
+                  },
+                  column.title)),
         },
         sorted !== 'DESC' && m(MenuItem, {
           label: 'Sort: highest first',
@@ -145,9 +166,14 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
             this.state.addColumn(column, index);
           })),
     );
+    return m(
+        VerticalLayout,
+        popup,
+        showColumnExpressions && m('span', column.expression),
+    );
   }
 
-  view() {
+  view({attrs}: m.CVnode<SqlTableConfig>) {
     const rows = this.state.getDisplayedRows();
 
     return [
@@ -156,7 +182,7 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
         data: rows,
         columns: this.state.getSelectedColumns().map(
             (column, i) => ({
-              title: this.renderColumnHeader(column, i),
+              title: this.renderColumnHeader(attrs, column, i),
               render: (row: Row) => renderCell(column, row, this.state),
             })),
       }),
@@ -167,4 +193,49 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
   }
 };
 
-export {SqlTableDescription};
+interface AddExpressionColumnMenuAttrs {
+  addColumn: (column: Column) => void;
+}
+
+// Unique ID for expression columns.
+let expressionId = 1;
+
+class AddExpressionColumnMenu implements
+    m.ClassComponent<AddExpressionColumnMenuAttrs> {
+  title?: string;
+  expression: string = '';
+
+  view({attrs}: m.CVnode<AddExpressionColumnMenuAttrs>) {
+    return [
+      m(TextInput, {
+        oninput: (event: Event) => {
+          const eventTarget = event.target as HTMLTextAreaElement;
+          this.title = eventTarget.value;
+          globals.rafScheduler.scheduleFullRedraw();
+        },
+        value: this.title,
+        placeholder: 'Column name',
+      }),
+      m(TextInput, {
+        oninput: (event: Event) => {
+          const eventTarget = event.target as HTMLTextAreaElement;
+          this.expression = eventTarget.value;
+          globals.rafScheduler.scheduleFullRedraw();
+        },
+        value: this.expression,
+        placeholder: 'SQL expression',
+      }),
+      m(Button, {
+        label: 'Add column',
+        onclick: () => {
+          const id = ++expressionId;
+          attrs.addColumn({
+            expression: `(${this.expression})`,
+            alias: `_expr_${id}`,
+            title: this.title ?? `Expression ${id}`,
+          });
+        },
+      }),
+    ];
+  }
+}

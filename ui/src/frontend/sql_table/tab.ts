@@ -15,28 +15,31 @@
 import m from 'mithril';
 
 import {exists} from '../../base/utils';
+import {raf} from '../../core/raf_scheduler';
 import {AddDebugTrackMenu} from '../../tracks/debug/add_debug_track_menu';
 import {BottomTab, bottomTabRegistry, NewBottomTabArgs} from '../bottom_tab';
 import {copyToClipboard} from '../clipboard';
 import {Icons} from '../semantic_icons';
 import {Button} from '../widgets/button';
 import {DetailsShell} from '../widgets/details_shell';
+import {MenuItem, PopupMenu2} from '../widgets/menu';
 import {Popup, PopupPosition} from '../widgets/popup';
 
-import {SqlTableState} from './state';
+import {Filter, SqlTableState} from './state';
 import {SqlTable} from './table';
 import {SqlTableDescription, tableDisplayName} from './table_description';
 
 interface SqlTableTabConfig {
   table: SqlTableDescription;
   displayName?: string;
-  filters?: string[];
+  filters?: Filter[];
 }
 
 export class SqlTableTab extends BottomTab<SqlTableTabConfig> {
   static readonly kind = 'dev.perfetto.SqlTableTab';
 
   private state: SqlTableState;
+  private showColumnExpressions: boolean = false;
 
   constructor(args: NewBottomTabArgs) {
     super(args);
@@ -47,6 +50,30 @@ export class SqlTableTab extends BottomTab<SqlTableTabConfig> {
 
   static create(args: NewBottomTabArgs): SqlTableTab {
     return new SqlTableTab(args);
+  }
+
+  renderExtraOptionsMenu(): m.Child {
+    return m(
+        PopupMenu2,
+        {
+          trigger: m(Button, {
+            icon: Icons.Menu,
+          }),
+        },
+        m(MenuItem, {
+          icon: Icons.Copy,
+          label: 'Copy SQL query',
+          onclick: () => copyToClipboard(this.state.getNonPaginatedSQLQuery()),
+        }),
+        m(MenuItem, {
+          icon: this.showColumnExpressions ? Icons.Hide : Icons.Show,
+          label: this.showColumnExpressions ? 'Hide column expressions' :
+                                              'Show column expressions',
+          onclick: () => {
+            this.showColumnExpressions = !this.showColumnExpressions;
+            raf.scheduleFullRedraw();
+          },
+        }));
   }
 
   viewTab() {
@@ -91,11 +118,7 @@ export class SqlTableTab extends BottomTab<SqlTableTabConfig> {
           buttons: [
             ...navigation,
             addDebugTrack,
-            m(Button, {
-              label: 'Copy SQL query',
-              onclick: () =>
-                  copyToClipboard(this.state.getNonPaginatedSQLQuery()),
-            }),
+            this.renderExtraOptionsMenu(),
             m(Button, {
               label: 'Close',
               onclick: () => this.close(),
@@ -104,6 +127,7 @@ export class SqlTableTab extends BottomTab<SqlTableTabConfig> {
         },
         m(SqlTable, {
           state: this.state,
+          showColumnExpressions: this.showColumnExpressions,
         }));
   }
 

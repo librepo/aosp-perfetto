@@ -145,7 +145,7 @@ test('sqlTableState: sortedColumns', () => {
 
 // Clean up repeated whitespaces to allow for easier testing.
 function normalize(s: string): string {
-  return s.replace(/\s+/g, ' ').trim(' ');
+  return s.replace(/\s+/g, ' ').trim();
 }
 
 test('sqlTableState: sqlStatement', () => {
