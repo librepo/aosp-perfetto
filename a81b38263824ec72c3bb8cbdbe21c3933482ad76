@@ -69,6 +69,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e99604bb_187b574b",
+        "filename": "ui/src/frontend/sql_table/column.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-09T20:39:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d050e55b_c1beab53",
+      "revId": "a81b38263824ec72c3bb8cbdbe21c3933482ad76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4af0864b_8eeefe06",
@@ -82,6 +100,24 @@
       "writtenOn": "2023-06-22T11:21:32Z",
       "side": 1,
       "message": "Would love to see some unit tests for this file.",
+      "revId": "a81b38263824ec72c3bb8cbdbe21c3933482ad76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51229b5b_2c0d2198",
+        "filename": "ui/src/frontend/sql_table/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-09T20:39:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4af0864b_8eeefe06",
       "revId": "a81b38263824ec72c3bb8cbdbe21c3933482ad76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
