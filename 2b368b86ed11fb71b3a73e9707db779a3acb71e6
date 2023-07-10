@@ -322,6 +322,30 @@
       },
       "revId": "2b368b86ed11fb71b3a73e9707db779a3acb71e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e17c38f9_bbf07b8f",
+        "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-10T17:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c24df9e2_e42f60fb",
+      "range": {
+        "startLine": 77,
+        "startChar": 14,
+        "endLine": 78,
+        "endChar": 85
+      },
+      "revId": "2b368b86ed11fb71b3a73e9707db779a3acb71e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

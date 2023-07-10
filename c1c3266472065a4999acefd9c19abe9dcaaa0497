@@ -16,6 +16,75 @@
       "message": "Addressed review comments, which required updating the proto rendering so that the frequency is not in double quotes, and the clock timestamp enum is handled. This added a new file, undoing Alexander\u0027s original LGTM.\n\nWould you be able to take a look again and see if the new changes still look okay? Thanks!",
       "revId": "c1c3266472065a4999acefd9c19abe9dcaaa0497",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "378c114a_39e1cc0e",
+        "filename": "ui/src/common/recordingV2/recording_config_utils.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-10T17:19:44Z",
+      "side": 1,
+      "message": "nit: remove extra whitespace",
+      "range": {
+        "startLine": 478,
+        "startChar": 6,
+        "endLine": 478,
+        "endChar": 8
+      },
+      "revId": "c1c3266472065a4999acefd9c19abe9dcaaa0497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf64c531_94fda762",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-10T17:19:44Z",
+      "side": 1,
+      "message": "Could we update this as well?\n\n\"Lightweight stack polling\"",
+      "range": {
+        "startLine": 439,
+        "startChar": 21,
+        "endLine": 439,
+        "endChar": 51
+      },
+      "revId": "c1c3266472065a4999acefd9c19abe9dcaaa0497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11184ebd_b7e54718",
+        "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-10T17:19:44Z",
+      "side": 1,
+      "message": "It would work better if you move the text into a separate constant:\n\n```\n\nconst PLACEHOLDER_TEXT \u003d \n`Filters for processes to profile, one per line e.g.:\ncom.android.phone\nlmkd\ncom.android.webview:sandboxed_process`;\n\n...\n\n\nm(Textarea, {\n  placeholder: PLACEHOLDER_TEXT,\n  ...\n\n```",
+      "range": {
+        "startLine": 57,
+        "startChar": 27,
+        "endLine": 60,
+        "endChar": 39
+      },
+      "revId": "c1c3266472065a4999acefd9c19abe9dcaaa0497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
