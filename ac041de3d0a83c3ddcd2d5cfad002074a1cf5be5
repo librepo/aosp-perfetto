@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "541b6115_a9d86551",
+        "filename": "ui/src/common/recordingV2/recording_config_utils.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-10T15:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c651e63_78912a80",
+      "range": {
+        "startLine": 467,
+        "startChar": 4,
+        "endLine": 467,
+        "endChar": 46
+      },
+      "revId": "ac041de3d0a83c3ddcd2d5cfad002074a1cf5be5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d516783c_a81dce57",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-03T18:08:43Z",
       "side": 1,
       "message": "Can\u0027t tell why, but I\u0027m seeing the value quoted as a string in the recording command produced by the UI, e.g. `frequency: \"20\"`. Which in turn gets rejected by the proto conversion.",
+      "range": {
+        "startLine": 468,
+        "startChar": 41,
+        "endLine": 468,
+        "endChar": 64
+      },
+      "revId": "ac041de3d0a83c3ddcd2d5cfad002074a1cf5be5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90bc5d49_64d6ec10",
+        "filename": "ui/src/common/recordingV2/recording_config_utils.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-10T15:54:30Z",
+      "side": 1,
+      "message": "Looks like the UI by default renders numeric values as quoted strings unless explicitly marked as 64bit numerics. Updated the code so that frequency is not rendered as a string.",
+      "parentUuid": "d516783c_a81dce57",
       "range": {
         "startLine": 468,
         "startChar": 41,
@@ -84,6 +132,30 @@
       "side": 1,
       "message": "+1.",
       "parentUuid": "b522a7a4_9b12890c",
+      "range": {
+        "startLine": 41,
+        "startChar": 14,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "ac041de3d0a83c3ddcd2d5cfad002074a1cf5be5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a17141_d1a20c61",
+        "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-10T15:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66a35dca_51d733e6",
       "range": {
         "startLine": 41,
         "startChar": 14,

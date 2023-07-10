@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58e6f626_c04080c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-10T15:54:30Z",
+      "side": 1,
+      "message": "Addressed review comments, which required updating the proto rendering so that the frequency is not in double quotes, and the clock timestamp enum is handled. This added a new file, undoing Alexander\u0027s original LGTM.\n\nWould you be able to take a look again and see if the new changes still look okay? Thanks!",
+      "revId": "c1c3266472065a4999acefd9c19abe9dcaaa0497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
