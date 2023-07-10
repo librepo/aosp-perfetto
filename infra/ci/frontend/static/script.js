@@ -57,9 +57,12 @@ const state = {
   // Maps 'worker id' -> DB wokrker object, as per /ci/workers.
   dbWorker: {},
 
-  // Maps 'main-YYMMDD' -> DB branch object, as perf /ci/branches/xxx.
+  // Maps 'main-YYMMDD' -> DB branch object, as per /ci/branches/xxx.
   dbBranches: {},
-  getBranchKeys: () => Object.keys(state.dbBranches).sort().reverse(),
+  getBranchKeys: () => {return Object.keys(state.dbBranches)
+                            .filter(x => x.startsWith('main'))
+                            .sort()
+                            .reverse()},
 
   // Maps 'CL number' -> true|false. Retains the collapsed/expanded information
   // for each row in the CLs table.
