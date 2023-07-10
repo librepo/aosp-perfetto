@@ -570,6 +570,10 @@ class TraceBuffer {
   // packets.
   ReadAheadResult ReadAhead(TracePacket*);
 
+  // Returns true if |it| (an iterator into |index_|, which must be !=
+  // index_.end()) is the only chunk in the index from its sequence.
+  bool IsLastChunkForSequence(ChunkMap::iterator it) const;
+
   // Deletes (by marking the record invalid and removing form the index) all
   // chunks from |wptr_| to |wptr_| + |bytes_to_clear|.
   // Returns:
@@ -666,6 +670,12 @@ class TraceBuffer {
     return static_cast<uint32_t>(addr - buf_start);
   }
 
+  // During a read iteration, when |read_iter_| is at the beginning of a
+  // sequence, returns true if the previous chunk in the sequence was
+  // successfully read and deleted: this is useful to set
+  // |previous_packet_on_sequence_dropped_|.
+  bool PreviousDeletedChunkSuccessfullyRead() const;
+
   uint8_t* begin() const { return reinterpret_cast<uint8_t*>(data_.Get()); }
   uint8_t* end() const { return begin() + size_; }
   size_t size_to_end() const { return static_cast<size_t>(end() - wptr_); }
@@ -682,6 +692,8 @@ class TraceBuffer {
   // Read iterator used for ReadNext(). It is reset by calling BeginRead().
   // It becomes invalid after any call to methods that alters the |index_|.
   SequenceIterator read_iter_;
+
+  bool previous_packet_on_sequence_dropped_ = true;
 
   // See comments at the top of the file.
   OverwritePolicy overwrite_policy_ = kOverwrite;
@@ -702,6 +714,15 @@ class TraceBuffer {
   // without bounds (although realistically is not a problem unless we have too
   // many producers/writers within the same trace session).
   std::map<std::pair<ProducerID, WriterID>, ChunkID> last_chunk_id_written_;
+
+  // Keeps track of the highest ChunkID successfully read and deleted for a
+  // given sequence.
+  //
+  // TODO(primiano): should clean up keys from this map. Right now it grows
+  // without bounds (although realistically is not a problem unless we have too
+  // many producers/writers within the same trace session).
+  std::map<std::pair<ProducerID, WriterID>, ChunkID>
+      last_chunk_id_read_and_deleted_;
 
   // Statistics about buffer usage.
   TraceStats::BufferStats stats_;
