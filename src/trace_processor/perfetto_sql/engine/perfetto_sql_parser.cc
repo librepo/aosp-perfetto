@@ -145,13 +145,52 @@ bool PerfettoSqlParser::Next() {
           return ParseCreatePerfettoFunction(state ==
                                              State::kCreateOrReplacePerfetto);
         }
+        if (TokenIsSqliteKeyword("table", token)) {
+          return ParseCreatePerfettoTable();
+        }
+        if (TokenIsSqliteKeyword("table", token)) {
+          return ParseCreatePerfettoTable();
+        }
         base::StackString<1024> err(
-            "Expected 'function' after 'create perfetto', received "
-            "%*s.",
+            "Expected 'FUNCTION' or 'TABLE' after 'CREATE PERFETTO', received "
+            "'%*s'.",
             static_cast<int>(token.str.size()), token.str.data());
         return ErrorAtToken(token, err.c_str());
     }
   }
+}
+
+bool PerfettoSqlParser::ParseCreatePerfettoTable() {
+  std::string name;
+  Token table_name = tokenizer_.NextNonWhitespace();
+  if (table_name.token_type != SqliteTokenType::TK_ID) {
+    base::StackString<1024> err("Invalid table name %.*s",
+                                static_cast<int>(table_name.str.size()),
+                                table_name.str.data());
+    return ErrorAtToken(table_name, err.c_str());
+  }
+  name.append(table_name.str);
+
+  auto token = tokenizer_.NextNonWhitespace();
+  if (!TokenIsSqliteKeyword("as", token)) {
+    base::StackString<1024> err(
+        "Expected 'AS' after table_name, received "
+        "%*s.",
+        static_cast<int>(token.str.size()), token.str.data());
+    return ErrorAtToken(token, err.c_str());
+  }
+
+  Token tok = tokenizer_.NextNonWhitespace();
+  Token first = tok;
+
+  for (; !TokenIsTerminal(tok); tok = tokenizer_.Next()) {
+  }
+
+  uint32_t offset = static_cast<uint32_t>(first.str.data() - sql_.sql().data());
+  uint32_t len = static_cast<uint32_t>(tok.str.end() - sql_.sql().data());
+
+  statement_ = CreateSqlTable{std::move(name), sql_.Substr(offset, len)};
+  return true;
 }
 
 bool PerfettoSqlParser::ParseCreatePerfettoFunction(bool replace) {

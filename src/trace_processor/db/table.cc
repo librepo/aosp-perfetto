@@ -137,5 +137,40 @@ Table Table::Sort(const std::vector<Order>& od) const {
   return table;
 }
 
+SqlTable::~SqlTable() = default;
+
+SqlTable::SqlTable(StringPool* pool, std::vector<std::string> col_names)
+    : Table(pool), col_names_(col_names), storage_(col_names_.size()) {
+  for (uint32_t i = 0; i < col_names.size(); i++)
+    storage_[i] = std::make_unique<VariantStorage>();
+}
+
+base::Status SqlTable::AddColumnsAndOverlays(uint32_t rows) {
+  overlays_.push_back(ColumnStorageOverlay(rows));
+  for (uint32_t i = 0; i < col_names_.size(); ++i) {
+    auto* col = storage_[i].get();
+    if (auto* leading_nulls = std::get_if<uint32_t>(col)) {
+      RETURN_IF_ERROR(AddNulls<IntStorage>(col, *leading_nulls, std::nullopt));
+    }
+    if (auto* ints = std::get_if<IntStorage>(col)) {
+      columns_.push_back(Column(col_names_[i].c_str(), ints,
+                                Column::Flag::kNoFlag, this, i, 0));
+    } else if (auto* strings = std::get_if<StringStorage>(col)) {
+      columns_.push_back(Column(col_names_[i].c_str(), strings,
+                                Column::Flag::kNonNull, this, i, 0));
+    } else if (auto* doubles = std::get_if<DoubleStorage>(col)) {
+      columns_.push_back(Column(col_names_[i].c_str(), doubles,
+                                Column::Flag::kNoFlag, this, i, 0));
+    } else {
+      PERFETTO_FATAL("Unexpected column type");
+    }
+  }
+  columns_.push_back(
+      Column::IdColumn(this, static_cast<uint32_t>(col_names_.size()), 0,
+                       "_auto_id", Column::kIdFlags | Column::Flag::kHidden));
+  row_count_ = rows;
+  return base::OkStatus();
+}
+
 }  // namespace trace_processor
 }  // namespace perfetto
