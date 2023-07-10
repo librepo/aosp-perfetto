@@ -45,6 +45,7 @@ class PerfettoSqlParser {
     SqlSource sql;
     bool operator==(const SqliteSql& c) const { return sql == c.sql; }
   };
+
   // Indicates that the specified SQL was a CREATE PERFETTO FUNCTION statement
   // with the following parameters.
   struct CreateFunction {
@@ -58,7 +59,17 @@ class PerfettoSqlParser {
              std::tie(replace, c.prototype, c.returns, c.sql, is_table);
     }
   };
-  using Statement = std::variant<SqliteSql, CreateFunction>;
+
+  // Indicates that the specified SQL was a CREATE PERFETTO TABLE statement
+  // with the following parameters.
+  struct CreateSqlTable {
+    std::string name;
+    SqlSource sql;
+    bool operator==(const CreateSqlTable& c) const {
+      return std::tie(name, sql) == std::tie(c.name, c.sql);
+    }
+  };
+  using Statement = std::variant<SqliteSql, CreateFunction, CreateSqlTable>;
 
   // Creates a new SQL parser with the a block of PerfettoSQL statements.
   // Concretely, the passed string can contain >1 statement.
@@ -91,6 +102,8 @@ class PerfettoSqlParser {
   bool ParseCreatePerfettoFunction(bool replace);
 
   bool ParseArgumentDefinitions(std::string*);
+
+  bool ParseCreatePerfettoTable();
 
   bool ErrorAtToken(const SqliteTokenizer::Token&, const char* error);
 

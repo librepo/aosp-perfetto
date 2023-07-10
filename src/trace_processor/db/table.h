@@ -20,17 +20,21 @@
 #include <stdint.h>
 
 #include <limits>
+#include <memory>
 #include <numeric>
 #include <optional>
+#include <string>
 #include <vector>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/base/status.h"
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/column.h"
 #include "src/trace_processor/db/column_storage_overlay.h"
 #include "src/trace_processor/db/query_executor.h"
 #include "src/trace_processor/db/typed_column.h"
+#include "src/trace_processor/util/status_macros.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -239,6 +243,93 @@ class Table {
   friend class View;
 
   Table CopyExceptOverlays() const;
+};
+
+// Represents a table of data with named, strongly typed columns. Onyl used for
+// tables created using `CREATE PERFETTO TABLE` in runtime in SQL.
+class SqlTable : public Table {
+ public:
+  using IntStorage = ColumnStorage<std::optional<int64_t>>;
+  using StringStorage = ColumnStorage<StringPool::Id>;
+  using DoubleStorage = ColumnStorage<std::optional<double>>;
+  using VariantStorage =
+      std::variant<uint32_t, IntStorage, StringStorage, DoubleStorage>;
+
+  SqlTable(StringPool* pool, std::vector<std::string> col_names);
+  ~SqlTable() override;
+
+  base::Status AddNull(uint32_t idx) {
+    auto* col = storage_[idx].get();
+    if (auto* leading_nulls = std::get_if<uint32_t>(col)) {
+      (*leading_nulls)++;
+    } else if (auto* ints = std::get_if<IntStorage>(col)) {
+      ints->Append(std::nullopt);
+    } else if (auto* strings = std::get_if<StringStorage>(col)) {
+      strings->Append(StringPool::Id::Null());
+    } else if (auto* doubles = std::get_if<DoubleStorage>(col)) {
+      doubles->Append(std::nullopt);
+    } else {
+      PERFETTO_FATAL("Unexpected column type");
+    }
+    return base::OkStatus();
+  }
+
+  base::Status AddInteger(uint32_t idx, int64_t res) {
+    auto* col = storage_[idx].get();
+    if (auto* leading_nulls_ptr = std::get_if<uint32_t>(col)) {
+      RETURN_IF_ERROR(
+          AddNulls<IntStorage>(col, *leading_nulls_ptr, std::nullopt));
+    }
+    auto* ints = std::get_if<IntStorage>(col);
+    if (!ints) {
+      return base::ErrStatus("Column %u does not have consistent types", idx);
+    }
+    ints->Append(res);
+    return base::OkStatus();
+  }
+
+  base::Status AddFloat(uint32_t idx, double res) {
+    auto* col = storage_[idx].get();
+    if (auto* leading_nulls_ptr = std::get_if<uint32_t>(col)) {
+      RETURN_IF_ERROR(
+          AddNulls<DoubleStorage>(col, *leading_nulls_ptr, std::nullopt));
+    }
+    auto* doubles = std::get_if<DoubleStorage>(col);
+    if (!doubles) {
+      return base::ErrStatus("Column %u does not have consistent types", idx);
+    }
+    doubles->Append(res);
+    return base::OkStatus();
+  }
+
+  base::Status AddText(uint32_t idx, const char* ptr) {
+    auto* col = storage_[idx].get();
+    if (auto* leading_nulls_ptr = std::get_if<uint32_t>(col)) {
+      RETURN_IF_ERROR(AddNulls<StringStorage>(col, *leading_nulls_ptr,
+                                              StringPool::Id::Null()));
+    }
+    auto* strings = std::get_if<StringStorage>(col);
+    if (!strings) {
+      return base::ErrStatus("Column %u does not have consistent types", idx);
+    }
+    strings->Append(string_pool_->InternString(ptr));
+    return base::OkStatus();
+  }
+
+  base::Status AddColumnsAndOverlays(uint32_t rows);
+
+ private:
+  template <typename T, typename U>
+  base::Status AddNulls(VariantStorage* col, uint32_t leading_nulls, U value) {
+    *col = T();
+    auto* ints = std::get_if<T>(col);
+    for (uint32_t i = 0; i < leading_nulls; ++i) {
+      ints->Append(value);
+    }
+    return base::OkStatus();
+  }
+  std::vector<std::string> col_names_;
+  std::vector<std::unique_ptr<VariantStorage>> storage_;
 };
 
 }  // namespace trace_processor
