@@ -14,7 +14,6 @@
 
 import m from 'mithril';
 
-import {assertExists} from '../../base/logging';
 import {Actions} from '../../common/actions';
 import {EngineProxy} from '../../common/engine';
 import {LONG, NUM} from '../../common/query_result';
@@ -129,6 +128,7 @@ export async function getEventLatencyDescendantSlice(
 interface EventLatencySliceRefAttrs {
   id: SliceSqlId;
   ts: TPTimestamp;
+  dur: TPDuration;
   // If not present, a placeholder name will be used.
   name: string;
   chromeSliceTrackId?: number;
@@ -150,26 +150,16 @@ export class EventLatencySliceRef implements
                   `${EventLatencyTrack.kind} track is not registered.`);
             }
 
-            const trackIdx = vnode.attrs.chromeSliceTrackId as number;
-            assertExists(trackIdx);
-            const uiTrackId = globals.state.uiTrackIdByTraceTrackId[trackIdx];
-            if (uiTrackId === undefined) return;
-            globals.makeSelection(Actions.selectChromeSlice(
-                {id: vnode.attrs.id, trackId: uiTrackId, table: 'slice'}));
+            globals.makeSelection(Actions.selectGenericSlice({
+              id: vnode.attrs.id,
+              sqlTableName: eventLatencyTrack.sqlTableName,
+              start: vnode.attrs.ts,
+              duration: vnode.attrs.dur,
+              trackId: eventLatencyTrack.id,
+              detailsPanelConfig: eventLatencyTrack.detailsPanelConfig,
+            }));
 
-            let trackId = '';
-            for (const track of Object.values(globals.state.tracks)) {
-              if (track.kind === EventLatencyTrack.kind) {
-                trackId = track.id;
-              }
-            }
-
-            if (trackId === '') {
-              throw new Error(
-                  `Track id for ${EventLatencyTrack.kind} track not found.`);
-            }
-
-            scrollToTrackAndTs(trackId, vnode.attrs.ts, true);
+            scrollToTrackAndTs(eventLatencyTrack.id, vnode.attrs.ts, true);
           },
         },
         vnode.attrs.name,
@@ -183,6 +173,7 @@ export function eventLatencySlice(
   return m(EventLatencySliceRef, {
     id: state.sliceId,
     ts: state.ts,
+    dur: state.dur,
     name: name,
     chromeSliceTrackId: chromeSliceTrackId,
   });
