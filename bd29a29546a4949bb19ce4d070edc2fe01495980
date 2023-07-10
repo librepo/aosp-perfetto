@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee35426e_2fff6bce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-10T13:54:39Z",
+      "side": 1,
+      "message": "These numbers are with the followup CL right? If so, please make the clear.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "bd29a29546a4949bb19ce4d070edc2fe01495980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "409af720_1204bd8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-10T13:54:39Z",
+      "side": 1,
+      "message": "This also needs some diff tests.",
+      "revId": "bd29a29546a4949bb19ce4d070edc2fe01495980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eff18e3_103447e1",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-10T13:54:39Z",
+      "side": 1,
+      "message": "This is not a good name this class. Also this class should not live in this file for sure.",
+      "range": {
+        "startLine": 250,
+        "startChar": 6,
+        "endLine": 250,
+        "endChar": 14
+      },
+      "revId": "bd29a29546a4949bb19ce4d070edc2fe01495980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae83e379_8e1774c2",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-10T13:54:39Z",
+      "side": 1,
+      "message": "This function is badly named. Please find a better name for it.",
+      "range": {
+        "startLine": 323,
+        "startChar": 15,
+        "endLine": 323,
+        "endChar": 23
+      },
+      "revId": "bd29a29546a4949bb19ce4d070edc2fe01495980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7549ab3_b3c86b90",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-10T13:54:39Z",
+      "side": 1,
+      "message": "Does this need to be public? Why not just have this private?",
+      "range": {
+        "startLine": 121,
+        "startChar": 66,
+        "endLine": 124,
+        "endChar": 65
+      },
+      "revId": "bd29a29546a4949bb19ce4d070edc2fe01495980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74017fdb_42e0bcff",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-10T13:54:39Z",
+      "side": 1,
+      "message": "Duplicated?",
+      "range": {
+        "startLine": 147,
+        "startChar": 9,
+        "endLine": 153,
+        "endChar": 9
+      },
+      "revId": "bd29a29546a4949bb19ce4d070edc2fe01495980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "213bd2b6_37f5bae5",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-10T13:54:39Z",
+      "side": 1,
+      "message": "Why append? Why is this not just `std::string name(table_name.str);`?",
+      "range": {
+        "startLine": 171,
+        "startChar": 3,
+        "endLine": 173,
+        "endChar": 0
+      },
+      "revId": "bd29a29546a4949bb19ce4d070edc2fe01495980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd761c3_b8a08c81",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-10T13:54:39Z",
+      "side": 1,
+      "message": "This has come up in a couple of cases and seems like a generally useful pattern. Can you make it a function on the tokenizer (`NextTerminal()`)",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 0
+      },
+      "revId": "bd29a29546a4949bb19ce4d070edc2fe01495980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b1997d_56cb7ba8",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-10T13:54:39Z",
+      "side": 1,
+      "message": "CreateTable",
+      "range": {
+        "startLine": 65,
+        "startChar": 9,
+        "endLine": 65,
+        "endChar": 23
+      },
+      "revId": "bd29a29546a4949bb19ce4d070edc2fe01495980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
