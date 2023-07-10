@@ -188,6 +188,106 @@ TEST_F(TraceBufferTest, ReadWrite_Simple) {
   }
 }
 
+// This is a regression test for https://b.corp.google.com/issues/268257546
+//
+// Make sure that not packet loss is reported for a sequence if its chunk ids
+// are contiguous, even if the all the sequence chunks in the buffer are deleted
+// at some point.
+TEST_F(TraceBufferTest, ReadSequenceNoLoss) {
+  // Sequence 1,1 is spammy: at some point it will delete all chunks from
+  // sequence 1,2. No packet loss happens for sequence 1,2 though.
+  ResetBuffer(1600);
+  CreateChunk(ProducerID(1), WriterID(1), ChunkID(1))
+      .AddPacket(400, 1)
+      .CopyIntoTraceBuffer();
+  CreateChunk(ProducerID(1), WriterID(2), ChunkID(1))
+      .AddPacket(400, 1)
+      .CopyIntoTraceBuffer();
+
+  TraceBuffer::PacketSequenceProperties sequence_properties;
+  bool previous_packet_dropped;
+
+  trace_buffer()->BeginRead();
+  ASSERT_THAT(ReadPacket(&sequence_properties, &previous_packet_dropped),
+              ElementsAre(FakePacketFragment(400, 1)));
+  EXPECT_TRUE(previous_packet_dropped);
+  EXPECT_EQ(sequence_properties.producer_id_trusted, 1);
+  EXPECT_EQ(sequence_properties.writer_id, 1);
+
+  ASSERT_THAT(ReadPacket(&sequence_properties, &previous_packet_dropped),
+              ElementsAre(FakePacketFragment(400, 1)));
+  EXPECT_TRUE(previous_packet_dropped);
+  EXPECT_EQ(sequence_properties.producer_id_trusted, 1);
+  EXPECT_EQ(sequence_properties.writer_id, 2);
+
+  ASSERT_THAT(ReadPacket(), IsEmpty());
+
+  CreateChunk(ProducerID(1), WriterID(1), ChunkID(2))
+      .AddPacket(400, 1)
+      .CopyIntoTraceBuffer();
+
+  trace_buffer()->BeginRead();
+
+  ASSERT_THAT(ReadPacket(&sequence_properties, &previous_packet_dropped),
+              ElementsAre(FakePacketFragment(400, 1)));
+  EXPECT_FALSE(previous_packet_dropped);
+  EXPECT_EQ(sequence_properties.producer_id_trusted, 1);
+  EXPECT_EQ(sequence_properties.writer_id, 1);
+
+  ASSERT_THAT(ReadPacket(), IsEmpty());
+
+  CreateChunk(ProducerID(1), WriterID(1), ChunkID(3))
+      .AddPacket(400, 1)
+      .CopyIntoTraceBuffer();
+  CreateChunk(ProducerID(1), WriterID(1), ChunkID(4))
+      .AddPacket(400, 1)
+      .CopyIntoTraceBuffer();
+
+  trace_buffer()->BeginRead();
+
+  ASSERT_THAT(ReadPacket(&sequence_properties, &previous_packet_dropped),
+              ElementsAre(FakePacketFragment(400, 1)));
+  EXPECT_FALSE(previous_packet_dropped);
+  EXPECT_EQ(sequence_properties.producer_id_trusted, 1);
+  EXPECT_EQ(sequence_properties.writer_id, 1);
+
+  ASSERT_THAT(ReadPacket(&sequence_properties, &previous_packet_dropped),
+              ElementsAre(FakePacketFragment(400, 1)));
+  EXPECT_FALSE(previous_packet_dropped);
+  EXPECT_EQ(sequence_properties.producer_id_trusted, 1);
+  EXPECT_EQ(sequence_properties.writer_id, 1);
+
+  ASSERT_THAT(ReadPacket(), IsEmpty());
+
+  CreateChunk(ProducerID(1), WriterID(1), ChunkID(5))
+      .AddPacket(400, 1)
+      .CopyIntoTraceBuffer();
+
+  trace_buffer()->BeginRead();
+
+  ASSERT_THAT(ReadPacket(&sequence_properties, &previous_packet_dropped),
+              ElementsAre(FakePacketFragment(400, 1)));
+  EXPECT_FALSE(previous_packet_dropped);
+  EXPECT_EQ(sequence_properties.producer_id_trusted, 1);
+  EXPECT_EQ(sequence_properties.writer_id, 1);
+
+  ASSERT_THAT(ReadPacket(), IsEmpty());
+
+  CreateChunk(ProducerID(1), WriterID(2), ChunkID(2))
+      .AddPacket(400, 1)
+      .CopyIntoTraceBuffer();
+
+  trace_buffer()->BeginRead();
+
+  ASSERT_THAT(ReadPacket(&sequence_properties, &previous_packet_dropped),
+              ElementsAre(FakePacketFragment(400, 1)));
+  EXPECT_FALSE(previous_packet_dropped);
+  EXPECT_EQ(sequence_properties.producer_id_trusted, 1);
+  EXPECT_EQ(sequence_properties.writer_id, 2);
+
+  ASSERT_THAT(ReadPacket(), IsEmpty());
+}
+
 TEST_F(TraceBufferTest, ReadWrite_OneChunkPerWriter) {
   for (int8_t num_writers = 1; num_writers <= 10; num_writers++) {
     ResetBuffer(4096);
@@ -1840,8 +1940,9 @@ TEST_F(TraceBufferTest, MissingPacketsOnSequence) {
               ElementsAre(FakePacketFragment(10, 'z')));
   // We've lost any state from the second producer's sequence because all its
   // previous chunks were removed from the buffer due to the two large chunks.
-  // So the buffer can't be sure that no packets were dropped.
-  ASSERT_TRUE(previous_packet_dropped);
+  // But, thanks to |last_chunk_id_read_and_deleted_|, we should remember the
+  // last chunk that was successfully read and deleted.
+  ASSERT_FALSE(previous_packet_dropped);
 }
 
 TEST_F(TraceBufferTest, Clone_NoFragments) {

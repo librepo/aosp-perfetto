@@ -2130,6 +2130,135 @@ TEST_F(TracingServiceImplTest, WriteIntoFileAndStopOnMaxSize) {
   }
 }
 
+// This is a regression test for https://b.corp.google.com/issues/268257546
+//
+// With periodic write into file, if a sequence didn't have any packet in the
+// central memory buffer, the tracing service would completely forget about it
+// and report packet loss on the next packet (even though the previous packet
+// was successfully written into the file).
+TEST_F(TracingServiceImplTest, WriteIntoFileForgetSequence) {
+  std::unique_ptr<MockConsumer> consumer = CreateMockConsumer();
+  consumer->Connect(svc.get());
+
+  std::unique_ptr<MockProducer> producer = std::unique_ptr<MockProducer>(
+      new testing::NiceMock<MockProducer>(&task_runner));
+  producer->Connect(svc.get(), "mock_producer");
+  producer->RegisterDataSource("data_source");
+  producer->RegisterDataSource("data_source2");
+
+  ON_CALL(*producer, Flush(_, _, _))
+      .WillByDefault([&producer](FlushRequestID flush_req_id,
+                                 const DataSourceInstanceID*, size_t) {
+        producer->endpoint()->NotifyFlushComplete(flush_req_id);
+      });
+
+  TraceConfig trace_config;
+  trace_config.add_buffers()->set_size_kb(32);
+  {
+    auto* ds_config = trace_config.add_data_sources()->mutable_config();
+    ds_config->set_name("data_source");
+    ds_config->set_target_buffer(0);
+  }
+  {
+    auto* ds_config2 = trace_config.add_data_sources()->mutable_config();
+    ds_config2->set_name("data_source2");
+    ds_config2->set_target_buffer(0);
+  }
+  trace_config.set_write_into_file(true);
+  trace_config.set_file_write_period_ms(1);
+  base::TempFile tmp_file = base::TempFile::Create();
+  consumer->EnableTracing(trace_config, base::ScopedFile(dup(tmp_file.fd())));
+
+  producer->WaitForTracingSetup();
+  producer->WaitForDataSourceSetup("data_source");
+  producer->WaitForDataSourceSetup("data_source2");
+  producer->WaitForDataSourceStart("data_source");
+  producer->WaitForDataSourceStart("data_source2");
+
+  std::unique_ptr<TraceWriter> writer =
+      producer->CreateTraceWriter("data_source");
+  std::unique_ptr<TraceWriter> writer2 =
+      producer->CreateTraceWriter("data_source2");
+
+  // 1. Emit two packets from the two sequences.
+  {
+    auto tp = writer->NewTracePacket();
+    tp->set_for_testing()->set_str("DS1PAYLOAD1");
+  }
+  {
+    auto tp = writer2->NewTracePacket();
+    tp->set_for_testing()->set_str("DS2PAYLOAD1");
+  }
+  writer->Flush();
+  writer2->Flush();
+
+  int counter = 0;
+  auto do_sleep = [&]() {
+    counter++;
+    auto checkpoint =
+        task_runner.CreateCheckpoint("sleep" + std::to_string(counter));
+    task_runner.PostDelayedTask(checkpoint, /*delay_ms=*/2);
+    task_runner.RunUntilCheckpoint("sleep" + std::to_string(counter));
+  };
+
+  do_sleep();
+
+  // 2. Emit a lot of data from the first sequence. There will be no data loss,
+  // as we periodically sleep to allow the buffer to be written into file, but
+  // **this will evict all the second sequence packets from memory**.
+  for (int j = 0; j < 4; j++) {
+    for (int i = 0; i < 250; i++) {
+      auto tp = writer->NewTracePacket();
+      tp->set_for_testing()->set_str("DS1PAYLOAD2  ");
+    }
+    writer->Flush();
+    do_sleep();
+  }
+
+  // 3. Emit one more packet per sequence.
+  {
+    auto tp = writer->NewTracePacket();
+    tp->set_for_testing()->set_str("DS1PAYLOAD3");
+  }
+  {
+    auto tp = writer2->NewTracePacket();
+    tp->set_for_testing()->set_str("DS2PAYLOAD2");
+  }
+  writer->Flush();
+  writer2->Flush();
+
+  consumer->DisableTracing();
+  producer->WaitForDataSourceStop("data_source");
+  producer->WaitForDataSourceStop("data_source2");
+  consumer->WaitForTracingDisabled();
+
+  // Verify the contents of the file.
+  std::string trace_raw;
+  ASSERT_TRUE(base::ReadFile(tmp_file.path().c_str(), &trace_raw));
+  protos::gen::Trace trace;
+  ASSERT_TRUE(trace.ParseFromString(trace_raw));
+
+  size_t count_ds1 = 0;
+  size_t count_ds2 = 0;
+
+  for (const auto& packet : trace.packet()) {
+    if (!packet.has_for_testing()) {
+      ASSERT_FALSE(packet.previous_packet_dropped());
+      continue;
+    }
+    if (base::StartsWith(packet.for_testing().str(), "DS1PAYLOAD")) {
+      count_ds1++;
+    } else if (base::StartsWith(packet.for_testing().str(), "DS2PAYLOAD")) {
+      count_ds2++;
+    }
+    if (packet.previous_packet_dropped()) {
+      EXPECT_TRUE(packet.first_packet_on_sequence());
+    }
+  }
+  EXPECT_EQ(count_ds1, 1002u);
+  EXPECT_EQ(count_ds2, 2u);
+}
+
 TEST_F(TracingServiceImplTest, WriteIntoFileWithPath) {
   auto tmp_file = base::TempFile::Create();
   // Deletes the file (the service would refuse to overwrite an existing file)

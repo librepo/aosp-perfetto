@@ -80,6 +80,7 @@ bool TraceBuffer::Initialize(size_t size) {
   wptr_ = begin();
   index_.clear();
   last_chunk_id_written_.clear();
+  last_chunk_id_read_and_deleted_.clear();
   read_iter_ = GetReadIterForSequence(index_.end());
   return true;
 }
@@ -304,6 +305,15 @@ void TraceBuffer::CopyChunkUntrusted(ProducerID producer_id_trusted,
     AddPaddingRecord(padding_size);
 }
 
+bool TraceBuffer::IsLastChunkForSequence(ChunkMap::iterator it) const {
+  return (std::next(it) == index_.end() ||
+          std::next(it)->first.producer_id == it->first.producer_id ||
+          std::next(it)->first.writer_id == it->first.writer_id) &&
+         (it == index_.begin() ||
+          std::prev(it)->first.producer_id == it->first.producer_id ||
+          std::prev(it)->first.writer_id == it->first.writer_id);
+}
+
 ssize_t TraceBuffer::DeleteNextChunksFor(size_t bytes_to_clear) {
   PERFETTO_CHECK(!discard_writes_);
 
@@ -375,6 +385,14 @@ ssize_t TraceBuffer::DeleteNextChunksFor(size_t bytes_to_clear) {
 
   // Remove from the index.
   for (auto it : index_delete) {
+    // TODO(ddiproietto): This assumes that index_delete is ordered for the same
+    // sequence.
+    if (IsLastChunkForSequence(it)) {
+      if (it->second.num_fragments_read == it->second.num_fragments) {
+        last_chunk_id_read_and_deleted_[std::make_pair(
+            it->first.producer_id, it->first.writer_id)] = it->first.chunk_id;
+      }
+    }
     index_.erase(it);
   }
   stats_.set_chunks_overwritten(chunks_overwritten);
@@ -389,8 +407,8 @@ void TraceBuffer::AddPaddingRecord(size_t size) {
   PERFETTO_DCHECK(size >= sizeof(ChunkRecord) && size <= ChunkRecord::kMaxSize);
   ChunkRecord record(size);
   record.is_padding = 1;
-  TRACE_BUFFER_DLOG("AddPaddingRecord @ [%" PRIdPTR " - %" PRIdPTR "] %zu", wptr_ - begin(),
-                    uintptr_t(wptr_ - begin()) + size, size);
+  TRACE_BUFFER_DLOG("AddPaddingRecord @ [%" PRIdPTR " - %" PRIdPTR "] %zu",
+                    wptr_ - begin(), uintptr_t(wptr_ - begin()) + size, size);
   WriteChunkRecord(wptr_, record, nullptr, size - sizeof(ChunkRecord));
   stats_.set_padding_bytes_written(stats_.padding_bytes_written() + size);
   // |wptr_| is deliberately not advanced when writing a padding record.
@@ -455,8 +473,26 @@ bool TraceBuffer::TryPatchChunkContents(ProducerID producer_id,
   return true;
 }
 
+bool TraceBuffer::PreviousDeletedChunkSuccessfullyRead() const {
+  if (!read_iter_.is_valid()) {
+    return false;
+  }
+  auto it = last_chunk_id_read_and_deleted_.find(
+      std::make_pair(read_iter_.producer_id(), read_iter_.writer_id()));
+  if (it == last_chunk_id_read_and_deleted_.end()) {
+    return false;
+  }
+  return it->second + 1 == read_iter_.chunk_id();
+}
+
 void TraceBuffer::BeginRead() {
   read_iter_ = GetReadIterForSequence(index_.begin());
+  // At the start of each sequence iteration, we consider the last read packet
+  // dropped. While iterating over the chunks in the sequence, we update this
+  // flag based on our knowledge about the last packet that was read from each
+  // chunk (|last_read_packet_skipped| in ChunkMeta).
+  previous_packet_on_sequence_dropped_ =
+      !PreviousDeletedChunkSuccessfullyRead();
 #if PERFETTO_DCHECK_IS_ON()
   changed_since_last_read_ = false;
 #endif
@@ -545,12 +581,6 @@ bool TraceBuffer::ReadNextTracePacket(
   *sequence_properties = {0, kInvalidUid, base::kInvalidPid, 0};
   *previous_packet_on_sequence_dropped = false;
 
-  // At the start of each sequence iteration, we consider the last read packet
-  // dropped. While iterating over the chunks in the sequence, we update this
-  // flag based on our knowledge about the last packet that was read from each
-  // chunk (|last_read_packet_skipped| in ChunkMeta).
-  bool previous_packet_dropped = true;
-
 #if PERFETTO_DCHECK_IS_ON()
   PERFETTO_DCHECK(!changed_since_last_read_);
 #endif
@@ -567,7 +597,8 @@ bool TraceBuffer::ReadNextTracePacket(
       // GetReadIterForSequence() knows how to deal with that.
       read_iter_ = GetReadIterForSequence(read_iter_.seq_end);
       PERFETTO_DCHECK(read_iter_.is_valid() && read_iter_.cur != index_.end());
-      previous_packet_dropped = true;
+      previous_packet_on_sequence_dropped_ =
+          !PreviousDeletedChunkSuccessfullyRead();
     }
 
     ChunkMeta* chunk_meta = &*read_iter_;
@@ -617,7 +648,8 @@ bool TraceBuffer::ReadNextTracePacket(
     // the previous chunk we iterated over; so don't update
     // |previous_packet_dropped| in this case.
     if (chunk_meta->num_fragments_read > 0)
-      previous_packet_dropped = chunk_meta->last_read_packet_skipped();
+      previous_packet_on_sequence_dropped_ =
+          chunk_meta->last_read_packet_skipped();
 
     while (chunk_meta->num_fragments_read < chunk_meta->num_fragments) {
       enum { kSkip = 0, kReadOnePacket, kTryReadAhead } action;
@@ -649,7 +681,7 @@ bool TraceBuffer::ReadNextTracePacket(
         // read even if we didn't really.
         ReadNextPacketInChunk(producer_and_writer_id, chunk_meta, nullptr);
         chunk_meta->set_last_read_packet_skipped(true);
-        previous_packet_dropped = true;
+        previous_packet_on_sequence_dropped_ = true;
         continue;
       }
 
@@ -661,7 +693,8 @@ bool TraceBuffer::ReadNextTracePacket(
         if (PERFETTO_LIKELY(result == ReadPacketResult::kSucceeded)) {
           *sequence_properties = {trusted_producer_id, trusted_uid, trusted_pid,
                                   writer_id};
-          *previous_packet_on_sequence_dropped = previous_packet_dropped;
+          *previous_packet_on_sequence_dropped =
+              previous_packet_on_sequence_dropped_;
           return true;
         } else if (result == ReadPacketResult::kFailedEmptyPacket) {
           // We can ignore and skip empty packets.
@@ -677,7 +710,7 @@ bool TraceBuffer::ReadNextTracePacket(
         // abi violation for this.
         PERFETTO_DCHECK(result == ReadPacketResult::kFailedInvalidPacket);
         chunk_meta->set_last_read_packet_skipped(true);
-        previous_packet_dropped = true;
+        previous_packet_on_sequence_dropped_ = true;
         break;
       }
 
@@ -687,7 +720,8 @@ bool TraceBuffer::ReadNextTracePacket(
         stats_.set_readaheads_succeeded(stats_.readaheads_succeeded() + 1);
         *sequence_properties = {trusted_producer_id, trusted_uid, trusted_pid,
                                 writer_id};
-        *previous_packet_on_sequence_dropped = previous_packet_dropped;
+        *previous_packet_on_sequence_dropped =
+            previous_packet_on_sequence_dropped_;
         return true;
       }
 
@@ -714,7 +748,7 @@ bool TraceBuffer::ReadNextTracePacket(
       // re-cache the |chunk_meta| pointer to point to the current chunk.
       chunk_meta = &*read_iter_;
       chunk_meta->set_last_read_packet_skipped(true);
-      previous_packet_dropped = true;
+      previous_packet_on_sequence_dropped_ = true;
     }  // while(...)  [iterate over packet fragments for the current chunk].
   }    // for(;;MoveNext()) [iterate over chunks].
 }
@@ -917,6 +951,7 @@ TraceBuffer::TraceBuffer(CloneCtor, const TraceBuffer& src)
   data_.EnsureCommitted(data_.size());
   memcpy(data_.Get(), src.data_.Get(), src.data_.size());
   last_chunk_id_written_ = src.last_chunk_id_written_;
+  // last_chunk_id_read_and_deleted_ is explicitly left empty.
 
   stats_ = src.stats_;
   stats_.set_bytes_read(0);
