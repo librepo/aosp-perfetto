@@ -18,6 +18,7 @@ import {
   PluginContext,
   Store,
   TracePlugin,
+  TrackInfo,
 } from '../../public';
 
 interface ExampleState {
@@ -47,6 +48,10 @@ class ExamplePlugin implements TracePlugin {
     //     callback: () => console.log('Hello from example command'),
     //   },
     // ];
+    return [];
+  }
+
+  async tracks(): Promise<TrackInfo[]> {
     return [];
   }
 }
