@@ -52,8 +52,11 @@ interface Data {
 
 interface Metrics {
   inputEventCount?: number;
-  // TODO - add pixels scrolled, number of frame updates, number of frames
-  // presented, number of frames total.
+  frameCount?: number;
+  presentedFrameCount?: number;
+  jankyFrameCount?: number;
+  jankyFramePercent?: number;
+  // TODO(b/279581028): add pixels scrolled.
 }
 
 export class ScrollDetailsPanel extends
@@ -107,6 +110,12 @@ export class ScrollDetailsPanel extends
   }
 
   private async loadMetrics() {
+    await this.loadInputEventCount();
+    await this.loadFrameCount();
+    await this.loadFramePresentationCounts();
+  }
+
+  private async loadInputEventCount() {
     if (exists(this.data)) {
       const queryResult = await this.engine.query(`
         SELECT
@@ -125,10 +134,61 @@ export class ScrollDetailsPanel extends
     }
   }
 
+  private async loadFrameCount() {
+    const queryResult = await this.engine.query(`
+      SELECT
+        COUNT(*) AS frameCount
+      FROM chrome_full_frame_view s
+      WHERE s.scroll_id = ${this.config.id}
+    `);
+    const iter = queryResult.firstRow({
+      frameCount: NUM,
+    });
+
+    this.metrics.frameCount = iter.frameCount;
+  }
+
+  private async loadFramePresentationCounts() {
+    const queryResult = await this.engine.query(`
+      SELECT
+        s.num_frames AS presentedFrameCount,
+        s.num_janky_frames AS jankyFrameCount,
+        ROUND(s.scroll_jank_percentage, 2) AS jankyFramePercent
+      FROM frames_per_scroll s
+      WHERE s.scroll_id = ${this.config.id}
+    `);
+    const iter = queryResult.firstRow({
+      presentedFrameCount: NUM,
+      jankyFrameCount: NUM,
+      jankyFramePercent: NUM,
+    });
+
+    this.metrics.presentedFrameCount = iter.presentedFrameCount;
+    this.metrics.jankyFrameCount = iter.jankyFrameCount;
+    this.metrics.jankyFramePercent = iter.jankyFramePercent;
+  }
+
   private renderMetricsDictionary(): m.Child[] {
     const metrics: {[key: string]: m.Child} = {};
     if (this.metrics.inputEventCount !== undefined) {
       metrics['Input Event Count'] = this.metrics.inputEventCount;
+    }
+
+    if (this.metrics.frameCount !== undefined) {
+      metrics['Total Frames'] = this.metrics.frameCount;
+    }
+
+    if (this.metrics.presentedFrameCount !== undefined) {
+      metrics['Total Presented Frames'] = this.metrics.presentedFrameCount;
+    }
+
+    if (this.metrics.jankyFrameCount !== undefined) {
+      metrics['Total Janky Frames'] = this.metrics.jankyFrameCount;
+    }
+
+    if (this.metrics.jankyFramePercent !== undefined) {
+      metrics['Janky Frame Percentage'] =
+          sqlValueToString(`${this.metrics.jankyFramePercent}%`);
     }
 
     return dictToTreeNodes(metrics);
