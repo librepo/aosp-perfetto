@@ -41,6 +41,7 @@ source_set("db") {
     "../containers",
     "../util:glob",
     "../util:regex",
+    "../util:util",
     "overlays",
     "storage",
   ]
