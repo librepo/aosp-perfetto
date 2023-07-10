@@ -34,6 +34,9 @@ enum class DbSqliteTableComputation {
 
   // Mode when table is dynamically computed at filter time.
   kDynamic,
+
+  // Mode when table is dynamically computer at SQL runtime.
+  kSql
 };
 
 struct DbSqliteTableContext {
@@ -42,6 +45,9 @@ struct DbSqliteTableContext {
 
   // Only valid when computation == TableComputation::kStatic.
   const Table* static_table;
+
+  // Only valid when computation == TableComputation::kSql.
+  std::unique_ptr<SqlTable> sql_table;
 
   // Only valid when computation == TableComputation::kDynamic.
   std::unique_ptr<TableFunction> generator;
@@ -160,6 +166,9 @@ class DbSqliteTable final
 
   // Only valid when computation_ == TableComputation::kStatic.
   const Table* static_table_ = nullptr;
+
+  // Only valid when computation_ == TableComputation::kSql.
+  std::unique_ptr<SqlTable> sql_table_;
 
   // Only valid when computation_ == TableComputation::kDynamic.
   std::unique_ptr<TableFunction> generator_;

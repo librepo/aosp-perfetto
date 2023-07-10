@@ -32,6 +32,7 @@ namespace {
 using Result = PerfettoSqlParser::Statement;
 using SqliteSql = PerfettoSqlParser::SqliteSql;
 using CreateFn = PerfettoSqlParser::CreateFunction;
+using CreateSqlTable = PerfettoSqlParser::CreateSqlTable;
 
 SqlSource FindSubstr(const SqlSource& source, const std::string& needle) {
   size_t off = source.sql().find(needle);
@@ -111,6 +112,21 @@ TEST_F(PerfettoSqlParserTest, CreatePerfettoFunctionScalarError) {
   res = SqlSource::FromExecuteQuery(
       "create perfetto function foo(x INT) returns INT");
   ASSERT_FALSE(Parse(res).status().ok());
+}
+
+TEST_F(PerfettoSqlParserTest, CreatePerfettoTableBasic) {
+  auto res =
+      SqlSource::FromExecuteQuery("create perfetto table foo as select 1");
+  auto create_sql_table_status = Parse(res);
+
+  ASSERT_TRUE(create_sql_table_status.ok());
+  ASSERT_EQ(create_sql_table_status->size(), 1u);
+
+  auto create_sql_table =
+      std::get<CreateSqlTable>(create_sql_table_status->at(0));
+
+  ASSERT_EQ(create_sql_table.name, "foo");
+  ASSERT_EQ(create_sql_table.sql.sql(), FindSubstr(res, "select 1").sql());
 }
 
 }  // namespace
