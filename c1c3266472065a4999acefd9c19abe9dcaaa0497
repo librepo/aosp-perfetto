@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32dc8df5_c1c529b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-10T17:20:13Z",
+      "side": 1,
+      "message": "Also, you probably would want to update the pixel tests: https://perfetto.dev/docs/contributing/testing#ui-pixel-diff-tests",
+      "revId": "c1c3266472065a4999acefd9c19abe9dcaaa0497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "378c114a_39e1cc0e",
         "filename": "ui/src/common/recordingV2/recording_config_utils.ts",
         "patchSetId": 8
