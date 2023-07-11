@@ -16,6 +16,29 @@
       "message": "From CI failure, might need to run tools/gen_merged_protos again",
       "revId": "4880b5216a8bbb296cecff672f8ab8b391578996",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb863c73_428917e1",
+        "filename": "protos/perfetto/metrics/android/io_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-11T14:47:20Z",
+      "side": 1,
+      "message": "Is this going to be one proto per write? If so, I\u0027d prefer this to be more aggregated than that as we will end up with 1000s of these protos.",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 3
+      },
+      "revId": "4880b5216a8bbb296cecff672f8ab8b391578996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
