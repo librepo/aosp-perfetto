@@ -37,6 +37,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6e9413b_a18f6255",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-11T08:20:54Z",
+      "side": 1,
+      "message": "I followed the steps per the documents, does this all look correct? Thanks!",
+      "parentUuid": "32dc8df5_c1c529b7",
+      "revId": "c1c3266472065a4999acefd9c19abe9dcaaa0497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a8cd78b_2574876b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-11T08:20:54Z",
+      "side": 1,
+      "message": "I followed the steps at https://perfetto.dev/docs/contributing/testing#ui-pixel-diff-tests to update the pixel tests, this has undone the previous LGTM. Could you take a look? Thanks!",
+      "revId": "c1c3266472065a4999acefd9c19abe9dcaaa0497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "378c114a_39e1cc0e",
         "filename": "ui/src/common/recordingV2/recording_config_utils.ts",
         "patchSetId": 8
@@ -48,6 +83,30 @@
       "writtenOn": "2023-07-10T17:19:44Z",
       "side": 1,
       "message": "nit: remove extra whitespace",
+      "range": {
+        "startLine": 478,
+        "startChar": 6,
+        "endLine": 478,
+        "endChar": 8
+      },
+      "revId": "c1c3266472065a4999acefd9c19abe9dcaaa0497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e673acb_80e06bc7",
+        "filename": "ui/src/common/recordingV2/recording_config_utils.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-11T08:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "378c114a_39e1cc0e",
       "range": {
         "startLine": 478,
         "startChar": 6,
@@ -81,6 +140,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61277d49_f2f26a91",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-11T08:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf64c531_94fda762",
+      "range": {
+        "startLine": 439,
+        "startChar": 21,
+        "endLine": 439,
+        "endChar": 51
+      },
+      "revId": "c1c3266472065a4999acefd9c19abe9dcaaa0497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11184ebd_b7e54718",
@@ -94,6 +177,30 @@
       "writtenOn": "2023-07-10T17:19:44Z",
       "side": 1,
       "message": "It would work better if you move the text into a separate constant:\n\n```\n\nconst PLACEHOLDER_TEXT \u003d \n`Filters for processes to profile, one per line e.g.:\ncom.android.phone\nlmkd\ncom.android.webview:sandboxed_process`;\n\n...\n\n\nm(Textarea, {\n  placeholder: PLACEHOLDER_TEXT,\n  ...\n\n```",
+      "range": {
+        "startLine": 57,
+        "startChar": 27,
+        "endLine": 60,
+        "endChar": 39
+      },
+      "revId": "c1c3266472065a4999acefd9c19abe9dcaaa0497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99914e75_cb029731",
+        "filename": "ui/src/frontend/recording/linux_perf_settings.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-11T08:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11184ebd_b7e54718",
       "range": {
         "startLine": 57,
         "startChar": 27,
