@@ -48,6 +48,8 @@ class StringFilter {
     return MaybeFilterInternal(ptr, len);
   }
 
+  StringFilter Copy() const { return StringFilter(*this); }
+
  private:
   struct Rule {
     Policy policy;
@@ -60,8 +62,8 @@ class StringFilter {
 
   bool MaybeFilterInternal(char* ptr, size_t len);
 
-  StringFilter(const StringFilter&) = delete;
-  StringFilter& operator=(const StringFilter&) = delete;
+  StringFilter(const StringFilter&) = default;
+  StringFilter& operator=(const StringFilter&) = default;
 
   std::vector<Rule> rules_;
 };
