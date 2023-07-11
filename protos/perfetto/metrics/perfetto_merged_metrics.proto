@@ -2154,9 +2154,19 @@ message TraceAnalysisStats {
   repeated Stat stat = 1;
 }
 
+// Trace clocks.
+message TraceClocks {
+  message Snapshot {
+    optional int64 boottime = 1;
+    optional int64 monotonic = 2;
+  }
+
+  repeated Snapshot snapshot = 1;
+}
+
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 52
+// Next id: 54
 message TraceMetrics {
   reserved 4, 10, 13, 14, 16, 19;
 
@@ -2297,6 +2307,9 @@ message TraceMetrics {
 
   // Metrics to track codec framework.
   optional AndroidCodecMetrics codec_metrics = 52;
+
+  // Trace clocks (applicable to all traces).
+  optional TraceClocks trace_clocks = 53;
 
   // Demo extensions.
   extensions 450 to 499;

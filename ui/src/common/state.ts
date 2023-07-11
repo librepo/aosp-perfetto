@@ -113,7 +113,8 @@ export const MAX_TIME = 180;
 // 32. Add pendingDeeplink.
 // 33. Add plugins state.
 // 34. Add additional pendingDeeplink fields (query, pid).
-export const STATE_VERSION = 34;
+// 35. Remove metrics
+export const STATE_VERSION = 35;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -426,12 +427,6 @@ export interface AggregationState {
   sorting?: Sorting;
 }
 
-export interface MetricsState {
-  availableMetrics?: string[];  // Undefined until list is loaded.
-  selectedIndex?: number;
-  requestedMetric?: string;  // Unset after metric request is handled.
-}
-
 // Auxiliary metadata needed to parse the query result, as well as to render it
 // correctly. Generated together with the text of query and passed without the
 // change to the query response.
@@ -564,7 +559,6 @@ export interface State {
   debugTrackId?: string;
   lastTrackReloadRequest?: number;
   queries: ObjectById<QueryConfig>;
-  metrics: MetricsState;
   permalink: PermalinkConfig;
   notes: ObjectById<Note|AreaNote>;
   status: Status;

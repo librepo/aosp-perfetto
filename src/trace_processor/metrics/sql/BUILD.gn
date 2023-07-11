@@ -19,6 +19,7 @@ assert(enable_perfetto_trace_processor_sqlite)
 
 perfetto_sql_source_set("misc_sql") {
   sources = [
+    "trace_clocks.sql",
     "trace_metadata.sql",
     "trace_stats.sql",
   ]

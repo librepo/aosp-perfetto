@@ -2020,6 +2020,7 @@ perfetto_cc_amalgamated_sql(
 perfetto_filegroup(
     name = "src_trace_processor_metrics_sql_misc_sql",
     srcs = [
+        "src/trace_processor/metrics/sql/trace_clocks.sql",
         "src/trace_processor/metrics/sql/trace_metadata.sql",
         "src/trace_processor/metrics/sql/trace_stats.sql",
     ],
