@@ -87,6 +87,30 @@
       },
       "revId": "4880b5216a8bbb296cecff672f8ab8b391578996",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2939557e_f8db80bf",
+        "filename": "protos/perfetto/metrics/android/io_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-07-11T14:58:37Z",
+      "side": 1,
+      "message": "From some prelim analysis from a colab run, the higher numbers are in the low 100s: https://screenshot.googleplex.com/9gxBgUE9UjwvhH6",
+      "parentUuid": "88b348c8_4080d1c4",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 3
+      },
+      "revId": "4880b5216a8bbb296cecff672f8ab8b391578996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
