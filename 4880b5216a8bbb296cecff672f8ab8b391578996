@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e57d184d_cf9a77a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-07-11T14:46:48Z",
+      "side": 1,
+      "message": "From CI failure, might need to run tools/gen_merged_protos again",
+      "revId": "4880b5216a8bbb296cecff672f8ab8b391578996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
