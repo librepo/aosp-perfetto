@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d18bf0b_0723178c",
+        "filename": "perfetto.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "I\u0027ve left some specific comments below, and here\u0027s my **untested** attempt at rewriting the rules to address them. Can you check if this works, or at least incorporate the fixes one way or another?\n\n```\non perfetto_maybe_trace_on_boot \u0026\u0026 property:persist.debug.perfetto.boottrace\u003d1 \u0026\u0026 property:persist.traced.enable\u003d1\n    setprop persist.debug.perfetto.boottrace \"\"\n    rm /data/misc/perfetto-traces/boottrace.perfetto-trace\n    # Set by traced after listen()ing on the consumer socket. Without this,\n    # perfetto could try to connect to traced before traced is ready to listen.\n    wait_for_prop sys.trace.traced_started 1\n    start perfetto_trace_on_boot\n\non property:ro.persistent_properties.ready\u003dtrue\n    trigger perfetto_maybe_trace_on_boot\n\nservice perfetto_trace_on_boot /system/bin/perfetto -c /data/misc/perfetto-configs/boottrace.pbtxt --txt -o /data/misc/perfetto-traces/boottrace.perfetto-trace\n    disabled\n    gentle_kill\n    oneshot\n    user shell\n    group nobody\n\non property:sys.boot_completed\u003d1\n    trigger perfetto_boot_completed\n\n# Optionally stop the boot tracing via a perfetto trigger if not using a fixed\n# trace duration.\n# To use this, add a trigger with mode STOP_TRACING in the configuration used\n# in perfetto_trace_on_boot.  Then create a new config which contains\n# `activate_triggers: \u003ctrigger name\u003e` where \u003ctrigger name\u003e is the name\n# specified in configuration used in perfetto_trace_on_boot.\non perfetto_boot_completed \u0026\u0026 property:persist.debug.perfetto.boottrace\u003d1\n    exec -- /system/bin/perfetto -c /data/misc/perfetto-configs/stopboottracetrigger.pbtxt --txt\n\n#############################################################################\n# ro.boot.fastboot.boottrace - bootloader-initiated tracing (supported by\n# select Pixel kernels).\n#############################################################################\n#\n# This can be combined with perfetto boot tracing above (by taking over the\n# ftrace kernel buffers using the \"preserve_ftrace_buffer\" perfetto config\n# option), or used standalone with the textual ftrace output. The rules are\n# put in this file to reduce the number of files with boot tracing logic.\n\n# Forcefully enable select userspace (atrace) tracing categories early into the\n# userspace boot. This is primarily for capturing zygote events without waiting\n# for perfetto daemons or the /data partition.\non late-init \u0026\u0026 property:ro.boot.fastboot.boottrace\u003denabled\n    setprop debug.atrace.tags.enableflags 802922\n\n# If not using perfetto, stop the fastboot-initiated tracing upon boot completion.\non perfetto_boot_completed \u0026\u0026 property:ro.boot.fastboot.boottrace\u003denabled \u0026\u0026 property:persist.debug.perfetto.boottrace\u003d\n    setprop debug.atrace.tags.enableflags 0\n    write /sys/kernel/debug/tracing/tracing_on 0\n    write /sys/kernel/tracing/tracing_on 0\n```",
+      "revId": "50a5542a0e7abc0d4c7abaa61b21252e8029bda2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14be24e4_85c5736e",
+        "filename": "perfetto.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "But this will never get stopped (since it never runs) unless `persist.debug.perfetto.boottrace\u003d1`, right?\n\nSee the other comments for a counter-suggestion.",
+      "range": {
+        "startLine": 116,
+        "startChar": 36,
+        "endLine": 116,
+        "endChar": 84
+      },
+      "revId": "50a5542a0e7abc0d4c7abaa61b21252e8029bda2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d986fb_0654df97",
+        "filename": "perfetto.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "btw, this is triggering on every boot, we missed having a condition that restricts it to perfetto boottrace.\n\nSee other comment for a counter-suggestion.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 32
+      },
+      "revId": "50a5542a0e7abc0d4c7abaa61b21252e8029bda2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f94c84d_394c5a01",
+        "filename": "perfetto.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-07-11T14:47:54Z",
+      "side": 1,
+      "message": "This doesn\u0027t have to be perfetto-specific, right? It is still valid for textual ftrace output since that\u0027s where atrace userspace events end up as print events.",
+      "range": {
+        "startLine": 142,
+        "startChar": 12,
+        "endLine": 142,
+        "endChar": 46
+      },
+      "revId": "50a5542a0e7abc0d4c7abaa61b21252e8029bda2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
