@@ -42,6 +42,7 @@ export type OmniboxMode = 'SEARCH'|'COMMAND';
 export interface OmniboxState {
   omnibox: string;
   mode: OmniboxMode;
+  force?: boolean;
 }
 
 // This is simply an arbitrarily large number to default to.
