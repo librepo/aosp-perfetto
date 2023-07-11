@@ -1,0 +1,44 @@
+/*
+ * Copyright (C) 2023 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package perfetto.protos;
+
+message AndroidIo {
+  // Next id: 3
+  message AndroidF2fsCounterStats {
+    optional string counter_name = 1;
+    optional double counter_max = 2;
+    optional double counter_sum = 3;
+    optional double counter_min = 5;
+    optional int64 counter_dur = 6;
+    optional int64 counter_count = 7;
+    optional double counter_avg = 8;
+  }
+  message AndroidF2fsWriteStats {
+    optional uint32 thread_utid = 1;
+    optional uint32 thread_tid = 2;
+    optional string thread_name = 3;
+    optional uint32 process_upid = 4;
+    optional uint32 process_pid = 5;
+    optional string process_name = 6;
+    optional int64 ino = 7;
+    optional int64 dev = 8;
+  }
+  repeated AndroidF2fsCounterStats f2fs_counters_stats = 1;
+  repeated AndroidF2fsWriteStats f2fs_write_stats = 2;
+}
