@@ -16,6 +16,92 @@
       "message": "ptal, thanks!",
       "revId": "c12c2257dffda1e0939d4b978cbf3e1442e0e4da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a418f40_1ef5cec1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-11T15:09:42Z",
+      "side": 1,
+      "message": "Wow this is fantastic - thanks a lot!",
+      "revId": "c12c2257dffda1e0939d4b978cbf3e1442e0e4da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ebf5aaa_6385b8c9",
+        "filename": "src/trace_processor/util/protozero_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-11T15:09:42Z",
+      "side": 1,
+      "message": "This seems horribly inefficient. a) do we care about that b) should we make use of TypedProtoDecoderBase instead?",
+      "range": {
+        "startLine": 568,
+        "startChar": 68,
+        "endLine": 574,
+        "endChar": 3
+      },
+      "revId": "c12c2257dffda1e0939d4b978cbf3e1442e0e4da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5517f368_c5910f78",
+        "filename": "src/trace_processor/util/protozero_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-11T15:09:42Z",
+      "side": 1,
+      "message": "unordered_set?",
+      "range": {
+        "startLine": 634,
+        "startChar": 68,
+        "endLine": 635,
+        "endChar": 33
+      },
+      "revId": "c12c2257dffda1e0939d4b978cbf3e1442e0e4da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1d62a41_aed2d11a",
+        "filename": "src/trace_processor/util/protozero_to_json.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-11T15:09:42Z",
+      "side": 1,
+      "message": "nit: can you explain what kInlineErrors is as well? Maybe move this comment above the actual flags?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 72
+      },
+      "revId": "c12c2257dffda1e0939d4b978cbf3e1442e0e4da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
