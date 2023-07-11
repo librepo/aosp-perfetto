@@ -34,6 +34,7 @@ import "protos/perfetto/metrics/android/g2d_metric.proto";
 import "protos/perfetto/metrics/android/gpu_metric.proto";
 import "protos/perfetto/metrics/android/hwcomposer.proto";
 import "protos/perfetto/metrics/android/hwui_metric.proto";
+import "protos/perfetto/metrics/android/io_metric.proto";
 import "protos/perfetto/metrics/android/ion_metric.proto";
 import "protos/perfetto/metrics/android/irq_runtime_metric.proto";
 import "protos/perfetto/metrics/android/jank_cuj_metric.proto";
@@ -104,7 +105,7 @@ message TraceAnalysisStats {
 
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 52
+// Next id: 53
 message TraceMetrics {
   reserved 4, 10, 13, 14, 16, 19;
 
@@ -245,6 +246,8 @@ message TraceMetrics {
 
   // Metrics to track codec framework.
   optional AndroidCodecMetrics codec_metrics = 52;
+
+  optional AndroidIo android_io = 53;
 
   // Demo extensions.
   extensions 450 to 499;
