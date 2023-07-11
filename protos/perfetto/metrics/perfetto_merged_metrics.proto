@@ -890,6 +890,45 @@ message AndroidHwuiMetric {
 
 // End of protos/perfetto/metrics/android/hwui_metric.proto
 
+// Begin of protos/perfetto/metrics/android/io_metric.proto
+
+message AndroidIo {
+  // Next id: 3
+  message F2fsCounterStats {
+    optional string counter_name = 1;
+    optional double counter_max = 2;
+    optional double counter_sum = 3;
+    optional double counter_min = 5;
+    optional int64 counter_dur = 6;
+    optional int64 counter_count = 7;
+    optional double counter_avg = 8;
+  }
+  message F2fsWriteStats {
+    optional int64 total_write_count = 1;
+    optional int64 distinct_processes = 2;
+    optional int64 total_bytes_written = 3;
+    optional int64 distinct_devices = 4;
+    optional int64 distict_inodes = 5;
+    optional int64 distinct_threads = 6;
+  }
+  repeated F2fsCounterStats f2fs_counter_stats = 1;
+  repeated F2fsWriteStats f2fs_write_stats = 2;
+}
+
+message AndroidIoUnaggregated {
+  // Next id: 2
+  message F2fsWriteUnaggreagatedStat {
+    optional uint32 tid = 1;
+    optional string thread_name = 2;
+    optional uint32 pid = 3;
+    optional string process_name = 4;
+    optional int64 ino = 5;
+    optional int64 dev = 6;
+  }
+  repeated F2fsWriteUnaggreagatedStat f2fs_write_unaggregated_stats = 1;
+}
+// End of protos/perfetto/metrics/android/io_metric.proto
+
 // Begin of protos/perfetto/metrics/android/ion_metric.proto
 
 // ion memory stats on Android.
@@ -2156,7 +2195,7 @@ message TraceAnalysisStats {
 
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 52
+// Next id: 55
 message TraceMetrics {
   reserved 4, 10, 13, 14, 16, 19;
 
@@ -2297,6 +2336,10 @@ message TraceMetrics {
 
   // Metrics to track codec framework.
   optional AndroidCodecMetrics codec_metrics = 52;
+
+  optional AndroidIo android_io = 53;
+
+  optional AndroidIoUnaggregated android_io_unagg = 54;
 
   // Demo extensions.
   extensions 450 to 499;

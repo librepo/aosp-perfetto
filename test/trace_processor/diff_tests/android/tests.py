@@ -600,6 +600,20 @@ class Android(TestSuite):
         3548,"AsyncTask #1",3487,"com.android.providers.media.module",2643,65077,8,8
       """))
 
+  def test_f2fs_aggregate_write_stats(self):
+      return DiffTestBlueprint(
+        trace=DataPath('android_monitor_contention_trace.atr'),
+        query= """
+        SELECT IMPORT('android.io');
+        SELECT total_write_count, distinct_processes, total_bytes_written, 
+               distinct_devices, distict_inodes, distinct_threads
+        FROM android_io_f2fs_aggregate_write_stats
+        """,
+        out= Csv("""
+        "total_write_count","distinct_processes","total_bytes_written","distinct_devices","distict_inodes","distinct_threads"
+        203,3,375180,1,13,6
+        """))
+
   def test_binder_async_txns(self):
     return DiffTestBlueprint(
         trace=DataPath('android_binder_metric_trace.atr'),

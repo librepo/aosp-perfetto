@@ -79,3 +79,15 @@ JOIN process
   USING (upid)
 GROUP BY utid, ino, dev
 ORDER BY bytes DESC;
+
+-- Aggregates f2fs_io_stats corsely
+--
+-- @column 
+CREATE VIEW android_io_f2fs_aggregate_write_stats AS
+select SUM(write_count) as total_write_count,
+      COUNT(DISTINCT pid) distinct_processes,
+      SUM(bytes) as total_bytes_written,
+      COUNT(DISTINCT dev) as distinct_devices,
+      COUNT(DISTINCT ino) distict_inodes,
+      COUNT(DISTINCT tid) distinct_threads
+from android_io_f2fs_write_stats;
