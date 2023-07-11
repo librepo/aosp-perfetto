@@ -63,6 +63,30 @@
       },
       "revId": "4880b5216a8bbb296cecff672f8ab8b391578996",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88b348c8_4080d1c4",
+        "filename": "protos/perfetto/metrics/android/io_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-11T14:54:56Z",
+      "side": 1,
+      "message": "I don\u0027t have a sense for, in a normal field trace, how many of these we would expect to have?",
+      "parentUuid": "462173d3_06c2ad3d",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 3
+      },
+      "revId": "4880b5216a8bbb296cecff672f8ab8b391578996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
