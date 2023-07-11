@@ -16,6 +16,40 @@
       "message": "PTAL, thanks!",
       "revId": "b3a389d5c75278a6434e09e52cdefcc6fd65fba6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08fd045_fd1be2c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-11T14:51:58Z",
+      "side": 1,
+      "message": "thanks! lgtm",
+      "revId": "b3a389d5c75278a6434e09e52cdefcc6fd65fba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adef64ac_67e34947",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-11T14:51:58Z",
+      "side": 1,
+      "message": "nit: extra newline (but if this is the only comment don\u0027t worry about it, I can fix it later",
+      "revId": "b3a389d5c75278a6434e09e52cdefcc6fd65fba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
