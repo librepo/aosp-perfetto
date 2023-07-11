@@ -42,8 +42,8 @@ import {
 } from '../common/query_result';
 import {onSelectionChanged} from '../common/selection_observer';
 import {
-  defaultTraceTime,
   EngineMode,
+  getDefaultTraceTime,
   PendingDeeplinkState,
   ProfileType,
 } from '../common/state';
@@ -1004,6 +1004,7 @@ async function computeVisibleTime(
     Promise<Span<HighPrecisionTime>> {
   // if we have non-default visible state, update the visible time to it
   const previousVisibleState = globals.stateVisibleTime();
+  const defaultTraceTime = getDefaultTraceTime();
   const defaultTraceSpan =
       new TimeSpan(defaultTraceTime.start, defaultTraceTime.end);
   if (!(previousVisibleState.start === defaultTraceSpan.start &&

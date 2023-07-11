@@ -637,9 +637,11 @@ export interface State {
   plugins: {[key: string]: any};
 }
 
-export const defaultTraceTime = {
-  start: Time.ZERO,
-  end: Time.fromSeconds(10),
+export function getDefaultTraceTime() {
+  return {
+    start: Time.ZERO,
+    end: Time.fromSeconds(10),
+  };
 };
 
 export declare type RecordMode =

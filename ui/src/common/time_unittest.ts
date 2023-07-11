@@ -43,7 +43,7 @@ test('Duration.format', () => {
   expect(Duration.format(3_000n)).toEqual('3us');
   expect(Duration.format(1_000_001_000n)).toEqual('1s 1us');
   expect(Duration.format(200_000_000_030n)).toEqual('3m 20s 30ns');
-  expect(Duration.format(3_600_000_000_000n)).toEqual('60m');
+  expect(Duration.format(3_600_000_000_000n)).toEqual('1h');
   expect(Duration.format(3_600_000_000_001n)).toEqual('60m 1ns');
   expect(Duration.format(86_400_000_000_000n)).toEqual('1,440m');
   expect(Duration.format(86_400_000_000_001n)).toEqual('1,440m 1ns');

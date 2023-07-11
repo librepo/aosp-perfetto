@@ -24,7 +24,7 @@ import {SqlTables} from '../frontend/sql_table/well_known_tables';
 
 import {featureFlags} from './feature_flags';
 import {
-  defaultTraceTime,
+  getDefaultTraceTime,
   NonSerializableState,
   State,
   STATE_VERSION,
@@ -91,7 +91,7 @@ export function createEmptyState(): State {
     version: STATE_VERSION,
     nextId: '-1',
     newEngineMode: 'USE_HTTP_RPC_IF_AVAILABLE',
-    traceTime: {...defaultTraceTime},
+    traceTime: getDefaultTraceTime(),
     tracks: {},
     uiTrackIdByTraceTrackId: {},
     utidToThreadSortKey: {},
@@ -115,7 +115,7 @@ export function createEmptyState(): State {
 
     frontendLocalState: {
       visibleState: {
-        ...defaultTraceTime,
+        ...getDefaultTraceTime(),
         lastUpdate: 0,
         resolution: 0n,
       },
