@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd61830_f1f27d21",
+        "filename": "protos/perfetto/metrics/android/io_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-07-11T14:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab063b39_61745298",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "60d638d5b64eccb050c4b9fe88fbeb3980f8d9f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3da65c90_a7cdef1f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-11T14:30:09Z",
       "side": 1,
       "message": "Let\u0027s not expose upid and utid in the metric. They are not stable ids across trace processor versions",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 33,
+        "endChar": 31
+      },
+      "revId": "60d638d5b64eccb050c4b9fe88fbeb3980f8d9f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40147bab_9ab7014b",
+        "filename": "protos/perfetto/metrics/android/io_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-07-11T14:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3da65c90_a7cdef1f",
       "range": {
         "startLine": 33,
         "startChar": 20,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebe8711a_72befe5b",
+        "filename": "protos/perfetto/metrics/android/io_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-07-11T14:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48a57130_d6b390d1",
+      "range": {
+        "startLine": 34,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "60d638d5b64eccb050c4b9fe88fbeb3980f8d9f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5d9d9ba_a6582f41",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-07-11T14:30:09Z",
       "side": 1,
       "message": "nit: drop \u0027s\u0027",
+      "range": {
+        "startLine": 42,
+        "startChar": 47,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "revId": "60d638d5b64eccb050c4b9fe88fbeb3980f8d9f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff1ee2fe_d23b4cbc",
+        "filename": "protos/perfetto/metrics/android/io_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-07-11T14:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5d9d9ba_a6582f41",
       "range": {
         "startLine": 42,
         "startChar": 47,
