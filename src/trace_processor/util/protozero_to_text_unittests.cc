@@ -280,6 +280,8 @@ TEST_F(ProtozeroToTextTestMessageTest, FieldVarIntEnumUnknown) {
   msg->AppendVarInt(EveryField::kSmallEnumFieldNumber, 42);
   ASSERT_EQ(EveryField::kSmallEnumFieldNumber, 51);
 
+  // TODO(hjd): This is incorrect. We know the field name here and should
+  // be able to use it.
   EXPECT_EQ(ProtozeroToText(pool_, ".protozero.test.protos.EveryField",
                             msg.SerializeAsArray(), kIncludeNewLines),
             "51: 42");
@@ -299,6 +301,8 @@ TEST_F(ProtozeroToTextTestMessageTest, FieldVarIntMismatch) {
   ASSERT_EQ(EveryField::kFieldStringFieldNumber, 500);
   msg->AppendVarInt(EveryField::kFieldStringFieldNumber, 42);
 
+  // TODO(hjd): This is incorrect. We know the field name here and should
+  // be able to use it.
   EXPECT_EQ(ProtozeroToText(pool_, ".protozero.test.protos.EveryField",
                             msg.SerializeAsArray(), kIncludeNewLines),
             "500: 42");
