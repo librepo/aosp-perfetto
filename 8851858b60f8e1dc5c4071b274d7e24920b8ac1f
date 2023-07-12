@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcea2df1_fce8f309",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-12T10:22:31Z",
+      "side": 1,
+      "message": "updated in the track implementation, as the name here is recorded in the panel only.",
+      "parentUuid": "6495ef1a_cbc7a3e4",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 23
+      },
+      "revId": "8851858b60f8e1dc5c4071b274d7e24920b8ac1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f74038ad_82db533c",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-12T09:59:02Z",
       "side": 1,
       "message": "nit: space",
+      "range": {
+        "startLine": 118,
+        "startChar": 52,
+        "endLine": 118,
+        "endChar": 53
+      },
+      "revId": "8851858b60f8e1dc5c4071b274d7e24920b8ac1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b287b142_67510b6d",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-12T10:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f74038ad_82db533c",
       "range": {
         "startLine": 118,
         "startChar": 52,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dcb104d_0835b77b",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-12T10:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84282c13_3856e1d2",
+      "range": {
+        "startLine": 207,
+        "startChar": 78,
+        "endLine": 207,
+        "endChar": 79
+      },
+      "revId": "8851858b60f8e1dc5c4071b274d7e24920b8ac1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6443f7f8_c714e90d",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-07-12T09:59:02Z",
       "side": 1,
       "message": "nit: tab",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 8
+      },
+      "revId": "8851858b60f8e1dc5c4071b274d7e24920b8ac1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b93aac9a_26208e61",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-12T10:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6443f7f8_c714e90d",
       "range": {
         "startLine": 209,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab29c45_8098762e",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-12T10:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05491fca_27c32379",
+      "range": {
+        "startLine": 210,
+        "startChar": 75,
+        "endLine": 210,
+        "endChar": 76
+      },
+      "revId": "8851858b60f8e1dc5c4071b274d7e24920b8ac1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73ec3dd2_dbe77a06",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-07-12T09:59:02Z",
       "side": 1,
       "message": "I would just remove it for now.",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 76
+      },
+      "revId": "8851858b60f8e1dc5c4071b274d7e24920b8ac1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4afb86bc_f6a8d9d1",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-12T10:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73ec3dd2_dbe77a06",
       "range": {
         "startLine": 221,
         "startChar": 0,
