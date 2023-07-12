@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a3baea_4466a7af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-12T06:10:21Z",
+      "side": 1,
+      "message": "@hjd do you mind if we land this one instead of aosp/2654724? I\u0027ve removed the dependency from time.ts -\u003e globals.ts which was causing issues, and really shouldn\u0027t exist. I\u0027ve also addressed a couple more issues.",
+      "revId": "f3648a0d0c3e7b9c46d4bc25d6fcc0227b42da31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
