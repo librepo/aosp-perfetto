@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "303aa3e0_eba1fc5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119338
+      },
+      "writtenOn": "2023-07-12T20:19:49Z",
+      "side": 1,
+      "message": "altimin: Updated. Now I need your approval again. Thanks!",
+      "revId": "f7a792f551db0edfc7b456885146168534680474",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
