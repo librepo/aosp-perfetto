@@ -13,6 +13,8 @@
 // limitations under the License.
 
 import m from 'mithril';
+
+import {blockCommonTextInputKeys} from '../../base/dom_utils';
 import {classNames} from '../classnames';
 
 export interface TextInputAttrs {
@@ -32,7 +34,7 @@ export class TextInput implements m.ClassComponent<TextInputAttrs> {
     return m('input.pf-text-input', {
       class: classes,
       // Stop keydown events from triggering hotkeys
-      onkeydown: (e: Event) => e.stopPropagation(),
+      onkeydown: (e: KeyboardEvent) => blockCommonTextInputKeys(e),
       ...htmlAttrs,
     });
   }

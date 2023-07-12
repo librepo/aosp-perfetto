@@ -13,7 +13,7 @@
 // limitations under the License.
 
 // Check whether a DOM element contains another, or whether they're the same
-export function isOrContains(container: Element, target: Element): boolean {
+export function isOrContains(container: Element, target: Node|null): boolean {
   return container === target || container.contains(target);
 }
 
@@ -34,4 +34,38 @@ export function toHTMLElement(el: Element): HTMLElement {
     throw new Error('Element is not an HTLMElement');
   }
   return el as HTMLElement;
+}
+
+interface KeyCombo {
+  key: string;
+  modKey: boolean;
+  shiftKey: boolean;
+}
+
+export function blockCommonTextInputKeys(event: KeyboardEvent): void {
+  const blockedKeyCombinations: KeyCombo[] = [
+    {key: 'a', modKey: true, shiftKey: false},
+    {key: 'ArrowLeft', modKey: true, shiftKey: false},
+    {key: 'ArrowRight', modKey: true, shiftKey: false},
+    {key: 'Backspace', modKey: false, shiftKey: false},
+    {key: 'Space', modKey: false, shiftKey: false},
+  ];
+
+  for (let i = 97; i <= 122; i++) {
+    const letter = String.fromCharCode(i);
+    blockedKeyCombinations.push({key: letter, modKey: false, shiftKey: false});
+    blockedKeyCombinations.push(
+        {key: letter.toUpperCase(), modKey: false, shiftKey: false});
+    blockedKeyCombinations.push(
+        {key: letter.toUpperCase(), modKey: false, shiftKey: true});
+  }
+
+  const isBlocked = blockedKeyCombinations.some(
+      (combo) => event.key === combo.key && event.shiftKey == combo.shiftKey &&
+          (event.ctrlKey || event.metaKey) === combo.modKey,
+  );
+
+  if (isBlocked) {
+    event.stopPropagation();
+  }
 }

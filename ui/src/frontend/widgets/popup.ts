@@ -78,6 +78,10 @@ export interface PopupAttrs {
   // only the group in which the button lives and it's children will be closed.
   // Defaults to true.
   createNewGroup?: boolean;
+  // Called when the popup mounts, passing the popup's dom element.
+  onPopupMount?: (dom: HTMLElement) => void;
+  // Called when the popup unmounts, padding the popup's dom element.
+  onPopupUnMount?: (dom: HTMLElement) => void;
 }
 
 // A popup is a portal whose position is dynamically updated so that it floats
@@ -137,6 +141,8 @@ export class Popup implements m.ClassComponent<PopupAttrs> {
       className,
       showArrow = true,
       createNewGroup = true,
+      onPopupMount = () => {},
+      onPopupUnMount = () => {},
     } = attrs;
 
     const portalAttrs: PortalAttrs = {
@@ -151,12 +157,14 @@ export class Popup implements m.ClassComponent<PopupAttrs> {
         return {container: closestPopup ?? undefined};
       },
       onContentMount: (dom: HTMLElement) => {
-        this.popupElement =
+        const popupElement =
             toHTMLElement(assertExists(findRef(dom, Popup.POPUP_REF)));
+        this.popupElement = popupElement;
         this.createOrUpdatePopper(attrs);
         document.addEventListener('mousedown', this.handleDocMouseDown);
         document.addEventListener('keydown', this.handleDocKeyPress);
         dom.addEventListener('click', this.handleContentClick);
+        onPopupMount(popupElement);
       },
       onContentUpdate: () => {
         // The content inside the portal has updated, so we call popper to
@@ -164,6 +172,9 @@ export class Popup implements m.ClassComponent<PopupAttrs> {
         this.popper && this.popper.update();
       },
       onContentUnmount: (dom: HTMLElement) => {
+        if (this.popupElement) {
+          onPopupUnMount(this.popupElement);
+        }
         dom.removeEventListener('click', this.handleContentClick);
         document.removeEventListener('keydown', this.handleDocKeyPress);
         document.removeEventListener('mousedown', this.handleDocMouseDown);

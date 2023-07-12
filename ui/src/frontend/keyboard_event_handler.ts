@@ -88,6 +88,11 @@ export function handleKey(e: KeyboardEvent, down: boolean): boolean {
     globals.dispatch(Actions.toggleSidebar({}));
     return true;
   }
+  if (down && 'p' === key && ctrlOrMeta) {
+    globals.dispatch(Actions.setOmniboxMode({mode: 'COMMAND'}));
+    e.preventDefault();
+    return true;
+  }
   if (down && '?' === key && maybeShift) {
     toggleHelp();
     return true;
