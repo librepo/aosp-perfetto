@@ -260,23 +260,23 @@ BUILD_DEPS_HOST = [
     Dependency(
         'buildtools/android-unwinding',
         'https://android.googlesource.com/platform/system/unwinding.git',
-        '11cf5564fbff659b5cdba9c3e977d4fc51bab4b3', 'all', 'all'),
+        'c0fa0c327e58eda604b2fd00b81f1c12817542d3', 'all', 'all'),
     Dependency('buildtools/android-logging',
                'https://android.googlesource.com/platform/system/logging.git',
-               '7b36b566c9113fc703d68f76e8f40c0c2432481c', 'all', 'all'),
+               '281e3c8e9811915018194d1aca1dc45cc57517a5', 'all', 'all'),
     Dependency('buildtools/android-libbase',
                'https://android.googlesource.com/platform/system/libbase.git',
-               '78f1c2f83e625bdf66d55b48bdb3a301c20d2fb3', 'all', 'all'),
+               '557fe4dd8631b3259270d97f8ccf300a10da7a50', 'all', 'all'),
     Dependency(
         'buildtools/android-libprocinfo',
         'https://android.googlesource.com/platform/system/libprocinfo.git',
-        'fd214c13ededecae97a3b15b5fccc8925a749a84', 'all', 'all'),
+        '89dce7d37a7625d3c968991ca340213479f706cc', 'all', 'all'),
     Dependency('buildtools/lzma',
                'https://android.googlesource.com/platform/external/lzma.git',
-               '7851dce6f4ca17f5caa1c93a4e0a45686b1d56c3', 'all', 'all'),
+               '5cae10d2108b86d46adf1981961975b76ae866bd', 'all', 'all'),
     Dependency('buildtools/bionic',
                'https://android.googlesource.com/platform/bionic.git',
-               '4b0e16bc72a82a63c699977376a7d6eadca1b206', 'all', 'all'),
+               '0b2996f14490f9a10e03674690dfe5841cc83f2a', 'all', 'all'),
 
     # Zlib used both in the tracing binaries, as well as the trace processor and
     # assorted tools.
