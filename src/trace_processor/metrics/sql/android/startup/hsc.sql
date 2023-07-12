@@ -72,10 +72,7 @@ CREATE VIEW frame_times AS
 SELECT startup_id AS launch_id, * FROM android_frame_times;
 
 DROP TABLE IF EXISTS hsc_based_startup_times;
-CREATE TABLE hsc_based_startup_times(package STRING, id INT, ts_total INT);
-
--- Calculator
-INSERT INTO hsc_based_startup_times
+CREATE TABLE hsc_based_startup_times AS
 SELECT
   launches.package AS package,
   launches.startup_id AS id,
