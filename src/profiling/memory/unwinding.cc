@@ -90,6 +90,8 @@ void ReadFromRawData(unwindstack::Regs* regs, void* raw_data) {
 
 }  // namespace
 
+// Remove once libuwindstack updated for out of tree builds:
+#pragma GCC diagnostic ignored "-Wswitch"
 std::unique_ptr<unwindstack::Regs> CreateRegsFromRawData(
     unwindstack::ArchEnum arch,
     void* raw_data) {
@@ -117,6 +119,7 @@ std::unique_ptr<unwindstack::Regs> CreateRegsFromRawData(
     ReadFromRawData(ret.get(), raw_data);
   return ret;
 }
+#pragma GCC diagnostic pop
 
 bool DoUnwind(WireMessage* msg, UnwindingMetadata* metadata, AllocRecord* out) {
   AllocMetadata* alloc_metadata = msg->alloc_header;
