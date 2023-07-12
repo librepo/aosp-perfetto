@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8089f247_5afcc1d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-12T10:07:55Z",
+      "side": 1,
+      "message": "This was missed in a previous CL but I think the jank details panel is wrong as well: https://screenshot.googleplex.com/4rVQdkfsQoYziqP\n\nFrames delayed means beyond when it should have been displayed, where as saying two is really the gap since last presentation.",
+      "revId": "373370c5e61e7baef291562a1bcff22fc3c4311f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a097fe58_9d57072e",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-12T10:07:55Z",
+      "side": 1,
+      "message": "Can we also add max delay in scroll?\n\nI.E. what was the worst jank in the scroll?",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 44
+      },
+      "revId": "373370c5e61e7baef291562a1bcff22fc3c4311f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce8a7128_afa7a630",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-12T10:07:55Z",
+      "side": 1,
+      "message": "This table is documented as\n\n```\n-- Join presented gesture scrolls with their respective event\n-- latencies based on |LatchToSwapEnd| timestamp, as it\u0027s the\n-- end timestamp for both the gesture scroll update slice and\n-- the LatchToSwapEnd slice.\n```\n\nSo what is the difference between it and presentedFrameCount?\n\nI would have expected that\n\nTotalFrames was the number of vsyncs during the scroll which would be \u003e\u003d number of presented frames, but for example here: https://screenshot.googleplex.com/xEBpR2vsGUBmmqQ\n\nI\u0027m not sure if that is in the sql tables already.",
+      "range": {
+        "startLine": 135,
+        "startChar": 11,
+        "endLine": 135,
+        "endChar": 33
+      },
+      "revId": "373370c5e61e7baef291562a1bcff22fc3c4311f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8db26480_c1c1019c",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-12T10:07:55Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 194,
+        "startChar": 77,
+        "endLine": 194,
+        "endChar": 78
+      },
+      "revId": "373370c5e61e7baef291562a1bcff22fc3c4311f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3f2004d_9bb64bab",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-12T10:07:55Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 195,
+        "startChar": 78,
+        "endLine": 195,
+        "endChar": 79
+      },
+      "revId": "373370c5e61e7baef291562a1bcff22fc3c4311f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
