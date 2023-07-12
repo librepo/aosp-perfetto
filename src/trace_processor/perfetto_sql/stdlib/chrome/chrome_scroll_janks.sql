@@ -43,7 +43,7 @@ SELECT
     s.name,
     e.cause_of_jank,
     e.sub_cause_of_jank,
-    CAST((e.delay_since_last_frame/e.vsync_interval) AS INT) AS delayed_frame_count,
+    CAST((e.delay_since_last_frame/e.vsync_interval) - 1 AS INT) AS delayed_frame_count,
     CAST(s.ts + s.dur - ((e.delay_since_last_frame - e.vsync_interval) * 1e6) AS INT) AS frame_jank_ts,
     CAST((e.delay_since_last_frame - e.vsync_interval) * 1e6 AS INT) AS frame_jank_dur
 FROM slice s

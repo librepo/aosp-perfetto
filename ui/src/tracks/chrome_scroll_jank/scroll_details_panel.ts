@@ -46,8 +46,13 @@ interface Data {
 
 interface Metrics {
   inputEventCount?: number;
-  // TODO - add pixels scrolled, number of frame updates, number of frames
-  // presented, number of frames total.
+  frameCount?: number;
+  presentedFrameCount?: number;
+  jankyFrameCount?: number;
+  jankyFramePercent?: number;
+  missedVsyncs?: number;
+  maxDelay?: duration;
+  // TODO(b/279581028): add pixels scrolled.
 }
 
 export class ScrollDetailsPanel extends
@@ -101,6 +106,13 @@ export class ScrollDetailsPanel extends
   }
 
   private async loadMetrics() {
+    await this.loadInputEventCount();
+    await this.loadFrameCount();
+    await this.loadFramePresentationCounts();
+    await this.loadMaxDelay();
+  }
+
+  private async loadInputEventCount() {
     if (exists(this.data)) {
       const queryResult = await this.engine.query(`
         SELECT
@@ -119,10 +131,114 @@ export class ScrollDetailsPanel extends
     }
   }
 
+  private async loadFrameCount() {
+    if (exists(this.data)) {
+      const queryResult = await this.engine.query(`
+        WITH tbl AS (
+          SELECT
+            (
+              SELECT 
+                COUNT()
+              FROM chrome_unique_frame_presentation_ts
+              WHERE presentation_timestamp >= ${this.data.ts}
+                AND presentation_timestamp <= ${this.data.ts + this.data.dur}
+            ) AS presented_vsync_count,
+            CAST(SUM((delay_since_last_frame / vsync_interval) - 1) AS INT)
+            AS total_missed_vsyncs
+          FROM chrome_janky_frames
+          WHERE scroll_id = ${this.data.id})
+        SELECT 
+          IFNULL(presented_vsync_count + total_missed_vsyncs, -1) AS frameCount,
+          IFNULL(total_missed_vsyncs, -1) AS missedVsyncs
+        FROM tbl
+      `);
+      const iter = queryResult.firstRow({
+        frameCount: NUM,
+        missedVsyncs: NUM,
+      });
+
+      if (iter.frameCount != -1) {
+        this.metrics.frameCount = iter.frameCount;
+      }
+
+      if (iter.missedVsyncs != -1) {
+        this.metrics.missedVsyncs = iter.missedVsyncs;
+      }
+    }
+  }
+
+  private async loadFramePresentationCounts() {
+    if (exists(this.metrics.frameCount)) {
+      const queryResult = await this.engine.query(`
+      SELECT
+        s.num_frames AS presentedFrameCount,
+        s.num_janky_frames AS jankyFrameCount,
+        ROUND(s.scroll_jank_percentage, 2) AS jankyFramePercent
+      FROM frames_per_scroll s
+      WHERE s.scroll_id = ${this.config.id}
+    `);
+      const iter = queryResult.firstRow({
+        presentedFrameCount: NUM,
+        jankyFrameCount: NUM,
+        jankyFramePercent: NUM,
+      });
+
+      this.metrics.presentedFrameCount = iter.presentedFrameCount;
+      this.metrics.jankyFrameCount = iter.jankyFrameCount;
+      this.metrics.jankyFramePercent = iter.jankyFramePercent;
+    }
+  }
+
+  private async loadMaxDelay() {
+    if (exists(this.data)) {
+      const queryResult = await this.engine.query(`
+        SELECT
+          IFNULL(MAX(dur), 0) AS maxDelay
+        FROM chrome_janky_frame_presentation_intervals s
+        WHERE s.ts >= ${this.data.ts}
+          AND s.ts + s.dur <= ${this.data.ts + this.data.dur}
+      `);
+
+      const iter = queryResult.firstRow({
+        maxDelay: LONG,
+      });
+
+      if (iter.maxDelay > 0) {
+        this.metrics.maxDelay = iter.maxDelay;
+      }
+    }
+  }
+
   private renderMetricsDictionary(): m.Child[] {
     const metrics: {[key: string]: m.Child} = {};
     if (this.metrics.inputEventCount !== undefined) {
       metrics['Input Event Count'] = this.metrics.inputEventCount;
+    }
+
+    if (this.metrics.frameCount !== undefined) {
+      metrics['Total Frames'] = this.metrics.frameCount;
+    }
+
+    if (this.metrics.presentedFrameCount !== undefined) {
+      metrics['Total Presented Frames'] = this.metrics.presentedFrameCount;
+    }
+
+    if (this.metrics.missedVsyncs !== undefined) {
+      metrics['Vsyncs Delayed'] = this.metrics.missedVsyncs;
+    }
+
+    if (this.metrics.jankyFrameCount !== undefined) {
+      metrics['Total Janky Frames'] = this.metrics.jankyFrameCount;
+    }
+
+    if (this.metrics.jankyFramePercent !== undefined) {
+      metrics['Janky Frame Percentage'] =
+          sqlValueToString(`${this.metrics.jankyFramePercent}%`);
+    }
+
+    if (this.metrics.maxDelay !== undefined) {
+      metrics['Max Frame Presentation Delay'] =
+          m(DurationWidget, {dur: this.metrics.maxDelay});
     }
 
     return dictToTreeNodes(metrics);
@@ -131,18 +247,18 @@ export class ScrollDetailsPanel extends
   private getDescriptionText(): m.Child {
     return m(
         `div[style='white-space:pre-wrap']`,
-        `The interval during which the user has started a scroll ending after 
-        their finger leaves the screen and any resulting fling animations have 
+        `The interval during which the user has started a scroll ending after
+        their finger leaves the screen and any resulting fling animations have
         finished.{new_lines}
 
-        Note: This can contain periods of time where the finger is down and not 
+        Note: This can contain periods of time where the finger is down and not
         moving and no active scrolling is occurring.{new_lines}
 
-        Note: Sometimes if a user touches the screen quickly after letting go 
-        or Chrome was hung and got into a bad state. A new scroll will start 
-        which will result in a slightly overlapping scroll. This can occur due 
-        to the last scroll still outputting frames (to get caught up) and the 
-        "new" scroll having started producing frames after the user has started 
+        Note: Sometimes if a user touches the screen quickly after letting go
+        or Chrome was hung and got into a bad state. A new scroll will start
+        which will result in a slightly overlapping scroll. This can occur due
+        to the last scroll still outputting frames (to get caught up) and the
+        "new" scroll having started producing frames after the user has started
         scrolling again.`.replace(/\s\s+/g, ' ')
             .replace(/{new_lines}/g, '\n\n')
             .replace(/ Note:/g, 'Note:'),

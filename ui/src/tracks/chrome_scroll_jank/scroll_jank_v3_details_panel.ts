@@ -44,9 +44,10 @@ interface Data {
   // Duration of this slice in nanoseconds.
   dur: duration;
   // The number of frames that were delayed due to the jank.
-  delayedFrameCount: number;
+  delayedVsyncCount: number;
   // Slice ID of the corresponding EventLatency slice.
   eventLatencyId: number;
+  jankyFrames?: number;
 }
 
 export class ScrollJankV3DetailsPanel extends
@@ -70,7 +71,7 @@ export class ScrollJankV3DetailsPanel extends
         id,
         ts,
         dur,
-        delayed_frame_count AS delayedFrameCount,
+        delayed_frame_count AS delayedVsyncCount,
         event_latency_id AS eventLatencyId
       FROM chrome_janky_frame_presentation_intervals 
       WHERE id = ${this.config.id}`);
@@ -80,7 +81,7 @@ export class ScrollJankV3DetailsPanel extends
       id: NUM,
       ts: LONG,
       dur: LONG,
-      delayedFrameCount: NUM,
+      delayedVsyncCount: NUM,
       eventLatencyId: NUM,
     });
     this.data = {
@@ -88,11 +89,41 @@ export class ScrollJankV3DetailsPanel extends
       id: iter.id,
       ts: Time.fromRaw(iter.ts),
       dur: iter.dur,
-      delayedFrameCount: iter.delayedFrameCount,
+      delayedVsyncCount: iter.delayedVsyncCount,
       eventLatencyId: iter.eventLatencyId,
     };
 
+    await this.loadJankyFrames();
+
     raf.scheduleFullRedraw();
+  }
+
+  private async loadJankyFrames() {
+    if (exists(this.data)) {
+      const queryResult = await this.engine.query(`
+        SELECT
+          COUNT(*) AS jankyFrames
+        FROM chrome_janky_frame_info_with_delay
+        WHERE delay_since_last_frame > 
+          (
+            SELECT 
+              vsync_interval + vsync_interval / 2 
+            FROM chrome_vsyncs)
+          AND delay_since_last_input < 
+            (
+              SELECT 
+                vsync_interval + vsync_interval / 2 
+              FROM chrome_vsyncs)
+          AND presentation_timestamp >= ${this.data.ts}
+          AND presentation_timestamp <= ${this.data.ts + this.data.dur};
+      `);
+
+      const iter = queryResult.firstRow({
+        jankyFrames: NUM,
+      });
+
+      this.data.jankyFrames = iter.jankyFrames;
+    }
   }
 
   private renderDetailsDictionary(): m.Child[] {
@@ -105,7 +136,10 @@ export class ScrollJankV3DetailsPanel extends
           m(Timestamp, {ts: Time.add(this.data.ts, this.data.dur)});
       details['Frame Presentation Delay'] =
           m(DurationWidget, {dur: this.data.dur});
-      details['Frames Delayed'] = this.data.delayedFrameCount;
+      details['Vsyncs Delayed'] = this.data.delayedVsyncCount;
+      if (exists(this.data.jankyFrames)) {
+        details['Janky Frame Count'] = this.data.jankyFrames;
+      }
       details['Original Event Latency'] = this.data.eventLatencyId;
       details['SQL ID'] = m(SqlRef, {
         table: 'chrome_janky_frame_presentation_intervals',
