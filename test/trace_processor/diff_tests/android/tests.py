@@ -599,3 +599,73 @@ class Android(TestSuite):
         3516,"fg",3487,"com.android.providers.media.module",2425,65077,8,8
         3548,"AsyncTask #1",3487,"com.android.providers.media.module",2643,65077,8,8
       """))
+
+  def test_binder_async_txns(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_binder_metric_trace.atr'),
+        query="""
+        SELECT IMPORT('android.binder');
+        SELECT
+          aidl_name,
+          client_process,
+          server_process,
+          client_thread_name,
+          client_tid,
+          server_tid,
+          is_main_thread,
+          client_oom_score,
+          server_oom_score,
+          client_ts,
+          server_ts
+        FROM android_async_binder_metrics_by_txn
+        ORDER BY client_ts
+        LIMIT 10;
+      """,
+        out=Csv("""
+        "aidl_name","client_process","server_process","client_thread_name","client_tid","server_tid","is_main_thread","client_oom_score","server_oom_score","client_ts","server_ts"
+        "AIDL::cpp::IClientCallback::onClients::cppServer","/system/bin/servicemanager","/system/bin/apexd","servicemanager",243,386,1,-1000,-1000,22213481492,22213517474
+        "AIDL::cpp::IMediaMetricsService::submitBuffer::cppServer","/system/bin/audioserver","media.metrics","audioserver",492,1262,1,-1000,-1000,25512325446,25512488255
+        "AIDL::cpp::IMediaMetricsService::submitBuffer::cppServer","/system/bin/audioserver","media.metrics","audioserver",492,1262,1,-1000,-1000,25512842465,25522410505
+        "AIDL::cpp::IDisplayEventConnection::stealReceiveChannel::cppServer","/vendor/bin/hw/android.hardware.graphics.composer3-service.ranchu","/system/bin/surfaceflinger","binder:446_1",553,522,0,-1000,-1000,25847718645,25847734867
+        "AIDL::cpp::ITunnelModeEnabledListener::onTunnelModeEnabledChanged::cppServer","/system/bin/surfaceflinger","system_server","binder:496_2",522,1600,0,-1000,-900,25854181504,25854195485
+        "AIDL::cpp::IDisplayEventConnection::requestNextVsync::cppServer","system_server","/system/bin/surfaceflinger","android.anim",662,522,0,-900,-1000,25855697394,25855710732
+        "AIDL::cpp::IDisplayEventConnection::requestNextVsync::cppServer","system_server","/system/bin/surfaceflinger","android.anim",662,522,0,-900,-1000,25873210999,25873224961
+        "AIDL::cpp::IDisplayEventConnection::requestNextVsync::cppServer","system_server","/system/bin/surfaceflinger","android.anim",662,522,0,-900,-1000,25951278287,25952242397
+        "AIDL::cpp::IDisplayEventConnection::requestNextVsync::cppServer","system_server","/system/bin/surfaceflinger","android.anim",662,1575,0,-900,-1000,25965452828,25965590137
+        "AIDL::cpp::IDisplayEventConnection::requestNextVsync::cppServer","system_server","/system/bin/surfaceflinger","android.anim",662,1575,0,-900,-1000,26046376252,26046544680
+      """))
+
+  def test_binder_txns(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_binder_metric_trace.atr'),
+        query="""
+        SELECT IMPORT('android.binder');
+        SELECT
+          aidl_name,
+          client_process,
+          server_process,
+          client_thread,
+          client_tid,
+          server_tid,
+          is_main_thread,
+          client_oom_score,
+          server_oom_score,
+          client_ts,
+          server_ts
+        FROM android_binder_txns
+        ORDER BY client_ts
+        LIMIT 10;
+      """,
+        out=Csv("""
+        "aidl_name","client_process","server_process","client_thread","client_tid","server_tid","is_main_thread","client_oom_score","server_oom_score","client_ts","server_ts"
+        38605,"android.anim",38608,487,311,1575,0,-900,-1000,0,285
+        39372,"android.anim",39375,487,311,1575,0,-900,-1000,0,285
+        39393,"android.anim",39396,487,311,1575,0,-900,-1000,0,285
+        37483,"binder:446_1",37484,384,259,522,0,-1000,-1000,0,285
+        37550,"android.anim",37551,487,311,522,0,-900,-1000,0,285
+        37717,"android.anim",37718,487,311,522,0,-900,-1000,0,285
+        38538,"android.anim",38541,487,311,522,0,-900,-1000,0,285
+        37535,"binder:496_2",37536,415,285,1600,0,-1000,-900,0,311
+        3951,"servicemanager",3952,143,143,386,0,-1000,-1000,1,166
+        34421,"audioserver",34424,281,281,1262,0,-1000,-1000,1,298
+      """))
