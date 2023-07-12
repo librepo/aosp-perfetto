@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85c3209c_82409d7b",
+        "filename": "src/trace_processor/util/protozero_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-12T09:35:03Z",
+      "side": 1,
+      "message": "Discussed offline, will fix later.",
+      "parentUuid": "2ebf5aaa_6385b8c9",
+      "range": {
+        "startLine": 568,
+        "startChar": 68,
+        "endLine": 574,
+        "endChar": 3
+      },
+      "revId": "c12c2257dffda1e0939d4b978cbf3e1442e0e4da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5517f368_c5910f78",
         "filename": "src/trace_processor/util/protozero_to_json.cc",
         "patchSetId": 3
