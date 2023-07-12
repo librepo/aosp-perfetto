@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b26cd256_daf847e5",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-07-12T14:40:36Z",
+      "side": 1,
+      "message": "I prefer the coalesce version in terms of readability, but up to you.",
+      "parentUuid": "bcea2df1_fce8f309",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 23
+      },
+      "revId": "8851858b60f8e1dc5c4071b274d7e24920b8ac1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f74038ad_82db533c",
