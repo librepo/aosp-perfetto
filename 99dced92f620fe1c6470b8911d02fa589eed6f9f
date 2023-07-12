@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e0bfd87_a8b3d0c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-07-12T15:03:36Z",
+      "side": 1,
+      "message": "Had to pull both CTEs out in the end to achieve 11s on 1.6G boot trace",
+      "revId": "99dced92f620fe1c6470b8911d02fa589eed6f9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
