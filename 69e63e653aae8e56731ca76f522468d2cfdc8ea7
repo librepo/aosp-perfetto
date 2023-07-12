@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "188adfed_b2729842",
+        "filename": "src/trace_processor/metrics/sql/android/startup/hsc.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-12T15:50:09Z",
+      "side": 1,
+      "message": "Ah yeah this is not a perfetto table but I think for consistency we should keep the separation.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "69e63e653aae8e56731ca76f522468d2cfdc8ea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
