@@ -81,6 +81,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e7e3892_52d746dd",
+        "filename": "src/trace_processor/util/protozero_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-12T09:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5517f368_c5910f78",
+      "range": {
+        "startLine": 634,
+        "startChar": 68,
+        "endLine": 635,
+        "endChar": 33
+      },
+      "revId": "c12c2257dffda1e0939d4b978cbf3e1442e0e4da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1d62a41_aed2d11a",
@@ -94,6 +118,30 @@
       "writtenOn": "2023-07-11T15:09:42Z",
       "side": 1,
       "message": "nit: can you explain what kInlineErrors is as well? Maybe move this comment above the actual flags?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 72
+      },
+      "revId": "c12c2257dffda1e0939d4b978cbf3e1442e0e4da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55b5b693_71ea4389",
+        "filename": "src/trace_processor/util/protozero_to_json.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-12T09:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1d62a41_aed2d11a",
       "range": {
         "startLine": 30,
         "startChar": 0,
