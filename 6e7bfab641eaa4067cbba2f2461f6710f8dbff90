@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83753f94_3cd4c2ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-12T13:45:03Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "6e7bfab641eaa4067cbba2f2461f6710f8dbff90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe529af2_2a5a5b48",
+        "filename": "src/trace_processor/db/runtime_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-12T13:45:03Z",
+      "side": 1,
+      "message": "whee the schema of the table is decided at runtime.",
+      "range": {
+        "startLine": 34,
+        "startChar": 64,
+        "endLine": 34,
+        "endChar": 65
+      },
+      "revId": "6e7bfab641eaa4067cbba2f2461f6710f8dbff90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdafd6f7_951c4895",
+        "filename": "src/trace_processor/db/runtime_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-12T13:45:03Z",
+      "side": 1,
+      "message": "I\u0027d remove this part.",
+      "range": {
+        "startLine": 34,
+        "startChar": 65,
+        "endLine": 35,
+        "endChar": 66
+      },
+      "revId": "6e7bfab641eaa4067cbba2f2461f6710f8dbff90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d28095f3_b9807591",
+        "filename": "src/trace_processor/db/runtime_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-12T13:45:03Z",
+      "side": 1,
+      "message": "Can you move all of this to the cc file.",
+      "range": {
+        "startLine": 45,
+        "startChar": 27,
+        "endLine": 103,
+        "endChar": 3
+      },
+      "revId": "6e7bfab641eaa4067cbba2f2461f6710f8dbff90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf828ae_b688f178",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-12T13:45:03Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 176,
+        "startChar": 36,
+        "endLine": 176,
+        "endChar": 45
+      },
+      "revId": "6e7bfab641eaa4067cbba2f2461f6710f8dbff90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5834be65_748ec92f",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-12T13:45:03Z",
+      "side": 1,
+      "message": "kTableFunction",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 10
+      },
+      "revId": "6e7bfab641eaa4067cbba2f2461f6710f8dbff90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "483a0707_f24a6e0b",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-12T13:45:03Z",
+      "side": 1,
+      "message": "kRuntime",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 6
+      },
+      "revId": "6e7bfab641eaa4067cbba2f2461f6710f8dbff90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "404650b8_d72321d5",
+        "filename": "src/trace_processor/sqlite/sqlite_tokenizer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-12T13:45:03Z",
+      "side": 1,
+      "message": "Please move this to the cc file and move it above ptr() as well.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 3
+      },
+      "revId": "6e7bfab641eaa4067cbba2f2461f6710f8dbff90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
