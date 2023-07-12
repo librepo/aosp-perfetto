@@ -33,6 +33,23 @@
       "message": "altimin: Could you please take a look? Just realized that Ryan is in a different timezone...",
       "revId": "301550dc690bf59870c3d91252de7cc5d9eda555",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b541c865_0e1a9ab7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119338
+      },
+      "writtenOn": "2023-07-12T19:47:23Z",
+      "side": 1,
+      "message": "altimin: Thank you for the quick review! This is the first time I update perfetto and I am not familiar with the process. It seems perfetto CI failed with this CL:\n```\n[00:00:36] Error: Command: python3 tools/gen_merged_protos --check-only failed\n```\nBut I don\u0027t see more information about the failure. Do you know how I can find more info?",
+      "revId": "301550dc690bf59870c3d91252de7cc5d9eda555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
