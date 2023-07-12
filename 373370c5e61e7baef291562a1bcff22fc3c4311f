@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f755bd4_59d211d8",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-07-12T10:39:44Z",
+      "side": 1,
+      "message": "You need to add to that count the following\n\n```\nSELECT SUM((delay_since_last_frame / vsync_interval) - 1) AS total_missed_vsyncs\nFROM chrome_janky_frames;\n```\n\nEnd result for count can be\n```\nWITH\n (SELECT COUNT() FROM chrome_unique_frame_presentation_ts) AS \n    presented_vsync_count,\n (SELECT SUM((delay_since_last_frame / vsync_interval) - 1) AS total_missed_vsyncs\nFROM chrome_janky_frames) AS missed_vsync_count,\nSELECT\nmissed_vsync_count + presented_vsync_count;\n```",
+      "parentUuid": "ce8a7128_afa7a630",
+      "range": {
+        "startLine": 135,
+        "startChar": 11,
+        "endLine": 135,
+        "endChar": 33
+      },
+      "revId": "373370c5e61e7baef291562a1bcff22fc3c4311f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8db26480_c1c1019c",
         "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
         "patchSetId": 2
