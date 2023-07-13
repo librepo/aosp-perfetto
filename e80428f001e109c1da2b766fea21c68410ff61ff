@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af93031_fcb40fa6",
+        "filename": "src/trace_processor/perfetto_sql/engine/created_table_function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-13T15:07:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "870e1ba6_b85eef44",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "e80428f001e109c1da2b766fea21c68410ff61ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6c30b99_a195fda9",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af9d8300_35a29a52",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-13T15:07:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6c30b99_a195fda9",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "e80428f001e109c1da2b766fea21c68410ff61ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "122271e1_d9afb696",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-07-13T13:03:57Z",
       "side": 1,
       "message": "Not needed. You are not using `it` anymore",
+      "range": {
+        "startLine": 488,
+        "startChar": 6,
+        "endLine": 488,
+        "endChar": 16
+      },
+      "revId": "e80428f001e109c1da2b766fea21c68410ff61ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "682eaf3e_586de8f8",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-13T15:07:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "122271e1_d9afb696",
       "range": {
         "startLine": 488,
         "startChar": 6,
