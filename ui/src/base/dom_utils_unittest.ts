@@ -12,25 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {findRef, isOrContains, toHTMLElement} from '../../base/dom_utils';
-
-describe('isOrContains', () => {
-  const parent = document.createElement('div');
-  const child = document.createElement('div');
-  parent.appendChild(child);
-
-  it('finds child in parent', () => {
-    expect(isOrContains(parent, child)).toBeTruthy();
-  });
-
-  it('finds child in child', () => {
-    expect(isOrContains(child, child)).toBeTruthy();
-  });
-
-  it('does not find parent in child', () => {
-    expect(isOrContains(child, parent)).toBeFalsy();
-  });
-});
+import {findRef, isInEditable, toHTMLElement} from './dom_utils';
 
 describe('findRef', () => {
   const parent = document.createElement('div');
@@ -69,5 +51,48 @@ describe('toHTMLElement', () => {
     const svgElement =
         document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     expect(() => toHTMLElement(svgElement)).toThrow(Error);
+  });
+});
+
+describe('isEditable', () => {
+  test('text input', () => {
+    const el = document.createElement('input');
+    el.setAttribute('type', 'text');
+    expect(isInEditable(el)).toBeTruthy();
+  });
+
+  test('radio input', () => {
+    const el = document.createElement('input');
+    el.setAttribute('type', 'radio');
+    expect(isInEditable(el)).toBeFalsy();
+  });
+
+  test('checkbox input', () => {
+    const el = document.createElement('input');
+    el.setAttribute('type', 'checkbox');
+    expect(isInEditable(el)).toBeFalsy();
+  });
+
+  test('button input', () => {
+    const el = document.createElement('input');
+    el.setAttribute('type', 'button');
+    expect(isInEditable(el)).toBeFalsy();
+  });
+
+  test('div', () => {
+    const el = document.createElement('div');
+    expect(isInEditable(el)).toBeFalsy();
+  });
+
+  test('textarea', () => {
+    const el = document.createElement('textarea');
+    expect(isInEditable(el)).toBeTruthy();
+  });
+
+  test('nested', () => {
+    const el = document.createElement('textarea');
+    const nested = document.createElement('div');
+    el.appendChild(nested);
+    expect(isInEditable(nested)).toBeTruthy();
   });
 });

@@ -54,7 +54,7 @@ import {
   FtraceFilterPatch,
   LoadedConfig,
   NewEngineMode,
-  OmniboxState,
+  OmniboxMode,
   Pagination,
   PendingDeeplinkState,
   PivotTableResult,
@@ -925,8 +925,12 @@ export const StateActions = {
     state.availableAdbDevices = args.devices;
   },
 
-  setOmnibox(state: StateDraft, args: OmniboxState): void {
-    state.omniboxState = args;
+  setOmniboxMode(state: StateDraft, args: {mode: OmniboxMode}): void {
+    state.omniboxState.mode = args.mode;
+  },
+
+  setOmniboxText(state: StateDraft, args: {text: string}): void {
+    state.omniboxState.omnibox = args.text;
   },
 
   selectArea(state: StateDraft, args: {area: Area}): void {
