@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac6209a_dae3a61c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2017555
+      },
+      "writtenOn": "2023-07-13T03:12:40Z",
+      "side": 1,
+      "message": "Please help to review the patch of adding breakdown info of camera memory trace(andorid_camera_unagg)",
+      "revId": "db643cb9c8f7a7c80803a8d10e013bf3472bdeef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
