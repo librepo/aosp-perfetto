@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c8adc4_f70c3067",
+        "filename": "perfetto.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-07-13T10:32:11Z",
+      "side": 1,
+      "message": "Thanks for this.\n\nI incorporated as many things as possible.\n\nThe issue with the solution you suggested was that it doesn\u0027t take into account a delay in perfetto using the config. My current solution does.\n\nI have also tested it and ensured that everything works",
+      "parentUuid": "4d18bf0b_0723178c",
+      "revId": "50a5542a0e7abc0d4c7abaa61b21252e8029bda2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14be24e4_85c5736e",
@@ -64,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b15595e5_82bde126",
+        "filename": "perfetto.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-07-13T10:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44d986fb_0654df97",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 32
+      },
+      "revId": "50a5542a0e7abc0d4c7abaa61b21252e8029bda2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f94c84d_394c5a01",
@@ -77,6 +119,30 @@
       "writtenOn": "2023-07-11T14:47:54Z",
       "side": 1,
       "message": "This doesn\u0027t have to be perfetto-specific, right? It is still valid for textual ftrace output since that\u0027s where atrace userspace events end up as print events.",
+      "range": {
+        "startLine": 142,
+        "startChar": 12,
+        "endLine": 142,
+        "endChar": 46
+      },
+      "revId": "50a5542a0e7abc0d4c7abaa61b21252e8029bda2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdf400c9_561d320c",
+        "filename": "perfetto.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-07-13T10:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f94c84d_394c5a01",
       "range": {
         "startLine": 142,
         "startChar": 12,
