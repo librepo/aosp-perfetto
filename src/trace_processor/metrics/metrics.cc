@@ -722,8 +722,8 @@ base::Status ComputeMetrics(PerfettoSqlEngine* engine,
       return base::ErrStatus("Unknown metric %s", name.c_str());
 
     const auto& sql_metric = *metric_it;
-    auto prep_it =
-        engine->Execute(SqlSource::FromMetric(sql_metric.sql, metric_it->path));
+    SqlSource metric = SqlSource::FromMetric(sql_metric.sql, metric_it->path);
+    auto prep_it = engine->Execute(metric);
     RETURN_IF_ERROR(prep_it.status());
 
     auto output_query =
@@ -733,7 +733,7 @@ base::Status ComputeMetrics(PerfettoSqlEngine* engine,
         [&](metatrace::Record* r) { r->AddArg("SQL", output_query); });
 
     auto it = engine->ExecuteUntilLastStatement(
-        SqlSource::FromExecuteQuery(output_query));
+        SqlSource::FromInternalSql(std::move(metric), output_query));
     RETURN_IF_ERROR(it.status());
 
     // Allow the query to return no rows. This has the same semantic as an

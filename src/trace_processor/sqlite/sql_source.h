@@ -21,18 +21,17 @@
 #include <string>
 #include <string_view>
 #include <tuple>
+#include <vector>
 
 namespace perfetto {
 namespace trace_processor {
 
 // An SQL string which retains knowledge of the source of the SQL (i.e. stdlib
 // module, ExecuteQuery etc).
-//
-// The reason this class exists is to allow much better error messages as we
-// can not only render of the snippet of SQL which is failing but also point
-// to the correct line number in the context of the whole SQL file.
 class SqlSource {
  public:
+  class ReplacementBuilder;
+
   // Creates a SqlSource instance wrapping SQL passed to
   // |TraceProcessor::ExecuteQuery|.
   static SqlSource FromExecuteQuery(std::string sql);
@@ -56,12 +55,18 @@ class SqlSource {
   static SqlSource FromSpanJoin(std::string sql,
                                 const std::string& span_join_table);
 
-  // Creates a SqlSource instance with the SQL taken as a substring starting at
-  // |offset| with |len| characters.
+  // Creates a SqlSource instance wrapping a user provided SQL but executing
+  // some trace processor internal SQL.
+  //
+  // Note: |user| must NOT have any replacements.
+  static SqlSource FromInternalSql(SqlSource user, std::string internal_sql);
+
+  // Creates a SqlSource instance with the SQL taken as a substring starting
+  // at |offset| with |len| characters.
   SqlSource Substr(uint32_t offset, uint32_t len) const;
 
-  // Returns the this SqlSource instance as a string which can be appended as a
-  // "traceback" frame to an error message. Callers can pass an optional
+  // Returns the this RawSqlSource instance as a string which can be appended as
+  // a "traceback" frame to an error message. Callers can pass an optional
   // |offset| parameter which indicates the exact location of the error in the
   // SQL string.
   //
@@ -70,28 +75,48 @@ class SqlSource {
   //  b) line and column number of the error
   //  c) a snippet of the SQL and a caret (^) character pointing to the location
   //     of the error.
-  std::string AsTracebackFrame(std::optional<uint32_t> offset) const;
+  std::string AsTraceback(std::optional<uint32_t> offset) const;
 
   // Returns the SQL backing this SqlSource instance;
-  const std::string& sql() const { return sql_; }
-
-  bool operator==(const SqlSource& other) const {
-    return std::tie(sql_, line_, col_) ==
-           std::tie(other.sql_, other.line_, other.col_);
-  }
+  const std::string& sql() const { return expanded_sql_; }
 
  private:
-  SqlSource(std::string sql,
-            std::string name,
-            bool include_traceback_header,
-            uint32_t line,
-            uint32_t col);
+  struct Frame {
+    std::string name;
+    std::string sql;
+    bool include_traceback_header = false;
+    uint32_t line = 1;
+    uint32_t col = 1;
 
-  std::string sql_;
-  std::string name_;
-  bool include_traceback_header_ = false;
-  uint32_t line_ = 1;
-  uint32_t col_ = 1;
+    Frame Substr(uint32_t offset, uint32_t len) const;
+    std::string AsTracebackFrame(uint32_t offset) const;
+  };
+  struct ReplacementNode {
+    uint32_t offset = 0;
+    uint32_t length = 0;
+    Frame frame;
+    std::vector<ReplacementNode> children;
+  };
+
+  SqlSource() = default;
+  SqlSource(std::string sql, std::string name, bool include_traceback_header);
+
+  std::string TracebackFromNode(const ReplacementNode& node,
+                                uint32_t offset) const;
+
+  std::string expanded_sql_;
+  Frame root_;
+  std::vector<ReplacementNode> children_;
+};
+
+class SqlSource::ReplacementBuilder {
+ public:
+  explicit ReplacementBuilder(SqlSource);
+  void Replace(uint32_t offset, uint32_t size, SqlSource);
+  SqlSource Build() &&;
+
+ private:
+  SqlSource source_;
 };
 
 }  // namespace trace_processor
