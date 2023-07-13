@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04cecf4_ec6a21ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-13T18:16:52Z",
+      "side": 1,
+      "message": "Looks good to me, though I\u0027m getting a build error - see comments.",
+      "revId": "13f800f60ef23f05e2b24600184750cbf0b624ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "062b3672_830523fa",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-13T18:16:52Z",
+      "side": 1,
+      "message": "Do we need to bump the state version here? I guess this is optional so I don\u0027t think it\u0027ll matter either way, but just checking.",
+      "revId": "13f800f60ef23f05e2b24600184750cbf0b624ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e9c616_1526c551",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-13T18:16:52Z",
+      "side": 1,
+      "message": "Missing import `import {OmniboxState} from \u0027../common/state\u0027;`",
+      "range": {
+        "startLine": 41,
+        "startChar": 32,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "13f800f60ef23f05e2b24600184750cbf0b624ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae661d05_cd0aacb0",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-13T18:16:52Z",
+      "side": 1,
+      "message": "Build is breaking here for me, should be something like:\n\n```suggestion\n    this.previousOmniboxState \u003d {omnibox: \u0027\u0027, mode: \u0027SEARCH\u0027};\n```",
+      "revId": "13f800f60ef23f05e2b24600184750cbf0b624ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
