@@ -68,8 +68,9 @@ class MessageFilter {
     StringFilter string_filter_;
     uint32_t root_msg_index_ = 0;
   };
+
   MessageFilter();
-  explicit MessageFilter(const MessageFilter&);
+  explicit MessageFilter(Config);
   ~MessageFilter();
 
   struct InputSlice {
