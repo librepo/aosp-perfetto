@@ -188,6 +188,15 @@ PerfettoSqlEngine::ExecuteUntilLastStatement(SqlSource sql_source) {
       // dummy statement.
       source =
           cst->sql.FullRewrite(SqlSource::FromInternal("SELECT 0 WHERE 0"));
+    } else if (auto* macro = std::get_if<PerfettoSqlParser::CreateMacro>(
+                   &parser.statement())) {
+      auto sql = macro->sql;
+      if (!parser.RegisterMacro(std::move(*macro))) {
+        return parser.status();
+      }
+      // Since the rest of the code requires a statement, just use a no-value
+      // dummy statement.
+      source = sql.FullRewrite(SqlSource::FromInternal("SELECT 0 WHERE 0"));
     } else {
       // If none of the above matched, this must just be an SQL statement
       // directly executable by SQLite.
