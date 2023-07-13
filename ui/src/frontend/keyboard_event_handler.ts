@@ -84,10 +84,6 @@ export function handleKey(e: KeyboardEvent, down: boolean): boolean {
     e.preventDefault();
     return true;
   }
-  if (down && 'b' === key && ctrlOrMeta) {
-    globals.dispatch(Actions.toggleSidebar({}));
-    return true;
-  }
   if (down && '?' === key && maybeShift) {
     toggleHelp();
     return true;

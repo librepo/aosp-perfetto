@@ -37,7 +37,7 @@ export interface Timestamped {
   lastUpdate: number;
 }
 
-export type OmniboxMode = 'SEARCH'|'COMMAND';
+export type OmniboxMode = 'SEARCH'|'COMMAND'|'QUERY';
 
 export interface OmniboxState {
   omnibox: string;

@@ -57,6 +57,7 @@ import {SqlTables} from './sql_table/well_known_tables';
 import {TraceInfoPage} from './trace_info_page';
 import {maybeOpenTraceFromRoute} from './trace_url_handler';
 import {ViewerPage} from './viewer_page';
+import {HotkeyConfig, HotkeyContext} from './widgets/hotkey_context';
 import {WidgetsPage} from './widgets_page';
 
 const EXTENSION_ID = 'lfmkphfpdbjijhpomgecfikhfohaoine';
@@ -268,6 +269,23 @@ function main() {
             });
           },
         },
+        {
+          id: 'dev.perfetto.OpenCommandPalette',
+          name: 'Open Command Palette',
+          callback: () =>
+              globals.dispatch(Actions.setOmniboxMode({mode: 'COMMAND'})),
+        },
+        {
+          id: 'dev.perfetto.RunQuery',
+          name: 'Run Query',
+          callback: () =>
+              globals.dispatch(Actions.setOmniboxMode({mode: 'QUERY'})),
+        },
+        {
+          id: 'dev.perfetto.ToggleSidebar',
+          name: 'Toggle Sidebar',
+          callback: () => globals.dispatch(Actions.toggleSidebar({})),
+        },
       ];
     },
   });
@@ -336,8 +354,25 @@ function onCssLoaded() {
   // And replace it with the root <main> element which will be used by mithril.
   document.body.innerHTML = '<main></main>';
   const main = assertExists(document.body.querySelector('main'));
+
+  const hotkeys: HotkeyConfig[] = [
+    {
+      key: 'p',
+      mods: ['Mod'],
+      allowInEditable: true,
+      callback: () =>
+          globals.dispatch(Actions.setOmniboxMode({mode: 'COMMAND'})),
+    },
+    {
+      key: 'b',
+      mods: ['Mod'],
+      allowInEditable: true,
+      callback: () => globals.dispatch(Actions.toggleSidebar({})),
+    },
+  ];
+
   raf.domRedraw = () => {
-    m.render(main, globals.router.resolve());
+    m.render(main, m(HotkeyContext, {hotkeys}, globals.router.resolve()));
   };
 
   initLiveReloadIfLocalhost();

@@ -14,7 +14,9 @@
 
 import m from 'mithril';
 
+import {findRef} from '../base/dom_utils';
 import {Actions} from '../common/actions';
+import {OmniboxMode} from '../common/state';
 import {raf} from '../core/raf_scheduler';
 import {VERSION} from '../gen/perfetto_version';
 import {Command} from '../public';
@@ -28,107 +30,7 @@ import {EmptyState} from './widgets/empty_state';
 import {Icon} from './widgets/icon';
 import {Popup} from './widgets/popup';
 
-const SEARCH = Symbol('search');
-const QUERY = Symbol('query');
-const COMMAND = Symbol('command');
-type Mode = typeof SEARCH|typeof QUERY|typeof COMMAND;
-let highlightedCommandIndex = 0;
-
-const PLACEHOLDER = {
-  [SEARCH]: 'Search',
-  [QUERY]: 'e.g. select * from sched left join thread using(utid) limit 10',
-  [COMMAND]: 'Start typing a command..',
-};
-
-let matchingCommands: Command[] = [];
-
 export const DISMISSED_PANNING_HINT_KEY = 'dismissedPanningHint';
-
-let mode: Mode = SEARCH;
-let displayStepThrough = false;
-
-function onKeyDown(e: Event) {
-  const event = (e as KeyboardEvent);
-  const key = event.key;
-  if (key !== 'Enter') {
-    e.stopPropagation();
-  }
-  const txt = (e.target as HTMLInputElement);
-
-  if (mode === SEARCH && txt.value === '' && key === ':') {
-    e.preventDefault();
-    mode = QUERY;
-    raf.scheduleFullRedraw();
-    return;
-  }
-
-  if (mode === SEARCH && txt.value === '' && key === '>') {
-    e.preventDefault();
-    mode = COMMAND;
-    raf.scheduleFullRedraw();
-    return;
-  }
-
-  if (mode !== SEARCH && txt.value === '' && key === 'Backspace') {
-    mode = SEARCH;
-    raf.scheduleFullRedraw();
-    return;
-  }
-
-  if (mode === COMMAND) {
-    if (key === 'ArrowDown') {
-      highlightedCommandIndex++;
-      highlightedCommandIndex =
-          Math.min(matchingCommands.length - 1, highlightedCommandIndex);
-      raf.scheduleFullRedraw();
-    } else if (key === 'ArrowUp') {
-      highlightedCommandIndex--;
-      highlightedCommandIndex = Math.max(0, highlightedCommandIndex);
-      raf.scheduleFullRedraw();
-    } else if (key === 'Enter') {
-      const cmd = matchingCommands[highlightedCommandIndex];
-      if (cmd) {
-        globals.commandManager.runCommand(cmd.id);
-      }
-      highlightedCommandIndex = 0;
-      mode = SEARCH;
-      globals.dispatch(Actions.setOmnibox({
-        omnibox: '',
-        mode: 'SEARCH',
-      }));
-    } else {
-      highlightedCommandIndex = 0;
-    }
-  }
-
-  if (mode === SEARCH && key === 'Enter') {
-    txt.blur();
-  }
-
-  if (mode === QUERY && key === 'Enter') {
-    const openInPinnedTab = event.metaKey || event.ctrlKey;
-    runQueryInNewTab(
-        txt.value,
-        openInPinnedTab ? 'Pinned query' : 'Omnibox query',
-        openInPinnedTab ? undefined : 'omnibox_query',
-    );
-  }
-}
-
-function onKeyUp(e: Event) {
-  e.stopPropagation();
-  const event = (e as KeyboardEvent);
-  const key = event.key;
-  const txt = e.target as HTMLInputElement;
-
-  if (key === 'Escape') {
-    mode = SEARCH;
-    txt.value = '';
-    txt.blur();
-    raf.scheduleFullRedraw();
-    return;
-  }
-}
 
 interface CmdAttrs {
   title: string;
@@ -154,7 +56,131 @@ class Cmd implements m.ClassComponent<CmdAttrs> {
   }
 }
 
+class CommandPalette implements m.ClassComponent {
+  private popupElement?: HTMLElement;
+  private dom?: Element;
+  private highlightedCommandIndex = 0;
+  private matchingCommands: Command[] = [];
+  private searchTerm: string = '';
+
+  view(_vnode: m.Vnode): m.Children {
+    return m(
+        Popup,
+        {
+          isOpen: true,
+          trigger: this.renderOmnibox(),
+          className: 'pf-popup-padded',
+          onPopupMount: (dom: HTMLElement) => this.popupElement = dom,
+          onPopupUnMount: (_dom: HTMLElement) => this.popupElement = undefined,
+        },
+        m(
+            '.pf-cmd-container',
+            this.renderCommandDropdown(),
+            ));
+  }
+
+  private renderOmnibox(): m.Vnode<any, any> {
+    return m(
+        '.omnibox.command-mode',
+        m('input[ref=omnibox]', {
+          placeholder: 'Start typing a command...',
+          value: this.searchTerm,
+          onkeydown: (e: KeyboardEvent) => {
+            const txt = (e.target as HTMLInputElement);
+            if (txt.value === '' && e.key === 'Backspace') {
+              this.exit();
+            } else if (e.key === 'ArrowDown') {
+              this.selectNextCommand();
+            } else if (e.key === 'ArrowUp') {
+              this.selectPreviousCommand();
+            } else if (e.key === 'Enter') {
+              const cmd = this.matchingCommands[this.highlightedCommandIndex];
+              if (cmd) {
+                this.runCommandAndExit(cmd.id);
+              }
+            }
+          },
+          oninput: (e: InputEvent) => {
+            this.highlightedCommandIndex = 0;
+            const txt = (e.target as HTMLInputElement);
+            this.searchTerm = txt.value;
+            raf.scheduleFullRedraw();
+          },
+        }),
+    );
+  }
+
+  private renderCommandDropdown(): m.Children {
+    const cmdMngr = globals.commandManager;
+    this.matchingCommands = cmdMngr.fuzzyFilterCommands(this.searchTerm);
+    if (this.matchingCommands.length === 0) {
+      return m(EmptyState, {header: 'No matching commands'});
+    } else {
+      return this.matchingCommands.map((cmd, index) => {
+        return m(Cmd, {
+          title: cmd.name,
+          subtitle: cmd.id,
+          highlighted: index === this.highlightedCommandIndex,
+          onclick: () => {
+            this.runCommandAndExit(cmd.id);
+          },
+        });
+      });
+    }
+  }
+
+  private runCommandAndExit(id: string): void {
+    this.exit();
+    globals.commandManager.runCommand(id);
+  }
+
+  private exit(): void {
+    this.highlightedCommandIndex = 0;
+    this.searchTerm = '';
+    globals.dispatch(Actions.setOmniboxMode({mode: 'SEARCH'}));
+  }
+
+  private onMouseDown = (e: MouseEvent) => {
+    // Don't close if the click was within ourselves or our popup.
+    if (e.target instanceof Node) {
+      if (this.popupElement && this.popupElement.contains(e.target)) {
+        return;
+      }
+      if (this.dom && this.dom.contains(e.target)) return;
+    }
+    this.exit();
+  };
+
+  oncreate(vnode: m.VnodeDOM<{}, this>) {
+    this.dom = vnode.dom;
+    document.addEventListener('mousedown', this.onMouseDown);
+  }
+
+  onupdate(vnode: m.VnodeDOM<{}, this>) {
+    this.dom = vnode.dom;
+  }
+
+  onremove(_vnode: m.VnodeDOM<{}, this>) {
+    document.removeEventListener('mousedown', this.onMouseDown);
+    this.dom = undefined;
+  }
+
+  private selectPreviousCommand() {
+    this.highlightedCommandIndex = Math.max(0, --this.highlightedCommandIndex);
+    raf.scheduleFullRedraw();
+  }
+
+  private selectNextCommand() {
+    const max = this.matchingCommands.length - 1;
+    this.highlightedCommandIndex =
+        Math.min(max, ++this.highlightedCommandIndex);
+    raf.scheduleFullRedraw();
+  }
+}
+
 class Omnibox implements m.ClassComponent {
+  private oldMode: OmniboxMode = 'SEARCH';
+
   view() {
     const msgTTL = globals.state.status.timestamp + 1 - Date.now() / 1e3;
     const engineIsBusy =
@@ -164,82 +190,102 @@ class Omnibox implements m.ClassComponent {
       setTimeout(() => raf.scheduleFullRedraw(), msgTTL * 1000);
       return m(
           `.omnibox.message-mode`,
-          m(`input[placeholder=${globals.state.status.msg}][readonly]`, {
-            value: '',
-          }));
-    }
-    return m(
-        Popup,
-        {
-          isOpen: mode === COMMAND,
-          trigger: this.renderOmnibox(),
-          className: 'pf-popup-padded',
-        },
-        m(
-            '.pf-cmd-container',
-            this.renderCommandDropdown(),
-            ),
-    );
-  }
-
-  private renderCommandDropdown(): m.Children {
-    if (mode === COMMAND) {
-      const searchTerm = globals.state.omniboxState.omnibox;
-      matchingCommands = globals.commandManager.fuzzyFilterCommands(searchTerm);
-      if (matchingCommands.length === 0) {
-        return m(EmptyState, {header: 'No matching commands'});
-      } else {
-        return matchingCommands.map((cmd, index) => {
-          return m(Cmd, {
-            title: cmd.name,
-            subtitle: cmd.id,
-            highlighted: index === highlightedCommandIndex,
-            onclick: () => {
-              globals.commandManager.runCommand(cmd.id);
-              mode = SEARCH;
-              globals.dispatch(Actions.setOmnibox({
-                omnibox: '',
-                mode: 'SEARCH',
-              }));
-              highlightedCommandIndex = 0;
-            },
-          });
-        });
-      }
-    } else {
-      return null;
-    }
-  }
-
-  private renderOmnibox() {
-    const queryMode = mode === QUERY;
-    const classes = classNames(
-        mode === QUERY && 'query-mode',
-        mode === COMMAND && 'command-mode',
-    );
-    return m(
-        `.omnibox`,
-        {
-          class: classes,
-        },
-        m('input', {
-          placeholder: PLACEHOLDER[mode],
-          onkeydown: (e: Event) => onKeyDown(e),
-          onkeyup: (e: Event) => onKeyUp(e),
-          oninput: (e: InputEvent) => {
-            const value = (e.target as HTMLInputElement).value;
-            globals.dispatch(Actions.setOmnibox({
-              omnibox: value,
-              mode: queryMode ? 'COMMAND' : 'SEARCH',
+          m(`input[placeholder=${
+                globals.state.status.msg}][readonly][ref=omnibox]`,
+            {
+              value: '',
             }));
-            if (mode === SEARCH) {
-              displayStepThrough = value.length >= 4;
-              globals.dispatch(Actions.setSearchIndex({index: -1}));
+    }
+    return this.renderOmnibox();
+  }
+
+  private onKeyDown = (e: KeyboardEvent) => {
+    // Revert when escape key pressed.
+    if (e.key === 'Escape') {
+      const mode = globals.state.omniboxState.mode;
+      if (mode === 'COMMAND') {
+        // In command mode, revert to search mode
+        globals.dispatch(Actions.setOmniboxMode({mode: 'SEARCH'}));
+      } else if (mode === 'QUERY') {
+        // In query mode, revert to search mode
+        globals.dispatchMultiple([
+          Actions.setOmniboxMode({mode: 'SEARCH'}),
+          Actions.setOmniboxText({text: ''}),
+        ]);
+      } else if (mode === 'SEARCH') {
+        // In search mode, just clear the search term
+        globals.dispatch(Actions.setOmniboxText({text: ''}));
+      }
+    }
+  };
+
+  oncreate(vnode: m.VnodeDOM<{}, this>) {
+    this.focusOnModeChange(vnode.dom);
+    document.addEventListener('keydown', this.onKeyDown);
+  }
+
+  onupdate(vnode: m.VnodeDOM<{}, this>) {
+    this.focusOnModeChange(vnode.dom);
+  }
+
+  onremove(_vnode: m.VnodeDOM<{}, this>) {
+    document.removeEventListener('keydown', this.onKeyDown);
+  }
+
+  // Focus the omnibox when the mode changes
+  private focusOnModeChange(dom: Element) {
+    const mode = globals.state.omniboxState.mode;
+    if (mode != this.oldMode) {
+      this.oldMode = mode;
+      const omnibox = findRef(dom, 'omnibox');
+      if (omnibox && omnibox instanceof HTMLElement) {
+        omnibox.focus();
+      }
+    }
+  }
+
+  private renderOmnibox(): m.Vnode<any, any> {
+    const mode = globals.state.omniboxState.mode;
+    if (mode === 'QUERY') {
+      return this.renderQueryOmnibar();
+    } else if (mode === 'COMMAND') {
+      return m(CommandPalette);
+    } else {
+      return this.renderSearchOmnibar();
+    }
+  }
+
+  private renderSearchOmnibar() {
+    const displayStepThrough = globals.state.omniboxState.omnibox.length >= 4;
+    return m(
+        '.omnibox',
+        m('input[ref=omnibox]', {
+          placeholder: 'Search',
+          value: globals.state.omniboxState.omnibox,
+          onkeydown: (e: KeyboardEvent) => {
+            const txt = (e.target as HTMLInputElement);
+            if (txt.value === '') {
+              if (e.key === '>') {
+                e.preventDefault();
+                globals.dispatch(Actions.setOmniboxMode({mode: 'COMMAND'}));
+              } else if (e.key === ':') {
+                e.preventDefault();
+                globals.dispatch(Actions.setOmniboxMode({mode: 'QUERY'}));
+              }
+            }
+            if (e.key === 'Enter') {
+              txt.blur();
             }
           },
-          value: globals.state.omniboxState.omnibox,
+          oninput: (e: InputEvent) => {
+            const txt = (e.target as HTMLInputElement);
+            globals.dispatchMultiple([
+              Actions.setOmniboxText({text: txt.value}),
+              Actions.setSearchIndex({index: -1}),
+            ]);
+          },
         }),
-        displayStepThrough ?
+        displayStepThrough &&
             m('.stepthrough',
               m('.current',
                 `${
@@ -260,41 +306,49 @@ class Omnibox implements m.ClassComponent {
                     executeSearch();
                   },
                 },
-                m('i.material-icons.right', 'keyboard_arrow_right'))) :
-            '');
+                m('i.material-icons.right', 'keyboard_arrow_right'))));
+  }
+
+  private renderQueryOmnibar(): m.Vnode<any, any> {
+    const ph = 'e.g. select * from sched left join thread using(utid) limit 10';
+    return m('.omnibox.query-mode', m('input[ref=omnibox]', {
+               placeholder: ph,
+               value: globals.state.omniboxState.omnibox,
+               onkeydown: (e: KeyboardEvent) => {
+                 const txt = (e.target as HTMLInputElement);
+                 if (txt.value === '') {
+                   if (e.key === 'Backspace') {
+                     e.preventDefault();
+                     globals.dispatch(Actions.setOmniboxMode({mode: 'SEARCH'}));
+                   }
+                 }
+                 if (e.key === 'Enter') {
+                   const openInPinnedTab = e.metaKey || e.ctrlKey;
+                   runQueryInNewTab(
+                       txt.value,
+                       openInPinnedTab ? 'Pinned query' : 'Omnibox query',
+                       openInPinnedTab ? undefined : 'omnibox_query');
+                 }
+               },
+               oninput: (e: InputEvent) => {
+                 const txt = (e.target as HTMLInputElement);
+                 globals.dispatch(Actions.setOmniboxText({text: txt.value}));
+               },
+             }));
   }
 }
 
 class Progress implements m.ClassComponent {
-  private loading: () => void;
-  private progressBar?: HTMLElement;
-
-  constructor() {
-    this.loading = () => this.loadingAnimation();
+  view(_vnode: m.Vnode): m.Children {
+    const classes = classNames(this.isLoading() && 'progress-anim');
+    return m('.progress', {class: classes});
   }
 
-  oncreate(vnodeDom: m.CVnodeDOM) {
-    this.progressBar = vnodeDom.dom as HTMLElement;
-    raf.addRedrawCallback(this.loading);
-  }
-
-  onremove() {
-    raf.removeRedrawCallback(this.loading);
-  }
-
-  view() {
-    return m('.progress');
-  }
-
-  loadingAnimation() {
-    if (this.progressBar === undefined) return;
+  private isLoading(): boolean {
     const engine = globals.getCurrentEngine();
-    if ((engine && !engine.ready) || globals.numQueuedQueries > 0 ||
-        taskTracker.hasPendingTasks()) {
-      this.progressBar.classList.add('progress-anim');
-    } else {
-      this.progressBar.classList.remove('progress-anim');
-    }
+    return (
+        (engine && !engine.ready) || globals.numQueuedQueries > 0 ||
+        taskTracker.hasPendingTasks());
   }
 }
 
@@ -349,8 +403,10 @@ class TraceErrorIcon implements m.ClassComponent {
   view() {
     if (globals.embeddedMode) return;
 
+    const mode = globals.state.omniboxState.mode;
+
     const errors = globals.traceErrors;
-    if (!errors && !globals.metricError || mode === QUERY) return;
+    if (!errors && !globals.metricError || mode === 'QUERY') return;
     const message = errors ? `${errors} import or data loss errors detected.` :
                              `Metric error detected.`;
     return m(
