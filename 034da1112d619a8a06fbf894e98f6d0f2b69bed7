@@ -3,6 +3,138 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac61beba_077e4af8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-13T08:15:58Z",
+      "side": 1,
+      "message": "Overall the direction looks good, but we should put some thought into structuring the contents rather than dumping everything into utils.ts (the current names make sense when they are local to a given file, but not when they are shared between files / exported.\n\nOverall we should turn this into a set of sections that different tabs can reuse (and the rest can live in chrome_slice_details_tab.ts for now).",
+      "revId": "034da1112d619a8a06fbf894e98f6d0f2b69bed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af9e3cc9_290f71cd",
+        "filename": "ui/src/frontend/chrome_slice_details_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-13T08:15:58Z",
+      "side": 1,
+      "message": "We should export only the functions which are needed (and we should think about the right names and the right shape for them).",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 6
+      },
+      "revId": "034da1112d619a8a06fbf894e98f6d0f2b69bed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b51598_739ae3e5",
+        "filename": "ui/src/frontend/chrome_slice_details_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-13T08:15:58Z",
+      "side": 1,
+      "message": "This bit should stay in the chrome_slice_details_tab.ts: figuring out which sections to display is something that each tab should figure on its own (probably).",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 1
+      },
+      "revId": "034da1112d619a8a06fbf894e98f6d0f2b69bed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "197413b6_51643083",
+        "filename": "ui/src/frontend/chrome_slice_details_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-13T08:15:58Z",
+      "side": 1,
+      "message": "This can go into its own file (slice_details.ts).",
+      "range": {
+        "startLine": 291,
+        "startChar": 16,
+        "endLine": 291,
+        "endChar": 29
+      },
+      "revId": "034da1112d619a8a06fbf894e98f6d0f2b69bed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2c0bee8_3435da8d",
+        "filename": "ui/src/frontend/chrome_slice_details_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-13T08:15:58Z",
+      "side": 1,
+      "message": "We would probably want to keep this in the chrome_slice_details_tab.ts for now:\n\na) we don\u0027t need flows for EventLatency.\n\nb) They won\u0027t currently work for the custom panels, because this logic relies on `globals.connectedFlows`, which are populated only for [CHROME_SLICE selection](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/frontend/flow_events_panel.ts;l\u003d43;drc\u003db3a389d5c75278a6434e09e52cdefcc6fd65fba6).\n\nWe should make this into a proper reusable Section, but for it we would need to:\na) refactor the logic to remove the controller and just run SQL queries directly.\nb) figure out how to store the result of these query in a Section and what the API for this should be.",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 1
+      },
+      "revId": "034da1112d619a8a06fbf894e98f6d0f2b69bed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ddba063_5239946e",
+        "filename": "ui/src/frontend/chrome_slice_details_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-13T08:15:58Z",
+      "side": 1,
+      "message": "This is the key thing here — we should only export it and treat the rest of arg-related stuff as an implementation detail.\n\nAlso the arg-related stuff deserves to be put into its own file.",
+      "range": {
+        "startLine": 449,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 0
+      },
+      "revId": "034da1112d619a8a06fbf894e98f6d0f2b69bed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c160dd6_93361954",
         "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
         "patchSetId": 2
