@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f23c1283_531ba99c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-13T07:58:56Z",
+      "side": 1,
+      "message": "Looks great, just one thought on impl.",
+      "revId": "534994b87ceee8ad70d5ff4cc160a474b700940f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2616b135_6e9c5bd3",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-13T07:58:56Z",
+      "side": 1,
+      "message": "Could we turn this into a view / table in the perfetto stdlib?\n\n(e.g. chrome_scroll_stats or something similar)\n\nThis will:\na) make it much easier to test this logic.\nb) the users will be able to use SQL to find the specific scroll they are interested in.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 21
+      },
+      "revId": "534994b87ceee8ad70d5ff4cc160a474b700940f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb142e4_3ba1a030",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-13T07:58:56Z",
+      "side": 1,
+      "message": "Would be great to avoid these checks and just have dictToTreeNodes ignore undefined values.",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 48
+      },
+      "revId": "534994b87ceee8ad70d5ff4cc160a474b700940f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09445f74_ef78d71e",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-13T07:58:56Z",
+      "side": 1,
+      "message": "Might be a good idea to make it into a link to the specific jank.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 0
+      },
+      "revId": "534994b87ceee8ad70d5ff4cc160a474b700940f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
