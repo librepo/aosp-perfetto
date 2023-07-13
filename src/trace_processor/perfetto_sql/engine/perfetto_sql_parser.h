@@ -19,7 +19,9 @@
 
 #include <string_view>
 #include <variant>
+#include <vector>
 
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/status_or.h"
 #include "src/trace_processor/sqlite/sql_source.h"
 #include "src/trace_processor/sqlite/sqlite_tokenizer.h"
@@ -59,7 +61,16 @@ class PerfettoSqlParser {
     std::string name;
     SqlSource sql;
   };
-  using Statement = std::variant<SqliteSql, CreateFunction, CreateTable>;
+  // Indicates that the specified SQL was a CREATE PERFETTO MACRO statement
+  // with the following parameters.
+  struct CreateMacro {
+    bool replace;
+    SqlSource name;
+    std::vector<std::string> args;
+    SqlSource sql;
+  };
+  using Statement =
+      std::variant<SqliteSql, CreateFunction, CreateTable, CreateMacro>;
 
   // Creates a new SQL parser with the a block of PerfettoSQL statements.
   // Concretely, the passed string can contain >1 statement.
@@ -73,6 +84,14 @@ class PerfettoSqlParser {
   // is undefined behaviour to not do so.
   bool Next();
 
+  // Registers the given macro to participate in any macro expansions seen in
+  // any subsequent statements (i.e. from the next call). Returns true if the
+  // macro registration succeeded and false otherwise.
+  //
+  // Note: if this function returns false, callers *must* call |status()|: it
+  // is undefined behaviour to not do so.
+  bool RegisterMacro(CreateMacro macro);
+
   // Returns the current statement which was parsed. This function *must not* be
   // called unless |Next()| returned true.
   Statement& statement() {
@@ -81,7 +100,7 @@ class PerfettoSqlParser {
   }
 
   // Returns the error status for the parser. This will be |base::OkStatus()|
-  // until
+  // until an unrecoverable error is encountered.
   const base::Status& status() const { return status_; }
 
  private:
@@ -93,14 +112,22 @@ class PerfettoSqlParser {
 
   bool ParseCreatePerfettoTable();
 
+  bool ParseCreatePerfettoMacro(bool replace);
+
   bool ParseArgumentDefinitions(std::string*);
 
   bool ErrorAtToken(const SqliteTokenizer::Token&, const char* error);
+
+  SqlSource Substr(const SqliteTokenizer::Token&);
+
+  SqlSource Substr(const SqliteTokenizer::Token& start,
+                   const SqliteTokenizer::Token& end);
 
   SqlSource sql_;
   SqliteTokenizer tokenizer_;
   base::Status status_;
   std::optional<Statement> statement_;
+  base::FlatHashMap<std::string, CreateMacro> macros_;
 };
 
 }  // namespace trace_processor
