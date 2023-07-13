@@ -137,7 +137,9 @@ export class TrackGroupPanel extends Panel<Attrs> {
               {title: name},
               name,
               ('namespace' in this.summaryTrackState.config) &&
-                  m('span.chip', 'metric')),
+                  m('span.chip', 'metric'),
+              (!!(this.summaryTrackState.config as any)['isDebuggable']) &&
+                  m('span.chip', {title: 'Will be slow!'}, 'debuggable')),
             (this.trackGroupState.collapsed && child !== null) ?
                 m('h2.track-subtitle', child) :
                 null),
