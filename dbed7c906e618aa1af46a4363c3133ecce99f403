@@ -33,6 +33,23 @@
       "message": "Hi! We would prefer that either:\n- The test is disabled completely (e.g. as in this [test case](https://cs.android.com/android/platform/superproject/+/master:cts/hostsidetests/statsdatom/src/android/cts/statsdatom/alarm/AlarmStatsTests.java;l\u003d110;drc\u003d162b092fad0439967243d11f68e405cccf8879de) or in as this [similar case for watches](https://cs.android.com/android/platform/superproject/+/master:packages/modules/StatsD/tests/src/android/cts/statsd/alert/AnomalyDetectionTests.java;l\u003d297;drc\u003d14f7f962572dc733aa03f1a6752f980a55046fbc)).\n- Or (even better) `persist.traced.enable` is enabled on your device.\n\nWhile we appreciate the attempt in the provided patches to maximized the coverage of the tests on automotive devices dynamically starting and stopping `traced` complicates the tests considerably - making them less reliable.\n\nIn future revisions of the CDD the [relevant clauses](https://source.android.com/docs/compatibility/13/android-13-cdd#226_developer_tools_and_options_compatibility) may be extended to non-handheld form factors.",
       "revId": "dbed7c906e618aa1af46a4363c3133ecce99f403",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe02ee05_5d346aaf",
+        "filename": "test/cts/AndroidTest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1955624
+      },
+      "writtenOn": "2023-07-13T12:33:48Z",
+      "side": 1,
+      "message": "This is enabling the test for all kinds of platform. I\u0027d prefer that we contraint it to automotive. It also doesn\u0027t restore the previous state of `traced` and simply disables it completely.\n\nThat\u0027s the specific request:\n- Restrict it to automotive\n- Restore the previous state of `persist.traced.enable` afterwards\n\nYou can use https://android-review.googlesource.com/c/platform/system/logging/+/2637111 as a reference.",
+      "revId": "dbed7c906e618aa1af46a4363c3133ecce99f403",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
