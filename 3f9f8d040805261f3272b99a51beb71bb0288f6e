@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ec0abd_4e197643",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-13T09:13:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "793bfb6a_ee78db56",
+      "range": {
+        "startLine": 10,
+        "startChar": 49,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "3f9f8d040805261f3272b99a51beb71bb0288f6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a69b3ff7_1e1f5095",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1b885ed_42e4dc12",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-13T09:13:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1bf1b02_ca10d92a",
+      "range": {
+        "startLine": 82,
+        "startChar": 5,
+        "endLine": 82,
+        "endChar": 9
+      },
+      "revId": "3f9f8d040805261f3272b99a51beb71bb0288f6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fef92744_df3251af",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-07-13T08:23:55Z",
       "side": 1,
       "message": "The name here is a little bit misleading, because we are not quite jumping to the \"canonical\" view for this slice.\n\nI would probably just recommend turning the left side into a link (keeping the \"Event Latency\" name), while keeping the right one blank.",
+      "range": {
+        "startLine": 230,
+        "startChar": 28,
+        "endLine": 230,
+        "endChar": 63
+      },
+      "revId": "3f9f8d040805261f3272b99a51beb71bb0288f6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "047f022e_bea68d8d",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-13T09:13:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fef92744_df3251af",
       "range": {
         "startLine": 230,
         "startChar": 28,
