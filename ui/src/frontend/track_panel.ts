@@ -65,6 +65,24 @@ function isSelected(id: string) {
   return selectedArea.tracks.includes(id);
 }
 
+interface TrackChipsAttrs {
+  config: {};
+}
+
+export class TrackChips implements m.ClassComponent<TrackChipsAttrs> {
+  view({attrs}: m.CVnode<TrackChipsAttrs>) {
+    const {config} = attrs;
+
+    const isMetric = 'namespace' in config;
+    const isDebuggable = !!(config as {isDebuggable?: boolean}).isDebuggable;
+
+    return [
+      isMetric && m('span.chip', 'metric'),
+      isDebuggable && m('span.chip', 'debuggable'),
+    ];
+  }
+}
+
 interface TrackShellAttrs {
   track: Track;
   trackState: TrackState;
@@ -113,8 +131,7 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
               },
             },
             attrs.trackState.name,
-            ('namespace' in attrs.trackState.config) &&
-                m('span.chip', 'metric'),
+            m(TrackChips, {config: attrs.trackState.config}),
             ),
         m('.track-buttons',
           attrs.track.getTrackShellButtons(),
