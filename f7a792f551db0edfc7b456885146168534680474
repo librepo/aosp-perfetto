@@ -33,6 +33,24 @@
       "message": "Thanks for the review!\n\nOne last question: When will this be rolled into Chromium so I can land the related change in Chromium?",
       "revId": "f7a792f551db0edfc7b456885146168534680474",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad7a63a0_fd8c8a0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-13T04:48:58Z",
+      "side": 1,
+      "message": "I see that crrev.com/c/4682805 tried to roll, but failed.\n\nCould you incorporate updating the deps into your other patch — then we would be able to land it right away?",
+      "parentUuid": "971531e9_3c587415",
+      "revId": "f7a792f551db0edfc7b456885146168534680474",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
