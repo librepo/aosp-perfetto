@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fdf4cdf_9653c1d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-14T08:23:06Z",
+      "side": 1,
+      "message": "Primiano, Daniele, can I have your feedback with this CL? Thanks.",
+      "revId": "d34142293b354503833d3fefd93e13be439a9cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
