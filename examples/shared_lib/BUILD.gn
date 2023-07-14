@@ -25,6 +25,22 @@ executable("example_shlib_data_source") {
   sources = [ "example_shlib_data_source.c" ]
 }
 
+copy("example_shlib_data_source_src_cpp_copy") {
+  testonly = true
+  sources = [ "example_shlib_data_source.c" ]
+  outputs = [ "$target_gen_dir/example_shlib_data_source.cc" ]
+}
+
+executable("example_shlib_data_source_cc") {
+  testonly = true
+  deps = [
+    ":example_shlib_data_source_src_cpp_copy",
+    "../../gn:default_deps",
+    "../../src/shared_lib:libperfetto_c",
+  ]
+  sources = get_target_outputs(":example_shlib_data_source_src_cpp_copy")
+}
+
 executable("example_shlib_track_event") {
   testonly = true
   deps = [
@@ -32,4 +48,20 @@ executable("example_shlib_track_event") {
     "../../src/shared_lib:libperfetto_c",
   ]
   sources = [ "example_shlib_track_event.c" ]
+}
+
+copy("example_shlib_track_event_src_cpp_copy") {
+  testonly = true
+  sources = [ "example_shlib_track_event.c" ]
+  outputs = [ "$target_gen_dir/example_shlib_track_event.cc" ]
+}
+
+executable("example_shlib_track_event_cc") {
+  testonly = true
+  deps = [
+    ":example_shlib_track_event_src_cpp_copy",
+    "../../gn:default_deps",
+    "../../src/shared_lib:libperfetto_c",
+  ]
+  sources = get_target_outputs(":example_shlib_track_event_src_cpp_copy")
 }
