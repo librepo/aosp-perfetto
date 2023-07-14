@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f46076a4_3cabc8b9",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2404,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-14T10:34:19Z",
+      "side": 0,
+      "message": "is removing this line intentional?",
+      "range": {
+        "startLine": 2404,
+        "startChar": 0,
+        "endLine": 2404,
+        "endChar": 63
+      },
+      "revId": "fc3dcf8e8ebd57b46b35791e2adda91bac2b99b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
