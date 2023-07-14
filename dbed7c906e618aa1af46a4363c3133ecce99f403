@@ -50,6 +50,24 @@
       "message": "This is enabling the test for all kinds of platform. I\u0027d prefer that we contraint it to automotive. It also doesn\u0027t restore the previous state of `traced` and simply disables it completely.\n\nThat\u0027s the specific request:\n- Restrict it to automotive\n- Restore the previous state of `persist.traced.enable` afterwards\n\nYou can use https://android-review.googlesource.com/c/platform/system/logging/+/2637111 as a reference.",
       "revId": "dbed7c906e618aa1af46a4363c3133ecce99f403",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6112197_281da5b0",
+        "filename": "test/cts/AndroidTest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 2009127
+      },
+      "writtenOn": "2023-07-14T03:38:51Z",
+      "side": 1,
+      "message": "I updated commit to restore the previous state.",
+      "parentUuid": "fe02ee05_5d346aaf",
+      "revId": "dbed7c906e618aa1af46a4363c3133ecce99f403",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
