@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "571d287d_34669f64",
+        "filename": "src/protozero/filtering/message_filter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-14T10:32:26Z",
+      "side": 1,
+      "message": "not a big deal but, for next time, IMHO the accessors are overkill in this case as they are mainly (only?) used from within the .cc file of the outer class (i.e. Config is mainly an implementation detail  of MF, % the LoadFilter/SetFilterRoot operations).\n\nFor the sake of pragmatism I would have done something like:\n\n```\n struct Config {\n    bool LoadFilterBytecode(const void* filter_data, size_t len);\n    bool SetFilterRoot(std::initializer_list\u003cuint32_t\u003e field_ids);\n\n    FilterBytecodeParser filter;\n    StringFilter string_filter;\n    uint32_t root_msg_index \u003d 0;\n  }\n```\n\non the basis that we don\u0027t generally expect Config to expect be exposed to too many places.\n\nBut it\u0027s not worth wasting time changing the CL now. And in general don\u0027t feel super strongly about this, mainly an idle though.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 63
+      },
+      "revId": "fc3dcf8e8ebd57b46b35791e2adda91bac2b99b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
