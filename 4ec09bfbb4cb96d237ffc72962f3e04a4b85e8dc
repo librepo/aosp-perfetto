@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41b66655_9b4c6024",
+        "filename": "protos/perfetto/metrics/android/io_metric.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-14T13:11:34Z",
+      "side": 1,
+      "message": "Can you please add a comment describing this message? Same with all messages below.",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "4ec09bfbb4cb96d237ffc72962f3e04a4b85e8dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5759aec_8635c8dc",
+        "filename": "protos/perfetto/metrics/android/io_metric.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-14T13:11:34Z",
+      "side": 1,
+      "message": "Are you sure you need to have a word `counter` on all of the columns?",
+      "range": {
+        "startLine": 24,
+        "startChar": 20,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "4ec09bfbb4cb96d237ffc72962f3e04a4b85e8dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cabb232a_730d1253",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-14T13:11:34Z",
+      "side": 1,
+      "message": "Please, add a comment to both of those",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 55
+      },
+      "revId": "4ec09bfbb4cb96d237ffc72962f3e04a4b85e8dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f2b712a_d9b3eaa2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/io.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-14T13:11:34Z",
+      "side": 1,
+      "message": "Can you be a lot more verbose? It should be explicit enough that anybody interested in this metric would be able to find it and understand what it is doing.",
+      "range": {
+        "startLine": 83,
+        "startChar": 28,
+        "endLine": 83,
+        "endChar": 35
+      },
+      "revId": "4ec09bfbb4cb96d237ffc72962f3e04a4b85e8dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd63e4ae_3f13e153",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/io.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-14T13:11:34Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to capitalise this.",
+      "range": {
+        "startLine": 90,
+        "startChar": 41,
+        "endLine": 90,
+        "endChar": 48
+      },
+      "revId": "4ec09bfbb4cb96d237ffc72962f3e04a4b85e8dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1837ae9a_77a3659a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/io.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-14T13:11:34Z",
+      "side": 1,
+      "message": "I think it\u0027s more like `distinct_threads_count`. `distinct_threads` sounds more like a list of distinct threads or just that this thread is not repeated anywhere else. Same with all other counts.",
+      "range": {
+        "startLine": 98,
+        "startChar": 26,
+        "endLine": 98,
+        "endChar": 42
+      },
+      "revId": "4ec09bfbb4cb96d237ffc72962f3e04a4b85e8dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79c8fc97_c082098f",
+        "filename": "test/trace_processor/diff_tests/android/tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-14T13:11:34Z",
+      "side": 1,
+      "message": "Remove space",
+      "range": {
+        "startLine": 608,
+        "startChar": 74,
+        "endLine": 608,
+        "endChar": 75
+      },
+      "revId": "4ec09bfbb4cb96d237ffc72962f3e04a4b85e8dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
