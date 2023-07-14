@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cf8a70a_42cdfff7",
+        "filename": "src/protozero/filtering/message_filter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-14T10:23:52Z",
+      "side": 1,
+      "message": "can you add a comment to the header file after stirng_filter saying \"// If adding new members here remember to update the copy operators\"?",
+      "range": {
+        "startLine": 77,
+        "startChar": 15,
+        "endLine": 77,
+        "endChar": 28
+      },
+      "revId": "56ed1abda85501f123acfe89270f6b6f00d20fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
