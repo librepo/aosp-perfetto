@@ -16,6 +16,24 @@
       "message": "For handheld, traced must be enabled by default (see https://source.android.com/docs/compatibility/13/android-13-cdd#226_developer_tools_and_options_compatibility). This will mask that case.\n\nCan you please constraint this script to automotive only? Something like this in line 25 should be enough:\n\n```\nif $(getprop ro.build.characteristics | grep -q automotive); then\n    exit 0\nfi\n```",
       "revId": "971752013c599b1ec67116765aaee77f0a8a13db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eecec5c_a0162b53",
+        "filename": "test/cts/perfetto_device_preparer.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 2009127
+      },
+      "writtenOn": "2023-07-14T08:49:35Z",
+      "side": 1,
+      "message": "I added following condition.\nif [ $(getprop ro.build.characteristics | grep -q automotive) ]; then\n    exit 0\nfi",
+      "parentUuid": "426e3f39_8d71fd8e",
+      "revId": "971752013c599b1ec67116765aaee77f0a8a13db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
