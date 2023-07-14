@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {elementIsEditable} from '../base/dom_utils';
 import {raf} from '../core/raf_scheduler';
 
 import {Animation} from './animation';
@@ -260,6 +261,8 @@ export class PanAndZoomHandler {
   }
 
   private onKeyDown(e: KeyboardEvent) {
+    if (elementIsEditable(e.target)) return;
+
     this.updateShift(e.shiftKey);
 
     // Handle key events that are not pan or zoom.
@@ -287,6 +290,8 @@ export class PanAndZoomHandler {
   }
 
   private onKeyUp(e: KeyboardEvent) {
+    if (elementIsEditable(e.target)) return;
+
     this.updateShift(e.shiftKey);
 
     // Handle key events that are not pan or zoom.
