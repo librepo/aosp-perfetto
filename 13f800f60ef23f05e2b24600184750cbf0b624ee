@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "519a4af0_9bf549a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-14T14:35:06Z",
+      "side": 1,
+      "message": "oops, my bad! Thanks :)",
+      "revId": "13f800f60ef23f05e2b24600184750cbf0b624ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "062b3672_830523fa",
@@ -31,6 +48,24 @@
       "writtenOn": "2023-07-13T18:16:52Z",
       "side": 1,
       "message": "Do we need to bump the state version here? I guess this is optional so I don\u0027t think it\u0027ll matter either way, but just checking.",
+      "revId": "13f800f60ef23f05e2b24600184750cbf0b624ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0700d744_bde6bd7b",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-14T14:35:06Z",
+      "side": 1,
+      "message": "Yeah when I changed it I decided not (because of it being optional) - but probably better safe than sorry",
+      "parentUuid": "062b3672_830523fa",
       "revId": "13f800f60ef23f05e2b24600184750cbf0b624ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -58,6 +93,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5db0bdc9_1638139d",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-14T14:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2e9c616_1526c551",
+      "range": {
+        "startLine": 41,
+        "startChar": 32,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "13f800f60ef23f05e2b24600184750cbf0b624ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae661d05_cd0aacb0",
@@ -71,6 +130,24 @@
       "writtenOn": "2023-07-13T18:16:52Z",
       "side": 1,
       "message": "Build is breaking here for me, should be something like:\n\n```suggestion\n    this.previousOmniboxState \u003d {omnibox: \u0027\u0027, mode: \u0027SEARCH\u0027};\n```",
+      "revId": "13f800f60ef23f05e2b24600184750cbf0b624ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf37479d_0ceef552",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-14T14:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae661d05_cd0aacb0",
       "revId": "13f800f60ef23f05e2b24600184750cbf0b624ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
