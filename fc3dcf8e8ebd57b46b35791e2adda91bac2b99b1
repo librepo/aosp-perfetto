@@ -22,6 +22,30 @@
       },
       "revId": "fc3dcf8e8ebd57b46b35791e2adda91bac2b99b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2cab28c_b4cbce9a",
+        "filename": "src/protozero/filtering/message_filter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-14T13:07:38Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m not sure either. To be honest Config has to protect a lot of invariants (root_msg_index and filter shouldn\u0027t be exposed separately).\n\nThe ideal thing to do would be to provide an std::optional-returning factory function that builds Config only if all the params are correct and remove all mutable functions, but it makes the code more complicated.",
+      "parentUuid": "571d287d_34669f64",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 63
+      },
+      "revId": "fc3dcf8e8ebd57b46b35791e2adda91bac2b99b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
