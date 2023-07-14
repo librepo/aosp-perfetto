@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13a51755_1b19e29f",
+        "filename": "protos/perfetto/metrics/android/io_unagg_metric.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-07-14T13:35:50Z",
+      "side": 1,
+      "message": "Can we move this under the other metric/file AndroidIo? Instead of creating a new top level metric AndroidIoUnaggregated",
+      "range": {
+        "startLine": 31,
+        "startChar": 40,
+        "endLine": 31,
+        "endChar": 69
+      },
+      "revId": "4ec09bfbb4cb96d237ffc72962f3e04a4b85e8dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cabb232a_730d1253",
         "filename": "protos/perfetto/metrics/metrics.proto",
         "patchSetId": 7
