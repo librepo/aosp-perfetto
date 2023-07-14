@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c31c48b_39502a8b",
+        "filename": "protos/perfetto/metrics/android/io_metric.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-07-14T16:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41b66655_9b4c6024",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "4ec09bfbb4cb96d237ffc72962f3e04a4b85e8dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5759aec_8635c8dc",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-14T13:11:34Z",
       "side": 1,
       "message": "Are you sure you need to have a word `counter` on all of the columns?",
+      "range": {
+        "startLine": 24,
+        "startChar": 20,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "4ec09bfbb4cb96d237ffc72962f3e04a4b85e8dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37700fe8_11617713",
+        "filename": "protos/perfetto/metrics/android/io_metric.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-07-14T16:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5759aec_8635c8dc",
       "range": {
         "startLine": 24,
         "startChar": 20,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1409a10_5a2b82e8",
+        "filename": "protos/perfetto/metrics/android/io_unagg_metric.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-07-14T16:14:07Z",
+      "side": 1,
+      "message": "I could, but the rest of the unaggregated metrics are separated just like this one.",
+      "parentUuid": "13a51755_1b19e29f",
+      "range": {
+        "startLine": 31,
+        "startChar": 40,
+        "endLine": 31,
+        "endChar": 69
+      },
+      "revId": "4ec09bfbb4cb96d237ffc72962f3e04a4b85e8dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cabb232a_730d1253",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-07-14T13:11:34Z",
       "side": 1,
       "message": "Please, add a comment to both of those",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 55
+      },
+      "revId": "4ec09bfbb4cb96d237ffc72962f3e04a4b85e8dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "816de71c_d65c9685",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-07-14T16:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cabb232a_730d1253",
       "range": {
         "startLine": 251,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0849a953_70d38e3f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/io.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-07-14T16:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f2b712a_d9b3eaa2",
+      "range": {
+        "startLine": 83,
+        "startChar": 28,
+        "endLine": 83,
+        "endChar": 35
+      },
+      "revId": "4ec09bfbb4cb96d237ffc72962f3e04a4b85e8dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd63e4ae_3f13e153",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-07-14T13:11:34Z",
       "side": 1,
       "message": "I don\u0027t think you need to capitalise this.",
+      "range": {
+        "startLine": 90,
+        "startChar": 41,
+        "endLine": 90,
+        "endChar": 48
+      },
+      "revId": "4ec09bfbb4cb96d237ffc72962f3e04a4b85e8dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05662050_a7976041",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/io.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-07-14T16:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd63e4ae_3f13e153",
       "range": {
         "startLine": 90,
         "startChar": 41,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f42302b2_59999832",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/io.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-07-14T16:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1837ae9a_77a3659a",
+      "range": {
+        "startLine": 98,
+        "startChar": 26,
+        "endLine": 98,
+        "endChar": 42
+      },
+      "revId": "4ec09bfbb4cb96d237ffc72962f3e04a4b85e8dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79c8fc97_c082098f",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-07-14T13:11:34Z",
       "side": 1,
       "message": "Remove space",
+      "range": {
+        "startLine": 608,
+        "startChar": 74,
+        "endLine": 608,
+        "endChar": 75
+      },
+      "revId": "4ec09bfbb4cb96d237ffc72962f3e04a4b85e8dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "170fa207_acb81b4e",
+        "filename": "test/trace_processor/diff_tests/android/tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-07-14T16:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79c8fc97_c082098f",
       "range": {
         "startLine": 608,
         "startChar": 74,
