@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da850cc9_8633ab33",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_abi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-17T09:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8d21ed6_f0fe374c",
+      "range": {
+        "startLine": 180,
+        "startChar": 5,
+        "endLine": 187,
+        "endChar": 38
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4bab566_7d480dc1",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7211653_cfd502c7",
+        "filename": "protos/perfetto/common/commit_data_request.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-17T09:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4bab566_7d480dc1",
+      "range": {
+        "startLine": 37,
+        "startChar": 56,
+        "endLine": 37,
+        "endChar": 57
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5bdb01d_265b5f0b",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-07-14T16:18:09Z",
       "side": 1,
       "message": "+ \"and instead request the client to embed tracing data via IPC (see CommitDataRequest.data)\"",
+      "range": {
+        "startLine": 189,
+        "startChar": 79,
+        "endLine": 189,
+        "endChar": 80
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc76126_e3913ce2",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-17T09:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5bdb01d_265b5f0b",
       "range": {
         "startLine": 189,
         "startChar": 79,
@@ -158,6 +230,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62578cd8_1f5fe6e5",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-17T09:56:23Z",
+      "side": 1,
+      "message": "Should we introduce a new ChunkHeader::Flags (it has 6 bits and 3 bits are in use). There is still room for extension.\n\nThe flag also makes it possible to check that we don\u0027t accidentally free the chunk in the service when we shouldn\u0027t in emulation mode.",
+      "parentUuid": "04405f2f_a52caa89",
+      "range": {
+        "startLine": 225,
+        "startChar": 54,
+        "endLine": 225,
+        "endChar": 55
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a499a567_f0612b05",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 3
@@ -169,6 +265,30 @@
       "writtenOn": "2023-07-14T16:18:09Z",
       "side": 1,
       "message": "I don\u0027t know if you can safely do this. editing the commit_data_req object outside of the lock can create very weird races. I think for now this might need to stay in the lock and if it becomes a problem figure out a solution later on.\n\nAdd a TODO maybe. This comment as is is midleading as it seems you forgot to update.",
+      "range": {
+        "startLine": 285,
+        "startChar": 40,
+        "endLine": 285,
+        "endChar": 72
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de866023_b9ed604e",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-17T09:56:23Z",
+      "side": 1,
+      "message": "This is a leftover in the initial experiment. Even without the producer-service synchronization, the lock is also used to guard multi-thread races. I\u0027ll just remove the comment.",
+      "parentUuid": "a499a567_f0612b05",
       "range": {
         "startLine": 285,
         "startChar": 40,
@@ -204,6 +324,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2dac918_f3e5e0a9",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-17T09:56:23Z",
+      "side": 1,
+      "message": "Will do in next revision.",
+      "parentUuid": "b0db01c3_521cf049",
+      "range": {
+        "startLine": 254,
+        "startChar": 7,
+        "endLine": 254,
+        "endChar": 19
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6180ac91_c445d278",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 3
@@ -227,6 +371,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa74dc0d_ee604e7a",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4146,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-17T09:56:23Z",
+      "side": 1,
+      "message": "entry.data() returns a const string\u0026, but the Chunk ctor (and data members) isn\u0027t const. We eventually need to cast away the constness, either here or in the ctor.",
+      "parentUuid": "6180ac91_c445d278",
+      "range": {
+        "startLine": 4146,
+        "startChar": 0,
+        "endLine": 4146,
+        "endChar": 65
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "087eeaf7_de78374e",
         "filename": "src/tracing/internal/in_process_tracing_backend.cc",
         "patchSetId": 3
@@ -238,6 +406,30 @@
       "writtenOn": "2023-07-14T16:18:09Z",
       "side": 1,
       "message": "how come this change? (not objecting but curious)",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 61
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9e0d11f_45b99631",
+        "filename": "src/tracing/internal/in_process_tracing_backend.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-17T09:56:23Z",
+      "side": 1,
+      "message": "This is where the template is used in src/tracing/ipc/shared_memory_fallback.h 😊.\n\nWe should probably just eliminate this change and just use the un-templated InProcessSharedMemory class.",
+      "parentUuid": "087eeaf7_de78374e",
       "range": {
         "startLine": 41,
         "startChar": 0,
@@ -330,6 +522,30 @@
       "writtenOn": "2023-07-14T16:18:09Z",
       "side": 1,
       "message": "why do we need the teamplte? Can this be just a boolean we keep in InProcessSharedMemory?\n\nFeels all this is done only to differentiate the behaviour of is_fallback",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efc45bba_9ea70ea3",
+        "filename": "src/tracing/ipc/shared_memory_fallback.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-17T09:56:23Z",
+      "side": 1,
+      "message": "Template is used to implement the shmem and its factory classes so I can create type aliases for different uses base on whether the shmem is \"emulated\", which is only visible to the producer, or is it in-process shared that this instance is visible to producer and the service in in the same process.\n\nThis is prob. an overkill. I\u0027ll try using a bool 😊",
+      "parentUuid": "eb17e6bf_dce00549",
       "range": {
         "startLine": 35,
         "startChar": 15,
