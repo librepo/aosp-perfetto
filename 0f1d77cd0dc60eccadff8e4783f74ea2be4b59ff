@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60b9ca7_c2f58793",
+        "filename": "protos/perfetto/metrics/android/io_unagg_metric.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-17T09:40:36Z",
+      "side": 1,
+      "message": "I understand that you separate this from AndroidIo because this is generating too much data. Can you add a comment about it here and in mention in AndroidIo that there is also AndroidIoUnaggregated available?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 1
+      },
+      "revId": "0f1d77cd0dc60eccadff8e4783f74ea2be4b59ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "804283d2_a0900c5f",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-17T09:40:36Z",
+      "side": 1,
+      "message": "Comment",
+      "range": {
+        "startLine": 930,
+        "startChar": 8,
+        "endLine": 930,
+        "endChar": 29
+      },
+      "revId": "0f1d77cd0dc60eccadff8e4783f74ea2be4b59ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
