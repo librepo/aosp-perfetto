@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c7481c5_46c4a449",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-17T22:17:07Z",
+      "side": 1,
+      "message": "LGTM % question.",
+      "revId": "0fd92a9496e0f935db1a9fa4664fc9924783514e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0042894f_d1fd23ee",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3706,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-17T22:17:07Z",
+      "side": 1,
+      "message": "Is clearing the triggers really the right thing to do here? If two traces are cloned very close to each other, you lose all the trigger context in the first trace which would be quite nice to have ideally.\n\nIMO the ideal compromise would be to have a circular ring buffer here similar to clock snapshot code.",
+      "range": {
+        "startLine": 3704,
+        "startChar": 72,
+        "endLine": 3706,
+        "endChar": 43
+      },
+      "revId": "0fd92a9496e0f935db1a9fa4664fc9924783514e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
