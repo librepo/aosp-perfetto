@@ -13,6 +13,7 @@
 -- limitations under the License.
 
 -- TODO(b/286187288): Move this dependency to stdlib.
+SELECT IMPORT('chrome.chrome_scrolls');
 SELECT RUN_METRIC('chrome/chrome_scroll_jank_v3.sql');
 SELECT IMPORT('common.slices');
 
@@ -43,7 +44,7 @@ SELECT
     s.name,
     e.cause_of_jank,
     e.sub_cause_of_jank,
-    CAST((e.delay_since_last_frame/e.vsync_interval) AS INT) AS delayed_frame_count,
+    CAST((e.delay_since_last_frame/e.vsync_interval) - 1 AS INT) AS delayed_frame_count,
     CAST(s.ts + s.dur - ((e.delay_since_last_frame - e.vsync_interval) * 1e6) AS INT) AS frame_jank_ts,
     CAST((e.delay_since_last_frame - e.vsync_interval) * 1e6 AS INT) AS frame_jank_dur
 FROM slice s
@@ -74,6 +75,35 @@ SELECT
     sub_cause_of_jank,
     id AS event_latency_id
 FROM chrome_janky_event_latencies_v3;
+
+-- Scroll jank frame presentation stats for individual scrolls.
+--
+-- @column scroll_id INT              Id of the individual scroll.
+-- @column missed_vsyncs INT          The number of missed vsyncs in the scroll.
+-- @column frame_count INT            The number of frames in the scroll.
+CREATE VIEW chrome_scroll_stats AS
+WITH vsyncs AS (
+    SELECT
+        COUNT() AS presented_vsync_count,
+        t.id AS scroll_id
+    FROM chrome_unique_frame_presentation_ts s
+    JOIN chrome_scrolls t
+        ON s.presentation_timestamp >= t.ts
+        AND s.presentation_timestamp <= t.ts + t.dur
+    GROUP BY scroll_id),
+missed_vsyncs AS (
+    SELECT
+        CAST(SUM((delay_since_last_frame / vsync_interval) - 1) AS INT)  AS total_missed_vsyncs,
+        scroll_id
+    FROM chrome_janky_frames
+    GROUP BY scroll_id)
+SELECT
+    m.scroll_id,
+    IFNULL(presented_vsync_count + total_missed_vsyncs, -1) AS frame_count,
+    IFNULL(total_missed_vsyncs, -1) AS missed_vsyncs
+FROM missed_vsyncs m
+JOIN vsyncs v
+    ON m.scroll_id = v.scroll_id;
 
 -- Defines slices for all of janky scrolling intervals in a trace.
 --
