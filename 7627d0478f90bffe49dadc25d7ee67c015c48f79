@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f515336_fbac3ea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1897755
+      },
+      "writtenOn": "2023-07-17T17:11:03Z",
+      "side": 1,
+      "message": "Sami, I hit some errors when uploading my previous Perfetto CL because some of the presubmits crash on Windows. This CL disables those presubmits on Windows. Fixing them would be better, but perhaps not worth it.",
+      "revId": "7627d0478f90bffe49dadc25d7ee67c015c48f79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
