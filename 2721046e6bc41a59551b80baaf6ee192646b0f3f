@@ -16,6 +16,57 @@
       "message": "PTAL, thanks!",
       "revId": "2721046e6bc41a59551b80baaf6ee192646b0f3f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8596fc04_cc5fe558",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-17T16:01:11Z",
+      "side": 1,
+      "message": "Awesome thanks! This is great, I\u0027m a little concerned that the regex machinations will be a) slow and b) quite complicated to understand. I think you can do it in a single pass of the searchTerm+command with a just a for loop and still extract the segments, if so maybe we could do that.",
+      "revId": "2721046e6bc41a59551b80baaf6ee192646b0f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b428f1b2_d295f79b",
+        "filename": "ui/src/common/commands.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-17T16:01:11Z",
+      "side": 1,
+      "message": "Sorry I should of done it in my CL but maybe we should have unittests for this now it\u0027s getting complicated XD",
+      "revId": "2721046e6bc41a59551b80baaf6ee192646b0f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c16c8c7_18c4a321",
+        "filename": "ui/src/common/commands.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-17T16:01:11Z",
+      "side": 1,
+      "message": "Doing this as pure for loops might be easier (and fewer allocations) at this point. Something approximately like:\n\n```\nconst matches: CommandWithMatchInfo[] \u003d [];\n\nfor (const command of this.commands) {\n  let j \u003d 0; // index into the searchTerm\n  let i \u003d 0; // index into the command\n  let segments \u003d [];\n  \n  let success: boolean \u003d true;\n  // For each char of the search term...\n  for (; i\u003csearchTerm.length; ++i) {\n    // ...advance the command index until you find the char\n    for (; j\u003ccommand.length; ++j) {\n      // If we find it add it to the segment and move on:\n      if (command[j].lower() \u003d\u003d\u003d searchTerm[i].lower()) {\n        // \u003cadd command[j] to current segment or start a new segment\u003e\n        break;\n      }\n    }\n    \n    // Failed to find searchTerm[i] in this command: give up.\n    if (j \u003d\u003d\u003d command.length) {\n      success \u003d false;\n      break;\n    }\n  }\n  \n  if (success) {\n    matches.push({...cmd, segments});\n  }\n}\n\n```",
+      "revId": "2721046e6bc41a59551b80baaf6ee192646b0f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
