@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "09170b01_720c95a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-17T22:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dfcb463_6c7d21ca",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 49
+      },
+      "revId": "534994b87ceee8ad70d5ff4cc160a474b700940f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f23c1283_531ba99c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ca2aeb2_e3c54bc3",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-17T22:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2616b135_6e9c5bd3",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 21
+      },
+      "revId": "534994b87ceee8ad70d5ff4cc160a474b700940f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bb142e4_3ba1a030",
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f69fc86_2f8c3f0d",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-17T22:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bb142e4_3ba1a030",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 48
+      },
+      "revId": "534994b87ceee8ad70d5ff4cc160a474b700940f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09445f74_ef78d71e",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-07-13T07:58:56Z",
       "side": 1,
       "message": "Might be a good idea to make it into a link to the specific jank.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 0
+      },
+      "revId": "534994b87ceee8ad70d5ff4cc160a474b700940f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4fdb3e3_06843ffd",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-17T22:01:51Z",
+      "side": 1,
+      "message": "Agreed - I am working on a patch for linking to/from the top-level jank slices (aosp/2648921, currently a WIP) and will add this in that patch. Added a TODO here to ensure this is tracked.",
+      "parentUuid": "09445f74_ef78d71e",
       "range": {
         "startLine": 240,
         "startChar": 0,
